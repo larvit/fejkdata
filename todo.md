@@ -245,27 +245,27 @@ Filed by the release review of 0.9.0, from its architecture pass. Today `Record`
 Chosen: each format's options are a value, such as `fejkdata.CSV{Null: "NULL"}`, and one writer holds the framing, such as `fejkdata.NewRecordWriter(w, format)` with `Write(*Record)` and `Close()`. A new option is then a field, where item 595's formula-safe cells would otherwise need another method. `cli/records.go` shrinks to a lookup from flags to options, and `cli/emit.go` writes each template through the same writer. `CSVLineNull` has shipped in no release, so this item removes it, and it goes into 0.9.0 for that reason. The other line methods stay until a major, and `Record` gains no further one. The chunk benches the spellings with a panel seated as a Go test author, as a new public spelling asks.
 
 Rejected: a method that takes both CSV options. Every option after it changes or adds a method, and a minor only adds.
+
 Touches:
 
 - `record.go`: `CSVLineNull`
 - `record_test.go`
 - `cli/records.go`
 - `cli/emit.go`
-- `README.md`
-- `CHANGELOG.md`
+- `README.md`: `Library`, `Linked templates in Go`
 
 ### 614. List the paths the data offers from the Python package, as the npm package's `paths` and the CLI's `--list` do.
 
 Filed by the release review of 0.9.0, from its principles pass. Today `render` is the Python package's one function, and it passes no `--list`. So a Python author who layers `data_path` over the shipped data has no way to ask which paths now load, where the npm package has `paths` and the CLI `--list`. Goal 1.3's counter-signal is a CLI feature that reaches Python a release after Go, and `--list` is one.
 
 Chosen: one more function that runs the binary with `--list` and returns the paths as a list of strings, taking `data_path` as `render` does. The chunk benches its name and arguments with a panel seated as a Python test author, as a new public spelling asks, and adds a `python` block with its output to `python-package/README.md`.
+
 Touches:
 
 - `python-package/fejkdata/__init__.py`
 - `python-package/render_test.py`
 - `python-package/README.md`
-- `README.md`
-- `CHANGELOG.md`
+- `README.md`: `Python tests`
 
 ### 603. Add a mutation tool for JavaScript.
 
