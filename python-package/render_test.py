@@ -190,6 +190,12 @@ class Paths(unittest.TestCase):
 			printed = subprocess.run([fejkdata._BINARY, "--list", f"--data-path={folder}"], capture_output=True, check=True).stdout
 			self.assertEqual(fejkdata.paths(data_path=folder), printed.decode().splitlines())
 
+	def test_a_path_holding_a_space_or_a_line_separator_other_than_a_newline_stays_whole(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			for name in ("my pets", "a b", "c\x85d"):
+				(pathlib.Path(folder) / f"{name}.json").write_text('["x"]', encoding="utf-8")
+			self.assertEqual(fejkdata.paths(data_path=folder, no_shipped_data=True), ["a b", "c\x85d", "my pets"])
+
 	def test_a_folder_the_cli_cannot_read_raises_its_error(self) -> None:
 		with self.assertRaises(fejkdata.FejkdataError) as raised:
 			fejkdata.paths(data_path="/nonexistent")
