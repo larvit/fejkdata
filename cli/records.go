@@ -64,7 +64,10 @@ func formatNames() string {
 // recordStream builds the record drawer for the input, plus the table --format sql or pgcopy
 // writes to.
 func (in invocation) recordStream(f *fejkdata.Generator, src input) (func() (*fejkdata.Record, error), string, error) {
-	record := func() (*fejkdata.Record, error) { return f.FakeRecord(src.record) }
+	record := func() (*fejkdata.Record, error) {
+		r, err := f.FakeRecord(src.record)
+		return r, drawnAlone(err)
+	}
 	if src.record == "" {
 		t, err := f.NewRecordTemplate(src.template)
 		if err != nil {
