@@ -8,7 +8,8 @@ from collections.abc import Iterable
 
 __all__ = ["FejkdataError", "render"]
 
-# The last line of some CLI errors, which helps only at a shell.
+# The last line of some CLI errors, which helps only at a shell: cli/report.go's advice lines,
+# which testdata/shell_advice.json pins for both.
 _SHELL_ADVICE = (
 	"try 'fejkdata --help'",
 	"wrap that JSON in single quotes, which keep a shell from expanding its braces",

@@ -42,7 +42,7 @@ func templateExample(arg, name string) string {
 }
 
 // inputError marks a failure that is the input's own fault — nothing piped in, a template
-// that does not compile, or a stdin that cannot be read. run reports it as misuse (exit 2, with a
+// that does not compile, or a stdin that cannot be read. failure reports it as misuse (exit 2, with a
 // pointer to --help), unlike a lone reference to nothing under --format, which is a runtime
 // error (exit 1).
 type inputError struct{ error }

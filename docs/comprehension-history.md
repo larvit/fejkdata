@@ -3041,3 +3041,33 @@ Inherited architect, would restructure first:
 - Shape: `internal/engine/load/node.go:65` `place`: the name means a different thing in the fence's route walk
 - Shape: `npm-package/wasm/records.go:147` `recordPath`: the lone-reference rule is written twice, in the CLI and the bridge
 - Self-sufficiency: `internal/engine/doc.go:5` vocabulary: the invented words are defined only here
+
+## 2026-11-28T17:37:49Z, PR #555 at a5ce57bd, against d63f02b9
+
+Ruling: better
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | better | better | better | better | better |
+| Inherited architect | better | better | better | same | better |
+
+Mid A, decided by:
+
+- Locality, Shape: `npm-package/wasm/records.go:68` `drawRecords`: calls the CLI's parsers and `cli.RecordDrawer`, where the base kept its own copies of them
+- Navigation, Self-sufficiency: `cli/report.go:12` `Stage` and `Outcome`: a wrong exit code or kind leads to one documented type and `failure`, where the base printed and returned a bare int
+- Locality: `npm-package/wasm/main.go:94` `renderKind`: switches on the stage, where the base validated the arguments again and recompiled to guess why the CLI failed
+- Locality: `npm-package/index.js:117` `render`: goes through `answer` as the other calls do, where the base cut the advice off stderr with a regexp
+- Locality, Shape: `data/modules.go:36` `shipped`: one table gives namespace, files and `Modules`, where the base kept a second list in the bridge
+- Shape: `cli/flags.go:62` `ParseSeed`: `--emit` and `--repeat` share one count parser and one message
+- Shape: `cli/cli.go:201` `Execute`: its name tells it from `run`, where the base's `Run` differed by case alone
+
+Inherited architect, decided by:
+
+- Locality, Navigation, Overall: `npm-package/wasm/main.go:84` `stageKinds`: the npm error kind is read from the stage the CLI reports, where the base guessed it by validating the flags again and recompiling
+- Locality, Overall: `cli/records.go:80` `RecordDrawer`: one copy of the lone-reference rule and of the flag parsers, where the base's bridge kept a hand copy of each
+- Navigation, Shape: `cli/report.go:13` `Stage`: a failed run is a value with a named stage, exit code and separate advice
+- Shape, Locality: `data/modules.go:36` `shipped`: one table, where a new locale had to be added to a second map by hand
+- Locality: `cli/report.go:73` `failure`: the hardest place in the newer version, since the stage is rebuilt from wrapper types set elsewhere and a draw error under `--emit` lands in the output stage
+- Locality: `python-package/fejkdata/__init__.py:12` `_SHELL_ADVICE`: repeats the CLI's two advice strings with no pointer to them
+- Shape: `release-tooling/python_wheels.py:76` `notice_files`: its docstring says every release channel carries the list, and only the wheels read it
+- Shape: `internal/engine/entry.go:19` `Fake`: the file's name matches the package doc's "entry point"
