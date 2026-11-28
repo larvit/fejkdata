@@ -270,7 +270,7 @@ Cover: a single name, one letter, `O'Brien` with both apostrophes, `St. John`, `
 
 ### 534. Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.
 
-The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) and at 722762ad (PR #554) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88 and 6.50, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63 and 6.88, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50 and 7.13 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50 and 7.00, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
+The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) at 722762ad (PR #554) and at 70dc8bbb (PR #557) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88, 6.50, 6.13 and 6.00, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63, 6.88, 6.75 and 6.63, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50, 7.13, 6.63 and 6.75 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50, 7.00, 6.63 and 6.50, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
 
 - Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: dotted string keys and `first[:atLen]` shaped to keep the render env off the heap, not by meaning
 - Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: one rule, a name keeps one pick, enforced across render, tree and fence/names that must agree
@@ -301,6 +301,12 @@ The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #
 
 - Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
 - Self-sufficiency: `internal/engine/fence/names/refusekeptandfreshfield.go:72` `readsFieldApart`: a reader can't tell why it is a rule apart from `refuseFreshDraw` (PR #554's second run)
+
+- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
+- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
+- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
+- Locality: `internal/engine/lazy.go:107` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
+- Locality: `run.go:325` `runPlan.generator`: stubs other categories with an empty format for a reason given nowhere, and slices the table text on `dryLoad`'s fill order (PR #557's runs)
 
 Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
 

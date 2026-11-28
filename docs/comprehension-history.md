@@ -3071,3 +3071,116 @@ Inherited architect, decided by:
 - Locality: `python-package/fejkdata/__init__.py:12` `_SHELL_ADVICE`: repeats the CLI's two advice strings with no pointer to them
 - Shape: `release-tooling/python_wheels.py:76` `notice_files`: its docstring says every release channel carries the list, and only the wheels read it
 - Shape: `internal/engine/entry.go:19` `Fake`: the file's name matches the package doc's "entry point"
+
+## 2026-11-28T22:07:34Z, PR #557 at 70dc8bbb
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7.5 | 6 | 7 | 6.5 | 6.5 |
+| Mid A | 7.5 | 6 | 7 | 7 | 6.5 |
+| Maintainability senior | 7 | 6 | 6.5 | 6 | 6.5 |
+| Inherited architect | 7 | 6.5 | 6.5 | 7 | 7 |
+| Mean | 7.25 | 6.13 | 6.75 | 6.63 | 6.63 |
+
+Junior A, hardest first:
+
+- Locality, Overall: `internal/engine/tree/pick.go:211` `PlacedRead`: a fresh read and a named read build keys that must line up level by level, and `atLen` exists only to keep the key off the heap
+- Locality: `internal/engine/render/pick.go:109` `namedPick.framesFrom`: how frames open per entered scope is spread over two files
+- Locality: `internal/engine/render/path.go:258` `drawAcrossTables`: a two-state walk tracked together with the pins that carry down to child tables
+- Locality, Self-sufficiency: `run.go:325` `runPlan.generator`: stubs every category whose needs differ with an empty format, with no comment, and slices the table text on an unstated precondition
+- Locality: `run.go:149` `readNeeds`: a fixpoint whose output feeds three later consumers
+- Shape: `internal/engine/load/table.go:227` `routeThrough`: four interacting flags decide whether a linked table draws a row
+- Locality: `internal/engine/lazy.go:107` `loadReached`: the root tree grows under the generator's lock, reachable from a read path
+- Locality: `internal/engine/tree/loadfinds.go:250` `LoadFinds.Of`: whether a call is legal depends on the pipeline pass
+
+Mid A, hardest first:
+
+- Locality, Overall: `internal/engine/tree/pick.go:67` `PlacedRead`: two key systems lined up by a prefix, in a shape an escape-analysis constraint sets
+- Locality, Overall: `internal/engine/render/pick.go:109` `namedPick.framesFrom`: a read caches frames out of sight, so two reads agree by which runs first
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a nil `keptDraws` receiver changes the semantics with no sign at the call site
+- Shape: `run.go:325` `runPlan.generator`: a build step disguised as a file system, with `needs` mixing template names and `/run.x` strings
+- Locality: `internal/engine/tree/loadfinds.go:53` `LoadFinds.Of`: legal only in some stages, whose order another package's doc gives
+- Shape: `internal/engine/load/node.go:57` `position`: near-synonym `place*` names each change how a bare scalar compiles
+- Locality: `internal/engine/load/read.go:121` `compileNamedRead`: three branches tied to the pick keys of another package
+- Self-sufficiency: `internal/rows/pins.go:52` `Pins.pin`: when two pins clash across linked tables needs the README beside it
+
+Maintainability senior, hardest first:
+
+- Self-sufficiency, Overall: `internal/engine/fence/names/refusekeptandfreshfield.go:40` `refuseKeptAndFreshField`: five ideas held at once, and the hazard the rule prevents is only in the README
+- Locality: `internal/engine/render/pick.go:109` `namedPick.framesFrom`: memoizes into `entered` as a side effect of a read
+- Locality, Overall: `run.go:325` `runPlan.generator`: relies on `dryLoad`'s fill order of `tables`, and writes stubs for a reason given nowhere
+- Self-sufficiency: `internal/grammar/where.go:59` `cutWord`: a hand-written scanner with no grammar beside it
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: pins carried across table boundaries, and one guard in `Pins.pin` decides whether a row climbs
+- Locality: `internal/engine/tree/loadfinds.go:53` `LoadFinds.Of`: order dependence across every load stage
+- Locality: `internal/engine/lazy.go:48` `callerPath`: loads a category as a side effect of parsing a path
+- Shape: `record.go:86` `csvField`: re-implements encoding/csv's quoting rule, which the CLI asks encoding/csv itself
+- Shape: `recordwriter.go:144` `RecordWriter.before`: reads like a query, and sets `headed` through `firstHeader`
+
+Inherited architect, would restructure first:
+
+- Locality, Overall: `internal/engine/render/pick.go:157` `readPath`: render and the name fence must agree on what a pick keeps, and only part of that is shared code
+- Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: the one shared predicate, while the route walks mirror render's frames without one
+- Locality: `internal/engine/lazy.go:107` `loadReached`: lazy loading grows the shared tree
+- Shape: `internal/engine/tree/table.go:30` `RowsTable`: three table types to keep apart
+- Shape: `run.go:17` `Emit`: `Template` holds a category path, one of three meanings of template
+- Navigation: `README.md:2184` "Layout": the root's 50 test files bury the nine library files
+- Self-sufficiency: `data/geo/SE/street.json:1` `parent`: street and postal code are siblings under locality, which only a decision title and `geo.md` say
+
+## 2026-11-28T22:14:33Z, PR #557 rerun at 70dc8bbb
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7 | 5.5 | 6.5 | 6 | 6 |
+| Mid A | 8 | 6.5 | 7 | 7.5 | 7 |
+| Maintainability senior | 7 | 6 | 6.5 | 6.5 | 6.5 |
+| Inherited architect | 7 | 6 | 6.5 | 7 | 6.5 |
+| Mean | 7.25 | 6.00 | 6.63 | 6.75 | 6.50 |
+
+Junior A, hardest first:
+
+- Locality, Self-sufficiency, Shape: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: a level walk that needs helpers from three other files, and its reason sits behind a decision anchor
+- Self-sufficiency, Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: the meaning is fused with a heap-escape trick and needs about six terms at once
+- Locality: `internal/engine/render/pick.go:38` `namedPick`: memo and frames change across reads and are entered lazily, so a read depends on the reads before it
+- Locality, Shape: `run.go:325` `runPlan.generator`: blanks other categories, slices the table text on `dryLoad`'s order, and keeps two kinds of key in one map
+- Locality: `internal/engine/lazy.go:107` `loadReached`: a queued batch load that changes the shared tree and puts entries back on failure
+- Locality, Self-sufficiency: `internal/engine/render/render.go:32` `render`: children must go through `tree/renderedge.go`'s methods or the fences miss them, a rule no compiler holds
+- Locality: `internal/engine/tree/loadfinds.go:12` `LoadFinds`: two-phase state that panics when read in the wrong phase
+- Locality, Self-sufficiency: `struct.go:206` `structFields.embed`: checks after gathering by comparing counts, and `setText` panics on a proof made in `engine.LoadStruct`
+
+Mid A, hardest first:
+
+- Locality, Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: three conditions held at once over references reached across categories
+- Shape, Self-sufficiency: `internal/engine/tree/pick.go:86` `PlacedRead`: lines up fresh-read and named-read keys, with `atLen` hiding the template key
+- Locality, Navigation: `internal/engine/render/pick.go:109` `namedPick.framesFrom`: lazily made, shared frames with a lifetime rule the reader holds in mind
+- Shape, Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a two-state walk whose nil `keptDraws` receiver branches
+- Shape: `internal/engine/load/table.go:227` `routeThrough`: four interacting flags decide draw, row and step up
+- Locality: `internal/engine/tree/loadfinds.go:53` `LoadFinds.Of`: the same fact lives in two places by load phase
+- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`
+- Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scan with quote and selector state
+
+Maintainability senior, hardest first:
+
+- Shape, Locality: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: a three-condition rule over a worklist crossing categories, which must match what render draws
+- Shape, Self-sufficiency: `internal/engine/tree/pick.go:86` `PlacedRead`: the template key is the first `atLen` bytes of `first`, for a gate that lives in a test
+- Locality: `internal/engine/render/pick.go:157` `namedPick.readPath`: frames, memo and pins meet, and the frames used depend on `BindsField`
+- Shape, Locality, Self-sufficiency: `run.go:325` `runPlan.generator`: stub categories overwrite real paths, and an unguarded `strings.Index` relies on `dryLoad`'s order
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: an inside or climbed state machine with a nil receiver meaning fresh
+- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first
+- Self-sufficiency: `internal/engine/load/node.go:91` `position.fieldPosition`: places crossed with `typedByGo` decide null and datatype handling, and the why is in the README
+- Locality: `recordwriter.go:167` `RecordWriter.WriteHeader`: header, lines and `headed` state shared with `before` and `ending`
+
+Inherited architect, would restructure first:
+
+- Locality, Shape: `internal/engine/tree/pick.go:123` `LandsInPick`: the one string-keyed rule both render and the fence depend on
+- Locality, Navigation: `internal/engine/render/pick.go:157` `namedPick.readPath`: swaps to another category's frames, the path of the 3am question
+- Locality: `internal/engine/render/pick.go:109` `namedPick.framesFrom`: a lazily built frame cache per pick
+- Locality, Self-sufficiency: `internal/engine/render/path.go:64` `drawAcrossTables`: a two-state walk with `pinsBelow`
+- Locality, Shape: `internal/rows/pins.go:55` `Pins.pin`: trusts callers to ask `clash` first, in a package named for TSV rows
+- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree
+- Navigation, Self-sufficiency: `data-import/geo-se.py:254` `streets`: the likely home of the 3am symptom, with its reason in the decision log
+- Locality, Shape: `run.go:293` `runPlan.dryLoad`: reloads the data per template and renders parents twice, relying on the seed to agree
+- Locality, Self-sufficiency: `internal/engine/render/render.go:32` `render`: its switch must mirror `tree/renderedge.go` by convention
+- Locality, Self-sufficiency: `internal/engine/render/env.go:27` `renderEnv`: shaped by the allocation gate
+- Shape: `run.go:18` `Emit`: `Template` is one of four meanings of template
+- Shape, Locality: `cli/emit.go:52` `checkEmitFormat`: spells out the format list that `formatNames` derives
+- Navigation, Shape: `internal/engine/lazy.go:48` `callerPath`: every `Fake` call's entry, filed under lazy
