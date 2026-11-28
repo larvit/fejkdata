@@ -30,8 +30,9 @@ import (
 
 //go:generate go run ../internal/shipped/generate -root ..
 
-// shipped is every module fejkdata ships, in the order Modules returns them: its namespace,
-// its own files, and those with every module it reads.
+// shipped is every module fejkdata ships, in the order Modules returns them. Each has its
+// namespace, its own files, and a function that returns those files with the files of every
+// module it reads.
 var shipped = []struct {
 	namespace string
 	fsys      fs.FS

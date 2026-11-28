@@ -2,8 +2,9 @@
 
 // Command wasm is fejkdata built to WebAssembly for the npm package. It hands index.js the
 // functions check, render, fake, records and paths, and reads only the library's public API and
-// the CLI's Execute, parsers and record drawer. Each function takes load's data and files first and keeps nothing after it
-// returns, so the memory a load's files take is JavaScript's to free.
+// the CLI's Execute, parsers and record drawer. Each function takes load's data and files first
+// and doesn't keep anything after it returns, so the memory a load's files take is JavaScript's
+// to free.
 package main
 
 import (
@@ -88,7 +89,8 @@ var stageKinds = map[cli.Stage]string{
 }
 
 // renderKind is a failed run's kind and note: limit where the output passed maxOutput, kindOf's
-// where the template failed, since a module left out fails one too, else the stage's kind.
+// where the template failed, since a template also fails where data left out a module it reads,
+// else the stage's kind.
 func (b bridge) renderKind(run cli.Outcome, full bool, retry func([]fs.FS) error) (string, string) {
 	switch {
 	case full:

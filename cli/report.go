@@ -13,10 +13,12 @@ import (
 type Stage string
 
 const (
-	// StageArguments is a flag the CLI refuses, alone or beside another.
+	// StageArguments is an argument the CLI refuses: a flag, alone or beside another, or an
+	// argument that is no flag.
 	StageArguments Stage = "arguments"
-	// StageTemplate is the template: none on stdin, one that does not compile, or a lone
-	// reference that draws no record.
+	// StageTemplate is the template: none on stdin, a stdin that cannot be read, one sent beside
+	// --emit, one that does not compile, a run the library refuses, or a lone reference that draws
+	// no record.
 	StageTemplate Stage = "template"
 	// StageLoad is data that fails to load.
 	StageLoad Stage = "load"
@@ -36,8 +38,8 @@ type Outcome struct {
 	name   string
 }
 
-// Message is what the CLI prints for Err, without Advice: Err under the command's name, in place
-// of the library's own on each line. It is "" for a run that passed.
+// Message is what the CLI prints for Err, without Advice: each line opens with the command's name
+// where the library wrote its own. It is "" for a run that passed.
 func (o Outcome) Message() string {
 	if o.Err == nil {
 		return ""

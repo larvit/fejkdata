@@ -245,12 +245,27 @@ Filed by the release review of 0.9.0, from its architecture pass. Today `Record`
 Chosen: each format's options are a value, such as `fejkdata.CSV{Null: "NULL"}`, and one writer holds the framing, such as `fejkdata.NewRecordWriter(w, format)` with `Write(*Record)` and `Close()`. A new option is then a field, where item 595's formula-safe cells would otherwise need another method. `cli/records.go` shrinks to a lookup from flags to options, and `cli/emit.go` writes each template through the same writer. `CSVLineNull` has shipped in no release, so this item removes it, and it goes into 0.9.0 for that reason. The other line methods stay until a major, and `Record` gains no further one. The chunk benches the spellings with a panel seated as a Go test author, as a new public spelling asks.
 
 Rejected: a method that takes both CSV options. Every option after it changes or adds a method, and a minor only adds.
+Touches:
+
+- `record.go`: `CSVLineNull`
+- `record_test.go`
+- `cli/records.go`
+- `cli/emit.go`
+- `README.md`
+- `CHANGELOG.md`
 
 ### 614. List the paths the data offers from the Python package, as the npm package's `paths` and the CLI's `--list` do.
 
-Filed by the release review of 0.9.0, from its principles pass. Today `render` is the Python package's one function, and it passes no `--list`. So a Python author who layers `data_path` over the shipped data has no way to ask which paths now load, where the npm package has `paths` and the CLI `--list`. Goal 1.3 asks that the packages offer what the CLI does.
+Filed by the release review of 0.9.0, from its principles pass. Today `render` is the Python package's one function, and it passes no `--list`. So a Python author who layers `data_path` over the shipped data has no way to ask which paths now load, where the npm package has `paths` and the CLI `--list`. Goal 1.3's counter-signal is a CLI feature that reaches Python a release after Go, and `--list` is one.
 
 Chosen: one more function that runs the binary with `--list` and returns the paths as a list of strings, taking `data_path` as `render` does. The chunk benches its name and arguments with a panel seated as a Python test author, as a new public spelling asks, and adds a `python` block with its output to `python-package/README.md`.
+Touches:
+
+- `python-package/fejkdata/__init__.py`
+- `python-package/render_test.py`
+- `python-package/README.md`
+- `README.md`
+- `CHANGELOG.md`
 
 ### 603. Add a mutation tool for JavaScript.
 
@@ -646,7 +661,7 @@ Chosen: carry the values whole, so a null stays a null and text keeps its tabs a
 
 Carrying the values whole means a run hands its rows over without a TSV. The chunk that ships this picks how: a table that holds a null, or a second kind of row source beside the table. Either way it revises the decision "A table is a record of string columns", to say what a run's rows are. It also drops the limits this item lifts from the decision on linked templates and from the README's Values bullet.
 
-The release review of 0.9.0 found that the run planner works by inventing data files, and asked that this item move it. Today `run.go` in the public package plans a run: `planRun` and `readNeeds` find which templates read which, `runPlan.generator` writes each parent's rows as a made-up TSV and JSON file and stubs the categories, and each template loads the data twice. The chunk that ships this item moves the planner to a package of its own, `internal/engine/run`, where what a template needs is a value with two named fields, the templates it reads and the references it leaves unnamed, in place of one map with two kinds of key. It mounts a parent's rows as a source at `/run.<template>`, so no file is invented and the data loads once per run. It keeps the reseeding of each template, the seed XOR the FNV-64a hash of the template's name, as one named function whose comment calls it contract, since seeded output depends on it. `FakeRun` is then a short forwarder. This clears the comprehension seats' places `run.go:54`, `:83`, `:149` and `:325`.
+The release review of 0.9.0 found that the run planner works by inventing data files, and asked that this item move it. Today `run.go` in the public package plans a run: `planRun` and `readNeeds` find which templates read which, `runPlan.generator` writes each parent's rows as a made-up TSV and JSON file and stubs the categories, and each template loads the data twice. The chunk that ships this item moves the planner to a package of its own, `internal/engine/run`, where what a template needs is a value with two named fields, the templates it reads and the references it leaves unnamed, in place of one map with two kinds of key. It mounts a parent's rows as a source at `/run.<template>`, so no file is invented and the data loads once per run. It keeps the reseeding of each template, the seed XOR the FNV-64a hash of the template's name, as one named function whose comment says seeded output depends on it. `FakeRun` is then a short forwarder. This clears the comprehension seats' places `run.go:54`, `:83`, `:149` and `:325`.
 
 ### 544. Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.
 
@@ -711,7 +726,7 @@ Ends the decision "A country with no open address register covering it whole dra
 
 Goal 4.9. Today a path is a second spelling of the template that reads it; afterwards only the template remains.
 
-- A lone reference, a template of one reference token and nothing else, is what it references, as a record column reading one reference already is: `FakeRecord("{/users}")` returns the columns of `users`. The CLI's `loneReference` and the exported `IsLonePath` it calls then go, and so does the exported `cli.RecordDrawer`, whose callers call `NewRecordTemplate`, and `--format sql` takes its default `--table` from the library's parse of the reference.
+- A lone reference, a template of one reference token and nothing else, is what it references, as a record column reading one reference already is: `FakeRecord("{/users}")` returns the columns of `users`. The CLI's `loneReference` and the exported `IsLonePath` it calls then go, and so does the exported `cli.RecordDrawer`, whose callers then call `NewRecordTemplate`. `--format sql` then takes its default `--table` from the library's parse of the reference.
 - `Fake` and `FakeRecord` take a template. `FakeTemplate` folds into `Fake`, `FakeRecordTemplate` into `FakeRecord`, and `IsTemplate` goes, with `grammar.IsTemplate`. The npm package follows in the same release: its `fake` takes a template, its exported `isTemplate` and that function's types go, with `testdata/is_template.json` and the section of `npm-package/README.md` that tells a path from a template.
 - `Fake` of a lone reference costs what `Fake` of its path costs today, and the allocation gate holds a case for it.
 - `List` and `--list` give each entry as the template that renders it, `{/sv_SE.person}`.
