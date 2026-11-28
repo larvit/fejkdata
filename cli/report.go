@@ -9,26 +9,79 @@ import (
 	"github.com/larvit/fejkdata"
 )
 
-func fail(stderr io.Writer, name string, err error) int {
+// Stage is the part of a run a failure comes from.
+type Stage string
+
+const (
+	// StageArguments is a flag the CLI refuses, alone or beside another.
+	StageArguments Stage = "arguments"
+	// StageTemplate is the template: none on stdin, one that does not compile, or a lone
+	// reference that draws no record.
+	StageTemplate Stage = "template"
+	// StageLoad is data that fails to load.
+	StageLoad Stage = "load"
+	// StageOutput is a render that fails once the template compiled over loaded data, such as one
+	// stdout refuses.
+	StageOutput Stage = "output"
+)
+
+// Outcome is what a run came to. The zero Outcome is a run that passed.
+type Outcome struct {
+	ExitCode int
+	Stage    Stage
+	Err      error
+	// Advice is a line that helps only at a shell, which the CLI prints after Message, or "".
+	Advice string
+	name   string
+}
+
+// Message is what the CLI prints for Err, without Advice: Err under the command's name, in place
+// of the library's own on each line. It is "" for a run that passed.
+func (o Outcome) Message() string {
+	if o.Err == nil {
+		return ""
+	}
+	msg := strings.ReplaceAll(strings.TrimPrefix(o.Err.Error(), "fejkdata: "), "\nfejkdata: ", "\n"+o.name+": ")
+	return o.name + ": " + msg
+}
+
+func (o Outcome) print(stderr io.Writer) {
+	if o.Err == nil {
+		return
+	}
+	fmt.Fprintln(stderr, o.Message())
+	if o.Advice != "" {
+		fmt.Fprintln(stderr, o.Advice)
+	}
+}
+
+const quotesAdvice = "wrap that JSON in single quotes, which keep a shell from expanding its braces"
+
+func helpAdvice(name string) string { return "try '" + name + " --help'" }
+
+// adviceLines is every line an Outcome's Advice may hold, for the command name.
+func adviceLines(name string) []string { return []string{helpAdvice(name), quotesAdvice} }
+
+func misuse(name string, stage Stage, err error) Outcome {
+	return Outcome{ExitCode: 2, Stage: stage, Err: err, Advice: helpAdvice(name), name: name}
+}
+
+// failure is the outcome of a run that render failed with err.
+func failure(name string, err error) Outcome {
 	var te inputError
 	if errors.As(err, &te) {
-		return misuse(stderr, name, te.error)
+		return misuse(name, StageTemplate, te.error)
 	}
-	report(stderr, name, err)
+	out := Outcome{ExitCode: 1, Stage: StageOutput, Err: err, name: name}
+	var lone loneReferenceError
+	switch {
+	case errors.Is(err, fejkdata.ErrLoad):
+		out.Stage = StageLoad
+	case errors.As(err, &lone):
+		out.Stage, out.Err = StageTemplate, lone.error
+	}
 	if errors.Is(err, fejkdata.ErrNoColumns) {
-		fmt.Fprintln(stderr, "wrap that JSON in single quotes, which keep a shell from expanding its braces")
+		out.Advice = quotesAdvice
 	}
-	return 1
-}
-
-func misuse(stderr io.Writer, name string, err error) int {
-	report(stderr, name, err)
-	fmt.Fprintf(stderr, "try '%s --help'\n", name)
-	return 2
-}
-
-// report writes err under the command name, in place of the library's own on each line.
-func report(stderr io.Writer, name string, err error) {
-	msg := strings.ReplaceAll(strings.TrimPrefix(err.Error(), "fejkdata: "), "\nfejkdata: ", "\n"+name+": ")
-	fmt.Fprintf(stderr, "%s: %s\n", name, msg)
+	return out
 }

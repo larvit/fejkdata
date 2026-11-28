@@ -201,6 +201,12 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer, modules ...fs
 	return run("fejkdata", modules, args, system{rand.Uint64(), time.Now()}, stdin, stdout, stderr)
 }
 
+// Execute is Run returning what the run came to in place of printing it, for a caller that
+// reports a failure its own way.
+func Execute(args []string, stdin io.Reader, stdout io.Writer, modules ...fs.FS) Outcome {
+	return execute("fejkdata", modules, args, system{rand.Uint64(), time.Now()}, stdin, stdout)
+}
+
 // commandName is the name the command runs under: the file arg0 names, less a Windows
 // .exe, or fejkdata where arg0 names none.
 func commandName(arg0 string) string {
@@ -217,21 +223,27 @@ func commandName(arg0 string) string {
 // run is Main over the given streams, run as the command name, with sys's seed and date where no
 // flag gives them. A nil stdin is a terminal, which holds no template.
 func run(name string, modules []fs.FS, args []string, sys system, stdin io.Reader, stdout, stderr io.Writer) int {
+	outcome := execute(name, modules, args, sys, stdin, stdout)
+	outcome.print(stderr)
+	return outcome.ExitCode
+}
+
+func execute(name string, modules []fs.FS, args []string, sys system, stdin io.Reader, stdout io.Writer) Outcome {
 	in, err := parseArgs(args)
 	if err != nil {
-		return misuse(stderr, name, err)
+		return misuse(name, StageArguments, err)
 	}
 	if in.help || in.version {
 		io.WriteString(stdout, about(name, in.help))
-		return 0
+		return Outcome{}
 	}
 	if err := in.check(name); err != nil {
-		return misuse(stderr, name, err)
+		return misuse(name, StageArguments, err)
 	}
 	if err := in.render(name, modules, sys, stdin, stdout); err != nil {
-		return fail(stderr, name, err)
+		return failure(name, err)
 	}
-	return 0
+	return Outcome{}
 }
 
 // render reads stdin's template, loads the data and writes the renders. Under --list it reads no

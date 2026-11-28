@@ -31,32 +31,58 @@ var flagDefs = []flagDef{
 	{"null-text", "", true, func(in *invocation, v string) error { in.nullText, in.nullSet = v, true; return nil }},
 	{"out-dir", "", true, func(in *invocation, v string) error { in.outDir, in.outDirSet = v, true; return nil }},
 	{"repeat", "n", true, func(in *invocation, v string) error {
-		n, err := strconv.Atoi(v)
-		if err != nil || n < 0 || n > fejkdata.MaxRepeat {
-			return fmt.Errorf("--repeat needs an integer in 0..%d, got %q", fejkdata.MaxRepeat, v)
-		}
-		in.repeat, in.repeatSet = n, true
-		return nil
+		n, err := ParseRepeat(v)
+		in.repeat, in.repeatSet = n, err == nil
+		return named("--repeat", err)
 	}},
 	{"seed", "s", true, func(in *invocation, v string) error {
-		n, err := strconv.ParseUint(v, 10, 64)
-		if err != nil {
-			return fmt.Errorf("--seed needs an unsigned integer, got %q", v)
-		}
-		in.seed, in.seeded = n, true
-		return nil
+		n, err := ParseSeed(v)
+		in.seed, in.seeded = n, err == nil
+		return named("--seed", err)
 	}},
 	{"separator", "", true, func(in *invocation, v string) error { in.separator, in.separatorSet = v, true; return nil }},
 	{"table", "", true, func(in *invocation, v string) error { in.table, in.tableSet = v, true; return nil }},
-	{"today", "", true, func(in *invocation, v string) error {
-		day, err := time.Parse(time.DateOnly, v)
-		if err != nil || day.Year() < 1000 {
-			return fmt.Errorf("--today needs a date as YYYY-MM-DD, from year 1000 on, got %q", v)
-		}
-		in.today = day
-		return nil
+	{"today", "", true, func(in *invocation, v string) (err error) {
+		in.today, err = ParseToday(v)
+		return named("--today", err)
 	}},
 	{"version", "", false, func(in *invocation, _ string) error { in.version = true; return nil }},
+}
+
+// named puts the name of what was parsed before a parser's error.
+func named(name string, err error) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("%s %w", name, err)
+}
+
+// ParseSeed reads a seed as --seed does. Its error opens with what a seed needs, for the caller
+// to put the name of its flag or option before, and so do ParseToday's and ParseRepeat's.
+func ParseSeed(text string) (uint64, error) {
+	seed, err := strconv.ParseUint(text, 10, 64)
+	if err != nil {
+		return 0, fmt.Errorf("needs an unsigned integer, got %q", text)
+	}
+	return seed, nil
+}
+
+// ParseToday reads a day as --today does.
+func ParseToday(text string) (time.Time, error) {
+	day, err := time.Parse(time.DateOnly, text)
+	if err != nil || day.Year() < 1000 {
+		return time.Time{}, fmt.Errorf("needs a date as YYYY-MM-DD, from year 1000 on, got %q", text)
+	}
+	return day, nil
+}
+
+// ParseRepeat reads a count of renders as --repeat does.
+func ParseRepeat(text string) (int, error) {
+	n, err := strconv.Atoi(text)
+	if err != nil || n < 0 || n > fejkdata.MaxRepeat {
+		return 0, fmt.Errorf("needs an integer in 0..%d, got %q", fejkdata.MaxRepeat, text)
+	}
+	return n, nil
 }
 
 func flagByLong(name string) *flagDef {
