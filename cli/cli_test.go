@@ -123,16 +123,16 @@ func TestRunLoadsTheModulesItIsGiven(t *testing.T) {
 	}
 }
 
-func TestRunRendersItsStdinOverTheStreamsItIsGiven(t *testing.T) {
+func TestExecuteRendersItsStdinOverTheStreamsItIsGiven(t *testing.T) {
 	module := fstest.MapFS{"pet.json": {Data: []byte(`{"format":"{name}","name":["Fido"]}`)}}
-	var out, errb bytes.Buffer
-	if code := Run([]string{"--repeat", "2"}, strings.NewReader("{/pet}"), &out, &errb, module); code != 0 || out.String() != "FidoFido" || errb.Len() != 0 {
-		t.Errorf("Run --repeat 2 over a module holding pet = %d, %q, %q, want FidoFido", code, out.String(), errb.String())
+	var out bytes.Buffer
+	if run := Execute([]string{"--repeat", "2"}, strings.NewReader("{/pet}"), &out, module); run.ExitCode != 0 || out.String() != "FidoFido" || run.Message() != "" {
+		t.Errorf("Execute --repeat 2 over a module holding pet = %d, %q, %q, want FidoFido", run.ExitCode, out.String(), run.Message())
 	}
 	out.Reset()
-	code := Run(nil, strings.NewReader("{/cat}"), &out, &errb, module)
-	if code != 2 || out.Len() != 0 || !strings.HasPrefix(errb.String(), "fejkdata: ") || !strings.Contains(errb.String(), "cat") {
-		t.Errorf("Run on a path nothing provides = %d, %q, %q, want exit 2 and an error naming cat as fejkdata's", code, out.String(), errb.String())
+	run := Execute(nil, strings.NewReader("{/cat}"), &out, module)
+	if run.ExitCode != 2 || out.Len() != 0 || !strings.HasPrefix(run.Message(), "fejkdata: ") || !strings.Contains(run.Message(), "cat") {
+		t.Errorf("Execute on a path nothing provides = %d, %q, %q, want exit 2 and an error naming cat as fejkdata's", run.ExitCode, out.String(), run.Message())
 	}
 }
 
