@@ -2595,12 +2595,17 @@ Valid while each call draws from its seed alone, with no state between calls, no
 
 2026-11-28, the agent shipping item 613. Code health, and the decision "The CLI reads only the library's public API".
 
-`NewRecordWriter(w, format)` holds what a format writes around its records: the `[` and `]` of JSON, an `INSERT` per 1000 rows, the `\.` that ends a COPY block, and what no record prints. The format is a value, `CSV`, `TSV`, `JSON`, `NDJSON`, `SQL` or `PGCopy`, and an option is a field of it, such as `CSV{NullText: "NULL"}` or `SQL{Table: "users"}`. So a new option adds a field, never a method, and a minor only adds. `Record` keeps its line methods until a major and gains no further one. `Record.CSVLineNull` shipped in no release and is removed.
+`NewRecordWriter(w, format)` holds what a format writes around its records: the `[` and `]` of JSON, an `INSERT` per 1000 rows, the `\.` that ends a COPY block, and the output of a run with no record. The format is a value, `CSV`, `JSON`, `NDJSON`, `PGCopy`, `SQL` or `TSV`, and an option is a field of it, such as `CSV{NullText: "NULL"}` or `SQL{Table: "users"}`. So a new option adds a field, never a method. That keeps it a minor, which only adds. `Record` keeps its line methods until a major, and no new one is added to it. `Record.CSVLineNull` was never in a release and is removed.
 
-`WriteHeader(r)` writes a CSV or TSV header without a row, since the column names come from a record. Under any other format it does nothing: an `INSERT` or a `COPY` statement with no row is not valid output.
+`WriteHeader(r)` writes a CSV or TSV header without a row, for a file with no record. It takes a record because the column names come from one. Under any other format it doesn't write anything: an `INSERT` or a `COPY` statement with no row is not valid output. `Close` ends the output once, and a `Write` after it fails.
 
-A panel of three readers seated as a Go test author picked every spelling, all three alike: the format as a bare struct over a `Format` suffix or a constructor per format, `NullText` over `Null`, which read as a switch, `Close` over `Flush`, `End` and `Finish`, after `gzip.Writer`, and `WriteHeader` over `Header` and `Columns`.
+A panel of three readers seated as a Go test author picked every spelling, all three alike:
 
-Rejected: a `Record` method that takes both CSV options. Every option after it changes or adds a method.
+- the format as a bare struct, over a `Format` suffix and over a constructor per format;
+- `NullText` over `Null`, which read as a switch;
+- `Close` over `Flush`, `End` and `Finish`, as `gzip.Writer` ends its stream;
+- `WriteHeader` over `Header` and `Columns`.
+
+Rejected: a `Record` method that takes every CSV option. Each new option changes or adds a method.
 
 Valid while every format's framing can be told from the count of records written so far.
