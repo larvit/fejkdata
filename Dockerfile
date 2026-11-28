@@ -62,6 +62,7 @@ RUN --mount=type=cache,target=/cache \
 FROM python:3.15.2-slim AS python-package
 COPY README.md /README.md
 COPY python-package/ /python-package/
+COPY testdata/shell_advice.json /testdata/shell_advice.json
 COPY --from=cli /fejkdata /python-package/fejkdata/bin/fejkdata
 RUN cd /python-package && python3 -m unittest discover -p '*_test.py' && touch /tested
 

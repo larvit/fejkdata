@@ -1,0 +1,4 @@
+[
+	"try 'fejkdata --help'",
+	"wrap that JSON in single quotes, which keep a shell from expanding its braces"
+]

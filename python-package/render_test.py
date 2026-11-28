@@ -1,6 +1,7 @@
 import contextlib
 import datetime
 import io
+import json
 import pathlib
 import re
 import tempfile
@@ -72,6 +73,16 @@ class Render(unittest.TestCase):
 		with self.assertRaises(fejkdata.FejkdataError) as raised:
 			fejkdata.render("x", seed=1, today=DAY, null_text="NULL")
 		self.assertEqual(raised.exception.returncode, 2)
+
+	def test_an_error_ends_without_the_advice_that_helps_only_at_a_shell(self) -> None:
+		with self.assertRaises(fejkdata.FejkdataError) as raised:
+			fejkdata.render("{/sv_SE.time}", seed=1, today=DAY, format="csv")
+		self.assertNotIn("single quotes", str(raised.exception))
+		self.assertEqual(raised.exception.returncode, 1)
+
+	def test_the_shell_advice_it_cuts_is_what_the_cli_lists(self) -> None:
+		listed = json.loads((pathlib.Path(__file__).parent.parent / "testdata/shell_advice.json").read_text(encoding="utf-8"))
+		self.assertEqual(list(fejkdata._SHELL_ADVICE), listed)
 
 	def test_data_path_adds_the_categories_of_a_folder(self) -> None:
 		with tempfile.TemporaryDirectory() as folder:
