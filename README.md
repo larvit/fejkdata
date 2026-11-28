@@ -2162,7 +2162,7 @@ record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their ent
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /run.<template>; Emit names one, ErrRun marks a refusal
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName
-cli/            the fejkdata command, as the library call Main
+cli/            the fejkdata command, as the library call Main, or Execute over given streams, with its flag parsers and record drawer
 cmd/fejkdata/   the fejkdata binary: Main over every shipped module
 internal/avoid/ the draw of a value of fixed runs of characters that holds none of a set of strings, planned over their Aho–Corasick automaton
 internal/builtinfunc/ the {name()} functions: their checks and draws, checksums, date and time layouts, date offsets, transforms, reword's arguments and calc arithmetic, and, for each sample a where clause filters, the characters it draws and its default
