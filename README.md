@@ -246,7 +246,7 @@ Klara,Lassfolk
 
 `fejkdata.paths()` returns every path the data offers, as `--list` prints them. The package carries
 the CLI and all the shipped data, and doesn't depend on any other package.
-[Its own README](python-package/README.md) lists the arguments and the error a refused template raises.
+[Its own README](python-package/README.md) lists the arguments and the error a refused call raises.
 
 ### JavaScript and TypeScript tests
 
