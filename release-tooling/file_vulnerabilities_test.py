@@ -125,6 +125,11 @@ class FileItems(unittest.TestCase):
 		planned, _ = file(TODO, *STDLIB)
 		self.assertEqual(file(planned, *STDLIB), (planned, []))
 
+	def test_a_vulnerability_whose_id_opens_a_planned_one_is_still_filed(self) -> None:
+		planned, _ = file(TODO, ("GO-2026-00011", "golang.org/x/text", "v0.20.0", "v0.21.0"))
+		_, filed = file(planned, ("GO-2026-0001", "stdlib", "v1.27.1", "v1.27.2"))
+		self.assertEqual(filed, [8])
+
 	def test_a_module_newly_vulnerable_is_filed_beside_one_already_planned(self) -> None:
 		planned, _ = file(TODO, *STDLIB)
 		todo, filed = file(planned, *STDLIB, *TEXT)

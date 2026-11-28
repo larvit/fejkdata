@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"fmt"
 	"encoding/csv"
 	"os"
 	"path/filepath"
@@ -269,10 +270,11 @@ func TestParseEmitTakesACountUpToTheRepeatCap(t *testing.T) {
 
 func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
 	for _, count := range []string{"x", "-1", "1048577", "1.5"} {
-		_, repeatErr := ParseRepeat(count)
-		_, err := parseEmit("a.b=" + count)
-		if want := "--emit a.b " + repeatErr.Error(); err == nil || err.Error() != want {
-			t.Errorf("parseEmit(a.b=%s) = %v, want %q", count, err, want)
-		}
+		t.Run(count, func(t *testing.T) {
+			_, err := parseEmit("a.b=" + count)
+			if want := fmt.Sprintf("--emit a.b needs an integer in 0..1048576, got %q", count); err == nil || err.Error() != want {
+				t.Errorf("parseEmit(a.b=%s) = %v, want %q", count, err, want)
+			}
+		})
 	}
 }
