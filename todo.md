@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 613`
+`Next ID = 614`
 
 ## Renamed
 
@@ -16,6 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 613 | 0.9.0 |  |  | **Write records through one library writer that takes each format's options as a value, and replace `Record.CSVLineNull` with it before it ships.** | 3 | 2 | 2 | 5 | 6 | 8.6 by 3, code health by 4 | 3.8 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
@@ -27,7 +28,6 @@
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 2.6 |
 | 255 | 0.10.0 |  |  | **Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 1, 3 by 3, 2 by 2 | 2.5 |
 | 117 | 0.10.0 |  |  | **List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 4 | 2.5 |
-| 604 | 0.10.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 3 | 1 by 3, 5 by 3 | 2.5 |
 | 596 | 0.10.0 |  | owner | **Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 4 | 2.4 |
 | 168 | 0.10.0 |  | principle | **Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
 | 457 | 0.10.0 |  |  | **Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
@@ -97,6 +97,7 @@
 | 161 | 0.10.0 |  |  | **Let a field whose name starts or ends with whitespace be bound to a name, or refuse such an identifier, so `{ x as p}` means one thing.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 1 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 29 | 0.10.0 |  |  | **Let a path go from a selected row into the template beside its family: `geo.US.locality[1714000].address`.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 3 | 1.0 |
+| 604 | 0.10.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 5 | 1 by 3, 5 by 3 | 1.0 |
 | 544 | 0.10.0 |  |  | **Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.** | 3 | 3 | 2 | 6 | 3 | 12 by 3 | 1.0 |
 | 36 | 0.10.0 |  |  | **Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.** | 3 | 1 | 2 | 4 | 6 | 1 by 3, 5 by 7 | 0.9 |
 | 495 | 0.10.0 |  |  | **Weigh `geo.DE`'s places and Länder by population, not by the postal codes they hold.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 3.2 by 3 | 0.8 |
@@ -236,6 +237,14 @@
 
 ## Details
 
+### 613. Write records through one library writer that takes each format's options as a value, and replace `Record.CSVLineNull` with it before it ships.
+
+Filed by the release review of 0.9.0, from its architecture pass. Today `Record` exports a method per fragment of a format: `CSVHeader`, `CSVLine`, `TSVHeader`, `TSVLine`, `PGCopyHeader`, `PGCopyLine`, `SQLInsert`, `SQLInsertHeader`, `SQLValues` and `JSON`. 0.9.0 added `CSVLineNull(text)` for `--null-text`, so one option became one more method. The rest of each format stays private in `cli/records.go`: the `[` and `]` of JSON, the 1000-row `INSERT` batch, the `\.` that ends a COPY block, and what a count of 0 prints. So a program that calls `FakeRun` gets records and no way to write them as the CLI does, which the decision "The CLI reads only the library's public API" promises it.
+
+Chosen: each format's options are a value, such as `fejkdata.CSV{Null: "NULL"}`, and one writer holds the framing, such as `fejkdata.NewRecordWriter(w, format)` with `Write(*Record)` and `Close()`. A new option is then a field, where item 595's formula-safe cells would otherwise need another method. `cli/records.go` shrinks to a lookup from flags to options, and `cli/emit.go` writes each template through the same writer. `CSVLineNull` has shipped in no release, so this item removes it, and it goes into 0.9.0 for that reason. The other line methods stay until a major, and `Record` gains no further one. The chunk benches the spellings with a panel seated as a Go test author, as a new public spelling asks.
+
+Rejected: a method that takes both CSV options. Every option after it changes or adds a method, and a minor only adds.
+
 ### 603. Add a mutation tool for JavaScript.
 
 The `mutate` service runs Gremlins, and Gremlins mutates Go only. So no tool mutates `npm-package/index.js`, the package's code. Its tests are `npm-package/render.test.js` and `npm-package/load.deno.js`.
@@ -305,6 +314,8 @@ The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #
 
 Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
 
+The release review of 0.9.0 added three places no item covered, each with the fix its architecture pass named. `load.CompileTemplates` at `internal/engine/load/resolve.go:77` runs five stages whose order only runtime panics enforce: give each stage's result its own type that the next stage takes, so the compiler holds the order. `position` at `internal/engine/load/node.go:57` never states in one place where a datatype or a null is allowed: write one table of what each `place` allows, which `position`'s methods read. `proven.Facts` at `internal/proven/proven.go:19` claims the most in its zero value, so a forgotten field proves too much: invert its fields so the zero value claims nothing. The same pass named fixes for three places listed above: one function over a table of cases that says when a path draws a row, in place of the five helpers around `routeThrough`; `cutWord`'s token rules stated as a small grammar in its doc comment, with a test for each; and one of `tree.Table` and `rows.Table` renamed, so the alias at `tree/table.go:31` goes.
+
 Touches:
 
 - `internal/engine/tree/pick.go`
@@ -334,14 +345,6 @@ A table and its template, from each network's rules, which are facts.
 ### 117. List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.
 
 Today the refusal names only the missing field, so a data author fixing a typo opens the category to find the spelling. Item 92 covers the hyphenated `calc` operand only.
-
-### 604. Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.
-
-Filed from item 393's stability review. Today a run hands a parent's rows to its children as a TSV. So a child reads a null as an empty text, and a tab or line break as a space. A typed copy of a nullable parent column, such as an integer `{c.manager_id}`, fails at load where the parent drew a null. A child's copy of a multi-line value such as `sv_SE.address` differs from the parent's. A parent with one column that draws an empty or null value has no row a TSV can hold, so the run refuses it and asks for a second column. This item lifts each of these limits.
-
-Chosen: carry the values whole, so a null stays a null and text keeps its tabs and line breaks. A nullable foreign key is common in the schemas bulk fixture authors load. Rejected: refusing, before the first row, a parent column that may draw a null where a child reads it. That would take linked templates away from those schemas.
-
-Carrying the values whole means a run hands its rows over without a TSV. The chunk that ships this picks how: a table that holds a null, or a second kind of row source beside the table. Either way it revises the decision "A table is a record of string columns", to say what a run's rows are. It also drops the limits this item lifts from the decision on linked templates and from the README's Values bullet.
 
 ### 596. Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.
 
@@ -628,6 +631,16 @@ Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_
 ### 29. Let a path go from a selected row into the template beside its family: `geo.US.locality[1714000].address`.
 
 Require the path step to reach a sibling category.
+
+### 604. Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.
+
+Filed from item 393's stability review. Today a run hands a parent's rows to its children as a TSV. So a child reads a null as an empty text, and a tab or line break as a space. A typed copy of a nullable parent column, such as an integer `{c.manager_id}`, fails at load where the parent drew a null. A child's copy of a multi-line value such as `sv_SE.address` differs from the parent's. A parent with one column that draws an empty or null value has no row a TSV can hold, so the run refuses it and asks for a second column. This item lifts each of these limits.
+
+Chosen: carry the values whole, so a null stays a null and text keeps its tabs and line breaks. A nullable foreign key is common in the schemas bulk fixture authors load. Rejected: refusing, before the first row, a parent column that may draw a null where a child reads it. That would take linked templates away from those schemas.
+
+Carrying the values whole means a run hands its rows over without a TSV. The chunk that ships this picks how: a table that holds a null, or a second kind of row source beside the table. Either way it revises the decision "A table is a record of string columns", to say what a run's rows are. It also drops the limits this item lifts from the decision on linked templates and from the README's Values bullet.
+
+The release review of 0.9.0 found that the run planner works by inventing data files, and asked that this item move it. Today `run.go` in the public package plans a run: `planRun` and `readNeeds` find which templates read which, `runPlan.generator` writes each parent's rows as a made-up TSV and JSON file and stubs the categories, and each template loads the data twice. The chunk that ships this item moves the planner to a package of its own, `internal/engine/run`, where what a template needs is a value with two named fields, the templates it reads and the references it leaves unnamed, in place of one map with two kinds of key. It mounts a parent's rows as a source at `/run.<template>`, so no file is invented and the data loads once per run. It keeps the reseeding of each template, the seed XOR the FNV-64a hash of the template's name, as one named function whose comment calls it contract, since seeded output depends on it. `FakeRun` is then a short forwarder. This clears the comprehension seats' places `run.go:54`, `:83`, `:149` and `:325`.
 
 ### 544. Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.
 
