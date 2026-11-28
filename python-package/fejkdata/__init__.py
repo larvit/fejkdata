@@ -6,7 +6,7 @@ import pathlib
 import subprocess
 from collections.abc import Iterable
 
-__all__ = ["FejkdataError", "render"]
+__all__ = ["FejkdataError", "paths", "render"]
 
 # The last line of some CLI errors, which helps only at a shell: cli/report.go's advice lines,
 # which testdata/shell_advice.json pins for both.
@@ -14,6 +14,7 @@ _SHELL_ADVICE = (
 	"try 'fejkdata --help'",
 	"wrap that JSON in single quotes, which keep a shell from expanding its braces",
 )
+_Folders = str | os.PathLike[str] | Iterable[str | os.PathLike[str]] | None
 _BINARY = pathlib.Path(__file__).parent / "bin" / ("fejkdata.exe" if os.name == "nt" else "fejkdata")
 
 
@@ -33,7 +34,7 @@ def render(
 	repeat: int = 1,
 	format: str = "text",
 	table: str | None = None,
-	data_path: str | os.PathLike[str] | Iterable[str | os.PathLike[str]] | None = None,
+	data_path: _Folders = None,
 	no_shipped_data: bool = False,
 	separator: str | None = None,
 	null_text: str | None = None,
@@ -45,15 +46,37 @@ def render(
 	on a clash. A render the CLI refuses raises FejkdataError.
 	"""
 	day = today if isinstance(today, str) else today.strftime("%Y-%m-%d")
+	flags = _data_flags(data_path, no_shipped_data)
+	for flag, value in (("table", table), ("separator", separator), ("null-text", null_text)):
+		if value is not None:
+			flags.append(f"--{flag}={value}")
+	return _run(["--seed", str(seed), "--today", day, "--repeat", str(repeat), "--format", format, *flags], template)
+
+
+def paths(
+	*,
+	data_path: _Folders = None,
+	no_shipped_data: bool = False,
+) -> list[str]:
+	"""Lists every path the data offers, in the order `fejkdata --list` prints them.
+
+	data_path and no_shipped_data mean what they do for render. A path has no leading slash, which a reference in a template
+	adds: "sv_SE.person" is written {/sv_SE.person}. A folder the CLI refuses raises FejkdataError.
+	"""
+	return _run(["--list", *_data_flags(data_path, no_shipped_data)], "").splitlines()
+
+
+def _data_flags(data_path: _Folders, no_shipped_data: bool) -> list[str]:
 	folders = [data_path] if isinstance(data_path, (str, os.PathLike)) else data_path or ()
 	flags = [f"--data-path={os.fspath(folder)}" for folder in folders]
 	if no_shipped_data:
 		flags.append("--no-shipped-data")
-	for flag, value in (("table", table), ("separator", separator), ("null-text", null_text)):
-		if value is not None:
-			flags.append(f"--{flag}={value}")
+	return flags
+
+
+def _run(arguments: list[str], template: str) -> str:
 	done = subprocess.run(
-		[_BINARY, "--seed", str(seed), "--today", day, "--repeat", str(repeat), "--format", format, *flags],
+		[_BINARY, *arguments],
 		input=template.encode(),
 		capture_output=True,
 		check=False,
