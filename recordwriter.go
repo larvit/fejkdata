@@ -2,11 +2,12 @@ package fejkdata
 
 import (
 	"bufio"
+	"errors"
 	"io"
 )
 
-// RecordFormat is a format a RecordWriter writes, with its options: CSV, TSV, JSON, NDJSON, SQL
-// or PGCopy.
+// RecordFormat is a format a RecordWriter writes, with its options: CSV, JSON, NDJSON, PGCopy,
+// SQL or TSV.
 type RecordFormat interface {
 	framing() recordFraming
 }
@@ -14,7 +15,8 @@ type RecordFormat interface {
 // CSV writes a header line, then a line per record, as Record.CSVLine does. With a NullText, a
 // null column is written as that text, and any other value equal to it quoted, so a reader keeps
 // it as a value: MySQL's LOAD DATA reads an unquoted NULL as null. A NullText that encoding/csv
-// would quote is written quoted too.
+// would quote, such as one holding a comma, is written quoted too, and a reader then takes it for
+// a value, not a null. So give one that holds no comma, quote, line break or leading space.
 type CSV struct {
 	NullText string
 }
@@ -45,7 +47,7 @@ type PGCopy struct {
 // recordFraming is what a format writes around its records' lines.
 type recordFraming struct {
 	header      func(*Record) string // before the first line, and before each statement's first
-	headerAlone bool                 // whether the header holds without a record after it
+	headerAlone bool                 // whether WriteHeader may write the header with no record after it
 	line        func(*Record) string
 	separator   string // between two lines
 	statement   int    // lines per statement, 0 where the output is one
@@ -115,7 +117,10 @@ type RecordWriter struct {
 	framing recordFraming
 	lines   int
 	headed  bool
+	closed  bool
 }
+
+var errWriterClosed = errors.New("fejkdata: the RecordWriter is closed")
 
 // NewRecordWriter returns a writer of format to w. It buffers, so nothing is sure to reach w
 // before Close.
@@ -124,7 +129,11 @@ func NewRecordWriter(w io.Writer, format RecordFormat) *RecordWriter {
 }
 
 // Write writes r as the next record, after the format's header where r is the first.
+// After Close it fails.
 func (w *RecordWriter) Write(r *Record) error {
+	if w.closed {
+		return errWriterClosed
+	}
 	w.out.WriteString(w.before(r))
 	w.lines++
 	_, err := w.out.WriteString(w.framing.line(r))
@@ -153,9 +162,12 @@ func (w *RecordWriter) firstHeader(r *Record) string {
 
 // WriteHeader writes the header of CSV or TSV from r's columns without writing r, for a file
 // that holds no record. Write writes the header itself, so WriteHeader is needed only then; a
-// header is never written twice. It does nothing under any other format, whose header means
-// nothing without a record.
+// header is never written twice. Under any other format it doesn't write anything: an INSERT or
+// a COPY statement with no row after it is not valid output. After Close it fails.
 func (w *RecordWriter) WriteHeader(r *Record) error {
+	if w.closed {
+		return errWriterClosed
+	}
 	if !w.framing.headerAlone || w.lines > 0 {
 		return nil
 	}
@@ -164,14 +176,23 @@ func (w *RecordWriter) WriteHeader(r *Record) error {
 }
 
 // Close ends the output, such as with the ] of JSON, and writes what is buffered. It doesn't
-// close the io.Writer. Where no record was written it writes [] for JSON, and nothing more
-// under any other format.
+// close the io.Writer. Where no record was written, JSON's output is [], and every other format
+// has only the header WriteHeader wrote, if any. A second Close doesn't write anything.
 func (w *RecordWriter) Close() error {
+	if w.closed {
+		return nil
+	}
+	w.closed = true
+	w.out.WriteString(w.ending())
+	return w.out.Flush()
+}
+
+func (w *RecordWriter) ending() string {
 	switch {
 	case w.lines > 0:
-		w.out.WriteString(w.framing.end)
+		return w.framing.end
 	case !w.headed:
-		w.out.WriteString(w.framing.empty)
+		return w.framing.empty
 	}
-	return w.out.Flush()
+	return ""
 }
