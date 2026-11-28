@@ -2,6 +2,7 @@ package engine
 
 import (
 	"github.com/larvit/fejkdata/internal/datafiles"
+	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
@@ -22,21 +23,22 @@ func References(sources []datafiles.Source) (compiled []CategoryReads, unloaded 
 		return nil, nil, loadError{err}
 	}
 	for _, s := range categorySites(root) {
-		compiled = append(compiled, CategoryReads{Path: s.path, Reads: spelledReads(s)})
+		compiled = append(compiled, CategoryReads{Path: s.path, Reads: spelledReads(s.dir, siteNodes([]categorySite{s}))})
 	}
 	return compiled, unloadedPaths(nil, root), nil
 }
 
-// spelledReads is the path of each reference the templates of s spell, save one that no path can be read from.
-func spelledReads(s categorySite) [][]string {
+// spelledReads is the path of each reference the templates of nodes spell, each read from the
+// folder dir, save one that no path can be read from, which resolveRefs reports.
+func spelledReads(dir []string, nodes fence.NodeSet) [][]string {
 	var reads [][]string
-	_ = load.EachNode(s.n, s.path, func(_ string, n tree.Node) error {
+	_ = nodes(func(_ string, n tree.Node) error {
 		t, isTemplate := n.(*tree.Template)
 		if !isTemplate {
 			return nil
 		}
 		for _, spelling := range load.RefSpellings(t.Tokens()) {
-			if segs, err := load.RefSegments(spelling, s.dir); err == nil {
+			if segs, err := load.RefSegments(spelling, dir); err == nil {
 				reads = append(reads, segs)
 			}
 		}

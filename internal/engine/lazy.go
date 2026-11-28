@@ -11,7 +11,6 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
-	"github.com/larvit/fejkdata/internal/grammar"
 )
 
 // placeIndex sets every category the index names as unloaded in root, in place of what
@@ -43,45 +42,15 @@ func categoryOn(root *tree.Folder, segs []string) (categoryAt, bool) {
 	return c, c.unloaded() || g.Children()[c.name] != nil
 }
 
-// callerPath strips the / a caller's path may start with, splits the path, and loads the
-// unloaded category it names or passes. The caller walks it next, and a walk loads nothing.
-func callerPath(root *tree.Folder, path string) (string, []string, error) {
-	path, err := grammar.CallerPath(path)
-	if err != nil {
-		return "", nil, err
-	}
-	segs, err := grammar.SplitPath(path)
-	if err != nil {
-		return "", nil, err
-	}
-	if c, ok := categoryOn(root, segs); ok && c.unloaded() {
-		if err := loadReached(root, nil, tree.NewLoadFinds(), []categoryAt{c}); err != nil {
-			return "", nil, loadError{err}
-		}
-	}
-	return path, segs, nil
-}
-
 // referenced is every category, loaded or not, that the templates of nodes reference, each
 // reference read from the folder dir.
 func referenced(root *tree.Folder, dir []string, nodes fence.NodeSet) []categoryAt {
 	var out []categoryAt
-	_ = nodes(func(_ string, n tree.Node) error {
-		t, isTemplate := n.(*tree.Template)
-		if !isTemplate {
-			return nil
+	for _, segs := range spelledReads(dir, nodes) {
+		if c, ok := categoryOn(root, segs); ok {
+			out = append(out, c)
 		}
-		for _, spelling := range load.RefSpellings(t.Tokens()) {
-			segs, err := load.RefSegments(spelling, dir)
-			if err != nil {
-				continue // resolveRefs reports it
-			}
-			if c, ok := categoryOn(root, segs); ok {
-				out = append(out, c)
-			}
-		}
-		return nil
-	})
+	}
 	return out
 }
 

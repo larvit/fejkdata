@@ -97,6 +97,14 @@ var errNoData = errors.New(`fejkdata: no data: add fejkdata.WithDataFS(data.Modu
 // of an indexed source.
 var ErrLoad = engine.ErrLoad
 
+func configOf(opts []Option) (config, error) {
+	var c config
+	for _, opt := range opts {
+		opt(&c)
+	}
+	return c, c.misuse()
+}
+
 // New builds a generator from the options' sources, merged in order with the last
 // winning a name clash; it fails where no [WithSeed] gives the seed, no [WithToday] the
 // date, or no [WithDataFS] or [WithDataPath] names the data to load. Each JSON file
@@ -108,11 +116,8 @@ var ErrLoad = engine.ErrLoad
 // module's does, loads each category on the first call reaching it. Data failing to
 // load, in New or on that first call, gives an error matching [ErrLoad].
 func New(opts ...Option) (*Generator, error) {
-	var c config
-	for _, opt := range opts {
-		opt(&c)
-	}
-	if err := c.misuse(); err != nil {
+	c, err := configOf(opts)
+	if err != nil {
 		return nil, err
 	}
 	root, err := engine.Load(c.sources)

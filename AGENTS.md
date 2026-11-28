@@ -183,6 +183,7 @@ In [docs/decisions.md](docs/decisions.md):
 - The npm package goes to npmjs.com from the `npm` job of `packages.yml` through trusted publishing, with `test.yml` as its publisher
 - The npm package's API is `load({ data, files })` and the stateless `render`, `fake`, `records` and `paths`, with `isTemplate`, a `kind` on `FejkdataError`, ES modules only, and types that complete a shipped path
 - One `RecordWriter` frames every record format, and a format's options are fields of its value
+- The root package's tests stay beside its library files, and the README's Layout names those files first
 
 # Scoring run
 

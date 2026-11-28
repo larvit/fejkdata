@@ -49,7 +49,7 @@ func (in invocation) checkEmitFormat() error {
 	f, records := recordFormats[in.format]
 	switch {
 	case !records:
-		return errors.New("--emit writes records, so it needs --format json, ndjson, csv, tsv, pgcopy or sql")
+		return fmt.Errorf("--emit writes records, so it needs --format %s", listNames(recordFormatNames()))
 	case in.outDirSet && in.outDir == "":
 		return errors.New("--out-dir names a folder, so it cannot be empty")
 	case len(in.emits) > 1 && f.target == "" && !in.outDirSet:

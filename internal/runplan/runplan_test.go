@@ -1,0 +1,82 @@
+package runplan
+
+import (
+	"reflect"
+	"strings"
+	"testing"
+)
+
+var shop = []Category{
+	{Path: "customers"},
+	{Path: "orders", Reads: [][]string{{"run", "customers", "id"}}},
+	{Path: "lines", Reads: [][]string{{"orders", "total"}}},
+	{Path: "audits", Reads: [][]string{{"run", "ledger"}}},
+}
+
+func TestNewWritesAParentBeforeItsFirstChild(t *testing.T) {
+	p, err := New([]Emit{{"orders", 4}, {"customers", 2}}, shop, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []Emit{{"customers", 2}, {"orders", 4}}; !reflect.DeepEqual(p.Emits, want) {
+		t.Errorf("Emits = %v, want %v", p.Emits, want)
+	}
+	if !p.IsRead("customers") || p.IsRead("orders") {
+		t.Errorf("IsRead(customers) = %v and IsRead(orders) = %v, want true and false", p.IsRead("customers"), p.IsRead("orders"))
+	}
+}
+
+func TestNewRefusesARun(t *testing.T) {
+	for _, tc := range []struct {
+		emits []Emit
+		want  string
+	}{
+		{nil, "the run names no template"},
+		{[]Emit{{"orders", 1}}, "orders reads /run.customers.id, and the run doesn't name the template those rows belong to"},
+		{[]Emit{{"lines", 1}}, "orders reads /run.customers.id, and the run doesn't name the template those rows belong to"},
+		{[]Emit{{"customers", 0}, {"orders", 1}}, "orders reads the rows of customers, whose count is 0"},
+	} {
+		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("New(%v) = %v, want an error holding %q", tc.emits, err, tc.want)
+		}
+	}
+}
+
+func TestFilesHoldTheRowsATemplateReadsAndStubWhatReadsOthers(t *testing.T) {
+	p, err := New([]Emit{{"customers", 2}, {"orders", 4}}, shop, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tables := map[string]string{"customers": "id\tname\n1\tAda\n"}
+	want := map[string]string{
+		"run/customers.json": `{"format":"{id}","rows":"customers.tsv"}`,
+		"run/customers.tsv":  tables["customers"],
+		"audits.json":        `{"format":""}`,
+	}
+	if got := p.Files("orders", tables); !reflect.DeepEqual(got, want) {
+		t.Errorf("Files(orders) = %v, want %v", got, want)
+	}
+	want = map[string]string{"orders.json": `{"format":""}`, "lines.json": `{"format":""}`, "audits.json": `{"format":""}`}
+	if got := p.Files("customers", tables); !reflect.DeepEqual(got, want) {
+		t.Errorf("Files(customers) = %v, want %v", got, want)
+	}
+}
+
+func TestFilesPanicOnRowsWithNoHeaderLine(t *testing.T) {
+	p, err := New([]Emit{{"customers", 2}, {"orders", 4}}, shop, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if recover() == nil {
+			t.Error("Files read rows with no header line, and did not panic")
+		}
+	}()
+	p.Files("orders", map[string]string{})
+}
+
+func TestSeedMixesInTheTemplateName(t *testing.T) {
+	if Seed(1, "customers") == Seed(1, "orders") || Seed(1, "customers") == Seed(2, "customers") {
+		t.Error("Seed gives two templates, or two seeds, one seed")
+	}
+}

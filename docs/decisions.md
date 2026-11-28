@@ -2609,3 +2609,13 @@ A panel of three readers seated as a Go test author picked every spelling, all t
 Rejected: a `Record` method that takes every CSV option. Each new option changes or adds a method.
 
 Valid while every format's framing can be told from the count of records written so far.
+
+## The root package's tests stay beside its library files, and the README's Layout names those files first
+
+2026-11-29, by the release review of 0.9.0. Applies the technical principle "Make the entry point the first thing a newcomer finds", which puts the entry point where its ecosystem puts it.
+
+The module root is the package a Go program imports, so Go puts its library files there. A test that reads an unexported name compiles only in the package's own folder, and 21 of the root's 50 test files read one, mostly the generator's `root` or `drawState`. Moving the other 29 would split one concern's tests over two folders: the tests of `cpr`, `nir`, `hetu` and `steuerid` would stay, and those of the other ids would move. So all of them stay, and the README's Layout lists the nine library files first, each with what it holds.
+
+Rejected: a folder of external test packages by topic. A reader would look for an id's tests in two places.
+
+Valid while the root holds one package, and its library files are few enough for Layout to list each.

@@ -9,15 +9,46 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/render"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/grammar"
 )
 
 // MaxRepeat caps a repeat, and caps the renders nested repeats multiply to along any one path.
 const MaxRepeat = load.MaxRepeat
 
+// parseCallerPath strips the / a caller's path may start with and splits the path.
+func parseCallerPath(path string) (string, []string, error) {
+	path, err := grammar.CallerPath(path)
+	if err != nil {
+		return "", nil, err
+	}
+	segs, err := grammar.SplitPath(path)
+	return path, segs, err
+}
+
+// loadOn loads the unloaded category segs names or passes. A failed load matches ErrLoad.
+func loadOn(root *tree.Folder, segs []string) error {
+	if c, ok := categoryOn(root, segs); ok && c.unloaded() {
+		if err := loadReached(root, nil, tree.NewLoadFinds(), []categoryAt{c}); err != nil {
+			return loadError{err}
+		}
+	}
+	return nil
+}
+
+// loadCallerPath parses a caller's path and loads the category it reaches, as every entry point
+// does before it walks the path, since a walk loads nothing.
+func loadCallerPath(root *tree.Folder, path string) (string, []string, error) {
+	path, segs, err := parseCallerPath(path)
+	if err != nil {
+		return "", nil, err
+	}
+	return path, segs, loadOn(root, segs)
+}
+
 // Fake draws the value a caller's path names, first loading any unloaded category it reaches.
 // A failed load matches ErrLoad.
 func Fake(s *drawstate.State, root *tree.Folder, path string) (string, error) {
-	path, segments, err := callerPath(root, path)
+	path, segments, err := loadCallerPath(root, path)
 	if err != nil {
 		return "", err
 	}

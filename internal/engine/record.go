@@ -46,7 +46,7 @@ func (r Record) Draw(s *drawstate.State, set func(i int, c Column)) {
 // RecordAt walks a caller's path to the record it names, drawing the row of a table it ends on.
 // Only a category-level template or a table's row is a record. A failed load matches ErrLoad.
 func RecordAt(s *drawstate.State, root *tree.Folder, path string) (Record, error) {
-	path, segments, err := callerPath(root, path)
+	path, segments, err := loadCallerPath(root, path)
 	if err != nil {
 		return Record{}, err
 	}

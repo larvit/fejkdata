@@ -36,7 +36,7 @@ func Index(root *tree.Folder) []IndexLine {
 // DrawnFrom is the dot path of the category a caller's path draws its value from: the last table
 // the path steps through, a linked table being a category of its own, else the category it enters.
 func DrawnFrom(root *tree.Folder, path string) (string, error) {
-	path, segments, err := callerPath(root, path)
+	path, segments, err := loadCallerPath(root, path)
 	if err != nil {
 		return "", err
 	}
