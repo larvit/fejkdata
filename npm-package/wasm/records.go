@@ -7,12 +7,12 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"strconv"
 	"strings"
 	"syscall/js"
 	"time"
 
 	"github.com/larvit/fejkdata"
+	"github.com/larvit/fejkdata/cli"
 )
 
 // records(seed, today, repeat, template) returns {names, types, values}: each column's name and
@@ -22,7 +22,7 @@ func (b bridge) records(args []js.Value) any {
 	seed, today, repeat, template := args[0].String(), args[1].String(), args[2].String(), args[3].String()
 	rows, err := drawRecords(b.modules(), seed, today, repeat, template)
 	if err != nil {
-		return b.failure(err, func(modules []fs.FS) error { return compile(modules, "json", template) })
+		return b.failure(err, compiles("json", template))
 	}
 	return rows.js()
 }
@@ -74,9 +74,9 @@ func drawRecords(modules []fs.FS, seedText, todayText, repeatText, template stri
 	if err != nil {
 		return nil, err
 	}
-	repeat, err := repeatCount(repeatText)
+	repeat, err := cli.ParseRepeat(repeatText)
 	if err != nil {
-		return nil, err
+		return nil, misuse("fejkdata: repeat %v", err)
 	}
 	f, err := fejkdata.New(append(options, fejkdata.WithDataFS(modules...))...)
 	if err != nil {
@@ -109,24 +109,15 @@ func drawRows(draw func() (*fejkdata.Record, error), repeat int) (*table, error)
 
 // drawSettings reads seed and today as the CLI reads its flags of those names.
 func drawSettings(seedText, todayText string) ([]fejkdata.Option, error) {
-	seed, err := strconv.ParseUint(seedText, 10, 64)
+	seed, err := cli.ParseSeed(seedText)
 	if err != nil {
-		return nil, misuse("fejkdata: seed needs an unsigned integer, got %q", seedText)
+		return nil, misuse("fejkdata: seed %v", err)
 	}
-	today, err := time.Parse(time.DateOnly, todayText)
-	if err != nil || today.Year() < 1000 {
-		return nil, misuse("fejkdata: today needs a date as YYYY-MM-DD, from year 1000 on, got %q", todayText)
+	today, err := cli.ParseToday(todayText)
+	if err != nil {
+		return nil, misuse("fejkdata: today %v", err)
 	}
 	return []fejkdata.Option{fejkdata.WithSeed(seed), fejkdata.WithToday(today)}, nil
-}
-
-// repeatCount reads repeat as the CLI reads --repeat.
-func repeatCount(repeatText string) (int, error) {
-	repeat, err := strconv.Atoi(repeatText)
-	if err != nil || repeat < 0 || repeat > fejkdata.MaxRepeat {
-		return 0, misuse("fejkdata: repeat needs an integer in 0..%d, got %q", fejkdata.MaxRepeat, repeatText)
-	}
-	return repeat, nil
 }
 
 // recordDrawer draws template's records: the path's where it is one reference from the root, as

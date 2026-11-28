@@ -2,12 +2,13 @@
 
 // Command wasm is fejkdata built to WebAssembly for the npm package. It hands index.js the
 // functions check, render, fake, records and paths, and reads only the library's public API and
-// the CLI's Run. Each function takes load's data and files first and keeps nothing after it
+// the CLI's Execute and parsers. Each function takes load's data and files first and keeps nothing after it
 // returns, so the memory a load's files take is JavaScript's to free.
 package main
 
 import (
 	"errors"
+	"io"
 	"io/fs"
 	"strings"
 	"syscall/js"
@@ -63,49 +64,47 @@ func (b bridge) modules() []fs.FS {
 	return append(append([]fs.FS{}, b.chosen...), b.files...)
 }
 
-// render(seed, today, repeat, format, template) runs the CLI. It returns {exitCode, stdout} where
-// the CLI exits 0, else {exitCode, stderr, kind, note}, the note to add to stderr.
+// render(seed, today, repeat, format, template) runs the CLI. It returns {stdout}, or {error,
+// kind, exitCode} where the CLI fails.
 func (b bridge) render(args []js.Value) any {
-	r := renderArgs{args[0].String(), args[1].String(), args[2].String(), args[3].String(), args[4].String()}
+	format, template := args[3].String(), args[4].String()
+	flags := []string{"--seed", args[0].String(), "--today", args[1].String(), "--repeat", args[2].String(), "--format", format}
 	var stdout capped
-	var stderr strings.Builder
-	flags := []string{"--seed", r.seed, "--today", r.today, "--repeat", r.repeat, "--format", r.format}
-	exitCode := cli.Run(flags, strings.NewReader(r.template), &stdout, &stderr, b.modules()...)
-	if exitCode == 0 {
-		return map[string]any{"exitCode": 0, "stdout": stdout.text.String()}
+	run := cli.Execute(flags, strings.NewReader(template), &stdout, b.modules()...)
+	if run.Err == nil {
+		return map[string]any{"stdout": stdout.text.String()}
 	}
-	kind, note := "limit", ""
-	if !stdout.full {
-		kind, note = b.renderKind(exitCode, r)
-	}
-	return map[string]any{"exitCode": exitCode, "stderr": stderr.String(), "kind": kind, "note": note}
+	kind, note := b.renderKind(run, stdout.full, compiles(format, template))
+	return map[string]any{"error": run.Message() + note, "kind": kind, "exitCode": run.ExitCode}
 }
 
-type renderArgs struct{ seed, today, repeat, format, template string }
-
-var formats = map[string]bool{"text": true, "csv": true, "json": true, "ndjson": true, "pgcopy": true, "sql": true, "tsv": true}
-
-// valid tells whether seed, today, repeat and format are values the CLI takes.
-func (r renderArgs) valid() bool {
-	_, settingsErr := drawSettings(r.seed, r.today)
-	_, repeatErr := repeatCount(r.repeat)
-	return settingsErr == nil && repeatErr == nil && formats[r.format]
+// stageKinds is a failed run's kind by the stage it failed in.
+var stageKinds = map[cli.Stage]string{
+	cli.StageArguments: "misuse",
+	cli.StageTemplate:  "misuse",
+	cli.StageLoad:      "load",
+	cli.StageOutput:    "other",
 }
 
-// renderKind is a failed render's kind and note: misuse for a bad argument, kindOf's where the
-// template fails to compile, else misuse for exit code 2 and other for any other.
-func (b bridge) renderKind(exitCode int, r renderArgs) (string, string) {
-	if !r.valid() {
-		return "misuse", ""
+// renderKind is a failed run's kind and note: limit where the output passed maxOutput, kindOf's
+// where the template failed, since a module left out fails one too, else the stage's kind.
+func (b bridge) renderKind(run cli.Outcome, full bool, retry func([]fs.FS) error) (string, string) {
+	switch {
+	case full:
+		return "limit", ""
+	case run.Stage == cli.StageTemplate:
+		return b.kindOf(run.Err, retry)
 	}
-	retry := func(modules []fs.FS) error { return compile(modules, r.format, r.template) }
-	if err := retry(b.modules()); err != nil {
-		return b.kindOf(err, retry)
+	return stageKinds[run.Stage], ""
+}
+
+// compiles returns a check that the CLI takes template under format over the modules it is
+// given: a run of no render.
+func compiles(format, template string) func([]fs.FS) error {
+	flags := []string{"--seed", "0", "--today", "2000-01-01", "--repeat", "0", "--format", format}
+	return func(modules []fs.FS) error {
+		return cli.Execute(flags, strings.NewReader(template), io.Discard, modules...).Err
 	}
-	if exitCode == 2 {
-		return "misuse", ""
-	}
-	return "other", ""
 }
 
 // maxOutput is the shortest string limit among the JavaScript engines, V8's, in UTF-16 units. A

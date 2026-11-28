@@ -9,9 +9,6 @@ export class FejkdataError extends Error {
 	}
 }
 
-// The last line of some CLI errors, which helps only at a shell.
-const SHELL_ADVICE = /\n(try 'fejkdata --help'|wrap that JSON in single quotes.*)$/;
-
 let starting;
 let shipped;
 
@@ -114,11 +111,7 @@ function render(run, template, { seed, today, repeat = 1, format = "text" }) {
 	if (typeof template !== "string") {
 		throw new TypeError("fejkdata: a template is a string; pass an object through JSON.stringify first");
 	}
-	const done = run(...drawArguments(seed, today), String(repeat), String(format), template);
-	if (done.exitCode !== 0) {
-		throw new FejkdataError(done.stderr.trim().replace(SHELL_ADVICE, "") + done.note, done.exitCode, done.kind);
-	}
-	return done.stdout;
+	return answer(run(...drawArguments(seed, today), String(repeat), String(format), template)).stdout;
 }
 
 function fake(run, path, { seed, today }) {
