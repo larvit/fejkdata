@@ -148,7 +148,7 @@ def file_items(modules: list[Module], todo: str, patch: str) -> tuple[str, list[
 	details_at = todo.index(DETAILS) + len(DETAILS)
 	filed = []
 	for module in modules:
-		if all(re.search(rf"{re.escape(osv)}(?!\d)", todo) for osv in module.osvs):
+		if all(re.search(rf"(?<![\w-]){re.escape(osv)}(?![\w-])", todo) for osv in module.osvs):
 			continue
 		release = release_for(todo, patch)
 		next_id = int(NEXT_ID.findall(todo)[0])
