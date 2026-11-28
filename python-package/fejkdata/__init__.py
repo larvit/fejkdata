@@ -19,7 +19,7 @@ _BINARY = pathlib.Path(__file__).parent / "bin" / ("fejkdata.exe" if os.name == 
 
 
 class FejkdataError(Exception):
-	"""A render the CLI refused. The message is the CLI's error text, and returncode the CLI's exit code."""
+	"""A call the CLI refused, a render or a listing. The message is the CLI's error text, and returncode the CLI's exit code."""
 
 	def __init__(self, message: str, returncode: int) -> None:
 		super().__init__(message)
@@ -63,7 +63,7 @@ def paths(
 	data_path and no_shipped_data mean what they do for render. A path has no leading slash, which a reference in a template
 	adds: "sv_SE.person" is written {/sv_SE.person}. A folder the CLI refuses raises FejkdataError.
 	"""
-	return _run(["--list", *_data_flags(data_path, no_shipped_data)], "").splitlines()
+	return _run(["--list", *_data_flags(data_path, no_shipped_data)], "").split("\n")[:-1]
 
 
 def _data_flags(data_path: _Folders, no_shipped_data: bool) -> list[str]:

@@ -80,8 +80,8 @@ INSERT INTO "people" ("first", "last") VALUES ('Vinston', 'Larsson'),('Felix', '
 
 `paths(*, data_path=None, no_shipped_data=False)` returns every path the data offers, as a
 list of strings in the order `fejkdata --list` prints them. Its two arguments mean what they
-do for `render`, so it shows what a folder in `data_path` adds. It takes no `seed` or
-`today`. A path has no leading slash: a template writes `sv_SE.person` as `{/sv_SE.person}`.
+do for `render`, so a folder in `data_path` adds its paths to the list. A path has no leading
+slash: a template writes `sv_SE.person` as `{/sv_SE.person}`.
 
 ```python
 print(" ".join(path for path in fejkdata.paths() if path.startswith("sv_SE.address.")))
@@ -93,8 +93,8 @@ sv_SE.address.locality sv_SE.address.municipality sv_SE.address.postal-code sv_S
 
 ## Errors
 
-A render the CLI refuses raises `fejkdata.FejkdataError`, and so does `paths`. Its message is
-the CLI's error text, and its `returncode` is the CLI's exit code.
+A call the CLI refuses, `render` or `paths`, raises `fejkdata.FejkdataError`. Its message is the
+CLI's error text, and its `returncode` is the CLI's exit code.
 
 The [README](https://github.com/larvit/fejkdata#readme) documents templates and the
 shipped data.
