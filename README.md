@@ -2184,6 +2184,7 @@ How the README serves goal 11:
 ## Layout
 
 ```
+doc.go          the package doc: what fejkdata is, and how a program loads data and renders
 fejkdata.go     Generator, New, options, List
 datatype.go     DataType, what a record column holds
 render.go       Fake
