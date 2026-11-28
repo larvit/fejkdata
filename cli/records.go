@@ -64,22 +64,35 @@ func formatNames() string {
 // recordStream builds the record drawer for the input, plus the table --format sql or pgcopy
 // writes to.
 func (in invocation) recordStream(f *fejkdata.Generator, src input) (func() (*fejkdata.Record, error), string, error) {
-	record := func() (*fejkdata.Record, error) {
-		r, err := f.FakeRecord(src.record)
-		return r, drawnAlone(err)
-	}
-	if src.record == "" {
-		t, err := f.NewRecordTemplate(src.template)
-		if err != nil {
-			return nil, "", templateError(spacedReference(src.template, err))
-		}
-		record = func() (*fejkdata.Record, error) { return t.Fake(), nil }
+	record, err := src.drawer(f)
+	if err != nil {
+		return nil, "", err
 	}
 	table := in.table
 	if table == "" {
 		table = defaultTable(src.record)
 	}
 	return record, table, nil
+}
+
+// RecordDrawer draws template's records as --format does: the record a path names where
+// template is one reference from the root and nothing else, else template's own columns.
+func RecordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Record, error), error) {
+	return parseInput(template).drawer(f)
+}
+
+func (src input) drawer(f *fejkdata.Generator) (func() (*fejkdata.Record, error), error) {
+	if src.record != "" {
+		return func() (*fejkdata.Record, error) {
+			r, err := f.FakeRecord(src.record)
+			return r, drawnAlone(err)
+		}, nil
+	}
+	t, err := f.NewRecordTemplate(src.template)
+	if err != nil {
+		return nil, templateError(spacedReference(src.template, err))
+	}
+	return func() (*fejkdata.Record, error) { return t.Fake(), nil }, nil
 }
 
 func (in invocation) writeRecords(f *fejkdata.Generator, src input, w io.Writer) error {
