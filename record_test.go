@@ -955,3 +955,19 @@ func TestRecordNULIsEscapedByJSONAndPGCopyAndRawInCSVTSVAndSQL(t *testing.T) {
 		}
 	}
 }
+
+// The CLI refuses a --null-text that encoding/csv would quote, so csvField must quote exactly
+// what encoding/csv does, save the empty field.
+func TestCSVFieldQuotesWhatEncodingCSVQuotes(t *testing.T) {
+	for _, s := range []string{"NULL", `\N`, `\.`, "a,b", `a"b`, "a\nb", "a\rb", " x", "\tx", " x", "x ", "a b", "é", "a;b", "#x", "-"} {
+		var b strings.Builder
+		w := csv.NewWriter(&b)
+		if err := w.Write([]string{s}); err != nil {
+			t.Fatal(err)
+		}
+		w.Flush()
+		if got, want := csvField(s)+"\n", b.String(); got != want {
+			t.Errorf("csvField(%q) = %q, and encoding/csv writes %q", s, got, want)
+		}
+	}
+}
