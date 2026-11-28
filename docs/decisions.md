@@ -2564,7 +2564,7 @@ Valid while npm's trusted publishing checks the calling workflow and CI cuts no 
 
 ## The npm package's API is `load({ data, files })` and the stateless `render`, `fake`, `records` and `paths`, with `isTemplate`, a `kind` on `FejkdataError`, ES modules only, and types that complete a shipped path
 
-2026-11-27, the agent running the panel; the maintainer asked for the panel and put it in 0.9.0, the first version on npmjs.com. Goals 1.2, 5, 9.1 and 9.2, and 10, which holds because no call takes a dependency. It revises the decision "The npm package is the CLI built to WebAssembly and run through `cli.Run`, loaded once by `await load()`, with a synchronous `render` that requires `seed` and `today`" where it differs, and keeps the rest of that entry.
+2026-11-27, the agent running the panel; the maintainer asked for the panel and put it in 0.9.0, the first version on npmjs.com. Goals 1.2, 5, 9.1 and 9.2, and 10, which holds because no call takes a dependency. It revises the decision "The npm package is the CLI built to WebAssembly and run through `cli.Execute`, loaded once by `await load()`, with a synchronous `render` that requires `seed` and `today`" where it differs, and keeps the rest of that entry.
 
 The panel ran in two rounds of five fresh readers each, seated as a Node and Vitest author, a Jest and CommonJS author, a browser author with Playwright and Vite, a Bun and Deno author, and a coding agent that reads only the README and the `.d.ts`. Two seats read each question's options in reverse order. Each picked one option a question, wrote the ten-line test it would write, and named what it would not install without.
 
