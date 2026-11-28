@@ -250,10 +250,10 @@ template, an argument or the data. Its message says what is wrong, in the CLI's 
 - `"limit"`: the output passes 512 MB.
 - `"other"`: anything else.
 
-Its `exitCode` is the CLI's exit code: 2 for misuse and for a template that
-reads a module `data` left out, 1 for anything else. `render` passes on
-the CLI's own, which is 1 for a template mistake that only a format finds, where `records`
-gives 2. So a test reads `kind`, not `exitCode`.
+A test reads `kind`, not `exitCode`. `exitCode` is 2 for misuse and 1 for
+anything else. Where a template reads a module that the `data` option left
+out, it is 2, except that `render` gives 1 where only a format finds the
+mistake, as the CLI does.
 
 A test doesn't check `instanceof FejkdataError` either. A test runner or bundler may load two
 copies of the package, and then `instanceof` fails.
