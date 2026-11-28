@@ -134,3 +134,28 @@ func TestRecordWriterCloseReportsWhatTheWriterRefused(t *testing.T) {
 		t.Errorf("Write and Close on a writer that refuses = %v, want its error", err)
 	}
 }
+
+func TestRecordWriterEndsItsOutputOnceAndRefusesAWriteAfterClose(t *testing.T) {
+	r, err := newGenerator(t, writeData(t, map[string]string{"row": writerRow}), WithSeed(1)).FakeRecord("row")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out strings.Builder
+	w := NewRecordWriter(&out, JSON{})
+	if err := errors.Join(w.Write(r), w.Close(), w.Close()); err != nil {
+		t.Fatal(err)
+	}
+	want := "[\n" + `{"age":42,"gone":null,"name":"Bo"}` + "\n]\n"
+	if out.String() != want {
+		t.Errorf("Write and two Closes wrote %q, want %q", out.String(), want)
+	}
+	if err := w.Write(r); err == nil || !strings.Contains(err.Error(), "closed") {
+		t.Errorf("Write after Close = %v, want an error naming the closed writer", err)
+	}
+	if err := w.WriteHeader(r); err == nil {
+		t.Error("WriteHeader after Close = nil, want an error")
+	}
+	if err := w.Close(); err != nil || out.String() != want {
+		t.Errorf("after a refused Write, Close = %v and the output is %q, want it unchanged", err, out.String())
+	}
+}
