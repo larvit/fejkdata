@@ -796,7 +796,7 @@ A `*Record` carries its columns via `Columns()`: each a `Column` of `Name`, `Dat
 rendered `Value` and `Null`.
 
 `NewRecordWriter(w, format)` writes records as the CLI's `--format` does. The format is
-`CSV{}`, `TSV{}`, `JSON{}`, `NDJSON{}`, `SQL{Table: "users"}` or `PGCopy{Table: "users"}`,
+`CSV{}`, `JSON{}`, `NDJSON{}`, `PGCopy{Table: "users"}`, `SQL{Table: "users"}` or `TSV{}`,
 and its fields are its options: `CSV{NullText: "NULL"}` writes a null as `--null-text NULL`
 does ([Null](#null)).
 
@@ -814,9 +814,10 @@ for i := 0; i < 3; i++ {
 return w.Close()
 ```
 
-`Close` ends the output, such as with the `]` of `JSON`, and leaves `w` open. Nothing is
-sure to reach `w` before it. For a CSV or TSV file with no rows, call `WriteHeader(r)` with
-one record instead of `Write`: it writes the header alone.
+`Close` ends the output, such as with the `]` of `JSON`. It doesn't close `os.Stdout`, and
+nothing is sure to reach `os.Stdout` before it. A second `Close` doesn't write anything, and
+a `Write` after `Close` fails. For a CSV or TSV file with no rows, call `WriteHeader(r)`
+with one record instead of `Write`: it writes the header alone.
 
 A record also serializes itself, without a trailing newline: `JSON()` (one object),
 `CSVHeader()`/`CSVLine()`, `TSVHeader()`/`TSVLine()`, `SQLInsert(table)` (one statement),
@@ -2187,7 +2188,7 @@ fejkdata.go     Generator, New, options, List
 datatype.go     DataType, what a record column holds
 render.go       Fake
 record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their entry points
-recordwriter.go records: RecordWriter writes them in one format, framed as --format does; CSV, TSV, JSON, NDJSON, SQL and PGCopy are the formats, each with its options
+recordwriter.go records: RecordWriter writes them framed as --format does, in the format a value such as CSV or SQL names
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /run.<template>; Emit names one, ErrRun marks a refusal
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName
