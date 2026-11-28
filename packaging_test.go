@@ -2,6 +2,7 @@ package fejkdata
 
 import (
 	"os"
+	"path"
 	"regexp"
 	"strings"
 	"testing"
@@ -49,6 +50,48 @@ func coveredBy(file string, paths []string) bool {
 		}
 	}
 	return false
+}
+
+// noticeSurfaces is each file that names what a release channel carries, and how many of its
+// lists must name every notice file.
+var noticeSurfaces = []struct {
+	file     string
+	lists    int
+	baseName bool
+}{
+	{file: "release-tooling/goreleaser.yaml", lists: 3},
+	{file: "release-tooling/image.Dockerfile", lists: 1},
+	{file: "Dockerfile", lists: 1},
+	{file: ".github/workflows/test.yml", lists: 1},
+	{file: "npm-package/package.json", lists: 1, baseName: true},
+	{file: ".github/workflows/packages.yml", lists: 1, baseName: true},
+}
+
+func TestEveryReleaseChannelCarriesEachNoticeFile(t *testing.T) {
+	list, err := os.ReadFile("release-tooling/notice-files.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	notices := strings.Fields(string(list))
+	if len(notices) < 3 {
+		t.Fatalf("release-tooling/notice-files.txt names %d files, want LICENSE, DATA-LICENSES.md and each dataset's own notice", len(notices))
+	}
+	for _, surface := range noticeSurfaces {
+		text, err := os.ReadFile(surface.file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, notice := range notices {
+			name := notice
+			if surface.baseName {
+				name = path.Base(notice)
+			}
+			named := regexp.MustCompile(`(^|[\s"'])` + regexp.QuoteMeta(name) + `($|[\s"',])`)
+			if got := len(named.FindAllIndex(text, -1)); got < surface.lists {
+				t.Errorf("%s names %s %d times, want %d: release-tooling/notice-files.txt lists it, so every channel ships it", surface.file, name, got, surface.lists)
+			}
+		}
+	}
 }
 
 var (

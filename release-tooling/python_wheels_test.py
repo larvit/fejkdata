@@ -94,10 +94,16 @@ class Build(unittest.TestCase):
 		)
 		self.assertIn("\nRequires-Python: >=3.11\n", metadata)
 
+	def test_the_licence_files_are_the_ones_notice_files_txt_names(self) -> None:
+		listed = (pathlib.Path(__file__).parent / "notice-files.txt").read_text(encoding="utf-8").split()
+		self.assertEqual(listed, ["LICENSE", "DATA-LICENSES.md", "data/en_US/WORDNET-LICENSE.txt"])
+		self.assertEqual(list(python_wheels.notice_files()), listed)
+
 	def test_the_metadata_names_what_pypi_shows_beside_the_readme(self) -> None:
 		metadata = self.wheel("win_amd64").read("fejkdata-0.9.0.dist-info/METADATA").decode()
 		for line in (
 			"Keywords: csv,fake data,fixtures,mock data,national id,seed data,sql,synthetic data,test data,testing",
+			"Author: Larv IT AB",
 			"Project-URL: Homepage, https://fejkdata.dev",
 			"Project-URL: Documentation, https://github.com/larvit/fejkdata#readme",
 			"Project-URL: Source, https://github.com/larvit/fejkdata",
