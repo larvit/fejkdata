@@ -63,7 +63,8 @@ func (r *Record) CSVHeader() string {
 // column is a blank line, which COPY reads as null and most CSV readers skip.
 func (r *Record) CSVLine() string { return r.csvLine("") }
 
-// csvLine is CSVLine with a null column written as text, as CSV's NullText says.
+// csvLine is CSVLine with a null column written as text, and any other value equal to text
+// quoted, so a reader keeps it as a value.
 func (r *Record) csvLine(text string) string {
 	null := text
 	if text != "" {
