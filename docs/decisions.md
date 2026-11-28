@@ -2590,3 +2590,17 @@ isTemplate(text);                                            // a package export
 The build chooses what sits behind the calls. `render` may still run the CLI over the modules `data` and `files` give, as `cli.Execute` takes them. `records` must hand back an integer beyond 2^53 exactly, which `JSON.parse` of the CLI's text loses, so its bridge reads the library's columns or parses the CLI's text exactly. The CLI's exit code can't give `kind`: it doesn't separate `load`, `limit` and `other`, and a template mistake found only under a format, such as `{/sv_SE.color}` under `--format json`, exits 1. So `render`'s `kind` comes from the `Outcome`'s stage: `arguments` and `template` are `misuse`, `load` is `load`, and `output` is `other`, or `limit` where the output passed the cap. A template that fails only because `data` leaves out a module it reads is `load`, which the bridge finds by running the CLI once more over every module. `isTemplate` needs no load, so it is JavaScript that follows Go's rule for a template, held to `IsTemplate` by a test over the same cases.
 
 Valid while each call draws from its seed alone, with no state between calls, no user asks for a stateful generator, and item 129 has not shipped.
+
+## One `RecordWriter` frames every record format, and a format's options are fields of its value
+
+2026-11-28, the agent shipping item 613. Code health, and the decision "The CLI reads only the library's public API".
+
+`NewRecordWriter(w, format)` holds what a format writes around its records: the `[` and `]` of JSON, an `INSERT` per 1000 rows, the `\.` that ends a COPY block, and what no record prints. The format is a value, `CSV`, `TSV`, `JSON`, `NDJSON`, `SQL` or `PGCopy`, and an option is a field of it, such as `CSV{NullText: "NULL"}` or `SQL{Table: "users"}`. So a new option adds a field, never a method, and a minor only adds. `Record` keeps its line methods until a major and gains no further one. `Record.CSVLineNull` shipped in no release and is removed.
+
+`WriteHeader(r)` writes a CSV or TSV header without a row, since the column names come from a record. Under any other format it does nothing: an `INSERT` or a `COPY` statement with no row is not valid output.
+
+A panel of three readers seated as a Go test author picked every spelling, all three alike: the format as a bare struct over a `Format` suffix or a constructor per format, `NullText` over `Null`, which read as a switch, `Close` over `Flush`, `End` and `Finish`, after `gzip.Writer`, and `WriteHeader` over `Header` and `Columns`.
+
+Rejected: a `Record` method that takes both CSV options. Every option after it changes or adds a method.
+
+Valid while every format's framing can be told from the count of records written so far.

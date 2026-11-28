@@ -792,12 +792,37 @@ that first call, gives an error matching `ErrLoad`. On a loaded generator:
 
 A path, wherever a call takes one, may start with one `/`, as a reference does.
 
-A `*Record` carries its columns via `Columns()` — each a `Column` of `Name`,
-`DataType`, rendered `Value` and `Null` — and serializes them with `JSON()`
-(one object), `CSVHeader()`/`CSVLine()` (`CSVLineNull(text)` writes a null as `text`, as [Null](#null) says), `TSVHeader()`/`TSVLine()`, `SQLInsert(table)` (one statement),
-`SQLInsertHeader(table)`/`SQLValues()` or `PGCopyHeader(table)`/`PGCopyLine()` — the shapes the CLI's `--format` writes, each without a
-trailing newline. To write a multi-row INSERT, write the header, then each record's `SQLValues()` with a comma
-between them, then `;`. To write a COPY, write the header, each record's `PGCopyLine()` on a line of its own, then a line `\.`. `FakeRecord` and
+A `*Record` carries its columns via `Columns()`: each a `Column` of `Name`, `DataType`,
+rendered `Value` and `Null`.
+
+`NewRecordWriter(w, format)` writes records as the CLI's `--format` does. The format is
+`CSV{}`, `TSV{}`, `JSON{}`, `NDJSON{}`, `SQL{Table: "users"}` or `PGCopy{Table: "users"}`,
+and its fields are its options: `CSV{NullText: "NULL"}` writes a null as `--null-text NULL`
+does ([Null](#null)).
+
+```go
+w := fejkdata.NewRecordWriter(os.Stdout, fejkdata.CSV{})
+for i := 0; i < 3; i++ {
+	r, err := f.FakeRecord("sv_SE.person")
+	if err != nil {
+		return err
+	}
+	if err := w.Write(r); err != nil {
+		return err
+	}
+}
+return w.Close()
+```
+
+`Close` ends the output, such as with the `]` of `JSON`, and leaves `w` open. Nothing is
+sure to reach `w` before it. For a CSV or TSV file with no rows, call `WriteHeader(r)` with
+one record instead of `Write`: it writes the header alone.
+
+A record also serializes itself, without a trailing newline: `JSON()` (one object),
+`CSVHeader()`/`CSVLine()`, `TSVHeader()`/`TSVLine()`, `SQLInsert(table)` (one statement),
+`SQLInsertHeader(table)`/`SQLValues()` and `PGCopyHeader(table)`/`PGCopyLine()`.
+
+`FakeRecord` and
 `FakeRecordTemplate` take a record; a path or template that is not one — a bare string, a
 choice of more than one item, or a folder — errors.
 
@@ -847,14 +872,17 @@ templates with their counts, a function that writes one template, and the option
 ```go
 emits := []fejkdata.Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}
 err := fejkdata.FakeRun(emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
+	w := fejkdata.NewRecordWriter(os.Stdout, fejkdata.SQL{Table: e.Template})
 	for i := 0; i < e.Count; i++ {
 		r, err := fake() // the template's next record; its first e.Count are the rows its children read
 		if err != nil {
 			return err
 		}
-		fmt.Println(e.Template, r.JSON())
+		if err := w.Write(r); err != nil {
+			return err
+		}
 	}
-	return nil
+	return w.Close()
 }, fejkdata.WithDataFS(svse.Modules()...), fejkdata.WithDataPath("./shop"), fejkdata.WithSeed(1), fejkdata.WithToday(time.Now()))
 ```
 
@@ -2159,6 +2187,7 @@ fejkdata.go     Generator, New, options, List
 datatype.go     DataType, what a record column holds
 render.go       Fake
 record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their entry points
+recordwriter.go records: RecordWriter writes them in one format, framed as --format does; CSV, TSV, JSON, NDJSON, SQL and PGCopy are the formats, each with its options
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /run.<template>; Emit names one, ErrRun marks a refusal
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName

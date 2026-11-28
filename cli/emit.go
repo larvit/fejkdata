@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"bufio"
 	"errors"
 	"fmt"
 	"io"
@@ -70,9 +69,8 @@ func (in invocation) emit(modules []fs.FS, sys system, stdin io.Reader, stdout i
 			return inputError{errors.New("--emit names its templates, and stdin holds one too; send nothing on stdin, or drop --emit")}
 		}
 	}
-	format := in.recordFormat()
 	err := fejkdata.FakeRun(in.emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
-		return in.writeTemplate(e, fake, format, stdout)
+		return in.writeTemplate(e, fake, stdout)
 	}, in.options(modules, sys)...)
 	if errors.Is(err, fejkdata.ErrRun) {
 		return inputError{fmt.Errorf("--emit: %s", strings.TrimPrefix(err.Error(), "fejkdata: "))}
@@ -81,7 +79,7 @@ func (in invocation) emit(modules []fs.FS, sys system, stdin io.Reader, stdout i
 }
 
 // writeTemplate writes e's records to stdout, or under --out-dir to the file named by e's template and the format.
-func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, format recordFormat, stdout io.Writer) (err error) {
+func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, stdout io.Writer) (err error) {
 	w := stdout
 	if in.outDirSet {
 		if err := os.MkdirAll(in.outDir, 0o777); err != nil {
@@ -94,8 +92,5 @@ func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, format re
 		defer func() { err = errors.Join(err, file.Close()) }()
 		w = file
 	}
-	if e.Count == 0 {
-		return writeNoRecord(fake, format, w)
-	}
-	return format.write(fake, e.Count, fejkdata.PathName(e.Template), bufio.NewWriter(w))
+	return writeRecords(fake, e.Count, in.recordFormat(fejkdata.PathName(e.Template)), w)
 }
