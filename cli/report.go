@@ -25,7 +25,8 @@ const (
 	StageOutput Stage = "output"
 )
 
-// Outcome is what a run came to. The zero Outcome is a run that passed.
+// Outcome is what a run came to. The zero Outcome is a run that passed, and only Execute makes
+// one that failed.
 type Outcome struct {
 	ExitCode int
 	Stage    Stage

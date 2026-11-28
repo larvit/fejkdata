@@ -2,7 +2,7 @@
 
 // Command wasm is fejkdata built to WebAssembly for the npm package. It hands index.js the
 // functions check, render, fake, records and paths, and reads only the library's public API and
-// the CLI's Execute and parsers. Each function takes load's data and files first and keeps nothing after it
+// the CLI's Execute, parsers and record drawer. Each function takes load's data and files first and keeps nothing after it
 // returns, so the memory a load's files take is JavaScript's to free.
 package main
 
@@ -12,6 +12,7 @@ import (
 	"io/fs"
 	"strings"
 	"syscall/js"
+	"time"
 
 	"github.com/larvit/fejkdata"
 	"github.com/larvit/fejkdata/cli"
@@ -101,7 +102,7 @@ func (b bridge) renderKind(run cli.Outcome, full bool, retry func([]fs.FS) error
 // compiles returns a check that the CLI takes template under format over the modules it is
 // given: a run of no render.
 func compiles(format, template string) func([]fs.FS) error {
-	flags := []string{"--seed", "0", "--today", "2000-01-01", "--repeat", "0", "--format", format}
+	flags := []string{"--seed", "0", "--today", anyDay.Format(time.DateOnly), "--repeat", "0", "--format", format}
 	return func(modules []fs.FS) error {
 		return cli.Execute(flags, strings.NewReader(template), io.Discard, modules...).Err
 	}

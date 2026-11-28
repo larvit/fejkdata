@@ -250,7 +250,8 @@ template, an argument or the data. Its message says what is wrong, in the CLI's 
 - `"limit"`: the output passes 512 MB.
 - `"other"`: anything else.
 
-Its `exitCode` is the CLI's exit code: 2 for misuse, 1 for anything else. `render` passes on
+Its `exitCode` is the CLI's exit code: 2 for misuse and for a template that
+reads a module `data` left out, 1 for anything else. `render` passes on
 the CLI's own, which is 1 for a template mistake that only a format finds, where `records`
 gives 2. So a test reads `kind`, not `exitCode`.
 

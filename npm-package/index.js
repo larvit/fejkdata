@@ -107,14 +107,23 @@ function drawArguments(seed, today) {
 	return [String(seed), day];
 }
 
-function render(run, template, { seed, today, repeat = 1, format = "text" }) {
+function drawOptions(options) {
+	if (typeof options !== "object" || options === null) {
+		throw new TypeError('fejkdata: the options are missing; pass { seed, today } last, such as { seed: 1, today: "2026-01-01" }');
+	}
+	return options;
+}
+
+function render(run, template, options) {
+	const { seed, today, repeat = 1, format = "text" } = drawOptions(options);
 	if (typeof template !== "string") {
 		throw new TypeError("fejkdata: a template is a string; pass an object through JSON.stringify first");
 	}
 	return answer(run(...drawArguments(seed, today), String(repeat), String(format), template)).stdout;
 }
 
-function fake(run, path, { seed, today }) {
+function fake(run, path, options) {
+	const { seed, today } = drawOptions(options);
 	if (typeof path !== "string") {
 		throw new TypeError("fejkdata: a path is a string, such as \"sv_SE.address.postal-code\"");
 	}
@@ -123,7 +132,8 @@ function fake(run, path, { seed, today }) {
 
 const READ = { integer: BigInt, number: Number, boolean: (text) => text === "true", string: String };
 
-function records(run, template, { seed, today, repeat = 1 }) {
+function records(run, template, options) {
+	const { seed, today, repeat = 1 } = drawOptions(options);
 	const text = typeof template === "object" && template !== null ? JSON.stringify(template) : template;
 	if (typeof text !== "string") {
 		throw new TypeError("fejkdata: a record template is JSON text or an object");
