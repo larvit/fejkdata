@@ -1,8 +1,8 @@
 package cli
 
 import (
-	"fmt"
 	"encoding/csv"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strconv"

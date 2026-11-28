@@ -1020,7 +1020,6 @@ draws a woman's name, and a name both sexes carry is a row under each, so
 `en_US.sex[m].first-name[Taylor]` names the one a `first-name[Taylor]` alone cannot.
 `person` binds one first name and reads its sex through it, `{.first-name as n}` and
 `{n..sex.name}`, so its `first` and `sex` columns agree. `en_US.title` links to `sex`
-
 too, so a person's prefix never contradicts it.
 
 A middle name is a second draw under the first name's sex:
