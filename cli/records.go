@@ -55,10 +55,18 @@ var recordFormats = map[string]recordFormat{
 
 // formatNames lists the --format values, text included, for the misuse error.
 func formatNames() string {
-	names := []string{"text"}
+	return listNames(append(recordFormatNames(), "text"))
+}
+
+func recordFormatNames() []string {
+	names := make([]string, 0, len(recordFormats))
 	for name := range recordFormats {
 		names = append(names, name)
 	}
+	return names
+}
+
+func listNames(names []string) string {
 	sort.Strings(names)
 	return strings.Join(names[:len(names)-1], ", ") + " or " + names[len(names)-1]
 }

@@ -230,7 +230,9 @@ func (in invocation) checkRecordFlags() error {
 }
 
 // checkNullText rejects --null-text under a format other than csv, and a text csv would quote, which a
-// reader loads as a value, not a null.
+// reader loads as a value, not a null. It asks encoding/csv what is quoted, as the CLI reads only the
+// library's public API; the library's TestCSVFieldQuotesWhatEncodingCSVQuotes holds its own rule to
+// encoding/csv too.
 func (in invocation) checkNullText(f recordFormat, records bool) error {
 	if !in.nullSet || in.list {
 		return nil

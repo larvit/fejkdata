@@ -112,7 +112,7 @@ func (sc *structCompile) compileShape(t reflect.Type, label string) (*structShap
 	sc.visiting[t] = true
 	defer delete(sc.visiting, t)
 	c := &structFields{structCompile: sc, typ: t, label: label, tags: map[string]jsonvalue.Value{}, shape: &structShape{}}
-	if err := c.gatherFields(t, nil); err != nil {
+	if _, err := c.gatherFields(t, nil); err != nil {
 		return nil, err
 	}
 	if len(c.tags) > 0 {
@@ -138,36 +138,39 @@ func (sc *structCompile) spend(label string) error {
 	return fmt.Errorf(`%s: the struct fields reach more than %d structs; leave a struct field unfilled with fake:"-"`, label, maxStructs)
 }
 
-// index is the field index path, as reflect's FieldByIndex takes, from c.typ to t.
-func (c *structFields) gatherFields(t reflect.Type, index []int) error {
+// gatherFields reports whether a field of t, or of a struct t embeds, gave the record a tag or a
+// nested struct. index is the field index path, as reflect's FieldByIndex takes, from c.typ to t.
+func (c *structFields) gatherFields(t reflect.Type, index []int) (gathered bool, err error) {
 	for i := 0; i < t.NumField(); i++ {
 		sf := t.Field(i)
 		sf.Index = append(index[:len(index):len(index)], i)
-		if err := c.gatherField(sf); err != nil {
-			return err
+		fieldGathered, err := c.gatherField(sf)
+		if err != nil {
+			return false, err
 		}
+		gathered = gathered || fieldGathered
 	}
-	return nil
+	return gathered, nil
 }
 
-func (c *structFields) gatherField(sf reflect.StructField) error {
+func (c *structFields) gatherField(sf reflect.StructField) (gathered bool, err error) {
 	tag, tagged := sf.Tag.Lookup("fake")
 	if tagged {
 		if tag == "-" {
-			return nil
+			return false, nil
 		}
-		return c.addTag(sf, tag)
+		return true, c.addTag(sf, tag)
 	}
 	elem := structOf(sf.Type)
 	switch {
 	case elem == nil || c.visiting[elem]:
-		return nil
+		return false, nil
 	case sf.Anonymous:
 		return c.embed(sf, elem)
 	case sf.IsExported():
 		return c.nest(sf, elem)
 	}
-	return nil
+	return false, nil
 }
 
 // structOf is the struct type a field holds, by value or through a pointer; nil when none.
@@ -203,29 +206,29 @@ func fieldPath(t reflect.Type, index []int) string {
 	return strings.Join(names, ".")
 }
 
-func (c *structFields) embed(sf reflect.StructField, elem reflect.Type) error {
+func (c *structFields) embed(sf reflect.StructField, elem reflect.Type) (gathered bool, err error) {
 	if err := c.spend(c.label + "." + fieldPath(c.typ, sf.Index)); err != nil {
-		return err
+		return false, err
 	}
 	c.visiting[elem] = true
 	defer delete(c.visiting, elem)
-	tags, nested := len(c.tags), len(c.shape.nested)
-	if err := c.gatherFields(elem, sf.Index); err != nil {
-		return err
+	gathered, err = c.gatherFields(elem, sf.Index)
+	if err != nil {
+		return false, err
 	}
-	if sf.Type.Kind() == reflect.Pointer && !sf.IsExported() && (len(c.tags) > tags || len(c.shape.nested) > nested) {
-		return fmt.Errorf("%s.%s: an unexported embedded pointer field cannot be set, so the tags beneath it cannot fill; embed %s by value", c.label, fieldPath(c.typ, sf.Index), elem)
+	if gathered && sf.Type.Kind() == reflect.Pointer && !sf.IsExported() {
+		return false, fmt.Errorf("%s.%s: an unexported embedded pointer field cannot be set, so the tags beneath it cannot fill; embed %s by value", c.label, fieldPath(c.typ, sf.Index), elem)
 	}
-	return nil
+	return gathered, nil
 }
 
-func (c *structFields) nest(sf reflect.StructField, elem reflect.Type) error {
+func (c *structFields) nest(sf reflect.StructField, elem reflect.Type) (gathered bool, err error) {
 	nested, err := c.compileShape(elem, c.label+"."+sf.Name)
 	if err != nil || nested.empty() {
-		return err
+		return false, err
 	}
 	c.shape.nested = append(c.shape.nested, nestedStruct{sf.Index, nested})
-	return nil
+	return true, nil
 }
 
 // tagValue reads a field's fake tag as the value its column compiles from: an inline template

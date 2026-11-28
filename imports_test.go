@@ -12,7 +12,7 @@ import (
 )
 
 var allowedImports = map[string][]string{
-	".":                           {"internal/builtinfunc", "internal/datafiles", "internal/datatype", "internal/drawstate", "internal/engine", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue"},
+	".":                           {"internal/builtinfunc", "internal/datafiles", "internal/datatype", "internal/drawstate", "internal/engine", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue", "internal/runplan"},
 	"cli":                         {"."},
 	"cmd/fejkdata":                {"cli", "data"},
 	"internal/avoid":              nil,
@@ -20,7 +20,7 @@ var allowedImports = map[string][]string{
 	"internal/datafiles":          {"internal/grammar", "internal/jsonvalue"},
 	"internal/datatype":           nil,
 	"internal/drawstate":          nil,
-	"internal/engine":             {"internal/datafiles", "internal/datatype", "internal/drawstate", "internal/engine/fence", "internal/engine/fence/names", "internal/engine/load", "internal/engine/render", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue"},
+	"internal/engine":             {"internal/datafiles", "internal/datatype", "internal/drawstate", "internal/engine/fence", "internal/engine/fence/names", "internal/engine/load", "internal/engine/render", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue", "internal/runplan"},
 	"internal/engine/fence":       {"internal/builtinfunc", "internal/datatype", "internal/engine/fence/names", "internal/engine/load", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/proven"},
 	"internal/engine/fence/names": {"internal/engine/load", "internal/engine/tree", "internal/grammar", "internal/invariant"},
 	"internal/engine/load":        {"internal/avoid", "internal/builtinfunc", "internal/datafiles", "internal/datatype", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue", "internal/proven", "internal/rows"},
@@ -32,6 +32,7 @@ var allowedImports = map[string][]string{
 	"internal/jsonvalue":          nil,
 	"internal/proven":             {"internal/datatype", "internal/grammar", "internal/invariant"},
 	"internal/rows":               {"internal/drawstate", "internal/grammar", "internal/invariant"},
+	"internal/runplan":            {"internal/invariant"},
 	"internal/shipped":            {"internal/datafiles", "internal/drawstate", "internal/engine", "internal/engine/load", "internal/engine/tree", "internal/invariant"},
 	"internal/shipped/generate":   {"data", "internal/shipped"},
 }

@@ -115,10 +115,19 @@ func (f PGCopy) framing() recordFraming {
 type RecordWriter struct {
 	out     *bufio.Writer
 	framing recordFraming
+	state   writerState
 	lines   int
-	headed  bool
-	closed  bool
 }
+
+// writerState is how far a RecordWriter's output has come.
+type writerState int
+
+const (
+	writerEmpty  writerState = iota // nothing written
+	writerHeaded                    // the header WriteHeader wrote, and no record
+	writerLined                     // one record or more
+	writerClosed
+)
 
 var errWriterClosed = errors.New("fejkdata: the RecordWriter is closed")
 
@@ -131,33 +140,35 @@ func NewRecordWriter(w io.Writer, format RecordFormat) *RecordWriter {
 // Write writes r as the next record, after the format's header where r is the first.
 // After Close it fails.
 func (w *RecordWriter) Write(r *Record) error {
-	if w.closed {
+	if w.state == writerClosed {
 		return errWriterClosed
 	}
 	w.out.WriteString(w.before(r))
+	w.state = writerLined
 	w.lines++
 	_, err := w.out.WriteString(w.framing.line(r))
 	return err
 }
 
-// before is what stands between the previous line, if any, and r's.
+// before is what stands between what is written so far and r's line.
 func (w *RecordWriter) before(r *Record) string {
 	f := w.framing
 	switch {
-	case w.lines == 0:
-		return w.firstHeader(r)
+	case w.state == writerHeaded:
+		return ""
+	case w.state == writerEmpty:
+		return f.firstHeader(r)
 	case f.statement > 0 && w.lines%f.statement == 0:
 		return f.next + f.header(r)
 	}
 	return f.separator
 }
 
-func (w *RecordWriter) firstHeader(r *Record) string {
-	if w.headed || w.framing.header == nil {
+func (f recordFraming) firstHeader(r *Record) string {
+	if f.header == nil {
 		return ""
 	}
-	w.headed = true
-	return w.framing.header(r)
+	return f.header(r)
 }
 
 // WriteHeader writes the header of CSV or TSV from r's columns without writing r, for a file
@@ -165,13 +176,14 @@ func (w *RecordWriter) firstHeader(r *Record) string {
 // header is never written twice. Under any other format it doesn't write anything: an INSERT or
 // a COPY statement with no row after it is not valid output. After Close it fails.
 func (w *RecordWriter) WriteHeader(r *Record) error {
-	if w.closed {
+	if w.state == writerClosed {
 		return errWriterClosed
 	}
-	if !w.framing.headerAlone || w.lines > 0 {
+	if !w.framing.headerAlone || w.state != writerEmpty {
 		return nil
 	}
-	_, err := w.out.WriteString(w.firstHeader(r))
+	w.state = writerHeaded
+	_, err := w.out.WriteString(w.framing.header(r))
 	return err
 }
 
@@ -179,19 +191,19 @@ func (w *RecordWriter) WriteHeader(r *Record) error {
 // close the io.Writer. Where no record was written, JSON's output is [], and every other format
 // has only the header WriteHeader wrote, if any. A second Close doesn't write anything.
 func (w *RecordWriter) Close() error {
-	if w.closed {
+	if w.state == writerClosed {
 		return nil
 	}
-	w.closed = true
 	w.out.WriteString(w.ending())
+	w.state = writerClosed
 	return w.out.Flush()
 }
 
 func (w *RecordWriter) ending() string {
-	switch {
-	case w.lines > 0:
+	switch w.state {
+	case writerLined:
 		return w.framing.end
-	case !w.headed:
+	case writerEmpty:
 		return w.framing.empty
 	}
 	return ""

@@ -1,0 +1,289 @@
+// Package runplan plans a run of linked templates: which template is written before which, and the
+// data files each one loads over, holding the rows it reads. It renders nothing.
+package runplan
+
+import (
+	"errors"
+	"fmt"
+	"hash/fnv"
+	"path"
+	"sort"
+	"strings"
+
+	"github.com/larvit/fejkdata/internal/invariant"
+)
+
+// Emit is the root's Emit: a category's path, and how many records of it the run writes.
+type Emit struct {
+	Template string
+	Count    int
+}
+
+// Category is a category of the data, and the path from the root of each reference its templates spell.
+type Category struct {
+	Path  string
+	Reads [][]string
+}
+
+// Plan is a run that can be written.
+type Plan struct {
+	Emits []Emit // in the order to write them
+	// rows is, by category, each template whose rows it reads, itself or through what it references.
+	rows map[string]map[string]bool
+	// unnamed is, by category, each /run path it reads, itself or through what it references, that
+	// names no template of the run.
+	unnamed map[string]map[string]bool
+	// spelledBy is, by /run path naming no template, the first category spelling it.
+	spelledBy map[string]string
+}
+
+// New plans the run of emits over the data's categories: compiled, with what each reads, and
+// unloaded, which an index names and no load has read. Its error says why the run can't be written.
+func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
+	if err := checkEmits(emits, compiled, unloaded); err != nil {
+		return Plan{}, err
+	}
+	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, spelledBy: map[string]string{}}
+	p.readNeeds(emits, compiled)
+	for _, e := range emits {
+		if err := p.refusal(e, emits); err != nil {
+			return Plan{}, err
+		}
+	}
+	placed := map[string]bool{}
+	for _, e := range emits {
+		p.place(e, emits, placed)
+	}
+	return p, nil
+}
+
+// checkEmits refuses a run for what its emits name, whatever the templates read.
+func checkEmits(emits []Emit, compiled []Category, unloaded []string) error {
+	if len(emits) == 0 {
+		return errors.New("the run names no template")
+	}
+	categories, err := runCategories(compiled, unloaded)
+	if err != nil {
+		return err
+	}
+	named := map[string]bool{}
+	for _, e := range emits {
+		if err := checkEmit(e, categories, named); err != nil {
+			return err
+		}
+		named[e.Template] = true
+	}
+	return nil
+}
+
+// runCategories is every category of the data by its path, refused where one sits at the root name "run".
+func runCategories(compiled []Category, unloaded []string) (map[string]bool, error) {
+	categories := map[string]bool{}
+	for _, c := range compiled {
+		unloaded = append(unloaded, c.Path)
+	}
+	for _, category := range unloaded {
+		if category == "run" || strings.HasPrefix(category, "run.") {
+			return nil, fmt.Errorf(`the data holds %s, and a run keeps the root name "run" for the rows its templates read; rename it`, category)
+		}
+		categories[category] = true
+	}
+	return categories, nil
+}
+
+func checkEmit(e Emit, categories, named map[string]bool) error {
+	switch {
+	case e.Count < 0:
+		return fmt.Errorf("template %s has count %d, and a count is 0 or more", e.Template, e.Count)
+	case named[e.Template]:
+		return fmt.Errorf("template %s is named twice", e.Template)
+	case !categories[e.Template]:
+		return fmt.Errorf("template %s is no category of the data", e.Template)
+	}
+	return nil
+}
+
+// readNeeds fills rows, unnamed and spelledBy from what each category spells, then gives each category the
+// needs of every category it references and of every template it reads.
+func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
+	isCategory := map[string]bool{}
+	for _, c := range compiled {
+		isCategory[c.Path] = true
+		p.rows[c.Path] = map[string]bool{}
+		p.unnamed[c.Path] = map[string]bool{}
+	}
+	references := map[string][]string{}
+	for _, c := range compiled {
+		references[c.Path] = p.referenced(c, emits, isCategory)
+	}
+	for spread := true; spread; {
+		spread = false
+		for category, read := range references {
+			spread = p.inherit(category, read) || spread
+		}
+	}
+}
+
+// referenced is each category c references and each template whose rows it reads, as c spells them.
+func (p *Plan) referenced(c Category, emits []Emit, isCategory map[string]bool) []string {
+	var read []string
+	for _, segs := range c.Reads {
+		if len(segs) > 0 && segs[0] == "run" {
+			read = append(read, p.readRows(c.Path, emits, segs[1:])...)
+		} else if category := longestPath(segs, isCategory); category != "" {
+			read = append(read, category)
+		}
+	}
+	return read
+}
+
+// readRows records that category reads /run.<rest>, and returns the template whose rows that reads,
+// if the run names it.
+func (p *Plan) readRows(category string, emits []Emit, rest []string) []string {
+	named := map[string]bool{}
+	for _, e := range emits {
+		named[e.Template] = true
+	}
+	if template := longestPath(rest, named); template != "" {
+		p.rows[category][template] = true
+		return []string{template}
+	}
+	read := "/run." + strings.Join(rest, ".")
+	p.unnamed[category][read] = true
+	if _, spelled := p.spelledBy[read]; !spelled {
+		p.spelledBy[read] = category
+	}
+	return nil
+}
+
+// inherit adds to category's needs those of each category in read, and reports whether it added any.
+func (p *Plan) inherit(category string, read []string) bool {
+	added := false
+	for _, from := range read {
+		added = addAll(p.rows[category], p.rows[from]) || added
+		added = addAll(p.unnamed[category], p.unnamed[from]) || added
+	}
+	return added
+}
+
+func addAll(to, from map[string]bool) bool {
+	added := false
+	for key := range from {
+		if !to[key] {
+			to[key], added = true, true
+		}
+	}
+	return added
+}
+
+// longestPath is the longest dot path in paths that segs starts with, "" where none is.
+func longestPath(segs []string, paths map[string]bool) string {
+	for i := len(segs); i > 0; i-- {
+		if p := strings.Join(segs[:i], "."); paths[p] {
+			return p
+		}
+	}
+	return ""
+}
+
+// refusal is why the run can't write e, nil where it can.
+func (p Plan) refusal(e Emit, emits []Emit) error {
+	if len(p.unnamed[e.Template]) > 0 {
+		var unnamed []string
+		for read := range p.unnamed[e.Template] {
+			unnamed = append(unnamed, read)
+		}
+		sort.Strings(unnamed)
+		return fmt.Errorf("%s reads %s, and the run doesn't name the template those rows belong to", p.spelledBy[unnamed[0]], unnamed[0])
+	}
+	for _, parent := range emits {
+		if err := p.parentRefusal(e, parent); err != nil {
+			return err
+		}
+	}
+	if p.rows[e.Template][e.Template] {
+		return fmt.Errorf("%s reads the rows of %s, its own; a template reads only another's rows", e.Template, e.Template)
+	}
+	return nil
+}
+
+// parentRefusal is why the run can't write e after parent, nil where it can or where e reads no row of it.
+func (p Plan) parentRefusal(e, parent Emit) error {
+	switch {
+	case parent.Template == e.Template || !p.rows[e.Template][parent.Template]:
+		return nil
+	case p.rows[parent.Template][e.Template]:
+		return fmt.Errorf("%s reads the rows of %s, which reads the rows of %s: a cycle, so neither can be written first", e.Template, parent.Template, e.Template)
+	case e.Count > 0 && parent.Count == 0:
+		return fmt.Errorf("%s reads the rows of %s, whose count is 0; give %s a count above 0, or %s the count 0", e.Template, parent.Template, parent.Template, e.Template)
+	}
+	return nil
+}
+
+// place appends e to the plan's emits, after each template it needs.
+func (p *Plan) place(e Emit, emits []Emit, placed map[string]bool) {
+	if placed[e.Template] {
+		return
+	}
+	placed[e.Template] = true
+	for _, parent := range emits {
+		if p.rows[e.Template][parent.Template] {
+			p.place(parent, emits, placed)
+		}
+	}
+	p.Emits = append(p.Emits, e)
+}
+
+// IsRead reports whether a template of the run reads template's rows.
+func (p Plan) IsRead(template string) bool {
+	for _, e := range p.Emits {
+		if p.rows[e.Template][template] {
+			return true
+		}
+	}
+	return false
+}
+
+// Files is the data a load for rendering template adds over the caller's sources. tables holds, by
+// template, the rows written so far as a TSV with its header. Each table template reads becomes the
+// category /run.<its template>, whose format is its first column. A category that reads rows
+// template doesn't would fail that load, as a read of what nobody provides, and template never
+// reaches it, so an empty category stands in for it.
+func (p Plan) Files(template string, tables map[string]string) map[string]string {
+	files := map[string]string{}
+	for parent := range p.rows[template] {
+		tsv := tables[parent]
+		header, _, found := strings.Cut(tsv, "\n")
+		if !found {
+			panic(invariant.Broken("the rows of %s, which %s reads, hold no header line", parent, template))
+		}
+		file := "run/" + strings.ReplaceAll(parent, ".", "/")
+		firstColumn, _, _ := strings.Cut(header, "\t")
+		files[file+".json"] = fmt.Sprintf(`{"format":"{%s}","rows":"%s.tsv"}`, firstColumn, path.Base(file))
+		files[file+".tsv"] = tsv
+	}
+	for category := range p.rows {
+		if p.readsBeyond(category, template) {
+			files[strings.ReplaceAll(category, ".", "/")+".json"] = `{"format":""}`
+		}
+	}
+	return files
+}
+
+// readsBeyond reports whether category reads rows that template doesn't.
+func (p Plan) readsBeyond(category, template string) bool {
+	for parent := range p.rows[category] {
+		if !p.rows[template][parent] {
+			return true
+		}
+	}
+	return len(p.unnamed[category]) > 0
+}
+
+// Seed is the seed template draws from in a run seeded with seed. Mixing in the template's name
+// keeps its records the same whatever else the run names; seeded output depends on this exact mix.
+func Seed(seed uint64, template string) uint64 {
+	h := fnv.New64a()
+	h.Write([]byte(template))
+	return seed ^ h.Sum64()
+}
