@@ -4,6 +4,7 @@ import io
 import json
 import pathlib
 import re
+import subprocess
 import tempfile
 import unittest
 import unittest.mock
@@ -152,6 +153,57 @@ class Render(unittest.TestCase):
 		self.assertEqual(str(raised.exception), "fejkdata: the disk is full")
 
 
+class Paths(unittest.TestCase):
+	def test_lists_the_shipped_paths_as_strings(self) -> None:
+		listed = fejkdata.paths()
+		self.assertIsInstance(listed, list)
+		self.assertIn("sv_SE.address.postal-code", listed)
+		self.assertIn("misc.territory", listed)
+		self.assertTrue(all(isinstance(path, str) for path in listed))
+
+	def test_a_path_carries_no_leading_slash_and_none_is_empty(self) -> None:
+		self.assertFalse([path for path in fejkdata.paths() if path == "" or path.startswith("/")])
+
+	def test_data_path_adds_the_categories_of_a_folder(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			(pathlib.Path(folder) / "pets.json").write_text('["pixelfox"]', encoding="utf-8")
+			self.assertNotIn("pets", fejkdata.paths())
+			self.assertIn("pets", fejkdata.paths(data_path=folder))
+			self.assertIn("sv_SE.person", fejkdata.paths(data_path=pathlib.Path(folder)))
+
+	def test_data_path_takes_several_folders(self) -> None:
+		with tempfile.TemporaryDirectory() as team, tempfile.TemporaryDirectory() as project:
+			(pathlib.Path(team) / "pets.json").write_text('["pixelfox"]', encoding="utf-8")
+			(pathlib.Path(project) / "tools.json").write_text('["hammer"]', encoding="utf-8")
+			listed = fejkdata.paths(data_path=[team, pathlib.Path(project)])
+			self.assertIn("pets", listed)
+			self.assertIn("tools", listed)
+
+	def test_no_shipped_data_lists_only_the_data_path_folders(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			(pathlib.Path(folder) / "pets.json").write_text('["pixelfox"]', encoding="utf-8")
+			self.assertEqual(fejkdata.paths(data_path=folder, no_shipped_data=True), ["pets"])
+
+	def test_it_lists_what_the_cli_lists_in_the_order_it_prints(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			(pathlib.Path(folder) / "pets.json").write_text('["pixelfox"]', encoding="utf-8")
+			printed = subprocess.run([fejkdata._BINARY, "--list", f"--data-path={folder}"], capture_output=True, check=True).stdout
+			self.assertEqual(fejkdata.paths(data_path=folder), printed.decode().splitlines())
+
+	def test_a_folder_the_cli_cannot_read_raises_its_error(self) -> None:
+		with self.assertRaises(fejkdata.FejkdataError) as raised:
+			fejkdata.paths(data_path="/nonexistent")
+		self.assertEqual(str(raised.exception), "fejkdata: data path /nonexistent: no such directory")
+		self.assertEqual(raised.exception.returncode, 1)
+
+	def test_the_arguments_are_keyword_only(self) -> None:
+		with self.assertRaises(TypeError):
+			fejkdata.paths("/tmp")  # type: ignore[misc]
+
+	def test_it_is_exported(self) -> None:
+		self.assertIn("paths", fejkdata.__all__)
+
+
 class ReadmeExamples(unittest.TestCase):
 	"""Runs each `python` block of a README, and holds what it prints to the `text` block after it."""
 
@@ -171,7 +223,7 @@ class ReadmeExamples(unittest.TestCase):
 
 	def test_the_package_s_readme(self) -> None:
 		readme = pathlib.Path(__file__).with_name("README.md").read_text(encoding="utf-8")
-		self.assertEqual(self.run_blocks(readme), 3)
+		self.assertEqual(self.run_blocks(readme), 4)
 
 	def test_the_repository_s_readme(self) -> None:
 		readme = pathlib.Path(__file__).parent.with_name("README.md").read_text(encoding="utf-8")
