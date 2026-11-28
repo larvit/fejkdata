@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 613 | 0.9.0 |  |  | **Write records through one library writer that takes each format's options as a value, and replace `Record.CSVLineNull` with it before it ships.** | 3 | 2 | 2 | 5 | 6 | 8.6 by 3, code health by 4 | 3.8 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
@@ -236,22 +235,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 613. Write records through one library writer that takes each format's options as a value, and replace `Record.CSVLineNull` with it before it ships.
-
-Filed by the release review of 0.9.0, from its architecture pass. Today `Record` exports a method per fragment of a format: `CSVHeader`, `CSVLine`, `TSVHeader`, `TSVLine`, `PGCopyHeader`, `PGCopyLine`, `SQLInsert`, `SQLInsertHeader`, `SQLValues` and `JSON`. 0.9.0 added `CSVLineNull(text)` for `--null-text`, so one option became one more method. The rest of each format stays private in `cli/records.go`: the `[` and `]` of JSON, the 1000-row `INSERT` batch, the `\.` that ends a COPY block, and what a count of 0 prints. So a program that calls `FakeRun` gets records and no way to write them as the CLI does, which the decision "The CLI reads only the library's public API" promises it.
-
-Chosen: each format's options are a value, such as `fejkdata.CSV{Null: "NULL"}`, and one writer holds the framing, such as `fejkdata.NewRecordWriter(w, format)` with `Write(*Record)` and `Close()`. A new option is then a field, where item 595's formula-safe cells would otherwise need another method. `cli/records.go` shrinks to a lookup from flags to options, and `cli/emit.go` writes each template through the same writer. `CSVLineNull` has shipped in no release, so this item removes it, and it goes into 0.9.0 for that reason. The other line methods stay until a major, and `Record` gains no further one. The chunk benches the spellings with a panel seated as a Go test author, as a new public spelling asks.
-
-Rejected: a method that takes both CSV options. Every option after it changes or adds a method, and a minor only adds.
-
-Touches:
-
-- `record.go`: `CSVLineNull`
-- `record_test.go`
-- `cli/records.go`
-- `cli/emit.go`
-- `README.md`: `Library`, `Linked templates in Go`
 
 ### 603. Add a mutation tool for JavaScript.
 
