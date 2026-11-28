@@ -38,8 +38,8 @@ type Outcome struct {
 	name   string
 }
 
-// Message is what the CLI prints for Err, without Advice: each line opens with the command's name
-// where the library wrote its own. It is "" for a run that passed.
+// Message is what the CLI prints for Err, without Advice. It opens with the command's name, and so
+// does each later line the library opened with its own. It is "" for a run that passed.
 func (o Outcome) Message() string {
 	if o.Err == nil {
 		return ""
