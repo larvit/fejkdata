@@ -3,11 +3,7 @@
 package main
 
 import (
-	"encoding/json"
-	"errors"
-	"fmt"
 	"io/fs"
-	"strings"
 	"syscall/js"
 	"time"
 
@@ -82,7 +78,7 @@ func drawRecords(modules []fs.FS, seedText, todayText, repeatText, template stri
 	if err != nil {
 		return nil, err
 	}
-	draw, err := recordDrawer(f, template)
+	draw, err := cli.RecordDrawer(f, template)
 	if err != nil {
 		return nil, err
 	}
@@ -118,54 +114,6 @@ func drawSettings(seedText, todayText string) ([]fejkdata.Option, error) {
 		return nil, misuse("fejkdata: today %v", err)
 	}
 	return []fejkdata.Option{fejkdata.WithSeed(seed), fejkdata.WithToday(today)}, nil
-}
-
-// recordDrawer draws template's records: the path's where it is one reference from the root, as
-// the CLI reads one, else the record template's.
-func recordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Record, error), error) {
-	if path, lone := recordPath(template); lone {
-		return func() (*fejkdata.Record, error) { return f.FakeRecord(path) }, nil
-	}
-	t, err := f.NewRecordTemplate(template)
-	if err != nil {
-		return nil, spacedReference(template, err)
-	}
-	return func() (*fejkdata.Record, error) { return t.Fake(), nil }, nil
-}
-
-// recordPath is the path template reads where it is {/path} and nothing else, bare or as a JSON
-// string, once JSON's surrounding whitespace, or one final newline, is cut.
-func recordPath(template string) (string, bool) {
-	text := template
-	if trimmed := strings.Trim(template, " \t\r\n"); json.Valid([]byte(trimmed)) {
-		text = trimmed
-	}
-	if cut, found := strings.CutSuffix(text, "\n"); found {
-		text = strings.TrimSuffix(cut, "\r")
-	}
-	path, opens := strings.CutPrefix(unquoted(text), "{/")
-	path, closes := strings.CutSuffix(path, "}")
-	return path, opens && closes && fejkdata.IsLonePath(path)
-}
-
-// spacedReference adds to err the hint the CLI's records give where whitespace around a lone
-// reference made the template text with no column.
-func spacedReference(template string, err error) error {
-	if trimmed := strings.TrimSpace(template); trimmed != template && errors.Is(err, fejkdata.ErrNoColumns) {
-		if path, lone := recordPath(trimmed); lone {
-			return fmt.Errorf("%w; the whitespace around {/%s} makes it text, so remove it to write the record %s", err, path, path)
-		}
-	}
-	return err
-}
-
-// unquoted is the string text holds where it is a JSON string, else text.
-func unquoted(text string) string {
-	var s string
-	if strings.HasPrefix(text, `"`) && json.Unmarshal([]byte(text), &s) == nil {
-		return s
-	}
-	return text
 }
 
 // table is the rows of records, held as their column names and datatypes and every value in turn.
