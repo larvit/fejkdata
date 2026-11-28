@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 613 | 0.9.0 |  |  | **Write records through one library writer that takes each format's options as a value, and replace `Record.CSVLineNull` with it before it ships.** | 3 | 2 | 2 | 5 | 6 | 8.6 by 3, code health by 4 | 3.8 |
-| 614 | 0.9.0 |  |  | **List the paths the data offers from the Python package, as the npm package's `paths` and the CLI's `--list` do.** | 2 | 1 | 1 | 2 | 3 | 1.3 by 3 | 1.3 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
@@ -253,19 +252,6 @@ Touches:
 - `cli/records.go`
 - `cli/emit.go`
 - `README.md`: `Library`, `Linked templates in Go`
-
-### 614. List the paths the data offers from the Python package, as the npm package's `paths` and the CLI's `--list` do.
-
-Filed by the release review of 0.9.0, from its principles pass. Today `render` is the Python package's one function, and it passes no `--list`. So a Python author who layers `data_path` over the shipped data has no way to ask which paths now load, where the npm package has `paths` and the CLI `--list`. Goal 1.3's counter-signal is a CLI feature that reaches Python a release after Go, and `--list` is one.
-
-Chosen: one more function that runs the binary with `--list` and returns the paths as a list of strings, taking `data_path` as `render` does. The chunk benches its name and arguments with a panel seated as a Python test author, as a new public spelling asks, and adds a `python` block with its output to `python-package/README.md`.
-
-Touches:
-
-- `python-package/fejkdata/__init__.py`
-- `python-package/render_test.py`
-- `python-package/README.md`
-- `README.md`: `Python tests`
 
 ### 603. Add a mutation tool for JavaScript.
 
