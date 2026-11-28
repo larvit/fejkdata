@@ -188,6 +188,24 @@ func shippedIndex(t *testing.T) map[string]datafiles.IndexEntry {
 	return index
 }
 
+func TestNamedNamesEachShippedModuleByItsManifestsNamespace(t *testing.T) {
+	named := data.Named()
+	shippedModules := shippedModules(t)
+	if len(named) != len(shippedModules) {
+		t.Fatalf("data.Named() names %d modules, want the %d data.Modules lists", len(named), len(shippedModules))
+	}
+	for _, m := range shippedModules {
+		modules, ok := named[m.namespace]
+		if !ok {
+			t.Errorf("data.Named() lacks %q", m.namespace)
+			continue
+		}
+		if !slices.Equal(modules(), m.modules()) {
+			t.Errorf("data.Named()[%q]() is not the package's Modules()", m.namespace)
+		}
+	}
+}
+
 func TestEachShippedPackagesModulesHoldWhatItReads(t *testing.T) {
 	t.Parallel()
 	modules := shippedModules(t)
