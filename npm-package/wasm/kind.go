@@ -78,20 +78,3 @@ func byLoaded() []string {
 	})
 	return names
 }
-
-// compile compiles template over modules as the CLI does under format.
-func compile(modules []fs.FS, format, template string) error {
-	f, err := fejkdata.New(fejkdata.WithDataFS(modules...), fejkdata.WithSeed(0), fejkdata.WithToday(anyDay))
-	if err != nil {
-		return err
-	}
-	if format == "text" {
-		_, err = f.NewTemplate(template)
-		return err
-	}
-	draw, err := recordDrawer(f, template)
-	if err == nil {
-		_, err = draw()
-	}
-	return err
-}

@@ -8,6 +8,11 @@ from collections.abc import Iterable
 
 __all__ = ["FejkdataError", "render"]
 
+# The last line of some CLI errors, which helps only at a shell.
+_SHELL_ADVICE = (
+	"try 'fejkdata --help'",
+	"wrap that JSON in single quotes, which keep a shell from expanding its braces",
+)
 _BINARY = pathlib.Path(__file__).parent / "bin" / ("fejkdata.exe" if os.name == "nt" else "fejkdata")
 
 
@@ -53,5 +58,8 @@ def render(
 		check=False,
 	)
 	if done.returncode != 0:
-		raise FejkdataError(done.stderr.decode().strip().removesuffix("\ntry 'fejkdata --help'"), done.returncode)
+		message = done.stderr.decode().strip()
+		for advice in _SHELL_ADVICE:
+			message = message.removesuffix("\n" + advice)
+		raise FejkdataError(message, done.returncode)
 	return done.stdout.decode()
