@@ -36,14 +36,15 @@ func TestExecuteNamesTheStageAFailureComesFrom(t *testing.T) {
 		advice   string
 		message  string
 	}{
-		"a flag's bad value":                {[]string{"--seed", "-1"}, strings.NewReader("x"), io.Discard, shipped, 2, StageArguments, help, `fejkdata: --seed needs an unsigned integer, got "-1"`},
-		"an unknown format":                 {append([]string{"--format", "bogus"}, day...), strings.NewReader("x"), io.Discard, shipped, 2, StageArguments, help, "fejkdata: --format"},
-		"nothing piped in":                  {day, nil, io.Discard, shipped, 2, StageTemplate, help, "fejkdata: the template comes from stdin"},
-		"a template that does not compile":  {day, strings.NewReader("{/xx_XX.person}"), io.Discard, shipped, 2, StageTemplate, help, "fejkdata: "},
-		"a lone reference with no columns":  {append([]string{"--format", "csv"}, day...), strings.NewReader("{/sv_SE.time}"), io.Discard, shipped, 1, StageTemplate, quotes, "fejkdata: "},
-		"a lone reference to nothing":       {append([]string{"--format", "json"}, day...), strings.NewReader("{/nope}"), io.Discard, shipped, 1, StageTemplate, "", "fejkdata: "},
-		"data that fails to load":           {day, strings.NewReader("x"), io.Discard, broken, 1, StageLoad, "", "fejkdata: "},
-		"a stdout that refuses the renders": {day, strings.NewReader("x"), refusingWriter{}, shipped, 1, StageOutput, "", "fejkdata: the disk is full"},
+		"a flag's bad value":                 {[]string{"--seed", "-1"}, strings.NewReader("x"), io.Discard, shipped, 2, StageArguments, help, `fejkdata: --seed needs an unsigned integer, got "-1"`},
+		"an unknown format":                  {append([]string{"--format", "bogus"}, day...), strings.NewReader("x"), io.Discard, shipped, 2, StageArguments, help, "fejkdata: --format"},
+		"nothing piped in":                   {day, nil, io.Discard, shipped, 2, StageTemplate, help, "fejkdata: the template comes from stdin"},
+		"a template that does not compile":   {day, strings.NewReader("{/xx_XX.person}"), io.Discard, shipped, 2, StageTemplate, help, "fejkdata: "},
+		"a lone reference with no columns":   {append([]string{"--format", "csv"}, day...), strings.NewReader("{/sv_SE.time}"), io.Discard, shipped, 1, StageTemplate, quotes, "fejkdata: "},
+		"an --emit template with no columns": {append([]string{"--emit", "sv_SE.time=1", "--format", "sql"}, day...), nil, io.Discard, shipped, 1, StageTemplate, quotes, "fejkdata: sv_SE.time has no fields"},
+		"a lone reference to nothing":        {append([]string{"--format", "json"}, day...), strings.NewReader("{/nope}"), io.Discard, shipped, 1, StageTemplate, "", "fejkdata: "},
+		"data that fails to load":            {day, strings.NewReader("x"), io.Discard, broken, 1, StageLoad, "", "fejkdata: "},
+		"a stdout that refuses the renders":  {day, strings.NewReader("x"), refusingWriter{}, shipped, 1, StageOutput, "", "fejkdata: the disk is full"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			got := Execute(c.args, c.stdin, c.stdout, c.modules...)
@@ -106,6 +107,9 @@ func TestShellAdviceFileListsEveryAdviceLine(t *testing.T) {
 func TestParsersReadSeedTodayAndRepeatAsTheFlagsDo(t *testing.T) {
 	if seed, err := ParseSeed("18446744073709551615"); err != nil || seed != 1<<64-1 {
 		t.Errorf("ParseSeed of the largest seed = %d, %v", seed, err)
+	}
+	if day, err := ParseToday("1000-01-01"); err != nil || day.Year() != 1000 {
+		t.Errorf("ParseToday(1000-01-01) = %v, %v, want the first day it takes", day, err)
 	}
 	if day, err := ParseToday("2026-01-15"); err != nil || !day.Equal(testDay) {
 		t.Errorf("ParseToday(2026-01-15) = %v, %v", day, err)
