@@ -204,7 +204,7 @@ class Paths(unittest.TestCase):
 
 	def test_the_arguments_are_keyword_only(self) -> None:
 		with self.assertRaises(TypeError):
-			fejkdata.paths("/tmp")  # type: ignore[misc]
+			fejkdata.paths("/tmp")  # type: ignore[call-arg]
 
 	def test_it_is_exported(self) -> None:
 		self.assertIn("paths", fejkdata.__all__)
