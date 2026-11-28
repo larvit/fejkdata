@@ -144,8 +144,8 @@ type loneReferenceError struct{ error }
 func (e loneReferenceError) Unwrap() error { return e.error }
 
 func drawnAlone(err error) error {
-	if err == nil || errors.Is(err, fejkdata.ErrLoad) {
-		return err
+	if err == nil {
+		return nil
 	}
 	return loneReferenceError{err}
 }

@@ -17,8 +17,8 @@ const (
 	// argument that is no flag.
 	StageArguments Stage = "arguments"
 	// StageTemplate is the template: none on stdin, a stdin that cannot be read, one sent beside
-	// --emit, one that does not compile, a run the library refuses, or a lone reference that draws
-	// no record.
+	// --emit, one that does not compile, a run the library refuses, one with no columns under a
+	// record format, or a lone reference that draws no record.
 	StageTemplate Stage = "template"
 	// StageLoad is data that fails to load.
 	StageLoad Stage = "load"
@@ -80,8 +80,8 @@ func failure(name string, err error) Outcome {
 	switch {
 	case errors.Is(err, fejkdata.ErrLoad):
 		out.Stage = StageLoad
-	case errors.As(err, &lone):
-		out.Stage, out.Err = StageTemplate, lone.error
+	case errors.As(err, &lone), errors.Is(err, fejkdata.ErrNoColumns):
+		out.Stage = StageTemplate
 	}
 	if errors.Is(err, fejkdata.ErrNoColumns) {
 		out.Advice = quotesAdvice
