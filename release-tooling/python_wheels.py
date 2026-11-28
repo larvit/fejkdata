@@ -17,8 +17,6 @@ PLATFORMS = {
 	"windows_amd64": "win_amd64",
 	"windows_arm64": "win_arm64",
 }
-# The code is MIT, and LicenseRef-fejkdata-data-licenses names the data's licences, which DATA-LICENSES.md lists.
-LICENCES = ("LICENSE", "DATA-LICENSES.md", "data/en_US/WORDNET-LICENSE.txt")
 METADATA = """\
 Metadata-Version: 2.4
 Name: fejkdata
@@ -30,7 +28,7 @@ Project-URL: Documentation, https://github.com/larvit/fejkdata#readme
 Project-URL: Source, https://github.com/larvit/fejkdata
 Project-URL: Changelog, https://github.com/larvit/fejkdata/blob/main/CHANGELOG.md
 Project-URL: Issues, https://github.com/larvit/fejkdata/issues
-Author: Lilleman auf Larv
+Author: Larv IT AB
 License-Expression: MIT AND LicenseRef-fejkdata-data-licenses
 {licence_files}
 Classifier: Development Status :: 4 - Beta
@@ -75,19 +73,25 @@ def record(name: str, data: bytes) -> str:
 	return f"{name},sha256={digest},{len(data)}\n"
 
 
+def notice_files() -> list[str]:
+	"""The licence and notice files every release channel carries, as notice-files.txt lists them."""
+	return (pathlib.Path(__file__).parent / "notice-files.txt").read_text(encoding="utf-8").split()
+
+
 def files(src: pathlib.Path, version: str, tag: str) -> dict[str, bytes]:
 	"""Every file of a wheel but the binary and RECORD, by its name in the wheel."""
 	package = src / "python-package"
 	info = f"fejkdata-{version}.dist-info"
 	held = {f"fejkdata/{path.name}": path.read_bytes() for path in sorted((package / "fejkdata").iterdir()) if path.is_file()}
-	licences = [pathlib.Path(name).name for name in LICENCES]
+	notices = notice_files()
+	licences = [pathlib.Path(name).name for name in notices]
 	held[f"{info}/METADATA"] = METADATA.format(
 		version=version,
 		licence_files="\n".join(f"License-File: {name}" for name in licences),
 		readme=(package / "README.md").read_text(encoding="utf-8"),
 	).encode()
 	held[f"{info}/WHEEL"] = WHEEL.format(tags="\n".join(f"Tag: py3-none-{part}" for part in tag.split("."))).encode()
-	for name in LICENCES:
+	for name in notices:
 		held[f"{info}/licenses/{pathlib.Path(name).name}"] = (src / name).read_bytes()
 	return held
 
