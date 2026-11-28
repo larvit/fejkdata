@@ -30,7 +30,52 @@ import (
 
 //go:generate go run ../internal/shipped/generate -root ..
 
+// shipped is every module fejkdata ships, in the order Modules returns them: its namespace,
+// its own files, and those with every module it reads.
+var shipped = []struct {
+	namespace string
+	fsys      fs.FS
+	modules   func() []fs.FS
+}{
+	{"da_DK", dadk.FS, dadk.Modules},
+	{"de_DE", dede.FS, dede.Modules},
+	{"en_US", enus.FS, enus.Modules},
+	{"et_EE", etee.FS, etee.Modules},
+	{"fi_FI", fifi.FS, fifi.Modules},
+	{"fr_FR", frfr.FS, frfr.Modules},
+	{"geo.DE", geode.FS, geode.Modules},
+	{"geo.DK", geodk.FS, geodk.Modules},
+	{"geo.EE", geoee.FS, geoee.Modules},
+	{"geo.FI", geofi.FS, geofi.Modules},
+	{"geo.FR", geofr.FS, geofr.Modules},
+	{"geo.LT", geolt.FS, geolt.Modules},
+	{"geo.LV", geolv.FS, geolv.Modules},
+	{"geo.NO", geono.FS, geono.Modules},
+	{"geo.SE", geose.FS, geose.Modules},
+	{"geo.US", geous.FS, geous.Modules},
+	{"lt_LT", ltlt.FS, ltlt.Modules},
+	{"lv_LV", lvlv.FS, lvlv.Modules},
+	{"misc", misc.FS, misc.Modules},
+	{"nb_NO", nbno.FS, nbno.Modules},
+	{"nn_NO", nnno.FS, nnno.Modules},
+	{"sv_SE", svse.FS, svse.Modules},
+}
+
 // Modules returns every module fejkdata ships, to pass to fejkdata.WithDataFS.
 func Modules() []fs.FS {
-	return []fs.FS{dadk.FS, dede.FS, enus.FS, etee.FS, fifi.FS, frfr.FS, geode.FS, geodk.FS, geoee.FS, geofi.FS, geofr.FS, geolt.FS, geolv.FS, geono.FS, geose.FS, geous.FS, ltlt.FS, lvlv.FS, misc.FS, nbno.FS, nnno.FS, svse.FS}
+	out := make([]fs.FS, len(shipped))
+	for i, m := range shipped {
+		out[i] = m.fsys
+	}
+	return out
+}
+
+// Named returns each shipped module's Modules by its namespace, such as "sv_SE" or "geo.SE",
+// to load only the modules a caller names.
+func Named() map[string]func() []fs.FS {
+	out := make(map[string]func() []fs.FS, len(shipped))
+	for _, m := range shipped {
+		out[m.namespace] = m.modules
+	}
+	return out
 }
