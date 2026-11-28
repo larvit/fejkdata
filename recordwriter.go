@@ -16,7 +16,7 @@ type RecordFormat interface {
 // null column is written as that text, and any other value equal to it quoted, so a reader keeps
 // it as a value: MySQL's LOAD DATA reads an unquoted NULL as null. A NullText that encoding/csv
 // would quote, such as one holding a comma, is written quoted too, and a reader then takes it for
-// a value, not a null. So give one that holds no comma, quote, line break or leading space.
+// a value, not a null. So give one that encoding/csv leaves unquoted, such as NULL or \N.
 type CSV struct {
 	NullText string
 }
