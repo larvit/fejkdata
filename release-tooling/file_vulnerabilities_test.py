@@ -129,6 +129,10 @@ class FileItems(unittest.TestCase):
 		_, filed = file(TODO + "\nGO-2026-00011 and GO-2026-00021 are another module's.\n", *STDLIB)
 		self.assertEqual(filed, [7])
 
+	def test_a_vulnerability_whose_id_ends_a_longer_word_is_still_filed(self) -> None:
+		_, filed = file(TODO + "\nXGO-2026-0001 and X-GO-2026-0002 are no ids of Go's.\n", *STDLIB)
+		self.assertEqual(filed, [7])
+
 	def test_a_module_newly_vulnerable_is_filed_beside_one_already_planned(self) -> None:
 		planned, _ = file(TODO, *STDLIB)
 		todo, filed = file(planned, *STDLIB, *TEXT)
