@@ -61,12 +61,10 @@ func (r *Record) CSVHeader() string {
 // CSVLine renders the column values as one CSV row: a null column an empty field and an
 // empty string "", the convention PostgreSQL's COPY reads a null by. A record of one null
 // column is a blank line, which COPY reads as null and most CSV readers skip.
-func (r *Record) CSVLine() string { return r.CSVLineNull("") }
+func (r *Record) CSVLine() string { return r.csvLine("") }
 
-// CSVLineNull is CSVLine with a null column written as text, and any other value equal to text
-// quoted, so a reader keeps it as a value. MySQL's LOAD DATA reads an unquoted NULL as null. A text
-// that encoding/csv would quote is written quoted too, so a reader reads it as a value, not a null.
-func (r *Record) CSVLineNull(text string) string {
+// csvLine is CSVLine with a null column written as text, as CSV's NullText says.
+func (r *Record) csvLine(text string) string {
 	null := text
 	if text != "" {
 		null = csvField(text)
