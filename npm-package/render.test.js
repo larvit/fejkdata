@@ -174,7 +174,9 @@ test("an option the Go build refuses throws its error text", () => {
 test("a missing seed or day is refused, never filled in", () => {
 	assert.throws(() => fejkdata.render("x", { today: DAY }), FejkdataError);
 	assert.throws(() => fejkdata.render("x", { seed: 1 }), FejkdataError);
-	assert.throws(() => fejkdata.render("x"), TypeError);
+	for (const call of [() => fejkdata.render("x"), () => fejkdata.fake("sv_SE.time"), () => fejkdata.records("{/sv_SE.person}"), () => fejkdata.render("x", null)]) {
+		assert.throws(call, (err) => err instanceof TypeError && err.message.includes("{ seed, today }"));
+	}
 });
 
 test("a template that is not a string is refused, naming JSON.stringify", () => {

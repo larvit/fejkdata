@@ -266,3 +266,13 @@ func TestParseEmitTakesACountUpToTheRepeatCap(t *testing.T) {
 		t.Errorf("parseEmit = %v, %v, want a.b with the cap as its count", e, err)
 	}
 }
+
+func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
+	for _, count := range []string{"x", "-1", "1048577", "1.5"} {
+		_, repeatErr := ParseRepeat(count)
+		_, err := parseEmit("a.b=" + count)
+		if want := "--emit a.b " + repeatErr.Error(); err == nil || err.Error() != want {
+			t.Errorf("parseEmit(a.b=%s) = %v, want %q", count, err, want)
+		}
+	}
+}
