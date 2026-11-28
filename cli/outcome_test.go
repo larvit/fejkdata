@@ -4,10 +4,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -108,15 +110,15 @@ func TestParsersReadSeedTodayAndRepeatAsTheFlagsDo(t *testing.T) {
 	if day, err := ParseToday("2026-01-15"); err != nil || !day.Equal(testDay) {
 		t.Errorf("ParseToday(2026-01-15) = %v, %v", day, err)
 	}
-	if n, err := ParseRepeat("1000000"); err != nil || n != fejkdata.MaxRepeat {
-		t.Errorf("ParseRepeat(1000000) = %d, %v", n, err)
+	if n, err := ParseRepeat(strconv.Itoa(fejkdata.MaxRepeat)); err != nil || n != fejkdata.MaxRepeat {
+		t.Errorf("ParseRepeat of the cap = %d, %v", n, err)
 	}
 	for want, err := range map[string]error{
-		`needs an unsigned integer, got "-1"`:                         second(ParseSeed("-1")),
-		`needs a date as YYYY-MM-DD, from year 1000 on, got "0999-01-01"`: second(ParseToday("0999-01-01")),
-		`needs a date as YYYY-MM-DD, from year 1000 on, got "today"`:  second(ParseToday("today")),
-		`needs an integer in 0..1000000, got "1000001"`:               second(ParseRepeat("1000001")),
-		`needs an integer in 0..1000000, got "-1"`:                    second(ParseRepeat("-1")),
+		`needs an unsigned integer, got "-1"`:                                                        second(ParseSeed("-1")),
+		`needs a date as YYYY-MM-DD, from year 1000 on, got "0999-01-01"`:                            second(ParseToday("0999-01-01")),
+		`needs a date as YYYY-MM-DD, from year 1000 on, got "today"`:                                 second(ParseToday("today")),
+		fmt.Sprintf(`needs an integer in 0..%d, got "%d"`, fejkdata.MaxRepeat, fejkdata.MaxRepeat+1): second(ParseRepeat(strconv.Itoa(fejkdata.MaxRepeat + 1))),
+		fmt.Sprintf(`needs an integer in 0..%d, got "-1"`, fejkdata.MaxRepeat):                       second(ParseRepeat("-1")),
 	} {
 		if err == nil || err.Error() != want {
 			t.Errorf("error = %v, want %s", err, want)
