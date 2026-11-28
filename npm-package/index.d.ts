@@ -86,7 +86,7 @@ export type FejkdataErrorKind = "misuse" | "load" | "limit" | "other";
 /** Thrown when fejkdata refuses a template, an argument or the data. The message says what is wrong, in the CLI's words. */
 export class FejkdataError extends Error {
 	/**
-	 * The CLI's exit code: 2 for misuse, 1 for anything else. render passes on the CLI's own, which is 1 for a template
+	 * The CLI's exit code: 2 for misuse and for a template that reads a module data left out, 1 for anything else. render passes on the CLI's own, which is 1 for a template
 	 * mistake that only a format finds, where records gives 2. Read kind to tell a mistake.
 	 */
 	readonly exitCode: number;

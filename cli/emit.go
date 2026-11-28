@@ -8,7 +8,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
 
 	"github.com/larvit/fejkdata"
@@ -22,9 +21,9 @@ func parseEmit(v string) (fejkdata.Emit, error) {
 	if !counted {
 		return fejkdata.Emit{}, fmt.Errorf("--emit %s gives no count; write --emit %s=<count>", v, v)
 	}
-	n, err := strconv.Atoi(count)
-	if err != nil || n < 0 || n > fejkdata.MaxRepeat {
-		return fejkdata.Emit{}, fmt.Errorf("--emit %s needs a count in 0..%d, got %q", template, fejkdata.MaxRepeat, count)
+	n, err := ParseRepeat(count)
+	if err != nil {
+		return fejkdata.Emit{}, named("--emit "+template, err)
 	}
 	return fejkdata.Emit{Template: template, Count: n}, nil
 }

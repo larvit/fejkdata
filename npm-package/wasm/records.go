@@ -116,8 +116,8 @@ func drawSettings(seedText, todayText string) ([]fejkdata.Option, error) {
 	return []fejkdata.Option{fejkdata.WithSeed(seed), fejkdata.WithToday(today)}, nil
 }
 
-// table is the rows of records, held as their column names and datatypes and every value in turn.
-// table holds the rows records returns. size counts their text, and cellCost for each cell.
+// table holds the rows records returns, as their column names and datatypes and every value in
+// turn. size counts their text, and cellCost for each cell.
 type table struct {
 	names, types, values []any
 	size, rows           int

@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 614`
+`Next ID = 615`
 
 ## Renamed
 
@@ -17,6 +17,7 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 613 | 0.9.0 |  |  | **Write records through one library writer that takes each format's options as a value, and replace `Record.CSVLineNull` with it before it ships.** | 3 | 2 | 2 | 5 | 6 | 8.6 by 3, code health by 4 | 3.8 |
+| 614 | 0.9.0 |  |  | **List the paths the data offers from the Python package, as the npm package's `paths` and the CLI's `--list` do.** | 2 | 1 | 1 | 2 | 3 | 1.3 by 3 | 1.3 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
@@ -244,6 +245,12 @@ Filed by the release review of 0.9.0, from its architecture pass. Today `Record`
 Chosen: each format's options are a value, such as `fejkdata.CSV{Null: "NULL"}`, and one writer holds the framing, such as `fejkdata.NewRecordWriter(w, format)` with `Write(*Record)` and `Close()`. A new option is then a field, where item 595's formula-safe cells would otherwise need another method. `cli/records.go` shrinks to a lookup from flags to options, and `cli/emit.go` writes each template through the same writer. `CSVLineNull` has shipped in no release, so this item removes it, and it goes into 0.9.0 for that reason. The other line methods stay until a major, and `Record` gains no further one. The chunk benches the spellings with a panel seated as a Go test author, as a new public spelling asks.
 
 Rejected: a method that takes both CSV options. Every option after it changes or adds a method, and a minor only adds.
+
+### 614. List the paths the data offers from the Python package, as the npm package's `paths` and the CLI's `--list` do.
+
+Filed by the release review of 0.9.0, from its principles pass. Today `render` is the Python package's one function, and it passes no `--list`. So a Python author who layers `data_path` over the shipped data has no way to ask which paths now load, where the npm package has `paths` and the CLI `--list`. Goal 1.3 asks that the packages offer what the CLI does.
+
+Chosen: one more function that runs the binary with `--list` and returns the paths as a list of strings, taking `data_path` as `render` does. The chunk benches its name and arguments with a panel seated as a Python test author, as a new public spelling asks, and adds a `python` block with its output to `python-package/README.md`.
 
 ### 603. Add a mutation tool for JavaScript.
 
@@ -705,7 +712,7 @@ Ends the decision "A country with no open address register covering it whole dra
 Goal 4.9. Today a path is a second spelling of the template that reads it; afterwards only the template remains.
 
 - A lone reference, a template of one reference token and nothing else, is what it references, as a record column reading one reference already is: `FakeRecord("{/users}")` returns the columns of `users`. The CLI's `loneReference` and the exported `IsLonePath` it calls then go, and so does the exported `cli.RecordDrawer`, whose callers call `NewRecordTemplate`, and `--format sql` takes its default `--table` from the library's parse of the reference.
-- `Fake` and `FakeRecord` take a template. `FakeTemplate` folds into `Fake`, `FakeRecordTemplate` into `FakeRecord`, and `IsTemplate` goes, with `grammar.IsTemplate`.
+- `Fake` and `FakeRecord` take a template. `FakeTemplate` folds into `Fake`, `FakeRecordTemplate` into `FakeRecord`, and `IsTemplate` goes, with `grammar.IsTemplate`. The npm package follows in the same release: its `fake` takes a template, its exported `isTemplate` and that function's types go, with `testdata/is_template.json` and the section of `npm-package/README.md` that tells a path from a template.
 - `Fake` of a lone reference costs what `Fake` of its path costs today, and the allocation gate holds a case for it.
 - `List` and `--list` give each entry as the template that renders it, `{/sv_SE.person}`.
 - Text that is not a JSON value and holds no `{…}` prints as written (goal 4.1), in a string field's struct tag and `Fake` alike, as stdin's text does in the CLI: `Fake("sv_SE.person")` returns `sv_SE.person`. `CHANGELOG.md` says that a path with no `{…}` prints as its text. A struct tag's `-` still skips its field.
