@@ -11,39 +11,9 @@ import (
 	"testing/fstest"
 
 	"github.com/larvit/fejkdata/data"
-	dadk "github.com/larvit/fejkdata/data/da_DK"
-	dede "github.com/larvit/fejkdata/data/de_DE"
-	enus "github.com/larvit/fejkdata/data/en_US"
-	etee "github.com/larvit/fejkdata/data/et_EE"
-	fifi "github.com/larvit/fejkdata/data/fi_FI"
-	frfr "github.com/larvit/fejkdata/data/fr_FR"
-	geode "github.com/larvit/fejkdata/data/geo/DE"
-	geodk "github.com/larvit/fejkdata/data/geo/DK"
-	geoee "github.com/larvit/fejkdata/data/geo/EE"
-	geofi "github.com/larvit/fejkdata/data/geo/FI"
-	geofr "github.com/larvit/fejkdata/data/geo/FR"
-	geolt "github.com/larvit/fejkdata/data/geo/LT"
-	geolv "github.com/larvit/fejkdata/data/geo/LV"
-	geono "github.com/larvit/fejkdata/data/geo/NO"
-	geose "github.com/larvit/fejkdata/data/geo/SE"
-	geous "github.com/larvit/fejkdata/data/geo/US"
-	ltlt "github.com/larvit/fejkdata/data/lt_LT"
-	lvlv "github.com/larvit/fejkdata/data/lv_LV"
-	"github.com/larvit/fejkdata/data/misc"
-	nbno "github.com/larvit/fejkdata/data/nb_NO"
-	nnno "github.com/larvit/fejkdata/data/nn_NO"
-	svse "github.com/larvit/fejkdata/data/sv_SE"
 )
 
-// shipped maps each shipped module's namespace to its Modules.
-var shipped = map[string]func() []fs.FS{
-	"da_DK": dadk.Modules, "de_DE": dede.Modules, "en_US": enus.Modules, "et_EE": etee.Modules,
-	"fi_FI": fifi.Modules, "fr_FR": frfr.Modules, "lt_LT": ltlt.Modules, "lv_LV": lvlv.Modules,
-	"nb_NO": nbno.Modules, "nn_NO": nnno.Modules, "sv_SE": svse.Modules, "misc": misc.Modules,
-	"geo.DE": geode.Modules, "geo.DK": geodk.Modules, "geo.EE": geoee.Modules, "geo.FI": geofi.Modules,
-	"geo.FR": geofr.Modules, "geo.LT": geolt.Modules, "geo.LV": geolv.Modules, "geo.NO": geono.Modules,
-	"geo.SE": geose.Modules, "geo.US": geous.Modules,
-}
+var shipped = data.Named()
 
 func newBridge(names, files js.Value) (bridge, error) {
 	layered, err := filesFS(files)
