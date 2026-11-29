@@ -82,8 +82,8 @@ func (r *Record) csvLine(text string) string {
 	return strings.Join(fields, ",")
 }
 
-// csvField quotes a field where encoding/csv would, and an empty one too. The CLI's --null-text check
-// relies on that.
+// csvField quotes a field where encoding/csv would, which the CLI's --null-text check relies on, and
+// an empty one too.
 func csvField(s string) string {
 	first, _ := utf8.DecodeRuneInString(s)
 	if s == "" || s == `\.` || strings.ContainsAny(s, "\",\r\n") || unicode.IsSpace(first) {

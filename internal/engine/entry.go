@@ -36,7 +36,7 @@ func loadOn(root *tree.Folder, segs []string) error {
 }
 
 // loadCallerPath parses a caller's path and loads the category it reaches, as every entry point
-// does before it walks the path, since a walk loads nothing.
+// does before it walks the path, since a walk doesn't load anything.
 func loadCallerPath(root *tree.Folder, path string) (string, []string, error) {
 	path, segs, err := parseCallerPath(path)
 	if err != nil {

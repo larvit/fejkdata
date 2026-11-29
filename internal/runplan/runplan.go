@@ -1,5 +1,5 @@
 // Package runplan plans a run of linked templates: which template is written before which, and the
-// data files each one loads over, holding the rows it reads. It renders nothing.
+// data files that give each one the rows it reads. It doesn't render anything.
 package runplan
 
 import (
@@ -13,7 +13,7 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// Emit is the root's Emit: a category's path, and how many records of it the run writes.
+// Emit is the fejkdata package's Emit: a category's path, and how many records of it the run writes.
 type Emit struct {
 	Template string
 	Count    int
@@ -103,8 +103,9 @@ func checkEmit(e Emit, categories, named map[string]bool) error {
 	return nil
 }
 
-// readNeeds fills rows, unnamed and spelledBy from what each category spells, then gives each category the
-// needs of every category it references and of every template it reads.
+// readNeeds fills rows, unnamed and spelledBy from what each category spells. A category's needs
+// are its entries in rows and unnamed. Each category then gets the needs of every category it
+// references and of every template it reads.
 func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	isCategory := map[string]bool{}
 	for _, c := range compiled {
@@ -244,11 +245,12 @@ func (p Plan) IsRead(template string) bool {
 	return false
 }
 
-// Files is the data a load for rendering template adds over the caller's sources. tables holds, by
-// template, the rows written so far as a TSV with its header. Each table template reads becomes the
-// category /run.<its template>, whose format is its first column. A category that reads rows
-// template doesn't would fail that load, as a read of what nobody provides, and template never
-// reaches it, so an empty category stands in for it.
+// Files is the data files added over the caller's sources to load the template named template.
+// tables holds, by template, the rows written so far, as a TSV with its header. Each table that
+// template reads becomes the category /run.<its template>, whose format is its first column.
+// Another category may read rows that template doesn't read. Such a read would fail the load, since
+// no file provides those rows. template never reaches that category, so an empty category stands in
+// for it.
 func (p Plan) Files(template string, tables map[string]string) map[string]string {
 	files := map[string]string{}
 	for parent := range p.rows[template] {
