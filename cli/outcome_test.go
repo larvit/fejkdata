@@ -45,6 +45,9 @@ func TestExecuteNamesTheStageAFailureComesFrom(t *testing.T) {
 		"a lone reference to nothing":        {append([]string{"--format", "json"}, day...), strings.NewReader("{/nope}"), io.Discard, shipped, 1, StageTemplate, "", "fejkdata: "},
 		"data that fails to load":            {day, strings.NewReader("x"), io.Discard, broken, 1, StageLoad, "", "fejkdata: "},
 		"a stdout that refuses the renders":  {day, strings.NewReader("x"), refusingWriter{}, shipped, 1, StageOutput, "", "fejkdata: the disk is full"},
+		"a stdout that refuses the list":     {append([]string{"--list"}, day...), nil, refusingWriter{}, shipped, 1, StageOutput, "", "fejkdata: the disk is full"},
+		"a stdout that refuses the help":     {[]string{"--help"}, nil, refusingWriter{}, shipped, 1, StageOutput, "", "fejkdata: the disk is full"},
+		"a stdout that refuses the version":  {[]string{"--version"}, nil, refusingWriter{}, shipped, 1, StageOutput, "", "fejkdata: the disk is full"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			got := Execute(c.args, c.stdin, c.stdout, c.modules...)
