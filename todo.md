@@ -16,7 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 615 | 0.9.0 |  | question | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 2 | 1 | 2 | 3 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
+| 615 | 0.9.0 |  | decision | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 2 | 1 | 2 | 3 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
@@ -245,11 +245,11 @@ So a template whose id call reads the wrong field loads. It then writes an id wi
 
 The principles pass of 0.9.0's release review filed this, in round 3.
 
-Question for the human: should the load refuse an id call whose sex or digit operand is not proven usable? Should it also prove the date operand's year range, or should that stay a documented empty render? And in which release?
+Decided on 2026-11-29: the load refuses an id call whose sex or digit operand is not proven usable. The owner chose this because a silent empty id is an error that slips in undetected. In the owner's words: "That is exactly the kind of error that can sneak in undetected and create havoc."
 
-Options:
-- Refuse at load. This breaks templates that load today, so it needs a major (a minor before 1.0.0) and a `CHANGELOG.md` entry. It reverses the four decisions.
-- Keep the empty render. Then the four decisions say why goal 5.4 yields here.
+The same reason covers the date operand, so the load also refuses a date operand it cannot prove usable. This part is the implementer's recommendation, which follows from the owner's reason. The owner didn't say it.
+
+This breaks templates that load today. So it needs a `CHANGELOG.md` entry as a breaking change, which is a minor before 1.0.0. It reverses the four decisions that `Touches:` lists, and the change revises them.
 
 Touches:
 - `internal/engine/fence/valueproof.go`
