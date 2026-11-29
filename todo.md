@@ -4846,7 +4846,7 @@ A parent with its children, a locality and its streets or an epic and its storie
 
 ### 75. Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.
 
-`readme_test.go` loads and renders each `json` block, and `readme_go_test.go` builds and runs each `go` block. No test runs an `sh` example (CLI, Records, Table, Linked tables) or a `text` block of error text, and none compares a "Renders e.g." output, so goal 11.2 is not met.
+`readme_test.go` loads and renders each `json` block, and `readme_go_test.go` builds each `go` block. No test runs an `sh` example (CLI, Records, Table, Linked tables) or a `text` block of error text, and none compares a "Renders e.g." output, so goal 11.2 is not met.
 
 ### 17. Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.
 
