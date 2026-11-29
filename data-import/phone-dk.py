@@ -15,6 +15,7 @@ from pathlib import Path
 import tsv
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "da_DK"
+OUTPUTS = {"mobile": DATA / "phone-mobile-prefix.tsv", "fixed": DATA / "phone-fixed-prefix.tsv"}
 MOBILE = "20-29 30-31 40-42 50-53 60-61 71 81 91-93"
 FIXED = "32-36 38-39 43-49 54-59 62-66 69 70 72-79 82 86-89 96-99"
 MOBILE_IN_FIXED = (
@@ -47,8 +48,8 @@ def series() -> dict[str, set[int]]:
 
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-	parser.add_argument("--out-mobile", default=str(DATA / "phone-mobile-prefix.tsv"))
-	parser.add_argument("--out-fixed", default=str(DATA / "phone-fixed-prefix.tsv"))
+	parser.add_argument("--out-mobile", default=str(OUTPUTS["mobile"]))
+	parser.add_argument("--out-fixed", default=str(OUTPUTS["fixed"]))
 	args = parser.parse_args()
 	held = series()
 	for kind, out in (("mobile", args.out_mobile), ("fixed", args.out_fixed)):

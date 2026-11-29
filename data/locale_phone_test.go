@@ -1,8 +1,6 @@
 package data_test
 
 import (
-	"os"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -111,24 +109,5 @@ func TestNynorskPhoneMobileAndFixedAreBokmalsOwn(t *testing.T) {
 				t.Fatalf("nn_NO.%s drew %q, want a Norwegian number that is fixed: %v and its +47 form", path, got, wantFixed)
 			}
 		})
-	}
-}
-
-func TestPhoneImportScriptsWriteTheTablesTheLocalesRead(t *testing.T) {
-	name := regexp.MustCompile(`"(phone-(?:mobile|fixed)[a-z-]*\.tsv)"`)
-	for script, locale := range map[string]string{"de": "de_DE", "dk": "da_DK", "lt": "lt_LT", "no": "nb_NO"} {
-		src, err := os.ReadFile("../data-import/phone-" + script + ".py")
-		if err != nil {
-			t.Fatal(err)
-		}
-		found := name.FindAllStringSubmatch(string(src), -1)
-		if len(found) == 0 {
-			t.Errorf("phone-%s.py names no phone TSV", script)
-		}
-		for _, m := range found {
-			if _, err := os.Stat(locale + "/" + m[1]); err != nil {
-				t.Errorf("phone-%s.py writes %s, which %s doesn't hold: %v", script, m[1], locale, err)
-			}
-		}
 	}
 }

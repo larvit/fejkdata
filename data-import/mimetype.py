@@ -22,8 +22,9 @@ FIXUPS = {"application/mp4": "mp4s", "audio/mpeg": "mp3", "audio/ogg": "ogg", "v
 
 def rows(db: Mapping[str, Any]) -> Iterator[dict[str, str]]:
 	for mimetype, entry in db.items():
-		if entry.get("source") == "iana" and entry.get("extensions"):
-			yield {"ext": "." + FIXUPS.get(mimetype, entry["extensions"][0]), "type": mimetype}
+		ext = FIXUPS.get(mimetype) or next(iter(entry.get("extensions", [])), None)
+		if entry.get("source") == "iana" and ext:
+			yield {"ext": "." + ext, "type": mimetype}
 
 
 def main() -> None:

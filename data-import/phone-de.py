@@ -23,6 +23,7 @@ import tsv
 MOBILE = "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/MobileDienste/RNB_csv.csv"
 FIXED = "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/ONRufnr/_DL/Vorwahlverzeichnis_ONB.zip.zip"
 DATA = Path(__file__).resolve().parent.parent / "data" / "de_DE"
+OUTPUTS = {"mobile": DATA / "phone-mobile-prefix.tsv", "fixed": DATA / "phone-fixed-prefix.tsv"}
 CACHE = Path(__file__).resolve().parent / "cache"
 BLOCK = re.compile(r"^(\d+)(?:;| )")
 SUBSCRIBER = "{.phone-subscriber.digits-%s}"
@@ -64,8 +65,8 @@ def main() -> None:
 	parser.add_argument("--cache", default=str(CACHE))
 	parser.add_argument("--source-mobile", default=MOBILE)
 	parser.add_argument("--source-fixed", default=FIXED)
-	parser.add_argument("--out-mobile", default=str(DATA / "phone-mobile-prefix.tsv"))
-	parser.add_argument("--out-fixed", default=str(DATA / "phone-fixed-prefix.tsv"))
+	parser.add_argument("--out-mobile", default=str(OUTPUTS["mobile"]))
+	parser.add_argument("--out-fixed", default=str(OUTPUTS["fixed"]))
 	args = parser.parse_args()
 	listing = source.fetch(args.source_mobile, args.cache, "RNB_csv.csv", magic=b"RNB;")
 	archive = source.fetch(args.source_fixed, args.cache, "Vorwahlverzeichnis_ONB.zip", magic=b"PK")

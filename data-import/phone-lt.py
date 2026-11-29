@@ -16,6 +16,7 @@ from pathlib import Path
 import tsv
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "lt_LT"
+OUTPUTS = {"fixed": DATA / "phone-fixed-prefix.tsv"}
 
 AREAS = [
 	("5", "Vilnius"), ("37", "Kaunas"), ("41", "Šiauliai"), ("45", "Panevėžys"), ("46", "Klaipėda"),
@@ -56,7 +57,7 @@ def rows() -> list[dict[str, str]]:
 
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-	parser.add_argument("--out", default=str(DATA / "phone-fixed-prefix.tsv"))
+	parser.add_argument("--out", default=str(OUTPUTS["fixed"]))
 	args = parser.parse_args()
 	tsv.write(args.out, ["area", "name", "ndc", "subscriber"], rows(), templates={"subscriber"})
 
