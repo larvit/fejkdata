@@ -34,6 +34,23 @@ type structGiven struct {
 	First string `fake:"{/person as p}{p.first}"`
 }
 
+type structGivenThenPlain struct {
+	First string `fake:"{/person as p}{p.first}"`
+	Note  string
+}
+
+type structNestingGiven struct {
+	Given structGiven
+}
+
+type structEmbeddingGiven struct {
+	structGiven
+}
+
+type structPlain struct {
+	Note string
+}
+
 type StructFamily struct {
 	Last string `fake:"person.last"`
 }
@@ -463,6 +480,9 @@ func TestFakeStructErrors(t *testing.T) {
 			A string `fake:"{.person.first} x"`
 		}{}, "write {/person.first}"},
 		{"an unexported embedded pointer", &struct{ *structGiven }{}, "an unexported embedded pointer field cannot be set"},
+		{"an unexported embedded pointer whose tag an untagged field follows", &struct{ *structGivenThenPlain }{}, "an unexported embedded pointer field cannot be set"},
+		{"an unexported embedded pointer to a struct nesting a tagged one", &struct{ *structNestingGiven }{}, "an unexported embedded pointer field cannot be set"},
+		{"an unexported embedded pointer to a struct embedding a tagged one", &struct{ *structEmbeddingGiven }{}, "an unexported embedded pointer field cannot be set"},
 		{"a field hiding an embedded one", &struct {
 			structGiven
 			First string `fake:"person.last"`
@@ -514,4 +534,17 @@ func TestFakeStructBoundsTheStructsATypeReaches(t *testing.T) {
 
 func digitOrNil(s string) bool {
 	return s == "nil" || len(s) == 1 && s >= "1" && s <= "9"
+}
+
+func TestFakeStructFillsBesideAnUnexportedEmbeddedPointerWithNoTagBeneathIt(t *testing.T) {
+	v := &struct {
+		*structPlain
+		First string `fake:"{/person as p}{p.first}"`
+	}{}
+	if err := structData(t).FakeStruct(v); err != nil {
+		t.Fatal(err)
+	}
+	if v.First == "" {
+		t.Error("First is empty, want a drawn name")
+	}
 }

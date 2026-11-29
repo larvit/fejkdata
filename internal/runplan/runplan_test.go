@@ -80,3 +80,27 @@ func TestSeedMixesInTheTemplateName(t *testing.T) {
 		t.Error("Seed gives two templates, or two seeds, one seed")
 	}
 }
+
+var chain = []Category{
+	{Path: "customers"},
+	{Path: "a", Reads: [][]string{{"b"}}},
+	{Path: "b", Reads: [][]string{{"c"}}},
+	{Path: "c", Reads: [][]string{{"d"}}},
+	{Path: "d", Reads: [][]string{{"e"}}},
+	{Path: "e", Reads: [][]string{{"f"}}},
+	{Path: "f", Reads: [][]string{{"run", "customers", "id"}}},
+}
+
+func TestNewFollowsAChainOfReferencesToTheRowsItReads(t *testing.T) {
+	p, err := New([]Emit{{"a", 1}, {"customers", 1}}, chain, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []Emit{{"customers", 1}, {"a", 1}}; !reflect.DeepEqual(p.Emits, want) {
+		t.Errorf("Emits = %v, want %v", p.Emits, want)
+	}
+	want := "reads /run.customers.id, and the run doesn't name the template those rows belong to"
+	if _, err := New([]Emit{{"a", 1}}, chain, nil); err == nil || !strings.Contains(err.Error(), want) {
+		t.Errorf("New(a alone) = %v, want an error holding %q", err, want)
+	}
+}
