@@ -88,16 +88,6 @@ COPY testdata/is_template.json /testdata/is_template.json
 COPY --from=cli /fejkdata /fejkdata
 RUN cd /npm-package && FEJKDATA_CLI=/fejkdata node --test && touch /tested
 
-# Not one of the build's checks: `docker compose run --rm --build npm-mutate` runs it.
-FROM npm-package AS npm-package-mutate
-# StrykerJS stops a run that timed out through `ps`.
-RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
-RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.1.1
-COPY --from=npm-package-deno /usr/bin/deno /usr/local/bin/deno
-WORKDIR /npm-package
-ENV FEJKDATA_CLI=/fejkdata
-CMD ["stryker", "run", "stryker.config.json"]
-
 FROM node:22.3.0-slim AS npm-package-lowest
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md
@@ -120,6 +110,16 @@ RUN cd /npm-package && FEJKDATA_CLI=/fejkdata bun test --timeout 60000 render.te
 FROM denoland/deno:2.9.8 AS npm-package-deno
 COPY --from=npm-package-built /npm-package/ /npm-package/
 RUN cd /npm-package && deno test --no-check --no-lock --allow-net --allow-read --allow-import load.deno.js && touch /tested
+
+# Not one of the build's checks: `docker compose run --rm --build npm-mutate` runs it.
+FROM npm-package AS npm-package-mutate
+# StrykerJS stops a run that timed out through `ps`.
+RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
+RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.1.1
+COPY --from=npm-package-deno /usr/bin/deno /usr/local/bin/deno
+WORKDIR /npm-package
+ENV FEJKDATA_CLI=/fejkdata
+CMD ["stryker", "run", "stryker.config.json"]
 
 FROM node:26.13.1-slim AS npm-package-types
 RUN npm install --global --no-fund --no-audit typescript@7.0.2
