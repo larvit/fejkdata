@@ -16,13 +16,14 @@ import (
 var readmeGoBlocks = []struct {
 	marker      string
 	compileOnly bool
+	fill        string
 	args        []string
 	prints      []string
 }{
 	{marker: "func TestSignup", prints: []string{"ok"}},
 	{marker: "paths := f.List()", compileOnly: true},
 	{marker: "fejkdata.NewRecordWriter(os.Stdout, fejkdata.CSV{})", prints: []string{"birthdate,first,last"}},
-	{marker: "type Address struct", compileOnly: true},
+	{marker: "type Address struct", fill: "User"},
 	{marker: "fejkdata.FakeRun(", prints: []string{`INSERT INTO "customers"`, `INSERT INTO "orders"`}},
 	{marker: "cli.Main(", args: []string{"--version"}, prints: []string{"fejkdata"}},
 }
@@ -55,7 +56,7 @@ func must[T any](v T, err error) T {
 
 const readmeGoNew = "must(fejkdata.New(fejkdata.WithDataFS(svse.Modules()...), fejkdata.WithSeed(1), fejkdata.WithToday(time.Now())))"
 
-func readmeGoFile(block string) (name, src string) {
+func readmeGoFile(block, fill string) (name, src string) {
 	switch {
 	case strings.HasPrefix(block, "package "):
 		name = "main.go"
@@ -64,7 +65,7 @@ func readmeGoFile(block string) (name, src string) {
 		}
 		return name, block
 	case strings.HasPrefix(block, "type "):
-		return "main.go", readmeGoSource(nil, block+"\nfunc main() {}\n")
+		return "main.go", readmeGoSource(nil, block+"\nfunc main() {\n\tf := "+readmeGoNew+"\n\tif err := f.FakeStruct(&"+fill+"{}); err != nil {\n\t\tlog.Fatal(err)\n\t}\n}\n")
 	}
 	var imports []string
 	if strings.HasPrefix(block, "import (") {
@@ -175,20 +176,28 @@ func readmeGoOtherErrors(out string) string {
 
 func TestReadmeGoBlocksBuildAndRun(t *testing.T) {
 	module := readmeGoModule(t)
-	for i, block := range readmeGoSources(t) {
+	blocks := readmeGoSources(t)
+	if len(blocks) != len(readmeGoBlocks) {
+		t.Fatalf("README holds %d go blocks, readmeGoBlocks describes %d", len(blocks), len(readmeGoBlocks))
+	}
+	used := map[int]bool{}
+	for i, block := range blocks {
 		spec := -1
 		for j, b := range readmeGoBlocks {
 			if strings.Contains(block, b.marker) {
+				if spec >= 0 {
+					t.Fatalf("README's go block %d holds the markers of entries %d and %d of readmeGoBlocks", i+1, spec, j)
+				}
 				spec = j
 			}
 		}
-		if spec < 0 {
-			t.Errorf("README's go block %d has no entry in readmeGoBlocks: %.60q", i+1, block)
-			continue
+		if spec < 0 || used[spec] {
+			t.Fatalf("README's go block %d has no entry of its own in readmeGoBlocks: %.60q", i+1, block)
 		}
+		used[spec] = true
 		b := readmeGoBlocks[spec]
 		dir := fmt.Sprintf("block%d", i+1)
-		name, src := readmeGoFile(block)
+		name, src := readmeGoFile(block, b.fill)
 		if err := os.MkdirAll(filepath.Join(module, dir), 0o755); err != nil {
 			t.Fatal(err)
 		}
