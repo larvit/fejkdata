@@ -126,12 +126,13 @@ func TestReadmeExamplesLoadAndRender(t *testing.T) {
 	for _, name := range names {
 		src := pages[name]
 		for _, at := range jsonBlock.FindAllStringSubmatchIndex(src, -1) {
+			body := src[at[2]:at[3]]
+			if strings.Contains(body, "{/run.") {
+				// Loads only in a run, which TestReadmeLinkedTemplatesExample writes.
+				continue
+			}
 			count++
 			t.Run(name+"-"+readmeLine(src, at[0]), func(t *testing.T) {
-				body := src[at[2]:at[3]]
-				if strings.Contains(body, "{/run.") {
-					t.Skip("loads only in a run, which TestReadmeLinkedTemplatesExample writes")
-				}
 				f, err := New(withShipped(), WithDataPath(writeFiles(t, exampleFiles(t, src, at[0], body))), WithSeed(1), onTestDay)
 				if err != nil {
 					t.Errorf("%s example does not load: %v\n%s", name, err, body)
