@@ -321,13 +321,13 @@ class Cut(Repository):
 		env = {"GITHUB_OUTPUT": os.path.abspath("output")}
 		with mock.patch.object(patch_release, "last_release", return_value="v0.1.0"), \
 			mock.patch.object(patch_release, "scan_tree", self.scan_main), \
-			mock.patch.object(patch_release, "build_and_push", self.build_and_push), \
+			mock.patch.object(patch_release, "build_and_push", lambda run, tree, version: self.build_and_push(tree, version)), \
 			mock.patch.object(publish_release, "publish", self.published), \
 			mock.patch.dict(os.environ, env), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
 			code = patch_release.main(["cut"])
 		return code, err.getvalue(), self.read("output")
 
-	def scan_main(self, root: str, tree: str, go: str, into: str) -> str:
+	def scan_main(self, run: patch_release.Run, root: str, tree: str, go: str, into: str) -> str:
 		self.assertEqual(root, self.root)
 		return self.scan(tree, go, into)
 
@@ -488,8 +488,7 @@ class Commands(unittest.TestCase):
 		return subprocess.CompletedProcess(argv, code, stdout="abc123\n", stderr="")
 
 	def test_scan_tree_builds_the_tree_s_report_through_main_s_dockerfile(self) -> None:
-		with mock.patch.object(patch_release, "run", self.run_stub):
-			self.assertEqual(patch_release.scan_tree("/main", "/tree", "1.27.2", "/into"), "/into/report.json")
+		self.assertEqual(patch_release.scan_tree(self.run_stub, "/main", "/tree", "1.27.2", "/into"), "/into/report.json")
 		self.assertEqual(
 			self.calls,
 			[((
@@ -499,8 +498,8 @@ class Commands(unittest.TestCase):
 		)
 
 	def test_build_and_push_builds_the_tree_then_commits_and_pushes_it_to_its_release_branch(self) -> None:
-		with mock.patch.object(patch_release, "run", self.run_stub), mock.patch.dict(os.environ, FORGE):
-			self.assertEqual(patch_release.build_and_push("/tree", "0.1.1"), "abc123")
+		with mock.patch.dict(os.environ, FORGE):
+			self.assertEqual(patch_release.build_and_push(self.run_stub, "/tree", "0.1.1"), "abc123")
 		remote = "https://x-access-token:t0ken@forge.example/owner/repo.git"
 		self.assertEqual(
 			self.calls,
@@ -516,14 +515,14 @@ class Commands(unittest.TestCase):
 
 	def test_build_and_push_pushes_where_no_release_branch_was_left_to_delete(self) -> None:
 		self.codes[":refs/heads/release/0.1.1"] = 1
-		with mock.patch.object(patch_release, "run", self.run_stub), mock.patch.dict(os.environ, FORGE):
-			self.assertEqual(patch_release.build_and_push("/tree", "0.1.1"), "abc123")
+		with mock.patch.dict(os.environ, FORGE):
+			self.assertEqual(patch_release.build_and_push(self.run_stub, "/tree", "0.1.1"), "abc123")
 		self.assertEqual([argv[-1] for argv, _ in self.calls[-2:]], ["HEAD:refs/heads/release/0.1.1", "HEAD"])
 
 	def test_a_tree_that_fails_the_gate_is_neither_committed_nor_pushed(self) -> None:
 		self.code = 1
-		with mock.patch.object(patch_release, "run", self.run_stub), self.assertRaisesRegex(ValueError, "^`docker build` failed"):
-			patch_release.build_and_push("/tree", "0.1.1")
+		with self.assertRaisesRegex(ValueError, "^`docker build` failed"):
+			patch_release.build_and_push(self.run_stub, "/tree", "0.1.1")
 		self.assertEqual(self.calls, [(("docker", "build", "."), "/tree")])
 
 

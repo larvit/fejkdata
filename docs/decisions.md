@@ -933,7 +933,8 @@ fails for at most one of the ten second digits, so any third digit completes any
 digit drawn by data couldn't promise that.
 
 An `x` that is not one digit renders nothing, a visibly short number. Goal 4.7 loads a template
-whose part does nothing, and a typo such as `{fnr(s.name)}` shows at the first render.
+whose part does nothing, and a typo such as `{fnr(s.name)}` shows at the first render. `todo.md` item 615 asks
+whether a load should refuse such a call instead, here and in the other ids that render nothing.
 
 The date is a row of `nb_NO.birth-day`: 365 days with the month already plus 80, since no layout
 adds 80 to a month. 29 February is left out, since the year is drawn apart. A D-number, whose day
