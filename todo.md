@@ -241,7 +241,7 @@
 
 The release review of 0.9.0 filed this, from its principles pass, round 3.
 
-The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20` and `personaskods.go:25`. The README's Functions table says so too, and `{asmenskodas(x,d)}` prints no code the same way. Four decisions in `docs/decisions.md` record this choice and cite goal 4.7: at lines 935, 983, 1017 and 1104 ("An `x` that is not one digit renders nothing…").
+The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20`, `nir.go:16` and `personaskods.go:25`. The README's Functions table says so too, and `{asmenskodas(x,d)}` prints no code the same way. Four decisions in `docs/decisions.md` record this choice and cite goal 4.7: at lines 935, 983, 1017 and 1104 ("An `x` that is not one digit renders nothing…").
 
 So a template whose id call reads the wrong field loads. It then writes an id with no digits into every row, and exits 0. That works against goals 5.1, 5.4 and 3. `adddays` already proves its operand at load (`internal/engine/fence/adddays.go`), and item 81 does the same for `calc`.
 
@@ -257,6 +257,7 @@ Touches:
 - `internal/builtinfunc/cpr.go`: `cprPrep` (small)
 - `internal/builtinfunc/hetu.go`: `hetuPrep` (small)
 - `internal/builtinfunc/isikukood.go`: `isikukoodPrep` (small)
+- `internal/builtinfunc/nir.go`: `nirKey` (small)
 - `internal/builtinfunc/personaskods.go`: `personasKodsPrep` (small)
 - `docs/decisions.md`: `## The Norwegian id draws Skatteetaten's synthetic series`, `## The Danish id draws valid CPR numbers over the last hundred years`, `## The Estonian id draws valid isikukoodid over the last hundred years`, `` ## The Finnish id draws DVV's unissued 900 to 999, and `henkilotunnus-issued` the issued 002 to 899 through `{hetu(x,'issued')}` ``
 - `README.md`: `### Functions` (small)
