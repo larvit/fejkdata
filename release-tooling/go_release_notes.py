@@ -4,6 +4,7 @@ import http.client
 import re
 import urllib.request
 from collections.abc import Callable
+from typing import Any
 
 URL = "https://raw.githubusercontent.com/golang/website/master/_content/doc/go{}.md"
 
@@ -65,9 +66,9 @@ def breaking_lines(old: tuple[int, int, int], new: tuple[int, int, int], built_f
 	return [f"{line}, and so do the binaries." for minor in minors for line in requirements(notes(minor), minor, built_for)]
 
 
-def fetch(minor: str) -> str:
+def fetch(minor: str, urlopen: Callable[..., Any] = urllib.request.urlopen) -> str:
 	try:
-		with urllib.request.urlopen(URL.format(minor), timeout=60) as resp:
+		with urlopen(URL.format(minor), timeout=60) as resp:
 			body: bytes = resp.read()
 			return body.decode()
 	except (OSError, http.client.HTTPException) as err:

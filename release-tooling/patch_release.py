@@ -83,6 +83,10 @@ def write(path: str, text: str) -> None:
 		f.write(text)
 
 
+Run = Callable[..., "subprocess.CompletedProcess[str]"]
+"""Runs a command, as run does."""
+
+
 def run(*argv: str, cwd: str | None = None, ok: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess[str]:
 	done = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, check=False)
 	if done.returncode not in ok:
@@ -102,26 +106,26 @@ def last_release() -> str:
 		raise ValueError(f"cannot read the last release from the forge: {err}") from err
 
 
-def scan_tree(root: str, tree: str, go: str, into: str) -> str:
+def scan_tree(run: Run, root: str, tree: str, go: str, into: str) -> str:
 	"""Govulncheck's report on the tree built with that Go, through the Dockerfile of main's checkout at root."""
-	out(
+	run(
 		"docker", "build", "-f", os.path.join(root, "Dockerfile"), "--no-cache-filter", "vulnerabilities",
 		"--build-arg", f"GO_VERSION={go}", "--target", "vulnerability-report", "--output", into, tree,
 	)
 	return os.path.join(into, "report.json")
 
 
-def build_and_push(tree: str, version: str) -> str:
+def build_and_push(run: Run, tree: str, version: str) -> str:
 	"""Builds the tree through its own merge gate, commits it, pushes it to its release branch, and returns its commit."""
-	out("docker", "build", ".", cwd=tree)
-	out("git", "add", "-A", cwd=tree)
-	out("git", "commit", "-qm", f"Release {version}", cwd=tree)
+	run("docker", "build", ".", cwd=tree)
+	run("git", "add", "-A", cwd=tree)
+	run("git", "commit", "-qm", f"Release {version}", cwd=tree)
 	server = urllib.parse.urlsplit(os.environ["FORGE_SERVER_URL"])
 	remote = f"{server.scheme}://x-access-token:{os.environ['FORGE_TOKEN']}@{server.netloc}/{os.environ['FORGE_REPOSITORY']}.git"
 	# Delete a branch a failed run left, so the push creates it and the forge checks it against main.
 	run("git", "push", "-q", remote, f":refs/heads/release/{version}", cwd=tree, ok=(0, 1))
-	out("git", "push", "-q", remote, f"HEAD:refs/heads/release/{version}", cwd=tree)
-	return out("git", "rev-parse", "HEAD", cwd=tree)
+	run("git", "push", "-q", remote, f"HEAD:refs/heads/release/{version}", cwd=tree)
+	return run("git", "rev-parse", "HEAD", cwd=tree).stdout.strip()
 
 
 @contextlib.contextmanager
@@ -263,7 +267,7 @@ def main(argv: list[str]) -> int:
 			case ["cut"]:
 				root = os.getcwd()
 				today = datetime.datetime.now(datetime.UTC).date().isoformat()
-				effects = Effects(functools.partial(scan_tree, root), build_and_push, publish_on_forge, publish_release.github_output, go_release_notes.fetch)
+				effects = Effects(functools.partial(scan_tree, run, root), functools.partial(build_and_push, run), publish_on_forge, publish_release.github_output, go_release_notes.fetch)
 				return cut(root, last_release(), today, effects)
 			case ["plan", report, todo, changelog_path]:
 				read(report)
