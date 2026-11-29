@@ -16,7 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 615 | 0.9.0 |  | question | **Refuse at load an id call whose operand is not proven usable, where today it renders nothing.** | 2 | 1 | 2 | 3 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
+| 615 | 0.9.0 |  | question | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 2 | 1 | 2 | 3 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
@@ -237,13 +237,13 @@
 
 ## Details
 
-### 615. Refuse at load an id call whose operand is not proven usable, where today it renders nothing.
+### 615. Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.
 
-The release review of 0.9.0 filed this, from its principles pass, round 3.
-
-The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20`, `nir.go:16` and `personaskods.go:25`. The README's Functions table says so too, and `{asmenskodas(x,d)}` prints no code the same way. Four decisions in `docs/decisions.md` record this choice and cite goal 4.7: at lines 935, 983, 1017 and 1104 ("An `x` that is not one digit renders nothing…").
+The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20`, `nir.go:16` and `personaskods.go:25`. `{asmenskodas(x,d)}` shares `isikukoodPrep`, so it prints no code the same way. The README's Functions table says so too. Four decisions in `docs/decisions.md` record this choice and cite goal 4.7: the Norwegian, Danish, Estonian and Finnish ids' decisions, whose titles `Touches:` lists.
 
 So a template whose id call reads the wrong field loads. It then writes an id with no digits into every row, and exits 0. That works against goals 5.1, 5.4 and 3. `adddays` already proves its operand at load (`internal/engine/fence/adddays.go`), and item 81 does the same for `calc`.
+
+The principles pass of 0.9.0's release review filed this, in round 3.
 
 Question for the human: should the load refuse an id call whose sex or digit operand is not proven usable? Should it also prove the date operand's year range, or should that stay a documented empty render? And in which release?
 
@@ -315,15 +315,13 @@ The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #
 - Shape: `internal/engine/render/pick.go:38` `namedPick`: render/pick.go would read truer as namedpick.go, with keptDraws beside it
 - Locality: `internal/engine/fence/names/refusefreshdraw.go:104` `rendersField`: a negative exception that holds only if you know how render draws a fresh read beneath a pick
 - Locality: `internal/engine/load/table.go:227` `routeThrough`: fromRow, drawsRow, past and stepUpRoute interact when a selector is followed by `..`
-- Locality: `internal/engine/lazy.go:48` `callerPath`: loads as a side effect, and `batch.load` at :133 builds a fresh LoadFinds per load without saying why that is safe
+- Locality: `internal/engine/entry.go:29` `loadOn`: builds a fresh LoadFinds per lazy load without saying why that is safe
 - Locality: `internal/engine/load/path.go:132` `walkEvery`: a full-slice expression keeps each variant's append from overwriting
 - Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scanner with a special case for `{x as where}`
 - Shape: `internal/engine/tree/name.go:136` `NameScope.Kind`: the same rule as `opensScope` at `internal/engine/load/name.go:54`, in another package with no comment linking them, and its check order is load-bearing
 - Shape: `internal/engine/fence/names/route.go:87` `drawsDownTo`: indexes the levels, though `route`'s doc says no rule does
 - Self-sufficiency: `internal/engine/render/render.go:150` `readSibling`: clearing the pick is what makes every `{…}` draw afresh, and nothing nearby says so
 - Locality: `internal/engine/tree/renderedge.go:9` file header: rendering a child outside the `Rendered*` methods skips the cycle check, the repeat cap and the name fence, and `render/render.go:32` doesn't repeat it (PR #550's run)
-- Shape: `run.go:149` `readNeeds`: a stringly typed map of template names and `/run.x` paths, told apart by a leading `/` (PR #550's run)
-- Shape: `run.go:83` `planRun`: a full run planner at the root, where the API files are otherwise thin; it stubs categories and slices a TSV header by its first newline at `run.go:325` (PR #550's second run)
 - Shape: `internal/engine/tree/table.go:29` `RowsTable`: the pin set and the table each have two names, `rows.Pins` and `tree.PinSet` (PR #550's second run)
 
 - Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
@@ -332,8 +330,7 @@ The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #
 - Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
 - Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
 - Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
-- Locality: `internal/engine/lazy.go:107` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
-- Locality: `run.go:325` `runPlan.generator`: stubs other categories with an empty format for a reason given nowhere, and slices the table text on `dryLoad`'s fill order (PR #557's runs)
+- Locality: `internal/engine/lazy.go:76` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
 
 Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
 
@@ -358,7 +355,7 @@ Touches:
 - `internal/engine/fence/names/refusekeptandfreshfield.go`: `drawnAfresh` (small), `freshFieldReads` (small), `readsFieldApart` (small)
 - `internal/engine/tree/name.go`: `NameScope.Kind`
 - `internal/engine/load/name.go`: `opensScope`
-- `internal/engine/lazy.go`: `callerPath`, `batch.load` (small)
+- `internal/engine/entry.go`: `loadOn` (small)
 - `internal/engine/doc.go`: `lines 10-26` (small)
 
 ### 255. Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.

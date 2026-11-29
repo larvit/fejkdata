@@ -2211,7 +2211,7 @@ internal/invariant/ the one phrase every package panics with when an invariant b
 internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one input a template compiles from, and the kind an error names it by
 internal/proven/ what a proof knows of a value, and the bounds a calc takes from its operands
 internal/rows/  a table's rows: the TSV, the options proved over it, the links between tables, row selection and draws, and the pin set one path or one named pick fixes
-internal/runplan/ the plan of a run of linked templates: the order its templates are written in, what refuses a run, the data files each template loads over, and its seed
+internal/runplan/ the plan of a run of linked templates: the order its templates are written in, why a run is refused, the data files that give each template the rows it reads, and each template's seed
 internal/shipped/ the files generated from the shipped data, each as bytes: a module's manifest, the listing of every shipped path with its kinds, example and source, and the pins of the shipped shape and of the listing's shape
 internal/shipped/generate/ the command `go generate` runs, which writes those files, or with -repin the two pins
 data/           the shipped modules, each a Go package embedding its categories (JSON, and a TSV per table) and its manifest; Modules, which lists them; and the tests of the shipped data

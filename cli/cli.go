@@ -146,7 +146,7 @@ type system struct {
 	isFile func(name string) bool
 }
 
-// machine is the system of the machine fejkdata runs on, drawing from seed as on today.
+// machine is a system with the given seed and day, and the disk of the machine fejkdata runs on.
 func machine(seed uint64, today time.Time) system {
 	return system{seed: seed, today: today, create: createFile, isFile: isRegularFile}
 }

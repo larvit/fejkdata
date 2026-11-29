@@ -131,7 +131,8 @@ func (r runOf) dryLoad() (map[string]string, error) {
 	return tables, nil
 }
 
-// generator loads the data for rendering template, over the files the plan adds for it.
+// generator loads the data for rendering template: the caller's sources, then the files the plan
+// adds for it.
 func (r runOf) generator(template string, tables map[string]string) (*Generator, error) {
 	sources := r.c.sources[:len(r.c.sources):len(r.c.sources)]
 	root, err := engine.Load(append(sources, datafiles.Files(r.plan.Files(template, tables))))

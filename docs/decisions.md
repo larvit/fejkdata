@@ -934,7 +934,7 @@ digit drawn by data couldn't promise that.
 
 An `x` that is not one digit renders nothing, a visibly short number. Goal 4.7 loads a template
 whose part does nothing, and a typo such as `{fnr(s.name)}` shows at the first render. `todo.md` item 615 asks
-whether a load should refuse such a call instead, here and in the other ids that render nothing.
+whether a load should refuse such a call instead, here and in the other ids that don't render anything.
 
 The date is a row of `nb_NO.birth-day`: 365 days with the month already plus 80, since no layout
 adds 80 to a month. 29 February is left out, since the year is drawn apart. A D-number, whose day
@@ -2615,7 +2615,7 @@ Valid while every format's framing can be told from the count of records written
 
 2026-11-29, by the release review of 0.9.0. Applies the technical principle "Make the entry point the first thing a newcomer finds", which puts the entry point where its ecosystem puts it.
 
-The module root is the package a Go program imports, so Go puts its library files there. A test that reads an unexported name compiles only in the package's own folder, and 21 of the root's 50 test files read one, mostly the generator's `root` or `drawState`. Moving the other 29 would split one concern's tests over two folders: the tests of `cpr`, `nir`, `hetu` and `steuerid` would stay, and those of the other ids would move. So all of them stay, and the README's Layout lists the nine library files first, each with what it holds.
+The module root is the package a Go program imports, so Go puts its library files there. A test that reads an unexported name compiles only in the package's own folder, and eight of the root's 50 test files read the generator's `root` or `drawState`. Moving the others would split one concern's tests over two folders. So all of them stay, and the README's Layout lists the eight library files first, each with what it holds.
 
 Rejected: a folder of external test packages by topic. A reader would look for an id's tests in two places.
 
