@@ -106,3 +106,10 @@ func TestBuiltinPersonasKodsReadsTheDateOfABornCall(t *testing.T) {
 		}
 	}
 }
+
+func TestBuiltinPersonasKodsPrintsNoCodeForABornDayAfter2099(t *testing.T) {
+	f := engineOn(22, time.Date(2150, time.June, 1, 0, 0, 0, 0, time.UTC))
+	if got := mustRender(t, f, `{"format":"{personaskods(date)}","date":"{born(0,10,'20060102')}"}`); got != "" {
+		t.Errorf("personaskods for someone born after 2099 = %q, want nothing", got)
+	}
+}
