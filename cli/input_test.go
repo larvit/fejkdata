@@ -45,7 +45,7 @@ func (failingReader) Read([]byte) (int, error) { return 0, errors.New("bad file 
 
 func TestRunUnreadableStdinIsMisuse(t *testing.T) {
 	var out, errb bytes.Buffer
-	if code := run("fejkdata", shipped, nil, system{1, testDay}, failingReader{}, &out, &errb); code != 2 || !strings.Contains(errb.String(), "cannot be read") {
+	if code := run("fejkdata", shipped, nil, machine(1, testDay), failingReader{}, &out, &errb); code != 2 || !strings.Contains(errb.String(), "cannot be read") {
 		t.Errorf("run with an unreadable stdin = %d, %q; want misuse naming it", code, errb.String())
 	}
 }

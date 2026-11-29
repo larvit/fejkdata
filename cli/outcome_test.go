@@ -85,7 +85,7 @@ func TestRunPrintsTheOutcomesMessageThenItsAdvice(t *testing.T) {
 				want += outcome.Advice + "\n"
 			}
 			var errb bytes.Buffer
-			if code := run("fejkdata", shipped, args, system{1, testDay}, strings.NewReader("{/sv_SE.time}"), io.Discard, &errb); code != outcome.ExitCode || errb.String() != want {
+			if code := run("fejkdata", shipped, args, machine(1, testDay), strings.NewReader("{/sv_SE.time}"), io.Discard, &errb); code != outcome.ExitCode || errb.String() != want {
 				t.Errorf("run = %d, %q; want %d, %q", code, errb.String(), outcome.ExitCode, want)
 			}
 		})

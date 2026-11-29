@@ -29,7 +29,7 @@ func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("disk ful
 
 func TestRunSQLWriteFailureFails(t *testing.T) {
 	var errb bytes.Buffer
-	code := run("fejkdata", shipped, []string{"--seed", "1", "--format", "sql", "--data-path", recordDir(t)}, system{1, testDay}, strings.NewReader("{/users}"), failingWriter{}, &errb)
+	code := run("fejkdata", shipped, []string{"--seed", "1", "--format", "sql", "--data-path", recordDir(t)}, machine(1, testDay), strings.NewReader("{/users}"), failingWriter{}, &errb)
 	if code != 1 {
 		t.Fatalf("run = %d, want 1", code)
 	}

@@ -140,8 +140,27 @@ type invocation struct {
 
 // system holds what the machine gives where no flag does.
 type system struct {
-	seed  uint64
-	today time.Time
+	seed   uint64
+	today  time.Time
+	create func(folder, name string) (io.WriteCloser, error)
+	isFile func(name string) bool
+}
+
+// machine is the system of the machine fejkdata runs on, drawing from seed as on today.
+func machine(seed uint64, today time.Time) system {
+	return system{seed: seed, today: today, create: createFile, isFile: isRegularFile}
+}
+
+func createFile(folder, name string) (io.WriteCloser, error) {
+	if err := os.MkdirAll(folder, 0o777); err != nil {
+		return nil, err
+	}
+	return os.Create(filepath.Join(folder, name))
+}
+
+func isRegularFile(name string) bool {
+	fi, err := os.Stat(name)
+	return err == nil && fi.Mode().IsRegular()
 }
 
 func (in invocation) options(modules []fs.FS, sys system) []fejkdata.Option {
@@ -191,7 +210,7 @@ func Main(modules ...fs.FS) int {
 	if fi, err := os.Stdin.Stat(); err == nil && fi.Mode()&os.ModeCharDevice != 0 {
 		stdin = nil
 	}
-	return run(commandName(os.Args[0]), modules, os.Args[1:], system{rand.Uint64(), time.Now()}, stdin, os.Stdout, os.Stderr)
+	return run(commandName(os.Args[0]), modules, os.Args[1:], machine(rand.Uint64(), time.Now()), stdin, os.Stdout, os.Stderr)
 }
 
 // Execute is Main over the arguments and streams it is given, returning what the run came to in
@@ -199,7 +218,7 @@ func Main(modules ...fs.FS) int {
 // WebAssembly build. It runs as fejkdata, args are the arguments after the command's name, and a
 // nil stdin is a terminal, which holds no template.
 func Execute(args []string, stdin io.Reader, stdout io.Writer, modules ...fs.FS) Outcome {
-	return execute("fejkdata", modules, args, system{rand.Uint64(), time.Now()}, stdin, stdout)
+	return execute("fejkdata", modules, args, machine(rand.Uint64(), time.Now()), stdin, stdout)
 }
 
 // commandName is the name the command runs under: the file arg0 names, less a Windows
@@ -229,10 +248,12 @@ func execute(name string, modules []fs.FS, args []string, sys system, stdin io.R
 		return misuse(name, StageArguments, err)
 	}
 	if in.help || in.version {
-		io.WriteString(stdout, about(name, in.help))
+		if _, err := io.WriteString(stdout, about(name, in.help)); err != nil {
+			return failure(name, err)
+		}
 		return Outcome{}
 	}
-	if err := in.check(name); err != nil {
+	if err := in.check(name, sys.isFile); err != nil {
 		return misuse(name, StageArguments, err)
 	}
 	if err := in.render(name, modules, sys, stdin, stdout); err != nil {
@@ -259,16 +280,18 @@ func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.R
 		return err
 	}
 	if in.list {
-		writeLines(stdout, f.List())
-		return nil
+		return writeLines(stdout, f.List())
 	}
 	return in.write(f, src, stdout)
 }
 
-func writeLines(w io.Writer, lines []string) {
+func writeLines(w io.Writer, lines []string) error {
 	for _, l := range lines {
-		fmt.Fprintln(w, l)
+		if _, err := fmt.Fprintln(w, l); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 // about is what --help prints where wantsHelp is set, else what --version prints.
