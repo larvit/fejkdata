@@ -17,11 +17,19 @@ func checkIDDates(o tree.Op, l *tree.LoadFinds) error {
 			continue
 		}
 		d := o.Operands()[i]
-		if why := idDates(d.Leaves(), l, map[tree.Node]bool{}); why != "" {
+		if why := readIDDate(d, l, map[tree.Node]bool{}); why != "" {
 			return fmt.Errorf("%s is not proven a date written %s: %s; write one such as 19680528, or read a field whose format is {born(min,max,'%[2]s')} or {date(from,to,'%[2]s')}", d.Spelling(), builtinfunc.IDDateLayout, why)
 		}
 	}
 	return nil
+}
+
+// readIDDate proves a, which prints one value, unless it reads a distinct draw's members joined.
+func readIDDate(a tree.Read, l *tree.LoadFinds, seen map[tree.Node]bool) string {
+	if a.ReadsJoined() {
+		return fmt.Sprintf("{%s} joins several values", a.Spelling())
+	}
+	return idDates(a.Leaves(), l, seen)
 }
 
 func idDates(nodes []tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) string {
@@ -59,11 +67,20 @@ func templateIDDate(t *tree.Template, l *tree.LoadFinds, seen map[tree.Node]bool
 	switch {
 	case !alone:
 	case readsOneValue(o.Token()):
-		return idDates(o.AlternativeLeaves(), l, seen)
+		return readIDDates(o.Alternatives(), l, seen)
 	case o.Token().Kind == grammar.BuiltinCall:
 		return dateCallIDDate(o.Token())
 	}
 	return fmt.Sprintf("it renders %q", t.Format())
+}
+
+func readIDDates(reads []tree.Read, l *tree.LoadFinds, seen map[tree.Node]bool) string {
+	for _, a := range reads {
+		if why := readIDDate(a, l, seen); why != "" {
+			return why
+		}
+	}
+	return ""
 }
 
 // readsOneValue says whether tok is a path read printing a value as it stands: a where clause may
