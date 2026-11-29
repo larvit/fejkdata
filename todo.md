@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 616`
+`Next ID = 730`
 
 ## Renamed
 
@@ -25,6 +25,44 @@
 | 243 | 0.10.0 |  |  | **Add `en_US.ein`, drawing only the prefixes the IRS assigns.** | 2 | 1 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 616 | 0.10.0 |  |  | **Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 617 | 0.10.0 | 616 |  | **Add `de_AT`'s national personal id, the social insurance number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 622 | 0.10.0 |  |  | **Add `nl_BE` with its given names by sex, last names and titles, and `nl_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 623 | 0.10.0 | 622 |  | **Add `nl_BE`'s national personal id, the national register number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 628 | 0.10.0 |  |  | **Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 629 | 0.10.0 | 628 |  | **Add `bg_BG`'s national personal id, the EGN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 634 | 0.10.0 |  |  | **Add `hr_HR` with its given names by sex, last names and titles, and `hr_HR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 635 | 0.10.0 | 634 |  | **Add `hr_HR`'s national personal id, the OIB, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 640 | 0.10.0 |  |  | **Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 641 | 0.10.0 | 640 |  | **Add `el_CY`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 646 | 0.10.0 |  |  | **Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 647 | 0.10.0 | 646 |  | **Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 652 | 0.10.0 |  |  | **Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 653 | 0.10.0 | 652 |  | **Add `el_GR`'s national personal id, the AMKA, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 658 | 0.10.0 |  |  | **Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 659 | 0.10.0 | 658 |  | **Add `hu_HU`'s national personal id, the personal identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 664 | 0.10.0 |  |  | **Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 665 | 0.10.0 | 664 |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 670 | 0.10.0 |  |  | **Add `it_IT` with its given names by sex, last names and titles, and `it_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 671 | 0.10.0 | 670 |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 676 | 0.10.0 |  |  | **Add `fr_LU` with its given names by sex, last names and titles, and `fr_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 677 | 0.10.0 | 676 |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 682 | 0.10.0 |  |  | **Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 683 | 0.10.0 | 682 |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 688 | 0.10.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 689 | 0.10.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 701 | 0.10.0 | 700 |  | **Add `pt_PT`'s national personal id, the NIF, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 713 | 0.10.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 718 | 0.10.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 719 | 0.10.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 724 | 0.10.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 725 | 0.10.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 245 | 0.10.0 |  |  | **Draw `en_US.phone` from every area code NANPA has in service.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 2, 3.2 by 3 | 3.2 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
 | 572 | 0.10.0 | 567 |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
@@ -32,12 +70,88 @@
 | 569 | 0.10.0 | 567 |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
 | 466 | 0.10.0 |  | decision | **Number a pick's memo slots at load and index child rows by parent row, so a render allocates no per-pick map.** | 3 | 1 | 2 | 4 | 5 | 12.3 by 4, 12.1 by 2 | 3.0 |
 | 326 | 0.10.0 | 205 |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 618 | 0.10.0 | 616 |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 624 | 0.10.0 | 622 |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 630 | 0.10.0 | 628 |  | **Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 636 | 0.10.0 | 634 |  | **Add `hr_HR.phone`, drawn from Croatia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 642 | 0.10.0 | 640 |  | **Add `el_CY.phone`, drawn from Cyprus's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 648 | 0.10.0 | 646 |  | **Add `cs_CZ.phone`, drawn from Czechia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 654 | 0.10.0 | 652 |  | **Add `el_GR.phone`, drawn from Greece's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 660 | 0.10.0 | 658 |  | **Add `hu_HU.phone`, drawn from Hungary's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 666 | 0.10.0 | 664 |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 672 | 0.10.0 | 670 |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 678 | 0.10.0 | 676 |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 684 | 0.10.0 | 682 |  | **Add `mt_MT.phone`, drawn from Malta's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 690 | 0.10.0 | 688 |  | **Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 696 | 0.10.0 | 694 |  | **Add `pl_PL.phone`, drawn from Poland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 702 | 0.10.0 | 700 |  | **Add `pt_PT.phone`, drawn from Portugal's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 708 | 0.10.0 | 706 |  | **Add `ro_RO.phone`, drawn from Romania's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 714 | 0.10.0 | 712 |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 720 | 0.10.0 | 718 |  | **Add `sl_SI.phone`, drawn from Slovenia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 726 | 0.10.0 | 724 |  | **Add `es_ES.phone`, drawn from Spain's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 328 | 0.10.0 | 205 |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 619 | 0.10.0 | 616 |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 625 | 0.10.0 | 622 |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 631 | 0.10.0 | 628 |  | **Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 637 | 0.10.0 | 634 |  | **Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 643 | 0.10.0 | 640 |  | **Add `el_CY.company`, `el_CY.email` and `el_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 649 | 0.10.0 | 646 |  | **Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 655 | 0.10.0 | 652 |  | **Add `el_GR.company`, `el_GR.email` and `el_GR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 661 | 0.10.0 | 658 |  | **Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 667 | 0.10.0 | 664 |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 673 | 0.10.0 | 670 |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 679 | 0.10.0 | 676 |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 685 | 0.10.0 | 682 |  | **Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 691 | 0.10.0 | 688 |  | **Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 697 | 0.10.0 | 694 |  | **Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 703 | 0.10.0 | 700 |  | **Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 709 | 0.10.0 | 706 |  | **Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 715 | 0.10.0 | 712 |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 721 | 0.10.0 | 718 |  | **Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 727 | 0.10.0 | 724 |  | **Add `es_ES.company`, `es_ES.email` and `es_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.10.0 |  | decision | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 496 | 0.10.0 |  |  | **Name each `geo.DE` Kreis in one style, as Destatis's Gemeindeverzeichnis names it.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.2 by 2 | 1.2 |
 | 324 | 0.10.0 | 205 |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 620 | 0.10.0 | 616 |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 626 | 0.10.0 | 622 |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 632 | 0.10.0 | 628 |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 638 | 0.10.0 | 634 |  | **Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 644 | 0.10.0 | 640 |  | **Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 650 | 0.10.0 | 646 |  | **Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 656 | 0.10.0 | 652 |  | **Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 662 | 0.10.0 | 658 |  | **Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 668 | 0.10.0 | 664 |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 674 | 0.10.0 | 670 |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 680 | 0.10.0 | 676 |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 686 | 0.10.0 | 682 |  | **Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 692 | 0.10.0 | 688 |  | **Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 698 | 0.10.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 704 | 0.10.0 | 700 |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 710 | 0.10.0 | 706 |  | **Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 716 | 0.10.0 | 712 |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 722 | 0.10.0 | 718 |  | **Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 728 | 0.10.0 | 724 |  | **Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 271 | 0.10.0 |  |  | **Give `geo/FR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 325 | 0.10.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 621 | 0.10.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 627 | 0.10.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 633 | 0.10.0 | 632 |  | **Give `geo/BG`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 639 | 0.10.0 | 638 |  | **Give `geo/HR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 645 | 0.10.0 | 644 |  | **Give `geo/CY`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 651 | 0.10.0 | 650 |  | **Give `geo/CZ`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 657 | 0.10.0 | 656 |  | **Give `geo/GR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 663 | 0.10.0 | 662 |  | **Give `geo/HU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 669 | 0.10.0 | 668 |  | **Give `geo/IE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 675 | 0.10.0 | 674 |  | **Give `geo/IT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 681 | 0.10.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 687 | 0.10.0 | 686 |  | **Give `geo/MT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 693 | 0.10.0 | 692 |  | **Give `geo/NL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 699 | 0.10.0 | 698 |  | **Give `geo/PL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 705 | 0.10.0 | 704 |  | **Give `geo/PT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 711 | 0.10.0 | 710 |  | **Give `geo/RO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 717 | 0.10.0 | 716 |  | **Give `geo/SK`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 723 | 0.10.0 | 722 |  | **Give `geo/SI`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 729 | 0.10.0 | 728 |  | **Give `geo/ES`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 495 | 0.10.0 |  |  | **Weigh `geo.DE`'s places and Länder by population, not by the postal codes they hold.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 3.2 by 3 | 0.8 |
 | 63 | 0.10.0 |  |  | **Pair a street with its exact postnummer.** | 3 | 2 | 3 | 6 | 6 | 1 by 2, 3 by 6 | 0.7 |
@@ -293,6 +407,27 @@ The IRS's prefix list is facts. [Source research](docs/research/research-sources
 
 Find the issuer's rules, and a test series if it publishes one, first.
 
+### 616. Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.
+
+nl_BE|BE|Belgium|national register number|y
+bg_BG|BG|Bulgaria|EGN|y
+hr_HR|HR|Croatia|OIB|y
+el_CY|CY|Cyprus|identity card number|n
+cs_CZ|CZ|Czechia|rodné číslo|y
+el_GR|GR|Greece|AMKA|y
+hu_HU|HU|Hungary|personal identification number|y
+en_IE|IE|Ireland|PPS number|y
+it_IT|IT|Italy|codice fiscale|y
+fr_LU|LU|Luxembourg|national identification number|y
+mt_MT|MT|Malta|identity card number|n
+nl_NL|NL|the Netherlands|BSN|y
+pl_PL|PL|Poland|PESEL|y
+pt_PT|PT|Portugal|NIF|y
+ro_RO|RO|Romania|CNP|y
+sk_SK|SK|Slovakia|rodné číslo|y
+sl_SI|SI|Slovenia|EMŠO|y
+es_ES|ES|Spain|DNI|y
+
 ### 245. Draw `en_US.phone` from every area code NANPA has in service.
 
 Today it draws 21 area codes; the exchange already ships as `en_US.phone-exchange`. No research file covers NANPA yet: find its list of area codes in service and that list's licence first.
@@ -344,6 +479,82 @@ GeoNames spells a Kreis sometimes bare ("Heidekreis") and sometimes with its kin
 
 Read them from the register the streets item names, Staðfangaskrá, where it holds them; else find an open source first.
 
+### 620. Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 626. Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 632. Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 638. Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 644. Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 650. Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 656. Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 662. Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 668. Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 674. Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 680. Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 686. Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 692. Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 698. Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 704. Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 710. Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 716. Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 722. Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+### 728. Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
 ### 271. Give `geo/FR`'s places their streets.
 
 The Base Adresse Nationale (Licence Ouverte 2.0) holds every street with its code postal.
@@ -351,6 +562,82 @@ The Base Adresse Nationale (Licence Ouverte 2.0) holds every street with its cod
 ### 325. Give `geo/IS`'s places their streets.
 
 Staðfangaskrá, Iceland's address register, holds every street with its póstnúmer.
+
+### 621. Give `geo/AT`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 627. Give `geo/BE`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 633. Give `geo/BG`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 639. Give `geo/HR`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 645. Give `geo/CY`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 651. Give `geo/CZ`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 657. Give `geo/GR`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 663. Give `geo/HU`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 669. Give `geo/IE`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 675. Give `geo/IT`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 681. Give `geo/LU`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 687. Give `geo/MT`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 693. Give `geo/NL`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 699. Give `geo/PL`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 705. Give `geo/PT`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 711. Give `geo/RO`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 717. Give `geo/SK`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 723. Give `geo/SI`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+### 729. Give `geo/ES`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
 ### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
 
