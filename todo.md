@@ -19,7 +19,6 @@
 | 615 | 0.10.0 |  | decision | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 2 | 1 | 2 | 3 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 86 | 0.10.0 |  |  | **Read both `en_US.phone` formats' area codes from one category, as their exchange reads `en_US.phone-exchange`.** | 1 | 1 | 1 | 1 | 2 | code health by 2 | 5.2 |
-| 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
 | 154 | 0.10.0 |  |  | **Add `en_US.routing`, an ABA routing number over the Fed's prefix ranges with its check digit drawn by `{aba()}`.** | 1 | 1 | 2 | 2 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
@@ -474,16 +473,6 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `docs/locales/en_US.md`: `## US phone numbers` (small)
 - `CHANGELOG.md`
-
-### 606. Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.
-
-Filed from an outside reviewer's finding on item 393's pull request: the `FakeRun` example read `/sv_SE.person` and loaded no shipped module, so it returned a load error. `readme_test.go` runs every `json` block and the Python and npm tests run theirs, and nothing runs a `go` block. Wrap each block in a `main` with the imports it names, build it against the working tree, and run it over the data files the README tells the reader to save.
-
-Touches:
-
-- `readme_test.go`: `exampleFiles`, `packageDir`
-- `readme_go_test.go`
-- `README.md`: `## Library`, `### Go tests`
 
 ### 788. Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.
 
