@@ -2,6 +2,7 @@ package fence
 
 import (
 	"fmt"
+	"math"
 
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/datatype"
@@ -42,14 +43,15 @@ func (p *valueProof) proveDigit(need builtinfunc.Need, n tree.Read) error {
 	return nil
 }
 
-// outside says why some render v proves may be no integer from lo to hi, or "" where none can be.
+// outside says why a render that v bounds may be something other than an integer from lo to hi, or
+// "" where none can be. A lower bound of -0 means a render may print -0, which is no digit.
 func outside(v proven.Facts, lo, hi float64) string {
 	switch {
 	case v.NotOperand != "":
 		return v.NotOperand
 	case v.Not[datatype.Integer] != "":
 		return v.Not[datatype.Integer]
-	case v.Lo < lo || v.Hi > hi:
+	case v.Lo < lo || v.Hi > hi || math.Signbit(v.Lo):
 		return fmt.Sprintf("it may print %g to %g", v.Lo, v.Hi)
 	}
 	return ""

@@ -27,6 +27,20 @@ func IDDate(text string) (time.Time, bool) {
 	return d, err == nil && d.Year() >= 1800 && d.Year() <= 2099
 }
 
+// DrawsOnlyIDDates reports whether every day a date or born call may draw is one of 1800 to 2099, as
+// far as its arguments say: false for a date call whose fixed bounds reach outside those years. A
+// born call and a date call relative to today depend on the caller's today, so they report true.
+func DrawsOnlyIDDates(name string, args []string) bool {
+	if name != "date" {
+		return true
+	}
+	from, to, err := dayBounds(args)
+	if err != nil {
+		panic(invariant.Broken("builtin args %q reached the id date proof unvalidated: %v", args[:2], err))
+	}
+	return from.relative || (from.day.Year() >= 1800 && to.day.Year() <= 2099)
+}
+
 // provenDigit is the one digit operand holds, which the load proved it holds.
 func provenDigit(name, operand string) byte {
 	if len(operand) != 1 || operand[0] < '0' || operand[0] > '9' {
