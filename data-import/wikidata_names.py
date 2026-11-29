@@ -29,14 +29,16 @@ SELECT ?s (COUNT(DISTINCT ?p) AS ?people) WHERE {{
 }} GROUP BY ?s"""}).encode()
 
 
-def bearers(labels: Iterable[str], language: str, country: str, cache: str) -> dict[str, int]:
+def bearers(
+	labels: Iterable[str], language: str, country: str, cache: str, fetch: Callable[..., bytes] = source.fetch, batch: int = BATCH
+) -> dict[str, int]:
 	"""How many people of the country (a Wikidata item such as `Q142`) bear a family name carrying each label; a label that no family name carries is missing."""
 	asked = sorted(set(labels))
-	bodies = [question(asked[i : i + BATCH], language, country) for i in range(0, len(asked), BATCH)]
+	bodies = [question(asked[i : i + batch], language, country) for i in range(0, len(asked), batch)]
 
 	def answer(body: bytes) -> dict[str, int]:
 		name = "wikidata-names-" + hashlib.sha1(body).hexdigest()[:16] + ".json"
-		got = source.fetch(ENDPOINT, cache, name, magic=b"{", data=body, headers={"Accept": "application/sparql-results+json"})
+		got = fetch(ENDPOINT, cache, name, magic=b"{", data=body, headers={"Accept": "application/sparql-results+json"})
 		return {b["s"]["value"]: int(b["people"]["value"]) for b in json.loads(got)["results"]["bindings"]}
 
 	return {label: people for body in bodies for label, people in answer(body).items()}

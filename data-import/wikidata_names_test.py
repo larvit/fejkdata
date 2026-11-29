@@ -2,9 +2,7 @@ import json
 import unittest
 import urllib.parse
 from collections.abc import Iterable
-from unittest import mock
 
-import source
 import wikidata_names
 
 
@@ -43,8 +41,7 @@ class Bearers(unittest.TestCase):
 			asked.append(query(data))
 			return answer(("Lefèvre", 328), ("Lefevre", 63))
 
-		with mock.patch.object(source, "fetch", fetch):
-			found = wikidata_names.bearers(["Lefèvre", "Lefevre", "Lefèvre"], "fr", "Q142", "cache")
+		found = wikidata_names.bearers(["Lefèvre", "Lefevre", "Lefèvre"], "fr", "Q142", "cache", fetch)
 		self.assertEqual(found, {"Lefèvre": 328, "Lefevre": 63})
 		self.assertEqual(len(asked), 1)
 		self.assertEqual(asked[0].count('"Lefèvre"@fr'), 1)
@@ -71,8 +68,7 @@ class Bearers(unittest.TestCase):
 			asked.append(data)
 			return answer()
 
-		with mock.patch.object(source, "fetch", fetch), mock.patch.object(wikidata_names, "BATCH", 2):
-			wikidata_names.bearers(["Aa", "Bb", "Cc", "Dd", "Ee"], "en", "Q30", "cache")
+		wikidata_names.bearers(["Aa", "Bb", "Cc", "Dd", "Ee"], "en", "Q30", "cache", fetch, 2)
 		self.assertEqual(len(asked), 3)
 
 
