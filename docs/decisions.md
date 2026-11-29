@@ -1125,7 +1125,7 @@ print a day from 1800 to 2099, written `YYYYMMDD`. The load must prove that each
 prints what its call needs. Where it can't, the template fails to load, and the error names the
 operand and how to fix it. Each call used to print no id instead. So a template that read the wrong
 field loaded, wrote a short id or none into every row, and exited 0. Goals 5.1 and 5.4 rank above
-goal 4.7 here, and goal 3 gains, since no row holds an id that fails its check. The owner chose to
+goal 4.7 here, and goal 3 gains, since no row holds an id built from a bad operand. The owner chose to
 refuse a bad sex or digit operand, since such an error slips in undetected. The date operand follows
 for the same reason.
 
@@ -1136,7 +1136,7 @@ prints the day. A fixed day loads, read directly, through a nested template or f
 whose every cell holds one. So does a `born` call written `20060102`, and a `date` call written so
 whose fixed bounds lie within 1800 to 2099.
 
-Three cases still print no id, since the load can't prove them:
+Three cases still load and write a wrong id or none, since the load can't prove them:
 
 - A `born` call, or a `date` call counted from today, can draw a day outside 1800 to 2099.
 - `{cpr(x)}` and `{hetu(x)}` take the year that the digits before them name, counted back from
