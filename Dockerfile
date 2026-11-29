@@ -88,6 +88,16 @@ COPY testdata/is_template.json /testdata/is_template.json
 COPY --from=cli /fejkdata /fejkdata
 RUN cd /npm-package && FEJKDATA_CLI=/fejkdata node --test && touch /tested
 
+# Not one of the build's checks: `docker compose run --rm --build npm-mutate` runs it.
+FROM npm-package AS npm-package-mutate
+# StrykerJS stops a run that timed out through `ps`.
+RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
+RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.1.1
+COPY --from=npm-package-deno /usr/bin/deno /usr/local/bin/deno
+WORKDIR /npm-package
+ENV FEJKDATA_CLI=/fejkdata
+CMD ["stryker", "run", "stryker.config.json"]
+
 FROM node:22.3.0-slim AS npm-package-lowest
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md

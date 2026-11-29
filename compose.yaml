@@ -78,6 +78,13 @@ services:
     mem_limit: 8g
     memswap_limit: 8g
 
+  npm-mutate:
+    build:
+      context: .
+      target: npm-package-mutate
+    mem_limit: 8g
+    memswap_limit: 8g
+
   build:
     <<: *go
     command: go build ./...

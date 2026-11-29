@@ -1,0 +1,11 @@
+{
+	"$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-js/v10.1.1/packages/core/schema/stryker-schema.json",
+	"mutate": ["index.js"],
+	"testRunner": "command",
+	"commandRunner": {
+		"command": "node --test && deno test --no-check --no-lock --allow-net --allow-read --allow-import --allow-env=__STRYKER_ACTIVE_MUTANT__ load.deno.js"
+	},
+	"inPlace": true,
+	"concurrency": 1,
+	"reporters": ["clear-text", "progress-append-only"]
+}
