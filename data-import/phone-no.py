@@ -21,14 +21,14 @@ SOURCE = "https://stenonicprdnoea01.blob.core.windows.net/enonicpubliccontainer/
 DATA = Path(__file__).resolve().parent.parent / "data" / "nb_NO"
 CACHE = Path(__file__).resolve().parent / "cache"
 MOBILE, FIXED = "Mobilnummer", "Fastnettnummer"
-KINDS = {MOBILE: "phone-mobile-prefix.tsv", FIXED: "phone-fixed-prefix.tsv"}
+OUTPUTS = {MOBILE: DATA / "phone-mobile-prefix.tsv", FIXED: DATA / "phone-fixed-prefix.tsv"}
 
 
 def assigned(register: bytes) -> dict[str, list[int]]:
 	"""The four-digit prefixes whose ten thousand numbers are all assigned, per kind of number."""
-	thousands: dict[str, set[int]] = {kind: set() for kind in KINDS}
+	thousands: dict[str, set[int]] = {kind: set() for kind in OUTPUTS}
 	for row in csv.DictReader(io.StringIO(register.decode("utf-8-sig"))):
-		if row["Status"] != "Tildelt" or row["Kategori"] not in KINDS:
+		if row["Status"] != "Tildelt" or row["Kategori"] not in OUTPUTS:
 			continue
 		ends = [row[k].replace(" ", "") for k in ("Fra", "Til")]
 		if not all(len(e) == 8 and e.isdigit() for e in ends):
@@ -47,8 +47,8 @@ def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	parser.add_argument("--cache", default=str(CACHE))
 	parser.add_argument("--source", default=SOURCE)
-	parser.add_argument("--out-mobile", default=str(DATA / KINDS[MOBILE]))
-	parser.add_argument("--out-fixed", default=str(DATA / KINDS[FIXED]))
+	parser.add_argument("--out-mobile", default=str(OUTPUTS[MOBILE]))
+	parser.add_argument("--out-fixed", default=str(OUTPUTS[FIXED]))
 	args = parser.parse_args()
 	prefixes = assigned(source.fetch(args.source, args.cache, "E164.csv", magic=b"\xef\xbb\xbf\"Fra\""))
 	for kind, out in ((MOBILE, args.out_mobile), (FIXED, args.out_fixed)):
