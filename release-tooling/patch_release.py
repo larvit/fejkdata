@@ -252,7 +252,7 @@ def unreleased_breaking(last: str, notes: Callable[[str], str]) -> list[str]:
 
 def publish_on_forge(text: str, sha: str) -> tuple[int, str | None]:
 	try:
-		return publish_release.publish(text, sha)
+		return publish_release.publish(text, sha, publish_release.request, publish_release.git)
 	except urllib.error.URLError as err:
 		raise ValueError(f"cannot publish the release: {err}") from err
 

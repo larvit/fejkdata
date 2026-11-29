@@ -45,10 +45,11 @@ func TestShippedDataCategories(t *testing.T) {
 					}
 				})
 			})
+			if c.sv == nil {
+				// The shared tests over data/locales_test.go's shippedLocales cover it.
+				return
+			}
 			t.Run("sv_SE", func(t *testing.T) {
-				if c.sv == nil {
-					t.Skip("the shared tests over data/locales_test.go's shippedLocales cover it")
-				}
 				fejktest.EachDraw(200, func() string { return fejktest.Fake(t, f, "sv_SE."+c.path) }, func(v string) {
 					if !c.sv.MatchString(v) {
 						t.Fatalf("sv_SE %s = %q, want %s", c.path, v, c.sv)

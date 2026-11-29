@@ -336,7 +336,7 @@ class Cut(Repository):
 			clock.datetime.now.return_value = datetime.datetime(2030, 1, 2, 23, 59, 59, tzinfo=datetime.UTC)
 			self.assertEqual(self.main_cut(), (0, "", "tag=v0.1.1\n"))
 		self.assertTrue(self.shipped["CHANGELOG.md"].startswith("# Changelog\n\n## 0.1.1 - 2030-01-02\n\n"))
-		self.published.assert_called_once_with(self.shipped["CHANGELOG.md"], "abc123")
+		self.published.assert_called_once_with(self.shipped["CHANGELOG.md"], "abc123", publish_release.request, publish_release.git)
 
 	def test_main_reads_a_go_minor_s_release_notes(self) -> None:
 		with mock.patch.object(go_release_notes, "fetch", return_value=NOTES):
