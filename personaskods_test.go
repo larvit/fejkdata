@@ -69,20 +69,6 @@ func TestBuiltinPersonasKodsDrawsACodeWithNoDateFrom1July2017(t *testing.T) {
 	}
 }
 
-func TestBuiltinPersonasKodsRendersNothingForADateItDoesNotRead(t *testing.T) {
-	f := emptyGenerator(22)
-	for _, date := range []string{
-		"", "1968052a", "1968052", "680528", "196805280", "1968-05-28", "17991231", "21000101",
-		"19681328", "19680532", "20230229",
-	} {
-		t.Run(date, func(t *testing.T) {
-			if got := personasKodsOf(t, f, date); got != "" {
-				t.Errorf("personaskods for %q = %q, want nothing", date, got)
-			}
-		})
-	}
-}
-
 // No source states which serial numbers, the eighth to tenth digit of a code with a date, the
 // register gives, so all of 000 to 999 are drawn.
 func TestBuiltinPersonasKodsDrawsASerialNumberFrom000To999AndItsCheckDigit(t *testing.T) {

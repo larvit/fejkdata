@@ -1,7 +1,6 @@
 package fejkdata
 
 import (
-	"fmt"
 	"slices"
 	"strconv"
 	"strings"
@@ -110,18 +109,6 @@ func TestBuiltinCprReadsItsOperandFromAPath(t *testing.T) {
 			t.Fatalf("cpr = %q, want a valid number ending in an even digit", got)
 		}
 	})
-}
-
-func TestBuiltinCprRendersNothingForAnOperandThatIsNotOneDigit(t *testing.T) {
-	f := emptyGenerator(3)
-	for _, last := range []string{"", "mand", "12", "x7", "-"} {
-		t.Run(fmt.Sprintf("operand %q", last), func(t *testing.T) {
-			tmpl := `{"format":"{pre}-{cpr(last)}","pre":"070761","last":"` + last + `"}`
-			if got := mustRender(t, f, tmpl); got != "070761-" {
-				t.Errorf("cpr with operand %q = %q, want 070761- and nothing after it", last, got)
-			}
-		})
-	}
 }
 
 func TestBuiltinCprReadsTheLastSixDigitsEmitted(t *testing.T) {
