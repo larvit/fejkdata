@@ -437,7 +437,6 @@ Touches:
 - `internal/builtinfunc/personaskods.go`: `personasKodsPrep` (small)
 - `docs/decisions.md`: `## The Norwegian id draws Skatteetaten's synthetic series`, `## The Danish id draws valid CPR numbers over the last hundred years`, `## The Estonian id draws valid isikukoodid over the last hundred years`, `` ## The Finnish id draws DVV's unissued 900 to 999, and `henkilotunnus-issued` the issued 002 to 899 through `{hetu(x,'issued')}` ``
 - `README.md`: `### Functions` (small)
-- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 603. Add a mutation tool for JavaScript.
 
@@ -472,7 +471,6 @@ Touches:
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
 - `docs/locales/en_US.md`: `## US phone numbers` (small)
-- `CHANGELOG.md`
 
 ### 788. Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.
 
@@ -494,7 +492,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 789. Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.
@@ -511,7 +508,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 154. Add `en_US.routing`, an ABA routing number over the Fed's prefix ranges with its check digit drawn by `{aba()}`.
@@ -528,7 +524,6 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `docs/locales/en_US.md`
 - `data/english_test.go`
-- `CHANGELOG.md`
 
 ### 243. Add `en_US.ein`, drawing only the prefixes the IRS assigns.
 
@@ -547,7 +542,6 @@ Touches:
 - `docs/locales/en_US.md`: `## Social Security numbers and ITINs`
 - `data/english_test.go`: `TestShippedUSTaxIds`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 205. Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.
 
@@ -569,7 +563,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 327. Add `is_IS`'s national personal id, the kennitala, with its check digits.
@@ -588,7 +581,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 616. Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.
@@ -630,7 +622,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 617. Add `de_AT`'s national personal id, the social insurance number, with its check digits.
@@ -649,7 +640,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 622. Add `nl_BE` with its given names by sex, last names and titles, and `nl_BE.person`.
@@ -672,7 +662,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 623. Add `nl_BE`'s national personal id, the national register number, with its check digits.
@@ -691,7 +680,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 628. Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.
@@ -714,7 +702,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 629. Add `bg_BG`'s national personal id, the EGN, with its check digits.
@@ -733,7 +720,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 634. Add `hr_HR` with its given names by sex, last names and titles, and `hr_HR.person`.
@@ -756,7 +742,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 635. Add `hr_HR`'s national personal id, the OIB, with its check digits.
@@ -775,7 +760,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 640. Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.
@@ -798,7 +782,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 641. Add `el_CY`'s national personal id, the identity card number.
@@ -817,7 +800,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 646. Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.
@@ -840,7 +822,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 647. Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.
@@ -859,7 +840,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 652. Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.
@@ -882,7 +862,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 653. Add `el_GR`'s national personal id, the AMKA, with its check digits.
@@ -901,7 +880,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 658. Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.
@@ -924,7 +902,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 659. Add `hu_HU`'s national personal id, the personal identification number, with its check digits.
@@ -943,7 +920,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 664. Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.
@@ -966,7 +942,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 665. Add `en_IE`'s national personal id, the PPS number, with its check digits.
@@ -985,7 +960,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 670. Add `it_IT` with its given names by sex, last names and titles, and `it_IT.person`.
@@ -1008,7 +982,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
@@ -1027,7 +1000,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 676. Add `fr_LU` with its given names by sex, last names and titles, and `fr_LU.person`.
@@ -1050,7 +1022,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 677. Add `fr_LU`'s national personal id, the national identification number, with its check digits.
@@ -1069,7 +1040,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 682. Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.
@@ -1092,7 +1062,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 683. Add `mt_MT`'s national personal id, the identity card number.
@@ -1111,7 +1080,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 688. Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.
@@ -1134,7 +1102,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 689. Add `nl_NL`'s national personal id, the BSN, with its check digits.
@@ -1153,7 +1120,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
@@ -1176,7 +1142,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 695. Add `pl_PL`'s national personal id, the PESEL, with its check digits.
@@ -1195,7 +1160,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 700. Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.
@@ -1218,7 +1182,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 701. Add `pt_PT.nif`, Portugal's tax number, with its check digit.
@@ -1237,7 +1200,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
@@ -1260,7 +1222,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 707. Add `ro_RO`'s national personal id, the CNP, with its check digits.
@@ -1279,7 +1240,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 712. Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.
@@ -1302,7 +1262,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 713. Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.
@@ -1321,7 +1280,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 718. Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.
@@ -1344,7 +1302,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 719. Add `sl_SI`'s national personal id, the EMŠO, with its check digits.
@@ -1363,7 +1320,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 724. Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.
@@ -1386,7 +1342,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 725. Add `es_ES`'s national personal id, the DNI, with its check digits.
@@ -1405,7 +1360,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 782. Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.
@@ -1428,7 +1382,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
@@ -1447,7 +1400,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 778. Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.
@@ -1470,7 +1422,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 780. Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.
@@ -1488,7 +1439,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 - `data/sv_AX/henkilotunnus.json`
 
@@ -1511,7 +1461,6 @@ Touches:
 - `data/english_test.go`: `TestShippedUSPhone`
 - `docs/locales/en_US.md`: `## US phone numbers`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 567. Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.
 
@@ -1536,7 +1485,6 @@ Touches:
 - `data/generator_test.go`
 - `docs/decisions.md`
 - `AGENTS.md`: `# Decisions` (small)
-- `CHANGELOG.md`
 
 ### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
 
@@ -1556,7 +1504,6 @@ Touches:
 - `format_test.go`
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 589. Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.
 
@@ -1588,7 +1535,6 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 466. Number a pick's memo slots at load and index child rows by parent row, so a render allocates no per-pick map.
 
@@ -1628,7 +1574,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 733. Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.
@@ -1651,7 +1596,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 736. Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.
@@ -1674,7 +1618,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 739. Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.
@@ -1697,7 +1640,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 742. Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.
@@ -1720,7 +1662,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 745. Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.
@@ -1743,7 +1684,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 748. Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.
@@ -1766,7 +1706,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 751. Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.
@@ -1789,7 +1728,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 754. Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.
@@ -1812,7 +1750,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 757. Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.
@@ -1835,7 +1772,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 760. Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.
@@ -1858,7 +1794,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 763. Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.
@@ -1881,7 +1816,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 766. Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.
@@ -1904,7 +1838,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 769. Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.
@@ -1927,7 +1860,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 772. Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.
@@ -1950,7 +1882,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 775. Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.
@@ -1973,7 +1904,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
@@ -1993,7 +1923,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 618. Add `de_AT.phone`, drawn from Austria's numbering plan.
@@ -2011,7 +1940,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 624. Add `nl_BE.phone`, drawn from Belgium's numbering plan.
@@ -2029,7 +1957,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 630. Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.
@@ -2047,7 +1974,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 636. Add `hr_HR.phone`, drawn from Croatia's numbering plan.
@@ -2065,7 +1991,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 642. Add `el_CY.phone`, drawn from Cyprus's numbering plan.
@@ -2083,7 +2008,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 648. Add `cs_CZ.phone`, drawn from Czechia's numbering plan.
@@ -2101,7 +2025,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 654. Add `el_GR.phone`, drawn from Greece's numbering plan.
@@ -2119,7 +2042,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 660. Add `hu_HU.phone`, drawn from Hungary's numbering plan.
@@ -2137,7 +2059,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 666. Add `en_IE.phone`, drawn from Ireland's numbering plan.
@@ -2155,7 +2076,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 672. Add `it_IT.phone`, drawn from Italy's numbering plan.
@@ -2173,7 +2093,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 678. Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.
@@ -2191,7 +2110,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 684. Add `mt_MT.phone`, drawn from Malta's numbering plan.
@@ -2209,7 +2127,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 690. Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.
@@ -2227,7 +2144,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 696. Add `pl_PL.phone`, drawn from Poland's numbering plan.
@@ -2245,7 +2161,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 702. Add `pt_PT.phone`, drawn from Portugal's numbering plan.
@@ -2263,7 +2178,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 708. Add `ro_RO.phone`, drawn from Romania's numbering plan.
@@ -2281,7 +2195,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 714. Add `sk_SK.phone`, drawn from Slovakia's numbering plan.
@@ -2299,7 +2212,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 720. Add `sl_SI.phone`, drawn from Slovenia's numbering plan.
@@ -2317,7 +2229,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 726. Add `es_ES.phone`, drawn from Spain's numbering plan.
@@ -2335,7 +2246,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 784. Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.
@@ -2353,7 +2263,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 790. Add `kl_GL.phone`, drawn from Greenland's numbering plan.
@@ -2371,7 +2280,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
@@ -2396,7 +2304,6 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `docs/locales/fr_FR.md`: `## NIR`
 - `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
-- `CHANGELOG.md`
 
 ### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
@@ -2415,7 +2322,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 619. Add `de_AT.company`, `de_AT.email` and `de_AT.date`.
@@ -2435,7 +2341,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 625. Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.
@@ -2455,7 +2360,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 631. Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.
@@ -2475,7 +2379,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 637. Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.
@@ -2495,7 +2398,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 643. Add `el_CY.company`, `el_CY.email` and `el_CY.date`.
@@ -2515,7 +2417,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 649. Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.
@@ -2535,7 +2436,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 655. Add `el_GR.company`, `el_GR.email` and `el_GR.date`.
@@ -2555,7 +2455,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 661. Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.
@@ -2575,7 +2474,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 667. Add `en_IE.company`, `en_IE.email` and `en_IE.date`.
@@ -2595,7 +2493,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 673. Add `it_IT.company`, `it_IT.email` and `it_IT.date`.
@@ -2615,7 +2512,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 679. Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.
@@ -2635,7 +2531,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 685. Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.
@@ -2655,7 +2550,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 691. Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.
@@ -2675,7 +2569,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 697. Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.
@@ -2695,7 +2588,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 703. Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.
@@ -2715,7 +2607,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 709. Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.
@@ -2735,7 +2626,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 715. Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.
@@ -2755,7 +2645,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 721. Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.
@@ -2775,7 +2664,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 727. Add `es_ES.company`, `es_ES.email` and `es_ES.date`.
@@ -2795,7 +2683,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 731. Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.
@@ -2815,7 +2702,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 626. Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.
@@ -2844,7 +2730,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 732. Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.
@@ -2855,7 +2740,6 @@ Touches:
 - `data/fr_BE/.fejkdata.json`
 - `data-import/geo-be.py`
 - `docs/locales/fr_BE.md`
-- `CHANGELOG.md`
 
 ### 734. Add `de_BE.company`, `de_BE.email` and `de_BE.date`.
 
@@ -2874,7 +2758,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 735. Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.
@@ -2885,7 +2768,6 @@ Touches:
 - `data/de_BE/.fejkdata.json`
 - `data-import/geo-be.py`
 - `docs/locales/de_BE.md`
-- `CHANGELOG.md`
 
 ### 737. Add `lb_LU.company`, `lb_LU.email` and `lb_LU.date`.
 
@@ -2904,7 +2786,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 680. Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.
@@ -2933,7 +2814,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 738. Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.
@@ -2944,7 +2824,6 @@ Touches:
 - `data/lb_LU/.fejkdata.json`
 - `data-import/geo-lu.py`
 - `docs/locales/lb_LU.md`
-- `CHANGELOG.md`
 
 ### 740. Add `de_LU.company`, `de_LU.email` and `de_LU.date`.
 
@@ -2963,7 +2842,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 741. Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.
@@ -2974,7 +2852,6 @@ Touches:
 - `data/de_LU/.fejkdata.json`
 - `data-import/geo-lu.py`
 - `docs/locales/de_LU.md`
-- `CHANGELOG.md`
 
 ### 743. Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.
 
@@ -2993,7 +2870,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 744. Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.
@@ -3004,7 +2880,6 @@ Touches:
 - `data/sv_FI/.fejkdata.json`
 - `data-import/geo-fi.py`
 - `docs/locales/sv_FI.md`
-- `CHANGELOG.md`
 
 ### 746. Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.
 
@@ -3023,7 +2898,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 668. Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.
@@ -3052,7 +2926,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 747. Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.
@@ -3063,7 +2936,6 @@ Touches:
 - `data/ga_IE/.fejkdata.json`
 - `data-import/geo-ie.py`
 - `docs/locales/ga_IE.md`
-- `CHANGELOG.md`
 
 ### 749. Add `en_MT.company`, `en_MT.email` and `en_MT.date`.
 
@@ -3082,7 +2954,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 686. Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.
@@ -3111,7 +2982,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 750. Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.
@@ -3122,7 +2992,6 @@ Touches:
 - `data/en_MT/.fejkdata.json`
 - `data-import/geo-mt.py`
 - `docs/locales/en_MT.md`
-- `CHANGELOG.md`
 
 ### 752. Add `tr_CY.company`, `tr_CY.email` and `tr_CY.date`.
 
@@ -3141,7 +3010,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 644. Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.
@@ -3170,7 +3038,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 753. Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.
@@ -3181,7 +3048,6 @@ Touches:
 - `data/tr_CY/.fejkdata.json`
 - `data-import/geo-cy.py`
 - `docs/locales/tr_CY.md`
-- `CHANGELOG.md`
 
 ### 755. Add `ca_ES.company`, `ca_ES.email` and `ca_ES.date`.
 
@@ -3200,7 +3066,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 728. Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.
@@ -3229,7 +3094,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 756. Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.
@@ -3240,7 +3104,6 @@ Touches:
 - `data/ca_ES/.fejkdata.json`
 - `data-import/geo-es.py`
 - `docs/locales/ca_ES.md`
-- `CHANGELOG.md`
 
 ### 758. Add `eu_ES.company`, `eu_ES.email` and `eu_ES.date`.
 
@@ -3259,7 +3122,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 759. Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.
@@ -3270,7 +3132,6 @@ Touches:
 - `data/eu_ES/.fejkdata.json`
 - `data-import/geo-es.py`
 - `docs/locales/eu_ES.md`
-- `CHANGELOG.md`
 
 ### 761. Add `gl_ES.company`, `gl_ES.email` and `gl_ES.date`.
 
@@ -3289,7 +3150,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 762. Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.
@@ -3300,7 +3160,6 @@ Touches:
 - `data/gl_ES/.fejkdata.json`
 - `data-import/geo-es.py`
 - `docs/locales/gl_ES.md`
-- `CHANGELOG.md`
 
 ### 764. Add `fy_NL.company`, `fy_NL.email` and `fy_NL.date`.
 
@@ -3319,7 +3178,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 692. Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.
@@ -3348,7 +3206,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 765. Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.
@@ -3359,7 +3216,6 @@ Touches:
 - `data/fy_NL/.fejkdata.json`
 - `data-import/geo-nl.py`
 - `docs/locales/fy_NL.md`
-- `CHANGELOG.md`
 
 ### 767. Add `de_IT.company`, `de_IT.email` and `de_IT.date`.
 
@@ -3378,7 +3234,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 674. Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.
@@ -3407,7 +3262,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 768. Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.
@@ -3418,7 +3272,6 @@ Touches:
 - `data/de_IT/.fejkdata.json`
 - `data-import/geo-it.py`
 - `docs/locales/de_IT.md`
-- `CHANGELOG.md`
 
 ### 770. Add `se_NO.company`, `se_NO.email` and `se_NO.date`.
 
@@ -3437,7 +3290,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 771. Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.
@@ -3448,7 +3300,6 @@ Touches:
 - `data/se_NO/.fejkdata.json`
 - `data-import/geo-no.py`
 - `docs/locales/se_NO.md`
-- `CHANGELOG.md`
 
 ### 773. Add `se_SE.company`, `se_SE.email` and `se_SE.date`.
 
@@ -3467,7 +3318,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 774. Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.
@@ -3478,7 +3328,6 @@ Touches:
 - `data/se_SE/.fejkdata.json`
 - `data-import/geo-se.py`
 - `docs/locales/se_SE.md`
-- `CHANGELOG.md`
 
 ### 776. Add `se_FI.company`, `se_FI.email` and `se_FI.date`.
 
@@ -3497,7 +3346,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 777. Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.
@@ -3508,7 +3356,6 @@ Touches:
 - `data/se_FI/.fejkdata.json`
 - `data-import/geo-fi.py`
 - `docs/locales/se_FI.md`
-- `CHANGELOG.md`
 
 ### 779. Add `sv_AX.company`, `sv_AX.email` and `sv_AX.date`.
 
@@ -3527,7 +3374,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 785. Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.
@@ -3547,7 +3393,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 791. Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.
@@ -3567,7 +3412,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
@@ -3588,7 +3432,6 @@ Touches:
 - `docs/decisions.md`
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`
-- `CHANGELOG.md`
 
 ### 496. Name each `geo.DE` Kreis in one style, as Destatis's Gemeindeverzeichnis names it.
 
@@ -3600,7 +3443,6 @@ Touches:
 - `data/geo/DE/municipality.tsv`
 - `data/geo_de_test.go`: `TestGeoDEKreiseAreNamedAsAGermanWritesThem`, `TestGeoDEKreisHoldsItsLandAndName`
 - `docs/locales/geo.md`: `## German places` (small)
-- `CHANGELOG.md`
 
 ### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
@@ -3628,7 +3470,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 620. Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.
@@ -3657,7 +3498,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 632. Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.
@@ -3686,7 +3526,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 638. Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.
@@ -3715,7 +3554,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 650. Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.
@@ -3744,7 +3582,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 656. Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.
@@ -3773,7 +3610,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 662. Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.
@@ -3802,7 +3638,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 698. Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.
@@ -3831,7 +3666,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 704. Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.
@@ -3860,7 +3694,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 710. Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.
@@ -3889,7 +3722,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 716. Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.
@@ -3918,7 +3750,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 722. Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.
@@ -3947,7 +3778,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 781. Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.
@@ -3976,7 +3806,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 786. Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.
@@ -4005,7 +3834,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 792. Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.
@@ -4034,7 +3862,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 - `README.md`
 
 ### 271. Give `geo/FR`'s places their streets.
@@ -4052,7 +3879,6 @@ Touches:
 - `docs/locales/geo.md`: `## French places`
 - `DATA-LICENSES.md`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 
 ### 325. Give `geo/IS`'s places their streets.
 
@@ -4065,7 +3891,6 @@ Touches:
 - `data-import/geo-is.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 621. Give `geo/AT`'s places their streets.
 
@@ -4078,7 +3903,6 @@ Touches:
 - `data-import/geo-at.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 627. Give `geo/BE`'s places their streets.
 
@@ -4091,7 +3915,6 @@ Touches:
 - `data-import/geo-be.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 633. Give `geo/BG`'s places their streets.
 
@@ -4104,7 +3927,6 @@ Touches:
 - `data-import/geo-bg.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 639. Give `geo/HR`'s places their streets.
 
@@ -4117,7 +3939,6 @@ Touches:
 - `data-import/geo-hr.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 645. Give `geo/CY`'s places their streets.
 
@@ -4130,7 +3951,6 @@ Touches:
 - `data-import/geo-cy.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 651. Give `geo/CZ`'s places their streets.
 
@@ -4143,7 +3963,6 @@ Touches:
 - `data-import/geo-cz.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 657. Give `geo/GR`'s places their streets.
 
@@ -4156,7 +3975,6 @@ Touches:
 - `data-import/geo-gr.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 663. Give `geo/HU`'s places their streets.
 
@@ -4169,7 +3987,6 @@ Touches:
 - `data-import/geo-hu.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 669. Give `geo/IE`'s places their streets.
 
@@ -4182,7 +3999,6 @@ Touches:
 - `data-import/geo-ie.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 675. Give `geo/IT`'s places their streets.
 
@@ -4195,7 +4011,6 @@ Touches:
 - `data-import/geo-it.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 681. Give `geo/LU`'s places their streets.
 
@@ -4208,7 +4023,6 @@ Touches:
 - `data-import/geo-lu.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 687. Give `geo/MT`'s places their streets.
 
@@ -4221,7 +4035,6 @@ Touches:
 - `data-import/geo-mt.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 693. Give `geo/NL`'s places their streets.
 
@@ -4234,7 +4047,6 @@ Touches:
 - `data-import/geo-nl.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 699. Give `geo/PL`'s places their streets.
 
@@ -4247,7 +4059,6 @@ Touches:
 - `data-import/geo-pl.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 705. Give `geo/PT`'s places their streets.
 
@@ -4260,7 +4071,6 @@ Touches:
 - `data-import/geo-pt.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 711. Give `geo/RO`'s places their streets.
 
@@ -4273,7 +4083,6 @@ Touches:
 - `data-import/geo-ro.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 717. Give `geo/SK`'s places their streets.
 
@@ -4286,7 +4095,6 @@ Touches:
 - `data-import/geo-sk.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 723. Give `geo/SI`'s places their streets.
 
@@ -4299,7 +4107,6 @@ Touches:
 - `data-import/geo-si.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 729. Give `geo/ES`'s places their streets.
 
@@ -4312,7 +4119,6 @@ Touches:
 - `data-import/geo-es.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 787. Give `geo/FO`'s places their streets.
 
@@ -4325,7 +4131,6 @@ Touches:
 - `data-import/geo-fo.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 793. Give `geo/GL`'s places their streets.
 
@@ -4338,7 +4143,6 @@ Touches:
 - `data-import/geo-gl.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
 
@@ -4377,7 +4181,6 @@ Touches:
 - `DATA-LICENSES.md`
 - `AGENTS.md`: `## Project principles` (small)
 - `docs/decisions.md`
-- `CHANGELOG.md`
 
 ### 495. Weigh `geo.DE`'s places and Länder by population, not by the postal codes they hold.
 
@@ -4392,7 +4195,6 @@ Touches:
 - `data/geo_de_test.go`
 - `docs/locales/geo.md`: `## German places`
 - `DATA-LICENSES.md`
-- `CHANGELOG.md`
 
 ### 63. Pair a street with its exact postnummer.
 
@@ -4412,7 +4214,6 @@ Touches:
 - `data/geo_test.go`
 - `docs/locales/geo.md`: `## Finnish places`, `## Norwegian places`
 - `testdata/shipped_shape.txt`
-- `CHANGELOG.md`
 
 ### 218. Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.
 
@@ -4436,7 +4237,6 @@ Touches:
 - `AGENTS.md`: `# Decisions` (small)
 - `docs/decisions.md`: `## A country with no open address register covering it whole draws invented streets`
 - `README.md`: `### Shipped data` (small)
-- `CHANGELOG.md`
 
 ### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
