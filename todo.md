@@ -23,24 +23,6 @@
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
 | 154 | 0.10.0 |  |  | **Add `en_US.routing`, an ABA routing number over the Fed's prefix ranges with its check digit drawn by `{aba()}`.** | 1 | 1 | 2 | 2 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
 | 243 | 0.10.0 |  |  | **Add `en_US.ein`, drawing only the prefixes the IRS assigns.** | 2 | 1 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
-| 206 | 0.10.0 |  |  | **Add `zh_CN` with its given names by sex, last names and titles, and `zh_CN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 277 | 0.10.0 | 206 |  | **Add `zh_CN`'s national personal id, the 18-digit resident identity card number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 208 | 0.10.0 |  |  | **Add `es_MX` with its given names by sex, last names and titles, and `es_MX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 282 | 0.10.0 | 208 |  | **Add `es_MX`'s national personal id, the CURP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 212 | 0.10.0 |  |  | **Add `pt_BR` with its given names by sex, last names and titles, and `pt_BR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 287 | 0.10.0 | 212 |  | **Add `pt_BR`'s national personal id, the CPF, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 207 | 0.10.0 |  |  | **Add `hi_IN` with its given names by sex, last names and titles, and `hi_IN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 306 | 0.10.0 | 207 |  | **Add `hi_IN`'s national personal id, the Aadhaar number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 209 | 0.10.0 |  | decision | **Add `ar_EG` with its given names by sex, last names and titles, and `ar_EG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 310 | 0.10.0 | 209 |  | **Add `ar_EG`'s national personal id, the national ID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 211 | 0.10.0 |  |  | **Add `bn_BD` with its given names by sex, last names and titles, and `bn_BD.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 314 | 0.10.0 | 211 |  | **Add `bn_BD`'s national personal id, the NID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 213 | 0.10.0 |  |  | **Add `id_ID` with its given names by sex, last names and titles, and `id_ID.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 318 | 0.10.0 | 213 |  | **Add `id_ID`'s national personal id, the NIK, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 214 | 0.10.0 |  | decision | **Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 322 | 0.10.0 | 214 |  | **Add `ur_PK`'s national personal id, the CNIC number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 245 | 0.10.0 |  |  | **Draw `en_US.phone` from every area code NANPA has in service.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 2, 3.2 by 3 | 3.2 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
 | 572 | 0.10.0 | 567 |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
@@ -174,6 +156,24 @@
 | 468 | 0.14.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 12.3 by 3 | 1.5 |
 | 465 | 0.14.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 12.2 by 8 | 0.2 |
 | 470 | 0.14.0 | 465 | decision | **Hold a parsed block of a table as its text and its row offsets, not one string per cell.** | 3 | 1 | 3 | 5 | 6 | 1 by 2 | 0.2 |
+| 206 | 0.15.0 |  |  | **Add `zh_CN` with its given names by sex, last names and titles, and `zh_CN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 277 | 0.15.0 | 206 |  | **Add `zh_CN`'s national personal id, the 18-digit resident identity card number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 208 | 0.15.0 |  |  | **Add `es_MX` with its given names by sex, last names and titles, and `es_MX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 282 | 0.15.0 | 208 |  | **Add `es_MX`'s national personal id, the CURP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 212 | 0.15.0 |  |  | **Add `pt_BR` with its given names by sex, last names and titles, and `pt_BR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 287 | 0.15.0 | 212 |  | **Add `pt_BR`'s national personal id, the CPF, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 207 | 0.15.0 |  |  | **Add `hi_IN` with its given names by sex, last names and titles, and `hi_IN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 306 | 0.15.0 | 207 |  | **Add `hi_IN`'s national personal id, the Aadhaar number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 209 | 0.15.0 |  | decision | **Add `ar_EG` with its given names by sex, last names and titles, and `ar_EG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 310 | 0.15.0 | 209 |  | **Add `ar_EG`'s national personal id, the national ID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 211 | 0.15.0 |  |  | **Add `bn_BD` with its given names by sex, last names and titles, and `bn_BD.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 314 | 0.15.0 | 211 |  | **Add `bn_BD`'s national personal id, the NID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 213 | 0.15.0 |  |  | **Add `id_ID` with its given names by sex, last names and titles, and `id_ID.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 318 | 0.15.0 | 213 |  | **Add `id_ID`'s national personal id, the NIK, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 214 | 0.15.0 |  | decision | **Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 322 | 0.15.0 | 214 |  | **Add `ur_PK`'s national personal id, the CNIC number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 205 | 0.15.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 327 | 0.15.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 326 | 0.15.0 | 205 |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 328 | 0.15.0 | 205 |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 324 | 0.15.0 | 205 |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -288,74 +288,6 @@ Filed from an outside reviewer's finding on item 393's pull request: the `FakeRu
 ### 243. Add `en_US.ein`, drawing only the prefixes the IRS assigns.
 
 The IRS's prefix list is facts. [Source research](docs/research/research-sources-world.md).
-
-### 206. Add `zh_CN` with its given names by sex, last names and titles, and `zh_CN.person`.
-
-Written in simplified characters.
-
-### 277. Add `zh_CN`'s national personal id, the 18-digit resident identity card number, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 208. Add `es_MX` with its given names by sex, last names and titles, and `es_MX.person`.
-
-Mexico holds the most Spanish speakers.
-
-### 282. Add `es_MX`'s national personal id, the CURP, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 212. Add `pt_BR` with its given names by sex, last names and titles, and `pt_BR.person`.
-
-Brazil holds the most Portuguese speakers.
-
-### 287. Add `pt_BR`'s national personal id, the CPF, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 207. Add `hi_IN` with its given names by sex, last names and titles, and `hi_IN.person`.
-
-Hindi is written in Devanagari.
-
-### 306. Add `hi_IN`'s national personal id, the Aadhaar number, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 209. Add `ar_EG` with its given names by sex, last names and titles, and `ar_EG.person`.
-
-Standard Arabic has no native speakers. Confirm from Ethnologue's country pages that Egypt holds the most second-language speakers, and record the answer in the decision.
-
-### 310. Add `ar_EG`'s national personal id, the national ID number, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 211. Add `bn_BD` with its given names by sex, last names and titles, and `bn_BD.person`.
-
-Bangladesh holds the most Bengali speakers.
-
-### 314. Add `bn_BD`'s national personal id, the NID number, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 213. Add `id_ID` with its given names by sex, last names and titles, and `id_ID.person`.
-
-Indonesian is spoken almost only in Indonesia.
-
-### 318. Add `id_ID`'s national personal id, the NIK, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 214. Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.
-
-Urdu is Pakistan's national language, yet India has more native speakers: 50.8M by its 2011 census against Pakistan's 22.3M by its 2023 one. Confirm from Ethnologue's country pages that Pakistan holds the most speakers in all, else the locale is ur_IN, and record the answer in the decision.
-
-### 322. Add `ur_PK`'s national personal id, the CNIC number, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
-
-### 327. Add `is_IS`'s national personal id, the kennitala, with its check digits.
-
-Find the issuer's rules, and a test series if it publishes one, first.
 
 ### 245. Draw `en_US.phone` from every area code NANPA has in service.
 
@@ -1020,6 +952,74 @@ The options, for the maintainer to choose:
 
 - Today a street row keeps about 110 bytes: a `[]string` of 16-byte cells, plus lookups. Text and row offsets would keep about 27 bytes, an estimate no spike measured.
 - After item 465, a run that reaches every parent still keeps 40 MB at today's US streets, and 275 to 407 MB at 10 times them.
+
+### 206. Add `zh_CN` with its given names by sex, last names and titles, and `zh_CN.person`.
+
+Written in simplified characters.
+
+### 277. Add `zh_CN`'s national personal id, the 18-digit resident identity card number, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 208. Add `es_MX` with its given names by sex, last names and titles, and `es_MX.person`.
+
+Mexico holds the most Spanish speakers.
+
+### 282. Add `es_MX`'s national personal id, the CURP, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 212. Add `pt_BR` with its given names by sex, last names and titles, and `pt_BR.person`.
+
+Brazil holds the most Portuguese speakers.
+
+### 287. Add `pt_BR`'s national personal id, the CPF, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 207. Add `hi_IN` with its given names by sex, last names and titles, and `hi_IN.person`.
+
+Hindi is written in Devanagari.
+
+### 306. Add `hi_IN`'s national personal id, the Aadhaar number, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 209. Add `ar_EG` with its given names by sex, last names and titles, and `ar_EG.person`.
+
+Standard Arabic has no native speakers. Confirm from Ethnologue's country pages that Egypt holds the most second-language speakers, and record the answer in the decision.
+
+### 310. Add `ar_EG`'s national personal id, the national ID number, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 211. Add `bn_BD` with its given names by sex, last names and titles, and `bn_BD.person`.
+
+Bangladesh holds the most Bengali speakers.
+
+### 314. Add `bn_BD`'s national personal id, the NID number, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 213. Add `id_ID` with its given names by sex, last names and titles, and `id_ID.person`.
+
+Indonesian is spoken almost only in Indonesia.
+
+### 318. Add `id_ID`'s national personal id, the NIK, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 214. Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.
+
+Urdu is Pakistan's national language, yet India has more native speakers: 50.8M by its 2011 census against Pakistan's 22.3M by its 2023 one. Confirm from Ethnologue's country pages that Pakistan holds the most speakers in all, else the locale is ur_IN, and record the answer in the decision.
+
+### 322. Add `ur_PK`'s national personal id, the CNIC number, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
+
+### 327. Add `is_IS`'s national personal id, the kennitala, with its check digits.
+
+Find the issuer's rules, and a test series if it publishes one, first.
 
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
