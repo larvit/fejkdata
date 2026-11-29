@@ -44,15 +44,12 @@ func hetuPrep(a []string, _ parsed) Call {
 		individuals = hetuIssued
 	}
 	return func(s *drawstate.State, emitted string, operands []string) string {
-		if len(operands[0]) != 1 || operands[0][0] < '0' || operands[0][0] > '9' {
-			return ""
-		}
 		date, yy := lastSixDigits(emitted)
 		sign := hetuSign(s.Today().Year(), yy)
 		if sign == 0 {
 			return ""
 		}
-		return hetuTail(date, sign, operands[0][0], individuals, s.IntN(individuals.count))
+		return hetuTail(date, sign, provenDigit("hetu", operands[0]), individuals, s.IntN(individuals.count))
 	}
 }
 

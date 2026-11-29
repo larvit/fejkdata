@@ -60,6 +60,9 @@ func withCall(o tree.Op, l *tree.LoadFinds) (tree.Op, error) {
 	if tok.Kind != grammar.BuiltinCall {
 		return o, nil
 	}
+	if err := checkIDDates(o, l); err != nil {
+		return tree.Op{}, err
+	}
 	call := builtinfunc.Prep(tok.Fn, tok.Args)
 	if tok.Fn == builtinfunc.AddDaysName {
 		layout, err := addDaysLayout(o.Operands()[0], l)
