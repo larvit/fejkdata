@@ -69,7 +69,7 @@ func misuse(name string, stage Stage, err error) Outcome {
 	return Outcome{ExitCode: 2, Stage: stage, Err: err, Advice: helpAdvice(name), name: name}
 }
 
-// failure is the outcome of a run that render failed with err.
+// failure is the outcome of a run that failed with err, in its render or in a write.
 func failure(name string, err error) Outcome {
 	var te inputError
 	if errors.As(err, &te) {
