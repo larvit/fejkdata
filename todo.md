@@ -463,6 +463,8 @@ Each of these calls completes the text the template wrote before it: `nir()` its
 
 Prove at load that the text before the call always holds what it completes, by the same kind of proof the date operand takes: fixed text checked once, or a `born` or `date` call in the layout the call reads. Refuse the template otherwise, naming the call and the text.
 
+The date proof leaves one more gap: a date read through a name whose where clause may fall back, as in `{e where not '19680528' else 'zz' as d}{personaskods(d)}`, loads and prints no code where the fallback is not a date. Prove the fallback too, as the fence proves a digit operand's.
+
 Touches:
 
 - `internal/engine/load/iddate.go`
