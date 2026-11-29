@@ -258,12 +258,12 @@ func pipeHint(name string) string { return "echo 'id: {int(1,999)}' | " + name }
 
 // check rejects a flag combination or an operand that cannot run, before any data is
 // read.
-func (in invocation) check(name string) error {
+func (in invocation) check(name string, isFile func(string) bool) error {
 	if err := in.checkFlags(); err != nil {
 		return err
 	}
 	if len(in.args) > 0 {
-		return operandError(in.args[0], name)
+		return operandError(in.args[0], name, isFile)
 	}
 	return nil
 }

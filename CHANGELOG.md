@@ -44,6 +44,7 @@ with its replacement, and each removed path, column or flag.
 
 - `--format pgcopy` and `Record.PGCopyLine` write a NUL character as `\000`, so PostgreSQL refuses the row and names its line. A raw NUL made `psql` cut the row short and load a corrupted one. The README says what `csv`, `sql` and `tsv` do with a NUL.
 - The error for a `{` that is never closed names both fixes: write `{{` for a literal brace, or close the token with `}`.
+- `--list`, `--help` and `--version` exit `1` and name the failure when stdout can't be written, such as a full disk. They exited `0`.
 - `misc.territory[KZ].capital` is `Astana`, not `Nur-Sultan`. `misc.territory[PW].capital` is `Ngerulmud`, not `Melekeok`, the state it lies in.
 
 ## 0.8.0 - 2026-11-21

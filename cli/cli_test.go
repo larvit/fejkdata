@@ -78,14 +78,14 @@ func bareCopy(tmp, module string) string {
 
 func runOut(stdin string, args ...string) (int, string, string) {
 	var out, errb bytes.Buffer
-	code := run("fejkdata", shipped, args, system{1, testDay}, strings.NewReader(stdin), &out, &errb)
+	code := run("fejkdata", shipped, args, machine(1, testDay), strings.NewReader(stdin), &out, &errb)
 	return code, out.String(), errb.String()
 }
 
 // runTerminal runs as from a shell with nothing piped in.
 func runTerminal(args ...string) (int, string, string) {
 	var out, errb bytes.Buffer
-	code := run("fejkdata", shipped, args, system{1, testDay}, nil, &out, &errb)
+	code := run("fejkdata", shipped, args, machine(1, testDay), nil, &out, &errb)
 	return code, out.String(), errb.String()
 }
 
@@ -114,11 +114,11 @@ func writeDataFiles(t *testing.T, files map[string]string) string {
 func TestRunLoadsTheModulesItIsGiven(t *testing.T) {
 	module := fstest.MapFS{"pet.json": {Data: []byte(`{"format":"{name}","name":["Fido"]}`)}}
 	var out, errb bytes.Buffer
-	if code := run("fejkdata", []fs.FS{module}, nil, system{1, testDay}, strings.NewReader("{/pet}"), &out, &errb); code != 0 || out.String() != "Fido" {
+	if code := run("fejkdata", []fs.FS{module}, nil, machine(1, testDay), strings.NewReader("{/pet}"), &out, &errb); code != 0 || out.String() != "Fido" {
 		t.Errorf("run over a module holding pet = %d, %q, %q, want Fido", code, out.String(), errb.String())
 	}
 	out.Reset()
-	if code := run("fejkdata", []fs.FS{module}, []string{"--list"}, system{1, testDay}, nil, &out, &errb); code != 0 || out.String() != "pet\npet.name\n" {
+	if code := run("fejkdata", []fs.FS{module}, []string{"--list"}, machine(1, testDay), nil, &out, &errb); code != 0 || out.String() != "pet\npet.name\n" {
 		t.Errorf("--list over a module holding pet = %d, %q, want pet and pet.name only", code, out.String())
 	}
 }
@@ -165,10 +165,10 @@ func TestRunDotPath(t *testing.T) {
 
 func TestRunWithoutASeedTakesTheSystemSeed(t *testing.T) {
 	var drawn, seeded, errb bytes.Buffer
-	if code := run("fejkdata", shipped, nil, system{42, testDay}, strings.NewReader("{uuid()}"), &drawn, &errb); code != 0 {
+	if code := run("fejkdata", shipped, nil, machine(42, testDay), strings.NewReader("{uuid()}"), &drawn, &errb); code != 0 {
 		t.Fatalf("run with system seed 42 = %d, stderr=%q", code, errb.String())
 	}
-	if code := run("fejkdata", shipped, []string{"--seed", "42"}, system{7, testDay}, strings.NewReader("{uuid()}"), &seeded, &errb); code != 0 {
+	if code := run("fejkdata", shipped, []string{"--seed", "42"}, machine(7, testDay), strings.NewReader("{uuid()}"), &seeded, &errb); code != 0 {
 		t.Fatalf("run --seed 42 = %d, stderr=%q", code, errb.String())
 	}
 	if drawn.String() != seeded.String() {
@@ -179,7 +179,7 @@ func TestRunWithoutASeedTakesTheSystemSeed(t *testing.T) {
 func TestRunWithoutTodayTakesTheSystemDate(t *testing.T) {
 	var out, errb bytes.Buffer
 	day := time.Date(2031, 2, 3, 0, 0, 0, 0, time.UTC)
-	if code := run("fejkdata", shipped, nil, system{1, day}, strings.NewReader("{born(0,0,'2006')}"), &out, &errb); code != 0 || out.String() != "2031" {
+	if code := run("fejkdata", shipped, nil, machine(1, day), strings.NewReader("{born(0,0,'2006')}"), &out, &errb); code != 0 || out.String() != "2031" {
 		t.Fatalf("run with system date 2031-02-03 = %d, %q, %q; want 2031", code, out.String(), errb.String())
 	}
 }
@@ -378,22 +378,22 @@ func TestCommandNameIsTheFileItRunsFrom(t *testing.T) {
 
 func TestRunNamesItselfByTheCommandName(t *testing.T) {
 	var out, errb bytes.Buffer
-	if code := run("mycli", shipped, []string{"--nope"}, system{1, testDay}, nil, &out, &errb); code != 2 || errb.String() != "mycli: unknown flag --nope\ntry 'mycli --help'\n" {
+	if code := run("mycli", shipped, []string{"--nope"}, machine(1, testDay), nil, &out, &errb); code != 2 || errb.String() != "mycli: unknown flag --nope\ntry 'mycli --help'\n" {
 		t.Errorf("mycli --nope = %d, %q", code, errb.String())
 	}
 	errb.Reset()
-	if code := run("mycli", shipped, nil, system{1, testDay}, nil, &out, &errb); code != 2 || !strings.Contains(errb.String(), "| mycli; mycli --list prints") {
+	if code := run("mycli", shipped, nil, machine(1, testDay), nil, &out, &errb); code != 2 || !strings.Contains(errb.String(), "| mycli; mycli --list prints") {
 		t.Errorf("mycli with nothing piped = %d, %q, want a pipe into mycli", code, errb.String())
 	}
 	errb.Reset()
-	if code := run("mycli", []fs.FS{nil, nil}, nil, system{1, testDay}, strings.NewReader("x"), &out, &errb); code != 1 || strings.Count(errb.String(), "mycli: ") != 2 || strings.Contains(errb.String(), "fejkdata") {
+	if code := run("mycli", []fs.FS{nil, nil}, nil, machine(1, testDay), strings.NewReader("x"), &out, &errb); code != 1 || strings.Count(errb.String(), "mycli: ") != 2 || strings.Contains(errb.String(), "fejkdata") {
 		t.Errorf("mycli over two nil modules = %d, %q, want each line under mycli", code, errb.String())
 	}
 	errb.Reset()
-	if code := run("mycli", shipped, []string{"-d", "/nope"}, system{1, testDay}, strings.NewReader("{/sv_SE.person}"), &out, &errb); code != 1 || !strings.HasPrefix(errb.String(), "mycli: ") || strings.Contains(errb.String(), "fejkdata") {
+	if code := run("mycli", shipped, []string{"-d", "/nope"}, machine(1, testDay), strings.NewReader("{/sv_SE.person}"), &out, &errb); code != 1 || !strings.HasPrefix(errb.String(), "mycli: ") || strings.Contains(errb.String(), "fejkdata") {
 		t.Errorf("mycli -d /nope = %d, %q, want a load error under mycli", code, errb.String())
 	}
-	if code := run("mycli", shipped, []string{"--help"}, system{1, testDay}, nil, &out, &errb); code != 0 || !strings.Contains(out.String(), "Usage: <template> | mycli [flags]\n") || strings.Contains(strings.ReplaceAll(out.String(), "https://github.com/larvit/fejkdata#", ""), "fejkdata") {
+	if code := run("mycli", shipped, []string{"--help"}, machine(1, testDay), nil, &out, &errb); code != 0 || !strings.Contains(out.String(), "Usage: <template> | mycli [flags]\n") || strings.Contains(strings.ReplaceAll(out.String(), "https://github.com/larvit/fejkdata#", ""), "fejkdata") {
 		t.Errorf("mycli --help = %d, %q, want mycli named throughout, save in links to fejkdata's docs", code, out.String())
 	}
 }

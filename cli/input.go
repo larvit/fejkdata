@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
 	"strings"
 
 	"github.com/larvit/fejkdata"
@@ -14,12 +13,12 @@ import (
 // operandError refuses an argument that is no flag, naming the spelling the user most likely
 // meant: no argument for -, stdin redirected from the file for a file's name, else the template
 // piped in.
-func operandError(arg, name string) error {
+func operandError(arg, name string, isFile func(string) bool) error {
 	unexpected := "unexpected argument '" + arg + "'"
 	if arg == "-" {
 		return fmt.Errorf("%s; stdin is read already, so drop it", unexpected)
 	}
-	if fi, err := os.Stat(arg); err == nil && fi.Mode().IsRegular() {
+	if isFile(arg) {
 		return fmt.Errorf("%s; read a file from stdin: %s < %s", unexpected, name, shellQuoted(arg))
 	}
 	return fmt.Errorf("%s; the template is read from stdin: %s", unexpected, templateExample(arg, name))

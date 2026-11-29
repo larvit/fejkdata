@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
-	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/larvit/fejkdata"
@@ -70,7 +68,7 @@ func (in invocation) emit(modules []fs.FS, sys system, stdin io.Reader, stdout i
 		}
 	}
 	err := fejkdata.FakeRun(in.emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
-		return in.writeTemplate(e, fake, stdout)
+		return in.writeTemplate(e, fake, sys.create, stdout)
 	}, in.options(modules, sys)...)
 	if errors.Is(err, fejkdata.ErrRun) {
 		return inputError{fmt.Errorf("--emit: %s", strings.TrimPrefix(err.Error(), "fejkdata: "))}
@@ -79,13 +77,10 @@ func (in invocation) emit(modules []fs.FS, sys system, stdin io.Reader, stdout i
 }
 
 // writeTemplate writes e's records to stdout, or under --out-dir to the file named by e's template and the format.
-func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, stdout io.Writer) (err error) {
+func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, create func(folder, name string) (io.WriteCloser, error), stdout io.Writer) (err error) {
 	w := stdout
 	if in.outDirSet {
-		if err := os.MkdirAll(in.outDir, 0o777); err != nil {
-			return err
-		}
-		file, err := os.Create(filepath.Join(in.outDir, e.Template+"."+in.format))
+		file, err := create(in.outDir, e.Template+"."+in.format)
 		if err != nil {
 			return err
 		}
