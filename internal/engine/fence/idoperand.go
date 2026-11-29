@@ -44,15 +44,17 @@ func (p *valueProof) proveDigit(need builtinfunc.Need, n tree.Read) error {
 }
 
 // outside says why a render that v bounds may be something other than an integer from lo to hi, or
-// "" where none can be. A lower bound of -0 means a render may print -0, which is no digit.
+// "" where none can be.
 func outside(v proven.Facts, lo, hi float64) string {
 	switch {
 	case v.NotOperand != "":
 		return v.NotOperand
 	case v.Not[datatype.Integer] != "":
 		return v.Not[datatype.Integer]
-	case v.Lo < lo || v.Hi > hi || math.Signbit(v.Lo):
+	case v.Lo < lo || v.Hi > hi:
 		return fmt.Sprintf("it may print %g to %g", v.Lo, v.Hi)
+	case math.Signbit(v.Lo):
+		return "it may print -0"
 	}
 	return ""
 }
