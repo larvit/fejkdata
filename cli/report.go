@@ -22,8 +22,8 @@ const (
 	StageTemplate Stage = "template"
 	// StageLoad is data that fails to load.
 	StageLoad Stage = "load"
-	// StageOutput is a write that fails: a render once the template compiled over loaded data, or
-	// the list, the help or the version, such as one stdout refuses.
+	// StageOutput is a write that fails, such as one stdout refuses. It is the write of a render, once
+	// the template compiled over loaded data, or of the list, the help or the version.
 	StageOutput Stage = "output"
 )
 
