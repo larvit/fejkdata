@@ -9,7 +9,7 @@ with its replacement, and each removed path, column or flag.
 
 ### Breaking
 
-- A template fails to load where an id call's operand may print something the call can't use. `{fnr(x)}`, `{cpr(x)}` and `{hetu(x)}` need `x` to print one digit, `{isikukood(x,d)}` and `{asmenskodas(x,d)}` need `x` to print 1 or 2, and these two and `{personaskods(d)}` need `d` to print a date written `YYYYMMDD`. Such a template used to load and print no id. Write a digit as `{int(0,9)}` rather than `{digits(1)}`, and a date through `born` or `date` with the layout `'20060102'`.
+- A template fails to load unless the load can prove each id call's operand usable. `{fnr(x)}`, `{cpr(x)}` and `{hetu(x)}` need `x` to always print one digit. `{isikukood(x,d)}` and `{asmenskodas(x,d)}` need `x` to always print 1 or 2. Those two and `{personaskods(d)}` need `d` to always print a day from 1800 to 2099 written `YYYYMMDD`. Such a template used to load and print no id. Write a digit as `{int(0,9)}` rather than `{digits(1)}`. Write a date as a fixed day, a `born` call, or a `date` call within those years, each with the layout `'20060102'`.
 
 ## 0.9.0 - 2026-11-29
 
