@@ -31,6 +31,9 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 		} {
 			refused[`{"format":"`+call+`","d":`+d+`,"x":"1"}`] = "is not proven a date written 20060102"
 		}
+		for _, d := range []string{"n", "m"} {
+			refused[`{"format":"{e distinct 2 joined '-' as n}`+strings.ReplaceAll(call, "d)", d+")")+`","m":"{n}","x":"1","e":["19680528","19680529","19680530"]}`] = "is not proven a date written 20060102"
+		}
 	}
 	for tmpl, want := range refused {
 		t.Run(tmpl, func(t *testing.T) {
