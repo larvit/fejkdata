@@ -21,6 +21,8 @@
 | 67 | 0.10.0 |  |  | **Cut `AGENTS.md` to the rules only it states, and explain every term its comprehension rule uses.** | 1 | 2 | 1 | 2 | 2 | code health by 2 | 5.2 |
 | 86 | 0.10.0 |  |  | **Read both `en_US.phone` formats' area codes from one category, as their exchange reads `en_US.phone-exchange`.** | 1 | 1 | 1 | 1 | 2 | code health by 2 | 5.2 |
 | 606 | 0.10.0 |  |  | **Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.** | 2 | 2 | 2 | 4 | 3 | 5 by 3, code health by 2 | 4.9 |
+| 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
 | 154 | 0.10.0 |  |  | **Add `en_US.routing`, an ABA routing number over the Fed's prefix ranges with its check digit drawn by `{aba()}`.** | 1 | 1 | 2 | 2 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
 | 243 | 0.10.0 |  |  | **Add `en_US.ein`, drawing only the prefixes the IRS assigns.** | 2 | 1 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -54,7 +56,7 @@
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 701 | 0.10.0 | 700 |  | **Add `pt_PT`'s national personal id, the NIF, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 701 | 0.10.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -64,9 +66,7 @@
 | 724 | 0.10.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 725 | 0.10.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 782 | 0.10.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 783 | 0.10.0 | 782 |  | **Add `fo_FO`'s national personal id, the P-tal, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 789 | 0.10.0 | 788 |  | **Add `kl_GL`'s national personal id, the CPR number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 778 | 0.10.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 780 | 0.10.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 2 | 3.3 |
 | 245 | 0.10.0 |  |  | **Draw `en_US.phone` from every area code NANPA has in service.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 2, 3.2 by 3 | 3.2 |
@@ -451,25 +451,165 @@ The tests need the built `fejkdata.wasm` and the Go binary at `$FEJKDATA_CLI`. S
 
 Item 549's review mutated `index.js` by hand. Of 15 mutants, three lived: removing the global `__fejkdataRun`, retrying a failed load, and a program stopping while it loads. Tests now cover all three. A tool would find the next ones without a reviewer.
 
+Touches:
+
+- `Dockerfile`: `lines 84-120`
+- `compose.yaml`: `lines 55-81`
+- `npm-package/stryker.config.json`
+- `README.md`: `## Development`
+- `renovate.json`
+
 ### 67. Cut `AGENTS.md` to the rules only it states, and explain every term its comprehension rule uses.
 
 The `gh` rule opens by restating the decision "GitHub is canonical, and the module path names it", a second copy that drifts. The comprehension rule packs the gate, its exceptions, the round and the at-or-above-7.0 regime into one line, and uses "depth 1", "nine-seat", "four-seat" and "answers it in one run" without saying what they mean.
+
+Touches:
+
+- `AGENTS.md`: `# Rules`
 
 ### 86. Read both `en_US.phone` formats' area codes from one category, as their exchange reads `en_US.phone-exchange`.
 
 Both phone formats carry the same 21-code `area` list, so an edit to one copy can miss the other.
 
+Touches:
+
+- `data/en_US/phone.json`
+- `data/en_US/phone-area.json`
+- `data/en_US/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `docs/locales/en_US.md`: `## US phone numbers` (small)
+- `CHANGELOG.md`
+
 ### 606. Compile and run each `go` block of the README in a test, so an example that fails to load fails the gate.
 
 Filed from an outside reviewer's finding on item 393's pull request: the `FakeRun` example read `/sv_SE.person` and loaded no shipped module, so it returned a load error. `readme_test.go` runs every `json` block and the Python and npm tests run theirs, and nothing runs a `go` block. Wrap each block in a `main` with the imports it names, build it against the working tree, and run it over the data files the README tells the reader to save.
+
+Touches:
+
+- `readme_test.go`: `exampleFiles`, `packageDir`
+- `readme_go_test.go`
+- `README.md`: `## Library`, `### Go tests`
+
+### 788. Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.
+
+Touches:
+
+- `data/kl_GL/.fejkdata.json`
+- `data/kl_GL/fs.go`
+- `data/kl_GL/first-name.json`
+- `data/kl_GL/last-name.json`
+- `data/kl_GL/person.json`
+- `data/kl_GL/sex.json`
+- `data/kl_GL/title.json`
+- `data/modules.go`
+- `data-import/names-gl.py`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 789. Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.
+
+Greenland uses Denmark's CPR register, in force there since 1972 (https://en.wikipedia.org/wiki/Personal_identification_number_(Denmark)). Since October 2007 a CPR number need not pass the mod-11 check, so the item reuses whatever `da_DK.cpr` draws rather than a check of its own.
+
+Touches:
+
+- `data/kl_GL/.fejkdata.json`
+- `data/kl_GL/cpr.json`
+- `docs/locales/kl_GL.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 154. Add `en_US.routing`, an ABA routing number over the Fed's prefix ranges with its check digit drawn by `{aba()}`.
+
+Touches:
+
+- `data/en_US/routing.json`
+- `data/en_US/routing-prefix.tsv`
+- `data/en_US/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `docs/locales/en_US.md`
+- `data/english_test.go`
+- `CHANGELOG.md`
 
 ### 243. Add `en_US.ein`, drawing only the prefixes the IRS assigns.
 
 The IRS's prefix list is facts. [Source research](docs/research/research-sources-world.md).
 
+Touches:
+
+- `data/en_US/ein.json`
+- `data/en_US/ein-prefix.tsv`
+- `data/en_US/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `docs/locales/en_US.md`: `## Social Security numbers and ITINs`
+- `data/english_test.go`: `TestShippedUSTaxIds`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
+### 205. Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.
+
+Touches:
+
+- `data/is_IS/.fejkdata.json`
+- `data/is_IS/fs.go`
+- `data/is_IS/first-name.json`
+- `data/is_IS/last-name.json`
+- `data/is_IS/person.json`
+- `data/is_IS/sex.json`
+- `data/is_IS/title.json`
+- `data/modules.go`
+- `data-import/names-is.py`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 327. Add `is_IS`'s national personal id, the kennitala, with its check digits.
 
 Find the issuer's rules, and a test series if it publishes one, first.
+
+Touches:
+
+- `data/is_IS/.fejkdata.json`
+- `data/is_IS/kennitala.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/kennitala.go`
+- `docs/locales/is_IS.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 616. Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.
 
@@ -492,9 +632,906 @@ sk_SK|SK|Slovakia|rodné číslo|y
 sl_SI|SI|Slovenia|EMŠO|y
 es_ES|ES|Spain|DNI|y
 
+Touches:
+
+- `data/de_AT/.fejkdata.json`
+- `data/de_AT/fs.go`
+- `data/de_AT/first-name.json`
+- `data/de_AT/last-name.json`
+- `data/de_AT/person.json`
+- `data/de_AT/sex.json`
+- `data/de_AT/title.json`
+- `data/modules.go`
+- `data-import/names-at.py`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 617. Add `de_AT`'s national personal id, the social insurance number, with its check digits.
+
+Format: 10 digits, the fourth a check digit, then the birth date as DDMMYY (https://arthurdejong.org/python-stdnum/doc/stdnum.at.vnr). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/de_AT/.fejkdata.json`
+- `data/de_AT/social-insurance-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/socialinsurancenumber.go`
+- `docs/locales/de_AT.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 622. Add `nl_BE` with its given names by sex, last names and titles, and `nl_BE.person`.
+
+Touches:
+
+- `data/nl_BE/.fejkdata.json`
+- `data/nl_BE/fs.go`
+- `data/nl_BE/first-name.json`
+- `data/nl_BE/last-name.json`
+- `data/nl_BE/person.json`
+- `data/nl_BE/sex.json`
+- `data/nl_BE/title.json`
+- `data/modules.go`
+- `data-import/names-be.py`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 623. Add `nl_BE`'s national personal id, the national register number, with its check digits.
+
+Format: YYMMDD, a three-digit serial, odd for men, and two check digits (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/nl_BE/.fejkdata.json`
+- `data/nl_BE/national-register-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/nationalregisternumber.go`
+- `docs/locales/nl_BE.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 628. Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.
+
+Touches:
+
+- `data/bg_BG/.fejkdata.json`
+- `data/bg_BG/fs.go`
+- `data/bg_BG/first-name.json`
+- `data/bg_BG/last-name.json`
+- `data/bg_BG/person.json`
+- `data/bg_BG/sex.json`
+- `data/bg_BG/title.json`
+- `data/modules.go`
+- `data-import/names-bg.py`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 629. Add `bg_BG`'s national personal id, the EGN, with its check digits.
+
+Format: 10 digits with one check digit; the month is offset by 20 before 1900 and by 40 after 1999 (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/bg_BG/.fejkdata.json`
+- `data/bg_BG/egn.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/egn.go`
+- `docs/locales/bg_BG.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 634. Add `hr_HR` with its given names by sex, last names and titles, and `hr_HR.person`.
+
+Touches:
+
+- `data/hr_HR/.fejkdata.json`
+- `data/hr_HR/fs.go`
+- `data/hr_HR/first-name.json`
+- `data/hr_HR/last-name.json`
+- `data/hr_HR/person.json`
+- `data/hr_HR/sex.json`
+- `data/hr_HR/title.json`
+- `data/modules.go`
+- `data-import/names-hr.py`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 635. Add `hr_HR`'s national personal id, the OIB, with its check digits.
+
+Format: 11 digits, ten random and one control digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/hr_HR/.fejkdata.json`
+- `data/hr_HR/oib.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/oib.go`
+- `docs/locales/hr_HR.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 640. Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.
+
+Touches:
+
+- `data/el_CY/.fejkdata.json`
+- `data/el_CY/fs.go`
+- `data/el_CY/first-name.json`
+- `data/el_CY/last-name.json`
+- `data/el_CY/person.json`
+- `data/el_CY/sex.json`
+- `data/el_CY/title.json`
+- `data/modules.go`
+- `data-import/names-cy.py`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 641. Add `el_CY`'s national personal id, the identity card number.
+
+Format: 10 digits with no check digit, by Microsoft Purview's pattern (https://learn.microsoft.com/en-gb/Purview/sit-defn-cyprus-identity-card); confirm with the issuer. No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/el_CY/.fejkdata.json`
+- `data/el_CY/identity-card-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/identitycardnumber.go`
+- `docs/locales/el_CY.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 646. Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.
+
+Touches:
+
+- `data/cs_CZ/.fejkdata.json`
+- `data/cs_CZ/fs.go`
+- `data/cs_CZ/first-name.json`
+- `data/cs_CZ/last-name.json`
+- `data/cs_CZ/person.json`
+- `data/cs_CZ/sex.json`
+- `data/cs_CZ/title.json`
+- `data/modules.go`
+- `data-import/names-cz.py`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 647. Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.
+
+Format: YYMMDD/SSSC, mod 11, women's month plus 50; nine digits with no check digit before 1954 (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/cs_CZ/.fejkdata.json`
+- `data/cs_CZ/rodne-cislo.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/rodnecislo.go`
+- `docs/locales/cs_CZ.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 652. Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.
+
+Touches:
+
+- `data/el_GR/.fejkdata.json`
+- `data/el_GR/fs.go`
+- `data/el_GR/first-name.json`
+- `data/el_GR/last-name.json`
+- `data/el_GR/person.json`
+- `data/el_GR/sex.json`
+- `data/el_GR/title.json`
+- `data/modules.go`
+- `data-import/names-gr.py`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 653. Add `el_GR`'s national personal id, the AMKA, with its check digits.
+
+Format: 11 digits, DDMMYY, four digits and a Luhn check digit (https://arthurdejong.org/python-stdnum/doc/stdnum.gr.amka). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/el_GR/.fejkdata.json`
+- `data/el_GR/amka.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/amka.go`
+- `docs/locales/el_GR.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 658. Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.
+
+Touches:
+
+- `data/hu_HU/.fejkdata.json`
+- `data/hu_HU/fs.go`
+- `data/hu_HU/first-name.json`
+- `data/hu_HU/last-name.json`
+- `data/hu_HU/person.json`
+- `data/hu_HU/sex.json`
+- `data/hu_HU/title.json`
+- `data/modules.go`
+- `data-import/names-hu.py`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 659. Add `hu_HU`'s national personal id, the personal identification number, with its check digits.
+
+Format: G YYMMDD XXX C, C a check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/hu_HU/.fejkdata.json`
+- `data/hu_HU/personal-identification-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/personalidentificationnumber.go`
+- `docs/locales/hu_HU.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 664. Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.
+
+Touches:
+
+- `data/en_IE/.fejkdata.json`
+- `data/en_IE/fs.go`
+- `data/en_IE/first-name.json`
+- `data/en_IE/last-name.json`
+- `data/en_IE/person.json`
+- `data/en_IE/sex.json`
+- `data/en_IE/title.json`
+- `data/modules.go`
+- `data-import/names-ie.py`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 665. Add `en_IE`'s national personal id, the PPS number, with its check digits.
+
+Format: 7 digits, a mod-23 check letter and an optional second letter (https://en.wikipedia.org/wiki/Personal_Public_Service_Number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/en_IE/.fejkdata.json`
+- `data/en_IE/pps-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/ppsnumber.go`
+- `docs/locales/en_IE.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 670. Add `it_IT` with its given names by sex, last names and titles, and `it_IT.person`.
+
+Touches:
+
+- `data/it_IT/.fejkdata.json`
+- `data/it_IT/fs.go`
+- `data/it_IT/first-name.json`
+- `data/it_IT/last-name.json`
+- `data/it_IT/person.json`
+- `data/it_IT/sex.json`
+- `data/it_IT/title.json`
+- `data/modules.go`
+- `data-import/names-it.py`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
+
+Format: 16 characters, the last a check letter over the first 15 (https://en.wikipedia.org/wiki/Italian_fiscal_code_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/it_IT/.fejkdata.json`
+- `data/it_IT/codice-fiscale.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/codicefiscale.go`
+- `docs/locales/it_IT.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 676. Add `fr_LU` with its given names by sex, last names and titles, and `fr_LU.person`.
+
+Touches:
+
+- `data/fr_LU/.fejkdata.json`
+- `data/fr_LU/fs.go`
+- `data/fr_LU/first-name.json`
+- `data/fr_LU/last-name.json`
+- `data/fr_LU/person.json`
+- `data/fr_LU/sex.json`
+- `data/fr_LU/title.json`
+- `data/modules.go`
+- `data-import/names-lu.py`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 677. Add `fr_LU`'s national personal id, the national identification number, with its check digits.
+
+Format: 13 digits, YYYYMMDD and a three-digit serial with a Luhn and a Verhoeff check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/fr_LU/.fejkdata.json`
+- `data/fr_LU/national-identification-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/nationalidentificationnumber.go`
+- `docs/locales/fr_LU.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 682. Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.
+
+Touches:
+
+- `data/mt_MT/.fejkdata.json`
+- `data/mt_MT/fs.go`
+- `data/mt_MT/first-name.json`
+- `data/mt_MT/last-name.json`
+- `data/mt_MT/person.json`
+- `data/mt_MT/sex.json`
+- `data/mt_MT/title.json`
+- `data/modules.go`
+- `data-import/names-mt.py`
+- `docs/locales/mt_MT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 683. Add `mt_MT`'s national personal id, the identity card number.
+
+Format: 7 digits and a letter for island and century, with no check (https://en.wikipedia.org/wiki/Maltese_identity_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/mt_MT/.fejkdata.json`
+- `data/mt_MT/identity-card-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/identitycardnumber.go`
+- `docs/locales/mt_MT.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 688. Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.
+
+Touches:
+
+- `data/nl_NL/.fejkdata.json`
+- `data/nl_NL/fs.go`
+- `data/nl_NL/first-name.json`
+- `data/nl_NL/last-name.json`
+- `data/nl_NL/person.json`
+- `data/nl_NL/sex.json`
+- `data/nl_NL/title.json`
+- `data/modules.go`
+- `data-import/names-nl.py`
+- `docs/locales/nl_NL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 689. Add `nl_NL`'s national personal id, the BSN, with its check digits.
+
+Format: 9 digits passing the elfproef; Logius hands out test BSNs only on request (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/nl_NL/.fejkdata.json`
+- `data/nl_NL/bsn.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/bsn.go`
+- `docs/locales/nl_NL.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
+
+Touches:
+
+- `data/pl_PL/.fejkdata.json`
+- `data/pl_PL/fs.go`
+- `data/pl_PL/first-name.json`
+- `data/pl_PL/last-name.json`
+- `data/pl_PL/person.json`
+- `data/pl_PL/sex.json`
+- `data/pl_PL/title.json`
+- `data/modules.go`
+- `data-import/names-pl.py`
+- `docs/locales/pl_PL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 695. Add `pl_PL`'s national personal id, the PESEL, with its check digits.
+
+Format: YYMMDDZZZXQ, X the sex and Q the check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/pl_PL/.fejkdata.json`
+- `data/pl_PL/pesel.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/pesel.go`
+- `docs/locales/pl_PL.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 700. Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.
+
+Touches:
+
+- `data/pt_PT/.fejkdata.json`
+- `data/pt_PT/fs.go`
+- `data/pt_PT/first-name.json`
+- `data/pt_PT/last-name.json`
+- `data/pt_PT/person.json`
+- `data/pt_PT/sex.json`
+- `data/pt_PT/title.json`
+- `data/modules.go`
+- `data-import/names-pt.py`
+- `docs/locales/pt_PT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 701. Add `pt_PT.nif`, Portugal's tax number, with its check digit.
+
+Portugal has no single national number: its constitution forbids one, so the NIF is the personal number most forms ask for (https://en.wikipedia.org/wiki/National_identification_number). The last of its nine digits is a check digit, weights 9 to 2 mod 11, as python-stdnum's `pt.nif` computes it.
+
+Touches:
+
+- `data/pt_PT/.fejkdata.json`
+- `data/pt_PT/nif.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/nif.go`
+- `docs/locales/pt_PT.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
+
+Touches:
+
+- `data/ro_RO/.fejkdata.json`
+- `data/ro_RO/fs.go`
+- `data/ro_RO/first-name.json`
+- `data/ro_RO/last-name.json`
+- `data/ro_RO/person.json`
+- `data/ro_RO/sex.json`
+- `data/ro_RO/title.json`
+- `data/modules.go`
+- `data-import/names-ro.py`
+- `docs/locales/ro_RO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 707. Add `ro_RO`'s national personal id, the CNP, with its check digits.
+
+Format: 13 digits, mod 11 with weights 279146358279, a remainder of 10 giving 1 (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/ro_RO/.fejkdata.json`
+- `data/ro_RO/cnp.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/cnp.go`
+- `docs/locales/ro_RO.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 712. Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.
+
+Touches:
+
+- `data/sk_SK/.fejkdata.json`
+- `data/sk_SK/fs.go`
+- `data/sk_SK/first-name.json`
+- `data/sk_SK/last-name.json`
+- `data/sk_SK/person.json`
+- `data/sk_SK/sex.json`
+- `data/sk_SK/title.json`
+- `data/modules.go`
+- `data-import/names-sk.py`
+- `docs/locales/sk_SK.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 713. Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.
+
+Format: as Czechia's rodné číslo (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/sk_SK/.fejkdata.json`
+- `data/sk_SK/rodne-cislo.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/rodnecislo.go`
+- `docs/locales/sk_SK.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 718. Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.
+
+Touches:
+
+- `data/sl_SI/.fejkdata.json`
+- `data/sl_SI/fs.go`
+- `data/sl_SI/first-name.json`
+- `data/sl_SI/last-name.json`
+- `data/sl_SI/person.json`
+- `data/sl_SI/sex.json`
+- `data/sl_SI/title.json`
+- `data/modules.go`
+- `data-import/names-si.py`
+- `docs/locales/sl_SI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 719. Add `sl_SI`'s national personal id, the EMŠO, with its check digits.
+
+Format: 13 digits, DDMMYYYRRSSSX, RR 50 for Slovenia and X the check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/sl_SI/.fejkdata.json`
+- `data/sl_SI/emso.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/emso.go`
+- `docs/locales/sl_SI.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 724. Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.
+
+Touches:
+
+- `data/es_ES/.fejkdata.json`
+- `data/es_ES/fs.go`
+- `data/es_ES/first-name.json`
+- `data/es_ES/last-name.json`
+- `data/es_ES/person.json`
+- `data/es_ES/sex.json`
+- `data/es_ES/title.json`
+- `data/modules.go`
+- `data-import/names-es.py`
+- `docs/locales/es_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 725. Add `es_ES`'s national personal id, the DNI, with its check digits.
+
+Format: 8 digits and a check letter (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/es_ES/.fejkdata.json`
+- `data/es_ES/dni.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/dni.go`
+- `docs/locales/es_ES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 782. Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.
+
+Touches:
+
+- `data/fo_FO/.fejkdata.json`
+- `data/fo_FO/fs.go`
+- `data/fo_FO/first-name.json`
+- `data/fo_FO/last-name.json`
+- `data/fo_FO/person.json`
+- `data/fo_FO/sex.json`
+- `data/fo_FO/title.json`
+- `data/modules.go`
+- `data-import/names-fo.py`
+- `docs/locales/fo_FO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
+
+The P-tal is nine digits: DDMMYY, then three digits (https://www.taks.fo/en/individuals/tax/p-tal). It is not Denmark's ten-digit CPR. No source read says whether it carries a check digit; ask TAKS or Landsfólkayvirlitið before drawing one.
+
+Touches:
+
+- `data/fo_FO/.fejkdata.json`
+- `data/fo_FO/ptal.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/ptal.go`
+- `docs/locales/fo_FO.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 778. Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.
+
+Touches:
+
+- `data/sv_AX/.fejkdata.json`
+- `data/sv_AX/fs.go`
+- `data/sv_AX/first-name.json`
+- `data/sv_AX/last-name.json`
+- `data/sv_AX/person.json`
+- `data/sv_AX/sex.json`
+- `data/sv_AX/title.json`
+- `data/modules.go`
+- `data-import/names-ax.py`
+- `docs/locales/sv_AX.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 780. Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.
+
+Touches:
+
+- `data/sv_AX/.fejkdata.json`
+- `data/sv_AX/phone.json`
+- `data/sv_AX/phone-mobile.json`
+- `data/sv_AX/phone-fixed.json`
+- `docs/locales/sv_AX.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+- `data/sv_AX/henkilotunnus.json`
+
 ### 245. Draw `en_US.phone` from every area code NANPA has in service.
 
 Today it draws 21 area codes; the exchange already ships as `en_US.phone-exchange`. No research file covers NANPA yet: find its list of area codes in service and that list's licence first.
+
+Touches:
+
+- `data-import/phone-us.py`
+- `data/en_US/phone.json`
+- `data/en_US/phone-area.json`
+- `data/en_US/phone-area.tsv`
+- `data/en_US/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `data/english_test.go`: `TestShippedUSPhone`
+- `docs/locales/en_US.md`: `## US phone numbers`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 567. Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.
 
@@ -502,9 +1539,44 @@ From a user's feedback, citing `awesome-falsehoods-programmers-believe`: people 
 
 A bench of the audience picks the spelling, and the column that names the broken assumption (working name `breaks`). Weigh a locale's own odd values, `sv_SE.edge`, against `misc`. Goal 3 has a fourth kind, invalid, so `internal/shipped` and `testdata/listing_shape.txt` need that kind word. Ship one small table with it, names, so the shape is proven. An odd value is never a real person's and reaches nothing real.
 
+Touches:
+
+- `internal/shipped/listing.go`: `KindWords`
+- `testdata/listing_shape.txt`
+- `testdata/shipped_shape.txt`
+- `data/misc/edge-name.json`
+- `data/misc/edge-name.tsv`
+- `data/misc/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `docs/locales/misc.md`
+- `README.md`: `## Goals`, `### Locale categories`
+- `data/generator_test.go`
+- `docs/decisions.md`
+- `AGENTS.md`: `# Decisions` (small)
+- `CHANGELOG.md`
+
 ### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
 
 Check the list's licence and add it to `DATA-LICENSES.md`. Unicode: decomposed accents, zero-width, right-to-left, astral, `İ` and `ı`, `ß`, lookalikes, odd spaces. Emoji: skin tones, flags, joined families, keycaps. Lookalikes: `null`, `true`, `=1+1`, `1/2`, `MARCH1`. A tab, line break or NUL needs an escape in a TSV cell, or a JSON category. Rows with brackets or quotes need item 166 where the cell is a key. A test renders every row through each format that can carry it and reads it back, and checks the refusal or the folding in the others.
+
+Touches:
+
+- `data-import/naughty.py`
+- `data/misc/edge-string.json`
+- `data/misc/edge-string.tsv`
+- `data/misc/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `format_test.go`
+- `docs/locales/misc.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 589. Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.
 
@@ -512,9 +1584,31 @@ The round trip today is through Python's CSV and JSON readers, run once by hand:
 
 Compare the value only where the format can carry it. Test the rest on their own: `sql` and `pgcopy` refuse a NUL, or follow whatever item 566 ships, and `tsv` turns tabs and line breaks into spaces.
 
+Touches:
+
+- `compose.yaml`
+- `.github/workflows/test.yml`
+- `cli/dbload_test.go`
+- `README.md`: `## Development`
+
 ### 569. Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.
 
 A handful of common real names per script, from an open source such as Wikidata, each with its script as a column. Each row carries a romanized column, as the `slugify` decision says, so an email can be built from it.
+
+Touches:
+
+- `data-import/edge-names.py`
+- `data/misc/edge-name-script.json`
+- `data/misc/edge-name-script.tsv`
+- `data/misc/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `docs/locales/misc.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 466. Number a pick's memo slots at load and index child rows by parent row, so a render allocates no per-pick map.
 
@@ -525,45 +1619,1976 @@ A handful of common real names per script, from an open source such as Wikidata,
 - Readability: the comprehension seats found `drawMemo` and `namedPick.readPath` in `internal/engine/render/pick.go` hard to read, `drawMemo` for its one map per syntax feature; where this changes either, make it easier to read.
 - Success: no output byte changes, and the performance gate asserts the allocations a row takes, as the decision "The performance gate asserts allocations, not wall-clock time" says. That assertion is goal 12.1's move.
 
+Touches:
+
+- `internal/engine/render/pick.go`: `drawMemo`, `drawMemo.keep`, `drawMemo.stepDownPins`, `drawMemo.variantOf`, `namedPick.renderAt`, `namedPick.readPath`, `namedPick.draw`
+- `internal/engine/tree/pick.go`: `PickKey`
+- `internal/rows/rows.go`: `Table.drawUnder`, `Table.parentRow`, `Table.groupByParent`, `Table.Link`
+- `perf_test.go`: `TestNoRecordAllocRegression`
+- `docs/decisions.md`
+- `AGENTS.md`: `# Decisions` (small)
+
+### 730. Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.
+
+Touches:
+
+- `data/fr_BE/.fejkdata.json`
+- `data/fr_BE/fs.go`
+- `data/fr_BE/first-name.json`
+- `data/fr_BE/last-name.json`
+- `data/fr_BE/person.json`
+- `data/fr_BE/sex.json`
+- `data/fr_BE/title.json`
+- `data/modules.go`
+- `data-import/names-be.py`
+- `docs/locales/fr_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 733. Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.
+
+Touches:
+
+- `data/de_BE/.fejkdata.json`
+- `data/de_BE/fs.go`
+- `data/de_BE/first-name.json`
+- `data/de_BE/last-name.json`
+- `data/de_BE/person.json`
+- `data/de_BE/sex.json`
+- `data/de_BE/title.json`
+- `data/modules.go`
+- `data-import/names-be.py`
+- `docs/locales/de_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 736. Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.
+
+Touches:
+
+- `data/lb_LU/.fejkdata.json`
+- `data/lb_LU/fs.go`
+- `data/lb_LU/first-name.json`
+- `data/lb_LU/last-name.json`
+- `data/lb_LU/person.json`
+- `data/lb_LU/sex.json`
+- `data/lb_LU/title.json`
+- `data/modules.go`
+- `data-import/names-lu.py`
+- `docs/locales/lb_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 739. Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.
+
+Touches:
+
+- `data/de_LU/.fejkdata.json`
+- `data/de_LU/fs.go`
+- `data/de_LU/first-name.json`
+- `data/de_LU/last-name.json`
+- `data/de_LU/person.json`
+- `data/de_LU/sex.json`
+- `data/de_LU/title.json`
+- `data/modules.go`
+- `data-import/names-lu.py`
+- `docs/locales/de_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 742. Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.
+
+Touches:
+
+- `data/sv_FI/.fejkdata.json`
+- `data/sv_FI/fs.go`
+- `data/sv_FI/first-name.json`
+- `data/sv_FI/last-name.json`
+- `data/sv_FI/person.json`
+- `data/sv_FI/sex.json`
+- `data/sv_FI/title.json`
+- `data/modules.go`
+- `data-import/names-fi.py`
+- `docs/locales/sv_FI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 745. Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.
+
+Touches:
+
+- `data/ga_IE/.fejkdata.json`
+- `data/ga_IE/fs.go`
+- `data/ga_IE/first-name.json`
+- `data/ga_IE/last-name.json`
+- `data/ga_IE/person.json`
+- `data/ga_IE/sex.json`
+- `data/ga_IE/title.json`
+- `data/modules.go`
+- `data-import/names-ie.py`
+- `docs/locales/ga_IE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 748. Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.
+
+Touches:
+
+- `data/en_MT/.fejkdata.json`
+- `data/en_MT/fs.go`
+- `data/en_MT/first-name.json`
+- `data/en_MT/last-name.json`
+- `data/en_MT/person.json`
+- `data/en_MT/sex.json`
+- `data/en_MT/title.json`
+- `data/modules.go`
+- `data-import/names-mt.py`
+- `docs/locales/en_MT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 751. Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.
+
+Touches:
+
+- `data/tr_CY/.fejkdata.json`
+- `data/tr_CY/fs.go`
+- `data/tr_CY/first-name.json`
+- `data/tr_CY/last-name.json`
+- `data/tr_CY/person.json`
+- `data/tr_CY/sex.json`
+- `data/tr_CY/title.json`
+- `data/modules.go`
+- `data-import/names-cy.py`
+- `docs/locales/tr_CY.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 754. Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.
+
+Touches:
+
+- `data/ca_ES/.fejkdata.json`
+- `data/ca_ES/fs.go`
+- `data/ca_ES/first-name.json`
+- `data/ca_ES/last-name.json`
+- `data/ca_ES/person.json`
+- `data/ca_ES/sex.json`
+- `data/ca_ES/title.json`
+- `data/modules.go`
+- `data-import/names-es.py`
+- `docs/locales/ca_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 757. Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.
+
+Touches:
+
+- `data/eu_ES/.fejkdata.json`
+- `data/eu_ES/fs.go`
+- `data/eu_ES/first-name.json`
+- `data/eu_ES/last-name.json`
+- `data/eu_ES/person.json`
+- `data/eu_ES/sex.json`
+- `data/eu_ES/title.json`
+- `data/modules.go`
+- `data-import/names-es.py`
+- `docs/locales/eu_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 760. Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.
+
+Touches:
+
+- `data/gl_ES/.fejkdata.json`
+- `data/gl_ES/fs.go`
+- `data/gl_ES/first-name.json`
+- `data/gl_ES/last-name.json`
+- `data/gl_ES/person.json`
+- `data/gl_ES/sex.json`
+- `data/gl_ES/title.json`
+- `data/modules.go`
+- `data-import/names-es.py`
+- `docs/locales/gl_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 763. Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.
+
+Touches:
+
+- `data/fy_NL/.fejkdata.json`
+- `data/fy_NL/fs.go`
+- `data/fy_NL/first-name.json`
+- `data/fy_NL/last-name.json`
+- `data/fy_NL/person.json`
+- `data/fy_NL/sex.json`
+- `data/fy_NL/title.json`
+- `data/modules.go`
+- `data-import/names-nl.py`
+- `docs/locales/fy_NL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 766. Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.
+
+Touches:
+
+- `data/de_IT/.fejkdata.json`
+- `data/de_IT/fs.go`
+- `data/de_IT/first-name.json`
+- `data/de_IT/last-name.json`
+- `data/de_IT/person.json`
+- `data/de_IT/sex.json`
+- `data/de_IT/title.json`
+- `data/modules.go`
+- `data-import/names-it.py`
+- `docs/locales/de_IT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 769. Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.
+
+Touches:
+
+- `data/se_NO/.fejkdata.json`
+- `data/se_NO/fs.go`
+- `data/se_NO/first-name.json`
+- `data/se_NO/last-name.json`
+- `data/se_NO/person.json`
+- `data/se_NO/sex.json`
+- `data/se_NO/title.json`
+- `data/modules.go`
+- `data-import/names-no.py`
+- `docs/locales/se_NO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 772. Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.
+
+Touches:
+
+- `data/se_SE/.fejkdata.json`
+- `data/se_SE/fs.go`
+- `data/se_SE/first-name.json`
+- `data/se_SE/last-name.json`
+- `data/se_SE/person.json`
+- `data/se_SE/sex.json`
+- `data/se_SE/title.json`
+- `data/modules.go`
+- `data-import/names-se.py`
+- `docs/locales/se_SE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 775. Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.
+
+Touches:
+
+- `data/se_FI/.fejkdata.json`
+- `data/se_FI/fs.go`
+- `data/se_FI/first-name.json`
+- `data/se_FI/last-name.json`
+- `data/se_FI/person.json`
+- `data/se_FI/sex.json`
+- `data/se_FI/title.json`
+- `data/modules.go`
+- `data-import/names-fi.py`
+- `docs/locales/se_FI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
 Find the numbering plan and its licence first.
+
+Touches:
+
+- `data/is_IS/.fejkdata.json`
+- `data/is_IS/phone.json`
+- `data/is_IS/phone-mobile.json`
+- `data/is_IS/phone-fixed.json`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 618. Add `de_AT.phone`, drawn from Austria's numbering plan.
+
+Touches:
+
+- `data/de_AT/.fejkdata.json`
+- `data/de_AT/phone.json`
+- `data/de_AT/phone-mobile.json`
+- `data/de_AT/phone-fixed.json`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 624. Add `nl_BE.phone`, drawn from Belgium's numbering plan.
+
+Touches:
+
+- `data/nl_BE/.fejkdata.json`
+- `data/nl_BE/phone.json`
+- `data/nl_BE/phone-mobile.json`
+- `data/nl_BE/phone-fixed.json`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 630. Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.
+
+Touches:
+
+- `data/bg_BG/.fejkdata.json`
+- `data/bg_BG/phone.json`
+- `data/bg_BG/phone-mobile.json`
+- `data/bg_BG/phone-fixed.json`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 636. Add `hr_HR.phone`, drawn from Croatia's numbering plan.
+
+Touches:
+
+- `data/hr_HR/.fejkdata.json`
+- `data/hr_HR/phone.json`
+- `data/hr_HR/phone-mobile.json`
+- `data/hr_HR/phone-fixed.json`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 642. Add `el_CY.phone`, drawn from Cyprus's numbering plan.
+
+Touches:
+
+- `data/el_CY/.fejkdata.json`
+- `data/el_CY/phone.json`
+- `data/el_CY/phone-mobile.json`
+- `data/el_CY/phone-fixed.json`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 648. Add `cs_CZ.phone`, drawn from Czechia's numbering plan.
+
+Touches:
+
+- `data/cs_CZ/.fejkdata.json`
+- `data/cs_CZ/phone.json`
+- `data/cs_CZ/phone-mobile.json`
+- `data/cs_CZ/phone-fixed.json`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 654. Add `el_GR.phone`, drawn from Greece's numbering plan.
+
+Touches:
+
+- `data/el_GR/.fejkdata.json`
+- `data/el_GR/phone.json`
+- `data/el_GR/phone-mobile.json`
+- `data/el_GR/phone-fixed.json`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 660. Add `hu_HU.phone`, drawn from Hungary's numbering plan.
+
+Touches:
+
+- `data/hu_HU/.fejkdata.json`
+- `data/hu_HU/phone.json`
+- `data/hu_HU/phone-mobile.json`
+- `data/hu_HU/phone-fixed.json`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 666. Add `en_IE.phone`, drawn from Ireland's numbering plan.
+
+Touches:
+
+- `data/en_IE/.fejkdata.json`
+- `data/en_IE/phone.json`
+- `data/en_IE/phone-mobile.json`
+- `data/en_IE/phone-fixed.json`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 672. Add `it_IT.phone`, drawn from Italy's numbering plan.
+
+Touches:
+
+- `data/it_IT/.fejkdata.json`
+- `data/it_IT/phone.json`
+- `data/it_IT/phone-mobile.json`
+- `data/it_IT/phone-fixed.json`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 678. Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.
+
+Touches:
+
+- `data/fr_LU/.fejkdata.json`
+- `data/fr_LU/phone.json`
+- `data/fr_LU/phone-mobile.json`
+- `data/fr_LU/phone-fixed.json`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 684. Add `mt_MT.phone`, drawn from Malta's numbering plan.
+
+Touches:
+
+- `data/mt_MT/.fejkdata.json`
+- `data/mt_MT/phone.json`
+- `data/mt_MT/phone-mobile.json`
+- `data/mt_MT/phone-fixed.json`
+- `docs/locales/mt_MT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 690. Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.
+
+Touches:
+
+- `data/nl_NL/.fejkdata.json`
+- `data/nl_NL/phone.json`
+- `data/nl_NL/phone-mobile.json`
+- `data/nl_NL/phone-fixed.json`
+- `docs/locales/nl_NL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 696. Add `pl_PL.phone`, drawn from Poland's numbering plan.
+
+Touches:
+
+- `data/pl_PL/.fejkdata.json`
+- `data/pl_PL/phone.json`
+- `data/pl_PL/phone-mobile.json`
+- `data/pl_PL/phone-fixed.json`
+- `docs/locales/pl_PL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 702. Add `pt_PT.phone`, drawn from Portugal's numbering plan.
+
+Touches:
+
+- `data/pt_PT/.fejkdata.json`
+- `data/pt_PT/phone.json`
+- `data/pt_PT/phone-mobile.json`
+- `data/pt_PT/phone-fixed.json`
+- `docs/locales/pt_PT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 708. Add `ro_RO.phone`, drawn from Romania's numbering plan.
+
+Touches:
+
+- `data/ro_RO/.fejkdata.json`
+- `data/ro_RO/phone.json`
+- `data/ro_RO/phone-mobile.json`
+- `data/ro_RO/phone-fixed.json`
+- `docs/locales/ro_RO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 714. Add `sk_SK.phone`, drawn from Slovakia's numbering plan.
+
+Touches:
+
+- `data/sk_SK/.fejkdata.json`
+- `data/sk_SK/phone.json`
+- `data/sk_SK/phone-mobile.json`
+- `data/sk_SK/phone-fixed.json`
+- `docs/locales/sk_SK.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 720. Add `sl_SI.phone`, drawn from Slovenia's numbering plan.
+
+Touches:
+
+- `data/sl_SI/.fejkdata.json`
+- `data/sl_SI/phone.json`
+- `data/sl_SI/phone-mobile.json`
+- `data/sl_SI/phone-fixed.json`
+- `docs/locales/sl_SI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 726. Add `es_ES.phone`, drawn from Spain's numbering plan.
+
+Touches:
+
+- `data/es_ES/.fejkdata.json`
+- `data/es_ES/phone.json`
+- `data/es_ES/phone-mobile.json`
+- `data/es_ES/phone-fixed.json`
+- `docs/locales/es_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 784. Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.
+
+Touches:
+
+- `data/fo_FO/.fejkdata.json`
+- `data/fo_FO/phone.json`
+- `data/fo_FO/phone-mobile.json`
+- `data/fo_FO/phone-fixed.json`
+- `docs/locales/fo_FO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 790. Add `kl_GL.phone`, drawn from Greenland's numbering plan.
+
+Touches:
+
+- `data/kl_GL/.fejkdata.json`
+- `data/kl_GL/phone.json`
+- `data/kl_GL/phone-mobile.json`
+- `data/kl_GL/phone-fixed.json`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
 
 Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
 
+Touches:
+
+- `data/misc/invalid-iban.json`
+- `data/misc/invalid-creditcard.json`
+- `data/misc/invalid-id.json`
+- `data/misc/invalid-id.tsv`
+- `data/misc/.fejkdata.json`
+- `data/fr_FR/nir.json`
+- `data/fr_FR/department.tsv`
+- `nir_test.go`
+- `iban_test.go`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `docs/locales/fr_FR.md`: `## NIR`
+- `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
+- `CHANGELOG.md`
+
+### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
+
+Touches:
+
+- `data/is_IS/.fejkdata.json`
+- `data/is_IS/company.json`
+- `data/is_IS/company-word.json`
+- `data/is_IS/date.json`
+- `data/is_IS/email.json`
+- `data-import/company-is.py`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 619. Add `de_AT.company`, `de_AT.email` and `de_AT.date`.
+
+Touches:
+
+- `data/de_AT/.fejkdata.json`
+- `data/de_AT/company.json`
+- `data/de_AT/company-word.json`
+- `data/de_AT/date.json`
+- `data/de_AT/email.json`
+- `data-import/company-at.py`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 625. Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.
+
+Touches:
+
+- `data/nl_BE/.fejkdata.json`
+- `data/nl_BE/company.json`
+- `data/nl_BE/company-word.json`
+- `data/nl_BE/date.json`
+- `data/nl_BE/email.json`
+- `data-import/company-be.py`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 631. Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.
+
+Touches:
+
+- `data/bg_BG/.fejkdata.json`
+- `data/bg_BG/company.json`
+- `data/bg_BG/company-word.json`
+- `data/bg_BG/date.json`
+- `data/bg_BG/email.json`
+- `data-import/company-bg.py`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 637. Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.
+
+Touches:
+
+- `data/hr_HR/.fejkdata.json`
+- `data/hr_HR/company.json`
+- `data/hr_HR/company-word.json`
+- `data/hr_HR/date.json`
+- `data/hr_HR/email.json`
+- `data-import/company-hr.py`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 643. Add `el_CY.company`, `el_CY.email` and `el_CY.date`.
+
+Touches:
+
+- `data/el_CY/.fejkdata.json`
+- `data/el_CY/company.json`
+- `data/el_CY/company-word.json`
+- `data/el_CY/date.json`
+- `data/el_CY/email.json`
+- `data-import/company-cy.py`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 649. Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.
+
+Touches:
+
+- `data/cs_CZ/.fejkdata.json`
+- `data/cs_CZ/company.json`
+- `data/cs_CZ/company-word.json`
+- `data/cs_CZ/date.json`
+- `data/cs_CZ/email.json`
+- `data-import/company-cz.py`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 655. Add `el_GR.company`, `el_GR.email` and `el_GR.date`.
+
+Touches:
+
+- `data/el_GR/.fejkdata.json`
+- `data/el_GR/company.json`
+- `data/el_GR/company-word.json`
+- `data/el_GR/date.json`
+- `data/el_GR/email.json`
+- `data-import/company-gr.py`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 661. Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.
+
+Touches:
+
+- `data/hu_HU/.fejkdata.json`
+- `data/hu_HU/company.json`
+- `data/hu_HU/company-word.json`
+- `data/hu_HU/date.json`
+- `data/hu_HU/email.json`
+- `data-import/company-hu.py`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 667. Add `en_IE.company`, `en_IE.email` and `en_IE.date`.
+
+Touches:
+
+- `data/en_IE/.fejkdata.json`
+- `data/en_IE/company.json`
+- `data/en_IE/company-word.json`
+- `data/en_IE/date.json`
+- `data/en_IE/email.json`
+- `data-import/company-ie.py`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 673. Add `it_IT.company`, `it_IT.email` and `it_IT.date`.
+
+Touches:
+
+- `data/it_IT/.fejkdata.json`
+- `data/it_IT/company.json`
+- `data/it_IT/company-word.json`
+- `data/it_IT/date.json`
+- `data/it_IT/email.json`
+- `data-import/company-it.py`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 679. Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.
+
+Touches:
+
+- `data/fr_LU/.fejkdata.json`
+- `data/fr_LU/company.json`
+- `data/fr_LU/company-word.json`
+- `data/fr_LU/date.json`
+- `data/fr_LU/email.json`
+- `data-import/company-lu.py`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 685. Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.
+
+Touches:
+
+- `data/mt_MT/.fejkdata.json`
+- `data/mt_MT/company.json`
+- `data/mt_MT/company-word.json`
+- `data/mt_MT/date.json`
+- `data/mt_MT/email.json`
+- `data-import/company-mt.py`
+- `docs/locales/mt_MT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 691. Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.
+
+Touches:
+
+- `data/nl_NL/.fejkdata.json`
+- `data/nl_NL/company.json`
+- `data/nl_NL/company-word.json`
+- `data/nl_NL/date.json`
+- `data/nl_NL/email.json`
+- `data-import/company-nl.py`
+- `docs/locales/nl_NL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 697. Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.
+
+Touches:
+
+- `data/pl_PL/.fejkdata.json`
+- `data/pl_PL/company.json`
+- `data/pl_PL/company-word.json`
+- `data/pl_PL/date.json`
+- `data/pl_PL/email.json`
+- `data-import/company-pl.py`
+- `docs/locales/pl_PL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 703. Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.
+
+Touches:
+
+- `data/pt_PT/.fejkdata.json`
+- `data/pt_PT/company.json`
+- `data/pt_PT/company-word.json`
+- `data/pt_PT/date.json`
+- `data/pt_PT/email.json`
+- `data-import/company-pt.py`
+- `docs/locales/pt_PT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 709. Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.
+
+Touches:
+
+- `data/ro_RO/.fejkdata.json`
+- `data/ro_RO/company.json`
+- `data/ro_RO/company-word.json`
+- `data/ro_RO/date.json`
+- `data/ro_RO/email.json`
+- `data-import/company-ro.py`
+- `docs/locales/ro_RO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 715. Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.
+
+Touches:
+
+- `data/sk_SK/.fejkdata.json`
+- `data/sk_SK/company.json`
+- `data/sk_SK/company-word.json`
+- `data/sk_SK/date.json`
+- `data/sk_SK/email.json`
+- `data-import/company-sk.py`
+- `docs/locales/sk_SK.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 721. Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.
+
+Touches:
+
+- `data/sl_SI/.fejkdata.json`
+- `data/sl_SI/company.json`
+- `data/sl_SI/company-word.json`
+- `data/sl_SI/date.json`
+- `data/sl_SI/email.json`
+- `data-import/company-si.py`
+- `docs/locales/sl_SI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 727. Add `es_ES.company`, `es_ES.email` and `es_ES.date`.
+
+Touches:
+
+- `data/es_ES/.fejkdata.json`
+- `data/es_ES/company.json`
+- `data/es_ES/company-word.json`
+- `data/es_ES/date.json`
+- `data/es_ES/email.json`
+- `data-import/company-es.py`
+- `docs/locales/es_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 731. Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.
+
+Touches:
+
+- `data/fr_BE/.fejkdata.json`
+- `data/fr_BE/company.json`
+- `data/fr_BE/company-word.json`
+- `data/fr_BE/date.json`
+- `data/fr_BE/email.json`
+- `data-import/company-be.py`
+- `docs/locales/fr_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 626. Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/BE/.fejkdata.json`
+- `data/geo/BE/fs.go`
+- `data/geo/BE/address.json`
+- `data/geo/BE/locality.json`
+- `data/geo/BE/municipality.json`
+- `data/geo/BE/postal-code.json`
+- `data/geo/BE/region.json`
+- `data/nl_BE/address.json`
+- `data/nl_BE/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-be.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 732. Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.
+
+Touches:
+
+- `data/fr_BE/address.json`
+- `data/fr_BE/.fejkdata.json`
+- `data-import/geo-be.py`
+- `docs/locales/fr_BE.md`
+- `CHANGELOG.md`
+
+### 734. Add `de_BE.company`, `de_BE.email` and `de_BE.date`.
+
+Touches:
+
+- `data/de_BE/.fejkdata.json`
+- `data/de_BE/company.json`
+- `data/de_BE/company-word.json`
+- `data/de_BE/date.json`
+- `data/de_BE/email.json`
+- `data-import/company-be.py`
+- `docs/locales/de_BE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 735. Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.
+
+Touches:
+
+- `data/de_BE/address.json`
+- `data/de_BE/.fejkdata.json`
+- `data-import/geo-be.py`
+- `docs/locales/de_BE.md`
+- `CHANGELOG.md`
+
+### 737. Add `lb_LU.company`, `lb_LU.email` and `lb_LU.date`.
+
+Touches:
+
+- `data/lb_LU/.fejkdata.json`
+- `data/lb_LU/company.json`
+- `data/lb_LU/company-word.json`
+- `data/lb_LU/date.json`
+- `data/lb_LU/email.json`
+- `data-import/company-lu.py`
+- `docs/locales/lb_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 680. Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/LU/.fejkdata.json`
+- `data/geo/LU/fs.go`
+- `data/geo/LU/address.json`
+- `data/geo/LU/locality.json`
+- `data/geo/LU/municipality.json`
+- `data/geo/LU/postal-code.json`
+- `data/geo/LU/region.json`
+- `data/fr_LU/address.json`
+- `data/fr_LU/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-lu.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 738. Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.
+
+Touches:
+
+- `data/lb_LU/address.json`
+- `data/lb_LU/.fejkdata.json`
+- `data-import/geo-lu.py`
+- `docs/locales/lb_LU.md`
+- `CHANGELOG.md`
+
+### 740. Add `de_LU.company`, `de_LU.email` and `de_LU.date`.
+
+Touches:
+
+- `data/de_LU/.fejkdata.json`
+- `data/de_LU/company.json`
+- `data/de_LU/company-word.json`
+- `data/de_LU/date.json`
+- `data/de_LU/email.json`
+- `data-import/company-lu.py`
+- `docs/locales/de_LU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 741. Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.
+
+Touches:
+
+- `data/de_LU/address.json`
+- `data/de_LU/.fejkdata.json`
+- `data-import/geo-lu.py`
+- `docs/locales/de_LU.md`
+- `CHANGELOG.md`
+
+### 743. Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.
+
+Touches:
+
+- `data/sv_FI/.fejkdata.json`
+- `data/sv_FI/company.json`
+- `data/sv_FI/company-word.json`
+- `data/sv_FI/date.json`
+- `data/sv_FI/email.json`
+- `data-import/company-fi.py`
+- `docs/locales/sv_FI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 744. Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.
+
+Touches:
+
+- `data/sv_FI/address.json`
+- `data/sv_FI/.fejkdata.json`
+- `data-import/geo-fi.py`
+- `docs/locales/sv_FI.md`
+- `CHANGELOG.md`
+
+### 746. Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.
+
+Touches:
+
+- `data/ga_IE/.fejkdata.json`
+- `data/ga_IE/company.json`
+- `data/ga_IE/company-word.json`
+- `data/ga_IE/date.json`
+- `data/ga_IE/email.json`
+- `data-import/company-ie.py`
+- `docs/locales/ga_IE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 668. Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/IE/.fejkdata.json`
+- `data/geo/IE/fs.go`
+- `data/geo/IE/address.json`
+- `data/geo/IE/locality.json`
+- `data/geo/IE/municipality.json`
+- `data/geo/IE/postal-code.json`
+- `data/geo/IE/region.json`
+- `data/en_IE/address.json`
+- `data/en_IE/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-ie.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 747. Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.
+
+Touches:
+
+- `data/ga_IE/address.json`
+- `data/ga_IE/.fejkdata.json`
+- `data-import/geo-ie.py`
+- `docs/locales/ga_IE.md`
+- `CHANGELOG.md`
+
+### 749. Add `en_MT.company`, `en_MT.email` and `en_MT.date`.
+
+Touches:
+
+- `data/en_MT/.fejkdata.json`
+- `data/en_MT/company.json`
+- `data/en_MT/company-word.json`
+- `data/en_MT/date.json`
+- `data/en_MT/email.json`
+- `data-import/company-mt.py`
+- `docs/locales/en_MT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 686. Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/MT/.fejkdata.json`
+- `data/geo/MT/fs.go`
+- `data/geo/MT/address.json`
+- `data/geo/MT/locality.json`
+- `data/geo/MT/municipality.json`
+- `data/geo/MT/postal-code.json`
+- `data/geo/MT/region.json`
+- `data/mt_MT/address.json`
+- `data/mt_MT/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-mt.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/mt_MT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 750. Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.
+
+Touches:
+
+- `data/en_MT/address.json`
+- `data/en_MT/.fejkdata.json`
+- `data-import/geo-mt.py`
+- `docs/locales/en_MT.md`
+- `CHANGELOG.md`
+
+### 752. Add `tr_CY.company`, `tr_CY.email` and `tr_CY.date`.
+
+Touches:
+
+- `data/tr_CY/.fejkdata.json`
+- `data/tr_CY/company.json`
+- `data/tr_CY/company-word.json`
+- `data/tr_CY/date.json`
+- `data/tr_CY/email.json`
+- `data-import/company-cy.py`
+- `docs/locales/tr_CY.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 644. Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/CY/.fejkdata.json`
+- `data/geo/CY/fs.go`
+- `data/geo/CY/address.json`
+- `data/geo/CY/locality.json`
+- `data/geo/CY/municipality.json`
+- `data/geo/CY/postal-code.json`
+- `data/geo/CY/region.json`
+- `data/el_CY/address.json`
+- `data/el_CY/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-cy.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 753. Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.
+
+Touches:
+
+- `data/tr_CY/address.json`
+- `data/tr_CY/.fejkdata.json`
+- `data-import/geo-cy.py`
+- `docs/locales/tr_CY.md`
+- `CHANGELOG.md`
+
+### 755. Add `ca_ES.company`, `ca_ES.email` and `ca_ES.date`.
+
+Touches:
+
+- `data/ca_ES/.fejkdata.json`
+- `data/ca_ES/company.json`
+- `data/ca_ES/company-word.json`
+- `data/ca_ES/date.json`
+- `data/ca_ES/email.json`
+- `data-import/company-es.py`
+- `docs/locales/ca_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 728. Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/ES/.fejkdata.json`
+- `data/geo/ES/fs.go`
+- `data/geo/ES/address.json`
+- `data/geo/ES/locality.json`
+- `data/geo/ES/municipality.json`
+- `data/geo/ES/postal-code.json`
+- `data/geo/ES/region.json`
+- `data/es_ES/address.json`
+- `data/es_ES/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-es.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/es_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 756. Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.
+
+Touches:
+
+- `data/ca_ES/address.json`
+- `data/ca_ES/.fejkdata.json`
+- `data-import/geo-es.py`
+- `docs/locales/ca_ES.md`
+- `CHANGELOG.md`
+
+### 758. Add `eu_ES.company`, `eu_ES.email` and `eu_ES.date`.
+
+Touches:
+
+- `data/eu_ES/.fejkdata.json`
+- `data/eu_ES/company.json`
+- `data/eu_ES/company-word.json`
+- `data/eu_ES/date.json`
+- `data/eu_ES/email.json`
+- `data-import/company-es.py`
+- `docs/locales/eu_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 759. Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.
+
+Touches:
+
+- `data/eu_ES/address.json`
+- `data/eu_ES/.fejkdata.json`
+- `data-import/geo-es.py`
+- `docs/locales/eu_ES.md`
+- `CHANGELOG.md`
+
+### 761. Add `gl_ES.company`, `gl_ES.email` and `gl_ES.date`.
+
+Touches:
+
+- `data/gl_ES/.fejkdata.json`
+- `data/gl_ES/company.json`
+- `data/gl_ES/company-word.json`
+- `data/gl_ES/date.json`
+- `data/gl_ES/email.json`
+- `data-import/company-es.py`
+- `docs/locales/gl_ES.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 762. Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.
+
+Touches:
+
+- `data/gl_ES/address.json`
+- `data/gl_ES/.fejkdata.json`
+- `data-import/geo-es.py`
+- `docs/locales/gl_ES.md`
+- `CHANGELOG.md`
+
+### 764. Add `fy_NL.company`, `fy_NL.email` and `fy_NL.date`.
+
+Touches:
+
+- `data/fy_NL/.fejkdata.json`
+- `data/fy_NL/company.json`
+- `data/fy_NL/company-word.json`
+- `data/fy_NL/date.json`
+- `data/fy_NL/email.json`
+- `data-import/company-nl.py`
+- `docs/locales/fy_NL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 692. Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/NL/.fejkdata.json`
+- `data/geo/NL/fs.go`
+- `data/geo/NL/address.json`
+- `data/geo/NL/locality.json`
+- `data/geo/NL/municipality.json`
+- `data/geo/NL/postal-code.json`
+- `data/geo/NL/region.json`
+- `data/nl_NL/address.json`
+- `data/nl_NL/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-nl.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/nl_NL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 765. Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.
+
+Touches:
+
+- `data/fy_NL/address.json`
+- `data/fy_NL/.fejkdata.json`
+- `data-import/geo-nl.py`
+- `docs/locales/fy_NL.md`
+- `CHANGELOG.md`
+
+### 767. Add `de_IT.company`, `de_IT.email` and `de_IT.date`.
+
+Touches:
+
+- `data/de_IT/.fejkdata.json`
+- `data/de_IT/company.json`
+- `data/de_IT/company-word.json`
+- `data/de_IT/date.json`
+- `data/de_IT/email.json`
+- `data-import/company-it.py`
+- `docs/locales/de_IT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 674. Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/IT/.fejkdata.json`
+- `data/geo/IT/fs.go`
+- `data/geo/IT/address.json`
+- `data/geo/IT/locality.json`
+- `data/geo/IT/municipality.json`
+- `data/geo/IT/postal-code.json`
+- `data/geo/IT/region.json`
+- `data/it_IT/address.json`
+- `data/it_IT/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-it.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 768. Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.
+
+Touches:
+
+- `data/de_IT/address.json`
+- `data/de_IT/.fejkdata.json`
+- `data-import/geo-it.py`
+- `docs/locales/de_IT.md`
+- `CHANGELOG.md`
+
+### 770. Add `se_NO.company`, `se_NO.email` and `se_NO.date`.
+
+Touches:
+
+- `data/se_NO/.fejkdata.json`
+- `data/se_NO/company.json`
+- `data/se_NO/company-word.json`
+- `data/se_NO/date.json`
+- `data/se_NO/email.json`
+- `data-import/company-no.py`
+- `docs/locales/se_NO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 771. Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.
+
+Touches:
+
+- `data/se_NO/address.json`
+- `data/se_NO/.fejkdata.json`
+- `data-import/geo-no.py`
+- `docs/locales/se_NO.md`
+- `CHANGELOG.md`
+
+### 773. Add `se_SE.company`, `se_SE.email` and `se_SE.date`.
+
+Touches:
+
+- `data/se_SE/.fejkdata.json`
+- `data/se_SE/company.json`
+- `data/se_SE/company-word.json`
+- `data/se_SE/date.json`
+- `data/se_SE/email.json`
+- `data-import/company-se.py`
+- `docs/locales/se_SE.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 774. Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.
+
+Touches:
+
+- `data/se_SE/address.json`
+- `data/se_SE/.fejkdata.json`
+- `data-import/geo-se.py`
+- `docs/locales/se_SE.md`
+- `CHANGELOG.md`
+
+### 776. Add `se_FI.company`, `se_FI.email` and `se_FI.date`.
+
+Touches:
+
+- `data/se_FI/.fejkdata.json`
+- `data/se_FI/company.json`
+- `data/se_FI/company-word.json`
+- `data/se_FI/date.json`
+- `data/se_FI/email.json`
+- `data-import/company-fi.py`
+- `docs/locales/se_FI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 777. Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.
+
+Touches:
+
+- `data/se_FI/address.json`
+- `data/se_FI/.fejkdata.json`
+- `data-import/geo-fi.py`
+- `docs/locales/se_FI.md`
+- `CHANGELOG.md`
+
+### 779. Add `sv_AX.company`, `sv_AX.email` and `sv_AX.date`.
+
+Touches:
+
+- `data/sv_AX/.fejkdata.json`
+- `data/sv_AX/company.json`
+- `data/sv_AX/company-word.json`
+- `data/sv_AX/date.json`
+- `data/sv_AX/email.json`
+- `data-import/company-ax.py`
+- `docs/locales/sv_AX.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 785. Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.
+
+Touches:
+
+- `data/fo_FO/.fejkdata.json`
+- `data/fo_FO/company.json`
+- `data/fo_FO/company-word.json`
+- `data/fo_FO/date.json`
+- `data/fo_FO/email.json`
+- `data-import/company-fo.py`
+- `docs/locales/fo_FO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
+### 791. Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.
+
+Touches:
+
+- `data/kl_GL/.fejkdata.json`
+- `data/kl_GL/company.json`
+- `data/kl_GL/company-word.json`
+- `data/kl_GL/date.json`
+- `data/kl_GL/email.json`
+- `data-import/company-gl.py`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
 
@@ -571,161 +3596,769 @@ Ends the decision "`et_EE`'s names are a language model's recall".
 
 Change `data-import/names-ee.py` to read the office's published counts by sex and year, as `names-de.py` reads Munich's, and keep the feminine form of a Russian surname under `f`. Name the licence, its share-alike terms and the attribution in `DATA-LICENSES.md`, and say in the README's License section what share-alike data asks of a user: the table needs its attribution, and a changed copy stays CC BY-SA 4.0. Remove `et_EE.first-name` and `et_EE.last-name` from the name-table principle's list in `AGENTS.md`.
 
+Touches:
+
+- `data-import/names-ee.py`: `feminine`, `lasts`, `main`
+- `data/et_EE/first-name.tsv`
+- `data/et_EE/last-name.tsv`
+- `data/estonian_test.go`: `TestEstonianNamesWeighByRankAndTheRarerOnesShareTheLast`
+- `DATA-LICENSES.md`
+- `README.md`: `## License`
+- `AGENTS.md`: `## Project principles` (small), `# Decisions` (small)
+- `docs/decisions.md`
+- `docs/locales/et_EE.md`
+- `data-listing/kinds-and-sources.tsv`
+- `CHANGELOG.md`
+
 ### 496. Name each `geo.DE` Kreis in one style, as Destatis's Gemeindeverzeichnis names it.
 
 GeoNames spells a Kreis sometimes bare ("Heidekreis") and sometimes with its kind ("Landkreis Oberspreewald-Lausitz", "Stadt Salzgitter"), and `data-import/geo-de.py` keeps that mix, with one override for Nürnberg. Take the names, with their kind, from the Gemeindeverzeichnis by Kreis code, and drop the override.
+
+Touches:
+
+- `data-import/geo-de.py`: `kreis_name`, `kreis_names`, `main`
+- `data/geo/DE/municipality.tsv`
+- `data/geo_de_test.go`: `TestGeoDEKreiseAreNamedAsAGermanWritesThem`, `TestGeoDEKreisHoldsItsLandAndName`
+- `docs/locales/geo.md`: `## German places` (small)
+- `CHANGELOG.md`
 
 ### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
 Read them from the register the streets item names, Staðfangaskrá, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/IS/.fejkdata.json`
+- `data/geo/IS/fs.go`
+- `data/geo/IS/address.json`
+- `data/geo/IS/locality.json`
+- `data/geo/IS/municipality.json`
+- `data/geo/IS/postal-code.json`
+- `data/geo/IS/region.json`
+- `data/is_IS/address.json`
+- `data/is_IS/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-is.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 620. Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/AT/.fejkdata.json`
+- `data/geo/AT/fs.go`
+- `data/geo/AT/address.json`
+- `data/geo/AT/locality.json`
+- `data/geo/AT/municipality.json`
+- `data/geo/AT/postal-code.json`
+- `data/geo/AT/region.json`
+- `data/de_AT/address.json`
+- `data/de_AT/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-at.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 632. Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/BG/.fejkdata.json`
+- `data/geo/BG/fs.go`
+- `data/geo/BG/address.json`
+- `data/geo/BG/locality.json`
+- `data/geo/BG/municipality.json`
+- `data/geo/BG/postal-code.json`
+- `data/geo/BG/region.json`
+- `data/bg_BG/address.json`
+- `data/bg_BG/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-bg.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 638. Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/HR/.fejkdata.json`
+- `data/geo/HR/fs.go`
+- `data/geo/HR/address.json`
+- `data/geo/HR/locality.json`
+- `data/geo/HR/municipality.json`
+- `data/geo/HR/postal-code.json`
+- `data/geo/HR/region.json`
+- `data/hr_HR/address.json`
+- `data/hr_HR/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-hr.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 650. Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/CZ/.fejkdata.json`
+- `data/geo/CZ/fs.go`
+- `data/geo/CZ/address.json`
+- `data/geo/CZ/locality.json`
+- `data/geo/CZ/municipality.json`
+- `data/geo/CZ/postal-code.json`
+- `data/geo/CZ/region.json`
+- `data/cs_CZ/address.json`
+- `data/cs_CZ/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-cz.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 656. Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/GR/.fejkdata.json`
+- `data/geo/GR/fs.go`
+- `data/geo/GR/address.json`
+- `data/geo/GR/locality.json`
+- `data/geo/GR/municipality.json`
+- `data/geo/GR/postal-code.json`
+- `data/geo/GR/region.json`
+- `data/el_GR/address.json`
+- `data/el_GR/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-gr.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 662. Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/HU/.fejkdata.json`
+- `data/geo/HU/fs.go`
+- `data/geo/HU/address.json`
+- `data/geo/HU/locality.json`
+- `data/geo/HU/municipality.json`
+- `data/geo/HU/postal-code.json`
+- `data/geo/HU/region.json`
+- `data/hu_HU/address.json`
+- `data/hu_HU/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-hu.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 698. Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/PL/.fejkdata.json`
+- `data/geo/PL/fs.go`
+- `data/geo/PL/address.json`
+- `data/geo/PL/locality.json`
+- `data/geo/PL/municipality.json`
+- `data/geo/PL/postal-code.json`
+- `data/geo/PL/region.json`
+- `data/pl_PL/address.json`
+- `data/pl_PL/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-pl.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/pl_PL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 704. Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/PT/.fejkdata.json`
+- `data/geo/PT/fs.go`
+- `data/geo/PT/address.json`
+- `data/geo/PT/locality.json`
+- `data/geo/PT/municipality.json`
+- `data/geo/PT/postal-code.json`
+- `data/geo/PT/region.json`
+- `data/pt_PT/address.json`
+- `data/pt_PT/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-pt.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/pt_PT.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 710. Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/RO/.fejkdata.json`
+- `data/geo/RO/fs.go`
+- `data/geo/RO/address.json`
+- `data/geo/RO/locality.json`
+- `data/geo/RO/municipality.json`
+- `data/geo/RO/postal-code.json`
+- `data/geo/RO/region.json`
+- `data/ro_RO/address.json`
+- `data/ro_RO/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-ro.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/ro_RO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 716. Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/SK/.fejkdata.json`
+- `data/geo/SK/fs.go`
+- `data/geo/SK/address.json`
+- `data/geo/SK/locality.json`
+- `data/geo/SK/municipality.json`
+- `data/geo/SK/postal-code.json`
+- `data/geo/SK/region.json`
+- `data/sk_SK/address.json`
+- `data/sk_SK/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-sk.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/sk_SK.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 722. Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/SI/.fejkdata.json`
+- `data/geo/SI/fs.go`
+- `data/geo/SI/address.json`
+- `data/geo/SI/locality.json`
+- `data/geo/SI/municipality.json`
+- `data/geo/SI/postal-code.json`
+- `data/geo/SI/region.json`
+- `data/sl_SI/address.json`
+- `data/sl_SI/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-si.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/sl_SI.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 781. Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.
 
 Posti's basic address file, which geo.FI reads, holds no street on Åland; find an open source that does.
 
+Touches:
+
+- `data/geo/AX/.fejkdata.json`
+- `data/geo/AX/fs.go`
+- `data/geo/AX/address.json`
+- `data/geo/AX/locality.json`
+- `data/geo/AX/municipality.json`
+- `data/geo/AX/postal-code.json`
+- `data/geo/AX/region.json`
+- `data/sv_AX/address.json`
+- `data/sv_AX/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-ax.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/sv_AX.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 786. Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/FO/.fejkdata.json`
+- `data/geo/FO/fs.go`
+- `data/geo/FO/address.json`
+- `data/geo/FO/locality.json`
+- `data/geo/FO/municipality.json`
+- `data/geo/FO/postal-code.json`
+- `data/geo/FO/region.json`
+- `data/fo_FO/address.json`
+- `data/fo_FO/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-fo.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/fo_FO.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
 
 ### 792. Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.
 
 Read them from the register the streets item uses, where it holds them; else find an open source first.
 
+Touches:
+
+- `data/geo/GL/.fejkdata.json`
+- `data/geo/GL/fs.go`
+- `data/geo/GL/address.json`
+- `data/geo/GL/locality.json`
+- `data/geo/GL/municipality.json`
+- `data/geo/GL/postal-code.json`
+- `data/geo/GL/region.json`
+- `data/kl_GL/address.json`
+- `data/kl_GL/.fejkdata.json`
+- `data/modules.go`
+- `data-import/geo-gl.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`
+- `data-listing/kinds-and-sources.tsv`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+- `README.md`
+
 ### 271. Give `geo/FR`'s places their streets.
 
 The Base Adresse Nationale (Licence Ouverte 2.0) holds every street with its code postal.
+
+Touches:
+
+- `data-import/geo-fr.py`: `tally`, `Tally`, `places`, `main`
+- `data-import/geo_fr_test.py`
+- `data/geo/FR/street.tsv`
+- `data/geo/FR/street.json`
+- `data/geo/FR/address.json`
+- `data/geo_fr_test.go`: `TestGeoFRStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysFrenchStreetsAreInvented`
+- `docs/locales/geo.md`: `## French places`
+- `DATA-LICENSES.md`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
 
 ### 325. Give `geo/IS`'s places their streets.
 
 Staðfangaskrá, Iceland's address register, holds every street with its póstnúmer.
 
+Touches:
+
+- `data/geo/IS/street.json`
+- `data/geo/IS/.fejkdata.json`
+- `data-import/geo-is.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 621. Give `geo/AT`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/AT/street.json`
+- `data/geo/AT/.fejkdata.json`
+- `data-import/geo-at.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 627. Give `geo/BE`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/BE/street.json`
+- `data/geo/BE/.fejkdata.json`
+- `data-import/geo-be.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 633. Give `geo/BG`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/BG/street.json`
+- `data/geo/BG/.fejkdata.json`
+- `data-import/geo-bg.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 639. Give `geo/HR`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/HR/street.json`
+- `data/geo/HR/.fejkdata.json`
+- `data-import/geo-hr.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 645. Give `geo/CY`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/CY/street.json`
+- `data/geo/CY/.fejkdata.json`
+- `data-import/geo-cy.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 651. Give `geo/CZ`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/CZ/street.json`
+- `data/geo/CZ/.fejkdata.json`
+- `data-import/geo-cz.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 657. Give `geo/GR`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/GR/street.json`
+- `data/geo/GR/.fejkdata.json`
+- `data-import/geo-gr.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 663. Give `geo/HU`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/HU/street.json`
+- `data/geo/HU/.fejkdata.json`
+- `data-import/geo-hu.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 669. Give `geo/IE`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/IE/street.json`
+- `data/geo/IE/.fejkdata.json`
+- `data-import/geo-ie.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 675. Give `geo/IT`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/IT/street.json`
+- `data/geo/IT/.fejkdata.json`
+- `data-import/geo-it.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 681. Give `geo/LU`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/LU/street.json`
+- `data/geo/LU/.fejkdata.json`
+- `data-import/geo-lu.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 687. Give `geo/MT`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/MT/street.json`
+- `data/geo/MT/.fejkdata.json`
+- `data-import/geo-mt.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 693. Give `geo/NL`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/NL/street.json`
+- `data/geo/NL/.fejkdata.json`
+- `data-import/geo-nl.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 699. Give `geo/PL`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/PL/street.json`
+- `data/geo/PL/.fejkdata.json`
+- `data-import/geo-pl.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 705. Give `geo/PT`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/PT/street.json`
+- `data/geo/PT/.fejkdata.json`
+- `data-import/geo-pt.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 711. Give `geo/RO`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/RO/street.json`
+- `data/geo/RO/.fejkdata.json`
+- `data-import/geo-ro.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 717. Give `geo/SK`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/SK/street.json`
+- `data/geo/SK/.fejkdata.json`
+- `data-import/geo-sk.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 723. Give `geo/SI`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/SI/street.json`
+- `data/geo/SI/.fejkdata.json`
+- `data-import/geo-si.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 729. Give `geo/ES`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/ES/street.json`
+- `data/geo/ES/.fejkdata.json`
+- `data-import/geo-es.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 787. Give `geo/FO`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
 
+Touches:
+
+- `data/geo/FO/street.json`
+- `data/geo/FO/.fejkdata.json`
+- `data-import/geo-fo.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
+
 ### 793. Give `geo/GL`'s places their streets.
 
 Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/GL/street.json`
+- `data/geo/GL/.fejkdata.json`
+- `data-import/geo-gl.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
 
@@ -733,17 +4366,97 @@ The human chose this when asked whether a locale's `word` should be a project pr
 
 Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete `TestLocaleWordTablesDropTheRudeWordsListed` from `data/locale_word_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Revise the three decisions that cite this item, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
 
+Touches:
+
+- `data-import/wordtables.py`: `rude`, `rows`, `main`
+- `data-import/wordtables_test.py`
+- `data-import/word-us.py`: `rude_domains`, `candidates`
+- `data-import/word-se.py`
+- `data-import/word-no.py`
+- `data-import/word-dk.py`
+- `data-import/word-fi.py`
+- `data-import/word-de.py`
+- `data/sv_SE/word-noun.tsv`
+- `data/en_US/word-noun.tsv`
+- `data/en_US/word-adj.tsv`
+- `data/nb_NO/word-noun.tsv`
+- `data/nn_NO/word-noun.tsv`
+- `data/da_DK/word-noun.tsv`
+- `data/fi_FI/word-noun.tsv`
+- `data/de_DE/word-noun.tsv`
+- `data/locale_word_test.go`: `TestLocaleWordTablesDropTheRudeWordsListed`
+- `data/english_test.go`: `TestEnglishWordTablesDropProperNounsAndSlurs`
+- `README.md`: `### Locale categories`
+- `docs/locales/sv_SE.md`: `## Swedish words` (small)
+- `docs/locales/en_US.md`: `## English words` (small)
+- `docs/locales/nb_NO.md`: `## Norwegian words` (small)
+- `docs/locales/nn_NO.md`: `## Nynorsk words` (small)
+- `docs/locales/da_DK.md`: `## Danish words` (small)
+- `docs/locales/fi_FI.md`: `## Finnish words` (small)
+- `docs/locales/de_DE.md`: `## German words` (small)
+- `DATA-LICENSES.md`
+- `AGENTS.md`: `## Project principles` (small)
+- `docs/decisions.md`
+- `CHANGELOG.md`
+
 ### 495. Weigh `geo.DE`'s places and Länder by population, not by the postal codes they hold.
 
 Today a locality weighs its postal-code count, which favours small places over the people living in them, as the README says. Destatis's Gemeindeverzeichnis publishes the population of each Gemeinde; match it to GeoNames' places by Kreis and name, and weigh a place by its people where the match holds. Decision: "A table whose register publishes no frequency draws evenly" does not apply, since a register does publish one.
+
+Touches:
+
+- `data-import/geo-de.py`: `localities_of`, `places`, `main`
+- `data/geo/DE/locality.tsv`
+- `data/geo/DE/municipality.tsv`
+- `data/geo/DE/region.tsv`
+- `data/geo_de_test.go`
+- `docs/locales/geo.md`: `## German places`
+- `DATA-LICENSES.md`
+- `CHANGELOG.md`
 
 ### 63. Pair a street with its exact postnummer.
 
 Sweden needs an application to Lantmäteriet; today a Swedish street goes to the nearest postal code centroid. Norway needs none: Kartverket's address register, which `data-import/geo-no.py` reads, pairs each address with its postnummer, though `geo.NO` too draws a street and a postnummer apart, each inside one poststed. Finland needs none either: Posti's basic address file, which `data-import/geo-fi.py` reads, lists each street under its postinumero, though `geo.FI` draws the two apart, each inside one postitoimipaikka. It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
 
+Touches:
+
+- `data-import/geo-no.py`: `tally`, `Tally`, `localities`, `main`
+- `data-import/geo-fi.py`: `tally`, `localities`, `main`
+- `data-import/geo.py`: `write_tables`, `write_by_code`, `write_counted`
+- `data/geo/NO/street.tsv`
+- `data/geo/NO/postal-code.tsv`
+- `data/geo/NO/address.json`
+- `data/geo/FI/street.tsv`
+- `data/geo/FI/postal-code.tsv`
+- `data/geo/FI/address.json`
+- `data/geo_test.go`
+- `docs/locales/geo.md`: `## Finnish places`, `## Norwegian places`
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`
+
 ### 218. Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.
 
 Ends the decision "A country with no open address register covering it whole draws invented streets". The decision "The project takes open licences, share-alike ones included" accepts ODbL data, so only the build waits.
+
+Touches:
+
+- `data-import/geo.py`: `invented_streets`
+- `data-import/geo-de.py`: `places`, `main`
+- `data-import/geo-fr.py`: `tally`, `places`, `main`
+- `data-import/geo_test.py`
+- `data-import/geo_fr_test.py`
+- `data/geo/DE/street.tsv`
+- `data/geo/DE/address.json`
+- `data/geo/FR/street.tsv`
+- `data/geo/FR/address.json`
+- `data/geo_de_test.go`: `TestGeoDEStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysGermanStreetsAreInvented`
+- `data/geo_fr_test.go`: `TestGeoFRStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysFrenchStreetsAreInvented`
+- `docs/locales/geo.md`: `## French places`, `## German places`
+- `DATA-LICENSES.md`
+- `AGENTS.md`: `# Decisions` (small)
+- `docs/decisions.md`: `## A country with no open address register covering it whole draws invented streets`
+- `README.md`: `### Shipped data` (small)
+- `CHANGELOG.md`
 
 ### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
