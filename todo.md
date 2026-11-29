@@ -239,7 +239,7 @@
 
 ### 615. Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.
 
-The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20`, `nir.go:16` and `personaskods.go:25`. `{asmenskodas(x,d)}` shares `isikukoodPrep`, so it prints no code the same way. The README's Functions table says so too. Four decisions in `docs/decisions.md` record this choice and cite goal 4.7: the Norwegian, Danish, Estonian and Finnish ids' decisions, whose titles `Touches:` lists.
+The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20`, `nir.go:16` and `personaskods.go:25`. `{asmenskodas(x,d)}` shares `isikukoodPrep`, so it prints no code the same way. The README's Functions table says so too. Four decisions in `docs/decisions.md` record this choice: the Norwegian, Danish, Estonian and Finnish ids' decisions, whose titles `Touches:` lists. The Norwegian one cites goal 4.7.
 
 So a template whose id call reads the wrong field loads. It then writes an id with no digits into every row, and exits 0. That works against goals 5.1, 5.4 and 3. `adddays` already proves its operand at load (`internal/engine/fence/adddays.go`), and item 81 does the same for `calc`.
 
