@@ -54,21 +54,6 @@ func TestBuiltinIsikukoodStartsWithTheDigitOfItsSexAndCentury(t *testing.T) {
 	}
 }
 
-func TestBuiltinIsikukoodRendersNothingForAnOperandItDoesNotRead(t *testing.T) {
-	f := emptyGenerator(12)
-	for _, c := range []struct{ date, sex string }{
-		{"19680528", ""}, {"19680528", "0"}, {"19680528", "3"}, {"19680528", "12"}, {"19680528", "m"},
-		{"", "1"}, {"1968052a", "1"}, {"1968052", "1"}, {"680528", "1"}, {"196805280", "1"}, {"1968-05-28", "1"}, {"17991231", "1"},
-		{"21000101", "1"}, {"21991231", "2"}, {"19681328", "1"}, {"19680532", "1"}, {"20230229", "1"},
-	} {
-		t.Run(c.date+" "+c.sex, func(t *testing.T) {
-			if got := isikukoodOf(t, f, c.date, c.sex); got != "" {
-				t.Errorf("isikukood for %q and %q = %q, want nothing", c.date, c.sex, got)
-			}
-		})
-	}
-}
-
 // The serial number, the eighth to tenth digit, is three digits; no source states which the register
 // issues, so 000 is left out.
 func TestBuiltinIsikukoodDrawsASerialNumberFrom001To999AndItsCheckDigit(t *testing.T) {

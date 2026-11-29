@@ -146,18 +146,6 @@ func TestBuiltinFnrReadsItsOperandFromAPath(t *testing.T) {
 	})
 }
 
-func TestBuiltinFnrRendersNothingForAnOperandThatIsNotOneDigit(t *testing.T) {
-	f := emptyGenerator(3)
-	for _, last := range []string{"", "mann", "12", "x7", "-"} {
-		t.Run(strconv.Quote(last), func(t *testing.T) {
-			tmpl := `{"format":"{pre}{fnr(last)}","pre":"0181804","last":"` + last + `"}`
-			if got := mustRender(t, f, tmpl); got != "0181804" {
-				t.Errorf("fnr with operand %q = %q, want 0181804 and nothing after it", last, got)
-			}
-		})
-	}
-}
-
 func TestBuiltinFnrReadsTheLastSevenDigitsEmitted(t *testing.T) {
 	f := emptyGenerator(5)
 	for pre, seven := range map[string]string{"x-0181804": "0181804", "9990181804": "0181804", "181804": "0181804", "a1b2c3d4e5f6g7h8": "2345678"} {

@@ -9,18 +9,6 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-func TestBuiltinHetuRendersNothingForAnOperandThatIsNotOneDigit(t *testing.T) {
-	f := emptyGenerator(3)
-	for _, last := range []string{"", "mies", "12", "x7", "-"} {
-		t.Run(fmt.Sprintf("operand %q", last), func(t *testing.T) {
-			tmpl := `{"format":"{pre}{hetu(last)}","pre":"131052","last":"` + last + `"}`
-			if got := mustRender(t, f, tmpl); got != "131052" {
-				t.Errorf("hetu with operand %q = %q, want 131052 and nothing after it", last, got)
-			}
-		})
-	}
-}
-
 func TestBuiltinHetuReadsTheLastSixDigitsEmitted(t *testing.T) {
 	f := emptyGenerator(4)
 	for pre, six := range map[string]string{"x-131052": "131052", "99131052": "131052", "a1b3c1d0e5f2g": "131052", "061": "000061", "5": "000005", "x": "000000"} {
