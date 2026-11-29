@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 794`
+`Next ID = 795`
 
 ## Renamed
 
@@ -16,8 +16,9 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 615 | 0.10.0 |  | decision | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 2 | 1 | 2 | 3 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
+| 615 | 0.10.0 |  | owner | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
+| 794 | 0.10.0 |  | decision | **Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 86 | 0.10.0 |  |  | **Read both `en_US.phone` formats' area codes from one category, as their exchange reads `en_US.phone-exchange`.** | 1 | 1 | 1 | 1 | 2 | code health by 2 | 5.2 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
@@ -455,6 +456,19 @@ Touches:
 - `npm-package/stryker.config.json`
 - `README.md`: `## Development`
 - `renovate.json`
+
+### 794. Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.
+
+Each of these calls completes the text the template wrote before it: `nir()` its first thirteen digits, `fnr` and `cpr` a date of birth, `hetu` a date. Where that text is not what the call needs, the call prints nothing, and the template loads and exits 0 with a short id in every row. The decision "An id call whose operand is not proven usable fails to load" names this as the gap its operand proofs leave.
+
+Prove at load that the text before the call always holds what it completes, by the same kind of proof the date operand takes: fixed text checked once, or a `born` or `date` call in the layout the call reads. Refuse the template otherwise, naming the call and the text.
+
+Touches:
+
+- `internal/engine/load/iddate.go`
+- `internal/engine/load/read.go`: `withCall` (small)
+- `README.md`: `### Functions` (small)
+- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
 
 ### 86. Read both `en_US.phone` formats' area codes from one category, as their exchange reads `en_US.phone-exchange`.
 

@@ -20,16 +20,13 @@ func cprArg(a []string) error {
 
 func cprPrep([]string, parsed) Call {
 	return func(s *drawstate.State, emitted string, operands []string) string {
-		if len(operands[0]) != 1 || operands[0][0] < '0' || operands[0][0] > '9' {
-			return ""
-		}
 		date, yy := lastSixDigits(emitted)
 		sevenths := cprSeventhDigits(latestYear(s.Today().Year(), yy))
 		if sevenths == "" {
 			return ""
 		}
 		seventh := sevenths[s.IntN(len(sevenths))]
-		return string(seventh) + cprTail(date+string(seventh), operands[0][0], s.IntN(10), s.IntN(10))
+		return string(seventh) + cprTail(date+string(seventh), provenDigit("cpr", operands[0]), s.IntN(10), s.IntN(10))
 	}
 }
 

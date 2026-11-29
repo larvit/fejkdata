@@ -21,8 +21,8 @@ const personasKodsUndated = "32"
 func personasKodsPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		date := operands[0]
-		d, err := time.Parse("20060102", date)
-		if err != nil || d.Year() < 1800 || d.Year() > 2099 {
+		d, ok := IDDate(date)
+		if !ok {
 			return ""
 		}
 		digits := personasKodsDigits(s, d)

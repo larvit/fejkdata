@@ -54,7 +54,7 @@ func Check(nodes NodeSet, ts []load.TemplateSite, typedBy *GoStruct) error {
 // Templates runs the template fences over the finished templates of ts.
 func Templates(ts []load.TemplateSite) error {
 	for _, fence := range []func([]load.TemplateSite) error{
-		proveDrawLengths, refuseSelfReads, refuseFilteredTails, names.RefuseReads, proveCalcsAndAddDays,
+		proveDrawLengths, refuseSelfReads, refuseFilteredTails, names.RefuseReads, proveCallOperands,
 	} {
 		if err := fence(ts); err != nil {
 			return err
@@ -63,13 +63,16 @@ func Templates(ts []load.TemplateSite) error {
 	return nil
 }
 
-func proveCalcsAndAddDays(ts []load.TemplateSite) error {
+func proveCallOperands(ts []load.TemplateSite) error {
 	proof := &valueProof{}
 	for _, s := range ts {
 		if err := proof.checkCalcs(s.Label, s.Template); err != nil {
 			return err
 		}
 		if err := proveAddDays(s.Label, s.Template); err != nil {
+			return err
+		}
+		if err := proof.proveIDDigits(s.Label, s.Template); err != nil {
 			return err
 		}
 	}

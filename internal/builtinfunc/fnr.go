@@ -22,10 +22,7 @@ func fnrArg(a []string) error {
 
 func fnrPrep([]string, parsed) Call {
 	return func(s *drawstate.State, emitted string, operands []string) string {
-		if len(operands[0]) != 1 || operands[0][0] < '0' || operands[0][0] > '9' {
-			return ""
-		}
-		return fnrTail(emitted, operands[0][0], s.IntN(10))
+		return fnrTail(emitted, provenDigit("fnr", operands[0]), s.IntN(10))
 	}
 }
 

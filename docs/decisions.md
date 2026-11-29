@@ -932,9 +932,8 @@ each sex's five digits as rows under `sex`, so a bound sex decides the parity (g
 fails for at most one of the ten second digits, so any third digit completes any date. A second
 digit drawn by data couldn't promise that.
 
-An `x` that is not one digit renders nothing, a visibly short number. Goal 4.7 loads a template
-whose part does nothing, and a typo such as `{fnr(s.name)}` shows at the first render. `todo.md` item 615 asks
-whether a load should refuse such a call instead, here and in the other ids that don't render anything.
+An `x` the load can't prove one digit fails to load, as "An id call whose operand is not proven
+usable fails to load" decides.
 
 The date is a row of `nb_NO.birth-day`: 365 days with the month already plus 80, since no layout
 adds 80 to a month. 29 February is left out, since the year is drawn apart. A D-number, whose day
@@ -981,7 +980,8 @@ digits gives that year, since the office publishes no frequency. The date comes 
 `born(0,99,…)`, which draws from 100 calendar years, so each pair of year digits names one year, and someone of 100 or older, 0.02% of
 the population, isn't drawn. The three age bands carry Statistics Denmark's FOLK1A shares for
 1 January 2026, the 100 or older folded into the last band. Years outside 1858 to 2057, which the
-table can't write, render nothing, a visibly short number, as in `fnr`.
+table can't write, render nothing, a visibly short number: the year depends on today, which the load
+doesn't see.
 
 `cpr` is the register's own name, and the function takes `fnr`'s shape: a derivation after the
 date, with the sex's digit as its operand. The number is written `ddmmyy-ssss`, as the office
@@ -1015,7 +1015,8 @@ ja andmise kord" (RT I, 08.01.2019, 11), which names EVS 585 for the structure, 
 series and no unassigned range, and neither does the Population Register. So `et_EE.isikukood` is
 valid and may be a living person's, and its page under `docs/locales` says so, as it does for `fr_FR.nir`. Item 23
 ends the departure from goal 3.3. The regulation lists the first digits 1 to 6, so the id stops at
-the 2000s, and `{isikukood(x,d)}` prints no code for a later year. EVS 585 is not public, so the
+the 2000s, and `{isikukood(x,d)}` prints no code for a later drawn year. An `x` or a `d` the load
+can't prove fails to load, as "An id call whose operand is not proven usable fails to load" decides. EVS 585 is not public, so the
 check digit follows python-stdnum's `ee.ik`, which weights 1 to 9 and 1 and then 3 to 9, 1, 2 and 3.
 No source states which serial numbers the register gives, so the serial number is drawn evenly from
 001 to 999, never 000. The first digit names the century of a date that follows it, so the builtin
@@ -1102,7 +1103,8 @@ may be a living person's, which the `fi_FI` page says beside it; the default sta
 
 The control character, the century signs and the parity of the individual number are DVV's. The
 sign is the latest year not after today that bears the year digits, as `{cpr(x)}` takes its
-century, and a year outside 1800 to 2099 renders nothing. The date is two bands, born 0 to 64 and
+century, and a year outside 1800 to 2099 renders nothing, since it depends on today, which the load
+doesn't see. The date is two bands, born 0 to 64 and
 65 to 99, weighted by Statistics Finland's population aged 65 or over at the end of 2025, drawn
 evenly within a band.
 
@@ -1111,6 +1113,33 @@ fixture authors picked the spellings. `henkilotunnus` won three of four for the 
 all four for the function, since Finns write it. The validator-facing author would have named
 the series in the path, and the bulk fixture author argued against; Skatteverket's test series
 sets the precedent of a plain name with the series documented.
+
+## An id call whose operand is not proven usable fails to load
+
+2026-11-29, Lilleman auf Larv.
+
+`{fnr(x)}`, `{cpr(x)}` and `{hetu(x)}` need `x` to print one digit. `{isikukood(x,d)}` and
+`{asmenskodas(x,d)}` need it to print `1` or `2`. Those two and `{personaskods(d)}` need `d` to
+print a day from 1800 to 2099, written `YYYYMMDD`. A template whose operand the load can't prove
+prints that fails to load, and the error names the operand and how to fix it. Each call used to
+print no id instead, so a template that read the wrong field loaded, wrote an id with no digits
+into every row and exited 0. Goals 5.1 and 5.4 rank above goal 4.7 here, and goal 3 gains: the
+owner chose the refusal for the sex and digit operands, since such an error slips in undetected.
+The date operand follows from the same reason.
+
+The digit proof is the one a calc operand takes. Every render must read as an integer, with no
+leading zero and no sign, within the bounds. So `{int(0,9)}` loads, and `{digits(1)}` is refused,
+since it prints text a calc doesn't type. The date proof is the one adddays's date takes, in the
+load: a `born` or `date` call written `20060102`, directly or through a read. Fixed text naming such
+a day loads too, since it is one value the load can check.
+
+Two cases still print no id, since the load can't prove them. A `born` or `date` call can draw a day
+outside 1800 to 2099, and `{cpr(x)}` and `{hetu(x)}` take a year the text before them names that
+their table may not write. Both depend on the date the caller gives, which the load doesn't see.
+And `nir()`, `cpr`, `fnr` and `hetu` complete the text before them, which the load doesn't prove.
+`todo.md` item 794 refuses those at load too.
+
+Valid while the load can't see the caller's date.
 
 ## The US given names come from a mirror of the SSA file
 

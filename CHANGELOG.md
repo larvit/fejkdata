@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with headings 
 their brackets. A release's `Breaking` section comes first and names each rejected spelling
 with its replacement, and each removed path, column or flag.
 
+## Unreleased
+
+### Breaking
+
+- A template fails to load where an id call's operand may print something the call can't use. `{fnr(x)}`, `{cpr(x)}` and `{hetu(x)}` need `x` to print one digit, `{isikukood(x,d)}` and `{asmenskodas(x,d)}` need `x` to print 1 or 2, and these two and `{personaskods(d)}` need `d` to print a date written `YYYYMMDD`. Such a template used to load and print no id. Write a digit as `{int(0,9)}` rather than `{digits(1)}`, and a date through `born` or `date` with the layout `'20060102'`.
+
 ## 0.9.0 - 2026-11-29
 
 ### Breaking

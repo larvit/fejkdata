@@ -2,7 +2,6 @@ package builtinfunc
 
 import (
 	"fmt"
-	"time"
 
 	"github.com/larvit/fejkdata/internal/drawstate"
 )
@@ -17,10 +16,7 @@ var isikukoodWeights = [2][10]int{{1, 2, 3, 4, 5, 6, 7, 8, 9, 1}, {3, 4, 5, 6, 7
 func isikukoodPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		sex, date := operands[0], operands[1]
-		if sex != "1" && sex != "2" {
-			return ""
-		}
-		first, ok := isikukoodFirstDigit(date, sex[0])
+		first, ok := isikukoodFirstDigit(date, provenDigit("isikukood", sex))
 		if !ok {
 			return ""
 		}
@@ -34,20 +30,11 @@ func isikukoodPrep([]string, parsed) Call {
 // up to 5 and 6 for the 2000s. It is not ok for a date outside those centuries or that does not
 // exist.
 func isikukoodFirstDigit(date string, sex byte) (first byte, ok bool) {
-	year, ok := isikukoodYear(date)
+	d, ok := IDDate(date)
 	if !ok {
 		return 0, false
 	}
-	return byte(int(sex) + 2*((year-1800)/100)), true
-}
-
-// isikukoodYear is the year of a date written YYYYMMDD, ok where it is a day of 1800 to 2099.
-func isikukoodYear(date string) (year int, ok bool) {
-	d, err := time.Parse("20060102", date)
-	if err != nil || d.Year() < 1800 || d.Year() > 2099 {
-		return 0, false
-	}
-	return d.Year(), true
+	return byte(int(sex) + 2*((d.Year()-1800)/100)), true
 }
 
 // isikukoodCheck is the check digit of the first ten digits of a code.
