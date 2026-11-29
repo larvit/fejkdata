@@ -14,7 +14,12 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from typing import Any
+
+Request = Callable[..., Any]
+"""Asks the forge's API for a path of the repository, posting data where given."""
+Git = Callable[..., "subprocess.CompletedProcess[str]"]
 
 SECTION = re.compile(r"^## \[?(?P<name>[^\]\s]+)\]?[^\n]*\n?(?P<body>.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 """A changelog section: its heading's name, Unreleased or a version, and its body."""
@@ -38,7 +43,7 @@ def git(*args: str) -> subprocess.CompletedProcess[str]:
 	return subprocess.run(["git", *args], capture_output=True, text=True, check=False)
 
 
-def published_before(tagged: str, sha: str, section: str) -> bool:
+def published_before(tagged: str, sha: str, section: str, git: Git) -> bool:
 	"""Whether `tagged` is an ancestor of `sha` and the top section of `tagged`'s CHANGELOG.md is `section`."""
 	ancestry = git("merge-base", "--is-ancestor", tagged, sha)
 	if ancestry.returncode not in (0, 1):
@@ -47,7 +52,7 @@ def published_before(tagged: str, sha: str, section: str) -> bool:
 	return ancestry.returncode == 0 and then is not None and then[0] == section
 
 
-def publish(changelog: str, sha: str) -> tuple[int, str | None]:
+def publish(changelog: str, sha: str, request: Request, git: Git) -> tuple[int, str | None]:
 	"""Publish the release the changelog's top heading names at the commit, returning the exit code and the tag it published, if any."""
 	top = SECTION.search(changelog)
 	if top is None:
@@ -66,7 +71,7 @@ def publish(changelog: str, sha: str) -> tuple[int, str | None]:
 		at = request(f"git/ref/tags/{tag}")["object"]
 		if at["type"] == "tag":
 			at = request(f"git/tags/{at['sha']}")["object"]
-		if at["sha"] != sha and not published_before(at["sha"], sha, top[0]):
+		if at["sha"] != sha and not published_before(at["sha"], sha, top[0], git):
 			print(f"{tag} exists at {at['sha']}, not {sha}; the version is burnt, bump the heading", file=sys.stderr)
 			return 1, None
 	except urllib.error.HTTPError as e:
@@ -93,7 +98,7 @@ def github_output(line: str) -> None:
 		f.write(line + "\n")
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str], request: Request = request, git: Git = git) -> int:
 	if argv not in ([], ["check"]):
 		print("usage: publish_release.py [check]", file=sys.stderr)
 		return 2
@@ -104,7 +109,7 @@ def main(argv: list[str]) -> int:
 		for line in bad:
 			print(f"CHANGELOG.md heading `{line}` is neither `## Unreleased` nor `## X.Y.Z - YYYY-MM-DD`", file=sys.stderr)
 		return 1 if bad else 0
-	code, tag = publish(changelog, os.environ["SHA"])
+	code, tag = publish(changelog, os.environ["SHA"], request, git)
 	if tag:
 		github_output(f"tag={tag}")
 	return code

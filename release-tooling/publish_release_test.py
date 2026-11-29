@@ -72,12 +72,12 @@ class PublishedBefore(unittest.TestCase):
 	def test_an_ancestor_holding_the_section_unchanged_is_published_before(self) -> None:
 		tagged = self.commit("## 1.2.3\n\n- A change.\n")
 		head = self.commit("## Unreleased\n\n- New.\n\n## 1.2.3\n\n- A change.\n")
-		self.assertTrue(publish_release.published_before(tagged, head, "## 1.2.3\n\n- A change.\n"))
+		self.assertTrue(publish_release.published_before(tagged, head, "## 1.2.3\n\n- A change.\n", publish_release.git))
 
 	def test_an_ancestor_holding_another_section_is_not_published_before(self) -> None:
 		tagged = self.commit("## 1.2.3\n\n- A change.\n")
 		head = self.commit("## 1.2.3\n\n- Another change.\n")
-		self.assertFalse(publish_release.published_before(tagged, head, "## 1.2.3\n\n- Another change.\n"))
+		self.assertFalse(publish_release.published_before(tagged, head, "## 1.2.3\n\n- Another change.\n", publish_release.git))
 
 	def test_a_commit_that_is_not_an_ancestor_is_not_published_before_even_with_the_same_section(self) -> None:
 		base = self.commit("## 1.2.3\n\n- A change.\n")
@@ -85,7 +85,7 @@ class PublishedBefore(unittest.TestCase):
 		tagged = self.commit("## 1.2.3\n\n- A change.\n\n- More.\n")
 		publish_release.git("checkout", "-q", base)
 		head = self.commit("## Unreleased\n\n- New.\n\n## 1.2.3\n\n- A change.\n\n- More.\n")
-		self.assertFalse(publish_release.published_before(tagged, head, "## 1.2.3\n\n- A change.\n\n- More.\n"))
+		self.assertFalse(publish_release.published_before(tagged, head, "## 1.2.3\n\n- A change.\n\n- More.\n", publish_release.git))
 
 
 class TagGuard(unittest.TestCase):
@@ -104,11 +104,8 @@ class TagGuard(unittest.TestCase):
 	def publish(self, responses: dict[str, Any], tagged: dict[str, str] | None = None) -> tuple[int, list[dict[str, Any]]]:
 		created: list[dict[str, Any]] = []
 		self.out = io.StringIO()
-		with mock.patch.object(publish_release, "request", forge(responses, created)), \
-			mock.patch.object(publish_release, "git", history(tagged or {})), \
-			redirect_stdout(self.out), redirect_stderr(io.StringIO()), \
-			open("CHANGELOG.md", encoding="utf-8") as f:
-			code, self.tag = publish_release.publish(f.read(), SHA)
+		with redirect_stdout(self.out), redirect_stderr(io.StringIO()), open("CHANGELOG.md", encoding="utf-8") as f:
+			code, self.tag = publish_release.publish(f.read(), SHA, forge(responses, created), history(tagged or {}))
 		return code, created
 
 	def test_a_tag_at_another_commit_publishes_nothing(self) -> None:
@@ -185,8 +182,8 @@ class TagGuard(unittest.TestCase):
 
 	def test_an_argument_other_than_check_publishes_nothing(self) -> None:
 		created: list[dict[str, Any]] = []
-		with mock.patch.object(publish_release, "request", forge({}, created)), redirect_stderr(io.StringIO()):
-			self.assertEqual(publish_release.main(["--dry-run"]), 2)
+		with redirect_stderr(io.StringIO()):
+			self.assertEqual(publish_release.main(["--dry-run"], forge({}, created)), 2)
 		self.assertEqual(created, [])
 
 	def test_the_script_run_as_ci_runs_it_checks_the_changelog_in_its_directory(self) -> None:
@@ -206,10 +203,8 @@ class TagGuard(unittest.TestCase):
 			open("output", "w").close()
 			created: list[dict[str, Any]] = []
 			with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": os.path.abspath("output")}), \
-				mock.patch.object(publish_release, "request", forge(responses, created)), \
-				mock.patch.object(publish_release, "git", history({})), \
 				redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-				self.assertEqual(publish_release.main([]), code)
+				self.assertEqual(publish_release.main([], forge(responses, created), history({})), code)
 			with open("output", encoding="utf-8") as f:
 				self.assertEqual(f.read(), output)
 			self.assertEqual([c["target_commitish"] for c in created], [SHA] if output else [])
@@ -280,11 +275,10 @@ class TagGuard(unittest.TestCase):
 
 	def test_a_git_that_fails_is_reported_not_taken_for_a_burnt_version(self) -> None:
 		failed = subprocess.CompletedProcess([], 128, "", "fatal: bad object")
-		with mock.patch.object(publish_release, "request", forge({"git/ref/tags/v1.2.3": {"object": {"sha": OTHER, "type": "commit"}}}, [])), \
-			mock.patch.object(publish_release, "git", return_value=failed), \
-			redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()), \
+		tagged = forge({"git/ref/tags/v1.2.3": {"object": {"sha": OTHER, "type": "commit"}}}, [])
+		with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()), \
 			self.assertRaisesRegex(RuntimeError, "exited 128: fatal: bad object"):
-			publish_release.publish("# Changelog\n\n## 1.2.3\n\n- A change.\n", SHA)
+			publish_release.publish("# Changelog\n\n## 1.2.3\n\n- A change.\n", SHA, tagged, lambda *args: failed)
 
 
 if __name__ == "__main__":
