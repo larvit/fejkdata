@@ -3184,3 +3184,36 @@ Inherited architect, would restructure first:
 - Shape: `run.go:18` `Emit`: `Template` is one of four meanings of template
 - Shape, Locality: `cli/emit.go:52` `checkEmitFormat`: spells out the format list that `formatNames` derives
 - Navigation, Shape: `internal/engine/lazy.go:48` `callerPath`: every `Fake` call's entry, filed under lazy
+
+## 2026-11-29T01:23:53Z, PR #558 at 3792987c, against c7ec944e
+
+Ruling: better
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | better | better | better | better | better |
+| Inherited architect | better | better | better | better | better |
+
+Mid A, decided by:
+
+- Navigation, Shape, Self-sufficiency, Overall: `internal/runplan/runplan.go:254` `Plan.Files`: a run's planning sits in one package the README's Layout lists, and its doc says why an empty category stands in
+- Shape: `internal/runplan/runplan.go:29` `Plan`: `rows` and `unnamed` hold different things, where one `needs` set was told apart by a leading `/`
+- Locality: `recordwriter.go:122` `writerState`: one state replaces two bools and a line count, and `firstHeader` no longer sets a flag
+- Shape: `internal/engine/entry.go:40` `loadCallerPath`: its name says that it loads, and parsing is `parseCallerPath`
+- Locality: `struct.go:209` `structFields.embed`: reads a returned `gathered`, where it compared the lengths of shared state before and after the walk
+- Locality: `cli/cli.go:142` `system`: file creation and the file check come in as `create` and `isFile`
+- Self-sufficiency: `internal/runplan/runplan.go:287` `Seed`: its doc says seeded output depends on this exact mix
+- Shape: `internal/engine/references.go:33` `spelledReads`: one walk over a template's references, where there were two
+
+Inherited architect, decided by:
+
+- Locality, Shape: `internal/runplan/runplan.go:29` `Plan`: two maps replace the one `needs` map whose kinds three functions told apart by a leading `/`
+- Locality, Shape, Navigation: `internal/runplan/runplan.go:254` `Plan.Files`: the old `generator` did four jobs; `run.go` now only orchestrates, and a refusal leads to one small package
+- Self-sufficiency: `internal/runplan/runplan.go:248` `Plan.Files`: the doc gives the reason for the empty category, and a table without a header panics with a named invariant
+- Locality: `recordwriter.go:122` `writerState`: one explicit state, where `firstHeader` flipped a hidden flag
+- Locality: `struct.go:209` `structFields.embed`: `gathered` is returned, not inferred from shared state
+- Shape, Navigation: `internal/engine/entry.go:40` `loadCallerPath`: sits beside the entry points under a name that says it loads
+- Locality: `internal/engine/references.go:33` `spelledReads`: one walk over reference spellings, where there were two
+- Self-sufficiency, Locality: `cli/flags.go:236` `checkNullText`: it and `csvField` each name the other side of the rule they share
+- Self-sufficiency: `internal/engine/doc.go:10` vocabulary: says what a run's template is
+- Locality: `cli/cli.go:142` `system`: disk access enters through one struct
