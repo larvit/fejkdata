@@ -67,7 +67,7 @@
         "/^Dockerfile$/"
       ],
       "matchStrings": [
-        "npm install --global --no-fund --no-audit (?<depName>[^@\\s]+)@(?<currentValue>\\S+)"
+        "npm install --global --no-fund --no-audit (?<depName>@?[^@\\s]+)@(?<currentValue>\\S+)"
       ]
     }
   ],
