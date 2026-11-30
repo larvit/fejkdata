@@ -1,1 +1,1 @@
-{ "format": "{name}", "rows": "locality.tsv", "key": "code", "parent": "municipality", "weight": "postal-codes" }
+{ "format": "{name}", "rows": "locality.tsv", "key": "code", "parent": "municipality", "weight": "population" }

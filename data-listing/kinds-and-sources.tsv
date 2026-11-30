@@ -283,12 +283,15 @@ geo.DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.region	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.street	invented	a language model's recall of street names common in Germany
 geo.DE.address.street-number	invented	invented house numbers
-geo.DE.locality	real	GeoNames' Postleitzahlen of Germany
-geo.DE.municipality	real	GeoNames' Postleitzahlen of Germany
+geo.DE.locality	real	GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis
+geo.DE.locality.population	real	Destatis' Gemeindeverzeichnis; a place no Gemeinde is named after shares what its Kreis's places leave
+geo.DE.municipality	real	GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis
 geo.DE.municipality.name	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
+geo.DE.municipality.population	real	Destatis' Gemeindeverzeichnis
 geo.DE.postal-code	real	GeoNames' Postleitzahlen of Germany
-geo.DE.region	real	GeoNames' Postleitzahlen of Germany
+geo.DE.region	real	GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis
 geo.DE.region.municipality.name	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
+geo.DE.region.population	real	Destatis' Gemeindeverzeichnis
 geo.DE.street	invented	a language model's recall of street names common in Germany
 geo.DK.address	real, invented	real postdistrikt, postnummer and street from DAR; the house number is invented
 geo.DK.address.locality	real	Danmarks Adresseregister
