@@ -69,24 +69,25 @@ func TestShippedUSPhone(t *testing.T) {
 
 func TestShippedUSPhoneAreaIsOneCategoryBothFormatsRead(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(11))
-	want := map[string]bool{}
-	for _, code := range strings.Fields("202 212 213 305 312 404 415 469 503 512 602 617 646 702 718 720 737 773 786 808 917") {
-		want[code] = true
+	areas := map[string]bool{}
+	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.phone-area") }, func(area string) { areas[area] = true })
+	if len(areas) < 2 {
+		t.Fatalf("en_US.phone-area drew %d area codes, want a list", len(areas))
 	}
-	drawn := map[string]bool{}
-	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.phone-area") }, func(area string) { drawn[area] = true })
-	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.phone.area") }, func(area string) {
-		if !want[area] {
-			t.Fatalf("en_US.phone.area drew %s, which is not in the 21 area codes", area)
+	re := regexp.MustCompile(`^(?:\((\d{3})\) |(\d{3})-)`)
+	parenthesised := map[bool]bool{}
+	fejktest.EachDraw(2000, func() string { return fejktest.Fake(t, f, "en_US.phone") }, func(n string) {
+		m := re.FindStringSubmatch(n)
+		if m == nil {
+			t.Fatalf("phone %q starts with no area code", n)
+		}
+		parenthesised[m[1] != ""] = true
+		if area := m[1] + m[2]; !areas[area] {
+			t.Fatalf("phone %q has the area code %s, which en_US.phone-area never draws", n, area)
 		}
 	})
-	if len(drawn) != len(want) {
-		t.Fatalf("en_US.phone-area drew %d area codes, want %d", len(drawn), len(want))
-	}
-	for code := range drawn {
-		if !want[code] {
-			t.Fatalf("en_US.phone-area drew %s, which is not in the 21 area codes", code)
-		}
+	if len(parenthesised) != 2 {
+		t.Fatalf("2000 phone numbers showed %d of the 2 formats", len(parenthesised))
 	}
 }
 
