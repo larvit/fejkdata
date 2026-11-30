@@ -130,8 +130,8 @@ class Places(unittest.TestCase):
 	def test_a_street_weighs_its_addresses_in_the_commune(self) -> None:
 		_, _, _, _, streets = self.places()
 		self.assertEqual(streets, [
-			{"name": "Allée des Tilleuls", "locality": "01001", "addresses": 1},
 			{"name": "Rue de la Paix", "locality": "01001", "addresses": 2},
+			{"name": "Allée des Tilleuls", "locality": "01001", "addresses": 1},
 			{"name": "Rue de la Paix", "locality": "75056", "addresses": 1},
 		])
 
@@ -149,7 +149,7 @@ class Places(unittest.TestCase):
 	def test_an_overseas_region_keeps_its_own_time(self) -> None:
 		t = geo_fr.tally([address("97411", "97400")])
 		reunion = {"97411": {"code": "97411", "name": "Saint-Denis", "municipality": "974", "region": "04", "population": 150000}}
-		regions, _, _, _ = geo_fr.places(t, reunion, DEPARTMENTS, REGIONS)
+		regions, _, _, _, _ = geo_fr.places(t, reunion, DEPARTMENTS, REGIONS, geo.top_streets(t.streets, 1.0, 10, "addresses"))
 		self.assertEqual(regions, [{"code": "04", "name": "La Réunion", "population": 150000, "timezone": "Indian/Reunion"}])
 
 
