@@ -125,6 +125,22 @@ def geonames_de(code: str, place: str, land: str, kreis_code: str, kreis: str, l
 	return f"DE\t{code}\t{place}\t\t{land}\t\t00\t{kreis}\t{kreis_code}\t{lat}\t{lon}\t{accuracy}"
 
 
+def gv100ad(code: str, name: str, kind: str, satzart: str = "40") -> str:
+	"""A line of Destatis' GV100AD, each field at the position its Datensatzbeschreibung gives: the Kreis's code from the 11th
+	character, its name from the 23rd, its seat from the 73rd and its Textkennzeichen from the 123rd."""
+	return f"{satzart}20251231{code}".ljust(22) + name.ljust(50) + "Sitz".ljust(50) + kind.ljust(78)
+
+
+KREISE = [
+	gv100ad("12066", "Oberspreewald-Lausitz", "44"),
+	gv100ad("09189", "Traunstein", "44"),
+	gv100ad("03102", "Salzgitter, Stadt", "41"),
+	gv100ad("09564", "Nürnberg", "41"),
+	gv100ad("02000", "Hamburg, Freie und Hansestadt", "41"),
+	gv100ad("11000", "Berlin, Stadt", "41"),
+]
+
+
 class GermanPlaces(unittest.TestCase):
 	LINES: ClassVar[list[str]] = [
 		geonames_de("01945", "Tettau", "BB", "12066", "Landkreis Oberspreewald-Lausitz", "51.0", "13.0"),
@@ -137,35 +153,65 @@ class GermanPlaces(unittest.TestCase):
 	]
 
 	def test_a_land_is_named_in_german_and_weighs_its_postal_code_rows(self) -> None:
-		regions, _, _, _ = geo_de.places(self.LINES)
+		regions, _, _, _ = geo_de.places(self.LINES, KREISE)
 		self.assertEqual(regions, [
 			{"code": "BB", "name": "Brandenburg", "postal-codes": 3, "timezone": "Europe/Berlin"},
 			{"code": "BY", "name": "Bayern", "postal-codes": 3, "timezone": "Europe/Berlin"},
 		])
 
 	def test_a_kreis_weighs_the_postal_codes_of_its_localities(self) -> None:
-		_, municipalities, _, _ = geo_de.places(self.LINES)
+		_, municipalities, _, _ = geo_de.places(self.LINES, KREISE)
 		self.assertEqual(municipalities, [
 			{"code": "09189", "name": "Landkreis Traunstein", "region": "BY", "postal-codes": 3},
 			{"code": "12066", "name": "Landkreis Oberspreewald-Lausitz", "region": "BB", "postal-codes": 3},
 		])
 
-	def test_a_kreis_spelt_two_ways_exits_naming_both(self) -> None:
-		lines = [*self.LINES, geonames_de("83310", "Trostberg", "BY", "09189", "Traunstein")]
-		with self.assertRaises(SystemExit) as raised:
-			geo_de.places(lines)
-		self.assertIn("'Landkreis Traunstein' and 'Traunstein'", str(raised.exception))
+	def test_a_kreis_is_named_as_destatis_names_it_with_its_kind(self) -> None:
+		kreise = [
+			gv100ad("01001", "Flensburg, Stadt", "41"),
+			gv100ad("01051", "Dithmarschen", "43"),
+			gv100ad("03358", "Heidekreis", "44"),
+			gv100ad("03241", "Region Hannover", "44"),
+			gv100ad("05162", "Rhein-Kreis Neuss", "43"),
+			gv100ad("08111", "Stuttgart, Stadtkreis", "42"),
+			gv100ad("09184", "München", "44"),
+			gv100ad("09162", "München, Landeshauptstadt", "41"),
+			gv100ad("09763", "Kempten (Allgäu)", "41"),
+			gv100ad("10041", "Regionalverband Saarbrücken", "45"),
+			gv100ad("13072", "Landkreis Rostock", "44"),
+		]
+		self.assertEqual(geo_de.kreis_names(kreise), {
+			"01001": "Kreisfreie Stadt Flensburg", "01051": "Kreis Dithmarschen", "03358": "Heidekreis", "03241": "Region Hannover",
+			"05162": "Rhein-Kreis Neuss", "08111": "Stadtkreis Stuttgart", "09184": "Landkreis München", "09162": "Kreisfreie Stadt München",
+			"09763": "Kreisfreie Stadt Kempten (Allgäu)", "10041": "Regionalverband Saarbrücken", "13072": "Landkreis Rostock",
+		})
 
-	def test_a_kreis_is_named_as_a_german_writes_it(self) -> None:
+	def test_a_kreis_takes_its_name_from_destatis_whatever_geonames_spells(self) -> None:
 		lines = [
 			geonames_de("38226", "Salzgitter", "NI", "03102", "Salzgitter, Stadt"),
 			geonames_de("90402", "Nürnberg", "BY", "09564", "Nuremberg"),
+			geonames_de("90403", "Nürnberg", "BY", "09564", "Kreisfreie Stadt Nürnberg"),
 		]
-		_, municipalities, _, _ = geo_de.places(lines)
-		self.assertEqual([r["name"] for r in municipalities], ["Stadt Salzgitter", "Kreisfreie Stadt Nürnberg"])
+		_, municipalities, _, _ = geo_de.places(lines, KREISE)
+		self.assertEqual([r["name"] for r in municipalities], ["Kreisfreie Stadt Salzgitter", "Kreisfreie Stadt Nürnberg"])
+
+	def test_a_kreis_geonames_places_but_destatis_lacks_exits_naming_it(self) -> None:
+		with self.assertRaisesRegex(SystemExit, "99999"):
+			geo_de.places([geonames_de("01945", "Tettau", "BB", "99999", "Landkreis")], KREISE)
+
+	def test_a_kreis_with_an_unknown_kind_exits_naming_it(self) -> None:
+		with self.assertRaisesRegex(SystemExit, "12066.*'46'"):
+			geo_de.kreis_names([gv100ad("12066", "Oberspreewald-Lausitz", "46")])
+
+	def test_a_kreis_listed_twice_exits_naming_it(self) -> None:
+		with self.assertRaisesRegex(SystemExit, "12066"):
+			geo_de.kreis_names([gv100ad("12066", "Oberspreewald-Lausitz", "44"), gv100ad("12066", "Oberspreewald-Lausitz", "44")])
+
+	def test_a_line_of_another_record_type_is_no_kreis(self) -> None:
+		self.assertEqual(geo_de.kreis_names([gv100ad("12066", "Oberspreewald-Lausitz", "44", satzart="60"), gv100ad("09189", "Traunstein", "44")]), {"09189": "Landkreis Traunstein"})
 
 	def test_a_locality_is_a_place_name_in_a_kreis_at_the_mean_of_its_rows_points(self) -> None:
-		_, _, localities, _ = geo_de.places(self.LINES)
+		_, _, localities, _ = geo_de.places(self.LINES, KREISE)
 		self.assertEqual([(r["code"], r["name"], r["municipality"], r["postal-codes"]) for r in localities], [
 			("09189-surberg", "Surberg", "09189", 1), ("09189-trostberg", "Trostberg", "09189", 2),
 			("12066-guteborn", "Guteborn", "12066", 1), ("12066-tettau", "Tettau", "12066", 2),
@@ -180,7 +226,7 @@ class GermanPlaces(unittest.TestCase):
 	def test_two_places_of_a_kreis_with_one_code_exit_naming_both(self) -> None:
 		lines = [geonames_de("01945", "Müller", "BB", "12066", "Landkreis"), geonames_de("01946", "Mueller", "BB", "12066", "Landkreis")]
 		with self.assertRaises(SystemExit) as raised:
-			geo_de.places(lines)
+			geo_de.places(lines, KREISE)
 		self.assertIn("'Mueller' and 'Müller'", str(raised.exception))
 
 	def test_every_place_of_a_city_state_is_the_city(self) -> None:
@@ -189,37 +235,37 @@ class GermanPlaces(unittest.TestCase):
 			geonames_de("20095", "Hamburg", "HH", "02000", "Hamburg, Freie und Hansestadt"),
 			geonames_de("13403", "Reinickendorf", "BE", "11000", "Berlin"),
 		]
-		_, _, localities, postal_codes = geo_de.places(lines)
+		_, _, localities, postal_codes = geo_de.places(lines, KREISE)
 		self.assertEqual([(r["code"], r["name"], r["postal-codes"]) for r in localities], [("02000-hamburg", "Hamburg", 2), ("11000-berlin", "Berlin", 1)])
 		self.assertEqual(len(postal_codes), 3)
 
 	def test_a_postal_code_lists_every_locality_it_holds_once(self) -> None:
-		_, _, _, postal_codes = geo_de.places(self.LINES)
+		_, _, _, postal_codes = geo_de.places(self.LINES, KREISE)
 		self.assertEqual(postal_codes, [
 			{"code": "01945", "locality": "12066-guteborn"}, {"code": "01945", "locality": "12066-tettau"}, {"code": "01946", "locality": "12066-tettau"},
 			{"code": "83308", "locality": "09189-trostberg"}, {"code": "83309", "locality": "09189-trostberg"}, {"code": "83362", "locality": "09189-surberg"},
 		])
 
 	def test_a_row_with_no_land_is_dropped(self) -> None:
-		regions, municipalities, localities, postal_codes = geo_de.places(self.LINES)
+		regions, municipalities, localities, postal_codes = geo_de.places(self.LINES, KREISE)
 		self.assertNotIn("Jungholz", [r["name"] for r in localities])
 		self.assertNotIn("87491", [r["code"] for r in postal_codes])
 		self.assertEqual((len(regions), len(municipalities)), (2, 2))
 
 	def test_a_row_with_no_accuracy_is_a_postal_code_of_a_firm_or_an_office_and_is_dropped(self) -> None:
 		lines = [*self.LINES, geonames_de("01968", "Agentur für Arbeit Senftenberg", "BB", "12066", "Landkreis Oberspreewald-Lausitz", accuracy="")]
-		regions, _, localities, postal_codes = geo_de.places(lines)
+		regions, _, localities, postal_codes = geo_de.places(lines, KREISE)
 		self.assertNotIn("Agentur für Arbeit Senftenberg", [r["name"] for r in localities])
 		self.assertNotIn("01968", [r["code"] for r in postal_codes])
 		self.assertEqual(regions[0]["postal-codes"], 3)
 
 	def test_an_unknown_land_code_exits_naming_it(self) -> None:
 		with self.assertRaisesRegex(SystemExit, "XX"):
-			geo_de.places([geonames_de("01945", "Tettau", "XX", "12066", "Landkreis")])
+			geo_de.places([geonames_de("01945", "Tettau", "XX", "12066", "Landkreis")], KREISE)
 
 	def test_a_row_in_a_land_with_no_kreis_exits_naming_its_postal_code(self) -> None:
 		with self.assertRaisesRegex(SystemExit, "01945 Tettau: names no Kreis"):
-			geo_de.places([geonames_de("01945", "Tettau", "BB", "", "")])
+			geo_de.places([geonames_de("01945", "Tettau", "BB", "", "")], KREISE)
 
 
 class Parsed(unittest.TestCase):
