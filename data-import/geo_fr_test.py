@@ -1,6 +1,7 @@
 import collections
 import unittest
 
+import geo
 from geo_test import script
 
 geo_fr = script("geo-fr")
@@ -17,9 +18,9 @@ DEPARTMENTS = {"01": "Ain", "02": "Aisne", "55": "Meuse", "75": "Paris", "974": 
 REGIONS = {"11": "Île-de-France", "32": "Hauts-de-France", "44": "Grand Est", "84": "Auvergne-Rhône-Alpes", "04": "La Réunion"}
 
 
-def address(commune: str, postal_code: str, number: str = "1", suffix: str = "", lat: str = "46.0", lon: str = "5.0") -> dict[str, str]:
+def address(commune: str, postal_code: str, number: str = "1", suffix: str = "", lat: str = "46.0", lon: str = "5.0", street: str = "Rue de la Paix") -> dict[str, str]:
 	"""A row of BAN's address file, with the columns the import reads."""
-	return {"code_insee": commune, "code_postal": postal_code, "numero": number, "rep": suffix, "lat": lat, "lon": lon}
+	return {"code_insee": commune, "code_postal": postal_code, "numero": number, "rep": suffix, "lat": lat, "lon": lon, "nom_voie": street}
 
 
 class City(unittest.TestCase):
@@ -51,6 +52,30 @@ class Tally(unittest.TestCase):
 		self.assertEqual(dict(t.numbers), {})
 		self.assertEqual(t.codes["01001"], {"01400": 5})
 
+	def test_a_commune_counts_its_addresses_under_each_street_by_name(self) -> None:
+		t = geo_fr.tally([address("01001", "01400", street="Rue de la Paix"), address("01001", "01400", street="Rue de la Paix"), address("01001", "01990", street="Allée des Tilleuls")])
+		self.assertEqual(dict(t.streets), {("01001", "Rue de la Paix"): 2, ("01001", "Allée des Tilleuls"): 1})
+
+	def test_an_arrondissements_streets_count_for_its_city(self) -> None:
+		t = geo_fr.tally([address("75101", "75001", street="Rue de Rivoli"), address("75104", "75004", street="Rue de Rivoli")])
+		self.assertEqual(dict(t.streets), {("75056", "Rue de Rivoli"): 2})
+
+	def test_a_house_number_with_any_suffix_counts_for_its_street(self) -> None:
+		t = geo_fr.tally([address("01001", "01400", "12", "ter"), address("01001", "01400", "9999", "a")])
+		self.assertEqual(dict(t.streets), {("01001", "Rue de la Paix"): 2})
+
+	def test_a_lieu_dit_or_an_address_without_a_house_number_counts_for_no_street(self) -> None:
+		t = geo_fr.tally([address("01001", "01400", "99999"), address("01001", "01400", ""), address("01001", "01400", "0"), address("01001", "01400", "10000")])
+		self.assertEqual(dict(t.streets), {})
+
+	def test_an_address_with_no_street_name_or_a_badly_written_one_counts_for_no_street(self) -> None:
+		t = geo_fr.tally([address("01001", "01400", street=""), address("01001", "01400", street="Rue de l\ufffd\ufffdglise")])
+		self.assertEqual(dict(t.streets), {})
+		self.assertEqual(t.codes["01001"], {"01400": 2})
+
+	def test_an_address_without_a_postal_code_counts_for_no_street(self) -> None:
+		self.assertEqual(dict(geo_fr.tally([address("01001", "")]).streets), {})
+
 	def test_a_communes_centre_is_the_mean_of_its_addresses_points(self) -> None:
 		t = geo_fr.tally([address("01001", "01400", lat="46.0", lon="5.0"), address("01001", "01400", lat="47.0", lon="6.0"), address("01001", "01400", lat="", lon="")])
 		self.assertEqual(t.centre("01001"), ("46.5000", "5.5000"))
@@ -76,27 +101,42 @@ class Communes(unittest.TestCase):
 
 
 class Places(unittest.TestCase):
-	def places(self) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
-		t = geo_fr.tally([address("01001", "01400"), address("01001", "01400"), address("01001", "01990"), address("75101", "75001"), address("55050", "55100"), address("97501", "97500")])
-		return geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS)  # type: ignore[no-any-return]
+	def places(self) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
+		t = geo_fr.tally([address("01001", "01400"), address("01001", "01400", street="Allée des Tilleuls"), address("01001", "01990"), address("75101", "75001"), address("55050", "55100"), address("97501", "97500")])
+		return geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS, geo.top_streets(t.streets, 1.0, 10, "addresses"))  # type: ignore[no-any-return]
 
 	def test_a_commune_with_people_and_an_address_is_a_locality_keyed_by_its_code(self) -> None:
-		_, _, localities, _ = self.places()
+		_, _, localities, _, _ = self.places()
 		self.assertEqual(localities, [
 			{"code": "01001", "name": "L'Abergement-Clémenciat", "municipality": "01", "population": 860, "lat": "46.0000", "lon": "5.0000"},
 			{"code": "75056", "name": "Paris", "municipality": "75", "population": 35000, "lat": "46.0000", "lon": "5.0000"},
 		])
 
 	def test_a_postal_code_weighs_its_addresses_in_the_commune(self) -> None:
-		_, _, _, postal_codes = self.places()
+		_, _, _, postal_codes, _ = self.places()
 		self.assertEqual(postal_codes, [
 			{"code": "01400", "locality": "01001", "addresses": 2},
 			{"code": "01990", "locality": "01001", "addresses": 1},
 			{"code": "75001", "locality": "75056", "addresses": 1},
 		])
 
+	def test_a_commune_with_no_street_ships_no_place_and_no_postal_code(self) -> None:
+		t = geo_fr.tally([address("01001", "01400"), address("02001", "02480", "99999", street="Le Moulin")])
+		_, _, localities, postal_codes, streets = geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS, geo.top_streets(t.streets, 1.0, 10, "addresses"))
+		self.assertEqual([row["code"] for row in localities], ["01001"])
+		self.assertEqual([row["code"] for row in postal_codes], ["01400"])
+		self.assertEqual([row["locality"] for row in streets], ["01001"])
+
+	def test_a_street_weighs_its_addresses_in_the_commune(self) -> None:
+		_, _, _, _, streets = self.places()
+		self.assertEqual(streets, [
+			{"name": "Allée des Tilleuls", "locality": "01001", "addresses": 1},
+			{"name": "Rue de la Paix", "locality": "01001", "addresses": 2},
+			{"name": "Rue de la Paix", "locality": "75056", "addresses": 1},
+		])
+
 	def test_a_departement_and_a_region_hold_their_localities_people_and_ship_only_with_one(self) -> None:
-		regions, municipalities, _, _ = self.places()
+		regions, municipalities, _, _, _ = self.places()
 		self.assertEqual(municipalities, [
 			{"code": "01", "name": "Ain", "region": "84", "population": 860},
 			{"code": "75", "name": "Paris", "region": "11", "population": 35000},
@@ -114,15 +154,15 @@ class Places(unittest.TestCase):
 
 
 class AddressJson(unittest.TestCase):
-	def test_the_number_leads_an_invented_street_bis_follows_it_and_a_length_no_address_has_is_left_out(self) -> None:
+	def test_the_number_leads_a_street_of_the_place_bis_follows_it_and_a_length_no_address_has_is_left_out(self) -> None:
 		self.assertEqual(geo_fr.address_json(collections.Counter({(0, False): 5, (1, True): 3})), """{
   "format": "{street-number} {street}\\n{postal-code} {locality}",
-  "street": "{/geo.FR.street}",
+  "street": "{.locality as l}{l.street.name}",
   "street-number": [
     { "format": "{int(1,9)}", "weight": 5 },
     { "format": "{int(10,99)} bis", "weight": 3 }
   ],
-  "postal-code": "{.locality as l}{l.postal-code.code}",
+  "postal-code": "{l.postal-code.code}",
   "locality": "{l.name}",
   "municipality": "{l..municipality.name}",
   "region": "{l..municipality..region.name}"
