@@ -213,7 +213,6 @@
 | 787 | 0.10.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
-| 495 | 0.10.0 |  |  | **Weigh `geo.DE`'s places and Länder by population, not by the postal codes they hold.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 3.2 by 3 | 0.8 |
 | 63 | 0.10.0 |  |  | **Pair a street with its exact postnummer.** | 3 | 2 | 3 | 6 | 6 | 1 by 2, 3 by 6 | 0.7 |
 | 218 | 0.10.0 |  | decision | **Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.** | 3 | 2 | 2 | 5 | 7 | 1 by 1, 2.1 by 4 | 0.2 |
 | 252 | 0.11.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
@@ -4126,20 +4125,6 @@ Touches:
 - `DATA-LICENSES.md`
 - `AGENTS.md`: `## Project principles` (small)
 - `docs/decisions.md`
-
-### 495. Weigh `geo.DE`'s places and Länder by population, not by the postal codes they hold.
-
-Today a locality weighs its postal-code count, which favours small places over the people living in them, as the README says. Destatis's Gemeindeverzeichnis publishes the population of each Gemeinde; match it to GeoNames' places by Kreis and name, and weigh a place by its people where the match holds. Decision: "A table whose register publishes no frequency draws evenly" does not apply, since a register does publish one.
-
-Touches:
-
-- `data-import/geo-de.py`: `localities_of`, `places`, `main`
-- `data/geo/DE/locality.tsv`
-- `data/geo/DE/municipality.tsv`
-- `data/geo/DE/region.tsv`
-- `data/geo_de_test.go`
-- `docs/locales/geo.md`: `## German places`
-- `DATA-LICENSES.md`
 
 ### 63. Pair a street with its exact postnummer.
 
