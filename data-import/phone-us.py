@@ -2,9 +2,9 @@
 
     data-import/phone-us.py [--source URL_OR_FILE] [--cache DIR] [--out FILE]
 
-The report is a CSV of a date line, a header and a row for each area code of the North American Numbering Plan. A row is
-an area code of the US where its COUNTRY is `US`, its USE is `G` (general purpose, so geographic) and its IN_SERVICE is `Y`.
-The territories count as the US, since the report gives their country so.
+The report is a CSV of a date line, a header and one line for each area code of the North American Numbering Plan. The
+output has a row for each code whose COUNTRY is `US`, whose USE is `G` (geographic; `N` is non-geographic, such as 800) and
+whose IN_SERVICE is `Y`. The territories are in it, since the report names the US as their country.
 """
 import argparse
 import csv
