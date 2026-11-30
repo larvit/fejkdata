@@ -3519,3 +3519,20 @@ Read most (opens and searches):
 - `data/en_US/color.json` 1
 - `data/en_US/phone-exchange.json` 1
 - `data/en_US/phone-fixed.json` 1
+
+## Reading cost, chunk d8a2f3db85b9, finished 2026-11-30T08:02:02Z
+
+106969 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/geo-de.py` 5
+- `DATA-LICENSES.md` 4
+- `data-import/geo_test.py` 4
+- `README.md` 2
+- `compose.yaml` 2
+- `data/geo/DE/municipality.tsv` 2
+- `data/geo_de_test.go` 2
+- `data-import/geo.py` 1
+- `data-import/source.py` 1
+- `docs/decisions.md` 1
