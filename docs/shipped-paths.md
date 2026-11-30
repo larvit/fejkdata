@@ -248,7 +248,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_US</code>, 100 paths</summary>
+<summary><code>en_US</code>, 101 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -289,15 +289,16 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.person.last` | real | `Rutherford` | the Census Bureau's surnames of 2010; Wikidata's family names for their spelling |
 | `en_US.person.prefix` | real | `Mr ` | hand-written |
 | `en_US.person.sex` | real | `female` | the Census Bureau's population estimates by sex |
-| `en_US.phone` | valid | `305-785-5616` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone` | valid | `808-845-6168` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-area` | valid | `202` | hand-written area codes |
 | `en_US.phone-exchange` | valid | `955` | the codes NANPA may assign |
-| `en_US.phone-fixed` | valid | `(702) 746-6805` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone-fixed.international` | valid | `+1 808 845 6168` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone-fixed.national` | valid | `(808) 845-6168` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone-mobile` | valid | `(305) 973-5616` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone-mobile.international` | valid | `+1 808 845 6168` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone-mobile.national` | valid | `(808) 845-6168` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone.area` | valid | `718` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-fixed` | valid | `(702) 412-6805` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-fixed.international` | valid | `+1 305 973 5616` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-fixed.national` | valid | `(305) 973-5616` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-mobile` | valid | `(702) 746-6805` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-mobile.international` | valid | `+1 305 973 5616` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone-mobile.national` | valid | `(305) 973-5616` | hand-written area codes; exchanges NANPA may assign |
+| `en_US.phone.area` | valid | `305` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.phone.exchange` | valid | `886` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.phone.line` | valid | `6191` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.price` | invented | `$236.66` | hand-written |
