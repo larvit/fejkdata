@@ -290,7 +290,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.person.prefix` | real | `Mr ` | hand-written |
 | `en_US.person.sex` | real | `female` | the Census Bureau's population estimates by sex |
 | `en_US.phone` | valid | `808-845-6168` | hand-written area codes; exchanges NANPA may assign |
-| `en_US.phone-area` | valid | `202` | hand-written area codes |
+| `en_US.phone-area` | real | `202` | hand-written area codes in service |
 | `en_US.phone-exchange` | valid | `955` | the codes NANPA may assign |
 | `en_US.phone-fixed` | valid | `(702) 412-6805` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.phone-fixed.international` | valid | `+1 305 973 5616` | hand-written area codes; exchanges NANPA may assign |
