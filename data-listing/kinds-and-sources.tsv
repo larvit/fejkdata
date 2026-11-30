@@ -100,6 +100,8 @@ en_US.address.street-number	invented	invented house numbers
 en_US.color	real, valid	hand-written colour names, or a random hex code in two draws of three
 en_US.company	invented	hand-written
 en_US.date	invented	hand-written
+en_US.ein	valid	hand-written, in the prefixes the IRS assigns
+en_US.ein.prefix	real	the 83 prefixes of the IRS's page of valid EIN prefixes
 en_US.email	invented	the locale's names and hand-written words, at example domains
 en_US.first-name	real	the SSA's baby names
 en_US.itin	valid	hand-written, in the groups the IRS lists for an ITIN
