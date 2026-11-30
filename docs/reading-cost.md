@@ -3502,3 +3502,20 @@ Read most (opens and searches):
 - `personaskods_test.go` 3
 - `fejkdata_test.go` 2
 - `hetu_test.go` 2
+
+## Reading cost, chunk 9c520517f3cb, finished 2026-11-30T07:35:38Z
+
+74377 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 3
+- `data/english_test.go` 2
+- `docs/locales/en_US.md` 2
+- `CHANGELOG.md` 1
+- `data-listing/kinds-and-sources.tsv` 1
+- `data-listing/paths.json` 1
+- `data/en_US/.fejkdata.json` 1
+- `data/en_US/color.json` 1
+- `data/en_US/phone-exchange.json` 1
+- `data/en_US/phone-fixed.json` 1

@@ -35,6 +35,31 @@ func TestShippedUSTaxIds(t *testing.T) {
 	})
 }
 
+// The Federal Reserve's routing number: nine digits whose first two are a district 01-12, a thrift's 21-32
+// (the district plus 20) or an electronic payment's 61-72 (the district plus 60), and whose weighted sum
+// 3, 7, 1, 3, 7, 1, 3, 7, 1 is a multiple of ten.
+func TestShippedUSRoutingNumberIsAValidABANumber(t *testing.T) {
+	f := shipped(t, fejkdata.WithSeed(13))
+	re := regexp.MustCompile(`^(?:0[1-9]|1[0-2]|2[1-9]|3[0-2]|6[1-9]|7[0-2])\d{7}$`)
+	prefixes := map[string]bool{}
+	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.routing") }, func(v string) {
+		if !re.MatchString(v) {
+			t.Fatalf("routing number %q, want nine digits starting 01-12, 21-32 or 61-72", v)
+		}
+		sum := 0
+		for i, w := 0, []int{3, 7, 1, 3, 7, 1, 3, 7, 1}; i < 9; i++ {
+			sum += w[i] * int(v[i]-'0')
+		}
+		if sum%10 != 0 {
+			t.Fatalf("routing number %q has the weighted sum %d, want a multiple of 10", v, sum)
+		}
+		prefixes[v[:2]] = true
+	})
+	if len(prefixes) != 36 {
+		t.Fatalf("en_US.routing drew %d prefixes, want the 36 of 01-12, 21-32 and 61-72", len(prefixes))
+	}
+}
+
 // The Census 2010 counts. A name takes the form Wikidata's people of United States citizenship with that family name
 // mostly have, such as `O'Brien`. Otherwise it stays in letters alone, such as `Delacruz`.
 func TestEnglishLastNamesAreCensusCounts(t *testing.T) {
