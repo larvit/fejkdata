@@ -7,14 +7,16 @@
   code and the place name in ASCII. All of Hamburg and of Berlin is one place each, as a letter addresses it. A row
   that names no Land, 87491 Jungholz, which is Austrian, is dropped. So is a row with no accuracy, GeoNames' measure of
   how exactly it knows the point, as it is mostly a firm's or an office's own postal code, such as "Agentur für Arbeit
-  Cottbus". GeoNames publishes no population.
+  Cottbus". GeoNames publishes no population, so the people come from Destatis.
 - A Kreis takes its name from Destatis' Gemeindeverzeichnis (GV100AD, dl-de/by-2-0), matched by its code. What follows
-  a comma is dropped, and the kind its Textkennzeichen names goes before the name unless the name says it already:
+  a comma in its name is dropped, and the kind its Textkennzeichen names goes before the name unless the name says it already:
   "Landkreis Traunstein", "Kreisfreie Stadt Salzgitter", but "Heidekreis" and "Städteregion Aachen".
-- A Kreis weighs the people of its Gemeinden in GV100AD, on 31 December 2025, and a Land the sum of its Kreise's. A locality weighs the
-  people of the Gemeinde of its name in its Kreis, with what follows a comma dropped, and Gemeinden of one name added. A
-  place no Gemeinde is named after shares, by its postal codes, the people its Kreis has left once the places that a
-  Gemeinde names are taken away. A place weighs at least one.
+- A Kreis weighs the people of its Gemeinden in GV100AD, which count them on 31 December 2025, and a Land the sum of its
+  Kreise's. A locality weighs the people of the Gemeinde named after it in its Kreis, and Gemeinden of one name add up.
+  A Gemeinde's name is what comes before its first comma, slash or bracket, so "Naumburg (Saale), Stadt" names Naumburg;
+  where a place is named with its bracket, as in "Stolberg (Rheinland)", that spelling is tried first. A place no
+  Gemeinde is named after shares the people its Kreis has left once the places named after a Gemeinde are taken away,
+  by its postal codes. A place weighs at least one.
 - The streets are a language model's recall of street names common in Germany, as no open register is known to cover the
   country whole. geo.invented_streets checks them. A street belongs to no place, and each name weighs the same.
 """
@@ -540,19 +542,31 @@ def slug(place: str) -> str:
 	return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
-def gemeinden(raw: Iterable[str]) -> tuple[dict[str, int], dict[str, int]]:
-	"""The people of each Gemeinde name and of each Kreis from GV100AD's Gemeinde lines, which start with 60: the Kreis's
-	code is the 11th to 15th character, the name the 23rd to 72nd and the population the 140th to 150th. The first maps
-	a locality's code, as localities_of makes it from the Kreis and the name without what follows a comma, to its people,
-	where Gemeinden of one name in a Kreis add up. The second maps a Kreis's code to the sum of its Gemeinden's people."""
+def gemeinde_names(name: str) -> list[str]:
+	"""The names a Gemeinde's full name in GV100AD may go by, the one a place most likely bears first: what comes before the
+	first comma or slash, as "Naumburg (Saale)" from "Naumburg (Saale), Stadt" and "Bautzen" from "Bautzen / Budyšin, Stadt",
+	then that without its bracket, "Naumburg"."""
+	head = re.split(r"\s*/\s*|,\s*", name)[0]
+	return list(dict.fromkeys([head, re.sub(r"\s*\([^)]*\)", "", head).strip()]))
+
+
+def gemeinden(raw: Iterable[str], places: set[str]) -> tuple[dict[str, int], dict[str, int]]:
+	"""The people of each locality named after a Gemeinde and of each Kreis, from GV100AD's Gemeinde lines, which start with
+	60: the Kreis's code is the 11th to 15th character, the name the 23rd to 72nd and the population the 140th to 150th.
+	The first maps the code of a place in `places` that a Gemeinde is named after, as localities_of makes it from the
+	Kreis and the name, to its people, where Gemeinden of one name in a Kreis add up. The second maps a Kreis's code to the
+	sum of its Gemeinden's people."""
 	by_name: collections.Counter[str] = collections.Counter()
 	by_kreis: collections.Counter[str] = collections.Counter()
 	for line in raw:
 		if not line.startswith("60"):
 			continue
-		kreis, name, people = line[10:15], line[22:72].strip().partition(", ")[0], int(line[139:150])
-		by_name[f"{kreis}-{slug(name)}"] += people
+		kreis, name, people = line[10:15], line[22:72].strip(), int(line[139:150])
 		by_kreis[kreis] += people
+		for candidate in gemeinde_names(name):
+			if (code := f"{kreis}-{slug(candidate)}") in places:
+				by_name[code] += people
+				break
 	return dict(by_name), dict(by_kreis)
 
 
@@ -577,7 +591,7 @@ def localities_of(rows: Iterable[Entry]) -> tuple[list[geo.Row], list[geo.Row]]:
 	return localities, sorted(postal_codes, key=lambda r: (r["code"], r["locality"]))
 
 
-def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
+def places(raw: Iterable[str], gv100ad: list[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
 	"""The region, municipality, locality and postal-code rows of GeoNames' lines and Destatis' Kreise and Gemeinden, each
 	sorted by key. The script exits on a Kreis that GeoNames places and Destatis does not list, or lists with no Gemeinde."""
 	rows = entries(raw)
@@ -586,13 +600,13 @@ def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], l
 	if unknown:
 		sys.exit(f"GV100AD lists no Kreis {', '.join(unknown)}, where GeoNames places a postal code")
 	land_of = {e.kreis_code: e.land for e in rows}
-	in_gemeinde, in_kreis = gemeinden(gv100ad)
+	localities, postal_codes = localities_of(rows)
+	in_gemeinde, in_kreis = gemeinden(gv100ad, {r["code"] for r in localities})
 	empty = sorted(land_of.keys() - in_kreis.keys())
 	if empty:
 		sys.exit(f"Kreis {', '.join(empty)}: GV100AD lists no Gemeinde, where GeoNames places a postal code")
-	localities, postal_codes = localities_of(rows)
 	kreis_of = {r["code"]: r["municipality"] for r in localities}
-	people = geo.populations(collections.Counter(r["locality"] for r in postal_codes), kreis_of, {c: n for c, n in in_gemeinde.items() if c in kreis_of}, in_kreis)
+	people = geo.populations(collections.Counter(r["locality"] for r in postal_codes), kreis_of, in_gemeinde, in_kreis)
 	for row in localities:
 		row["population"] = people[row["code"]]
 	in_land: collections.Counter[str] = collections.Counter()
