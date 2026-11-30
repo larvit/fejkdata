@@ -1,4 +1,7 @@
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from geo_test import script
 
@@ -33,8 +36,18 @@ class AreaRows(unittest.TestCase):
 	def test_a_territory_is_a_row_since_the_report_gives_its_country_as_the_us(self) -> None:
 		self.assertEqual(phone_us.area_rows(listing("787,G,PR,US,Y")), [{"area": "787"}])
 
-	def test_the_count_the_report_gave_on_2026_11_30_is_pinned(self) -> None:
-		self.assertEqual(phone_us.AREA_CODES, 378)
+
+class Main(unittest.TestCase):
+	def run_main(self, report: bytes) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			source, out = Path(folder, "report.csv"), Path(folder, "phone-area.tsv")
+			source.write_bytes(report)
+			with mock.patch("sys.argv", ["phone-us.py", "--source", str(source), "--out", str(out)]):
+				phone_us.main()
+
+	def test_a_report_with_another_count_of_codes_is_refused(self) -> None:
+		with self.assertRaises(SystemExit):
+			self.run_main(listing("212,G,NY,US,Y"))
 
 
 if __name__ == "__main__":
