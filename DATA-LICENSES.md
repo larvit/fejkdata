@@ -392,13 +392,21 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source: [GeoNames](https://www.geonames.org/)' [Postleitzahlen of
   Germany](https://download.geonames.org/export/zip/DE.zip), read for every row that names a Land
   and has an accuracy, which is GeoNames' measure of how exactly it knows the point: the Land in
-  German as ISO 3166-2:DE names it, the Kreis with the name GeoNames spells, written as a German
-  writes it, the place name within the Kreis, and its point as the mean of its rows' points; Hamburg
-  and Berlin are one place each; a locality weighs the postal codes it holds and a Kreis and a Land
-  the sum of theirs, a count of postal codes rather than of people, as GeoNames publishes no
-  population
-- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Attribution: "Postal codes from GeoNames, www.geonames.org"
+  German as ISO 3166-2:DE names it, the place name within the Kreis, and its point as the mean of
+  its rows' points; Hamburg and Berlin are one place each; a locality weighs the postal codes it
+  holds and a Kreis and a Land the sum of theirs, a count of postal codes rather than of people, as
+  GeoNames publishes no population
+- Source, the Kreis names: Destatis'
+  [Gemeindeverzeichnis](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/_inhalt.html)
+  (GV100AD, 31 December 2025), read by the Kreis's code: the name it gives, without what follows a
+  comma, such as `, Stadt`, and with the kind of Kreis put first, as Destatis' Textkennzeichen, its
+  code for the kind, gives it, unless the name says it already
+- Licence: GeoNames: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); Destatis:
+  [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0)
+  (`dl-de/by-2-0`)
+- Attribution: "Postal codes from GeoNames, www.geonames.org"; "© Statistisches Bundesamt
+  (Destatis), 2026", with the licence's name and link, and that the kind is added to a Kreis's name
+  and what follows a comma is dropped
 - Rebuild: `data-import/geo-de.py`
 
 ## `geo/DE/street.tsv`, and the house-number weights of `address.json`

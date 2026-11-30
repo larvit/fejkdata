@@ -100,18 +100,27 @@ func TestGeoDEDrawsALocalityByItsPostalCodes(t *testing.T) {
 	}
 }
 
-func TestGeoDEKreiseAreNamedAsAGermanWritesThem(t *testing.T) {
+func TestGeoDEKreiseAreNamedAsDestatisNamesThemWithTheirKind(t *testing.T) {
 	t.Parallel()
 	names := map[string]string{}
 	for _, r := range fejktest.TSVRows(t, "geo/DE/municipality.tsv") {
 		names[r["code"]] = r["name"]
-		if strings.Contains(r["name"], ", ") {
-			t.Errorf("Kreis %s is %q, want GeoNames' \"Salzgitter, Stadt\" written \"Stadt Salzgitter\"", r["code"], r["name"])
+		lower := strings.ToLower(r["name"])
+		kind := strings.Contains(lower, "kreis") || strings.Contains(lower, "region")
+		if strings.Contains(r["name"], ", ") || !kind {
+			t.Errorf("Kreis %s is %q, want Destatis' name with its kind and no \", Stadt\"", r["code"], r["name"])
 		}
 	}
-	for code, want := range map[string]string{"03102": "Stadt Salzgitter", "09564": "Kreisfreie Stadt Nürnberg", "02000": "Freie und Hansestadt Hamburg"} {
-		if names[code] != want {
-			t.Errorf("Kreis %s is %q, want %q", code, names[code], want)
+	want := map[string]string{
+		"01051": "Kreis Dithmarschen", "02000": "Kreisfreie Stadt Hamburg", "03102": "Kreisfreie Stadt Salzgitter", "03241": "Region Hannover",
+		"03358": "Heidekreis", "05162": "Rhein-Kreis Neuss", "05334": "Städteregion Aachen", "08111": "Stadtkreis Stuttgart", "09162": "Kreisfreie Stadt München",
+		"09184": "Landkreis München", "09564": "Kreisfreie Stadt Nürnberg", "09762": "Kreisfreie Stadt Kaufbeuren",
+		"09763": "Kreisfreie Stadt Kempten (Allgäu)", "10041": "Regionalverband Saarbrücken", "11000": "Kreisfreie Stadt Berlin",
+		"13004": "Kreisfreie Stadt Schwerin", "13072": "Landkreis Rostock",
+	}
+	for code, name := range want {
+		if names[code] != name {
+			t.Errorf("Kreis %s is %q, want %q", code, names[code], name)
 		}
 	}
 }

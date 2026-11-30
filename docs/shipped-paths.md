@@ -134,7 +134,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 |---|---|---|---|
 | `de_DE.address` | real, invented | `Viktoriastraße 91 ⏎ 86974 Apfeldorf` | real place and postal code from GeoNames; the street and house number are invented |
 | `de_DE.address.locality` | real | `Elmenhorst` | GeoNames' Postleitzahlen of Germany |
-| `de_DE.address.municipality` | real | `Nordwestmecklenburg` | GeoNames' Postleitzahlen of Germany |
+| `de_DE.address.municipality` | real | `Landkreis Nordwestmecklenburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
 | `de_DE.address.postal-code` | real | `23948` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.region` | real | `Mecklenburg-Vorpommern` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.street` | invented | `Nelkenweg` | a language model's recall of street names common in Germany |
@@ -740,7 +740,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 |---|---|---|---|
 | `geo.DE.address` | real, invented | `Auf der Platte 69 ⏎ 26736 Krummhörn Woltzeten` | real place and postal code from GeoNames; the street and house number are invented |
 | `geo.DE.address.locality` | real | `Elmenhorst` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.address.municipality` | real | `Nordwestmecklenburg` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.address.municipality` | real | `Landkreis Nordwestmecklenburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
 | `geo.DE.address.postal-code` | real | `23948` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.region` | real | `Mecklenburg-Vorpommern` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.street` | invented | `Nelkenweg` | a language model's recall of street names common in Germany |
@@ -767,7 +767,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.municipality.locality.postal-code.code` | real | `98701` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.locality` | real | `16070-neustadt-am-rennsteig` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-codes` | real | `1` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.municipality.name` | real | `Ilm-Kreis` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.name` | real | `Ilm-Kreis` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
 | `geo.DE.municipality.postal-codes` | real | `38` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.region` | real | `TH` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.postal-code` | real | `04603` | GeoNames' Postleitzahlen of Germany |
@@ -787,7 +787,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.region.municipality.locality.postal-code.code` | real | `07768` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.postal-code.locality` | real | `16074-orlamuende` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.postal-codes` | real | `1` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.region.municipality.name` | real | `Saale-Holzland-Kreis` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.name` | real | `Saale-Holzland-Kreis` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
 | `geo.DE.region.municipality.postal-codes` | real | `91` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.region` | real | `TH` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.name` | real | `Thüringen` | GeoNames' Postleitzahlen of Germany |

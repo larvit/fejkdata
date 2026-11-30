@@ -1,7 +1,7 @@
 code	name	region	postal-codes
 01001	Kreisfreie Stadt Flensburg	SH	5
 01002	Kreisfreie Stadt Kiel	SH	15
-01003	Hansestadt Lübeck	SH	9
+01003	Kreisfreie Stadt Lübeck	SH	9
 01004	Kreisfreie Stadt Neumünster	SH	4
 01051	Kreis Dithmarschen	SH	110
 01053	Kreis Herzogtum Lauenburg	SH	131
@@ -14,54 +14,54 @@ code	name	region	postal-codes
 01060	Kreis Segeberg	SH	95
 01061	Kreis Steinburg	SH	109
 01062	Kreis Stormarn	SH	52
-02000	Freie und Hansestadt Hamburg	HH	101
+02000	Kreisfreie Stadt Hamburg	HH	101
 03101	Kreisfreie Stadt Braunschweig	NI	15
-03102	Stadt Salzgitter	NI	20
-03103	Stadt Wolfsburg	NI	5
+03102	Kreisfreie Stadt Salzgitter	NI	20
+03103	Kreisfreie Stadt Wolfsburg	NI	5
 03151	Landkreis Gifhorn	NI	42
 03153	Landkreis Goslar	NI	23
 03154	Landkreis Helmstedt	NI	26
-03155	Northeim	NI	12
-03157	Peine	NI	9
+03155	Landkreis Northeim	NI	12
+03157	Landkreis Peine	NI	9
 03158	Landkreis Wolfenbüttel	NI	40
 03159	Landkreis Göttingen	NI	51
 03241	Region Hannover	NI	55
 03251	Landkreis Diepholz	NI	45
-03252	Hameln-Pyrmont	NI	9
+03252	Landkreis Hameln-Pyrmont	NI	9
 03254	Landkreis Hildesheim	NI	42
 03255	Landkreis Holzminden	NI	32
-03256	Landkreis Nienburg/Weser	NI	54
+03256	Landkreis Nienburg (Weser)	NI	54
 03257	Landkreis Schaumburg	NI	79
 03351	Landkreis Celle	NI	28
 03352	Landkreis Cuxhaven	NI	61
 03353	Landkreis Harburg	NI	44
-03354	Lüchow-Dannenberg	NI	112
+03354	Landkreis Lüchow-Dannenberg	NI	112
 03355	Landkreis Lüneburg	NI	46
 03356	Landkreis Osterholz	NI	10
-03357	Rotenburg (Wümme)	NI	56
-03358	Landkreis Heidekreis	NI	21
+03357	Landkreis Rotenburg (Wümme)	NI	56
+03358	Heidekreis	NI	21
 03359	Landkreis Stade	NI	41
-03360	Uelzen	NI	28
+03360	Landkreis Uelzen	NI	28
 03361	Landkreis Verden	NI	12
-03401	Stadt Delmenhorst	NI	4
-03402	Stadt Emden	NI	3
-03403	Stadt Oldenburg (Oldenburg)	NI	9
-03404	Stadt Osnabrück	NI	9
-03405	Stadt Wilhelmshaven	NI	5
-03451	Ammerland	NI	6
+03401	Kreisfreie Stadt Delmenhorst	NI	4
+03402	Kreisfreie Stadt Emden	NI	3
+03403	Kreisfreie Stadt Oldenburg (Oldb)	NI	9
+03404	Kreisfreie Stadt Osnabrück	NI	9
+03405	Kreisfreie Stadt Wilhelmshaven	NI	5
+03451	Landkreis Ammerland	NI	6
 03452	Landkreis Aurich	NI	100
-03453	Cloppenburg	NI	12
+03453	Landkreis Cloppenburg	NI	12
 03454	Landkreis Emsland	NI	61
 03455	Landkreis Friesland	NI	31
 03456	Landkreis Grafschaft Bentheim	NI	25
 03457	Landkreis Leer	NI	22
 03458	Landkreis Oldenburg	NI	15
 03459	Landkreis Osnabrück	NI	36
-03460	Vechta	NI	10
-03461	Wesermarsch	NI	8
+03460	Landkreis Vechta	NI	10
+03461	Landkreis Wesermarsch	NI	8
 03462	Landkreis Wittmund	NI	28
 04011	Kreisfreie Stadt Bremen	HB	34
-04012	Stadt Bremerhaven	HB	7
+04012	Kreisfreie Stadt Bremerhaven	HB	7
 05111	Kreisfreie Stadt Düsseldorf	NW	37
 05112	Kreisfreie Stadt Duisburg	NW	25
 05113	Kreisfreie Stadt Essen	NW	32
@@ -88,7 +88,7 @@ code	name	region	postal-codes
 05374	Oberbergischer Kreis	NW	15
 05378	Rheinisch-Bergischer Kreis	NW	12
 05382	Rhein-Sieg-Kreis	NW	20
-05512	Stadt Bottrop	NW	5
+05512	Kreisfreie Stadt Bottrop	NW	5
 05513	Kreisfreie Stadt Gelsenkirchen	NW	13
 05515	Kreisfreie Stadt Münster	NW	14
 05554	Kreis Borken	NW	18
@@ -116,7 +116,7 @@ code	name	region	postal-codes
 05974	Kreis Soest	NW	17
 05978	Kreis Unna	NW	14
 06411	Kreisfreie Stadt Darmstadt	HE	8
-06412	Frankfurt am Main	HE	41
+06412	Kreisfreie Stadt Frankfurt am Main	HE	41
 06413	Kreisfreie Stadt Offenbach am Main	HE	6
 06414	Kreisfreie Stadt Wiesbaden	HE	13
 06431	Landkreis Bergstraße	HE	20
@@ -141,9 +141,9 @@ code	name	region	postal-codes
 06634	Schwalm-Eder-Kreis	HE	26
 06635	Landkreis Waldeck-Frankenberg	HE	26
 06636	Werra-Meißner-Kreis	HE	21
-07111	kreisfreie Stadt Koblenz	RP	7
+07111	Kreisfreie Stadt Koblenz	RP	7
 07131	Landkreis Ahrweiler	RP	74
-07132	Landkreis Altenkirchen	RP	115
+07132	Landkreis Altenkirchen (Westerwald)	RP	115
 07133	Landkreis Bad Kreuznach	RP	115
 07134	Landkreis Birkenfeld	RP	96
 07135	Landkreis Cochem-Zell	RP	87
@@ -152,21 +152,21 @@ code	name	region	postal-codes
 07140	Rhein-Hunsrück-Kreis	RP	137
 07141	Rhein-Lahn-Kreis	RP	133
 07143	Westerwaldkreis	RP	177
-07211	kreisfreie Stadt Trier	RP	6
+07211	Kreisfreie Stadt Trier	RP	6
 07231	Landkreis Bernkastel-Wittlich	RP	106
 07232	Eifelkreis Bitburg-Prüm	RP	227
-07233	Vulkaneifel	RP	109
+07233	Landkreis Vulkaneifel	RP	109
 07235	Landkreis Trier-Saarburg	RP	101
-07311	kreisfreie Stadt Frankenthal (Pfalz)	RP	1
-07312	kreisfreie Stadt Kaiserslautern	RP	5
+07311	Kreisfreie Stadt Frankenthal (Pfalz)	RP	1
+07312	Kreisfreie Stadt Kaiserslautern	RP	5
 07313	Kreisfreie Stadt Landau in der Pfalz	RP	1
-07314	kreisfreie Stadt Ludwigshafen am Rhein	RP	7
-07315	kreisfreie Stadt Mainz	RP	11
-07316	kreisfreie Stadt Neustadt an der Weinstraße	RP	3
-07317	kreisfreie Stadt Pirmasens	RP	3
-07318	kreisfreie Stadt Speyer	RP	1
-07319	kreisfreie Stadt Worms	RP	4
-07320	kreisfreie Stadt Zweibrücken	RP	1
+07314	Kreisfreie Stadt Ludwigshafen am Rhein	RP	7
+07315	Kreisfreie Stadt Mainz	RP	11
+07316	Kreisfreie Stadt Neustadt an der Weinstraße	RP	3
+07317	Kreisfreie Stadt Pirmasens	RP	3
+07318	Kreisfreie Stadt Speyer	RP	1
+07319	Kreisfreie Stadt Worms	RP	4
+07320	Kreisfreie Stadt Zweibrücken	RP	1
 07331	Landkreis Alzey-Worms	RP	66
 07332	Landkreis Bad Dürkheim	RP	46
 07333	Donnersbergkreis	RP	83
@@ -176,7 +176,7 @@ code	name	region	postal-codes
 07337	Landkreis Südliche Weinstraße	RP	73
 07338	Rhein-Pfalz-Kreis	RP	25
 07339	Landkreis Mainz-Bingen	RP	65
-07340	Südwestpfalz	RP	83
+07340	Landkreis Südwestpfalz	RP	83
 08111	Stadtkreis Stuttgart	BW	37
 08115	Landkreis Böblingen	BW	30
 08116	Landkreis Esslingen	BW	48
@@ -201,7 +201,7 @@ code	name	region	postal-codes
 08231	Stadtkreis Pforzheim	BW	7
 08235	Landkreis Calw	BW	25
 08236	Enzkreis	BW	28
-08237	Freudenstadt	BW	16
+08237	Landkreis Freudenstadt	BW	16
 08311	Stadtkreis Freiburg im Breisgau	BW	12
 08315	Landkreis Breisgau-Hochschwarzwald	BW	49
 08316	Landkreis Emmendingen	BW	23
@@ -225,21 +225,21 @@ code	name	region	postal-codes
 09162	Kreisfreie Stadt München	BY	75
 09163	Kreisfreie Stadt Rosenheim	BY	3
 09171	Landkreis Altötting	BY	23
-09172	Berchtesgadener Land	BY	16
+09172	Landkreis Berchtesgadener Land	BY	16
 09173	Landkreis Bad Tölz-Wolfratshausen	BY	21
 09174	Landkreis Dachau	BY	18
 09175	Landkreis Ebersberg	BY	22
 09176	Landkreis Eichstätt	BY	30
-09177	Erding	BY	25
+09177	Landkreis Erding	BY	25
 09178	Landkreis Freising	BY	25
 09179	Landkreis Fürstenfeldbruck	BY	23
 09180	Landkreis Garmisch-Partenkirchen	BY	23
 09181	Landkreis Landsberg am Lech	BY	30
-09182	Miesbach	BY	17
-09183	Landkreis Mühldorf am Inn	BY	29
+09182	Landkreis Miesbach	BY	17
+09183	Landkreis Mühldorf a.Inn	BY	29
 09184	Landkreis München	BY	30
-09185	Neuburg-Schrobenhausen	BY	18
-09186	Landkreis Pfaffenhofen an der Ilm	BY	19
+09185	Landkreis Neuburg-Schrobenhausen	BY	18
+09186	Landkreis Pfaffenhofen a.d.Ilm	BY	19
 09187	Landkreis Rosenheim	BY	48
 09188	Landkreis Starnberg	BY	14
 09189	Landkreis Traunstein	BY	39
@@ -258,11 +258,11 @@ code	name	region	postal-codes
 09279	Landkreis Dingolfing-Landau	BY	15
 09361	Kreisfreie Stadt Amberg	BY	1
 09362	Kreisfreie Stadt Regensburg	BY	7
-09363	Kreisfreie Stadt Weiden in der Oberpfalz	BY	1
+09363	Kreisfreie Stadt Weiden i.d.OPf.	BY	1
 09371	Landkreis Amberg-Sulzbach	BY	27
 09372	Landkreis Cham	BY	39
-09373	Landkreis Neumarkt in der Oberpfalz	BY	17
-09374	Landkreis Neustadt an der Waldnaab	BY	38
+09373	Landkreis Neumarkt i.d.OPf.	BY	17
+09374	Landkreis Neustadt a.d.Waldnaab	BY	38
 09375	Landkreis Regensburg	BY	41
 09376	Landkreis Schwandorf	BY	33
 09377	Landkreis Tirschenreuth	BY	26
@@ -270,7 +270,7 @@ code	name	region	postal-codes
 09462	Kreisfreie Stadt Bayreuth	BY	4
 09463	Kreisfreie Stadt Coburg	BY	1
 09464	Kreisfreie Stadt Hof	BY	3
-09471	Bamberg	BY	35
+09471	Landkreis Bamberg	BY	35
 09472	Landkreis Bayreuth	BY	32
 09473	Landkreis Coburg	BY	17
 09474	Landkreis Forchheim	BY	29
@@ -278,7 +278,7 @@ code	name	region	postal-codes
 09476	Landkreis Kronach	BY	18
 09477	Landkreis Kulmbach	BY	22
 09478	Landkreis Lichtenfels	BY	10
-09479	Landkreis Wunsiedel im Fichtelgebirge	BY	17
+09479	Landkreis Wunsiedel i.Fichtelgebirge	BY	17
 09561	Kreisfreie Stadt Ansbach	BY	1
 09562	Kreisfreie Stadt Erlangen	BY	4
 09563	Kreisfreie Stadt Fürth	BY	5
@@ -287,8 +287,8 @@ code	name	region	postal-codes
 09571	Landkreis Ansbach	BY	57
 09572	Landkreis Erlangen-Höchstadt	BY	25
 09573	Landkreis Fürth	BY	14
-09574	Nürnberger Land	BY	27
-09575	Landkreis Neustadt an der Aisch-Bad Windsheim	BY	37
+09574	Landkreis Nürnberger Land	BY	27
+09575	Landkreis Neustadt a.d.Aisch-Bad Windsheim	BY	37
 09576	Landkreis Roth	BY	16
 09577	Landkreis Weißenburg-Gunzenhausen	BY	27
 09661	Kreisfreie Stadt Aschaffenburg	BY	3
@@ -304,29 +304,29 @@ code	name	region	postal-codes
 09678	Landkreis Schweinfurt	BY	29
 09679	Landkreis Würzburg	BY	50
 09761	Kreisfreie Stadt Augsburg	BY	14
-09762	Kaufbeuren	BY	1
-09763	Kreisfreie Stadt Kempten	BY	3
+09762	Kreisfreie Stadt Kaufbeuren	BY	1
+09763	Kreisfreie Stadt Kempten (Allgäu)	BY	3
 09764	Kreisfreie Stadt Memmingen	BY	1
 09771	Landkreis Aichach-Friedberg	BY	23
 09772	Landkreis Augsburg	BY	46
-09773	Landkreis Dillingen an der Donau	BY	26
+09773	Landkreis Dillingen a.d.Donau	BY	26
 09774	Landkreis Günzburg	BY	33
 09775	Landkreis Neu-Ulm	BY	18
-09776	Landkreis Lindau	BY	16
+09776	Landkreis Lindau (Bodensee)	BY	16
 09777	Landkreis Ostallgäu	BY	44
 09778	Landkreis Unterallgäu	BY	50
 09779	Landkreis Donau-Ries	BY	43
 09780	Landkreis Oberallgäu	BY	27
 10041	Regionalverband Saarbrücken	SL	24
-10042	Merzig-Wadern	SL	7
-10043	Neunkirchen	SL	6
-10044	Saarlouis	SL	13
+10042	Landkreis Merzig-Wadern	SL	7
+10043	Landkreis Neunkirchen	SL	6
+10044	Landkreis Saarlouis	SL	13
 10045	Saarpfalz-Kreis	SL	7
-10046	St. Wendel	SL	8
-11000	Stadt Berlin	BE	193
+10046	Landkreis St. Wendel	SL	8
+11000	Kreisfreie Stadt Berlin	BE	193
 12051	Kreisfreie Stadt Brandenburg an der Havel	BB	6
 12052	Kreisfreie Stadt Cottbus	BB	13
-12053	Frankfurt (Oder)	BB	4
+12053	Kreisfreie Stadt Frankfurt (Oder)	BB	4
 12054	Kreisfreie Stadt Potsdam	BB	12
 12060	Landkreis Barnim	BB	43
 12061	Landkreis Dahme-Spreewald	BB	106
@@ -343,46 +343,46 @@ code	name	region	postal-codes
 12072	Landkreis Teltow-Fläming	BB	35
 12073	Landkreis Uckermark	BB	69
 13003	Kreisfreie Stadt Rostock	MV	10
-13004	Schwerin	MV	6
-13071	Mecklenburgische Seenplatte	MV	210
+13004	Kreisfreie Stadt Schwerin	MV	6
+13071	Landkreis Mecklenburgische Seenplatte	MV	210
 13072	Landkreis Rostock	MV	153
-13073	Vorpommern-Rügen	MV	117
-13074	Nordwestmecklenburg	MV	105
-13075	Vorpommern-Greifswald	MV	185
-13076	Ludwigslust-Parchim	MV	207
-14511	Stadt Chemnitz	SN	17
+13073	Landkreis Vorpommern-Rügen	MV	117
+13074	Landkreis Nordwestmecklenburg	MV	105
+13075	Landkreis Vorpommern-Greifswald	MV	185
+13076	Landkreis Ludwigslust-Parchim	MV	207
+14511	Kreisfreie Stadt Chemnitz	SN	17
 14521	Erzgebirgskreis	SN	71
 14522	Landkreis Mittelsachsen	SN	57
 14523	Vogtlandkreis	SN	41
-14524	Zwickau	SN	49
+14524	Landkreis Zwickau	SN	49
 14612	Kreisfreie Stadt Dresden	SN	42
 14625	Landkreis Bautzen	SN	58
 14626	Landkreis Görlitz	SN	60
 14627	Landkreis Meißen	SN	32
-14628	Landkreis Sächsische Schweiz	SN	36
+14628	Landkreis Sächsische Schweiz-Osterzgebirge	SN	36
 14713	Kreisfreie Stadt Leipzig	SN	34
 14729	Landkreis Leipzig	SN	43
 14730	Landkreis Nordsachsen	SN	32
-15001	Dessau-Roßlau	ST	8
-15002	Kreisfreie Stadt Halle	ST	10
-15003	Landeshauptstadt Magdeburg	ST	12
+15001	Kreisfreie Stadt Dessau-Roßlau	ST	8
+15002	Kreisfreie Stadt Halle (Saale)	ST	10
+15003	Kreisfreie Stadt Magdeburg	ST	12
 15081	Altmarkkreis Salzwedel	ST	118
-15082	Anhalt-Bitterfeld	ST	108
-15083	Börde	ST	132
+15082	Landkreis Anhalt-Bitterfeld	ST	108
+15083	Landkreis Börde	ST	132
 15084	Burgenlandkreis	ST	132
 15085	Landkreis Harz	ST	98
-15086	Jerichower Land	ST	74
-15087	Mansfeld-Südharz	ST	123
+15086	Landkreis Jerichower Land	ST	74
+15087	Landkreis Mansfeld-Südharz	ST	123
 15088	Saalekreis	ST	105
 15089	Salzlandkreis	ST	90
 15090	Landkreis Stendal	ST	118
 15091	Landkreis Wittenberg	ST	122
-16051	Stadt Erfurt	TH	12
-16052	Stadt Gera	TH	6
-16053	Stadt Jena	TH	4
+16051	Kreisfreie Stadt Erfurt	TH	12
+16052	Kreisfreie Stadt Gera	TH	6
+16053	Kreisfreie Stadt Jena	TH	4
 16054	Kreisfreie Stadt Suhl	TH	5
-16055	Stadt Weimar	TH	3
-16061	Eichsfeld	TH	83
+16055	Kreisfreie Stadt Weimar	TH	3
+16061	Landkreis Eichsfeld	TH	83
 16062	Landkreis Nordhausen	TH	31
 16063	Wartburgkreis	TH	52
 16064	Unstrut-Hainich-Kreis	TH	44
@@ -392,10 +392,10 @@ code	name	region	postal-codes
 16068	Landkreis Sömmerda	TH	54
 16069	Landkreis Hildburghausen	TH	38
 16070	Ilm-Kreis	TH	38
-16071	Weimarer Land	TH	74
+16071	Landkreis Weimarer Land	TH	74
 16072	Landkreis Sonneberg	TH	15
-16073	Saalfeld-Rudolstadt	TH	41
+16073	Landkreis Saalfeld-Rudolstadt	TH	41
 16074	Saale-Holzland-Kreis	TH	91
 16075	Saale-Orla-Kreis	TH	64
 16076	Landkreis Greiz	TH	57
-16077	Altenburger Land	TH	40
+16077	Landkreis Altenburger Land	TH	40
