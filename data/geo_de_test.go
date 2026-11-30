@@ -4,6 +4,7 @@ import (
 	"os"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -85,18 +86,79 @@ func TestGeoDEDropsAPostalCodeInNoLand(t *testing.T) {
 	}
 }
 
-func TestGeoDEDrawsALocalityByItsPostalCodes(t *testing.T) {
+func TestGeoDEWeighsEachTableByPeople(t *testing.T) {
 	t.Parallel()
-	if got := readJSON[map[string]any](t, "geo/DE/locality.json")["weight"]; got != "postal-codes" {
-		t.Errorf("geo/DE/locality.json weighs by %v, want the locality's postal-codes", got)
+	for _, table := range []string{"locality", "municipality", "region"} {
+		if got := readJSON[map[string]any](t, "geo/DE/"+table+".json")["weight"]; got != "population" {
+			t.Errorf("geo/DE/%s.json weighs by %v, want population", table, got)
+		}
 	}
+}
+
+// Destatis' Gemeindeverzeichnis counts 83.5 million people in Germany and 3.7 million in Berlin.
+func TestGeoDEPopulationsAreThoseOfDestatisGemeindeverzeichnis(t *testing.T) {
+	t.Parallel()
+	total, berlin := 0, 0
+	for _, r := range fejktest.TSVRows(t, "geo/DE/region.tsv") {
+		n, err := strconv.Atoi(r["population"])
+		if err != nil {
+			t.Fatalf("Land %s weighs %q, want a count of people", r["code"], r["population"])
+		}
+		total += n
+		if r["code"] == "BE" {
+			berlin = n
+		}
+	}
+	if total < 82_000_000 || total > 85_000_000 {
+		t.Errorf("the Länder hold %d people, want about 83.5 million", total)
+	}
+	if berlin < 3_500_000 || berlin > 3_900_000 {
+		t.Errorf("Berlin holds %d people, want about 3.7 million", berlin)
+	}
+	for _, r := range fejktest.TSVRows(t, "geo/DE/locality.tsv") {
+		if r["code"] != "11000-berlin" {
+			continue
+		}
+		if r["population"] != strconv.Itoa(berlin) {
+			t.Errorf("the locality Berlin weighs %s, want the Land's %d", r["population"], berlin)
+		}
+		return
+	}
+	t.Error("geo/DE/locality.tsv holds no Berlin")
+}
+
+func TestGeoDEKreisWeighsItsPeopleAndEveryLocalityAtLeastOne(t *testing.T) {
+	t.Parallel()
+	for _, r := range fejktest.TSVRows(t, "geo/DE/locality.tsv") {
+		if n, err := strconv.Atoi(r["population"]); err != nil || n < 1 {
+			t.Errorf("locality %s weighs %q, want at least one person", r["code"], r["population"])
+		}
+	}
+	for _, r := range fejktest.TSVRows(t, "geo/DE/municipality.tsv") {
+		if n, err := strconv.Atoi(r["population"]); err != nil || n < 1 {
+			t.Errorf("Kreis %s weighs %q, want at least one person", r["code"], r["population"])
+		}
+	}
+}
+
+func TestGeoDEDrawsALandAndALocalityByItsPeople(t *testing.T) {
+	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(3))
-	count := map[string]int{}
+	lands, localities := map[string]int{}, map[string]int{}
+	fejktest.EachDraw(20000, func() string {
+		return fejktest.FakeTemplate(t, f, "{/geo.DE.region.name}")
+	}, func(got string) { lands[got]++ })
 	fejktest.EachDraw(20000, func() string {
 		return fejktest.FakeTemplate(t, f, "{/geo.DE.locality}")
-	}, func(got string) { count[got]++ })
-	if count["Berlin"] <= count["Tettau"] {
-		t.Errorf("drew Berlin %d times and Tettau %d, want the place with more postal codes drawn more", count["Berlin"], count["Tettau"])
+	}, func(got string) { localities[got]++ })
+	if lands["Berlin"] < 600 || lands["Berlin"] > 1200 {
+		t.Errorf("drew Berlin %d times of 20000, want near its 4.4%% of Germany's people", lands["Berlin"])
+	}
+	if lands["Nordrhein-Westfalen"] <= lands["Hamburg"]*5 {
+		t.Errorf("drew Nordrhein-Westfalen %d times and Hamburg %d, want the Land with ten times the people drawn far more", lands["Nordrhein-Westfalen"], lands["Hamburg"])
+	}
+	if localities["Berlin"] <= localities["Tettau"]*100 {
+		t.Errorf("drew Berlin %d times and Tettau %d, want the city of 3.7 million drawn far more", localities["Berlin"], localities["Tettau"])
 	}
 }
 
