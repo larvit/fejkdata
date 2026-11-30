@@ -206,6 +206,41 @@ class GermanPlaces(unittest.TestCase):
 		_, _, localities, _ = geo_de.places(lines, [*KREISE, gemeinde("12066", "Müllrose, Stadt", 4500), gemeinde("12066", "Rest", 7)])
 		self.assertEqual([r["population"] for r in localities], [4500])
 
+	def test_a_land_sums_the_people_of_all_its_kreise(self) -> None:
+		lines = [geonames_de("83362", "Surberg", "BY", "09189", "Landkreis Traunstein"), geonames_de("90402", "Nürnberg", "BY", "09564", "Stadt")]
+		regions, _, _, _ = geo_de.places(lines, DESTATIS)
+		self.assertEqual([r["population"] for r in regions], [12500 + 530000])
+
+	def test_a_gemeinde_matches_a_place_named_without_its_bracket_or_its_second_language(self) -> None:
+		lines = [
+			geonames_de("06618", "Naumburg", "ST", "15084", "Burgenlandkreis"),
+			geonames_de("06619", "Ortsteil", "ST", "15084", "Burgenlandkreis"),
+			geonames_de("02625", "Bautzen", "SN", "14625", "Landkreis Bautzen"),
+			geonames_de("02626", "Ortsteil", "SN", "14625", "Landkreis Bautzen"),
+		]
+		destatis = [
+			gv100ad("15084", "Burgenlandkreis", "44"),
+			gv100ad("14625", "Bautzen", "44"),
+			gemeinde("15084", "Naumburg (Saale), Stadt", 31617),
+			gemeinde("15084", "Dorf", 100),
+			gemeinde("14625", "Bautzen / Budyšin, Stadt, Hochschulstadt / Wysokoš", 37306),
+			gemeinde("14625", "Dorf", 200),
+		]
+		_, _, localities, _ = geo_de.places(lines, destatis)
+		self.assertEqual([(r["code"], r["population"]) for r in localities], [
+			("14625-bautzen", 37306), ("14625-ortsteil", 200), ("15084-naumburg", 31617), ("15084-ortsteil", 100),
+		])
+
+	def test_a_place_that_bears_the_bracket_takes_the_gemeinde_of_that_spelling_before_the_one_without(self) -> None:
+		lines = [
+			geonames_de("23858", "Reinfeld (Holstein)", "SH", "01062", "Kreis Stormarn"),
+			geonames_de("23859", "Reinfeld", "SH", "01062", "Kreis Stormarn"),
+			geonames_de("23860", "Ortsteil", "SH", "01062", "Kreis Stormarn"),
+		]
+		gemeinden = [gemeinde("01062", "Reinfeld (Holstein), Stadt", 8000), gemeinde("01062", "Reinfeld", 90), gemeinde("01062", "Dorf", 30)]
+		_, _, localities, _ = geo_de.places(lines, [gv100ad("01062", "Stormarn", "44"), *gemeinden])
+		self.assertEqual([(r["name"], r["population"]) for r in localities], [("Ortsteil", 30), ("Reinfeld", 90), ("Reinfeld (Holstein)", 8000)])
+
 	def test_gemeinden_of_one_name_in_a_kreis_add_up(self) -> None:
 		lines = [geonames_de("01945", "Tettau", "BB", "12066", "Landkreis")]
 		_, _, localities, _ = geo_de.places(lines, [*KREISE, gemeinde("12066", "Tettau", 400), gemeinde("12066", "Tettau", 50)])
