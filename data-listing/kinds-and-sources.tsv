@@ -112,6 +112,7 @@ en_US.person.last	real	the Census Bureau's surnames of 2010; Wikidata's family n
 en_US.person.prefix	real	hand-written
 en_US.person.sex	real	the Census Bureau's population estimates by sex
 en_US.phone	valid	hand-written area codes; exchanges NANPA may assign
+en_US.phone-area	valid	hand-written area codes
 en_US.phone-exchange	valid	the codes NANPA may assign
 en_US.phone-fixed	valid	hand-written area codes; exchanges NANPA may assign
 en_US.phone-fixed.international	valid	hand-written area codes; exchanges NANPA may assign

@@ -12,6 +12,7 @@
 		"en_US.paragraph": {"paths":[""]},
 		"en_US.person": {"paths":["","first","last","prefix","sex"]},
 		"en_US.phone": {"paths":["","area","exchange","line"]},
+		"en_US.phone-area": {"paths":[""]},
 		"en_US.phone-exchange": {"paths":[""]},
 		"en_US.phone-fixed": {"paths":["","international","national"]},
 		"en_US.phone-mobile": {"paths":["","international","national"]},
