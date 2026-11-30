@@ -552,9 +552,10 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026, for the postal codes a commune's addresses are filed under, each weighted by its addresses
   there, for the commune's point, the mean of its addresses' points, for how often a house number
   has one to four digits, bare or with `bis`, and for the street names of a commune, each weighted
-  by its addresses with a house number, of which a commune keeps the most-addressed tenth, at least
-  ten. The arrondissements of Paris, Lyon and Marseille are summed into their city, and a commune
-  with no people, no address under a postal code or no street is dropped
+  by its addresses with a house number of 1 to 9999, of which a commune keeps the most-addressed
+  tenth, at least ten or all it has. The arrondissements of Paris, Lyon and Marseille are summed
+  into their city, and a commune with no people, no address under a postal code or no street is
+  dropped
 - Licence: both [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) and the Base Adresse
   Nationale's [dataset page](https://www.data.gouv.fr/datasets/base-adresse-nationale/) state

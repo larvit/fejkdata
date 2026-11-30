@@ -658,20 +658,23 @@ run printing the first `en_US.address` took 145 ms, `sv_SE.address` 95 ms and
 a country stays unnoticed beside a test run; it works against goal 12.2 until `todo.md`
 item 465 lands.
 
-## The default embed holds a tenth of each French commune's streets, at least ten
+## The default embed holds a tenth of each French commune's streets, at least ten where it has them
 
 2026-11-30, Lilleman auf Larv. Goals 2 and 3.2, under the default-embed decision of
-2026-10-11: the Base Adresse Nationale (BAN) of 30 November 2026 holds 2.18 million
-street names of 1 to 9999 house numbers across the communes, 59 MB as a TSV, where a
-tenth with at least ten per commune is 402,000 rows and 10.9 MB, as many as `geo.US`'s
-quarter. A commune ships its most-addressed names, so the streets a test author finds
-are the ones people live on. Each street weighs the addresses on it. `geo-fr.py`'s
-`--street-share` and `--min-streets` build another set. A commune with no street ships
-no place, as the project principle for address registers says; the rebuilt table holds
-the same 34,821 communes as before. On 2026-11-30 the CLI's first `fr_FR.address` took 180 to 240 ms where it took 50
-to 80 ms before, over goal 12.2's 100 ms, as `en_US.address` is: it works against 12.2
-until `todo.md` item 465 loads a table by block. The binary grew by 11 MB. Valid while
-the first reach of a country stays unnoticed beside a test run.
+2026-10-11. The Base Adresse Nationale (BAN) of 30 November 2026 holds 2.18 million
+street names across the communes, counting a name with a house number of 1 to 9999; as a
+TSV, `geo-fr.py --street-share 1` writes them in 59 MB. A tenth of each commune's names,
+at least ten, or all of them where a commune has fewer, is 402,000 rows and 10.9 MB,
+fewer than `geo.US`'s 475,000, which is a quarter of its streets. A commune ships the
+names with most addresses, so the streets a test author finds are the ones people live
+on, and each name weighs its addresses. `geo-fr.py`'s `--street-share` and
+`--min-streets` build another set. A commune with no street ships no place, as the
+project principle for address registers says; the rebuilt table holds the same 34,821
+communes as before. On 2026-11-30 the CLI's first `fr_FR.address` took 180 to 240 ms
+where it took 50 to 80 ms before, over goal 12.2's 100 ms, as the first `en_US.address`
+is when the default-embed decision was made. It works against 12.2 until `todo.md` item
+465 loads a table by block. The binary grew from 68 to 79 MB. Valid while the first
+reach of a country stays unnoticed beside a test run.
 
 ## A locale's `address` binds its country's record once and prints it whole
 
