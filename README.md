@@ -2437,6 +2437,7 @@ docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/phone
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/phone-dk.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/phone-lt.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/phone-no.py
+docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/phone-us.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/port.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/protocol.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/sex-population.py

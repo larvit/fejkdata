@@ -272,6 +272,7 @@ export type ShippedPath =
 	| "en_US.person.sex"
 	| "en_US.phone"
 	| "en_US.phone-area"
+	| "en_US.phone-area.area"
 	| "en_US.phone-exchange"
 	| "en_US.phone-fixed"
 	| "en_US.phone-fixed.international"

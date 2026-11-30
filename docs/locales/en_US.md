@@ -85,11 +85,15 @@ most of their people spell them.
 
 ## US phone numbers
 
-`en_US.phone` draws its area code from `en_US.phone-area`, a hand-written list of 21 codes.
-It draws its exchange from `en_US.phone-exchange`,
-which draws evenly from the codes the North American Numbering Plan Administration (NANPA)
-may assign: `200` to `999`, except `211`, `311` … `911`, `555`, `950`, `958`, `959` and
-`976`.
+`en_US.phone` draws its area code from `en_US.phone-area`, and its exchange from `en_US.phone-exchange`.
+
+`en_US.phone-area` holds the 378 geographic area codes of the US that the North American Numbering Plan
+Administration (NANPA) lists in service in its NPA database of 30 November 2026, and draws each as
+often as another. The territories count, since the database gives their country as the US. Non-geographic
+codes such as `800` and `500`, and the codes of Canada and the Caribbean, are not in it.
+
+`en_US.phone-exchange` draws evenly from the codes NANPA may assign: `200` to `999`, except `211`, `311` … `911`, `555`,
+`950`, `958`, `959` and `976`.
 
 `en_US.phone-mobile` and `en_US.phone-fixed` draw the same numbers, since a US number doesn't show its kind:
 mobile and fixed numbers share area codes and exchanges, so `en_US.phone-fixed` reads `en_US.phone-mobile`.
