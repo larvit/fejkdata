@@ -18,5 +18,8 @@ class DefaultOutputs(unittest.TestCase):
 	def test_phone_lt_writes_a_table_lt_LT_ships(self) -> None:
 		self.assert_shipped("phone-lt")
 
+	def test_phone_us_writes_the_table_en_US_ships(self) -> None:
+		self.assert_shipped("phone-us")
+
 	def test_phone_no_writes_tables_nb_NO_ships(self) -> None:
 		self.assert_shipped("phone-no")

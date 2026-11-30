@@ -145,6 +145,26 @@ func TestShippedUSPhoneAreaIsOneCategoryBothFormatsRead(t *testing.T) {
 	}
 }
 
+// NANPA's NPA database of 2026-11-30 lists 378 geographic area codes of the US in service.
+func TestShippedUSPhoneAreaIsEveryGeographicUSCodeNANPAHasInService(t *testing.T) {
+	f := shipped(t, fejkdata.WithSeed(11))
+	areas := map[string]bool{}
+	fejktest.EachDraw(30000, func() string { return fejktest.Fake(t, f, "en_US.phone-area") }, func(area string) { areas[area] = true })
+	if len(areas) != 378 {
+		t.Errorf("en_US.phone-area drew %d area codes, want the 378 NANPA has in service", len(areas))
+	}
+	for _, code := range []string{"202", "212", "310", "340", "670", "787", "808", "907"} {
+		if !areas[code] {
+			t.Errorf("area code %s is in service in the US, but en_US.phone-area never drew it", code)
+		}
+	}
+	for _, code := range []string{"416", "500", "800", "876", "888", "900"} {
+		if areas[code] {
+			t.Errorf("area code %s is not a geographic US code, but en_US.phone-area drew it", code)
+		}
+	}
+}
+
 func TestShippedUSPhoneMobileAndFixedDrawOneNationalPool(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(11))
 	national := regexp.MustCompile(`^\((\d{3})\) ([2-9]\d{2})-(\d{4})$`)
