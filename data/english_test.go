@@ -35,9 +35,8 @@ func TestShippedUSTaxIds(t *testing.T) {
 	})
 }
 
-// The Federal Reserve's routing number: nine digits whose first two are a district 01-12, a thrift's 21-32
-// (the district plus 20) or an electronic payment's 61-72 (the district plus 60), and whose weighted sum
-// 3, 7, 1, 3, 7, 1, 3, 7, 1 is a multiple of ten.
+// An ABA routing number: nine digits whose first two are 01-12, 21-32 or 61-72, and whose digits weighted
+// 3, 7, 1, 3, 7, 1, 3, 7, 1 add up to a multiple of ten.
 func TestShippedUSRoutingNumberIsAValidABANumber(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(13))
 	re := regexp.MustCompile(`^(?:0[1-9]|1[0-2]|2[1-9]|3[0-2]|6[1-9]|7[0-2])\d{7}$`)

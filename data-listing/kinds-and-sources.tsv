@@ -121,8 +121,8 @@ en_US.phone-mobile	valid	hand-written area codes; exchanges NANPA may assign
 en_US.phone-mobile.international	valid	hand-written area codes; exchanges NANPA may assign
 en_US.phone-mobile.national	valid	hand-written area codes; exchanges NANPA may assign
 en_US.price	invented	hand-written
-en_US.routing	valid	hand-written, in the prefixes the Federal Reserve assigns, with an ABA check digit
-en_US.routing.prefix	real	the Federal Reserve's district prefixes 01 to 12, with 20 added for a thrift and 60 for an electronic payment
+en_US.routing	valid	hand-written, in the prefixes of the American Bankers Association's routing number system, with its check digit
+en_US.routing.prefix	real	the prefixes of the American Bankers Association's routing number system: 01 to 12, 21 to 32 and 61 to 72
 en_US.sentence	invented	a fixed pattern filled with the locale's words
 en_US.sex	real	the Census Bureau's population estimates by sex
 en_US.ssn	valid	hand-written, in the ranges the SSA assigns
