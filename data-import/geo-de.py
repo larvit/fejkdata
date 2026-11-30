@@ -1,4 +1,4 @@
-"""Rebuild data/geo/DE/*.tsv from GeoNames' postal codes of Germany and a language model's recall of street names.
+"""Rebuild data/geo/DE/*.tsv from GeoNames' postal codes of Germany, Destatis' Kreis names and a language model's recall of street names.
 
     data-import/geo-de.py [--cache DIR] [--out DIR]
 
@@ -9,8 +9,9 @@
   how exactly it knows the point, as it is mostly a firm's or an office's own postal code, such as "Agentur für Arbeit
   Cottbus". GeoNames publishes no population, so a locality weighs the postal codes it holds, and a Kreis and a Land
   the sum of theirs: a count of postal codes, which favours small places over people.
-- A Kreis is named by Destatis' Gemeindeverzeichnis (GV100AD, dl-de/by-2-0), by its code: the name it gives, with the
-  kind its Textkennzeichen names where the name does not say it, "Landkreis Traunstein" and "Kreisfreie Stadt Salzgitter".
+- A Kreis takes its name from Destatis' Gemeindeverzeichnis (GV100AD, dl-de/by-2-0), matched by its code. What follows
+  a comma is dropped, and the kind its Textkennzeichen names goes before the name unless the name says it already:
+  "Landkreis Traunstein", "Kreisfreie Stadt Salzgitter", but "Heidekreis" and "Städteregion Aachen".
 - The streets are a language model's recall of street names common in Germany, as no open register is known to cover the
   country whole. geo.invented_streets checks them. A street belongs to no place, and each name weighs the same.
 """
@@ -41,7 +42,7 @@ LANDS = {
 TRANSLITERATION = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"})
 # The Kreis of each city state, whose places GeoNames names after the city and a district, "Hamburg Altona-Altstadt".
 CITY_STATES = {"02000": "Hamburg", "11000": "Berlin"}
-# Destatis' GV100AD, as of the end of 2025. Its Kreis lines give the name and kind of each Kreis by its code.
+# Destatis' GV100AD, as of the end of 2025.
 GV100AD = "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile&v=2"
 # The kind of a Kreis by its Textkennzeichen in GV100AD.
 KREIS_KINDS = {"41": "Kreisfreie Stadt", "42": "Stadtkreis", "43": "Kreis", "44": "Landkreis", "45": "Regionalverband"}
@@ -505,7 +506,6 @@ def entries(raw: Iterable[str]) -> list[Entry]:
 
 
 def gv100ad_lines(cache: Path) -> list[str]:
-	"""The lines of Destatis' GV100AD."""
 	z = zipfile.ZipFile(io.BytesIO(source.fetch(GV100AD, cache, "GV100AD.zip", magic=b"PK")))
 	member = next(n for n in z.namelist() if n.startswith("GV100AD_") and n.endswith(".txt"))
 	return z.read(member).decode("utf-8-sig").splitlines()
@@ -513,9 +513,9 @@ def gv100ad_lines(cache: Path) -> list[str]:
 
 def kreis_names(raw: Iterable[str]) -> dict[str, str]:
 	"""Each Kreis code's name from GV100AD's Kreis lines, which start with 40: the code is the 11th to 15th character, the
-	name the 23rd to 72nd and the Textkennzeichen the 123rd and 124th. The name carries the kind where it says it, such
-	as "Landkreis Rostock" or "Main-Kinzig-Kreis", and otherwise the kind goes before it: "Kreis Dithmarschen". A comma
-	after a name, "Flensburg, Stadt", is dropped, as the kind says what it says."""
+	name the 23rd to 72nd and the Textkennzeichen the 123rd and 124th. A name that says its kind, such as "Landkreis
+	Rostock", "Main-Kinzig-Kreis" or "Städteregion Aachen", stays as it is. Any other gets its kind put first: "Kreis
+	Dithmarschen". What follows a comma, as in "Flensburg, Stadt", is dropped."""
 	out: dict[str, str] = {}
 	for line in raw:
 		if not line.startswith("40"):
@@ -525,7 +525,7 @@ def kreis_names(raw: Iterable[str]) -> dict[str, str]:
 			sys.exit(f"Kreis {code} {name}: the Textkennzeichen is {kind!r}, none of {', '.join(sorted(KREIS_KINDS))}")
 		if code in out:
 			sys.exit(f"Kreis {code} is listed twice")
-		says_kind = "kreis" in name.lower() or name.startswith("Region")
+		says_kind = "kreis" in name.lower() or "region" in name.lower()
 		out[code] = name if says_kind else f"{KREIS_KINDS[kind]} {name}"
 	return out
 
@@ -565,7 +565,7 @@ def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], l
 	kreise = kreis_names(gv100ad)
 	unknown = sorted({e.kreis_code for e in rows} - kreise.keys())
 	if unknown:
-		sys.exit(f"GeoNames places a postal code in Kreis {', '.join(unknown)}, which GV100AD does not list")
+		sys.exit(f"GV100AD lists no Kreis {', '.join(unknown)}, where GeoNames places a postal code")
 	land_of = {e.kreis_code: e.land for e in rows}
 	localities, postal_codes = localities_of(rows)
 	in_kreis: collections.Counter[str] = collections.Counter()
