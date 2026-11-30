@@ -303,7 +303,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.phone.line` | valid | `6191` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.price` | invented | `$236.66` | hand-written |
 | `en_US.routing` | valid | `021916694` | hand-written, in the prefixes of the American Bankers Association's routing number system, with its check digit |
-| `en_US.routing.prefix` | real | `02` | the prefixes of the American Bankers Association's routing number system: 01 to 12, 21 to 32 and 61 to 72 |
+| `en_US.routing.prefix` | real | `02` | the prefixes 01 to 12, 21 to 32 and 61 to 72 of the American Bankers Association's routing number system, without its 00 and 80 |
 | `en_US.sentence` | invented | `Could a pliable menhir protract near volumetric …` | a fixed pattern filled with the locale's words |
 | `en_US.sentence.adj` | invented | `campanulate` | a fixed pattern filled with the locale's words |
 | `en_US.sentence.noun` | invented | `centrum` | a fixed pattern filled with the locale's words |

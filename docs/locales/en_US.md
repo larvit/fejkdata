@@ -52,7 +52,7 @@ The first two digits are one of 36 prefixes the [ABA routing number
 system](https://en.wikipedia.org/wiki/ABA_routing_transit_number) allows, each equally likely:
 
 - `01` to `12`, one for each Federal Reserve district.
-- `21` to `32`, the district's prefix plus 20. Thrifts were assigned these until 1985, and some still use them.
+- `21` to `32`, the district's prefix plus 20. Thrifts were assigned these only through 1985, and some still use them.
 - `61` to `72`, the district's prefix plus 60, for non-bank payment processors and clearinghouses.
 
 The other two allowed prefixes, `00` for the US government and `80` for traveler's checks, are never drawn.
