@@ -4095,6 +4095,8 @@ Touches:
 - `data-import/geo-no.py`: `tally`, `Tally`, `localities`, `main`
 - `data-import/geo-fi.py`: `tally`, `localities`, `main`
 - `data-import/geo-fr.py`: `Tally`, `tally`, `places`, `main`
+- `data/geo/FR/street.tsv`
+- `data/geo/FR/postal-code.tsv`
 - `data/geo/FR/address.json`
 - `data-import/geo.py`: `write_tables`, `write_by_code`, `write_counted`
 - `data/geo/NO/street.tsv`
