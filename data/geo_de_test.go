@@ -127,7 +127,7 @@ func TestGeoDEPopulationsAreThoseOfDestatisGemeindeverzeichnis(t *testing.T) {
 	t.Error("geo/DE/locality.tsv holds no Berlin")
 }
 
-func TestGeoDEKreisWeighsItsPeopleAndEveryLocalityAtLeastOne(t *testing.T) {
+func TestGeoDEEveryLocalityAndKreisWeighsAtLeastOnePerson(t *testing.T) {
 	t.Parallel()
 	for _, r := range fejktest.TSVRows(t, "geo/DE/locality.tsv") {
 		if n, err := strconv.Atoi(r["population"]); err != nil || n < 1 {
