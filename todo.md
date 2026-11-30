@@ -20,7 +20,6 @@
 | 794 | 0.10.0 |  | decision | **Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
-| 243 | 0.10.0 |  |  | **Add `en_US.ein`, drawing only the prefixes the IRS assigns.** | 2 | 1 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 3 | 3.8 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 616 | 0.10.0 |  |  | **Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -479,24 +478,6 @@ Touches:
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
 - `README.md`
-
-### 243. Add `en_US.ein`, drawing only the prefixes the IRS assigns.
-
-The IRS's prefix list is facts. [Source research](docs/research/research-sources-world.md).
-
-Touches:
-
-- `data/en_US/ein.json`
-- `data/en_US/ein-prefix.tsv`
-- `data/en_US/.fejkdata.json`
-- `data-listing/kinds-and-sources.tsv`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `testdata/shipped_shape.txt`
-- `docs/locales/en_US.md`: `## Social Security numbers and ITINs`
-- `data/english_test.go`: `TestShippedUSTaxIds`
-- `DATA-LICENSES.md`
 
 ### 205. Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.
 
