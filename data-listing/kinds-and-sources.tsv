@@ -230,12 +230,12 @@ fi_FI.word-adj	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-adv	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-noun	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-verb	real	Kotus' Nykysuomen sanalista 2024
-fr_FR.address	real, invented	real commune and postal code from INSEE and BAN; the street and house number are invented
+fr_FR.address	real, invented	real commune, postal code and street from INSEE and BAN; the house number is invented
 fr_FR.address.locality	real	INSEE's populations file and the Base Adresse Nationale
 fr_FR.address.municipality	real	INSEE's populations file and the Base Adresse Nationale
 fr_FR.address.postal-code	real	INSEE's populations file and the Base Adresse Nationale
 fr_FR.address.region	real	INSEE's populations file and the Base Adresse Nationale
-fr_FR.address.street	invented	a language model's recall of street names common in France
+fr_FR.address.street	real	the Base Adresse Nationale
 fr_FR.address.street-number	invented	invented house numbers
 fr_FR.color	real, valid	hand-written colour names, or a random hex code in two draws of three
 fr_FR.company	invented	legal-form weights and name shapes from INSEE's Sirene
@@ -341,12 +341,12 @@ geo.FI.postal-code	real	Posti's postcode and basic address files
 geo.FI.postal-code.population	real	Statistics Finland's Paavo table 12ey
 geo.FI.region	real	Statistics Finland's kunta classification and population
 geo.FI.street	real	Posti's postcode and basic address files
-geo.FR.address	real, invented	real commune and postal code from INSEE and BAN; the street and house number are invented
+geo.FR.address	real, invented	real commune, postal code and street from INSEE and BAN; the house number is invented
 geo.FR.address.locality	real	INSEE's populations file and the Base Adresse Nationale
 geo.FR.address.municipality	real	INSEE's populations file and the Base Adresse Nationale
 geo.FR.address.postal-code	real	INSEE's populations file and the Base Adresse Nationale
 geo.FR.address.region	real	INSEE's populations file and the Base Adresse Nationale
-geo.FR.address.street	invented	a language model's recall of street names common in France
+geo.FR.address.street	real	the Base Adresse Nationale
 geo.FR.address.street-number	invented	invented house numbers
 geo.FR.locality	real	INSEE's populations file and the Base Adresse Nationale
 geo.FR.locality.lat	real	the mean of its addresses' points in the Base Adresse Nationale
@@ -357,7 +357,7 @@ geo.FR.municipality.population	real	INSEE's populations file
 geo.FR.postal-code	real	INSEE's populations file and the Base Adresse Nationale
 geo.FR.region	real	INSEE's populations file and the Base Adresse Nationale
 geo.FR.region.population	real	INSEE's populations file
-geo.FR.street	invented	a language model's recall of street names common in France
+geo.FR.street	real	the Base Adresse Nationale
 geo.LT.address	real, invented	real locality, postal code and street from the Address Register; the house number is invented
 geo.LT.address.locality	real	the Centre of Registers' Address Register
 geo.LT.address.municipality	real	the Centre of Registers' Address Register
