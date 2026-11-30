@@ -611,12 +611,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `fr_FR.address` | real, invented | `92 Rue de la Mer ⏎ 61170 Saint-Julien-sur-Sarthe` | real commune and postal code from INSEE and BAN; the street and house number are invented |
+| `fr_FR.address` | real, invented | `92 Rue de Dax ⏎ 62790 Leforest` | real commune, postal code and street from INSEE and BAN; the house number is invented |
 | `fr_FR.address.locality` | real | `Bressuire` | INSEE's populations file and the Base Adresse Nationale |
 | `fr_FR.address.municipality` | real | `Deux-Sèvres` | INSEE's populations file and the Base Adresse Nationale |
 | `fr_FR.address.postal-code` | real | `79300` | INSEE's populations file and the Base Adresse Nationale |
 | `fr_FR.address.region` | real | `Nouvelle-Aquitaine` | INSEE's populations file and the Base Adresse Nationale |
-| `fr_FR.address.street` | invented | `Rue de la Résistance` | a language model's recall of street names common in France |
+| `fr_FR.address.street` | real | `Boulevard du Marechal Foch` | the Base Adresse Nationale |
 | `fr_FR.address.street-number` | invented | `7 bis` | invented house numbers |
 | `fr_FR.color` | real, valid | `Orange` | hand-written colour names, or a random hex code in two draws of three |
 | `fr_FR.company` | invented | `Easy World SAS` | legal-form weights and name shapes from INSEE's Sirene |
@@ -1054,16 +1054,16 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.FR</code>, 61 paths</summary>
+<summary><code>geo.FR</code>, 75 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `geo.FR.address` | real, invented | `236 Rue de la Gare ⏎ 24200 Vitrac` | real commune and postal code from INSEE and BAN; the street and house number are invented |
+| `geo.FR.address` | real, invented | `236 Rue du Château d'Eau ⏎ 80100 Abbeville` | real commune, postal code and street from INSEE and BAN; the house number is invented |
 | `geo.FR.address.locality` | real | `Bressuire` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.address.municipality` | real | `Deux-Sèvres` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.address.postal-code` | real | `79300` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.address.region` | real | `Nouvelle-Aquitaine` | INSEE's populations file and the Base Adresse Nationale |
-| `geo.FR.address.street` | invented | `Rue de la Résistance` | a language model's recall of street names common in France |
+| `geo.FR.address.street` | real | `Boulevard du Marechal Foch` | the Base Adresse Nationale |
 | `geo.FR.address.street-number` | invented | `7 bis` | invented house numbers |
 | `geo.FR.locality` | real | `Les Abymes` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.locality.code` | real | `97101` | INSEE's populations file and the Base Adresse Nationale |
@@ -1076,6 +1076,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.locality.postal-code.addresses` | real | `16385` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.locality.postal-code.code` | real | `97139` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.locality.postal-code.locality` | real | `97101` | INSEE's populations file and the Base Adresse Nationale |
+| `geo.FR.locality.street` | real | `Route de Blanchard` | the Base Adresse Nationale |
+| `geo.FR.locality.street.addresses` | real | `63` | the Base Adresse Nationale |
+| `geo.FR.locality.street.locality` | real | `97101` | the Base Adresse Nationale |
+| `geo.FR.locality.street.name` | real | `Route de Blanchard` | the Base Adresse Nationale |
 | `geo.FR.municipality` | real | `Guadeloupe` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.code` | real | `971` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.locality` | real | `Saint-Claude` | INSEE's populations file and the Base Adresse Nationale |
@@ -1089,6 +1093,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.municipality.locality.postal-code.addresses` | real | `4774` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.locality.postal-code.code` | real | `97120` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.locality.postal-code.locality` | real | `97124` | INSEE's populations file and the Base Adresse Nationale |
+| `geo.FR.municipality.locality.street` | real | `Chemin de Dugommier` | the Base Adresse Nationale |
+| `geo.FR.municipality.locality.street.addresses` | real | `69` | the Base Adresse Nationale |
+| `geo.FR.municipality.locality.street.locality` | real | `97124` | the Base Adresse Nationale |
+| `geo.FR.municipality.locality.street.name` | real | `Chemin de Dugommier` | the Base Adresse Nationale |
 | `geo.FR.municipality.name` | real | `Guadeloupe` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.population` | real | `384160` | INSEE's populations file |
 | `geo.FR.municipality.region` | real | `01` | INSEE's populations file and the Base Adresse Nationale |
@@ -1111,14 +1119,20 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.region.municipality.locality.postal-code.addresses` | real | `6960` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.region.municipality.locality.postal-code.code` | real | `83520` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.region.municipality.locality.postal-code.locality` | real | `83107` | INSEE's populations file and the Base Adresse Nationale |
+| `geo.FR.region.municipality.locality.street` | real | `route departementale 7` | the Base Adresse Nationale |
+| `geo.FR.region.municipality.locality.street.addresses` | real | `72` | the Base Adresse Nationale |
+| `geo.FR.region.municipality.locality.street.locality` | real | `83107` | the Base Adresse Nationale |
+| `geo.FR.region.municipality.locality.street.name` | real | `route departementale 7` | the Base Adresse Nationale |
 | `geo.FR.region.municipality.name` | real | `Var` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.region.municipality.population` | real | `1119299` | INSEE's populations file |
 | `geo.FR.region.municipality.region` | real | `93` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.region.name` | real | `Provence-Alpes-Côte d'Azur` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.region.population` | real | `5218428` | INSEE's populations file |
 | `geo.FR.region.timezone` | real | `Europe/Paris` | INSEE's populations file and the Base Adresse Nationale |
-| `geo.FR.street` | invented | `Allée des Érables` | a language model's recall of street names common in France |
-| `geo.FR.street.name` | invented | `Allée des Érables` | a language model's recall of street names common in France |
+| `geo.FR.street` | real | `Rue de Rouen` | the Base Adresse Nationale |
+| `geo.FR.street.addresses` | real | `92` | the Base Adresse Nationale |
+| `geo.FR.street.locality` | real | `95500` | the Base Adresse Nationale |
+| `geo.FR.street.name` | real | `Rue de Rouen` | the Base Adresse Nationale |
 
 </details>
 
