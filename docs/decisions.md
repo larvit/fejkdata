@@ -2408,6 +2408,14 @@ In both, a municipality weighs its own count and a region the sum of its municip
 
 Valid while each office publishes its table under an open licence. Revisit `geo.LT` once the Lithuanian agency publishes M3010320 under one.
 
+## `geo.DE` weighs a place by its Gemeinde's people, and a place no Gemeinde is named after shares what its Kreis has left by its postal codes
+
+2026-11-30, in the chunk that moved `geo.DE` from postal-code counts to people. Serves goal 3.2. Follows "`geo.EE`, `geo.LT` and `geo.LV` weigh a place by its people", with postal codes where those modules use addresses.
+
+Destatis' Gemeindeverzeichnis counts the people of each Gemeinde on 31 December 2025, under dl-de/by-2-0. GeoNames' places are names within a Kreis, and the file counts no place, so a place takes the people of the Gemeinde named after it, as `geo.populations` shares them. A Gemeinde's name is what comes before its first comma, slash or bracket, and a place bearing the bracket matches that spelling first. A place no Gemeinde is named after, such as an Ortsteil, shares what its Kreis has left by its postal codes, since GeoNames has no addresses. A Kreis weighs the sum of its Gemeinden and a Land the sum of its Kreise, so a Kreis whose places all carry a Gemeinde's name leaves its remaining people out of the localities, 0.4% of all.
+
+Valid while Destatis publishes the file under an open licence and GeoNames counts no population.
+
 ## `geo.EE` takes its EHAK codes from settlement units whose licence was not found
 
 2026-11-20, Lilleman auf Larv. Serves goal 3.2. An exception to "The project takes open licences".

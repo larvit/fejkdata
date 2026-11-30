@@ -132,10 +132,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `de_DE.address` | real, invented | `Viktoriastraße 91 ⏎ 74360 Ilsfeld` | real place and postal code from GeoNames; the street and house number are invented |
-| `de_DE.address.locality` | real | `Großaitingen` | GeoNames' Postleitzahlen of Germany |
+| `de_DE.address` | real, invented | `Viktoriastraße 91 ⏎ 74172 Neckarsulm` | real place and postal code from GeoNames; the street and house number are invented |
+| `de_DE.address.locality` | real | `Königsbrunn` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.municipality` | real | `Landkreis Augsburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `de_DE.address.postal-code` | real | `86845` | GeoNames' Postleitzahlen of Germany |
+| `de_DE.address.postal-code` | real | `86343` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.region` | real | `Bayern` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.street` | invented | `Nelkenweg` | a language model's recall of street names common in Germany |
 | `de_DE.address.street-number` | invented | `68d` | invented house numbers |
@@ -143,20 +143,20 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_DE.company` | invented | `Primawald AG` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company-coined` | invented | `Rheinwald` | a language model's recall |
 | `de_DE.company-word` | invented | `Bau` | a language model's recall |
-| `de_DE.company.ag` | invented | `Selsingen Design AG` | legal-form weights from Destatis; name shapes from a language model's recall |
+| `de_DE.company.ag` | invented | `Tarmstedt Design AG` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.ag.name` | invented | `Vitastein` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.einzel` | invented | `Elitestein Maschinenbau` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.einzel.name` | invented | `Leonie Schreiber` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.gmbh` | invented | `Leo Mauer GmbH` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.gmbh.name` | invented | `Vitastein` | legal-form weights from Destatis; name shapes from a language model's recall |
-| `de_DE.company.kg` | invented | `Selsingen Design KG` | legal-form weights from Destatis; name shapes from a language model's recall |
+| `de_DE.company.kg` | invented | `Tarmstedt Design KG` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.kg.name` | invented | `Ludwig & Schreiber` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.legal` | invented | `AG` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.ohg` | invented | `Lehmann Reisen OHG` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.ohg.name` | invented | `Ludwig & Schreiber` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.registered` | invented | `Primawald AG` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.registered.legal` | invented | `AG` | legal-form weights from Destatis; name shapes from a language model's recall |
-| `de_DE.company.ug` | invented | `Selsingen Design UG (haftungsbeschränkt)` | legal-form weights from Destatis; name shapes from a language model's recall |
+| `de_DE.company.ug` | invented | `Tarmstedt Design UG (haftungsbeschränkt)` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.company.ug.name` | invented | `Vitastein` | legal-form weights from Destatis; name shapes from a language model's recall |
 | `de_DE.date` | invented | `05.11.1971` | hand-written |
 | `de_DE.email` | invented | `turbopanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
@@ -739,60 +739,60 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | Path | Kind | Example | Source |
 |---|---|---|---|
 | `geo.DE.address` | real, invented | `Auf der Platte 69 ⏎ 28325 Bremen` | real place and postal code from GeoNames; the street and house number are invented |
-| `geo.DE.address.locality` | real | `Großaitingen` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.address.locality` | real | `Königsbrunn` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.municipality` | real | `Landkreis Augsburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `geo.DE.address.postal-code` | real | `86845` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.address.postal-code` | real | `86343` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.region` | real | `Bayern` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.street` | invented | `Nelkenweg` | a language model's recall of street names common in Germany |
 | `geo.DE.address.street-number` | invented | `68d` | invented house numbers |
-| `geo.DE.locality` | real | `Staßfurt` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.locality.code` | real | `15089-stassfurt` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.locality.lat` | real | `51.8519` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.locality.lon` | real | `11.5851` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.locality.municipality` | real | `15089` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.locality.name` | real | `Staßfurt` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.locality.population` | real | `22900` | Destatis' Gemeindeverzeichnis; a place no Gemeinde is named after shares what its Kreis's places leave |
+| `geo.DE.locality` | real | `Staßfurt` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.locality.code` | real | `15089-stassfurt` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.locality.lat` | real | `51.8519` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.locality.lon` | real | `11.5851` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.locality.municipality` | real | `15089` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.locality.name` | real | `Staßfurt` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.locality.population` | real | `22900` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left |
 | `geo.DE.locality.postal-code` | real | `39418` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.postal-code.code` | real | `39418` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.postal-code.locality` | real | `15089-stassfurt` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.municipality` | real | `Salzlandkreis` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.code` | real | `15089` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality` | real | `Schönebeck (Elbe)` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality.code` | real | `15089-schoenebeck-elbe` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality.lat` | real | `52.0183` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality.lon` | real | `11.7240` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality.municipality` | real | `15089` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality.name` | real | `Schönebeck (Elbe)` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.locality.population` | real | `30250` | Destatis' Gemeindeverzeichnis; a place no Gemeinde is named after shares what its Kreis's places leave |
+| `geo.DE.municipality` | real | `Salzlandkreis` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.code` | real | `15089` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality` | real | `Schönebeck (Elbe)` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality.code` | real | `15089-schoenebeck-elbe` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality.lat` | real | `52.0183` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality.lon` | real | `11.7240` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality.municipality` | real | `15089` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality.name` | real | `Schönebeck (Elbe)` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.municipality.locality.population` | real | `30250` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left |
 | `geo.DE.municipality.locality.postal-code` | real | `39217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.code` | real | `39217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.locality` | real | `15089-schoenebeck-elbe` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.name` | real | `Salzlandkreis` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `geo.DE.municipality.population` | real | `178773` | Destatis' Gemeindeverzeichnis |
-| `geo.DE.municipality.region` | real | `ST` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
+| `geo.DE.municipality.population` | real | `178773` | Destatis' Gemeindeverzeichnis, summed over its Gemeinden |
+| `geo.DE.municipality.region` | real | `ST` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.postal-code` | real | `04603` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.postal-code.code` | real | `04603` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.postal-code.locality` | real | `16077-windischleuba` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.region` | real | `Sachsen-Anhalt` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.code` | real | `ST` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality` | real | `Saalekreis` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.code` | real | `15088` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality` | real | `Merseburg` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality.code` | real | `15088-merseburg` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality.lat` | real | `51.3548` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality.lon` | real | `11.9892` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality.municipality` | real | `15088` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality.name` | real | `Merseburg` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.locality.population` | real | `34491` | Destatis' Gemeindeverzeichnis; a place no Gemeinde is named after shares what its Kreis's places leave |
+| `geo.DE.region` | real | `Sachsen-Anhalt` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.code` | real | `ST` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality` | real | `Saalekreis` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.code` | real | `15088` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality` | real | `Merseburg` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality.code` | real | `15088-merseburg` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality.lat` | real | `51.3548` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality.lon` | real | `11.9892` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality.municipality` | real | `15088` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality.name` | real | `Merseburg` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.municipality.locality.population` | real | `34491` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left |
 | `geo.DE.region.municipality.locality.postal-code` | real | `06217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.postal-code.code` | real | `06217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.postal-code.locality` | real | `15088-merseburg` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.name` | real | `Saalekreis` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `geo.DE.region.municipality.population` | real | `181327` | Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.municipality.region` | real | `ST` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.name` | real | `Sachsen-Anhalt` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.population` | real | `2120252` | Destatis' Gemeindeverzeichnis |
-| `geo.DE.region.timezone` | real | `Europe/Berlin` | GeoNames' Postleitzahlen of Germany and Destatis' Gemeindeverzeichnis |
+| `geo.DE.region.municipality.population` | real | `181327` | Destatis' Gemeindeverzeichnis, summed over its Gemeinden |
+| `geo.DE.region.municipality.region` | real | `ST` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.name` | real | `Sachsen-Anhalt` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.region.population` | real | `2120252` | Destatis' Gemeindeverzeichnis, summed over its Gemeinden |
+| `geo.DE.region.timezone` | real | `Europe/Berlin` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.street` | invented | `Am Bach` | a language model's recall of street names common in Germany |
 | `geo.DE.street.name` | invented | `Am Bach` | a language model's recall of street names common in Germany |
 
