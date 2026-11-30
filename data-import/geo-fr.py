@@ -9,9 +9,10 @@
   address.json weighs each length of house number, bare or followed by bis, by BAN's addresses. An address with another
   suffix, such as ter or a, counts for no length.
 - A street is a street name of a commune in BAN, weighted by the addresses on it that have a house number of 1 to 9999.
-  A name that is empty or badly written is left out. A commune ships its most-addressed street names, STREET_SHARE of
-  them rounded up and at least --min-streets, so a commune with no street ships no place. An address under an
-  arrondissement counts for its city, so a city holds its arrondissements' streets together.
+  A name that geo.cleanly_written refuses, such as an empty one, is left out. A commune ships its most-addressed street
+  names, STREET_SHARE of them rounded up and at least --min-streets, or all it has where that is fewer. A commune with
+  no street ships no place. An address under an arrondissement counts for its city, so a city holds its arrondissements'
+  streets together.
 - INSEE's file of legal populations names each commune, with its département and région, and gives its municipal
   population. A département is a municipality and a région a region, and each weighs the people of its communes
   here. A commune without people, such as the villages destroyed at Verdun, ships no place. Neither does a commune the
@@ -135,8 +136,8 @@ def places(t: Tally, communes: Mapping[str, geo.Row], departments: Mapping[str, 
 
 
 def address_json(numbers: Mapping[tuple[int, bool], int]) -> str:
-	"""France's address, a street of its commune and the number weighted by numbers, which counts house numbers by
-	number_key."""
+	"""France's address: a street and a postal code of one commune, and a house number whose length is weighted by
+	numbers, which counts house numbers by number_key."""
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{" bis" if bis else ""}", "weight": {numbers[(i, bis)]} }}'
 		for bis in (False, True) for i, (low, top) in enumerate(geo.NUMBER_RANGES) if numbers[(i, bis)]
@@ -173,7 +174,7 @@ def main() -> None:
 	departments = {r["DEP"]: r["Département"] for r in insee(cache, "departements")}
 	region_names = {r["REG"]: r["Région"] for r in insee(cache, "regions")}
 	regions, municipalities, localities, postal_codes, streets = places(t, populated, departments, region_names, geo.top_streets(t.streets, a.street_share, a.min_streets, "addresses"))
-	print(f"{len(populated) - len(localities)} communes of INSEE's file have no people or no address in BAN, dropped", file=sys.stderr)
+	print(f"{len(populated) - len(localities)} communes of INSEE's file have no people, no address or no street in BAN, dropped", file=sys.stderr)
 	tsv.write(out / "region.tsv", geo.COLUMNS["region"], regions)
 	tsv.write(out / "municipality.tsv", geo.COLUMNS["municipality"], municipalities)
 	tsv.write(out / "locality.tsv", ["code", *geo.COLUMNS["locality"]], localities)
