@@ -90,8 +90,7 @@ most of their people spell them.
 `en_US.phone-area` holds the 378 geographic area codes of the US that the North American Numbering Plan
 Administration (NANPA) lists as in service in its area code database of 30 November 2026, and draws each as
 often as another. Puerto Rico, Guam and the other US territories are in it, since NANPA gives their country as
-the US. Left out are non-geographic codes such as `800` and `500`, and the codes of Canada and of the Caribbean
-countries.
+the US. Left out are non-geographic codes such as `800` and `500`, and every code outside the US, such as Canada's `416`, Jamaica's `876` and Bermuda's `441`.
 
 `en_US.phone-exchange` draws evenly from the codes NANPA may assign: `200` to `999`, except `211`, `311` … `911`, `555`,
 `950`, `958`, `959` and `976`.
