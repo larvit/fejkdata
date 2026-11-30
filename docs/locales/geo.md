@@ -78,9 +78,13 @@ Nationale's addresses that have as many. About one in twenty-five ends in ` bis`
 name within a Kreis. A locality's `code` is its Kreis's `code` and its name in ASCII, with umlauts and ß written out, as
 `12066-tettau`, so a refresh of GeoNames' file leaves it where it was. Two villages of one name in a Kreis are one locality, at the mean of their points. A Kreis takes its name from Destatis' [Gemeindeverzeichnis](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/_inhalt.html) of the end of 2025, matched by its code. What follows a comma is dropped, and the kind of Kreis goes before the name unless the name says it already: `Landkreis Traunstein`, `Kreis Dithmarschen`, `Stadtkreis Stuttgart` and `Kreisfreie Stadt Salzgitter`, but `Heidekreis`, `Rhein-Kreis Neuss`, `Region Hannover` and `Städteregion Aachen`. A program showing a Kreis's name credits "© Statistisches Bundesamt (Destatis), 2026", names the licence [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) (`dl-de/by-2-0`), links it, and says that the kind is added and what follows a comma is dropped. All of Hamburg and of Berlin is one place each, as a letter addresses it. GeoNames gives each place an
 accuracy, its measure of how exactly it knows the point. A row without one is mostly a firm's or an office's own
-Postleitzahl and ships no place. Jungholz, which is Austrian, ships none either. GeoNames publishes no population, so a
-locality weighs the postal codes it holds, and a Kreis and a Land the sum of theirs. That counts postal codes, not people:
-small places and the Länder with many of them are drawn more often than their people warrant.
+Postleitzahl and ships no place. Jungholz, which is Austrian, ships none either. GeoNames publishes no population, so the
+people come from the Gemeindeverzeichnis, which counts them on 31 December 2025 by the 2022 census. A Kreis weighs the people of its Gemeinden and a Land the sum of its Kreise's. A
+locality weighs the people of the Gemeinde of its name in its Kreis, with what follows a comma dropped, as in `Trostberg,
+Stadt`, and Gemeinden of one name added: 92% of Germany's people sit in a Gemeinde whose name a place carries. A place with
+no Gemeinde of its name, such as an Ortsteil, shares by its postal codes the people its Kreis has left once the named
+places are taken away, and a place weighs at least one. A Kreis whose places all carry a Gemeinde's name still weighs every
+Gemeinde's people, so the localities add up to 0.2% fewer people than the Kreise.
 
 The streets are invented. The Länder each publish their own address data, and no open register is known to cover all
 sixteen. So `geo.DE.street` holds street names that a language model recalls as common in Germany. Each is drawn as often as

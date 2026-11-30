@@ -1,4 +1,4 @@
-"""Rebuild data/geo/DE/*.tsv from GeoNames' postal codes of Germany, Destatis' Kreis names and a language model's recall of street names.
+"""Rebuild data/geo/DE/*.tsv from GeoNames' postal codes of Germany, Destatis' Gemeinden and a language model's recall of street names.
 
     data-import/geo-de.py [--cache DIR] [--out DIR]
 
@@ -7,11 +7,14 @@
   code and the place name in ASCII. All of Hamburg and of Berlin is one place each, as a letter addresses it. A row
   that names no Land, 87491 Jungholz, which is Austrian, is dropped. So is a row with no accuracy, GeoNames' measure of
   how exactly it knows the point, as it is mostly a firm's or an office's own postal code, such as "Agentur für Arbeit
-  Cottbus". GeoNames publishes no population, so a locality weighs the postal codes it holds, and a Kreis and a Land
-  the sum of theirs: a count of postal codes, which favours small places over people.
+  Cottbus". GeoNames publishes no population.
 - A Kreis takes its name from Destatis' Gemeindeverzeichnis (GV100AD, dl-de/by-2-0), matched by its code. What follows
   a comma is dropped, and the kind its Textkennzeichen names goes before the name unless the name says it already:
   "Landkreis Traunstein", "Kreisfreie Stadt Salzgitter", but "Heidekreis" and "Städteregion Aachen".
+- A Kreis weighs the people of its Gemeinden in GV100AD, on 31 December 2025, and a Land the sum of its Kreise's. A locality weighs the
+  people of the Gemeinde of its name in its Kreis, with what follows a comma dropped, and Gemeinden of one name added. A
+  place no Gemeinde is named after shares, by its postal codes, the people its Kreis has left once the places that a
+  Gemeinde names are taken away. A place weighs at least one.
 - The streets are a language model's recall of street names common in Germany, as no open register is known to cover the
   country whole. geo.invented_streets checks them. A street belongs to no place, and each name weighs the same.
 """
@@ -537,10 +540,26 @@ def slug(place: str) -> str:
 	return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
+def gemeinden(raw: Iterable[str]) -> tuple[dict[str, int], dict[str, int]]:
+	"""The people of each Gemeinde name and of each Kreis from GV100AD's Gemeinde lines, which start with 60: the Kreis's
+	code is the 11th to 15th character, the name the 23rd to 72nd and the population the 140th to 150th. The first maps
+	a locality's code, as localities_of makes it from the Kreis and the name without what follows a comma, to its people,
+	where Gemeinden of one name in a Kreis add up. The second maps a Kreis's code to the sum of its Gemeinden's people."""
+	by_name: collections.Counter[str] = collections.Counter()
+	by_kreis: collections.Counter[str] = collections.Counter()
+	for line in raw:
+		if not line.startswith("60"):
+			continue
+		kreis, name, people = line[10:15], line[22:72].strip().partition(", ")[0], int(line[139:150])
+		by_name[f"{kreis}-{slug(name)}"] += people
+		by_kreis[kreis] += people
+	return dict(by_name), dict(by_kreis)
+
+
 def localities_of(rows: Iterable[Entry]) -> tuple[list[geo.Row], list[geo.Row]]:
-	"""The locality and postal-code rows: a locality is a place name within a Kreis, at the mean of its rows' points,
-	and holds every postal code any of those rows gives it, so two villages of one name in a Kreis are one place.
-	A code that two places in a Kreis share exits."""
+	"""The locality and postal-code rows, a locality with no weight yet: a locality is a place name within a Kreis, at the
+	mean of its rows' points, and holds every postal code any of those rows gives it, so two villages of one name in a
+	Kreis are one place. A code that two places in a Kreis share exits."""
 	held: dict[tuple[str, str], list[Entry]] = collections.defaultdict(list)
 	for e in rows:
 		held[(e.kreis_code, e.place)].append(e)
@@ -553,28 +572,34 @@ def localities_of(rows: Iterable[Entry]) -> tuple[list[geo.Row], list[geo.Row]]:
 			sys.exit(f"{code}: both {named[code]!r} and {place!r}")
 		codes = {e.postal_code for e in held[(kreis, place)]}
 		lat, lon = statistics.fmean(e.lat for e in held[(kreis, place)]), statistics.fmean(e.lon for e in held[(kreis, place)])
-		localities.append({"code": code, "name": place, "municipality": kreis, "postal-codes": len(codes), "lat": f"{lat:.4f}", "lon": f"{lon:.4f}"})
+		localities.append({"code": code, "name": place, "municipality": kreis, "lat": f"{lat:.4f}", "lon": f"{lon:.4f}"})
 		postal_codes += [{"code": c, "locality": code} for c in codes]
 	return localities, sorted(postal_codes, key=lambda r: (r["code"], r["locality"]))
 
 
 def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
-	"""The region, municipality, locality and postal-code rows of GeoNames' lines and Destatis' Kreise, each sorted by key.
-	The script exits on a Kreis that GeoNames places and Destatis does not list."""
+	"""The region, municipality, locality and postal-code rows of GeoNames' lines and Destatis' Kreise and Gemeinden, each
+	sorted by key. The script exits on a Kreis that GeoNames places and Destatis does not list, or lists with no Gemeinde."""
 	rows = entries(raw)
 	kreise = kreis_names(gv100ad)
 	unknown = sorted({e.kreis_code for e in rows} - kreise.keys())
 	if unknown:
 		sys.exit(f"GV100AD lists no Kreis {', '.join(unknown)}, where GeoNames places a postal code")
 	land_of = {e.kreis_code: e.land for e in rows}
+	in_gemeinde, in_kreis = gemeinden(gv100ad)
+	empty = sorted(land_of.keys() - in_kreis.keys())
+	if empty:
+		sys.exit(f"Kreis {', '.join(empty)}: GV100AD lists no Gemeinde, where GeoNames places a postal code")
 	localities, postal_codes = localities_of(rows)
-	in_kreis: collections.Counter[str] = collections.Counter()
-	in_land: collections.Counter[str] = collections.Counter()
+	kreis_of = {r["code"]: r["municipality"] for r in localities}
+	people = geo.populations(collections.Counter(r["locality"] for r in postal_codes), kreis_of, {c: n for c, n in in_gemeinde.items() if c in kreis_of}, in_kreis)
 	for row in localities:
-		in_kreis[row["municipality"]] += row["postal-codes"]
-		in_land[land_of[row["municipality"]]] += row["postal-codes"]
-	municipalities = [{"code": k, "name": kreise[k], "region": land_of[k], "postal-codes": in_kreis[k]} for k in sorted(land_of)]
-	regions = [{"code": c, "name": LANDS[c], "postal-codes": in_land[c], "timezone": TIMEZONE} for c in sorted(in_land)]
+		row["population"] = people[row["code"]]
+	in_land: collections.Counter[str] = collections.Counter()
+	for k in land_of:
+		in_land[land_of[k]] += in_kreis[k]
+	municipalities = [{"code": k, "name": kreise[k], "region": land_of[k], "population": in_kreis[k]} for k in sorted(land_of)]
+	regions = [{"code": c, "name": LANDS[c], "population": in_land[c], "timezone": TIMEZONE} for c in sorted(in_land)]
 	return regions, municipalities, localities, postal_codes
 
 
@@ -585,9 +610,9 @@ def main() -> None:
 	a = p.parse_args()
 	cache, out = geo.directories(a)
 	regions, municipalities, localities, postal_codes = places(lines(cache), gv100ad_lines(cache))
-	tsv.write(out / "region.tsv", ["code", "name", "postal-codes", "timezone"], regions)
-	tsv.write(out / "municipality.tsv", ["code", "name", "region", "postal-codes"], municipalities)
-	tsv.write(out / "locality.tsv", ["code", "name", "municipality", "postal-codes", "lat", "lon"], localities)
+	tsv.write(out / "region.tsv", ["code", "name", "population", "timezone"], regions)
+	tsv.write(out / "municipality.tsv", ["code", "name", "region", "population"], municipalities)
+	tsv.write(out / "locality.tsv", ["code", "name", "municipality", "population", "lat", "lon"], localities)
 	tsv.write(out / "postal-code.tsv", ["code", "locality"], postal_codes)
 	tsv.write(out / "street.tsv", ["name"], geo.invented_streets(STREETS_RECALLED))
 
