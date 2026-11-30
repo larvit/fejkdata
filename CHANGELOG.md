@@ -15,7 +15,7 @@ with its replacement, and each removed path, column or flag.
 ### Added
 
 - `en_US.phone-area` draws the 21 area codes that `en_US.phone` prints.
-- `en_US.routing` draws an ABA routing number: one of 36 Federal Reserve prefixes, six digits and a check digit that `{aba()}` writes.
+- `en_US.routing` draws an ABA routing number: a prefix from 01 to 12, 21 to 32 or 61 to 72, six digits, and the check digit that `{aba()}` writes.
 
 ## 0.9.0 - 2026-11-29
 
