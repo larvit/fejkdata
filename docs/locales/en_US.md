@@ -35,20 +35,19 @@ every number is equally likely.
   ITIN](https://www.irs.gov/irm/part3/irm_03-021-263r). About 44 million numbers are possible,
   so a fixture of a few thousand rows starts to repeat one.
 
+`en_US.ein`, an employer identification number, prints `NN-NNNNNNN` and has one column, `prefix`. It is valid, not
+synthetic: the prefix is one of the 83 the IRS [lists as valid EIN
+prefixes](https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes),
+each equally likely, and seven digits follow, as an EIN has no check digit. Nothing marks a drawn number unissued, so
+it may be a business's. 830 million numbers are possible, so a fixture of some tens of thousands of rows starts to
+repeat one.
+
 A `UNIQUE` column needs a category of your own whose id ends in `.{seq()}`, as
 [Records](../../README.md#records) shows.
 
-`en_US.ein`, an employer identification number, prints `prefix-serial`, such as `54-0123456`, and has one column,
-`prefix`. It is valid, not synthetic, and may be a business's. The prefix is one of the 83 the IRS [lists as valid
-EIN prefixes](https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes),
-each equally likely, since the IRS publishes no count of them. Each shows the campus that assigned the number, or that
-it was assigned online. Seven digits follow, and an EIN has no check digit. About 830 million numbers are possible,
-so a fixture of some tens of thousands of rows starts to repeat one. A checker that looks each number up with the IRS
-refuses most of these: pin a number for such a checker.
-
 A checker older than the SSA's 2011 randomization, which refused areas the SSA had not yet
-assigned, or one accepting fewer ITIN groups than the IRS lists, refuses some of these numbers:
-pin a number for such a checker.
+assigned, or one accepting fewer ITIN groups than the IRS lists, refuses some of these numbers, and one that looks an EIN up
+with the IRS refuses most of them: pin a number for such a checker.
 
 ## ABA routing numbers
 
