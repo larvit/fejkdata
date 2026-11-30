@@ -11,6 +11,10 @@ with its replacement, and each removed path, column or flag.
 
 - A template fails to load unless the load can prove each id call's operand usable. `{fnr(x)}`, `{cpr(x)}` and `{hetu(x)}` need `x` to always print one digit. `{isikukood(x,d)}` and `{asmenskodas(x,d)}` need `x` to always print 1 or 2. Those two and `{personaskods(d)}` need `d` to be a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`. Such a template used to load and print no id where a render broke the rule. Some that always printed a valid id now fail too, as the load can't prove `{digits(1)}` a digit: write a digit as `{int(0,9)}`, and a date call with the layout `'20060102'`. A `born` day outside 1800 to 2099 still prints no id.
 
+### Added
+
+- `en_US.phone-area` holds the 21 area codes `en_US.phone` draws from, so both of its formats read one list.
+
 ## 0.9.0 - 2026-11-29
 
 ### Breaking
