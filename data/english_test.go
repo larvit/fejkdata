@@ -67,6 +67,29 @@ func TestShippedUSPhone(t *testing.T) {
 	})
 }
 
+func TestShippedUSPhoneAreaIsOneCategoryBothFormatsRead(t *testing.T) {
+	f := shipped(t, fejkdata.WithSeed(11))
+	want := map[string]bool{}
+	for _, code := range strings.Fields("202 212 213 305 312 404 415 469 503 512 602 617 646 702 718 720 737 773 786 808 917") {
+		want[code] = true
+	}
+	drawn := map[string]bool{}
+	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.phone-area") }, func(area string) { drawn[area] = true })
+	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.phone.area") }, func(area string) {
+		if !want[area] {
+			t.Fatalf("en_US.phone.area drew %s, which is not in the 21 area codes", area)
+		}
+	})
+	if len(drawn) != len(want) {
+		t.Fatalf("en_US.phone-area drew %d area codes, want %d", len(drawn), len(want))
+	}
+	for code := range drawn {
+		if !want[code] {
+			t.Fatalf("en_US.phone-area drew %s, which is not in the 21 area codes", code)
+		}
+	}
+}
+
 func TestShippedUSPhoneMobileAndFixedDrawOneNationalPool(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(11))
 	national := regexp.MustCompile(`^\((\d{3})\) ([2-9]\d{2})-(\d{4})$`)
