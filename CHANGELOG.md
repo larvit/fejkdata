@@ -17,7 +17,7 @@ with its replacement, and each removed path, column or flag.
 ### Added
 
 - `en_US.ein` draws an employer identification number: one of the 83 prefixes the IRS assigns, a hyphen and seven digits.
-- `en_US.phone-area` draws one of the 378 geographic area codes of the US that NANPA lists in service, territories included, each as often as another. `en_US.phone`, `en_US.phone-mobile` and `en_US.phone-fixed` print it, so their numbers draw from 378 area codes, where they drew from 21.
+- `en_US.phone-area` draws one of the 378 geographic area codes of the US that NANPA lists in service, territories included, each as often as another. `en_US.phone`, `en_US.phone-mobile` and `en_US.phone-fixed` read it, so their numbers start with one of 378 area codes, where they started with one of 21.
 - `en_US.routing` draws an ABA routing number: a prefix from 01 to 12, 21 to 32 or 61 to 72, six digits, and the check digit that `{aba()}` writes.
 
 ## 0.9.0 - 2026-11-29
