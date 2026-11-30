@@ -3570,3 +3570,20 @@ Read most (opens and searches):
 - `AGENTS.md` 1
 - `compose.yaml` 1
 - `data-import/geo-dk.py` 1
+
+## Reading cost, chunk a3feeb8373fd, finished 2026-11-30T09:52:53Z
+
+77364 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `DATA-LICENSES.md` 6
+- `docs/locales/en_US.md` 3
+- `data/en_US/routing-prefix.tsv` 2
+- `data/english_test.go` 2
+- `docs/research/research-sources-world.md` 2
+- `README.md` 1
+- `data-listing/kinds-and-sources.tsv` 1
+- `data/en_US/.fejkdata.json` 1
+- `data/en_US/fs.go` 1
+- `data/en_US/itin.json` 1
