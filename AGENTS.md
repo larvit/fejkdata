@@ -32,6 +32,7 @@
 - A locale's `word` holds an open dictionary's words, one table per part of speech, under `noun`, `verb`, `adj` and `adv`, and draws each word evenly. It drops no word for being rude. Goal 3.2. Applied by `da_DK.word`, `de_DE.word`, `en_US.word`, `et_EE.word`, `fi_FI.word`, `fr_FR.word`, `lt_LT.word`, `lv_LV.word`, `nb_NO.word`, `nn_NO.word` and `sv_SE.word`. Until item 497 ships, each of their imports but `et_EE.word`'s, `fr_FR.word`'s, `lt_LT.word`'s and `lv_LV.word`'s still drops rude words.
 - A geo module weighs each locality by a language model's guess of its population where no open source publishes one under a licence the project takes, not even a larger area's to share out among its localities. `docs/locales/geo.md` and `DATA-LICENSES.md` call the guess an estimate. Goal 3.2. Applied by `geo.EE`, for the four localities formed since its census.
 - A geo module that takes its localities from an address register leaves out a locality with no street. Goal 3.2. Applied by `geo.EE`, `geo.LT` and `geo.LV`.
+- A call whose operand the load can't prove usable fails to load, even where every render would print a valid value. Goal 5.1. Applied by a typed column's calc and by every id call; the decisions `A typed column's calc is refused unless proven` and `An id call whose operand is not proven usable fails to load` hold their reasons.
 
 # Decisions
 
@@ -74,7 +75,6 @@ In [docs/decisions.md](docs/decisions.md):
 - Null is a `null` item, not a rate
 - A typed column holds one value, not composed text
 - A column that only reads one reference or name is the column it reads
-- A typed column's calc is refused unless proven
 - `Column` carries text, not a Go value
 - A unit takes the stem of what it is, and a file the stem of the units it holds
 - One name, one meaning
@@ -119,7 +119,6 @@ In [docs/decisions.md](docs/decisions.md):
 - `misc.territory` carries a currency code, it does not link to `misc.currency`
 - An extension may name two media types
 - The Finnish id draws DVV's unissued 900 to 999, and `henkilotunnus-issued` the issued 002 to 899 through `{hetu(x,'issued')}`
-- An id call whose operand is not proven usable fails to load
 - The US given names come from a mirror of the SSA file
 - `List` advertises direct descents only
 - A path draws through its compiled steps
