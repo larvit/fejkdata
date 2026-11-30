@@ -3462,3 +3462,43 @@ Read most (opens and searches):
 ## Reading cost, chunk ded9fe250ff1, finished 2026-11-29T22:03:34Z
 
 54149 new input tokens before the first commit.
+
+## Reading cost, chunk a385ffa8ecaf, finished 2026-11-29T22:16:12Z
+
+85502 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `AGENTS.md` 3
+
+## Reading cost, chunk 5da0bf7181d4, finished 2026-11-29T22:38:51Z
+
+97172 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 11
+- `readme_test.go` 6
+- `AGENTS.md` 1
+- `compose.yaml` 1
+- `go.mod` 1
+- `loading_test.go` 1
+- `npm-package/README.md` 1
+- `python-package/README.md` 1
+
+## Reading cost, chunk 55cf50cac6f5, finished 2026-11-30T07:05:10Z
+
+267322 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/proven/proven.go` 5
+- `internal/builtinfunc/builtins.go` 4
+- `internal/engine/fence/valueproof.go` 4
+- `cpr_test.go` 3
+- `docs/decisions.md` 3
+- `docs/score-anchors.md` 3
+- `internal/engine/fence/adddays.go` 3
+- `personaskods_test.go` 3
+- `fejkdata_test.go` 2
+- `hetu_test.go` 2
