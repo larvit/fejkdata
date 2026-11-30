@@ -76,9 +76,10 @@ Nationale's addresses that have as many. About one in twenty-five ends in ` bis`
 `de_DE.address` prints `geo.DE.address`, such as `Hauptstraße 12\n01945 Tettau`. The places and postal codes are
 [GeoNames](https://www.geonames.org/)' Postleitzahlen. A region is a Land, a municipality a Kreis, and a locality a place
 name within a Kreis. A locality's `code` is its Kreis's `code` and its name in ASCII, with umlauts and ß written out, as
-`12066-tettau`, so a refresh of GeoNames' file leaves it where it was. Two villages of one name in a Kreis are one locality, at the mean of their points. A Kreis is named as a German writes it, `Stadt Salzgitter`
-for GeoNames' `Salzgitter, Stadt`. GeoNames writes a Landkreis with or without the word, `Landkreis Traunstein` but
-`Bamberg`, and `geo.DE` keeps that. All of Hamburg and of Berlin is one place each, as a letter addresses it. GeoNames gives each place an
+`12066-tettau`, so a refresh of GeoNames' file leaves it where it was. Two villages of one name in a Kreis are one locality, at the mean of their points. A Kreis is named as Destatis' [Gemeindeverzeichnis](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/_inhalt.html)
+(GV100AD, end of 2025) names it by its code, with its kind where the name doesn't say it: `Landkreis Traunstein`,
+`Kreis Dithmarschen`, `Stadtkreis Stuttgart` and `Kreisfreie Stadt Salzgitter`, but `Heidekreis`, `Rhein-Kreis Neuss` and
+`Region Hannover`. All of Hamburg and of Berlin is one place each, as a letter addresses it. GeoNames gives each place an
 accuracy, its measure of how exactly it knows the point. A row without one is mostly a firm's or an office's own
 Postleitzahl and ships no place. Jungholz, which is Austrian, ships none either. GeoNames publishes no population, so a
 locality weighs the postal codes it holds, and a Kreis and a Land the sum of theirs. That counts postal codes, not people:

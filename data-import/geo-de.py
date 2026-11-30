@@ -9,6 +9,8 @@
   how exactly it knows the point, as it is mostly a firm's or an office's own postal code, such as "Agentur für Arbeit
   Cottbus". GeoNames publishes no population, so a locality weighs the postal codes it holds, and a Kreis and a Land
   the sum of theirs: a count of postal codes, which favours small places over people.
+- A Kreis is named by Destatis' Gemeindeverzeichnis (GV100AD, dl-de/by-2-0), by its code: the name it gives, with the
+  kind its Textkennzeichen names where the name does not say it, "Landkreis Traunstein" and "Kreisfreie Stadt Salzgitter".
 - The streets are a language model's recall of street names common in Germany, as no open register is known to cover the
   country whole. geo.invented_streets checks them. A street belongs to no place, and each name weighs the same.
 """
@@ -39,8 +41,10 @@ LANDS = {
 TRANSLITERATION = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"})
 # The Kreis of each city state, whose places GeoNames names after the city and a district, "Hamburg Altona-Altstadt".
 CITY_STATES = {"02000": "Hamburg", "11000": "Berlin"}
-# A Kreis whose name GeoNames writes in English.
-GERMAN_KREIS_NAMES = {"09564": "Kreisfreie Stadt Nürnberg"}
+# Destatis' GV100AD, as of the end of 2025. Its Kreis lines give the name and kind of each Kreis by its code.
+GV100AD = "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GV100ADJ/GV100AD_31122025.zip?__blob=publicationFile&v=2"
+# The kind of a Kreis by its Textkennzeichen in GV100AD.
+KREIS_KINDS = {"41": "Kreisfreie Stadt", "42": "Stadtkreis", "43": "Kreis", "44": "Landkreis", "45": "Regionalverband"}
 
 STREETS_RECALLED = """
 Hauptstraße
@@ -472,7 +476,6 @@ class Entry(NamedTuple):
 	place: str
 	land: str
 	kreis_code: str
-	kreis: str
 	lat: float
 	lon: float
 
@@ -485,8 +488,8 @@ def lines(cache: Path) -> list[str]:
 
 def entries(raw: Iterable[str]) -> list[Entry]:
 	"""The rows of GeoNames' lines that place a postal code in a Land. A line's fields are GeoNames' postal code file:
-	the postal code is the second, the place the third, the Land's code the fifth, the Kreis its eighth (name) and ninth
-	(code), the point its tenth and eleventh, and the accuracy the twelfth."""
+	the postal code is the second, the place the third, the Land's code the fifth, the Kreis's code its ninth, the
+	point its tenth and eleventh, and the accuracy the twelfth."""
 	out: list[Entry] = []
 	for line in raw:
 		f = line.split("\t")
@@ -497,25 +500,34 @@ def entries(raw: Iterable[str]) -> list[Entry]:
 			sys.exit(f"{f[1]} {f[2]}: the Land {land!r} is none of {', '.join(sorted(LANDS))}")
 		if not f[8]:
 			sys.exit(f"{f[1]} {f[2]}: names no Kreis")
-		out.append(Entry(f[1], CITY_STATES.get(f[8], f[2]), land, f[8], f[7], float(f[9]), float(f[10])))
+		out.append(Entry(f[1], CITY_STATES.get(f[8], f[2]), land, f[8], float(f[9]), float(f[10])))
 	return out
 
 
-def kreis_name(code: str, spelt: str) -> str:
-	"""A Kreis's name as a German writes it: GeoNames' "Salzgitter, Stadt" is "Stadt Salzgitter"."""
-	if code in GERMAN_KREIS_NAMES:
-		return GERMAN_KREIS_NAMES[code]
-	name, comma, kind = spelt.partition(", ")
-	return f"{kind} {name}" if comma else spelt
+def gv100ad_lines(cache: Path) -> list[str]:
+	"""The lines of Destatis' GV100AD."""
+	z = zipfile.ZipFile(io.BytesIO(source.fetch(GV100AD, cache, "GV100AD.zip", magic=b"PK")))
+	member = next(n for n in z.namelist() if n.startswith("GV100AD_") and n.endswith(".txt"))
+	return z.read(member).decode("utf-8-sig").splitlines()
 
 
-def kreis_names(rows: Iterable[Entry]) -> dict[str, str]:
-	"""Each Kreis code's name. A code that GeoNames spells two ways exits, as there is no telling which is right."""
-	spelt: dict[str, str] = {}
-	for e in rows:
-		if spelt.setdefault(e.kreis_code, e.kreis) != e.kreis:
-			sys.exit(f"Kreis {e.kreis_code} is spelt {spelt[e.kreis_code]!r} and {e.kreis!r}")
-	return {code: kreis_name(code, name) for code, name in spelt.items()}
+def kreis_names(raw: Iterable[str]) -> dict[str, str]:
+	"""Each Kreis code's name from GV100AD's Kreis lines, which start with 40: the code is the 11th to 15th character, the
+	name the 23rd to 72nd and the Textkennzeichen the 123rd and 124th. The name carries the kind where it says it, such
+	as "Landkreis Rostock" or "Main-Kinzig-Kreis", and otherwise the kind goes before it: "Kreis Dithmarschen". A comma
+	after a name, "Flensburg, Stadt", is dropped, as the kind says what it says."""
+	out: dict[str, str] = {}
+	for line in raw:
+		if not line.startswith("40"):
+			continue
+		code, name, kind = line[10:15], line[22:72].strip().partition(", ")[0], line[122:124]
+		if kind not in KREIS_KINDS:
+			sys.exit(f"Kreis {code} {name}: the Textkennzeichen is {kind!r}, none of {', '.join(sorted(KREIS_KINDS))}")
+		if code in out:
+			sys.exit(f"Kreis {code} is listed twice")
+		says_kind = "kreis" in name.lower() or name.startswith("Region")
+		out[code] = name if says_kind else f"{KREIS_KINDS[kind]} {name}"
+	return out
 
 
 def slug(place: str) -> str:
@@ -546,10 +558,14 @@ def localities_of(rows: Iterable[Entry]) -> tuple[list[geo.Row], list[geo.Row]]:
 	return localities, sorted(postal_codes, key=lambda r: (r["code"], r["locality"]))
 
 
-def places(raw: Iterable[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
-	"""The region, municipality, locality and postal-code rows of GeoNames' lines, each sorted by key."""
+def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
+	"""The region, municipality, locality and postal-code rows of GeoNames' lines and Destatis' Kreise, each sorted by key.
+	A Kreis that GeoNames places but Destatis does not list exits."""
 	rows = entries(raw)
-	kreise = kreis_names(rows)
+	kreise = kreis_names(gv100ad)
+	unknown = sorted({e.kreis_code for e in rows} - kreise.keys())
+	if unknown:
+		sys.exit(f"GeoNames places a postal code in Kreis {', '.join(unknown)}, which GV100AD does not list")
 	land_of = {e.kreis_code: e.land for e in rows}
 	localities, postal_codes = localities_of(rows)
 	in_kreis: collections.Counter[str] = collections.Counter()
@@ -557,7 +573,7 @@ def places(raw: Iterable[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.R
 	for row in localities:
 		in_kreis[row["municipality"]] += row["postal-codes"]
 		in_land[land_of[row["municipality"]]] += row["postal-codes"]
-	municipalities = [{"code": k, "name": kreise[k], "region": land_of[k], "postal-codes": in_kreis[k]} for k in sorted(kreise)]
+	municipalities = [{"code": k, "name": kreise[k], "region": land_of[k], "postal-codes": in_kreis[k]} for k in sorted(land_of)]
 	regions = [{"code": c, "name": LANDS[c], "postal-codes": in_land[c], "timezone": TIMEZONE} for c in sorted(in_land)]
 	return regions, municipalities, localities, postal_codes
 
@@ -568,7 +584,7 @@ def main() -> None:
 	p.add_argument("--out", default=str(geo.DATA / "DE"))
 	a = p.parse_args()
 	cache, out = geo.directories(a)
-	regions, municipalities, localities, postal_codes = places(lines(cache))
+	regions, municipalities, localities, postal_codes = places(lines(cache), gv100ad_lines(cache))
 	tsv.write(out / "region.tsv", ["code", "name", "postal-codes", "timezone"], regions)
 	tsv.write(out / "municipality.tsv", ["code", "name", "region", "postal-codes"], municipalities)
 	tsv.write(out / "locality.tsv", ["code", "name", "municipality", "postal-codes", "lat", "lon"], localities)
