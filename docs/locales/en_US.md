@@ -56,8 +56,8 @@ most of their people spell them.
 
 ## US phone numbers
 
-`en_US.phone` draws its area code from `en_US.phone-area`, a hand-written list of 21 codes,
-and its exchange from `en_US.phone-exchange`,
+`en_US.phone` draws its area code from `en_US.phone-area`, a hand-written list of 21 codes.
+It draws its exchange from `en_US.phone-exchange`,
 which draws evenly from the codes the North American Numbering Plan Administration (NANPA)
 may assign: `200` to `999`, except `211`, `311` … `911`, `555`, `950`, `958`, `959` and
 `976`.

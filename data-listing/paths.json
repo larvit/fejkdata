@@ -266,7 +266,7 @@
 	{"path":"en_US.person.prefix","kind":["real"],"example":"Mr ","source":"hand-written"},
 	{"path":"en_US.person.sex","kind":["real"],"example":"female","source":"the Census Bureau's population estimates by sex"},
 	{"path":"en_US.phone","kind":["valid"],"example":"808-845-6168","source":"hand-written area codes; exchanges NANPA may assign"},
-	{"path":"en_US.phone-area","kind":["valid"],"example":"202","source":"hand-written area codes"},
+	{"path":"en_US.phone-area","kind":["real"],"example":"202","source":"hand-written area codes in service"},
 	{"path":"en_US.phone-exchange","kind":["valid"],"example":"955","source":"the codes NANPA may assign"},
 	{"path":"en_US.phone-fixed","kind":["valid"],"example":"(702) 412-6805","source":"hand-written area codes; exchanges NANPA may assign"},
 	{"path":"en_US.phone-fixed.international","kind":["valid"],"example":"+1 305 973 5616","source":"hand-written area codes; exchanges NANPA may assign"},
