@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 615 | 0.10.0 |  | owner | **Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 4, 3 by 2 | 8.9 |
 | 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 794 | 0.10.0 |  | decision | **Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 86 | 0.10.0 |  |  | **Read both `en_US.phone` formats' area codes from one category, as their exchange reads `en_US.phone-exchange`.** | 1 | 1 | 1 | 1 | 2 | code health by 2 | 5.2 |
@@ -413,31 +412,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 615. Refuse at load an id call whose operand is not proven usable, where today it doesn't render anything.
-
-The national-id builtins render an empty string when an operand is not a sex, a digit or a date they can use. This happens at `internal/builtinfunc/fnr.go:25`, `cpr.go:23`, `hetu.go:47`, `isikukood.go:20`, `nir.go:16` and `personaskods.go:25`. `{asmenskodas(x,d)}` shares `isikukoodPrep`, so it prints no code the same way. The README's Functions table says so too. Four decisions in `docs/decisions.md` record this choice: the Norwegian, Danish, Estonian and Finnish ids' decisions, whose titles `Touches:` lists. The Norwegian one cites goal 4.7.
-
-So a template whose id call reads the wrong field loads. It then writes an id with no digits into every row, and exits 0. That works against goals 5.1, 5.4 and 3. `adddays` already proves its operand at load (`internal/engine/fence/adddays.go`), and item 81 does the same for `calc`.
-
-The principles pass of 0.9.0's release review filed this, in round 3.
-
-Decided on 2026-11-29: the load refuses an id call whose sex or digit operand is not proven usable. The owner chose this because a silent empty id is an error that slips in undetected. In the owner's words: "That is exactly the kind of error that can sneak in undetected and create havoc."
-
-The same reason covers the date operand, so the load also refuses a date operand it cannot prove usable. This part is the implementer's recommendation, which follows from the owner's reason. The owner didn't say it.
-
-This breaks templates that load today. So it needs a `CHANGELOG.md` entry as a breaking change, which is a minor before 1.0.0. It reverses the four decisions that `Touches:` lists, and the change revises them.
-
-Touches:
-- `internal/engine/fence/valueproof.go`
-- `internal/builtinfunc/fnr.go`: `fnrPrep` (small)
-- `internal/builtinfunc/cpr.go`: `cprPrep` (small)
-- `internal/builtinfunc/hetu.go`: `hetuPrep` (small)
-- `internal/builtinfunc/isikukood.go`: `isikukoodPrep` (small)
-- `internal/builtinfunc/nir.go`: `nirKey` (small)
-- `internal/builtinfunc/personaskods.go`: `personasKodsPrep` (small)
-- `docs/decisions.md`: `## The Norwegian id draws Skatteetaten's synthetic series`, `## The Danish id draws valid CPR numbers over the last hundred years`, `## The Estonian id draws valid isikukoodid over the last hundred years`, `` ## The Finnish id draws DVV's unissued 900 to 999, and `henkilotunnus-issued` the issued 002 to 899 through `{hetu(x,'issued')}` ``
-- `README.md`: `### Functions` (small)
 
 ### 603. Add a mutation tool for JavaScript.
 
