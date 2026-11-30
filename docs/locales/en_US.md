@@ -17,7 +17,7 @@ three to six sentences. WordNet's licence asks for its notice and disclaimer on 
 `data/en_US/WORDNET-LICENSE.txt` holds them, the `en_US` module embeds the file, and the release archives and
 packages carry it.
 
-## Social Security numbers and ITINs
+## Social Security numbers, ITINs and EINs
 
 `en_US.ssn`, a Social Security number, and `en_US.itin`, an Individual Taxpayer Identification
 Number, print `area-group-serial`, and each has those three columns. Both are valid, not
@@ -37,6 +37,14 @@ every number is equally likely.
 
 A `UNIQUE` column needs a category of your own whose id ends in `.{seq()}`, as
 [Records](../../README.md#records) shows.
+
+`en_US.ein`, an employer identification number, prints `prefix-serial`, such as `54-0123456`, and has one column,
+`prefix`. It is valid, not synthetic, and may be a business's. The prefix is one of the 83 the IRS [lists as valid
+EIN prefixes](https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes),
+each equally likely, since the IRS publishes no count of them. Each shows the campus that assigned the number, or that
+it was assigned online. Seven digits follow, and an EIN has no check digit. About 830 million numbers are possible,
+so a fixture of some tens of thousands of rows starts to repeat one. A checker that looks each number up with the IRS
+refuses most of these: pin a number for such a checker.
 
 A checker older than the SSA's 2011 randomization, which refused areas the SSA had not yet
 assigned, or one accepting fewer ITIN groups than the IRS lists, refuses some of these numbers:

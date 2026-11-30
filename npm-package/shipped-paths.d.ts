@@ -243,6 +243,8 @@ export type ShippedPath =
 	| "en_US.company.base"
 	| "en_US.company.suffix"
 	| "en_US.date"
+	| "en_US.ein"
+	| "en_US.ein.prefix"
 	| "en_US.email"
 	| "en_US.email.domain"
 	| "en_US.email.local"
