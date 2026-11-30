@@ -281,6 +281,8 @@ export type ShippedPath =
 	| "en_US.phone.exchange"
 	| "en_US.phone.line"
 	| "en_US.price"
+	| "en_US.routing"
+	| "en_US.routing.prefix"
 	| "en_US.sentence"
 	| "en_US.sentence.adj"
 	| "en_US.sentence.noun"

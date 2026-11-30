@@ -1006,7 +1006,7 @@ as `example.com` into the template; `todo.md` plans the paths. [`url` and `email
 `samordningsnummer`, `personnummer-12`, `personnummer-date`, `samordningsnummer-12`, `organisationsnummer`, `vat`,
 `licenseplate`, `licenseplate-letters`, `bankgiro`, `plusgiro`, `bankaccount`, `bloodtype`, `car`, `company-coined`,
 `company-word`, `holiday`, `phone-subscriber`, `sni`, `ssyk`, `territory`, `word-adj`, `word-adv`, `word-noun` and `word-verb`;
-`en_US` adds `ssn`, `itin`,
+`en_US` adds `ssn`, `itin`, `routing`,
 `phone-exchange` (the three digits after the area code), `word-adj`, `word-adv`, `word-noun` and `word-verb`.
 
 What `sv_SE` and `en_US` do not share: `sv_SE.title` has no `parent`, so it is selected as
@@ -1120,7 +1120,7 @@ neighbouring postort.
 |---|---|---|
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
-| `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers and ITINs; US last names; US phone numbers |
+| `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers and ITINs; ABA routing numbers; US last names; US phone numbers |
 | `et_EE` | [Estonian](docs/locales/et_EE.md) | Estonian companies; Estonian dates and emails; Estonian phone numbers; Estonian words |
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
 | `fr_FR` | [French](docs/locales/fr_FR.md) | NIR; French companies; French dates and emails; French phone numbers; French words |

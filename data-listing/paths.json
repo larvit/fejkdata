@@ -278,6 +278,8 @@
 	{"path":"en_US.phone.exchange","kind":["valid"],"example":"886","source":"hand-written area codes; exchanges NANPA may assign"},
 	{"path":"en_US.phone.line","kind":["valid"],"example":"6191","source":"hand-written area codes; exchanges NANPA may assign"},
 	{"path":"en_US.price","kind":["invented"],"example":"$236.66","source":"hand-written"},
+	{"path":"en_US.routing","kind":["valid"],"example":"021916694","source":"hand-written, in the prefixes the Federal Reserve assigns, with an ABA check digit"},
+	{"path":"en_US.routing.prefix","kind":["real"],"example":"02","source":"the Federal Reserve's district prefixes 01 to 12, with 20 added for a thrift and 60 for an electronic payment"},
 	{"path":"en_US.sentence","kind":["invented"],"example":"Could a pliable menhir protract near volumetric whalebone?","source":"a fixed pattern filled with the locale's words"},
 	{"path":"en_US.sentence.adj","kind":["invented"],"example":"campanulate","source":"a fixed pattern filled with the locale's words"},
 	{"path":"en_US.sentence.noun","kind":["invented"],"example":"centrum","source":"a fixed pattern filled with the locale's words"},

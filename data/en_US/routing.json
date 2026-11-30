@@ -1,0 +1,1 @@
+{ "format": "{prefix}{digits(6)}{aba()}", "rows": "routing-prefix.tsv" }
