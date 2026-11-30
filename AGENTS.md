@@ -31,7 +31,7 @@
 - A national id whose issuer publishes no test series and no unassigned range draws valid ids for people born over the last hundred years, weighted by age band. Such an id may be a living person's, and the locale's page says so. Goal 3. It breaks goal 3.3 until item 23 ships. Applied by `da_DK.cpr`, `et_EE.isikukood`, `fr_FR.nir`, `lt_LT.asmens-kodas` and `lv_LV.personas-kods`.
 - A locale's `word` holds an open dictionary's words, one table per part of speech, under `noun`, `verb`, `adj` and `adv`, and draws each word evenly. It drops no word for being rude. Goal 3.2. Applied by `da_DK.word`, `de_DE.word`, `en_US.word`, `et_EE.word`, `fi_FI.word`, `fr_FR.word`, `lt_LT.word`, `lv_LV.word`, `nb_NO.word`, `nn_NO.word` and `sv_SE.word`. Until item 497 ships, each of their imports but `et_EE.word`'s, `fr_FR.word`'s, `lt_LT.word`'s and `lv_LV.word`'s still drops rude words.
 - A geo module weighs each locality by a language model's guess of its population where no open source publishes one under a licence the project takes, not even a larger area's to share out among its localities. `docs/locales/geo.md` and `DATA-LICENSES.md` call the guess an estimate. Goal 3.2. Applied by `geo.EE`, for the four localities formed since its census.
-- A geo module that takes its localities from an address register leaves out a locality with no street. Goal 3.2. Applied by `geo.EE`, `geo.LT` and `geo.LV`.
+- A geo module that takes its localities from an address register leaves out a locality with no street. Goal 3.2. Applied by `geo.EE`, `geo.FR`, `geo.LT` and `geo.LV`.
 - A template fails to load where a typed column's calc, `adddays` or an id call reads an operand that the load can't prove always prints what the call needs, even where every render would in fact print it. Goal 5.1, which outranks goal 4.7 here. Applied by a typed column's calc, by `adddays`, and by the id calls `asmenskodas`, `cpr`, `fnr`, `hetu`, `isikukood` and `personaskods`. The load doesn't see the date `--today` or `WithToday` gives, so a day that `born` or `date` draws counted from that date loads unproven, and so does the year that `cpr` and `hetu` count back to. `cpr`, `fnr`, `hetu` and `nir()` complete the text before them, and until item 794 ships that text loads unproven. Until then a date read through a where clause's fallback loads unproven too.
 
 # Decisions
@@ -95,7 +95,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A country's postal codes and streets are siblings under its locality
 - A locale package imports the data packages it reads, and its `Modules()` returns them all
 - The default embed holds every Swedish postort the import can place, with all its streets, and, of the US places that hold most of a postal code's land, every state capital, every place of 100,000 or more and a population-weighted tenth, each with a quarter of its streets, at least ten
-- The default embed holds a tenth of each French commune's streets, at least ten
+- The default embed holds a tenth of each French commune's streets, at least ten where it has them
 - A locale's `address` binds its country's record once and prints it whole
 - A postort's kommun comes from its name, its tätort, the SCB småort holding its centre or its codes, never from distance
 - A highway designation is not a street, and a US postal code belongs to the place holding most of its land inside places
