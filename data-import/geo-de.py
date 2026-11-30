@@ -12,11 +12,11 @@
   a comma in its name is dropped, and the kind its Textkennzeichen names goes before the name unless the name says it already:
   "Landkreis Traunstein", "Kreisfreie Stadt Salzgitter", but "Heidekreis" and "Städteregion Aachen".
 - A Kreis weighs the people of its Gemeinden in GV100AD, which count them on 31 December 2025, and a Land the sum of its
-  Kreise's. A locality weighs the people of the Gemeinde named after it in its Kreis, and Gemeinden of one name add up.
-  A Gemeinde's name is what comes before its first comma, slash or bracket, so "Naumburg (Saale), Stadt" names Naumburg;
-  where a place is named with its bracket, as in "Stolberg (Rheinland)", that spelling is tried first. A place no
-  Gemeinde is named after shares the people its Kreis has left once the places named after a Gemeinde are taken away,
-  by its postal codes. A place weighs at least one.
+  Kreise's. A locality weighs the people of the Gemeinde of its name in its Kreis, and Gemeinden of one name add up. A
+  Gemeinde's name is what comes before its first comma or slash; a place whose name has the bracket too, as "Reinfeld
+  (Holstein)" does, matches a Gemeinde of that name, and any other place matches it without the bracket, so "Naumburg
+  (Saale), Stadt" is the Gemeinde of Naumburg. A place without a Gemeinde of its name shares what its Kreis has left once
+  the people of the places that have one are taken away, by its postal codes. Every place weighs at least one.
 - The streets are a language model's recall of street names common in Germany, as no open register is known to cover the
   country whole. geo.invented_streets checks them. A street belongs to no place, and each name weighs the same.
 """
@@ -551,9 +551,9 @@ def gemeinde_names(name: str) -> list[str]:
 
 
 def gemeinden(raw: Iterable[str], places: set[str]) -> tuple[dict[str, int], dict[str, int]]:
-	"""The people of each locality named after a Gemeinde and of each Kreis, from GV100AD's Gemeinde lines, which start with
+	"""The people of each locality that has a Gemeinde of its name and of each Kreis, from GV100AD's Gemeinde lines, which start with
 	60: the Kreis's code is the 11th to 15th character, the name the 23rd to 72nd and the population the 140th to 150th.
-	The first maps the code of a place in `places` that a Gemeinde is named after, as localities_of makes it from the
+	The first maps the code of a place in `places` that has a Gemeinde of its name, as localities_of makes it from the
 	Kreis and the name, to its people, where Gemeinden of one name in a Kreis add up. The second maps a Kreis's code to the
 	sum of its Gemeinden's people."""
 	by_name: collections.Counter[str] = collections.Counter()
