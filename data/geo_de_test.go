@@ -100,21 +100,20 @@ func TestGeoDEDrawsALocalityByItsPostalCodes(t *testing.T) {
 	}
 }
 
-func TestGeoDEKreiseAreNamedAsAGermanWritesThem(t *testing.T) {
+func TestGeoDEKreiseAreNamedAsDestatisNamesThemWithTheirKind(t *testing.T) {
 	t.Parallel()
 	names := map[string]string{}
 	for _, r := range fejktest.TSVRows(t, "geo/DE/municipality.tsv") {
 		names[r["code"]] = r["name"]
 		lower := strings.ToLower(r["name"])
-		kind := strings.HasPrefix(r["name"], "Kreisfreie Stadt ") || strings.HasPrefix(r["name"], "Stadtkreis ") ||
-			strings.HasPrefix(r["name"], "Region") || strings.Contains(lower, "kreis")
+		kind := strings.Contains(lower, "kreis") || strings.Contains(lower, "region")
 		if strings.Contains(r["name"], ", ") || !kind {
 			t.Errorf("Kreis %s is %q, want Destatis' name with its kind and no \", Stadt\"", r["code"], r["name"])
 		}
 	}
 	want := map[string]string{
 		"01051": "Kreis Dithmarschen", "02000": "Kreisfreie Stadt Hamburg", "03102": "Kreisfreie Stadt Salzgitter", "03241": "Region Hannover",
-		"03358": "Heidekreis", "05162": "Rhein-Kreis Neuss", "08111": "Stadtkreis Stuttgart", "09162": "Kreisfreie Stadt München",
+		"03358": "Heidekreis", "05162": "Rhein-Kreis Neuss", "05334": "Städteregion Aachen", "08111": "Stadtkreis Stuttgart", "09162": "Kreisfreie Stadt München",
 		"09184": "Landkreis München", "09564": "Kreisfreie Stadt Nürnberg", "09762": "Kreisfreie Stadt Kaufbeuren",
 		"09763": "Kreisfreie Stadt Kempten (Allgäu)", "10041": "Regionalverband Saarbrücken", "11000": "Kreisfreie Stadt Berlin",
 		"13004": "Kreisfreie Stadt Schwerin", "13072": "Landkreis Rostock",

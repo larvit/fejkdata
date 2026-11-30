@@ -173,6 +173,7 @@ class GermanPlaces(unittest.TestCase):
 			gv100ad("03358", "Heidekreis", "44"),
 			gv100ad("03241", "Region Hannover", "44"),
 			gv100ad("05162", "Rhein-Kreis Neuss", "43"),
+			gv100ad("05334", "Städteregion Aachen", "44"),
 			gv100ad("08111", "Stuttgart, Stadtkreis", "42"),
 			gv100ad("09184", "München", "44"),
 			gv100ad("09162", "München, Landeshauptstadt", "41"),
@@ -184,7 +185,7 @@ class GermanPlaces(unittest.TestCase):
 		]
 		self.assertEqual(geo_de.kreis_names(kreise), {
 			"01001": "Kreisfreie Stadt Flensburg", "01051": "Kreis Dithmarschen", "03358": "Heidekreis", "03241": "Region Hannover",
-			"05162": "Rhein-Kreis Neuss", "08111": "Stadtkreis Stuttgart", "09184": "Landkreis München", "09162": "Kreisfreie Stadt München",
+			"05162": "Rhein-Kreis Neuss", "05334": "Städteregion Aachen", "08111": "Stadtkreis Stuttgart", "09184": "Landkreis München", "09162": "Kreisfreie Stadt München",
 			"09763": "Kreisfreie Stadt Kempten (Allgäu)", "10041": "Regionalverband Saarbrücken", "13072": "Landkreis Rostock",
 			"10099": "Regionalverband Beispiel", "10098": "Kreis " + "A" * 50,
 		})
@@ -198,7 +199,7 @@ class GermanPlaces(unittest.TestCase):
 		_, municipalities, _, _ = geo_de.places(lines, KREISE)
 		self.assertEqual([r["name"] for r in municipalities], ["Kreisfreie Stadt Salzgitter", "Kreisfreie Stadt Nürnberg"])
 
-	def test_a_kreis_geonames_places_but_destatis_lacks_exits_naming_it(self) -> None:
+	def test_an_unlisted_kreis_exits_naming_it(self) -> None:
 		with self.assertRaisesRegex(SystemExit, "99999"):
 			geo_de.places([geonames_de("01945", "Tettau", "BB", "99999", "Landkreis")], KREISE)
 
