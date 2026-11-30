@@ -4088,12 +4088,14 @@ Touches:
 
 ### 63. Pair a street with its exact postnummer.
 
-Sweden needs an application to Lantmäteriet; today a Swedish street goes to the nearest postal code centroid. Norway needs none: Kartverket's address register, which `data-import/geo-no.py` reads, pairs each address with its postnummer, though `geo.NO` too draws a street and a postnummer apart, each inside one poststed. Finland needs none either: Posti's basic address file, which `data-import/geo-fi.py` reads, lists each street under its postinumero, though `geo.FI` draws the two apart, each inside one postitoimipaikka. It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
+Sweden needs an application to Lantmäteriet; today a Swedish street goes to the nearest postal code centroid. Norway needs none: Kartverket's address register, which `data-import/geo-no.py` reads, pairs each address with its postnummer, though `geo.NO` too draws a street and a postnummer apart, each inside one poststed. Finland needs none either: Posti's basic address file, which `data-import/geo-fi.py` reads, lists each street under its postinumero, though `geo.FI` draws the two apart, each inside one postitoimipaikka. France needs none either: the Base Adresse Nationale, which `data-import/geo-fr.py` reads, files each address under its code postal and its street, though `geo.FR` draws the two apart, each inside one commune. It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
 
 Touches:
 
 - `data-import/geo-no.py`: `tally`, `Tally`, `localities`, `main`
 - `data-import/geo-fi.py`: `tally`, `localities`, `main`
+- `data-import/geo-fr.py`: `Tally`, `tally`, `places`, `main`
+- `data/geo/FR/address.json`
 - `data-import/geo.py`: `write_tables`, `write_by_code`, `write_counted`
 - `data/geo/NO/street.tsv`
 - `data/geo/NO/postal-code.tsv`
@@ -4102,7 +4104,7 @@ Touches:
 - `data/geo/FI/postal-code.tsv`
 - `data/geo/FI/address.json`
 - `data/geo_test.go`
-- `docs/locales/geo.md`: `## Finnish places`, `## Norwegian places`
+- `docs/locales/geo.md`: `## Finnish places`, `## French places`, `## Norwegian places`
 - `testdata/shipped_shape.txt`
 
 ### 218. Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.
@@ -4113,16 +4115,11 @@ Touches:
 
 - `data-import/geo.py`: `invented_streets`
 - `data-import/geo-de.py`: `places`, `main`
-- `data-import/geo-fr.py`: `tally`, `places`, `main`
 - `data-import/geo_test.py`
-- `data-import/geo_fr_test.py`
 - `data/geo/DE/street.tsv`
 - `data/geo/DE/address.json`
-- `data/geo/FR/street.tsv`
-- `data/geo/FR/address.json`
 - `data/geo_de_test.go`: `TestGeoDEStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysGermanStreetsAreInvented`
-- `data/geo_fr_test.go`: `TestGeoFRStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysFrenchStreetsAreInvented`
-- `docs/locales/geo.md`: `## French places`, `## German places`
+- `docs/locales/geo.md`: `## German places`
 - `DATA-LICENSES.md`
 - `AGENTS.md`: `# Decisions` (small)
 - `docs/decisions.md`: `## A country with no open address register covering it whole draws invented streets`
