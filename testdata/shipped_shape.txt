@@ -267,7 +267,8 @@ en_US.person.last	string
 en_US.person.prefix	string null
 en_US.person.sex	string
 en_US.phone	reads en_US.phone-area en_US.phone-exchange
-en_US.phone-area
+en_US.phone-area	format "{area}"	columns area
+en_US.phone-area.area	string
 en_US.phone-exchange
 en_US.phone-fixed	format "{/en_US.phone-mobile as p}{p}"	reads en_US.phone-mobile	columns national international
 en_US.phone-fixed.international	string
