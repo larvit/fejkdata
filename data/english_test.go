@@ -35,6 +35,36 @@ func TestShippedUSTaxIds(t *testing.T) {
 	})
 }
 
+// An EIN: two digits the IRS assigns to a campus or to its online application, a hyphen and seven digits. The IRS's
+// page of valid EIN prefixes lists these 83, and a prefix absent from it is never drawn.
+func TestShippedUSEINDrawsOnlyThePrefixesTheIRSAssigns(t *testing.T) {
+	f := shipped(t, fejkdata.WithSeed(21))
+	want := map[string]bool{}
+	for _, p := range strings.Fields("01 02 03 04 05 06 10 11 12 13 14 15 16 20 21 22 23 24 25 26 27 30 31 32 33 34 35 36 37 38 39 " +
+		"40 41 42 43 44 45 46 47 48 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 71 72 73 74 75 76 77 80 81 82 83 84 85 " +
+		"86 87 88 90 91 92 93 94 95 98 99") {
+		want[p] = true
+	}
+	re := regexp.MustCompile(`^(\d{2})-\d{7}$`)
+	drawn := map[string]bool{}
+	fejktest.EachDraw(5000, func() string { return fejktest.Fake(t, f, "en_US.ein") }, func(v string) {
+		m := re.FindStringSubmatch(v)
+		if m == nil {
+			t.Fatalf("ein %q, want NN-NNNNNNN", v)
+		}
+		if !want[m[1]] {
+			t.Fatalf("ein %q has the prefix %s, which the IRS does not assign", v, m[1])
+		}
+		drawn[m[1]] = true
+	})
+	if len(drawn) != len(want) {
+		t.Fatalf("en_US.ein drew %d prefixes, want the IRS's %d", len(drawn), len(want))
+	}
+	if got := fejktest.Fake(t, f, "en_US.ein.prefix"); !want[got] {
+		t.Fatalf("en_US.ein.prefix drew %q, want one of the IRS's prefixes", got)
+	}
+}
+
 // An ABA routing number: nine digits whose first two are 01-12, 21-32 or 61-72, and whose digits weighted
 // 3, 7, 1, 3, 7, 1, 3, 7, 1 add up to a multiple of ten.
 func TestShippedUSRoutingNumberIsAValidABANumber(t *testing.T) {
