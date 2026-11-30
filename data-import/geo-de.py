@@ -596,8 +596,8 @@ def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], l
 	for row in localities:
 		row["population"] = people[row["code"]]
 	in_land: collections.Counter[str] = collections.Counter()
-	for k in land_of:
-		in_land[land_of[k]] += in_kreis[k]
+	for k, land in land_of.items():
+		in_land[land] += in_kreis[k]
 	municipalities = [{"code": k, "name": kreise[k], "region": land_of[k], "population": in_kreis[k]} for k in sorted(land_of)]
 	regions = [{"code": c, "name": LANDS[c], "population": in_land[c], "timezone": TIMEZONE} for c in sorted(in_land)]
 	return regions, municipalities, localities, postal_codes
