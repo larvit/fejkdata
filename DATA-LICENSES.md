@@ -399,8 +399,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source, the Kreis names: Destatis'
   [Gemeindeverzeichnis](https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/_inhalt.html)
   (GV100AD, 31 December 2025), read by the Kreis's code: the name it gives, without what follows a
-  comma, such as `, Stadt`, and with the kind of Kreis its Textkennzeichen records put first,
-  unless the name says it already
+  comma, such as `, Stadt`, and with the kind of Kreis put first, as Destatis' Textkennzeichen, its
+  code for the kind, gives it, unless the name says it already
 - Licence: GeoNames: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); Destatis:
   [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0)
   (`dl-de/by-2-0`)

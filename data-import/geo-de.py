@@ -560,7 +560,7 @@ def localities_of(rows: Iterable[Entry]) -> tuple[list[geo.Row], list[geo.Row]]:
 
 def places(raw: Iterable[str], gv100ad: Iterable[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
 	"""The region, municipality, locality and postal-code rows of GeoNames' lines and Destatis' Kreise, each sorted by key.
-	A Kreis that GeoNames places but Destatis does not list exits."""
+	The script exits on a Kreis that GeoNames places and Destatis does not list."""
 	rows = entries(raw)
 	kreise = kreis_names(gv100ad)
 	unknown = sorted({e.kreis_code for e in rows} - kreise.keys())
