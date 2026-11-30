@@ -291,19 +291,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.person.last` | real | `Rutherford` | the Census Bureau's surnames of 2010; Wikidata's family names for their spelling |
 | `en_US.person.prefix` | real | `Mr ` | hand-written |
 | `en_US.person.sex` | real | `female` | the Census Bureau's population estimates by sex |
-| `en_US.phone` | valid | `929-973-5616` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone-area` | real | `214` | NANPA's NPA database of area codes in service |
-| `en_US.phone-area.area` | real | `214` | NANPA's NPA database of area codes in service |
+| `en_US.phone` | valid | `929-973-5616` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-area` | real | `214` | NANPA's US area codes in service |
+| `en_US.phone-area.area` | real | `214` | NANPA's US area codes in service |
 | `en_US.phone-exchange` | valid | `955` | the codes NANPA may assign |
-| `en_US.phone-fixed` | valid | `(727) 866-0557` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone-fixed.international` | valid | `+1 320 746 6805` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone-fixed.national` | valid | `(320) 746-6805` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone-mobile` | valid | `(719) 412-6805` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone-mobile.international` | valid | `+1 320 746 6805` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone-mobile.national` | valid | `(320) 746-6805` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone.area` | valid | `314` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone.exchange` | valid | `886` | NANPA's area codes in service; exchanges NANPA may assign |
-| `en_US.phone.line` | valid | `6191` | NANPA's area codes in service; exchanges NANPA may assign |
+| `en_US.phone-fixed` | valid | `(727) 866-0557` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-fixed.international` | valid | `+1 320 746 6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-fixed.national` | valid | `(320) 746-6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-mobile` | valid | `(719) 412-6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-mobile.international` | valid | `+1 320 746 6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-mobile.national` | valid | `(320) 746-6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone.area` | valid | `314` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone.exchange` | valid | `886` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone.line` | valid | `6191` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.price` | invented | `$236.66` | hand-written |
 | `en_US.routing` | valid | `021916694` | hand-written, in the prefixes of the American Bankers Association's routing number system, with its check digit |
 | `en_US.routing.prefix` | real | `02` | the prefixes 01 to 12, 21 to 32 and 61 to 72 of the American Bankers Association's routing number system, without its 00 and 80 |
