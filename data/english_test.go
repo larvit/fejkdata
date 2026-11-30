@@ -124,7 +124,7 @@ func TestShippedUSPhone(t *testing.T) {
 func TestShippedUSPhoneAreaIsOneCategoryBothFormatsRead(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(11))
 	areas := map[string]bool{}
-	fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, "en_US.phone-area") }, func(area string) { areas[area] = true })
+	fejktest.EachDraw(30000, func() string { return fejktest.Fake(t, f, "en_US.phone-area") }, func(area string) { areas[area] = true })
 	if len(areas) < 2 {
 		t.Fatalf("en_US.phone-area drew %d area codes, want a list", len(areas))
 	}
