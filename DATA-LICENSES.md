@@ -149,6 +149,14 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-us.py`
 
+## `en_US/ein-prefix.tsv`
+
+- Source: the IRS's [valid EIN prefixes](https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes),
+  read 2026-11-30: each prefix any of its campus rows lists, 83 in all
+- Licence: [public domain](https://www.usa.gov/government-works)
+- Attribution: none required
+- Rebuild: hand-written
+
 ## `en_US/last-name.tsv`
 
 - Source: Census Bureau surnames occurring 100 or more times, 2010; the script keeps those borne by
