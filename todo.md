@@ -64,7 +64,6 @@
 | 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 778 | 0.10.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 780 | 0.10.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 2 | 3.3 |
-| 245 | 0.10.0 |  |  | **Draw `en_US.phone` from every area code NANPA has in service.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 2, 3.2 by 3 | 3.2 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
 | 572 | 0.10.0 | 567 |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
@@ -1377,26 +1376,6 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `README.md`
 - `data/sv_AX/henkilotunnus.json`
-
-### 245. Draw `en_US.phone` from every area code NANPA has in service.
-
-Today it draws 21 area codes; the exchange already ships as `en_US.phone-exchange`. No research file covers NANPA yet: find its list of area codes in service and that list's licence first.
-
-Touches:
-
-- `data-import/phone-us.py`
-- `data/en_US/phone.json`
-- `data/en_US/phone-area.json`
-- `data/en_US/phone-area.tsv`
-- `data/en_US/.fejkdata.json`
-- `data-listing/kinds-and-sources.tsv`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `testdata/shipped_shape.txt`
-- `data/english_test.go`: `TestShippedUSPhone`
-- `docs/locales/en_US.md`: `## US phone numbers`
-- `DATA-LICENSES.md`
 
 ### 567. Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.
 
