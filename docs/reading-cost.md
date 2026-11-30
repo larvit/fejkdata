@@ -3536,3 +3536,37 @@ Read most (opens and searches):
 - `data-import/geo.py` 1
 - `data-import/source.py` 1
 - `docs/decisions.md` 1
+
+## Reading cost, chunk 74106d6f219e, finished 2026-11-30T08:11:57Z
+
+77523 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data/english_test.go` 3
+- `docs/locales/en_US.md` 3
+- `DATA-LICENSES.md` 2
+- `README.md` 2
+- `data/en_US/phone-area.json` 2
+- `todo.md` 2
+- `data/da_DK/phone-fixed-prefix.json` 1
+- `data/da_DK/phone-fixed-prefix.tsv` 1
+- `data/da_DK/phone-fixed.json` 1
+- `data/en_US/.fejkdata.json` 1
+
+## Reading cost, chunk 9ba7e1416093, finished 2026-11-30T09:15:39Z
+
+114725 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/geo_test.py` 9
+- `README.md` 7
+- `data-import/geo.py` 6
+- `data-import/geo-de.py` 5
+- `data/geo_de_test.go` 3
+- `CHANGELOG.md` 2
+- `DATA-LICENSES.md` 2
+- `AGENTS.md` 1
+- `compose.yaml` 1
+- `data-import/geo-dk.py` 1
