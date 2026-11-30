@@ -248,7 +248,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_US</code>, 101 paths</summary>
+<summary><code>en_US</code>, 103 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -302,6 +302,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.phone.exchange` | valid | `886` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.phone.line` | valid | `6191` | hand-written area codes; exchanges NANPA may assign |
 | `en_US.price` | invented | `$236.66` | hand-written |
+| `en_US.routing` | valid | `021916694` | hand-written, in the prefixes the Federal Reserve assigns, with an ABA check digit |
+| `en_US.routing.prefix` | real | `02` | the Federal Reserve's district prefixes 01 to 12, with 20 added for a thrift and 60 for an electronic payment |
 | `en_US.sentence` | invented | `Could a pliable menhir protract near volumetric …` | a fixed pattern filled with the locale's words |
 | `en_US.sentence.adj` | invented | `campanulate` | a fixed pattern filled with the locale's words |
 | `en_US.sentence.noun` | invented | `centrum` | a fixed pattern filled with the locale's words |

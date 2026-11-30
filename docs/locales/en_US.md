@@ -42,6 +42,19 @@ A checker older than the SSA's 2011 randomization, which refused areas the SSA h
 assigned, or one accepting fewer ITIN groups than the IRS lists, refuses some of these numbers:
 pin a number for such a checker.
 
+## ABA routing numbers
+
+`en_US.routing` prints a nine-digit ABA routing number, such as `021916694`, and has one column, `prefix`.
+It is valid, not real: the number passes the check digit, but nothing marks it unissued, so it may be a
+bank's. Its first two digits are one of the 36 prefixes of the Federal Reserve's [ABA
+numbering](https://en.wikipedia.org/wiki/ABA_routing_transit_number), each equally likely: `01` to `12` for a
+Federal Reserve district, `21` to `32` for a thrift (the district plus 20) and `61` to `72` for an electronic
+payment (the district plus 60). Six random digits follow, and `{aba()}` writes the ninth, so the weighted sum
+3, 7, 1, 3, 7, 1, 3, 7, 1 of the digits is a multiple of ten. The prefixes `00` and `80` are never drawn.
+
+A checker that looks the number up in the Federal Reserve's directory refuses most of these numbers: pin a
+real number for such a checker.
+
 ## US last names
 
 `en_US.last-name` holds each surname that at least 500 people bore in the Census Bureau's 2010 count, weighted by that count.
