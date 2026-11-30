@@ -172,7 +172,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `en_US/phone-area.tsv`
 
 - Source: the 378 geographic area codes of the US in service in the North American Numbering Plan
-  Administration's [NPA database](https://nanpa.com/reports/npa-reports), file date 2026-11-30: each row
+  Administration's (NANPA) [NPA database](https://nanpa.com/reports/npa-reports), file date 2026-11-30: each row
   whose country is `US`, whose use is `G` and whose in-service flag is `Y`
 - Licence: none stated, facts only; the pages that offer the database state no terms of use
 - Attribution: none required
