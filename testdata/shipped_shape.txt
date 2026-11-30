@@ -688,17 +688,17 @@ geo.DE.address.postal-code	string
 geo.DE.address.region	string
 geo.DE.address.street	string
 geo.DE.address.street-number	string
-geo.DE.locality	format "{name}"	key code	weight postal-codes	parent municipality	columns code name municipality postal-codes lat lon
+geo.DE.locality	format "{name}"	key code	weight population	parent municipality	columns code name municipality population lat lon
 geo.DE.locality.code	string
 geo.DE.locality.lat	string
 geo.DE.locality.lon	string
 geo.DE.locality.municipality	string
 geo.DE.locality.name	string
+geo.DE.locality.population	string
 geo.DE.locality.postal-code
 geo.DE.locality.postal-code.code
 geo.DE.locality.postal-code.locality
-geo.DE.locality.postal-codes	string
-geo.DE.municipality	format "{name}"	key code	name name	weight postal-codes	parent region	columns code name region postal-codes
+geo.DE.municipality	format "{name}"	key code	name name	weight population	parent region	columns code name region population
 geo.DE.municipality.code	string
 geo.DE.municipality.locality
 geo.DE.municipality.locality.code
@@ -706,17 +706,17 @@ geo.DE.municipality.locality.lat
 geo.DE.municipality.locality.lon
 geo.DE.municipality.locality.municipality
 geo.DE.municipality.locality.name
+geo.DE.municipality.locality.population
 geo.DE.municipality.locality.postal-code
 geo.DE.municipality.locality.postal-code.code
 geo.DE.municipality.locality.postal-code.locality
-geo.DE.municipality.locality.postal-codes
 geo.DE.municipality.name	string
-geo.DE.municipality.postal-codes	string
+geo.DE.municipality.population	string
 geo.DE.municipality.region	string
 geo.DE.postal-code	format "{code}"	parent locality	columns code locality
 geo.DE.postal-code.code	string
 geo.DE.postal-code.locality	string
-geo.DE.region	format "{name}"	key code	name name	weight postal-codes	columns code name postal-codes timezone
+geo.DE.region	format "{name}"	key code	name name	weight population	columns code name population timezone
 geo.DE.region.code	string
 geo.DE.region.municipality
 geo.DE.region.municipality.code
@@ -726,15 +726,15 @@ geo.DE.region.municipality.locality.lat
 geo.DE.region.municipality.locality.lon
 geo.DE.region.municipality.locality.municipality
 geo.DE.region.municipality.locality.name
+geo.DE.region.municipality.locality.population
 geo.DE.region.municipality.locality.postal-code
 geo.DE.region.municipality.locality.postal-code.code
 geo.DE.region.municipality.locality.postal-code.locality
-geo.DE.region.municipality.locality.postal-codes
 geo.DE.region.municipality.name
-geo.DE.region.municipality.postal-codes
+geo.DE.region.municipality.population
 geo.DE.region.municipality.region
 geo.DE.region.name	string
-geo.DE.region.postal-codes	string
+geo.DE.region.population	string
 geo.DE.region.timezone	string
 geo.DE.street	format "{name}"	columns name
 geo.DE.street.name	string
