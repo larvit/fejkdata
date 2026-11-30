@@ -265,7 +265,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.company.suffix` | invented | `Ltd.` | hand-written |
 | `en_US.date` | invented | `11/05/1971` | hand-written |
 | `en_US.ein` | valid | `03-1916695` | hand-written, in the prefixes the IRS assigns |
-| `en_US.ein.prefix` | real | `03` | the 83 prefixes of the IRS's page of valid EIN prefixes |
+| `en_US.ein.prefix` | real | `03` | the IRS's page of valid EIN prefixes |
 | `en_US.email` | invented | `turboraccoon2024@webmail.example.net` | the locale's names and hand-written words, at example domains |
 | `en_US.email.domain` | invented | `dev.example.io` | the locale's names and hand-written words, at example domains |
 | `en_US.email.local` | invented | `derpina14` | the locale's names and hand-written words, at example domains |

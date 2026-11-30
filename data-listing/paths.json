@@ -241,7 +241,7 @@
 	{"path":"en_US.company.suffix","kind":["invented"],"example":"Ltd.","source":"hand-written"},
 	{"path":"en_US.date","kind":["invented"],"example":"11/05/1971","source":"hand-written"},
 	{"path":"en_US.ein","kind":["valid"],"example":"03-1916695","source":"hand-written, in the prefixes the IRS assigns"},
-	{"path":"en_US.ein.prefix","kind":["real"],"example":"03","source":"the 83 prefixes of the IRS's page of valid EIN prefixes"},
+	{"path":"en_US.ein.prefix","kind":["real"],"example":"03","source":"the IRS's page of valid EIN prefixes"},
 	{"path":"en_US.email","kind":["invented"],"example":"turboraccoon2024@webmail.example.net","source":"the locale's names and hand-written words, at example domains"},
 	{"path":"en_US.email.domain","kind":["invented"],"example":"dev.example.io","source":"the locale's names and hand-written words, at example domains"},
 	{"path":"en_US.email.local","kind":["invented"],"example":"derpina14","source":"the locale's names and hand-written words, at example domains"},
