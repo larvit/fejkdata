@@ -751,7 +751,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.locality.lon` | real | `11.5851` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.municipality` | real | `15089` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.name` | real | `Staßfurt` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.locality.population` | real | `22900` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left |
+| `geo.DE.locality.population` | real | `22900` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place without a Gemeinde of its name shares, by postal codes, what its Kreis has left |
 | `geo.DE.locality.postal-code` | real | `39418` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.postal-code.code` | real | `39418` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.postal-code.locality` | real | `15089-stassfurt` | GeoNames' Postleitzahlen of Germany |
@@ -763,7 +763,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.municipality.locality.lon` | real | `11.7240` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.municipality` | real | `15089` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.name` | real | `Schönebeck (Elbe)` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.municipality.locality.population` | real | `30250` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left |
+| `geo.DE.municipality.locality.population` | real | `30250` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place without a Gemeinde of its name shares, by postal codes, what its Kreis has left |
 | `geo.DE.municipality.locality.postal-code` | real | `39217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.code` | real | `39217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.locality` | real | `15089-schoenebeck-elbe` | GeoNames' Postleitzahlen of Germany |
@@ -783,7 +783,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.region.municipality.locality.lon` | real | `11.9892` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.municipality` | real | `15088` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.name` | real | `Merseburg` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.region.municipality.locality.population` | real | `34491` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left |
+| `geo.DE.region.municipality.locality.population` | real | `34491` | Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place without a Gemeinde of its name shares, by postal codes, what its Kreis has left |
 | `geo.DE.region.municipality.locality.postal-code` | real | `06217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.postal-code.code` | real | `06217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.municipality.locality.postal-code.locality` | real | `15088-merseburg` | GeoNames' Postleitzahlen of Germany |

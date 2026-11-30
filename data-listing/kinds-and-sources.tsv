@@ -284,7 +284,7 @@ geo.DE.address.region	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.street	invented	a language model's recall of street names common in Germany
 geo.DE.address.street-number	invented	invented house numbers
 geo.DE.locality	real	GeoNames' Postleitzahlen of Germany
-geo.DE.locality.population	real	Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place no Gemeinde is named after shares, by postal codes, what its Kreis has left
+geo.DE.locality.population	real	Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place without a Gemeinde of its name shares, by postal codes, what its Kreis has left
 geo.DE.municipality	real	GeoNames' Postleitzahlen of Germany
 geo.DE.municipality.name	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
 geo.DE.municipality.population	real	Destatis' Gemeindeverzeichnis, summed over its Gemeinden

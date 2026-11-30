@@ -402,18 +402,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source, the people: the same file's Gemeinde lines, whose field "Bevölkerung, insgesamt" counts
   the people of each Gemeinde on 31 December 2025, by the 2022 census (the file's `Hinweise.txt`
   says so). A Kreis weighs the people of its Gemeinden and a Land the sum of its Kreise's. A
-  locality weighs the people of the Gemeinde named after it in its Kreis, with Gemeinden of one
-  name added. A Gemeinde's name is what comes before its first comma, slash or bracket, so a place
-  that bears the bracket too matches that spelling first. A place that no Gemeinde is named after
-  shares what its Kreis has left once the places a Gemeinde is named after are taken away, by its
-  postal codes, and weighs at least one
+  locality weighs the people of the Gemeinde of its name in its Kreis, with Gemeinden of one name
+  added. A Gemeinde's name is what comes before its first comma or slash; a place whose name has
+  the bracket too matches a Gemeinde of that name, and any other place matches it without the
+  bracket. A place without a Gemeinde of its name shares what its Kreis has left once the people of
+  the places that have one are taken away, by its postal codes. Every place weighs at least one
 - Licence: GeoNames: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); Destatis:
   [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0)
   (`dl-de/by-2-0`)
 - Attribution: "Postal codes from GeoNames, www.geonames.org"; "© Statistisches Bundesamt
   (Destatis), 2026", with the licence's name and link, and that the kind is added to a Kreis's
   name, that what follows a comma is dropped, and that a place's weight is Destatis' count of its
-  Gemeinde's people or a share of one
+  Gemeinde's people or a share of what its Kreis has left
 - Rebuild: `data-import/geo-de.py`
 
 ## `geo/DE/street.tsv`, and the house-number weights of `address.json`
