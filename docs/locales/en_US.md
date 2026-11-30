@@ -44,16 +44,25 @@ pin a number for such a checker.
 
 ## ABA routing numbers
 
-`en_US.routing` prints a nine-digit ABA routing number, such as `021916694`, and has one column, `prefix`.
-It is valid, not real: the number passes the check digit, but nothing marks it unissued, so it may be a
-bank's. Its first two digits are one of the 36 prefixes of the Federal Reserve's [ABA
-numbering](https://en.wikipedia.org/wiki/ABA_routing_transit_number), each equally likely: `01` to `12` for a
-Federal Reserve district, `21` to `32` for a thrift (the district plus 20) and `61` to `72` for an electronic
-payment (the district plus 60). Six random digits follow, and `{aba()}` writes the ninth, so the weighted sum
-3, 7, 1, 3, 7, 1, 3, 7, 1 of the digits is a multiple of ten. The prefixes `00` and `80` are never drawn.
+`en_US.routing` prints a nine-digit routing number of the American Bankers Association (ABA), such as
+`021916694`, and has one column, `prefix`. It is valid, not real: the number passes the check digit,
+but nothing marks it unissued, so it may be a bank's.
 
-A checker that looks the number up in the Federal Reserve's directory refuses most of these numbers: pin a
-real number for such a checker.
+The first two digits are one of 36 prefixes the [ABA routing number
+system](https://en.wikipedia.org/wiki/ABA_routing_transit_number) allows, each equally likely:
+
+- `01` to `12`, one for each Federal Reserve district.
+- `21` to `32`, the district's prefix plus 20. Thrifts were assigned these until 1985, and some still use them.
+- `61` to `72`, the district's prefix plus 60, for non-bank payment processors and clearinghouses.
+
+The other two allowed prefixes, `00` for the US government and `80` for traveler's checks, are never drawn.
+Six random digits follow. `{aba()}` then writes the ninth, so that the digits, weighted 3, 7, 1, 3, 7, 1, 3,
+7, 1, add up to a multiple of ten. About 36 million numbers are possible, so a fixture of some thousands of
+rows starts to repeat one. A `UNIQUE` column needs a category of your own, as [Records](../../README.md#records)
+shows.
+
+A checker that looks each number up in a directory of routing numbers refuses most of these: pin a number
+from the directory for such a checker.
 
 ## US last names
 
