@@ -35,8 +35,8 @@ func TestShippedUSTaxIds(t *testing.T) {
 	})
 }
 
-// An EIN: two digits the IRS assigns to a campus or to its online application, a hyphen and seven digits. The IRS's
-// page of valid EIN prefixes lists these 83, and a prefix absent from it is never drawn.
+// An EIN: two digits, a hyphen and seven digits, the first two among the 83 prefixes the IRS's page of valid EIN
+// prefixes lists.
 func TestShippedUSEINDrawsOnlyThePrefixesTheIRSAssigns(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(21))
 	want := map[string]bool{}
