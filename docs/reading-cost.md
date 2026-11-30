@@ -3587,3 +3587,20 @@ Read most (opens and searches):
 - `data/en_US/.fejkdata.json` 1
 - `data/en_US/fs.go` 1
 - `data/en_US/itin.json` 1
+
+## Reading cost, chunk 80b216087c87, finished 2026-11-30T10:49:45Z
+
+98875 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `DATA-LICENSES.md` 6
+- `README.md` 2
+- `data-import/phone-area-se.py` 2
+- `data-import/phone_outputs_test.py` 2
+- `data/en_US/phone-area.tsv` 2
+- `data/english_test.go` 2
+- `docs/locales/en_US.md` 2
+- `data-import/geo_test.py` 1
+- `data-import/phone-de.py` 1
+- `data-import/phone_lt_test.py` 1
