@@ -187,7 +187,6 @@
 | 781 | 0.10.0 | 778 |  | **Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 786 | 0.10.0 | 782 |  | **Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 792 | 0.10.0 | 788 |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 271 | 0.10.0 |  |  | **Give `geo/FR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 325 | 0.10.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 621 | 0.10.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 627 | 0.10.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
@@ -3767,22 +3766,6 @@ Touches:
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
 - `README.md`
-
-### 271. Give `geo/FR`'s places their streets.
-
-The Base Adresse Nationale (Licence Ouverte 2.0) holds every street with its code postal.
-
-Touches:
-
-- `data-import/geo-fr.py`: `tally`, `Tally`, `places`, `main`
-- `data-import/geo_fr_test.py`
-- `data/geo/FR/street.tsv`
-- `data/geo/FR/street.json`
-- `data/geo/FR/address.json`
-- `data/geo_fr_test.go`: `TestGeoFRStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysFrenchStreetsAreInvented`
-- `docs/locales/geo.md`: `## French places`
-- `DATA-LICENSES.md`
-- `testdata/shipped_shape.txt`
 
 ### 325. Give `geo/IS`'s places their streets.
 
