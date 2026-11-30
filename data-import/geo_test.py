@@ -179,11 +179,14 @@ class GermanPlaces(unittest.TestCase):
 			gv100ad("09763", "Kempten (Allgäu)", "41"),
 			gv100ad("10041", "Regionalverband Saarbrücken", "45"),
 			gv100ad("13072", "Landkreis Rostock", "44"),
+			gv100ad("10099", "Beispiel", "45"),
+			gv100ad("10098", "A" * 50, "43"),
 		]
 		self.assertEqual(geo_de.kreis_names(kreise), {
 			"01001": "Kreisfreie Stadt Flensburg", "01051": "Kreis Dithmarschen", "03358": "Heidekreis", "03241": "Region Hannover",
 			"05162": "Rhein-Kreis Neuss", "08111": "Stadtkreis Stuttgart", "09184": "Landkreis München", "09162": "Kreisfreie Stadt München",
 			"09763": "Kreisfreie Stadt Kempten (Allgäu)", "10041": "Regionalverband Saarbrücken", "13072": "Landkreis Rostock",
+			"10099": "Regionalverband Beispiel", "10098": "Kreis " + "A" * 50,
 		})
 
 	def test_a_kreis_takes_its_name_from_destatis_whatever_geonames_spells(self) -> None:
