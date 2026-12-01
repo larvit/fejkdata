@@ -684,7 +684,7 @@ fr_FR.word.any	string
 fr_FR.word.noun	string
 fr_FR.word.noun.plural
 fr_FR.word.verb	string
-geo.DE.address	format "{street} {street-number}\n{postal-code} {locality}"	reads geo.DE.locality geo.DE.street	columns street street-number postal-code locality municipality region
+geo.DE.address	format "{street} {street-number}\n{postal-code} {locality}"	reads geo.DE.locality	columns street street-number postal-code locality municipality region
 geo.DE.address.locality	string
 geo.DE.address.municipality	string
 geo.DE.address.postal-code	string
@@ -701,6 +701,9 @@ geo.DE.locality.population	string
 geo.DE.locality.postal-code
 geo.DE.locality.postal-code.code
 geo.DE.locality.postal-code.locality
+geo.DE.locality.street
+geo.DE.locality.street.locality
+geo.DE.locality.street.name
 geo.DE.municipality	format "{name}"	key code	name name	weight population	parent region	columns code name region population
 geo.DE.municipality.code	string
 geo.DE.municipality.locality
@@ -713,6 +716,9 @@ geo.DE.municipality.locality.population
 geo.DE.municipality.locality.postal-code
 geo.DE.municipality.locality.postal-code.code
 geo.DE.municipality.locality.postal-code.locality
+geo.DE.municipality.locality.street
+geo.DE.municipality.locality.street.locality
+geo.DE.municipality.locality.street.name
 geo.DE.municipality.name	string
 geo.DE.municipality.population	string
 geo.DE.municipality.region	string
@@ -733,13 +739,17 @@ geo.DE.region.municipality.locality.population
 geo.DE.region.municipality.locality.postal-code
 geo.DE.region.municipality.locality.postal-code.code
 geo.DE.region.municipality.locality.postal-code.locality
+geo.DE.region.municipality.locality.street
+geo.DE.region.municipality.locality.street.locality
+geo.DE.region.municipality.locality.street.name
 geo.DE.region.municipality.name
 geo.DE.region.municipality.population
 geo.DE.region.municipality.region
 geo.DE.region.name	string
 geo.DE.region.population	string
 geo.DE.region.timezone	string
-geo.DE.street	format "{name}"	columns name
+geo.DE.street	format "{name}"	parent locality	columns name locality
+geo.DE.street.locality	string
 geo.DE.street.name	string
 geo.DK.address	format "{street} {street-number}\n{postal-code} {locality}"	reads geo.DK.locality	columns street street-number postal-code locality municipality region
 geo.DK.address.locality	string
