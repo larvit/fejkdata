@@ -11,7 +11,7 @@
     { "format": "{int(100,999)}{upper(1)}", "weight": 33184 },
     { "format": "{int(1000,9999)}{upper(1)}", "weight": 2337 }
   ],
-  "postal-code": "{l.postal-code.code}",
+  "postal-code": "{l.street.postal-code}",
   "locality": "{l.name}",
   "municipality": "{l..municipality.name}",
   "region": "{l..municipality..region.name}"

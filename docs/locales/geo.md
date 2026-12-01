@@ -1,6 +1,6 @@
 # `geo`
 
-The `geo` namespace holds one tree per country under its alpha-2 code: five [linked tables](../../README.md#linked-tables) named alike, and an `address` record binding one locality and drawing its postal code inside it, and its street too where the country's streets are real. A locale's `address` prints that record, and each of its columns describes the address printed.
+The `geo` namespace holds one tree per country under its alpha-2 code: five [linked tables](../../README.md#linked-tables) named alike, and an `address` record binding one locality and drawing its postal code inside it, and its street too where the country's streets are real. In `geo.FI`, `geo.FR` and `geo.NO` a street has one row per postal code it runs under, with that code in its `postal-code` column, and the record prints the street beside the code of the row it draws. A locale's `address` prints that record, and each of its columns describes the address printed.
 
 | Table | `geo.DE` | `geo.DK` | `geo.EE` | `geo.FI` | `geo.FR` | `geo.LT` | `geo.LV` | `geo.NO` | `geo.SE` | `geo.US` | Weight |
 |-------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|--------|
@@ -8,7 +8,7 @@ The `geo` namespace holds one tree per country under its alpha-2 code: five [lin
 | `municipality` | Kreis, by code or name | kommune, by code or name | vald or linn, by EHAK code (`0198`) or name | kunta, by code or name, with its `swedish-name` | département, by code (`2A`) or name | savivaldybė, by its code in the register (`13`) or name | pagasts or pilsēta, by ATVK code (`0048460`) or name | kommune, by code or name | kommun, by code or name | county, by FIPS code or name | population |
 | `locality` | place name within a Kreis, by code: every one with an accuracy, GeoNames' measure of how exactly it knows the point | postdistrikt, by name: every one with a street address in Danmarks Adresseregister | asustusüksus, or a linn whole, by EHAK code (`0784`): every one with a street in the address data | postitoimipaikka, by name, with its `swedish-name`: every one with a street in Posti's basic address file under a normal postinumero with residents | commune, by INSEE code (`75056`): every one with people and a street in the Base Adresse Nationale | gyvenamoji vietovė, by its code in the register (`31003`): every one with an address on a street | pilsēta or ciems, by its code in the State Address Register (`100003003`): every one with an address on a street | poststed, by name: every one with a street address in Kartverket's register | postort, by name; [`geo-se.py`](../../data-import/geo-se.py)'s `localities` picks the candidates, and one with no street is dropped | incorporated place, by GEOID or name; Hawaii has none | DE: the population of the Gemeinde of its name, else a share of what its Kreis has left, by postal codes, as [below](#german-places); DK and NO: the kommune's population, shared out over its postdistrikter or poststeder by their addresses; EE, LT and LV: its population, with [exceptions](#estonian-places); FI: its postinumerot's residents; FR: the commune's population; SE: tätort population, the kommun's where the postort names it, the småort's where one holds the postort's centre, else 200; US: place population |
 | `postal-code` | Postleitzahl, one row per place it holds: every one with an accuracy | postnummer with a street address, by code | sihtnumber, one row per place it holds | normal postinumero with a street and residents, by code | code postal, one row per commune it holds | pašto kodas, written `LT-04339`, one row per place it holds | pasta indekss, written `LV-1050`, one row per place it holds | postnummer with a street address, by code | postnummer with street delivery, by code | ZCTA, by code | DE: one; DK, EE, FR, LT, LV and NO: addresses; FI: residents in Statistics Finland's Paavo; SE: one; US: address ranges |
-| `street` | invented street name, belonging to no place | street name, every one in Danmarks Adresseregister | street name, every one that ends in a kind of street, such as `tn` or `tee` | street name, every one [`geo-fi.py`](../../data-import/geo-fi.py)'s `street_name` accepts, with its `swedish-name` | street name, per commune the tenth with most addresses, at least ten, or all it has | street name, every one with a numbered address | street name, every one with a numbered address | street name, every one [`geo-no.py`](../../data-import/geo-no.py)'s `street_name` accepts | gatunamn, every one [`geo-se.py`](../../data-import/geo-se.py)'s `street_name` accepts | street name, per place the quarter with most address ranges, at least ten | DE: one; DK, EE, FR, LT, LV and NO: addresses; FI: ranges in Posti's basic address file; SE: segments; US: address ranges |
+| `street` | invented street name, belonging to no place | street name, every one in Danmarks Adresseregister | street name, every one that ends in a kind of street, such as `tn` or `tee` | street name, every one [`geo-fi.py`](../../data-import/geo-fi.py)'s `street_name` accepts, with its `swedish-name`, one row per postinumero | street name, per commune the tenth with most addresses, at least ten, or all it has, one row per code postal | street name, every one with a numbered address | street name, every one with a numbered address | street name, every one [`geo-no.py`](../../data-import/geo-no.py)'s `street_name` accepts, one row per postnummer | gatunamn, every one [`geo-se.py`](../../data-import/geo-se.py)'s `street_name` accepts | street name, per place the quarter with most address ranges, at least ten | DE: one; DK, EE, FR, LT, LV and NO: addresses; FI: ranges in Posti's basic address file, and FI, FR and NO count them under the row's postal code; SE: segments; US: address ranges |
 
 ## Across countries
 
@@ -51,7 +51,9 @@ A postitoimipaikka, a kunta and a street each have a `swedish-name`. A postitoim
 Posti gives its postinumerot most often, written as a place name, such as `Helsingfors` for `Helsinki`. A kunta's is
 Statistics Finland's, such as `Åbo` for `Turku`. A street's is the one Posti gives it most often in its
 postitoimipaikka, such as `Nylandsvägen` for `Uudenmaantie`. Where the source gives none, `swedish-name` holds the
-Finnish name. A Finnish street sits under each postitoimipaikka where Posti lists it.
+Finnish name. A Finnish street sits under each postitoimipaikka where Posti lists it, as one row for each
+postinumero with residents that Posti lists it under, and `{/geo.FI.address}` prints the street beside the postinumero
+of the row it draws. A row weighs the street's ranges under its postinumero.
 
 ## French places
 
@@ -70,8 +72,8 @@ A street is a street name that the Base Adresse Nationale holds for a commune, w
 a house number of 1 to 9999. A name that [`geo.py`](../../data-import/geo.py)'s `cleanly_written` refuses, such as an
 empty one, is left out. A commune ships the tenth of its street names with most addresses, at least ten, or all of them
 where it has fewer. A commune with no street ships no place. Paris, Lyon and Marseille hold their arrondissements'
-streets together. `{/geo.FR.address}` draws a commune, then a street name of it and a postal code of it, each on its
-own. A commune with several postal codes may print a street beside the code of another part of it.
+streets together. A street is one row for each postal code its addresses carry, weighing the addresses under that code,
+and `{/geo.FR.address}` prints the street beside the postal code of the row it draws.
 
 A street number runs from 1 to 9999. One, two, three and four digits are each drawn in the share of the Base Adresse
 Nationale's addresses that have as many. About one in twenty-five ends in ` bis`, as theirs do. A `ter`, a `quater` or a
@@ -152,7 +154,8 @@ place name, `Mo i Rana`. A kommune or fylke that has an official name in more th
 such as `Trondheim - Tråante`, ships the Norwegian one, `Trondheim`, which Kartverket writes.
 Kommuner that share a name keep Statistics Norway's fylke in brackets, `Herøy (Nordland)` and
 `Herøy (Møre og Romsdal)`, so each name selects one. A Norwegian street sits under each poststed
-where it has an address.
+where it has an address, as one row for each postnummer its addresses there carry, and
+`{/geo.NO.address}` prints the street beside the postnummer of the row it draws.
 
 ## Swedish places
 

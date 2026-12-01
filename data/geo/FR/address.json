@@ -2,16 +2,16 @@
   "format": "{street-number} {street}\n{postal-code} {locality}",
   "street": "{.locality as l}{l.street.name}",
   "street-number": [
-    { "format": "{int(1,9)}", "weight": 7941911 },
-    { "format": "{int(10,99)}", "weight": 11536308 },
-    { "format": "{int(100,999)}", "weight": 3846249 },
-    { "format": "{int(1000,9999)}", "weight": 736655 },
-    { "format": "{int(1,9)} bis", "weight": 387961 },
-    { "format": "{int(10,99)} bis", "weight": 524504 },
-    { "format": "{int(100,999)} bis", "weight": 61453 },
-    { "format": "{int(1000,9999)} bis", "weight": 4136 }
+    { "format": "{int(1,9)}", "weight": 7942077 },
+    { "format": "{int(10,99)}", "weight": 11536328 },
+    { "format": "{int(100,999)}", "weight": 3846570 },
+    { "format": "{int(1000,9999)}", "weight": 736782 },
+    { "format": "{int(1,9)} bis", "weight": 387995 },
+    { "format": "{int(10,99)} bis", "weight": 524512 },
+    { "format": "{int(100,999)} bis", "weight": 61451 },
+    { "format": "{int(1000,9999)} bis", "weight": 4134 }
   ],
-  "postal-code": "{l.postal-code.code}",
+  "postal-code": "{l.street.postal-code}",
   "locality": "{l.name}",
   "municipality": "{l..municipality.name}",
   "region": "{l..municipality..region.name}"

@@ -45,6 +45,11 @@ COLUMNS = {
 	"postal_code": ["code", "locality", "addresses"],
 	"street": ["name", "locality", "addresses"],
 }
+# An address's postal-code template: drawn inside the locality apart from the street, then read from the street's row,
+# which is the row the street field draws, since the name l keeps it.
+POSTAL_CODE = {False: "{l.postal-code.code}", True: "{l.street.postal-code}"}
+# A street table's columns where each row pairs the street with one of its postal codes, as paired_streets does.
+PAIRED_STREET = ["name", "locality", "postal-code", "addresses"]
 
 
 def parser(doc: str, country: str, street_share: float, **own: dict[str, Any]) -> argparse.ArgumentParser:
@@ -164,6 +169,21 @@ def top_streets[K](count: Mapping[tuple[K, str], int], share: float, minimum: in
 	return {locality: [{"name": name, "locality": locality, column: n} for n, name in sorted(named, key=lambda s: (-s[0], s[1]))[:max(minimum, math.ceil(len(named) * share))]] for locality, named in of.items()}
 
 
+def paired_streets[K](count: Mapping[tuple[K, str, str], int], share: float, minimum: int, column: str) -> dict[K, list[Row]]:
+	"""count maps (locality, street name, postal code) to a count. Returns, per locality, the names top_streets keeps by
+	their counts summed over postal codes, as one row per postal code of each name, sorted by code; each row holds the
+	code under "postal-code" and the pair's count under column."""
+	total: collections.Counter[tuple[K, str]] = collections.Counter()
+	codes: dict[tuple[K, str], list[tuple[str, int]]] = collections.defaultdict(list)
+	for (locality, name, code), n in count.items():
+		total[(locality, name)] += n
+		codes[(locality, name)].append((code, n))
+	return {
+		locality: [{"name": row["name"], "locality": locality, "postal-code": code, column: n} for row in rows for code, n in sorted(codes[(locality, row["name"])])]
+		for locality, rows in top_streets(total, share, minimum, column).items()
+	}
+
+
 def fence[K](regions: Mapping[str, Row], municipalities: Mapping[str, Row], localities: Mapping[K, Row], streets: Mapping[K, object], postal_codes: Mapping[K, object]) -> tuple[Tables, Tables]:
 	"""Meet the loader's fence that every parent row has a child row. Keeps each locality with entries in both streets
 	and postal_codes, then each municipality and region left with a child.
@@ -269,9 +289,12 @@ def number_range(number: int, lettered: bool) -> tuple[int, bool]:
 	return next(i for i, (_, top) in enumerate(NUMBER_RANGES) if number <= top), lettered
 
 
-def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, layout: str = LAYOUT) -> str:
+def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, layout: str = LAYOUT, paired: bool = False) -> str:
 	"""A country's address, its street-number choice weighted by numbers, which counts house numbers by number_range.
-	letter is the template that draws a number's delivery letter, and layout the format that prints the address."""
+	letter is the template that draws a number's delivery letter, and layout the format that prints the address.
+	Where paired, the postal code is the one in the drawn street's row, as paired_streets writes it; otherwise the
+	street and the postal code are drawn apart inside the locality."""
+	postal_code = POSTAL_CODE[paired]
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{letter if lettered else ""}", "weight": {numbers[(i, lettered)]} }}'
 		for lettered in (False, True) for i, (low, top) in enumerate(NUMBER_RANGES) if numbers[(i, lettered)]
@@ -280,7 +303,7 @@ def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, l
 		f'{{\n  "format": "{layout}",\n'
 		'  "street": "{.locality as l}{l.street.name}",\n'
 		f'  "street-number": [\n{items}\n  ],\n'
-		'  "postal-code": "{l.postal-code.code}",\n  "locality": "{l.name}",\n'
+		f'  "postal-code": "{postal_code}",\n  "locality": "{{l.name}}",\n'
 		'  "municipality": "{l..municipality.name}",\n  "region": "{l..municipality..region.name}"\n}\n'
 	)
 

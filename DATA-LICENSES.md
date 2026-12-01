@@ -513,9 +513,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Files: `geo/FI/locality.tsv`, `postal-code.tsv`, `street.tsv`, and the house-number weights of
   `address.json`
-- Source: [Posti](https://www.posti.fi/)'s postcode file `PCF_20261113`, downloaded 2026-11-13, for
-  each normal postinumero's postitoimipaikka, and its basic address file `BAF_20261107`, downloaded
-  2026-11-13, for each street under a postinumero with its Swedish name, kunta and house number
+- Source: [Posti](https://www.posti.fi/)'s postcode file `PCF_20261201`, downloaded 2026-12-01, for
+  each normal postinumero's postitoimipaikka, and its basic address file `BAF_20261128`, downloaded
+  2026-12-01, for each street under a postinumero with its Swedish name, kunta and house number
   ranges; each postinumero is weighted by its residents in [Statistics
   Finland](https://stat.fi/en)'s Paavo table
   [12ey](https://pxdata.stat.fi/PxWeb/pxweb/fi/Postinumeroalueittainen_avoin_tieto/), on 31 December
@@ -548,7 +548,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2023"](https://www.insee.fr/fr/statistiques/8680726), published 18 December 2025, for each région,
   département and commune within the limits of 1 January 2025, with the commune's municipal
   population; the file leaves out Mayotte and the overseas collectivities. The [Base Adresse
-  Nationale](https://adresse.data.gouv.fr/)'s address file `adresses-france.csv.gz` of 30 November
+  Nationale](https://adresse.data.gouv.fr/)'s address file `adresses-france.csv.gz` of 1 December
   2026, for the postal codes a commune's addresses are filed under, each weighted by its addresses
   there, for the commune's point, the mean of its addresses' points, for how often a house number
   has one to four digits, bare or with `bis`, and for the street names of a commune, each weighted
