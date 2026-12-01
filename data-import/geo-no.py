@@ -4,10 +4,9 @@
 
 Every street address (vegadresse) in the register names its street, number, postnummer, poststed and kommune.
 A poststed is a locality, with each postnummer and street its addresses spell, each weighted by its addresses. A
-street is a row for each postnummer its addresses there carry, weighted by those addresses, and the address record prints the
-postnummer of the street row it draws. A
-poststed's kommune is the one holding most of its addresses. Its population is each kommune's, from SSB, shared
-out over that kommune's poststeder by their addresses there: a poststed has no population of its own, and an
+street is a row for each postnummer its addresses there carry, weighted by those addresses, and the address record
+prints the postnummer of the street row it draws. A poststed's kommune is the one holding most of its addresses. Its
+population is each kommune's, from SSB, shared out over that kommune's poststeder by their addresses there: a poststed has no population of its own, and an
 address in Oslo houses more people than one in a village. The register spells a poststed in capitals, and
 `recased` writes it as a place name. address.json draws a house number as often as the register's addresses
 carry one of its length, with a letter or without.

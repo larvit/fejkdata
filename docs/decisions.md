@@ -665,7 +665,9 @@ item 465 lands.
 2026-10-11. `geo-fr.py --street-share 1` writes every street name of the Base Adresse
 Nationale (BAN) of 30 November 2026 that has an address with a house number of 1 to 9999:
 2.18 million rows in 59 MB. A tenth of each commune's names, at least ten, or all of them
-where a commune has fewer, is 402,000 names. They take 403,000 rows and 13.4 MB, since a street is one row per postal code. That is fewer than the 475,000 rows
+where a commune has fewer, is 402,000 names.
+In the BAN of 1 December 2026 they take 403,000 rows and 13.4 MB, since a street is one
+row per postal code. That is fewer than the 475,000 rows
 of `geo.US`'s streets, which hold a quarter of the US's. A commune ships the names with
 most addresses, so the streets a test author finds are the ones people live on, and each
 name weighs its addresses. `--street-share` and `--min-streets` build another set. A
