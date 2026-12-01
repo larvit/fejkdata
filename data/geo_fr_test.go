@@ -201,8 +201,8 @@ func TestGeoFRStreetsBelongToACommuneAndWeighTheirAddresses(t *testing.T) {
 	withStreet := map[string]bool{}
 	seen := map[string]bool{}
 	for _, r := range fejktest.TSVRows(t, "geo/FR/street.tsv") {
-		if len(r) != 3 {
-			t.Fatalf("a street row holds %v, want its name, its locality and its addresses", r)
+		if len(r) != 4 {
+			t.Fatalf("a street row holds %v, want its name, its locality, its postal code and its addresses", r)
 		}
 		if communes[r["locality"]] == nil {
 			t.Fatalf("the street %q lies in the locality %q, which geo/FR/locality.tsv does not hold", r["name"], r["locality"])
@@ -210,8 +210,8 @@ func TestGeoFRStreetsBelongToACommuneAndWeighTheirAddresses(t *testing.T) {
 		if n, err := strconv.Atoi(r["addresses"]); err != nil || n < 1 {
 			t.Fatalf("the street %q in %q weighs %q addresses, want a count of at least 1", r["name"], r["locality"], r["addresses"])
 		}
-		if key := r["locality"] + "|" + r["name"]; seen[key] {
-			t.Errorf("geo/FR/street.tsv holds %q twice in %q", r["name"], r["locality"])
+		if key := r["locality"] + "|" + r["name"] + "|" + r["postal-code"]; seen[key] {
+			t.Errorf("geo/FR/street.tsv holds %q twice in %q under %q", r["name"], r["locality"], r["postal-code"])
 		} else {
 			seen[key] = true
 		}
