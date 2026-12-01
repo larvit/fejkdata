@@ -1,5 +1,4 @@
 {
-	"$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-js/v10.1.1/packages/core/schema/stryker-schema.json",
 	"mutate": ["index.js"],
 	"testRunner": "command",
 	"commandRunner": {

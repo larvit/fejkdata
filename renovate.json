@@ -106,6 +106,13 @@
       "automerge": false
     },
     {
+      "description": "StrykerJS waits for the maintainer: the gate doesn't build the npm-package-mutate stage",
+      "matchPackageNames": [
+        "@stryker-mutator/core"
+      ],
+      "automerge": false
+    },
+    {
       "description": "A runner update waits for the maintainer, since jobs no pull request runs, such as the release, run on the runner",
       "matchDatasources": [
         "github-runners"
