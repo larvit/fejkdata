@@ -1362,12 +1362,12 @@ the first such country.
   The extract writes `Straße` as `Str.`, so the import spells it out again.
 - **A street lies in a place its postal code names in its Gemeinde's Kreis**, as `data-import/geo-de.py`'s `place_of`
   states. A street that fits no place is dropped.
-- **A place ships a tenth of its street names, at least ten or all it has**, as `geo.FR` does: 165,326 rows in 4.9 MB.
+- **A place ships a tenth of its street names, at least ten or all it has**, as `geo.FR` does: 165,286 rows in 4.9 MB.
   The extract counts no addresses. So the names it lists most often in the place come first, as a street has a row for
-  each postal code, borough and suburb it crosses, and a long street is a known one. Then come the names most places
-  hold. Ranked by those places alone, Hamburg shipped no Reeperbahn. Each street of a place weighs the same.
+  each postal code, borough and suburb it crosses, and a long street is a known one. Then come the names held by the
+  largest number of places. Ranked by those places alone, Hamburg shipped no Reeperbahn. Each street of a place weighs the same.
 - **A place with no street ships no place**, since a parent row with no child row is a load error. That leaves 11,387
-  of 13,110 places, holding 98.7% of the people, and 8,055 of 8,174 postal codes.
+  of 13,110 places, holding 98.7% of the people, and 8,054 of 8,173 postal codes.
 
 Valid while OpenPLZ publishes the extract; without it, the import reads the OpenStreetMap file itself.
 
