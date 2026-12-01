@@ -1349,18 +1349,27 @@ record the result here. A region's locales ship before the next region's; within
 the plan's scores order them. Each locale carries goal 2.1's categories, and its `address`
 reads its country's `geo/` tree by reference.
 
-## A country with no open address register covering it whole draws invented streets
+## A country with no open address register covering it whole takes OpenStreetMap's streets, and `geo.DE` ships a tenth of each place's, the ones OpenPLZ lists most often first
 
-2026-11-14, decided by the maintainer. Serves goal 2.1. Where no open register covers a
-country's streets, the only source is OpenStreetMap. ODbL binds a database derived from it
-to share-alike and attribution, and every program linking that country's geo package would
-inherit both terms. So that country's `address` draws an invented street: names from a
-language model's recall, each weighing the same, as the project principle for `da_DK.company`
-states. A half address helps no one, and an invented street is better than none.
-The `geo` page's section for each such country says that its streets are invented.
-`data-import/geo.py`'s `invented_streets` builds the fallback, and `geo.DE` is its first user. Goal 3 allows invented values but ranks them after
-real ones, so a country's streets offer one kind until `todo.md` item 218 gives it its real
-streets. Valid until `todo.md` item 218 ships: the decision "The project takes open licences, share-alike ones included" accepts ODbL data.
+2026-12-01, by the chunk that shipped `todo.md` item 218, whose tagline the maintainer approved. Goals 3 and 3.2: a real
+street comes before an invented one, and the decision "The project takes open licences, share-alike ones included"
+accepts the ODbL. It replaces the decision of 2026-11-14 under which such a country drew invented streets. `geo.DE` is
+the first such country.
+
+- **The source is OpenPLZ's extract, not the OpenStreetMap file.** [OpenPLZ](https://www.openplzapi.org/) publishes
+  Germany's streets from OpenStreetMap as one CSV of 55 MB under the ODbL, each row with its postal code, Gemeinde,
+  borough and suburb. Germany's OpenStreetMap file is over 4 GB, and reading it needs a parser the import doesn't have.
+  The extract writes `Straße` as `Str.`, so the import spells it out again.
+- **A street lies in a place its postal code names in its Gemeinde's Kreis**, as `data-import/geo-de.py`'s `place_of`
+  states. A street that fits no place is dropped.
+- **A place ships a tenth of its street names, at least ten or all it has**, as `geo.FR` does: 165,326 rows in 4.9 MB.
+  The extract counts no addresses. So the names it lists most often in the place come first, as a street has a row for
+  each postal code, borough and suburb it crosses, and a long street is a known one. Then come the names most places
+  hold. Ranked by those places alone, Hamburg shipped no Reeperbahn. Each street of a place weighs the same.
+- **A place with no street ships no place**, since a parent row with no child row is a load error. That leaves 11,387
+  of 13,110 places, holding 98.7% of the people, and 8,055 of 8,174 postal codes.
+
+Valid while OpenPLZ publishes the extract; without it, the import reads the OpenStreetMap file itself.
 
 ## The apt, dnf and apk repositories are static files on GitHub Pages, holding the latest release only
 

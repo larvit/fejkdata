@@ -44,12 +44,12 @@ da_DK.word-adj	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-adv	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-noun	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-verb	real	COR₁, Dansk Sprognævn's central word register
-de_DE.address	real, invented	real place and postal code from GeoNames; the street and house number are invented
+de_DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 de_DE.address.locality	real	GeoNames' Postleitzahlen of Germany
 de_DE.address.municipality	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
 de_DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany
 de_DE.address.region	real	GeoNames' Postleitzahlen of Germany
-de_DE.address.street	invented	a language model's recall of street names common in Germany
+de_DE.address.street	real	OpenStreetMap, as OpenPLZ extracts its German streets
 de_DE.address.street-number	invented	invented house numbers
 de_DE.color	real, valid	hand-written colour names, or a random hex code in two draws of three
 de_DE.company	invented	legal-form weights from Destatis; name shapes from a language model's recall
@@ -278,12 +278,12 @@ fr_FR.word-adj	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-adv	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-noun	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-verb	real	the English Wiktionary's French words, through kaikki.org
-geo.DE.address	real, invented	real place and postal code from GeoNames; the street and house number are invented
+geo.DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 geo.DE.address.locality	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.municipality	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
 geo.DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.region	real	GeoNames' Postleitzahlen of Germany
-geo.DE.address.street	invented	a language model's recall of street names common in Germany
+geo.DE.address.street	real	OpenStreetMap, as OpenPLZ extracts its German streets
 geo.DE.address.street-number	invented	invented house numbers
 geo.DE.locality	real	GeoNames' Postleitzahlen of Germany
 geo.DE.locality.population	real	Destatis' Gemeindeverzeichnis, its Gemeinde's people; a place without a Gemeinde of its name shares, by postal codes, what its Kreis has left
@@ -294,7 +294,7 @@ geo.DE.postal-code	real	GeoNames' Postleitzahlen of Germany
 geo.DE.region	real	GeoNames' Postleitzahlen of Germany
 geo.DE.region.municipality.name	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
 geo.DE.region.population	real	Destatis' Gemeindeverzeichnis, summed over its Gemeinden
-geo.DE.street	invented	a language model's recall of street names common in Germany
+geo.DE.street	real	OpenStreetMap, as OpenPLZ extracts its German streets
 geo.DK.address	real, invented	real postdistrikt, postnummer and street from DAR; the house number is invented
 geo.DK.address.locality	real	Danmarks Adresseregister
 geo.DK.address.municipality	real	Statistics Denmark's NUTS classification and FOLK1A

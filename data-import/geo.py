@@ -31,8 +31,6 @@ LAYOUT = "{street} {street-number}\\n{postal-code} {locality}"
 # The template that draws a house number's delivery letter unless an importer passes another.
 UPPER = "{upper(1)}"
 NUMBER_RANGES = ((1, 9), (10, 99), (100, 999), (1000, 9999))
-# An invented street's name: a letter first, then letters, digits and the space, full stop, apostrophe and hyphen that join them.
-STREET = re.compile(r"^[^\W\d_][^\W_]*([ .'-]+[^\W_]+)*\.?$")
 # What a register writes badly in a street name: a space at an edge or doubled, a trailing comma or semicolon, a
 # remark in parentheses, the name said twice, or a UTF-8 byte pair read as Latin-1, as in Ã¤.
 BADLY_WRITTEN = re.compile(r"^\s|\s$|\s\s|[,;]$|[()]|^(.+) \1$|[\u00c2-\u00f4][\u0080-\u00bf]")
@@ -104,23 +102,6 @@ class Nearest[T]:
 				return best
 			ring += 1
 		return best
-
-
-def invented_streets(recalled: str) -> list[Row]:
-	"""The rows of a country's invented streets, for a country with no open address register covering it whole. recalled
-	holds one street name a line, as a language model recalls streets common in the country; a blank line is skipped.
-	Each name weighs the same, so a row holds the name alone. Exits on a name listed twice, on one that is no street name,
-	and on an empty list."""
-	names = [line.strip() for line in recalled.splitlines() if line.strip()]
-	if not names:
-		sys.exit("street names: none listed")
-	for name in names:
-		if not STREET.match(name):
-			sys.exit(f"street names: {name!r} is not a street name")
-	dupes = sorted({n for n in names if names.count(n) > 1})
-	if dupes:
-		sys.exit(f"street names: listed twice: {', '.join(dupes)}")
-	return [{"name": name} for name in sorted(names)]
 
 
 class Counts:

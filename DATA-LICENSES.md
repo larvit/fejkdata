@@ -433,14 +433,29 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Gemeinde's people or a share of what its Kreis has left
 - Rebuild: `data-import/geo-de.py`
 
-## `geo/DE/street.tsv`, and the house-number weights of `address.json`
+## `geo/DE/street.tsv`
 
-- Source: a language model's recall of street names common in Germany, as no open register is known
-  to cover the country whole; every name weighs the same and belongs to no place, and the weights of
-  the house-number lengths are estimates
+- Source: [OpenStreetMap](https://www.openstreetmap.org/)'s German streets, as
+  [OpenPLZ](https://www.openplzapi.org/)'s
+  [`streets.updated.csv`](https://github.com/openpotato/openplzapi.data/blob/main/src/de/osm/streets.updated.csv)
+  extracts them, fetched on 1 December 2026: each street's name, read with `Str.` spelled out as
+  `Straße`, and its postal code, Gemeinde, borough and suburb, which place it in a locality of
+  `geo/DE/locality.tsv`. A name with a quotation mark, a bracket or a mark that joins two names is
+  left out, and so is a street that fits no place. A place ships a tenth of its street names, at
+  least ten or all it has, the names the extract lists most often in it first, and every street of
+  a place weighs the same. A place with no street is left out of `locality.tsv` and
+  `postal-code.tsv`
+- Licence: [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL),
+  share-alike: a database made from the table stays under the ODbL
+- Attribution: "© OpenStreetMap contributors", with the licence's name and link
+- Rebuild: `data-import/geo-de.py`
+
+## The house-number weights of `geo/DE/address.json`
+
+- Source: hand-written; the weights of the house-number lengths are estimates
 - Licence: the project's own [LICENSE](LICENSE)
 - Attribution: none required
-- Rebuild: `data-import/geo-de.py`, hand-written
+- Rebuild: hand-written
 
 ## `geo/DK/locality.tsv` and 3 more
 
