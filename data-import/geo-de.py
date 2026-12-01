@@ -17,14 +17,14 @@
   (Holstein)" does, matches a Gemeinde of that name, and any other place matches it without the bracket, so "Naumburg
   (Saale), Stadt" is the Gemeinde of Naumburg. A place without a Gemeinde of its name shares what its Kreis has left once
   the people of the places that have one are taken away, by its postal codes. Every place weighs at least one.
-- The streets are OpenStreetMap's, as OpenPLZ extracts them (streets.updated.csv, ODbL 1.0): a street's name, the postal
-  code area and the Gemeinde its centre lies in, and the borough and suburb where OpenStreetMap maps one. OpenPLZ writes
+- The streets are OpenStreetMap's, as OpenPLZ extracts them (streets.updated.csv, ODbL 1.0): a row for each postal
+  code, Gemeinde, borough and suburb a street of one name crosses, the last two where OpenStreetMap maps one. OpenPLZ writes
   "Straße" as "Str.", so the import spells it out again. A name NOT_A_STREET matches or geo.cleanly_written refuses is dropped.
 - A street lies in a place its postal code names in the Gemeinde's Kreis: the only such place, or else the one named as
   its suburb, its borough or its Gemeinde, the smallest first. A street that names none of several places is dropped.
 - OpenPLZ counts no addresses, so each street of a place weighs the same. A place ships --street-share of its street
-  names, at least --min-streets or all it has: first the names most of OpenPLZ's rows give it, as a street has a row for
-  each postal code, borough and suburb it crosses, then the names most places in Germany hold, then by name. A place with
+  names, at least --min-streets or all it has: first the names with the most rows in the place, since a
+  long street has many, then the names held by the largest number of places in Germany, then by name. A place with
   no street ships no place, and no postal code.
 """
 import argparse
@@ -64,7 +64,7 @@ OPENPLZ = "https://raw.githubusercontent.com/openpotato/openplzapi.data/main/src
 # The share of a place's street names the default embed holds.
 STREET_SHARE = 0.1
 # What OpenStreetMap's mappers write in a name that is no street's: a quotation mark, or a mark that joins two names.
-NOT_A_STREET = re.compile(r'["/,+&;]')
+NOT_A_STREET = re.compile(r'["/,+&;:]| [-–—] |[–—]|^weg\d|^(name|ohne Namen|Baustelle)$|^leider |^\S*[Rr]adweg\b|^Veloroute |\bAbschnitt \d|^Zufahrt |\bServiceweg\b|^ehemalige ')
 
 
 class Entry(NamedTuple):
@@ -210,9 +210,9 @@ def street_entries(raw: Iterable[str]) -> list[Street]:
 
 
 def place_of(street: Street, candidates: set[str]) -> str | None:
-	"""The one of candidates, the codes of the localities a street's postal code names in its Kreis, that the street lies
-	in: the only one, or else the first that one of the street's places names, as gemeinde_names reads a name. Where
-	none does, a place also names the one candidate whose name starts or ends with the place's whole words, or the other
+	"""The code of the locality a street lies in, or None. candidates holds the codes of the localities its postal code
+	names in its Kreis. A lone candidate wins. Otherwise the first candidate wins that bears the name of one of the
+	street's places, as gemeinde_names reads a name. Where none does, a place also names the one candidate whose name starts or ends with the place's whole words, or the other
 	way round: "Reinfeld" names "Reinfeld (Holstein)", and "Goethestadt Bad Lauchstädt" names "Bad Lauchstädt"."""
 	if len(candidates) == 1:
 		return next(iter(candidates))
@@ -275,7 +275,7 @@ def main() -> None:
 	a = geo.parser(__doc__, "DE", STREET_SHARE).parse_args()
 	cache, out = geo.directories(a)
 	regions, municipalities, localities, postal_codes = places(lines(cache), gv100ad_lines(cache))
-	streets = geo.top_streets(placed_streets(street_entries(street_lines(cache)), postal_codes), a.street_share, a.min_streets, "places")
+	streets = geo.top_streets(placed_streets(street_entries(street_lines(cache)), postal_codes), a.street_share, a.min_streets, "rank")
 	codes_of = collections.Counter(r["locality"] for r in postal_codes)
 	kept, dropped = geo.fence(*({r["code"]: r for r in rows} for rows in (regions, municipalities, localities)), streets, codes_of)
 	geo.log_dropped_localities(dropped["locality"])

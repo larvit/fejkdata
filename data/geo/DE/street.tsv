@@ -76,7 +76,6 @@ Reepschlägerbahn	01001-flensburg
 Westring	01002-kiel
 Eckernförder Straße	01002-kiel
 Knooper Weg	01002-kiel
-Veloroute 10	01002-kiel
 Mühlenweg	01002-kiel
 Kuckucksweg	01002-kiel
 Ostring	01002-kiel
@@ -190,6 +189,7 @@ Eichendorffstraße	01002-kiel
 Marienstraße	01002-kiel
 Lärchenweg	01002-kiel
 Kurze Straße	01002-kiel
+Brückenstraße	01002-kiel
 Ziegelstraße	01003-luebeck
 Fackenburger Allee	01003-luebeck
 Puppenbrücke	01003-luebeck
@@ -1732,11 +1732,11 @@ Alter Schulweg	01053-grabau
 Lauenburger Straße	01053-grabau
 Haselmausweg	01053-grabau
 Auf dem Ruhm	01053-grabau
-Nordumgehung Abschnitt 2	01053-grabau
 Auf der Bullenkoppel	01053-grabau
 Grover Weg	01053-grabau
 Hetraweg	01053-grabau
 Hof Rülau	01053-grabau
+Riedenkampsweg	01053-grabau
 Schulstraße	01053-grambek
 Ringstraße	01053-grambek
 Lindenweg	01053-grambek
@@ -4746,7 +4746,6 @@ Eichendorffstraße	01056-pinneberg
 Lärchenweg	01056-pinneberg
 Am Hang	01056-pinneberg
 Holunderweg	01056-pinneberg
-Ahornstraße	01056-pinneberg
 Hauptstraße	01056-prisdorf
 Bahnhofstraße	01056-prisdorf
 Fasanenweg	01056-prisdorf
@@ -5324,7 +5323,6 @@ Bauernreihe	01057-lammershagen
 Zum Brook	01057-lammershagen
 Blumenhorst	01057-lammershagen
 Am Gallenberg	01057-lammershagen
-ehemalige Kleinbahn Kirchbarkau–Preetz–Lütjenburg	01057-lammershagen
 Gut Lammershagen	01057-lammershagen
 Rodehorster Weg	01057-lammershagen
 Dorfstraße	01057-lebrade
@@ -5469,8 +5467,8 @@ Pappelallee	01057-pohnsdorf
 Seekoppel	01057-pohnsdorf
 Heidenstein	01057-pohnsdorf
 Preetzer Landstraße	01057-pohnsdorf
-ehemalige Kleinbahn Kirchbarkau–Preetz–Lütjenburg	01057-pohnsdorf
 Neuwührener Weg	01057-pohnsdorf
+Rarsrott	01057-pohnsdorf
 Seestraße	01057-postfeld
 Wischhof	01057-postfeld
 Grotenhof	01057-postfeld
@@ -12200,7 +12198,6 @@ Nordsteimker Straße	03103-wolfsburg
 Reislinger Straße	03103-wolfsburg
 Tor Sandkamp	03103-wolfsburg
 Wolfsburger Landstraße	03103-wolfsburg
-Zufahrt Parkplatz West	03103-wolfsburg
 Hauptstraße	03103-wolfsburg
 Schulstraße	03103-wolfsburg
 Gartenstraße	03103-wolfsburg
@@ -12321,6 +12318,7 @@ Sperberweg	03103-wolfsburg
 Theodor-Heuss-Straße	03103-wolfsburg
 Zeisigweg	03103-wolfsburg
 Dammstraße	03103-wolfsburg
+Schlesierstraße	03103-wolfsburg
 Hauptstraße	03151-adenbuettel
 Bergstraße	03151-adenbuettel
 Mühlenweg	03151-adenbuettel
@@ -12835,8 +12833,6 @@ Neue Straße	03151-wittingen
 Im Winkel	03151-wittingen
 Schützenstraße	03151-wittingen
 Apfelstraße	03151-wittingen
-Serviceweg am Elbe-Seitenkanal Ost	03151-wittingen
-Serviceweg am Elbe-Seitenkanal West	03151-wittingen
 Wittinger Straße	03151-wittingen
 Bromer Straße	03151-wittingen
 Kleiner Mallohweg	03151-wittingen
@@ -12854,6 +12850,8 @@ Buchenweg	03151-wittingen
 Wiesenweg	03151-wittingen
 Ahornweg	03151-wittingen
 Wiesenstraße	03151-wittingen
+Erlenweg	03151-wittingen
+Tannenweg	03151-wittingen
 Bergstraße	03153-altenau
 Breslauer Straße	03153-altenau
 Marktplatz	03153-altenau
@@ -14864,7 +14862,6 @@ Tulpenweg	03159-goettingen
 Im Winkel	03159-goettingen
 Danziger Straße	03159-goettingen
 Berliner Straße	03159-goettingen
-Grüner Weg	03159-goettingen
 Hauptstraße	03159-hannoversch-muenden
 Schulstraße	03159-hannoversch-muenden
 Gartenstraße	03159-hannoversch-muenden
@@ -23677,7 +23674,6 @@ Birkenweg	03360-bad-bodenteich
 Lindenstraße	03360-bad-bodenteich
 Finkenweg	03360-bad-bodenteich
 Rosenweg	03360-bad-bodenteich
-Lerchenweg	03360-bad-bodenteich
 Dorfstraße	03360-barum
 Kirchgasse	03360-barum
 Am Hang	03360-barum
@@ -31675,7 +31671,6 @@ Mülgaustraße	05116-moenchengladbach
 Neersbroicher Straße	05116-moenchengladbach
 Ohlerweg	05116-moenchengladbach
 Otto-Saffran-Straße	05116-moenchengladbach
-Peter-Nonnenmühlen-Allee	05116-moenchengladbach
 Essener Straße	05117-muelheim-an-der-ruhr
 Aktienstraße	05117-muelheim-an-der-ruhr
 Friedrich-Ebert-Straße	05117-muelheim-an-der-ruhr
@@ -32123,7 +32118,6 @@ Daimlerstraße	05122-solingen
 Frühlingstraße	05122-solingen
 Erlenstraße	05122-solingen
 Dieselstraße	05122-solingen
-Rotdornweg	05122-solingen
 Uellendahler Straße	05124-wuppertal
 Pahlkestraße	05124-wuppertal
 Briller Straße	05124-wuppertal
@@ -35876,7 +35870,6 @@ Austraße	05334-monschau
 Hirtenweg	05334-monschau
 Auf der Höhe	05334-monschau
 Borngasse	05334-monschau
-Konrad-Adenauer-Straße	05334-monschau
 Hauptstraße	05334-roetgen
 Bahnhofstraße	05334-roetgen
 Bergstraße	05334-roetgen
@@ -35889,7 +35882,6 @@ Drosselweg	05334-roetgen
 Mühlenstraße	05334-roetgen
 Mittelstraße	05334-roetgen
 Königsberger Straße	05334-roetgen
-Im Winkel	05334-roetgen
 Hauptstraße	05334-simmerath
 Schulstraße	05334-simmerath
 Gartenstraße	05334-simmerath
@@ -55428,7 +55420,6 @@ Gartenstraße	06533-waldbrunn-westerwald
 Kirchstraße	06533-waldbrunn-westerwald
 Nordstraße	06533-waldbrunn-westerwald
 Lahrer Weg	06533-waldbrunn-westerwald
-Kerkerbachradweg	06533-waldbrunn-westerwald
 Lindenstraße	06533-waldbrunn-westerwald
 Waldstraße	06533-waldbrunn-westerwald
 Ringstraße	06533-waldbrunn-westerwald
@@ -55436,6 +55427,7 @@ Wiesenstraße	06533-waldbrunn-westerwald
 Mittelstraße	06533-waldbrunn-westerwald
 Kirchgasse	06533-waldbrunn-westerwald
 Hochstraße	06533-waldbrunn-westerwald
+Oberstraße	06533-waldbrunn-westerwald
 Birkenstraße	06533-weilburg
 Frankfurter Straße	06533-weilburg
 Limburger Straße	06533-weilburg
@@ -56645,7 +56637,6 @@ Buchenweg	06631-flieden
 Wiesenweg	06631-flieden
 Finkenweg	06631-flieden
 Westring	06631-fulda
-Gieselradweg	06631-fulda
 Leipziger Straße	06631-fulda
 Frankfurter Straße	06631-fulda
 Alte Heerstraße	06631-fulda
@@ -56739,6 +56730,7 @@ Sudetenstraße	06631-fulda
 Marienstraße	06631-fulda
 Marktstraße	06631-fulda
 Brückenstraße	06631-fulda
+Ginsterweg	06631-fulda
 Hochstraße	06631-gersfeld
 Hochrhönring	06631-gersfeld
 Ziegelhütte	06631-gersfeld
@@ -56798,11 +56790,11 @@ Basaltstraße	06631-hilders
 Tanner Straße	06631-hilders
 Heidelsteinstraße	06631-hilders
 Ulsterstraße	06631-hilders
-Ulstertalradweg	06631-hilders
 Findloser Weg	06631-hilders
 Rhönwaldstraße	06631-hilders
 Bahnhofstraße	06631-hilders
 Birkenweg	06631-hilders
+Lindenstraße	06631-hilders
 Mühlenstraße	06631-hofbieber
 Hochrhönring	06631-hofbieber
 Dipperzer Straße	06631-hofbieber
@@ -56967,7 +56959,6 @@ Rosenweg	06631-neuhof
 Drosselweg	06631-neuhof
 Mühlenstraße	06631-neuhof
 Beethovenstraße	06631-neuhof
-Mittelstraße	06631-neuhof
 Schulstraße	06631-nuesttal
 Silgeser Straße	06631-nuesttal
 Hauptstraße	06631-nuesttal
@@ -58421,7 +58412,6 @@ Bahnhofstraße	06635-allendorf-eder
 Am Bahnhof	06635-allendorf-eder
 Neue Straße	06635-allendorf-eder
 Braustadtstraße	06635-allendorf-eder
-Linspherradweg	06635-allendorf-eder
 Rennertehäuser Weg	06635-allendorf-eder
 Somplarer-Straße	06635-allendorf-eder
 Viessmannstraße	06635-allendorf-eder
@@ -58439,6 +58429,7 @@ Buchenweg	06635-allendorf-eder
 Wiesenweg	06635-allendorf-eder
 Jahnstraße	06635-allendorf-eder
 Finkenweg	06635-allendorf-eder
+Eichenweg	06635-allendorf-eder
 Birkenweg	06635-bad-arolsen
 Auf der Heide	06635-bad-arolsen
 Rauchstraße	06635-bad-arolsen
@@ -63981,7 +63972,6 @@ Poststraße	07137-bendorf
 Fliederweg	07137-bendorf
 Kirchplatz	07137-bendorf
 Breslauer Straße	07137-bendorf
-Lessingstraße	07137-bendorf
 Hauptstraße	07137-bermel
 Bergstraße	07137-bermel
 Kirchstraße	07137-bermel
@@ -64171,10 +64161,10 @@ Im Acker	07137-kerben
 Im Bienengarten	07137-kerben
 Bienengarten	07137-kerben
 Rüberer Straße	07137-kerben
-ohne Namen	07137-kerben
 Im Schirbedein	07137-kerben
 In der Langmark	07137-kerben
 Kaaner Weg	07137-kerben
+Minkelfeld	07137-kerben
 Hauptstraße	07137-kettig
 Schulstraße	07137-kettig
 Gartenstraße	07137-kettig
@@ -66016,7 +66006,6 @@ Hochstraße	07140-lahr
 Am Brunnen	07140-lahr
 Im Blenzenstück	07140-lahr
 Luhnhofweg	07140-lahr
-Moselhöhenradweg	07140-lahr
 Vallerstraße	07140-lahr
 Gartenstraße	07140-laubach
 Lindenweg	07140-laubach
@@ -66724,7 +66713,6 @@ Koblenzer Straße	07141-aull
 Lahnweg	07141-aull
 Am Neuberg	07141-aull
 Staffeler Straße	07141-aull
-Lahnradweg	07141-aull
 Lahnstraße	07141-bad-ems
 Schulstraße	07141-bad-ems
 Gartenstraße	07141-bad-ems
@@ -81716,7 +81704,6 @@ Finkenweg	08115-ehningen
 Eichenweg	08115-ehningen
 Rosenstraße	08115-ehningen
 Blumenstraße	08115-ehningen
-Brunnenstraße	08115-ehningen
 Hauptstraße	08115-gaertringen
 Schulstraße	08115-gaertringen
 Gartenstraße	08115-gaertringen
@@ -85059,7 +85046,6 @@ Seestraße	08121-heilbronn
 Friedrich-Ebert-Straße	08121-heilbronn
 Querstraße	08121-heilbronn
 Robert-Koch-Straße	08121-heilbronn
-Heinrich-Heine-Straße	08121-heilbronn
 Hauptstraße	08125-abstatt
 Gartenstraße	08125-abstatt
 Bergstraße	08125-abstatt
@@ -91294,7 +91280,6 @@ Gündringer Straße	08235-nagold
 Mühlhalden	08235-nagold
 Am Glockenrain	08235-nagold
 Immenstall	08235-nagold
-Nagoldtalradweg	08235-nagold
 Gartenstraße	08235-nagold
 Bahnhofstraße	08235-nagold
 Bergstraße	08235-nagold
@@ -91320,6 +91305,7 @@ Fliederweg	08235-nagold
 Meisenweg	08235-nagold
 Breslauer Straße	08235-nagold
 Königsberger Straße	08235-nagold
+Uhlandstraße	08235-nagold
 Hauptstraße	08235-neubulach
 Schulstraße	08235-neubulach
 Gartenstraße	08235-neubulach
@@ -93709,7 +93695,6 @@ Ahornweg	08317-neuried
 Eichenweg	08317-neuried
 Erlenweg	08317-neuried
 Am Sportplatz	08317-neuried
-Friedhofstraße	08317-neuried
 Bergstraße	08317-nordrach
 Birkenweg	08317-nordrach
 Waldstraße	08317-nordrach
@@ -95694,7 +95679,6 @@ Berliner Straße	08335-stockach
 Heideweg	08335-stockach
 Fichtenweg	08335-stockach
 Schaffhauser Straße	08335-tengen
-Radweg Blumenfeld - Watterdingen	08335-tengen
 Hauptstraße	08335-tengen
 Schulstraße	08335-tengen
 Bahnhofstraße	08335-tengen
@@ -95706,6 +95690,7 @@ Waldstraße	08335-tengen
 Ringstraße	08335-tengen
 Buchenweg	08335-tengen
 Ahornweg	08335-tengen
+Wiesenstraße	08335-tengen
 Hauptstraße	08335-volkertshausen
 Gartenstraße	08335-volkertshausen
 Birkenweg	08335-volkertshausen
@@ -96119,7 +96104,6 @@ Waldstraße	08336-todtnau
 Buchenweg	08336-todtnau
 Wiesenweg	08336-todtnau
 Ahornweg	08336-todtnau
-Wiesenstraße	08336-todtnau
 Dorfstraße	08336-tunau
 Alter Weg	08336-tunau
 Hörnleweg	08336-tunau
@@ -96907,7 +96891,6 @@ Beethovenstraße	08415-pfullingen
 Meisenweg	08415-pfullingen
 Marktplatz	08415-pfullingen
 Uhlandstraße	08415-pfullingen
-Burgstraße	08415-pfullingen
 Hauptstraße	08415-pliezhausen
 Neckartalstraße	08415-pliezhausen
 Pliezhäuser Straße	08415-pliezhausen
@@ -99262,7 +99245,6 @@ Goethestraße	08426-mittelbiberach
 Buchenweg	08426-mittelbiberach
 Ahornweg	08426-mittelbiberach
 Eichenweg	08426-mittelbiberach
-Öchsle-Radweg	08426-ochsenhausen
 Hauptstraße	08426-ochsenhausen
 Schulstraße	08426-ochsenhausen
 Gartenstraße	08426-ochsenhausen
@@ -99280,6 +99262,7 @@ Rosenweg	08426-ochsenhausen
 Talstraße	08426-ochsenhausen
 Kirchweg	08426-ochsenhausen
 Poststraße	08426-ochsenhausen
+Marktplatz	08426-ochsenhausen
 Schulstraße	08426-oggelshausen
 Gartenstraße	08426-oggelshausen
 Schillerstraße	08426-oggelshausen
@@ -102326,12 +102309,12 @@ Seestraße	09173-jachenau
 Berg	09173-jachenau
 Höfen	09173-jachenau
 Dorf	09173-jachenau
-Mautstraße Wallgau - Vorderriß	09173-jachenau
 Am Orth	09173-jachenau
 Fleck	09173-jachenau
 Achner	09173-jachenau
 Jachental Loipe	09173-jachenau
 Kircheggarten	09173-jachenau
+Laich	09173-jachenau
 Bahnhofstraße	09173-kochel-am-see
 Dorfstraße	09173-kochel-am-see
 Waldweg	09173-kochel-am-see
@@ -107097,7 +107080,6 @@ Amselweg	09188-krailling
 Wiesenweg	09188-krailling
 Finkenweg	09188-krailling
 Rosenstraße	09188-krailling
-Blumenstraße	09188-krailling
 Hauptstraße	09188-poecking
 Gartenstraße	09188-poecking
 Waldstraße	09188-poecking
@@ -108190,7 +108172,6 @@ Hubertusweg	09262-passau
 Görlitzer Straße	09262-passau
 Georgstraße	09262-passau
 Gabelsbergerstraße	09262-passau
-Liegnitzer Straße	09262-passau
 Gartenstraße	09263-straubing
 Bahnhofstraße	09263-straubing
 Lindenstraße	09263-straubing
@@ -109979,7 +109960,6 @@ Gartenweg	09275-untergriesbach
 Marktplatz	09275-untergriesbach
 Birkenstraße	09275-untergriesbach
 Mühlweg	09275-untergriesbach
-Kapellenweg	09275-untergriesbach
 Hauptstraße	09275-vilshofen
 Bahnhofstraße	09275-vilshofen
 Ringstraße	09275-vilshofen
@@ -113740,7 +113720,6 @@ Lärchenweg	09376-neunburg-vorm-wald
 Kolpingstraße	09376-neunburg-vorm-wald
 Richard-Wagner-Straße	09376-neunburg-vorm-wald
 Sandweg	09376-neunburg-vorm-wald
-Haydnstraße	09376-neunburg-vorm-wald
 Schulstraße	09376-niedermurach
 Dorfstraße	09376-niedermurach
 Birkenweg	09376-niedermurach
@@ -129919,7 +129898,6 @@ Finkenweg	10046-nohfelden
 Eichenweg	10046-nohfelden
 Bahnhofstraße	10046-nonnweiler
 Eichenlaubstraße	10046-nonnweiler
-Primstalradweg	10046-nonnweiler
 Busser Weg	10046-nonnweiler
 Kostenbacher Straße	10046-nonnweiler
 Hauptstraße	10046-nonnweiler
@@ -131100,7 +131078,6 @@ Luckenwalder Straße	11000-berlin
 Quarzweg	11000-berlin
 Schlosserweg	11000-berlin
 Starweg	11000-berlin
-Waldmeisterstraße	11000-berlin
 Berliner Straße	12051-brandenburg-an-der-havel
 Magdeburger Heerstraße	12051-brandenburg-an-der-havel
 August-Bebel-Straße	12051-brandenburg-an-der-havel
@@ -133438,7 +133415,6 @@ Buchenweg	12063-premnitz
 Genthiner Straße	12063-rathenow
 Grützer Chaussee	12063-rathenow
 Göttliner Chaussee	12063-rathenow
-Havel-Radweg	12063-rathenow
 Hohennauener Straße	12063-rathenow
 Hauptstraße	12063-rathenow
 Gartenstraße	12063-rathenow
@@ -133470,6 +133446,7 @@ Kiefernweg	12063-rathenow
 Fasanenweg	12063-rathenow
 Waldweg	12063-rathenow
 Parkstraße	12063-rathenow
+Berliner Straße	12063-rathenow
 Wiesenweg	12063-retzow
 Mittelstraße	12063-retzow
 Grüner Weg	12063-retzow
@@ -134319,7 +134296,6 @@ Bernöwer Straße	12065-kreuzbruch
 Klosterfelder Chaussee	12065-kreuzbruch
 Angra Pequena	12065-kreuzbruch
 Kreuzbrucher Straße	12065-kreuzbruch
-Oder-Havel-Radweg	12065-kreuzbruch
 Rehhorster Weg	12065-kreuzbruch
 Rehmater-Stolzenhagener Weg	12065-kreuzbruch
 Friedhofsweg	12065-kurtschlag
@@ -136998,13 +136974,6 @@ Herbersdorf	12072-herbersdorf
 Hauptstraße	12072-hohenseefeld
 Chausseestraße	12072-hohenseefeld
 Wirtschaftsweg	12072-hohenseefeld
-Hohenseefeld - Am Gewerbepark	12072-hohenseefeld
-Hohenseefeld - Chausseestraße	12072-hohenseefeld
-Hohenseefeld - Hauptstraße	12072-hohenseefeld
-Hohenseefeld - Heinsdorfer Weg	12072-hohenseefeld
-Hohenseefeld - Luckenwalder Straße	12072-hohenseefeld
-Hohenseefeld - Mittelstraße	12072-hohenseefeld
-Hohenseefeld - Niebendorfer Weg	12072-hohenseefeld
 Dorfstraße	12072-juehnsdorf
 Schäferei	12072-juehnsdorf
 Glasower Weg	12072-juehnsdorf
@@ -137265,7 +137234,6 @@ Lohengrinstraße	12072-zossen
 Berliner Chaussee	12072-zossen
 Erlenring	12072-zossen
 Schwedter Straße	12073-angermuende
-Radweg am Mündesee	12073-angermuende
 Gartenstraße	12073-angermuende
 Bergstraße	12073-angermuende
 Birkenweg	12073-angermuende
@@ -137277,6 +137245,7 @@ Rosenstraße	12073-angermuende
 Erlenweg	12073-angermuende
 Poststraße	12073-angermuende
 Kirchplatz	12073-angermuende
+Kirchgasse	12073-angermuende
 Beuteler Straße	12073-beutel
 Kirchsteig	12073-biesenbrow
 Schäfereiweg	12073-biesenbrow
@@ -138423,7 +138392,6 @@ Dorfstraße	13071-hohenmocker
 Dorfpark Hohenbrünzow	13071-hohenmocker
 Hohenbrünzow	13071-hohenmocker
 Peeselin	13071-hohenmocker
-Schlosspark: Hohenbrünzow	13071-hohenmocker
 Sternfeld	13071-hohenmocker
 Strehlow	13071-hohenmocker
 Tentzerow	13071-hohenmocker
@@ -138707,7 +138675,6 @@ Mühlenstraße	13071-mirow
 Beethovenstraße	13071-mirow
 Birkenstraße	13071-mirow
 Dorfstraße	13071-moellenbeck
-Eisenbahnradweg	13071-moellenbeck
 Stolpe	13071-moellenbeck
 Flatow	13071-moellenbeck
 Gutspark Quadenschönfeld	13071-moellenbeck
@@ -139108,8 +139075,6 @@ Am Seeufer	13071-torgelow-am-see
 Meierei	13071-torgelow-am-see
 Backofenstraße	13071-torgelow-am-see
 Schmachthagen	13071-torgelow-am-see
-weg5	13071-torgelow-am-see
-weg6	13071-torgelow-am-see
 Dorfstraße	13071-trollenhagen
 Birkenweg	13071-trollenhagen
 Kirchstraße	13071-trollenhagen
@@ -140549,7 +140514,7 @@ Rothenkirchener Straße	13073-dreschvitz
 Moorberg	13073-dreschvitz
 Marinesiedlung	13073-dreschvitz
 Gingster Chaussee	13073-dreschvitz
-Baustelle	13073-dreschvitz
+Bußvitz	13073-dreschvitz
 Hauptstraße	13073-eixen
 Dorfstraße	13073-eixen
 Feldstraße	13073-eixen
@@ -141015,7 +140980,6 @@ Störtebekerweg	13073-ralswiek
 Am Bodden	13073-ralswiek
 Gnieser Straße	13073-ralswiek
 Jarnitz	13073-ralswiek
-leider eine Sackgasse	13073-ralswiek
 Hauptstraße	13073-rambin
 Bahnhofstraße	13073-rambin
 Dorfstraße	13073-rambin
@@ -151427,7 +151391,6 @@ Güssefelder Dorfstraße	15081-guessefeld
 Dorfstraße	15081-hanum
 Hanum	15081-hanum
 Weg 07	15081-hanum
-Weg 07 - Flugplatzweg	15081-hanum
 Buchenweg	15081-hemstedt
 Hinterstraße	15081-hemstedt
 Hemstedt	15081-hemstedt
@@ -152787,9 +152750,9 @@ Kreuzweg	15083-boesdorf
 Quergasse	15083-boesdorf
 Oebisfelder Straße	15083-boesdorf
 Rätzlinger Straße	15083-boesdorf
-nördlicher Serviceweg am Mittellandkanal	15083-boesdorf
 Gehrendorfer Straße	15083-boesdorf
 Lockstedter Straße	15083-boesdorf
+Miesterhorster Straße	15083-boesdorf
 Dorfstraße	15083-born
 Lindenstraße	15083-born
 Mühlweg	15083-born
@@ -153269,7 +153232,6 @@ Bertinger Straße	15083-mahlwinkel
 Hauptstraße	15083-mannhausen
 Lindenstraße	15083-mannhausen
 Dorfplatz	15083-mannhausen
-nördlicher Serviceweg am Mittellandkanal	15083-mannhausen
 Zum Drömling	15083-mannhausen
 Veldorfer Straße	15083-mannhausen
 Wegenstedter Straße	15083-mannhausen
@@ -153332,7 +153294,6 @@ Parkstraße	15083-ochtmersleben
 Kurze Straße	15083-ochtmersleben
 Dorfstraße	15083-oebisfelde
 Lehmweg	15083-oebisfelde
-nördlicher Serviceweg am Mittellandkanal	15083-oebisfelde
 Miesterhorster Straße	15083-oebisfelde
 Hauptstraße	15083-oebisfelde
 Schulstraße	15083-oebisfelde
@@ -153343,6 +153304,7 @@ Kirchstraße	15083-oebisfelde
 Schillerstraße	15083-oebisfelde
 Goethestraße	15083-oebisfelde
 Eichenweg	15083-oebisfelde
+Am Sportplatz	15083-oebisfelde
 Wiesenweg	15083-ohrsleben
 Geschwister-Scholl-Straße	15083-ohrsleben
 Straße der Freundschaft	15083-ohrsleben
@@ -153661,7 +153623,6 @@ Uchtdorfer Weg	15083-wenddorf
 Dorfstraße	15083-wieglitz
 Kirchplatz	15083-wieglitz
 Triftweg	15083-wieglitz
-südlicher Serviceweg am Mittellandkanal	15083-wieglitz
 Neukrug	15083-wieglitz
 Pfingstbusch	15083-wieglitz
 Zur Masche	15083-wieglitz
@@ -159609,7 +159570,6 @@ Schöne Aussicht	16063-dankmarshausen
 Triftweg	16063-dankmarshausen
 Hauptstraße	16063-dermbach
 Dermbacher Straße	16063-dermbach
-Feldatalradweg	16063-dermbach
 Dirleser Weg	16063-dermbach
 Schulstraße	16063-dermbach
 Gartenstraße	16063-dermbach
@@ -159624,6 +159584,7 @@ Kirchweg	16063-dermbach
 Industriestraße	16063-dermbach
 Marktplatz	16063-dermbach
 Burgstraße	16063-dermbach
+Am Bahnhof	16063-dermbach
 Gartenstraße	16063-dippach
 Dorfstraße	16063-dippach
 Lindenstraße	16063-dippach
@@ -163181,7 +163142,6 @@ Schindergraben	16071-buchfart
 Am Buhrfelde	16071-buchfart
 Am Oetterschen Wege	16071-buchfart
 Am Saalborner Weg	16071-buchfart
-Ilmradweg	16071-buchfart
 Karlstraße	16071-daasdorf-am-berge
 Borngasse	16071-daasdorf-am-berge
 Am Flutgraben	16071-daasdorf-am-berge
@@ -164275,7 +164235,7 @@ Gießerweg	16074-silbitz
 Schmelzerweg	16074-silbitz
 An der Elster	16074-silbitz
 Am Bachgraben	16074-silbitz
-Elsterradweg	16074-silbitz
+Dr.-Maruschky-Straße	16074-silbitz
 Bahnhofstraße	16074-stadtroda
 Waldstraße	16074-stadtroda
 Schillerstraße	16074-stadtroda
