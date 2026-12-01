@@ -1157,6 +1157,21 @@ prints the day. A fixed day loads, read directly, through a nested template or f
 whose every cell holds one. So does a `born` call written `20060102`, and a `date` call written so
 whose fixed bounds lie within 1800 to 2099.
 
+`cpr`, `fnr` and `hetu` complete the digits their own template wrote before them, and the load
+proves those too. They used to pad a shorter text with zeros. Before `cpr` and `hetu`, the load
+skips fixed text without a digit, such as a `-`, and a token that binds a name. The token it then
+meets must be a date written `020106`: fixed text ending in a real day, a `born` or `date` call in
+that layout, or a read of such a field. Anything else there is refused: a field that prints no
+digit, as in `{d}{sep}{cpr(x)}`, and a date split over tokens, as in `0707{yy}`. `fnr` can't take
+that proof. `nb_NO.fodselsnummer` draws Skatteetaten's test series, whose months are 81 to 92, from
+a table column beside digit calls. So the text before `fnr` must hold at least seven digits, counted
+by the fewest each token always prints: fixed text, `digits(n)`, `int(min,max)` from 0 up, and reads
+of those. Anything else counts none.
+
+Both proofs, and the date operand's, read a name's where clause too. Where the clause may leave no
+value, its fallback must pass the same proof, and a clause without one prints an empty string,
+which doesn't.
+
 Three cases still load and write a wrong id or none, since the load can't prove them:
 
 - A `born` call, or a `date` call counted from today, can draw a day outside 1800 to 2099.
@@ -1166,20 +1181,6 @@ Three cases still load and write a wrong id or none, since the load can't prove 
   refuses such a template at load.
 
 The first two depend on the date the caller gives, which the load doesn't see.
-
-`cpr`, `fnr` and `hetu` complete the digits their own template wrote before them, and the load
-proves those too. They used to pad a shorter text with zeros and print a wrong id. Before `cpr` and
-`hetu`, the nearest text holding a digit must be a date written `020106`: fixed text ending in a real
-day, or a `born` or `date` call in that layout, read directly or through reads. A date split over
-tokens, as in `0707{yy}`, is refused. `fnr` can't take that proof. `nb_NO.fodselsnummer` draws
-Skatteetaten's test series, whose months are 81 to 92, from a table column beside digit calls. So
-the text before `fnr` must hold at least seven digits, counted by the fewest each token always
-prints: fixed text, `digits(n)`, `int(lo,hi)` from 0 up, and reads of those. Anything else counts
-none.
-
-Both proofs, and the date operand's, read a name's where clause too. Where the clause may leave no
-value, its fallback must pass the same proof, and a clause without one prints an empty string,
-which doesn't.
 
 ## The US given names come from a mirror of the SSA file
 

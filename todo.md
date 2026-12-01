@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
-| 794 | 0.10.0 |  | decision | **Refuse at load a `cpr`, `fnr` or `hetu` whose text before it may not hold the digits the call completes, where today it prints a wrong id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
+| 794 | 0.10.0 |  | defect | **Refuse at load a `cpr`, `fnr` or `hetu` whose text before it may not hold the digits the call completes, where today it prints a wrong id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
 | 796 | 0.10.0 |  | defect | **Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.** | 3 | 2 | 2 | 5 | 6 | 3.1 by 5, 1 by 2 | 3.7 |
@@ -564,9 +564,7 @@ Touches:
 
 `nir()` completes the last thirteen letters and digits the template wrote before it. Where they are fewer, or no number once `2A` and `2B` are read as INSEE reads them, the call prints nothing, and the template loads and exits 0 with a NIR without its key in every row.
 
-Prove at load that the text before the call always holds those thirteen characters, and refuse the template otherwise, naming the call and the text. `fr_FR.nir` reads `{d.code}{d.commune}` from one row of `fr_FR.department`, whose code is two or three characters and whose commune makes up the five. So the proof either follows the name `d` row by row, or the shipped data gains one column holding both, with a changelog entry and a re-pin of the shape.
-
-Split from item 794 by a re-score on 2026-12-01.
+Prove at load that the text before the call always holds those thirteen characters, and refuse the template otherwise, naming the call and the text. `fr_FR.nir` reads `{d.code}{d.commune}` from one row of `fr_FR.department`, whose code is two or three characters and whose commune fills the rest of the five that open the commune code. So the proof either follows the name `d` row by row, or the shipped data gains one column holding both, with a changelog entry and a re-pin of the shape.
 
 Touches:
 
