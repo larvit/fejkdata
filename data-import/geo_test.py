@@ -70,6 +70,40 @@ class AddressJson(unittest.TestCase):
 			'  "municipality": "{l..municipality.name}",\n  "region": "{l..municipality..region.name}"\n}\n'
 		))
 
+	def test_a_paired_address_prints_the_postal_code_of_the_street_it_draws(self) -> None:
+		got = geo.address_json(collections.Counter({(0, False): 3}), paired=True)
+		self.assertIn('  "street": "{.locality as l}{l.street.name}",\n', got)
+		self.assertIn('  "postal-code": "{l.street.postal-code}",\n', got)
+
+	def test_an_address_draws_its_street_and_its_postal_code_apart_unless_paired(self) -> None:
+		got = geo.address_json(collections.Counter({(0, False): 3}))
+		self.assertIn('  "street": "{.locality as l}{l.street.name}",\n', got)
+		self.assertIn('  "postal-code": "{l.postal-code.code}",\n', got)
+
+
+class PairedStreets(unittest.TestCase):
+	COUNT: ClassVar[dict[tuple[str, str, str], int]] = {("A", "Storgata", "0002"): 1, ("A", "Storgata", "0001"): 2, ("A", "Lillegata", "0001"): 2, ("B", "Storgata", "0003"): 1}
+
+	def test_a_street_is_a_row_for_each_of_its_postal_codes_in_the_locality_weighing_the_addresses_under_it(self) -> None:
+		self.assertEqual(geo.paired_streets(self.COUNT, 1.0, 1, "addresses"), {
+			"A": [
+				{"name": "Storgata", "locality": "A", "postal-code": "0001", "addresses": 2},
+				{"name": "Storgata", "locality": "A", "postal-code": "0002", "addresses": 1},
+				{"name": "Lillegata", "locality": "A", "postal-code": "0001", "addresses": 2},
+			],
+			"B": [{"name": "Storgata", "locality": "B", "postal-code": "0003", "addresses": 1}],
+		})
+
+	def test_the_share_keeps_the_names_with_most_addresses_over_all_their_postal_codes(self) -> None:
+		self.assertEqual([row["name"] for row in geo.paired_streets(self.COUNT, 0.5, 1, "addresses")["A"]], ["Storgata", "Storgata"])
+
+
+class NoTally(unittest.TestCase):
+	def test_a_street_counts_its_addresses_under_each_postnummer(self) -> None:
+		t = geo_no.tally([("0150", "Oslo", "0301", "OSLO", "Storgata", 1, "", 59.9, 10.7), ("0184", "Oslo", "0301", "OSLO", "Storgata", 30, "", 59.9, 10.7), ("0184", "Oslo", "0301", "OSLO", "Storgata", 32, "B", 59.9, 10.7)])
+		self.assertEqual(t.streets, {("Oslo", "Storgata", "0150"): 1, ("Oslo", "Storgata", "0184"): 2})
+
+
 
 class NumberRange(unittest.TestCase):
 	def test_a_number_counts_under_the_range_it_falls_in(self) -> None:
@@ -523,7 +557,7 @@ class Tally(unittest.TestCase):
 	def test_a_range_without_a_swedish_name_counts_none(self) -> None:
 		lines = [baf("04400", "Laurilantie"), baf("04400", "Laurilantie"), baf("04400", "Laurilantie", "Laurilavägen")]
 		streets, swedish, *_ = geo_fi.tally(lines, self.CODES)
-		self.assertEqual(streets, {("Järvenpää", "Laurilantie"): 3})
+		self.assertEqual(streets, {("Järvenpää", "Laurilantie", "04400"): 3})
 		self.assertEqual(swedish[("Järvenpää", "Laurilantie")], {"Laurilavägen": 1})
 
 	def test_a_highway_an_island_and_a_range_under_no_normal_postinumero_count_nowhere(self) -> None:
@@ -532,13 +566,13 @@ class Tally(unittest.TestCase):
 
 	def test_a_swedish_name_that_is_badly_written_counts_none(self) -> None:
 		streets, swedish, *_ = geo_fi.tally([baf("04400", "Hietalahden puistokuja", "Sandviksalle\u00b4n")], self.CODES)
-		self.assertEqual(streets, {("Järvenpää", "Hietalahden puistokuja"): 1})
+		self.assertEqual(streets, {("Järvenpää", "Hietalahden puistokuja", "04400"): 1})
 		self.assertEqual(swedish[("Järvenpää", "Hietalahden puistokuja")], {})
 
 	def test_a_street_opens_in_upper_case_in_finnish_and_in_swedish(self) -> None:
 		lines = [baf("99800", "kuivalahdentie"), baf("99800", "Kuivalahdentie"), baf("04400", "Kreivittären tie", "grevinnans väg")]
 		streets, swedish, *_ = geo_fi.tally(lines, self.CODES)
-		self.assertEqual(streets, {("Inari", "Kuivalahdentie"): 2, ("Järvenpää", "Kreivittären tie"): 1})
+		self.assertEqual(streets, {("Inari", "Kuivalahdentie", "99800"): 2, ("Järvenpää", "Kreivittären tie", "04400"): 1})
 		self.assertEqual(swedish[("Järvenpää", "Kreivittären tie")], {"Grevinnans väg": 1})
 
 	def test_a_range_counts_its_kunta_its_postinumero_and_the_house_numbers_at_its_ends(self) -> None:

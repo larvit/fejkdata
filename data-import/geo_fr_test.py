@@ -52,17 +52,17 @@ class Tally(unittest.TestCase):
 		self.assertEqual(dict(t.numbers), {})
 		self.assertEqual(t.codes["01001"], {"01400": 5})
 
-	def test_a_commune_counts_its_addresses_under_each_street_by_name(self) -> None:
+	def test_a_commune_counts_its_addresses_under_each_street_and_postal_code(self) -> None:
 		t = geo_fr.tally([address("01001", "01400", street="Rue de la Paix"), address("01001", "01400", street="Rue de la Paix"), address("01001", "01990", street="Allée des Tilleuls")])
-		self.assertEqual(dict(t.streets), {("01001", "Rue de la Paix"): 2, ("01001", "Allée des Tilleuls"): 1})
+		self.assertEqual(dict(t.streets), {("01001", "Rue de la Paix", "01400"): 2, ("01001", "Allée des Tilleuls", "01990"): 1})
 
-	def test_an_arrondissements_streets_count_for_its_city(self) -> None:
+	def test_an_arrondissements_streets_count_for_its_city_under_their_own_postal_codes(self) -> None:
 		t = geo_fr.tally([address("75101", "75001", street="Rue de Rivoli"), address("75104", "75004", street="Rue de Rivoli")])
-		self.assertEqual(dict(t.streets), {("75056", "Rue de Rivoli"): 2})
+		self.assertEqual(dict(t.streets), {("75056", "Rue de Rivoli", "75001"): 1, ("75056", "Rue de Rivoli", "75004"): 1})
 
 	def test_a_house_number_with_any_suffix_counts_for_its_street(self) -> None:
 		t = geo_fr.tally([address("01001", "01400", "12", "ter"), address("01001", "01400", "9999", "a")])
-		self.assertEqual(dict(t.streets), {("01001", "Rue de la Paix"): 2})
+		self.assertEqual(dict(t.streets), {("01001", "Rue de la Paix", "01400"): 2})
 
 	def test_a_lieu_dit_or_an_address_without_a_house_number_counts_for_no_street(self) -> None:
 		t = geo_fr.tally([address("01001", "01400", "99999"), address("01001", "01400", ""), address("01001", "01400", "0"), address("01001", "01400", "10000")])
@@ -103,7 +103,7 @@ class Communes(unittest.TestCase):
 class Places(unittest.TestCase):
 	def places(self) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
 		t = geo_fr.tally([address("01001", "01400"), address("01001", "01400", street="Allée des Tilleuls"), address("01001", "01990"), address("75101", "75001"), address("55050", "55100"), address("97501", "97500")])
-		return geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS, geo.top_streets(t.streets, 1.0, 10, "addresses"))  # type: ignore[no-any-return]
+		return geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS, geo.paired_streets(t.streets, 1.0, 10, "addresses"))  # type: ignore[no-any-return]
 
 	def test_a_commune_with_people_and_an_address_is_a_locality_keyed_by_its_code(self) -> None:
 		_, _, localities, _, _ = self.places()
@@ -122,17 +122,18 @@ class Places(unittest.TestCase):
 
 	def test_a_commune_with_no_street_ships_no_place_and_no_postal_code(self) -> None:
 		t = geo_fr.tally([address("01001", "01400"), address("02001", "02480", "99999", street="Le Moulin")])
-		_, _, localities, postal_codes, streets = geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS, geo.top_streets(t.streets, 1.0, 10, "addresses"))
+		_, _, localities, postal_codes, streets = geo_fr.places(t, geo_fr.communes(POPULATION), DEPARTMENTS, REGIONS, geo.paired_streets(t.streets, 1.0, 10, "addresses"))
 		self.assertEqual([row["code"] for row in localities], ["01001"])
 		self.assertEqual([row["code"] for row in postal_codes], ["01400"])
 		self.assertEqual([row["locality"] for row in streets], ["01001"])
 
-	def test_a_street_weighs_its_addresses_in_the_commune(self) -> None:
+	def test_a_street_weighs_its_addresses_under_each_postal_code_of_the_commune(self) -> None:
 		_, _, _, _, streets = self.places()
 		self.assertEqual(streets, [
-			{"name": "Rue de la Paix", "locality": "01001", "addresses": 2},
-			{"name": "Allée des Tilleuls", "locality": "01001", "addresses": 1},
-			{"name": "Rue de la Paix", "locality": "75056", "addresses": 1},
+			{"name": "Rue de la Paix", "locality": "01001", "postal-code": "01400", "addresses": 1},
+			{"name": "Rue de la Paix", "locality": "01001", "postal-code": "01990", "addresses": 1},
+			{"name": "Allée des Tilleuls", "locality": "01001", "postal-code": "01400", "addresses": 1},
+			{"name": "Rue de la Paix", "locality": "75056", "postal-code": "75001", "addresses": 1},
 		])
 
 	def test_a_departement_and_a_region_hold_their_localities_people_and_ship_only_with_one(self) -> None:
@@ -149,12 +150,12 @@ class Places(unittest.TestCase):
 	def test_an_overseas_region_keeps_its_own_time(self) -> None:
 		t = geo_fr.tally([address("97411", "97400")])
 		reunion = {"97411": {"code": "97411", "name": "Saint-Denis", "municipality": "974", "region": "04", "population": 150000}}
-		regions, _, _, _, _ = geo_fr.places(t, reunion, DEPARTMENTS, REGIONS, geo.top_streets(t.streets, 1.0, 10, "addresses"))
+		regions, _, _, _, _ = geo_fr.places(t, reunion, DEPARTMENTS, REGIONS, geo.paired_streets(t.streets, 1.0, 10, "addresses"))
 		self.assertEqual(regions, [{"code": "04", "name": "La Réunion", "population": 150000, "timezone": "Indian/Reunion"}])
 
 
 class AddressJson(unittest.TestCase):
-	def test_the_number_leads_a_street_of_the_place_bis_follows_it_and_a_length_no_address_has_is_left_out(self) -> None:
+	def test_the_number_leads_a_street_of_the_place_the_postal_code_is_the_streets_bis_follows_it_and_a_length_no_address_has_is_left_out(self) -> None:
 		self.assertEqual(geo_fr.address_json(collections.Counter({(0, False): 5, (1, True): 3})), """{
   "format": "{street-number} {street}\\n{postal-code} {locality}",
   "street": "{.locality as l}{l.street.name}",
@@ -162,7 +163,7 @@ class AddressJson(unittest.TestCase):
     { "format": "{int(1,9)}", "weight": 5 },
     { "format": "{int(10,99)} bis", "weight": 3 }
   ],
-  "postal-code": "{l.postal-code.code}",
+  "postal-code": "{l.street.postal-code}",
   "locality": "{l.name}",
   "municipality": "{l..municipality.name}",
   "region": "{l..municipality..region.name}"
