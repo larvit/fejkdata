@@ -31,6 +31,9 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 		} {
 			refused[`{"format":"`+call+`","d":`+d+`,"x":"1"}`] = "is not proven a date written 20060102"
 		}
+		for _, fallback := range []string{"", " else 'zz'", " else '21000101'", " else w", " else j"} {
+			refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '-' as j}{e where not q`+fallback+` as d}`+call+`","f":"19680528","g":"1968-05-28","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
+		}
 		for _, d := range []string{"n", "m"} {
 			refused[`{"format":"{e distinct 2 joined '-' as n}`+strings.ReplaceAll(call, "d)", d+")")+`","m":"{n}","x":"1","e":["19680528","19680529","19680530"]}`] = "is not proven a date written 20060102"
 		}
@@ -57,6 +60,10 @@ func TestAnIdCallLoadsAnOperandProvenUsable(t *testing.T) {
 		`{"format":"{isikukood(x,d)}","x":"1","d":{"format":"{e}","e":["18000101","{born(0,99,'20060102')}"]}}`,
 		`{"format":"{personaskods(d)}","d":"{date(1800-01-01,2099-12-31,'20060102')}"}`,
 		`{"format":"{personaskods(d)}","d":"{date(today-30,today,'20060102')}"}`,
+		`{"format":"{f as q}{e where not q else '19680530' as d}{personaskods(d)}","f":"19680528","e":["19680528","19680529"]}`,
+		`{"format":"{f as q}{e where not q else q as d}{personaskods(d)}","f":"19680528","e":["19680528","19680529"]}`,
+		`{"format":"{f as q}{g as w}{e where not q else w as d}{personaskods(d)}","f":"19680528","g":"{born(0,99,'20060102')}","e":["19680528"]}`,
+		`{"format":"{e where not '19680528' else 'zz' as d}{personaskods(d)}","e":["19680528","19680529"]}`,
 	} {
 		t.Run(tmpl, func(t *testing.T) {
 			if _, err := resolved(t, tmpl); err != nil {
