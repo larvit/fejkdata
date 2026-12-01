@@ -150,6 +150,11 @@ class GermanStreets(unittest.TestCase):
 		{"code": "06628", "locality": "15084-lanitz-hassel-tal"},
 		{"code": "84347", "locality": "09277-pfarrkirchen"},
 		{"code": "10115", "locality": "11000-berlin"},
+		{"code": "23858", "locality": "01062-reinfeld-holstein"},
+		{"code": "23858", "locality": "01062-barnitz"},
+		{"code": "06246", "locality": "15088-bad-lauchstaedt"},
+		{"code": "06246", "locality": "15088-klobikau"},
+		{"code": "06246", "locality": "15088-bad-duerrenberg"},
 	]
 
 	def entries(self, *lines: str) -> list[object]:
@@ -195,6 +200,16 @@ class GermanStreets(unittest.TestCase):
 			openplz("Am Hang", "06628", "Lanitz-Hassel-Tal", "15084286", "", "Bad Kösen"),
 		)
 		self.assertEqual(set(got), {("15084-naumburg", "Markt"), ("15084-wethau", "Dorfstraße"), ("15084-bad-koesen", "Saalstraße"), ("15084-bad-koesen", "Am Hang")})
+
+	def test_a_place_also_goes_by_the_words_its_name_starts_or_ends_with_where_one_place_fits(self) -> None:
+		got = self.placed(
+			openplz("Am Markt", "23858", "Reinfeld", "01062061"),
+			openplz("Parkstr.", "06246", "Goethestadt Bad Lauchstädt", "15088025"),
+		)
+		self.assertEqual(set(got), {("01062-reinfeld-holstein", "Am Markt"), ("15088-bad-lauchstaedt", "Parkstraße")})
+
+	def test_a_street_whose_place_starts_two_places_names_is_dropped(self) -> None:
+		self.assertEqual(self.placed(openplz("Kurallee", "06246", "Bad", "15088025")), {})
 
 	def test_a_street_that_names_none_of_its_postal_codes_places_is_dropped(self) -> None:
 		self.assertEqual(self.placed(openplz("Lindenweg", "06618", "Schönburg", "15084445")), {})
