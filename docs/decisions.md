@@ -620,7 +620,8 @@ costs little against the draw it guards.
 No open source pairs a Swedish street with its postnummer, and pairing the US through
 its ZIPs would shape the two trees differently, so both draw inside the pinned locality
 and an address agrees at that level. A street's own code is the exact pairing to add
-when a source carries it.
+when a source carries it, as the decision "A street its source files under postal codes is
+one row per code" does for `geo.FI`, `geo.FR` and `geo.NO`.
 
 ## A locale package imports the data packages it reads, and its `Modules()` returns them all
 
@@ -2680,3 +2681,15 @@ The module root is the package a Go program imports, so Go puts its library file
 Rejected: a folder of external test packages by topic. A reader would look for an id's tests in two places.
 
 Valid while the root holds one package, and its library files are few enough for Layout to list each.
+
+## A street its source files under postal codes is one row per code, and its country's address reads the code from the street row its name keeps
+
+2026-12-01, by item 63's chunk. Serves goal 3.1: a street and the postal code beside it come from one pick.
+
+Kartverket's address register, Posti's basic address file and the Base Adresse Nationale each file a street's addresses under a postal code. So a street of `geo.NO`, `geo.FI` or `geo.FR` is one row for each postal code it runs under in its locality, with the code in the row's `postal-code` column and the addresses under that code as its weight. The address record still binds one locality as `l` and prints `{l.street.name}`. Its postal code is `{l.street.postal-code}`: a name keeps every row its reads draw, so both fields read one street row. `data-import/geo.py`'s `paired_streets` writes the rows and `address_json(paired=True)` the record.
+
+The tables stay siblings under the locality, so every path that loaded before still loads, and `postal-code` still draws a code on its own. A street's share of streets is picked by its addresses over all its codes, so the pick of names doesn't change. A Finnish row keeps only a postinumero with residents, since only those ship. An address now prints a postal code as often as its street rows weigh, where it drew one by the postal-code table's weight before.
+
+Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's and the US's.
+
+Valid while a street row needs one postal code. The three street tables grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 795 pairs them, and `geo.SE` until item 796 does.

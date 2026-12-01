@@ -8,7 +8,8 @@
   Paris, Lyon or Marseille under its arrondissement; all of each city is one place, as a letter addresses it.
   address.json weighs each length of house number, bare or followed by bis, by BAN's addresses. An address with another
   suffix, such as ter or a, counts for no length.
-- A street is a street name of a commune in BAN, weighted by the addresses on it that have a house number of 1 to 9999.
+- A street is a street name of a commune in BAN, a row for each code postal its addresses carry, weighted by the
+  addresses under that code that have a house number of 1 to 9999. An address prints the code of the row it draws.
   A name that geo.cleanly_written refuses, such as an empty one, is left out. A commune ships its most-addressed street
   names, STREET_SHARE of them rounded up and at least --min-streets, or all it has where that is fewer. A commune with
   no street ships no place. An address under an arrondissement counts for its city, so a city holds its arrondissements'
@@ -55,7 +56,7 @@ class Tally:
 	codes: collections.defaultdict[str, collections.Counter[str]] = field(default_factory=lambda: collections.defaultdict(collections.Counter))
 	numbers: collections.Counter[tuple[int, bool]] = field(default_factory=collections.Counter)
 	# Each commune's addresses on each street, under the street's name.
-	streets: collections.Counter[tuple[str, str]] = field(default_factory=collections.Counter)
+	streets: collections.Counter[tuple[str, str, str]] = field(default_factory=collections.Counter)
 	# Each commune's latitudes summed, its longitudes summed, and how many points that is.
 	points: collections.defaultdict[str, list[float]] = field(default_factory=lambda: collections.defaultdict(lambda: [0.0, 0.0, 0]))
 
@@ -99,7 +100,7 @@ def tally(addresses: Iterable[Mapping[str, str]]) -> Tally:
 		if key:
 			t.numbers[key] += 1
 		if is_house_number(a["numero"]) and geo.cleanly_written(a["nom_voie"]):
-			t.streets[(commune, a["nom_voie"])] += 1
+			t.streets[(commune, a["nom_voie"], a["code_postal"])] += 1
 	return t
 
 
@@ -117,7 +118,7 @@ def communes(rows: Iterable[Mapping[str, str]]) -> dict[str, geo.Row]:
 def places(t: Tally, communes: Mapping[str, geo.Row], departments: Mapping[str, str], regions: Mapping[str, str], streets: Mapping[str, list[geo.Row]]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
 	"""The region, municipality, locality, postal-code and street rows, each sorted by key. communes is what the function
 	of that name returns; departments and regions map a code to its name; streets maps a commune's code to the rows of
-	the streets to ship in it, as geo.top_streets returns them. A commune with no street ships no place."""
+	the streets to ship in it, as geo.paired_streets returns them. A commune with no street ships no place."""
 	localities, region_of = [], {}
 	in_department: collections.Counter[str] = collections.Counter()
 	in_region: collections.Counter[str] = collections.Counter()
@@ -136,7 +137,7 @@ def places(t: Tally, communes: Mapping[str, geo.Row], departments: Mapping[str, 
 
 
 def address_json(numbers: Mapping[tuple[int, bool], int]) -> str:
-	"""France's address: a street and a postal code of one commune, and a house number whose length is weighted by
+	"""France's address: a street of a commune with the postal code of the row drawn, and a house number whose length is weighted by
 	numbers, which counts house numbers by number_key."""
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{" bis" if bis else ""}", "weight": {numbers[(i, bis)]} }}'
@@ -145,7 +146,7 @@ def address_json(numbers: Mapping[tuple[int, bool], int]) -> str:
 	return (
 		'{\n  "format": "{street-number} {street}\\n{postal-code} {locality}",\n  "street": "{.locality as l}{l.street.name}",\n'
 		f'  "street-number": [\n{items}\n  ],\n'
-		'  "postal-code": "{l.postal-code.code}",\n  "locality": "{l.name}",\n'
+		'  "postal-code": "{l.street.postal-code}",\n  "locality": "{l.name}",\n'
 		'  "municipality": "{l..municipality.name}",\n  "region": "{l..municipality..region.name}"\n}\n'
 	)
 
@@ -173,13 +174,13 @@ def main() -> None:
 	print(f"{len(unplaced)} communes of BAN are missing from INSEE's file, dropped: {', '.join(unplaced)}", file=sys.stderr)
 	departments = {r["DEP"]: r["Département"] for r in insee(cache, "departements")}
 	region_names = {r["REG"]: r["Région"] for r in insee(cache, "regions")}
-	regions, municipalities, localities, postal_codes, streets = places(t, populated, departments, region_names, geo.top_streets(t.streets, a.street_share, a.min_streets, "addresses"))
+	regions, municipalities, localities, postal_codes, streets = places(t, populated, departments, region_names, geo.paired_streets(t.streets, a.street_share, a.min_streets, "addresses"))
 	print(f"{len(populated) - len(localities)} communes of INSEE's file have no people, no address or no street in BAN, dropped", file=sys.stderr)
 	tsv.write(out / "region.tsv", geo.COLUMNS["region"], regions)
 	tsv.write(out / "municipality.tsv", geo.COLUMNS["municipality"], municipalities)
 	tsv.write(out / "locality.tsv", ["code", *geo.COLUMNS["locality"]], localities)
 	tsv.write(out / "postal-code.tsv", geo.COLUMNS["postal_code"], postal_codes)
-	tsv.write(out / "street.tsv", geo.COLUMNS["street"], streets)
+	tsv.write(out / "street.tsv", geo.PAIRED_STREET, streets)
 	(out / "address.json").write_text(address_json(t.numbers), encoding="utf-8")
 
 

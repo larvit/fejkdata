@@ -4,6 +4,8 @@
 
 Every street address (vegadresse) in the register names its street, number, postnummer, poststed and kommune.
 A poststed is a locality, with each postnummer and street its addresses spell, each weighted by its addresses. A
+street is a row for each postnummer its addresses there carry, weighted by those addresses, and an address prints the
+postnummer of the row it draws. A
 poststed's kommune is the one holding most of its addresses. Its population is each kommune's, from SSB, shared
 out over that kommune's poststeder by their addresses there: a poststed has no population of its own, and an
 address in Oslo houses more people than one in a village. The register spells a poststed in capitals, and
@@ -54,7 +56,7 @@ class Tally:
 
 	in_municipality: collections.Counter[tuple[str, str]] = field(default_factory=collections.Counter)
 	codes: collections.defaultdict[str, collections.Counter[str]] = field(default_factory=lambda: collections.defaultdict(collections.Counter))
-	streets: collections.Counter[tuple[str, str]] = field(default_factory=collections.Counter)
+	streets: collections.Counter[tuple[str, str, str]] = field(default_factory=collections.Counter)
 	points: collections.defaultdict[str, list[geo.Row]] = field(default_factory=lambda: collections.defaultdict(list))
 	numbers: collections.Counter[tuple[int, bool]] = field(default_factory=collections.Counter)
 	written: dict[str, str] = field(default_factory=dict)
@@ -88,7 +90,7 @@ def tally(addresses: Iterable[Address]) -> Tally:
 		t.numbers[geo.number_range(number, bool(letter))] += 1
 		t.written.setdefault(municipality, written)
 		if street_name(street):
-			t.streets[(place, street)] += 1
+			t.streets[(place, street, code)] += 1
 	return t
 
 
@@ -135,14 +137,14 @@ def main() -> None:
 	t = tally(addresses(cache, a.addresses))
 	municipality_names = {c: norwegian_name(n, t.written.get(c)) for c, n in klass(cache, MUNICIPALITIES, a.date).items()}
 	places = localities(t, people, municipality_names)
-	named = geo.top_streets(t.streets, a.street_share, a.min_streets, "addresses")
+	named = geo.paired_streets(t.streets, a.street_share, a.min_streets, "addresses")
 	regions = {c: {"code": c, "name": norwegian_name(n), "population": people[c], "timezone": TIMEZONE} for c, n in klass(cache, REGIONS, a.date).items() if c in people}
 	municipalities = {c: {"code": c, "name": n, "region": c[:2], "population": people[c]} for c, n in municipality_names.items() if c in people}
 	kept, dropped = geo.fence(regions, municipalities, places, named, t.codes)
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
-	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named)
-	(out / "address.json").write_text(geo.address_json(t.numbers), encoding="utf-8")
+	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named, street=geo.PAIRED_STREET)
+	(out / "address.json").write_text(geo.address_json(t.numbers, paired=True), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -3604,3 +3604,20 @@ Read most (opens and searches):
 - `data-import/geo_test.py` 1
 - `data-import/phone-de.py` 1
 - `data-import/phone_lt_test.py` 1
+
+## Reading cost, chunk 1e52fe21cac4, finished 2026-11-30T11:58:52Z
+
+112970 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/geo.py` 7
+- `data-import/geo_fr_test.py` 5
+- `data/geo_fr_test.go` 5
+- `data-import/geo-fr.py` 4
+- `data/geo_lv_test.go` 3
+- `data-import/geo-lv.py` 2
+- `docs/decisions.md` 2
+- `README.md` 1
+- `compose.yaml` 1
+- `data-import/geo-ee.py` 1

@@ -8,7 +8,8 @@ odd and its even house number range. A postitoimipaikka is a locality. Its posti
 BAF lists a street, each weighted by its residents in Statistics Finland's Paavo; one without residents is dropped. A
 locality's population is its postinumerot's residents summed, and its kunta is the one BAF places most of its
 ranges in. A locality's Swedish name is the one its postinumerot give most often, or its Finnish name where they give
-none. A street is weighted by its ranges in the locality. Its Swedish name is the one Posti gives it most often there,
+none. A street is a row for each postinumero that holds residents and lists it, weighted by its ranges under that
+postinumero, and an address prints the postinumero of the row it draws. Its Swedish name is the one Posti gives it most often there,
 or its Finnish name where Posti gives none.
 
 Statistics Finland's classification names each kunta, in Finnish and in Swedish, and places it in its maakunta, and its
@@ -44,7 +45,7 @@ LOWER = {"as", "kk", "st", "kby"}
 VOWELS = "aeiouyäö"
 NOT_A_STREET = re.compile(r"[\d,()/]|^Poste restante$")
 
-type Tally = tuple[collections.Counter[tuple[str, str]], dict[tuple[str, str], collections.Counter[str]], collections.Counter[tuple[str, str]], dict[str, set[str]], collections.Counter[tuple[int, bool]]]
+type Tally = tuple[collections.Counter[tuple[str, str, str]], dict[tuple[str, str], collections.Counter[str]], collections.Counter[tuple[str, str]], dict[str, set[str]], collections.Counter[tuple[int, bool]]]
 
 
 def posti(cache: Path, kind: str) -> list[str]:
@@ -164,9 +165,10 @@ def house_numbers(line: str) -> list[tuple[int, str]]:
 
 
 def tally(baf: Iterable[str], codes: Mapping[str, str]) -> Tally:
-	"""From BAF's ranges under a normal postinumero: per locality, the ranges of each street and kunta, each
-	street's Swedish names and the postinumerot; and over them all, the house numbers at the ranges' ends."""
-	streets: collections.Counter[tuple[str, str]] = collections.Counter()
+	"""From BAF's ranges under a normal postinumero: per locality, the ranges of each street under each postinumero
+	and of each kunta, each street's Swedish names and the postinumerot; and over them all, the house numbers at the
+	ranges' ends."""
+	streets: collections.Counter[tuple[str, str, str]] = collections.Counter()
 	swedish: dict[tuple[str, str], collections.Counter[str]] = collections.defaultdict(collections.Counter)
 	in_municipality: collections.Counter[tuple[str, str]] = collections.Counter()
 	postal_codes: dict[str, set[str]] = collections.defaultdict(set)
@@ -176,7 +178,7 @@ def tally(baf: Iterable[str], codes: Mapping[str, str]) -> Tally:
 		if code not in codes or not street_name(street):
 			continue
 		place = codes[code]
-		streets[(place, street)] += 1
+		streets[(place, street, code)] += 1
 		if geo.cleanly_written(swedish_street):
 			swedish[(place, street)][swedish_street] += 1
 		in_municipality[(place, field(line, 214, 3))] += 1
@@ -214,7 +216,8 @@ def main() -> None:
 	streets, swedish, in_municipality, codes_of, numbers = tally(posti(cache, "BAF"), codes)
 	points = {r["code"]: r for r in geo.geonames(cache, "FI") if r["lat"] is not None}
 	places, postal_codes = localities(codes_of, residents, geo.home_municipalities(in_municipality), points, swedish_places(pcf, codes, municipality_of))
-	named = geo.top_streets(streets, a.street_share, a.min_streets, "addresses")
+	shipped = {pair: n for pair, n in streets.items() if pair[2] in postal_codes.get(pair[0], ())}
+	named = geo.paired_streets(shipped, a.street_share, a.min_streets, "addresses")
 	for place, rows in named.items():
 		for row in rows:
 			row["swedish-name"] = swedish_name(swedish[(place, row["name"])], row["name"])
@@ -223,8 +226,8 @@ def main() -> None:
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
 	rows = [{"code": c, "locality": loc, "population": n} for loc in kept["locality"] for c, n in postal_codes[loc].items()]
-	geo.write_tables(out, kept, rows, named, municipality=["code", "name", "swedish-name", "region", "population"], locality=["name", "swedish-name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality", "population"], street=["name", "locality", "swedish-name", "addresses"])
-	(out / "address.json").write_text(geo.address_json(numbers, "{lower(1)}"), encoding="utf-8")
+	geo.write_tables(out, kept, rows, named, municipality=["code", "name", "swedish-name", "region", "population"], locality=["name", "swedish-name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality", "population"], street=["name", "locality", "postal-code", "swedish-name", "addresses"])
+	(out / "address.json").write_text(geo.address_json(numbers, "{lower(1)}", paired=True), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -965,7 +965,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.FI</code>, 81 paths</summary>
+<summary><code>geo.FI</code>, 85 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -990,6 +990,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FI.locality.street.addresses` | real | `2` | Posti's postcode and basic address files |
 | `geo.FI.locality.street.locality` | real | `Vesilahti` | Posti's postcode and basic address files |
 | `geo.FI.locality.street.name` | real | `Vääpelintie` | Posti's postcode and basic address files |
+| `geo.FI.locality.street.postal-code` | real | `37470` | Posti's postcode and basic address files |
 | `geo.FI.locality.street.swedish-name` | real | `Vääpelintie` | Posti's postcode and basic address files |
 | `geo.FI.locality.swedish-name` | real | `Vesilahti` | Posti's postcode and basic address files |
 | `geo.FI.municipality` | real | `Varkaus` | Statistics Finland's kunta classification and population |
@@ -1008,6 +1009,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FI.municipality.locality.street.addresses` | real | `2` | Posti's postcode and basic address files |
 | `geo.FI.municipality.locality.street.locality` | real | `Varkaus` | Posti's postcode and basic address files |
 | `geo.FI.municipality.locality.street.name` | real | `Paterontie` | Posti's postcode and basic address files |
+| `geo.FI.municipality.locality.street.postal-code` | real | `78500` | Posti's postcode and basic address files |
 | `geo.FI.municipality.locality.street.swedish-name` | real | `Paterontie` | Posti's postcode and basic address files |
 | `geo.FI.municipality.locality.swedish-name` | real | `Varkaus` | Posti's postcode and basic address files |
 | `geo.FI.municipality.name` | real | `Varkaus` | Statistics Finland's kunta classification and population |
@@ -1036,6 +1038,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FI.region.municipality.locality.street.addresses` | real | `2` | Posti's postcode and basic address files |
 | `geo.FI.region.municipality.locality.street.locality` | real | `Sodankylä` | Posti's postcode and basic address files |
 | `geo.FI.region.municipality.locality.street.name` | real | `Poromiehentie` | Posti's postcode and basic address files |
+| `geo.FI.region.municipality.locality.street.postal-code` | real | `99600` | Posti's postcode and basic address files |
 | `geo.FI.region.municipality.locality.street.swedish-name` | real | `Poromiehentie` | Posti's postcode and basic address files |
 | `geo.FI.region.municipality.locality.swedish-name` | real | `Sodankylä` | Posti's postcode and basic address files |
 | `geo.FI.region.municipality.name` | real | `Sodankylä` | Statistics Finland's kunta classification and population |
@@ -1045,16 +1048,17 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FI.region.name` | real | `Lappi` | Statistics Finland's kunta classification and population |
 | `geo.FI.region.population` | real | `176215` | Statistics Finland's kunta classification and population |
 | `geo.FI.region.timezone` | real | `Europe/Helsinki` | Statistics Finland's kunta classification and population |
-| `geo.FI.street` | real | `Rautamäentie` | Posti's postcode and basic address files |
+| `geo.FI.street` | real | `Tolppakuja` | Posti's postcode and basic address files |
 | `geo.FI.street.addresses` | real | `1` | Posti's postcode and basic address files |
 | `geo.FI.street.locality` | real | `Vähäkyrö` | Posti's postcode and basic address files |
-| `geo.FI.street.name` | real | `Rautamäentie` | Posti's postcode and basic address files |
-| `geo.FI.street.swedish-name` | real | `Rautamäentie` | Posti's postcode and basic address files |
+| `geo.FI.street.name` | real | `Tolppakuja` | Posti's postcode and basic address files |
+| `geo.FI.street.postal-code` | real | `66500` | Posti's postcode and basic address files |
+| `geo.FI.street.swedish-name` | real | `Stolpgränden` | Posti's postcode and basic address files |
 
 </details>
 
 <details>
-<summary><code>geo.FR</code>, 75 paths</summary>
+<summary><code>geo.FR</code>, 79 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1080,6 +1084,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.locality.street.addresses` | real | `63` | the Base Adresse Nationale |
 | `geo.FR.locality.street.locality` | real | `97101` | the Base Adresse Nationale |
 | `geo.FR.locality.street.name` | real | `Route de Blanchard` | the Base Adresse Nationale |
+| `geo.FR.locality.street.postal-code` | real | `97139` | the Base Adresse Nationale |
 | `geo.FR.municipality` | real | `Guadeloupe` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.code` | real | `971` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.locality` | real | `Saint-Claude` | INSEE's populations file and the Base Adresse Nationale |
@@ -1097,6 +1102,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.municipality.locality.street.addresses` | real | `69` | the Base Adresse Nationale |
 | `geo.FR.municipality.locality.street.locality` | real | `97124` | the Base Adresse Nationale |
 | `geo.FR.municipality.locality.street.name` | real | `Chemin de Dugommier` | the Base Adresse Nationale |
+| `geo.FR.municipality.locality.street.postal-code` | real | `97120` | the Base Adresse Nationale |
 | `geo.FR.municipality.name` | real | `Guadeloupe` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.municipality.population` | real | `384160` | INSEE's populations file |
 | `geo.FR.municipality.region` | real | `01` | INSEE's populations file and the Base Adresse Nationale |
@@ -1123,6 +1129,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.region.municipality.locality.street.addresses` | real | `72` | the Base Adresse Nationale |
 | `geo.FR.region.municipality.locality.street.locality` | real | `83107` | the Base Adresse Nationale |
 | `geo.FR.region.municipality.locality.street.name` | real | `route departementale 7` | the Base Adresse Nationale |
+| `geo.FR.region.municipality.locality.street.postal-code` | real | `83520` | the Base Adresse Nationale |
 | `geo.FR.region.municipality.name` | real | `Var` | INSEE's populations file and the Base Adresse Nationale |
 | `geo.FR.region.municipality.population` | real | `1119299` | INSEE's populations file |
 | `geo.FR.region.municipality.region` | real | `93` | INSEE's populations file and the Base Adresse Nationale |
@@ -1133,6 +1140,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.FR.street.addresses` | real | `92` | the Base Adresse Nationale |
 | `geo.FR.street.locality` | real | `95500` | the Base Adresse Nationale |
 | `geo.FR.street.name` | real | `Rue de Rouen` | the Base Adresse Nationale |
+| `geo.FR.street.postal-code` | real | `95300` | the Base Adresse Nationale |
 
 </details>
 
@@ -1297,11 +1305,11 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.NO</code>, 72 paths</summary>
+<summary><code>geo.NO</code>, 76 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `geo.NO.address` | real, invented | `Jarlsborgveien 6908 ⏎ 0371 Oslo` | real poststed, postnummer and street from Kartverket; the house number is invented |
+| `geo.NO.address` | real, invented | `Jarlsborgveien 6908 ⏎ 0377 Oslo` | real poststed, postnummer and street from Kartverket; the house number is invented |
 | `geo.NO.address.locality` | real | `Son` | Kartverket's address register |
 | `geo.NO.address.municipality` | real | `Vestby` | Statistics Norway's fylke and kommune classifications |
 | `geo.NO.address.postal-code` | real | `1554` | Kartverket's address register |
@@ -1322,6 +1330,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.NO.locality.street.addresses` | real | `20` | Kartverket's address register |
 | `geo.NO.locality.street.locality` | real | `Ål` | Kartverket's address register |
 | `geo.NO.locality.street.name` | real | `Skotreberget` | Kartverket's address register |
+| `geo.NO.locality.street.postal-code` | real | `3570` | Kartverket's address register |
 | `geo.NO.municipality` | real | `Harstad` | Statistics Norway's fylke and kommune classifications |
 | `geo.NO.municipality.code` | real | `5503` | Statistics Norway's fylke and kommune classifications |
 | `geo.NO.municipality.locality` | real | `Harstad` | Kartverket's address register |
@@ -1338,6 +1347,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.NO.municipality.locality.street.addresses` | real | `31` | Kartverket's address register |
 | `geo.NO.municipality.locality.street.locality` | real | `Harstad` | Kartverket's address register |
 | `geo.NO.municipality.locality.street.name` | real | `Markveien` | Kartverket's address register |
+| `geo.NO.municipality.locality.street.postal-code` | real | `9407` | Kartverket's address register |
 | `geo.NO.municipality.name` | real | `Harstad` | Statistics Norway's fylke and kommune classifications |
 | `geo.NO.municipality.population` | real | `25204` | Statistics Norway's table 07459 |
 | `geo.NO.municipality.region` | real | `55` | Statistics Norway's fylke and kommune classifications |
@@ -1363,6 +1373,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.NO.region.municipality.locality.street.addresses` | real | `57` | Kartverket's address register |
 | `geo.NO.region.municipality.locality.street.locality` | real | `Kaldfarnes` | Kartverket's address register |
 | `geo.NO.region.municipality.locality.street.name` | real | `Sifjordveien` | Kartverket's address register |
+| `geo.NO.region.municipality.locality.street.postal-code` | real | `9395` | Kartverket's address register |
 | `geo.NO.region.municipality.name` | real | `Senja` | Statistics Norway's fylke and kommune classifications |
 | `geo.NO.region.municipality.population` | real | `14946` | Statistics Norway's table 07459 |
 | `geo.NO.region.municipality.region` | real | `55` | Statistics Norway's fylke and kommune classifications |
@@ -1373,6 +1384,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.NO.street.addresses` | real | `32` | Kartverket's address register |
 | `geo.NO.street.locality` | real | `Ålesund` | Kartverket's address register |
 | `geo.NO.street.name` | real | `Flisnestua` | Kartverket's address register |
+| `geo.NO.street.postal-code` | real | `6013` | Kartverket's address register |
 
 </details>
 
@@ -1882,7 +1894,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `nb_NO.address` | real, invented | `Tyslevveien 91 ⏎ 0756 Oslo` | real poststed, postnummer and street from Kartverket; the house number is invented |
+| `nb_NO.address` | real, invented | `Tyslevveien 91 ⏎ 1163 Oslo` | real poststed, postnummer and street from Kartverket; the house number is invented |
 | `nb_NO.address.locality` | real | `Son` | Kartverket's address register |
 | `nb_NO.address.municipality` | real | `Vestby` | Statistics Norway's fylke and kommune classifications |
 | `nb_NO.address.postal-code` | real | `1554` | Kartverket's address register |
@@ -2015,7 +2027,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `nn_NO.address` | real, invented | `Tyslevveien 91 ⏎ 0756 Oslo` | real poststed, postnummer and street from Kartverket; the house number is invented |
+| `nn_NO.address` | real, invented | `Tyslevveien 91 ⏎ 1163 Oslo` | real poststed, postnummer and street from Kartverket; the house number is invented |
 | `nn_NO.address.locality` | real | `Son` | Kartverket's address register |
 | `nn_NO.address.municipality` | real | `Vestby` | Statistics Norway's fylke and kommune classifications |
 | `nn_NO.address.postal-code` | real | `1554` | Kartverket's address register |
