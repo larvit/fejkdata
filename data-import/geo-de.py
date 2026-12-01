@@ -27,7 +27,6 @@
   long street has many, then the names held by the largest number of places in Germany, then by name. A place with
   no street ships no place, and no postal code.
 """
-import argparse
 import collections
 import csv
 import io
@@ -278,7 +277,8 @@ def main() -> None:
 	regions, municipalities, localities, postal_codes = places(lines(cache), gv100ad_lines(cache))
 	streets = geo.top_streets(placed_streets(street_entries(street_lines(cache)), postal_codes), a.street_share, a.min_streets, "rank")
 	codes_of = collections.Counter(r["locality"] for r in postal_codes)
-	kept, dropped = geo.fence(*({r["code"]: r for r in rows} for rows in (regions, municipalities, localities)), streets, codes_of)
+	by_code = [{r["code"]: r for r in rows} for rows in (regions, municipalities, localities)]
+	kept, dropped = geo.fence(by_code[0], by_code[1], by_code[2], streets, codes_of)
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
 	shipped = [r for r in postal_codes if r["locality"] in kept["locality"]]
