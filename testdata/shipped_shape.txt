@@ -909,6 +909,7 @@ geo.FI.locality.street
 geo.FI.locality.street.addresses
 geo.FI.locality.street.locality
 geo.FI.locality.street.name
+geo.FI.locality.street.postal-code
 geo.FI.locality.street.swedish-name
 geo.FI.locality.swedish-name	string
 geo.FI.municipality	format "{name}"	key code	name name	weight population	parent region	columns code name swedish-name region population
@@ -927,6 +928,7 @@ geo.FI.municipality.locality.street
 geo.FI.municipality.locality.street.addresses
 geo.FI.municipality.locality.street.locality
 geo.FI.municipality.locality.street.name
+geo.FI.municipality.locality.street.postal-code
 geo.FI.municipality.locality.street.swedish-name
 geo.FI.municipality.locality.swedish-name
 geo.FI.municipality.name	string
@@ -955,6 +957,7 @@ geo.FI.region.municipality.locality.street
 geo.FI.region.municipality.locality.street.addresses
 geo.FI.region.municipality.locality.street.locality
 geo.FI.region.municipality.locality.street.name
+geo.FI.region.municipality.locality.street.postal-code
 geo.FI.region.municipality.locality.street.swedish-name
 geo.FI.region.municipality.locality.swedish-name
 geo.FI.region.municipality.name
@@ -964,10 +967,11 @@ geo.FI.region.municipality.swedish-name
 geo.FI.region.name	string
 geo.FI.region.population	string
 geo.FI.region.timezone	string
-geo.FI.street	format "{name}"	weight addresses	parent locality	columns name locality swedish-name addresses
+geo.FI.street	format "{name}"	weight addresses	parent locality	columns name locality postal-code swedish-name addresses
 geo.FI.street.addresses	string
 geo.FI.street.locality	string
 geo.FI.street.name	string
+geo.FI.street.postal-code	string
 geo.FI.street.swedish-name	string
 geo.FR.address	format "{street-number} {street}\n{postal-code} {locality}"	reads geo.FR.locality	columns street street-number postal-code locality municipality region
 geo.FR.address.locality	string
@@ -991,6 +995,7 @@ geo.FR.locality.street
 geo.FR.locality.street.addresses
 geo.FR.locality.street.locality
 geo.FR.locality.street.name
+geo.FR.locality.street.postal-code
 geo.FR.municipality	format "{name}"	key code	name name	weight population	parent region	columns code name region population
 geo.FR.municipality.code	string
 geo.FR.municipality.locality
@@ -1008,6 +1013,7 @@ geo.FR.municipality.locality.street
 geo.FR.municipality.locality.street.addresses
 geo.FR.municipality.locality.street.locality
 geo.FR.municipality.locality.street.name
+geo.FR.municipality.locality.street.postal-code
 geo.FR.municipality.name	string
 geo.FR.municipality.population	string
 geo.FR.municipality.region	string
@@ -1034,16 +1040,18 @@ geo.FR.region.municipality.locality.street
 geo.FR.region.municipality.locality.street.addresses
 geo.FR.region.municipality.locality.street.locality
 geo.FR.region.municipality.locality.street.name
+geo.FR.region.municipality.locality.street.postal-code
 geo.FR.region.municipality.name
 geo.FR.region.municipality.population
 geo.FR.region.municipality.region
 geo.FR.region.name	string
 geo.FR.region.population	string
 geo.FR.region.timezone	string
-geo.FR.street	format "{name}"	weight addresses	parent locality	columns name locality addresses
+geo.FR.street	format "{name}"	weight addresses	parent locality	columns name locality postal-code addresses
 geo.FR.street.addresses	string
 geo.FR.street.locality	string
 geo.FR.street.name	string
+geo.FR.street.postal-code	string
 geo.LT.address	format "{street} {street-number}\n{postal-code} {locality}"	reads geo.LT.locality	columns street street-number postal-code locality municipality region
 geo.LT.address.locality	string
 geo.LT.address.municipality	string
@@ -1209,6 +1217,7 @@ geo.NO.locality.street
 geo.NO.locality.street.addresses
 geo.NO.locality.street.locality
 geo.NO.locality.street.name
+geo.NO.locality.street.postal-code
 geo.NO.municipality	format "{name}"	key code	name name	weight population	parent region	columns code name region population
 geo.NO.municipality.code	string
 geo.NO.municipality.locality
@@ -1225,6 +1234,7 @@ geo.NO.municipality.locality.street
 geo.NO.municipality.locality.street.addresses
 geo.NO.municipality.locality.street.locality
 geo.NO.municipality.locality.street.name
+geo.NO.municipality.locality.street.postal-code
 geo.NO.municipality.name	string
 geo.NO.municipality.population	string
 geo.NO.municipality.region	string
@@ -1250,16 +1260,18 @@ geo.NO.region.municipality.locality.street
 geo.NO.region.municipality.locality.street.addresses
 geo.NO.region.municipality.locality.street.locality
 geo.NO.region.municipality.locality.street.name
+geo.NO.region.municipality.locality.street.postal-code
 geo.NO.region.municipality.name
 geo.NO.region.municipality.population
 geo.NO.region.municipality.region
 geo.NO.region.name	string
 geo.NO.region.population	string
 geo.NO.region.timezone	string
-geo.NO.street	format "{name}"	weight addresses	parent locality	columns name locality addresses
+geo.NO.street	format "{name}"	weight addresses	parent locality	columns name locality postal-code addresses
 geo.NO.street.addresses	string
 geo.NO.street.locality	string
 geo.NO.street.name	string
+geo.NO.street.postal-code	string
 geo.SE.address	format "{street} {street-number}\n{postal-code} {locality}"	reads geo.SE.locality	columns street street-number postal-code locality municipality region
 geo.SE.address.locality	string
 geo.SE.address.municipality	string
