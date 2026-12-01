@@ -266,7 +266,7 @@ func TestGeoDEStreetsBelongToAPlaceAndDrawEvenly(t *testing.T) {
 			t.Errorf("geo/DE/locality.tsv holds %q (%s), which has no street, want it left out", name, code)
 		}
 	}
-	for _, want := range []string{"11000-berlin|Unter den Linden", "09162-muenchen|Leopoldstraße", "02000-hamburg|Reeperbahn"} {
+	for _, want := range []string{"11000-berlin|Friedrichstraße", "09162-muenchen|Leopoldstraße", "02000-hamburg|Reeperbahn"} {
 		if !seen[want] {
 			t.Errorf("geo/DE/street.tsv does not hold %q", want)
 		}
