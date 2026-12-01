@@ -9,9 +9,9 @@ import (
 
 func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 	refused := map[string]string{}
-	for _, call := range []string{"{pre}{fnr(x)}", "{pre}-{cpr(x)}", "{pre}{hetu(x)}", "{pre}{hetu(x,'issued')}"} {
+	for call, pre := range map[string]string{"{pre}{fnr(x)}": "0181804", "{pre}-{cpr(x)}": "070761", "{pre}{hetu(x)}": "131052", "{pre}{hetu(x,'issued')}": "131052"} {
 		for _, x := range []string{`""`, `"mann"`, `"12"`, `"07"`, `"x7"`, `"-"`, `"1.0"`, `"{int(0,10)}"`, `"{int(-1,9)}"`, `["1","x"]`, `"-0"`, `"+1"`, `["-0","1"]`, `{"format":"{y}","y":"-0"}`} {
-			refused[`{"format":"`+call+`","pre":"0181804","x":`+x+`}`] = "is not always one digit"
+			refused[`{"format":"`+call+`","pre":"`+pre+`","x":`+x+`}`] = "is not always one digit"
 		}
 	}
 	for _, call := range []string{"isikukood", "asmenskodas"} {
@@ -113,5 +113,166 @@ func TestAnIdCallNamesTheDateCallsInBraces(t *testing.T) {
 	want := "write one such as 19680528, or read a field whose format is {born(min,max,'20060102')} or {date(from,to,'20060102')}"
 	if err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("compile = %v, want an error ending %q", err, want)
+	}
+}
+
+func TestCprAndHetuRefuseTextBeforeThemNotProvenADate(t *testing.T) {
+	refused := map[string]string{}
+	for _, call := range []string{"-{cpr(x)}", "{hetu(x)}", "{hetu(x,'issued')}"} {
+		for _, pre := range []string{
+			`""`, `"07076"`, `"311368"`, `"19680528"`, `"310268"`, `"{digits(6)}"`, `"{born(0,99,'20060102')}"`, `"{born(0,99,'060102')}"`,
+			`"{date(1990-01-01,1999-12-31,'02-01-06')}"`, `["070761","0707"]`, `{"format":"{e}","e":"07076"}`,
+			`{"format":"{e distinct 2 joined ''}","e":["070761","070762","070763"]}`, `"{born(0,99,'020106')}{digits(1)}"`,
+			`{"format":"{e}","e":"070761","repeat":0}`,
+		} {
+			refused[`{"format":"{pre}`+call+`","pre":`+pre+`,"x":"1"}`] = "is not proven a date written 020106"
+		}
+		for _, fallback := range []string{"", " else 'zz'", " else '311368'", " else w", " else j"} {
+			refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '' as j}{e where not q`+fallback+` as d}{d}`+call+`","f":"070761","g":"0707","x":"1","e":["070761","070762"]}`] = "is not proven a date written 020106"
+		}
+		refused[`{"format":"{e distinct 2 joined '' as n}{n}`+call+`","x":"1","e":["070761","070762","070763"]}`] = "joins several values"
+		refused[`{"format":"`+call+`","x":"1"}`] = "is not proven a date written 020106"
+		refused[`{"format":"0707{yy}`+call+`","yy":"61","x":"1"}`] = "is not proven a date written 020106"
+		refused[`{"format":"070761{id}","id":{"format":"`+call+`","x":"1"}}`] = "is not proven a date written 020106"
+		refused[`{"format":"{pre}`+call+`{e as pre}","e":"0707","x":"1"}`] = "is not proven a date written 020106"
+	}
+	for tmpl, want := range refused {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("compile(%s) = %v, want an error mentioning %q", tmpl, err, want)
+			}
+		})
+	}
+}
+
+func TestCprAndHetuLoadTextBeforeThemProvenADate(t *testing.T) {
+	for _, call := range []string{"-{cpr(x)}", "{hetu(x)}", "{hetu(x,'issued')}"} {
+		for _, tmpl := range []string{
+			`{"format":"070761` + call + `","x":"1"}`,
+			`{"format":"born 07-07-61 ` + call + `","x":"1"}`,
+			`{"format":"{born(0,99,'020106')}` + call + `","x":"1"}`,
+			`{"format":"{date(1990-01-01,1999-12-31,'020106')}` + call + `","x":"1"}`,
+			`{"format":"{date(1700-01-01,1799-12-31,'020106')}` + call + `","x":"1"}`,
+			`{"format":"{pre}` + call + `","pre":["070761","{born(0,99,'020106')}","290200"],"x":"1"}`,
+			`{"format":"{pre}` + call + `","pre":{"format":"{e}","e":["070761","131052"]},"x":"1"}`,
+			`{"format":"{pre}` + call + `","pre":"on {born(0,99,'020106')} ","x":"1"}`,
+			`{"format":"{a|b}` + call + `","a":"070761","b":"131052","x":"1"}`,
+			`{"format":"{b as d}{x as s}{d}` + call + `","b":"{born(18,64,'020106')}","x":"1"}`,
+			`{"format":"{pre}` + call + `{e as pre}","e":"070761","x":"1"}`,
+			`{"format":"{id}","id":{"format":"{pre}` + call + `","pre":"070761","x":"1"}}`,
+			`{"format":"{f as q}{e where not q else '131052' as d}{d}` + call + `","f":"070761","x":"1","e":["070761","070762"]}`,
+			`{"format":"{f as q}{g as w}{e where not q else w as d}{d}` + call + `","f":"070761","g":"{born(0,99,'020106')}","x":"1","e":["070761"]}`,
+			`{"format":"{e where not '070761' else 'zz' as d}{d}` + call + `","x":"1","e":["070761","070762"]}`,
+		} {
+			t.Run(tmpl, func(t *testing.T) {
+				if _, err := resolved(t, tmpl); err != nil {
+					t.Errorf("compile(%s) = %v, want it to load", tmpl, err)
+				}
+			})
+		}
+	}
+}
+
+func TestFnrRefusesTextBeforeItNotProvenSevenDigits(t *testing.T) {
+	refused := map[string]string{}
+	for _, pre := range []string{
+		`""`, `"018180"`, `"01.81.80"`, `"{digits(6)}"`, `"{int(0,99)}{digits(5)}"`, `"{upper(7)}"`, `["0181804","018180"]`,
+		`{"format":"{e}","e":"018180"}`, `{"format":"{e}{digits(1)}","e":"01818"}`, `{"format":"{e}","e":"0181804","repeat":0}`,
+		`{"format":"{e distinct 2 joined ''}","e":["018","019","010"]}`,
+	} {
+		refused[`{"format":"{pre}{fnr(x)}","pre":`+pre+`,"x":"1"}`] = "is not proven to hold 7 digits"
+	}
+	for _, fallback := range []string{"", " else 'zz'", " else '018180'", " else w", " else j"} {
+		refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '' as j}{e where not q`+fallback+` as d}{d}{fnr(x)}","f":"0181804","g":"018180","x":"1","e":["0181804","0181805"]}`] = "is not proven to hold 7 digits"
+	}
+	refused[`{"format":"{e distinct 2 joined '' as n}{n}{fnr(x)}","x":"1","e":["018","019","010"]}`] = "is not proven to hold 7 digits"
+	refused[`{"format":"{fnr(x)}","x":"1"}`] = "is not proven to hold 7 digits"
+	refused[`{"format":"0181804{id}","id":{"format":"{fnr(x)}","x":"1"}}`] = "is not proven to hold 7 digits"
+	refused[`{"format":"{pre}{fnr(x)}{e as pre}","e":"018180","x":"1"}`] = "is not proven to hold 7 digits"
+	for tmpl, want := range refused {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("compile(%s) = %v, want an error mentioning %q", tmpl, err, want)
+			}
+		})
+	}
+}
+
+func TestFnrLoadsTextBeforeItProvenSevenDigits(t *testing.T) {
+	for _, tmpl := range []string{
+		`{"format":"0181804{fnr(x)}","x":"1"}`,
+		`{"format":"01.81.80 4{fnr(x)}","x":"1"}`,
+		`{"format":"0181{int(4,9)}{digits(1)}{int(0,4)}{fnr(x)}","x":"1"}`,
+		`{"format":"{digits(4)}{int(10,99)}{int(0,9)}{fnr(x)}","x":"1"}`,
+		`{"format":"{pre}{fnr(x)}","pre":["0181804","01018045","{digits(7)}"],"x":"1"}`,
+		`{"format":"{pre}{fnr(x)}","pre":{"format":"{e}{digits(1)}","e":["018180","018181"]},"x":"1"}`,
+		`{"format":"{a|b}{fnr(x)}","a":"0181804","b":"0181805","x":"1"}`,
+		`{"format":"{ddmm}{x as s}{yy}{digits(1)}{fnr(s)}","ddmm":"0181","yy":"80","x":"1"}`,
+		`{"format":"{pre}{fnr(x)}{e as pre}","e":"0181804","x":"1"}`,
+		`{"format":"{id}","id":{"format":"{pre}{fnr(x)}","pre":"0181804","x":"1"}}`,
+		`{"format":"{f as q}{e where not q else '0181805' as d}{d}{fnr(x)}","f":"0181804","x":"1","e":["0181804","0181806"]}`,
+		`{"format":"{f as q}{g as w}{e where not q else w as d}{d}{fnr(x)}","f":"0181804","g":"{digits(7)}","x":"1","e":["0181804"]}`,
+	} {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err != nil {
+				t.Errorf("compile(%s) = %v, want it to load", tmpl, err)
+			}
+		})
+	}
+}
+
+func TestAnIdCallCompletesTextReadFromATableColumn(t *testing.T) {
+	f := newGenerator(t, writeFiles(t, map[string]string{
+		"day.json":   `{"format":"{short}","rows":"day.tsv","key":"code"}`,
+		"day.tsv":    "code\tshort\tlong\tddmm\tseven\nA\t280568\t19680528\t2805\t2805681\nB\t311299\t20991231\t3112\t3112991\n",
+		"drawn.json": `{"format":"{day}","rows":"drawn.tsv"}`,
+		"drawn.tsv":  "day\tloose\n280568\t280568\n{born(0,99,'020106')}\t{born(0,99,'2006-01-02')}\n",
+	}))
+	valid := map[string]func(string) bool{"cpr": fejktest.ValidCpr, "fnr": fejktest.ValidFnr}
+	for tmpl, call := range map[string]string{
+		`{"format":"{d}-{cpr(x)}","d":"{/day.short}","x":"1"}`:                    "cpr",
+		`{"format":"{/day[A].short}-{cpr(x)}","x":"1"}`:                           "cpr",
+		`{"format":"{/drawn.day}-{cpr(x)}","x":"1"}`:                              "cpr",
+		`{"format":"{/drawn.day}{hetu(x)}","x":"1"}`:                              "",
+		`{"format":"{/day.seven}{fnr(x)}","x":"1"}`:                               "fnr",
+		`{"format":"{/day.ddmm}{int(4,9)}{digits(1)}{int(0,4)}{fnr(x)}","x":"1"}`: "fnr",
+	} {
+		t.Run(tmpl, func(t *testing.T) {
+			tp, err := f.NewTemplate(tmpl)
+			if err != nil {
+				t.Fatalf("NewTemplate(%s): %v", tmpl, err)
+			}
+			if got := tp.Fake(); valid[call] != nil && !valid[call](got) {
+				t.Errorf("%s = %q, want a valid id", tmpl, got)
+			}
+		})
+	}
+	for tmpl, want := range map[string]string{
+		`{"format":"{/day.long}-{cpr(x)}","x":"1"}`:    `"19680528" does not end in a day written 020106`,
+		`{"format":"{/day.ddmm}{hetu(x)}","x":"1"}`:    `"2805" does not end in a day written 020106`,
+		`{"format":"{/drawn.loose}-{cpr(x)}","x":"1"}`: "it prints in '2006-01-02'",
+		`{"format":"{/day}-{cpr(x)}","x":"1"}`:         "is not proven a date written 020106",
+		`{"format":"{/day.short}{fnr(x)}","x":"1"}`:    "is not proven to hold 7 digits, only 6",
+		`{"format":"{/day}{fnr(x)}","x":"1"}`:          "is not proven to hold 7 digits, only 0",
+	} {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("NewTemplate(%s) = %v, want an error mentioning %q", tmpl, err, want)
+			}
+		})
+	}
+}
+
+func TestAnIdCallSaysHowToWriteTheTextItCompletes(t *testing.T) {
+	for tmpl, want := range map[string]string{
+		`{"format":"{pre}-{cpr(x)}","pre":"0181804","x":"1"}`: `the text before the call is not proven a date written 020106: "0181804" does not end in a day written 020106; write one such as 280568, or read a field whose format is {born(min,max,'020106')} or {date(from,to,'020106')}`,
+		`{"format":"{hetu(x)}","x":"1"}`:                      `the text before the call is not proven a date written 020106: no text holding a digit comes before it; write one such as 280568, or read a field whose format is {born(min,max,'020106')} or {date(from,to,'020106')}`,
+		`{"format":"{pre}{fnr(x)}","pre":"018180","x":"1"}`:   `the text before the call is not proven to hold 7 digits, only 6; write them as fixed text, {digits(n)} or {int(min,max)}, here or in the fields it reads`,
+	} {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("compile(%s) = %v, want an error ending %q", tmpl, err, want)
+			}
+		})
 	}
 }
