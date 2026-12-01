@@ -12,6 +12,9 @@ import (
 // text naming one, or a date call printing in builtinfunc.IDDateLayout, read directly, through a
 // nested template or from a table column.
 func checkIDDates(o tree.Op, l *tree.LoadFinds) error {
+	if o.Token().Kind != grammar.BuiltinCall {
+		return nil
+	}
 	for i, need := range builtinfunc.Needs(o.Token().Fn) {
 		if need != builtinfunc.NeedsDate {
 			continue
@@ -24,12 +27,32 @@ func checkIDDates(o tree.Op, l *tree.LoadFinds) error {
 	return nil
 }
 
-// readIDDate proves a, which prints one value, unless it reads a distinct draw's members joined.
+// readIDDate proves a, which prints one value or its where clause's fallback, unless it reads a
+// distinct draw's members joined.
 func readIDDate(a tree.Read, l *tree.LoadFinds, seen map[tree.Node]bool) string {
 	if a.ReadsJoined() {
 		return fmt.Sprintf("{%s} joins several values", a.Spelling())
 	}
+	if why := fallbackIDDate(a, l, seen); why != "" {
+		return why
+	}
 	return idDates(a.Leaves(), l, seen)
+}
+
+// fallbackIDDate proves what a prints in place of a value, where it reads a name whose where clause
+// may leave none: the clause's fallback, or an empty string where it names none.
+func fallbackIDDate(a tree.Read, l *tree.LoadFinds, seen map[tree.Node]bool) string {
+	if a.Kind() != tree.NamedRead {
+		return ""
+	}
+	v := l.Binding(a.Named()).Values()
+	if v == nil || !v.MayFallBack() {
+		return ""
+	}
+	if r := v.Fallback().Read(); r != nil {
+		return readIDDate(*r, l, seen)
+	}
+	return fixedIDDate(v.Fallback().Text())
 }
 
 func idDates(nodes []tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) string {

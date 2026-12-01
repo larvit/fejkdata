@@ -136,5 +136,18 @@ func buildOps(ts []TemplateSite, l *tree.LoadFinds) error {
 			}
 		}
 	}
+	return checkIDCalls(ts, l)
+}
+
+// checkIDCalls runs once every op of ts is built, since an id call's proof reads the draw of a name
+// that a later token may bind.
+func checkIDCalls(ts []TemplateSite, l *tree.LoadFinds) error {
+	for _, s := range ts {
+		for _, o := range l.Of(s.Template).Compiled().Ops() {
+			if err := checkIDDates(o, l); err != nil {
+				return fmt.Errorf("%s: token {%s}: %w", s.Label, o.Token().Body, err)
+			}
+		}
+	}
 	return nil
 }
