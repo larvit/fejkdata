@@ -212,7 +212,6 @@
 | 787 | 0.10.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
-| 63 | 0.10.0 |  |  | **Pair a street with its exact postnummer.** | 3 | 2 | 3 | 6 | 6 | 1 by 2, 3 by 6 | 0.7 |
 | 218 | 0.10.0 |  | decision | **Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.** | 3 | 2 | 2 | 5 | 7 | 1 by 1, 2.1 by 4 | 0.2 |
 | 252 | 0.11.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
 | 568 | 0.11.0 | 567 |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 2 | 2.7 |
@@ -4139,29 +4138,6 @@ Touches:
 - `DATA-LICENSES.md`
 - `AGENTS.md`: `## Project principles` (small)
 - `docs/decisions.md`
-
-### 63. Pair a street with its exact postnummer.
-
-Sweden needs an application to Lantmäteriet; today a Swedish street goes to the nearest postal code centroid. Norway needs none: Kartverket's address register, which `data-import/geo-no.py` reads, pairs each address with its postnummer, though `geo.NO` too draws a street and a postnummer apart, each inside one poststed. Finland needs none either: Posti's basic address file, which `data-import/geo-fi.py` reads, lists each street under its postinumero, though `geo.FI` draws the two apart, each inside one postitoimipaikka. France needs none either: the Base Adresse Nationale, which `data-import/geo-fr.py` reads, files each address under its code postal and its street, though `geo.FR` draws the two apart, each inside one commune. It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
-
-Touches:
-
-- `data-import/geo-no.py`: `tally`, `Tally`, `localities`, `main`
-- `data-import/geo-fi.py`: `tally`, `localities`, `main`
-- `data-import/geo-fr.py`: `Tally`, `tally`, `places`, `main`
-- `data/geo/FR/street.tsv`
-- `data/geo/FR/postal-code.tsv`
-- `data/geo/FR/address.json`
-- `data-import/geo.py`: `write_tables`, `write_by_code`, `write_counted`
-- `data/geo/NO/street.tsv`
-- `data/geo/NO/postal-code.tsv`
-- `data/geo/NO/address.json`
-- `data/geo/FI/street.tsv`
-- `data/geo/FI/postal-code.tsv`
-- `data/geo/FI/address.json`
-- `data/geo_test.go`
-- `docs/locales/geo.md`: `## Finnish places`, `## French places`, `## Norwegian places`
-- `testdata/shipped_shape.txt`
 
 ### 218. Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.
 
