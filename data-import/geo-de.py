@@ -63,8 +63,9 @@ KREIS_KINDS = {"41": "Kreisfreie Stadt", "42": "Stadtkreis", "43": "Kreis", "44"
 OPENPLZ = "https://raw.githubusercontent.com/openpotato/openplzapi.data/main/src/de/osm/streets.updated.csv"
 # The share of a place's street names the default embed holds.
 STREET_SHARE = 0.1
-# What OpenStreetMap's mappers write in a name that is no street's: a quotation mark, or a mark that joins two names.
-NOT_A_STREET = re.compile(r'["/,+&;:]| [-–—] |[–—]|^weg\d|^(name|ohne Namen|Baustelle)$|^leider |^\S*[Rr]adweg\b|^Veloroute |\bAbschnitt \d|^Zufahrt |\bServiceweg\b|^ehemalige ')
+# What OpenStreetMap's mappers write in a name that is no street's: a quotation mark, a colon or a mark that joins two names,
+# a note such as "ohne Namen", a cycle route, an access road, a numbered section of a road or what something once was.
+NOT_A_STREET = re.compile(r'["/,+&;:]| [-–—] |[–—]|^weg\d|^(name|ohne Namen|Baustelle)$|^leider |^\S*[Rr]adweg\b|^(?!Am |Zum ).* Radweg$|^Veloroute |\bAbschnitt \d|^Zufahrt |\bServiceweg\b|^ehemalige ')
 
 
 class Entry(NamedTuple):
