@@ -2535,7 +2535,9 @@ Renovate merges an update itself once `gate` passes. These wait for a human:
 - a runner update, since jobs no pull request runs, such as the release job, run on the
   runner;
 - a GoReleaser major, since it may rename the release assets, which the gate doesn't
-  check.
+  check;
+- one to StrykerJS, since no pull request builds the stage that runs it. Run `npm-mutate`
+  before merging it.
 
 An update to a tool, such as Python or `govulncheck`, isn't released. CI releases an update
 to what a release carries as a patch of the last release. The decision "CI releases each
