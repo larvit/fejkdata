@@ -104,7 +104,6 @@ class NoTally(unittest.TestCase):
 		self.assertEqual(t.streets, {("Oslo", "Storgata", "0150"): 1, ("Oslo", "Storgata", "0184"): 2})
 
 
-
 class NumberRange(unittest.TestCase):
 	def test_a_number_counts_under_the_range_it_falls_in(self) -> None:
 		for number, lettered, want in [(9, False, (0, False)), (10, True, (1, True)), (999, False, (2, False)), (1000, True, (3, True))]:
