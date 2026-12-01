@@ -35,6 +35,7 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 			refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '-' as j}{e where not q`+fallback+` as d}`+call+`","f":"19680528","g":"1968-05-28","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
 		}
 		refused[`{"format":"{f as q}`+call+`{e where not q else 'zz' as d}","f":"19680528","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
+		refused[`{"format":"{f as q}{e where not q else d as d}`+call+`","f":"19680528","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
 		for _, d := range []string{"n", "m"} {
 			refused[`{"format":"{e distinct 2 joined '-' as n}`+strings.ReplaceAll(call, "d)", d+")")+`","m":"{n}","x":"1","e":["19680528","19680529","19680530"]}`] = "is not proven a date written 20060102"
 		}
@@ -135,6 +136,8 @@ func TestCprAndHetuRefuseTextBeforeThemNotProvenADate(t *testing.T) {
 		refused[`{"format":"0707{yy}`+call+`","yy":"61","x":"1"}`] = "is not proven a date written 020106"
 		refused[`{"format":"070761{id}","id":{"format":"`+call+`","x":"1"}}`] = "is not proven a date written 020106"
 		refused[`{"format":"{pre}`+call+`{e as pre}","e":"0707","x":"1"}`] = "is not proven a date written 020106"
+		refused[`{"format":"{f as q}{e where not q else n1 as n1}{n1}-`+call+`","x":"1","f":"070761","e":["070761","070762"]}`] = "is not proven a date written 020106"
+		refused[`{"format":"{f as q}{e where not q else n2 as n1}{e where not q else n1 as n2}{n1}-`+call+`","x":"1","f":"070761","e":["070761","070762"]}`] = "is not proven a date written 020106"
 	}
 	for tmpl, want := range refused {
 		t.Run(tmpl, func(t *testing.T) {
@@ -189,6 +192,8 @@ func TestFnrRefusesTextBeforeItNotProvenSevenDigits(t *testing.T) {
 	refused[`{"format":"{fnr(x)}","x":"1"}`] = "is not proven to hold 7 digits"
 	refused[`{"format":"0181804{id}","id":{"format":"{fnr(x)}","x":"1"}}`] = "is not proven to hold 7 digits"
 	refused[`{"format":"{pre}{fnr(x)}{e as pre}","e":"018180","x":"1"}`] = "is not proven to hold 7 digits"
+	refused[`{"format":"{f as q}{e where not q else n1 as n1}{n1}{fnr(x)}","x":"1","f":"0707611","e":["0707611","0707621"]}`] = "is not proven to hold 7 digits"
+	refused[`{"format":"{f as q}{digits(7) where not q else 'x'}{fnr(x)}","f":"1234567","x":"1"}`] = "is not proven to hold 7 digits"
 	for tmpl, want := range refused {
 		t.Run(tmpl, func(t *testing.T) {
 			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
