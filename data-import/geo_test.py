@@ -133,24 +133,83 @@ class WriteTables(unittest.TestCase):
 		})
 
 
-class InventedStreets(unittest.TestCase):
-	def test_a_street_is_a_row_with_its_name_alone(self) -> None:
-		rows = geo.invented_streets("Am Markt\nStraße des 17. Juni\nSt.-Anna-Weg\nBahnhofstraße\n")
-		self.assertEqual(rows, [{"name": "Am Markt"}, {"name": "Bahnhofstraße"}, {"name": "St.-Anna-Weg"}, {"name": "Straße des 17. Juni"}])
+def openplz(name: str, postal_code: str, gemeinde: str, key: str, borough: str = "", suburb: str = "") -> str:
+	"""A line of OpenPLZ's streets.updated.csv, under the header OPENPLZ_HEADER."""
+	return f"{name},{postal_code},{gemeinde},{key},{borough},{suburb}"
 
-	def test_a_name_listed_twice_exits_naming_it(self) -> None:
-		with self.assertRaisesRegex(SystemExit, "Am Markt"):
-			geo.invented_streets("Am Markt\nBahnhofstraße\nAm Markt\n")
 
-	def test_a_name_that_is_no_street_exits_naming_it(self) -> None:
-		for bad in ("17. Juni", "Markt {x}", "Am\tMarkt", "_Weg"):
-			with self.subTest(bad=bad), self.assertRaises(SystemExit) as raised:
-				geo.invented_streets(f"Bahnhofstraße\n{bad}\n")
-			self.assertIn(f"{bad!r} is not a street name", str(raised.exception))
+OPENPLZ_HEADER = "Name,PostalCode,Locality,RegionalKey,Borough,Suburb"
 
-	def test_no_name_exits(self) -> None:
-		with self.assertRaises(SystemExit):
-			geo.invented_streets("\n\n")
+
+class GermanStreets(unittest.TestCase):
+	POSTAL_CODES: ClassVar[list[geo.Row]] = [
+		{"code": "06618", "locality": "15084-naumburg"},
+		{"code": "06618", "locality": "15084-wethau"},
+		{"code": "06628", "locality": "15084-naumburg"},
+		{"code": "06628", "locality": "15084-bad-koesen"},
+		{"code": "06628", "locality": "15084-lanitz-hassel-tal"},
+		{"code": "84347", "locality": "09277-pfarrkirchen"},
+		{"code": "10115", "locality": "11000-berlin"},
+	]
+
+	def entries(self, *lines: str) -> list[object]:
+		return geo_de.street_entries([OPENPLZ_HEADER, *lines])  # type: ignore[no-any-return]
+
+	def test_a_street_is_spelled_out_where_openplz_shortens_it(self) -> None:
+		got = self.entries(
+			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Bonner Str.", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Alter Str.nberg", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Birkenweg", "84347", "Pfarrkirchen", "09277138"),
+		)
+		self.assertEqual([e.name for e in got], ["Hauptstraße", "Bonner Straße", "Alter Straßenberg", "Birkenweg"])
+
+	def test_an_entry_holds_its_postal_code_its_kreis_and_the_places_it_names_smallest_first(self) -> None:
+		(got,) = self.entries(openplz("Saalstr.", "06628", "Naumburg (Saale)", "15084355", "Bad Kösen", "Kukulau"))
+		self.assertEqual((got.name, got.postal_code, got.kreis_code, got.places), ("Saalstraße", "06628", "15084", ("Kukulau", "Bad Kösen", "Naumburg (Saale)")))
+
+	def test_a_quoted_field_may_hold_a_comma(self) -> None:
+		(got,) = self.entries('Am Anger,84347,"Pfarrkirchen, Stadt",09277138,,')
+		self.assertEqual(got.places, ("Pfarrkirchen, Stadt",))
+
+	def test_a_name_no_person_would_write_as_a_street_is_dropped(self) -> None:
+		for bad in ('"""Am Plan"""', "Bonner Str. / Ohligser Str.", '"Herrngiersdorf, Kindergarten"', "Kaninchen + Minischweine", "Petersplatz (Forum)", "Auf´m Brauke", "Anna & August"):
+			with self.subTest(bad=bad):
+				self.assertEqual(self.entries(openplz(bad, "84347", "Pfarrkirchen", "09277138")), [])
+
+	def test_a_name_that_starts_with_a_number_is_kept(self) -> None:
+		got = self.entries(openplz("91er Str.", "84347", "Pfarrkirchen", "09277138"), openplz("Str. des 17. Juni", "10115", "Berlin", "11000000"))
+		self.assertEqual([e.name for e in got], ["91er Straße", "Straße des 17. Juni"])
+
+	def placed(self, *lines: str) -> dict[tuple[str, str], int]:
+		return geo_de.placed_streets(self.entries(*lines), self.POSTAL_CODES)  # type: ignore[no-any-return]
+
+	def test_a_street_lies_in_the_one_place_its_postal_code_names_in_its_kreis(self) -> None:
+		self.assertEqual(self.placed(openplz("Birkenweg", "84347", "Postmünster", "09277142")), {("09277-pfarrkirchen", "Birkenweg"): 1})
+
+	def test_among_several_places_a_street_lies_in_the_one_it_names_the_smallest_first(self) -> None:
+		got = self.placed(
+			openplz("Markt", "06618", "Naumburg (Saale)", "15084355"),
+			openplz("Dorfstr.", "06618", "Wethau", "15084560"),
+			openplz("Saalstr.", "06628", "Naumburg (Saale)", "15084355", "Bad Kösen"),
+			openplz("Am Hang", "06628", "Lanitz-Hassel-Tal", "15084286", "", "Bad Kösen"),
+		)
+		self.assertEqual(set(got), {("15084-naumburg", "Markt"), ("15084-wethau", "Dorfstraße"), ("15084-bad-koesen", "Saalstraße"), ("15084-bad-koesen", "Am Hang")})
+
+	def test_a_street_that_names_none_of_its_postal_codes_places_is_dropped(self) -> None:
+		self.assertEqual(self.placed(openplz("Lindenweg", "06618", "Schönburg", "15084445")), {})
+
+	def test_a_street_whose_postal_code_names_no_place_in_its_kreis_is_dropped(self) -> None:
+		self.assertEqual(self.placed(openplz("Lindenweg", "84347", "Pfarrkirchen", "09271138"), openplz("Lindenweg", "99999", "Berlin", "11000000")), {})
+
+	def test_a_street_counts_the_places_holding_its_name_however_many_rows_name_it(self) -> None:
+		got = self.placed(
+			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138", "Altersham"),
+			openplz("Hauptstr.", "10115", "Berlin", "11000000"),
+			openplz("Invalidenstr.", "10115", "Berlin", "11000000"),
+		)
+		self.assertEqual(got, {("09277-pfarrkirchen", "Hauptstraße"): 2, ("11000-berlin", "Hauptstraße"): 2, ("11000-berlin", "Invalidenstraße"): 1})
 
 
 def geonames_de(code: str, place: str, land: str, kreis_code: str, kreis: str, lat: str = "50.0", lon: str = "10.0", accuracy: str = "4") -> str:
