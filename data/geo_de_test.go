@@ -1,7 +1,6 @@
 package data_test
 
 import (
-	"os"
 	"regexp"
 	"slices"
 	"strconv"
@@ -218,12 +217,12 @@ func TestGeoDELocalityCodeIsItsKreisAndItsNameInASCII(t *testing.T) {
 
 var germanAddress = regexp.MustCompile(`^(.+) (\d{1,3}[a-z]?)\n(\d{5}) (.+)$`)
 
-func TestGermanAddressIsAStreetAndANumberThenAPostalCodeAndItsPlace(t *testing.T) {
+func TestGermanAddressIsAStreetOfItsPlaceAndANumberThenAPostalCodeAndThePlace(t *testing.T) {
 	t.Parallel()
 	names, byPostalCode := germanPlaces(t)
 	streets := map[string]bool{}
 	for _, r := range fejktest.TSVRows(t, "geo/DE/street.tsv") {
-		streets[r["name"]] = true
+		streets[r["locality"]+"|"+r["name"]] = true
 	}
 	f := shipped(t, fejkdata.WithSeed(3))
 	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/de_DE.address}") }, func(got string) {
@@ -231,56 +230,62 @@ func TestGermanAddressIsAStreetAndANumberThenAPostalCodeAndItsPlace(t *testing.T
 		if m == nil {
 			t.Fatalf("de_DE.address printed %q, want \"<street> <number>\\n<postal code> <place>\"", got)
 		}
-		if !streets[m[1]] {
-			t.Fatalf("de_DE.address printed the street %q, which geo/DE/street.tsv does not hold", m[1])
-		}
 		for _, l := range byPostalCode[m[3]] {
-			if names[l] == m[4] {
+			if names[l] == m[4] && streets[l+"|"+m[1]] {
 				return
 			}
 		}
-		t.Fatalf("de_DE.address printed %q, want a postal code and place that GeoNames pairs", got)
+		t.Fatalf("de_DE.address printed %q, want a street of a place that GeoNames pairs with the postal code", got)
 	})
 }
 
-// The decision "A country with no open address register covering it whole draws invented
-// streets" says each name weighs the same, and a street belongs to no place.
-func TestGeoDEStreetsAreInventedNamesDrawnEvenly(t *testing.T) {
+func TestGeoDEStreetsBelongToAPlaceAndDrawEvenly(t *testing.T) {
 	t.Parallel()
-	rows := fejktest.TSVRows(t, "geo/DE/street.tsv")
-	if len(rows) < 200 {
-		t.Errorf("geo/DE/street.tsv holds %d names, want at least 200", len(rows))
-	}
+	names, _ := germanPlaces(t)
+	withStreet := map[string]bool{}
 	seen := map[string]bool{}
-	for _, r := range rows {
-		if len(r) != 1 {
-			t.Fatalf("a street row holds %v, want its name alone", r)
+	for _, r := range fejktest.TSVRows(t, "geo/DE/street.tsv") {
+		if len(r) != 2 {
+			t.Fatalf("a street row holds %v, want its name and its locality", r)
 		}
-		if seen[r["name"]] {
-			t.Errorf("geo/DE/street.tsv holds %q twice", r["name"])
+		if _, held := names[r["locality"]]; !held {
+			t.Fatalf("the street %q lies in the locality %q, which geo/DE/locality.tsv does not hold", r["name"], r["locality"])
 		}
-		seen[r["name"]] = true
+		if strings.Contains(strings.ToLower(r["name"]), "str.") {
+			t.Errorf("geo/DE/street.tsv holds %q, want Straße spelled out", r["name"])
+		}
+		if key := r["locality"] + "|" + r["name"]; seen[key] {
+			t.Errorf("geo/DE/street.tsv holds %q twice in %q", r["name"], r["locality"])
+		} else {
+			seen[key] = true
+		}
+		withStreet[r["locality"]] = true
+	}
+	for code, name := range names {
+		if !withStreet[code] {
+			t.Errorf("geo/DE/locality.tsv holds %q (%s), which has no street, want it left out", name, code)
+		}
+	}
+	for _, want := range []string{"11000-berlin|Unter den Linden", "09162-muenchen|Leopoldstraße", "02000-hamburg|Reeperbahn"} {
+		if !seen[want] {
+			t.Errorf("geo/DE/street.tsv does not hold %q", want)
+		}
 	}
 	street := readJSON[map[string]any](t, "geo/DE/street.json")
-	for _, key := range []string{"weight", "parent"} {
-		if _, held := street[key]; held {
-			t.Errorf("geo/DE/street.json sets %q, want an even draw of a street no place owns", key)
-		}
+	if _, weighed := street["weight"]; street["parent"] != "locality" || weighed {
+		t.Errorf("geo/DE/street.json is %v, want streets that belong to a locality and draw evenly", street)
 	}
 }
 
-func TestGeoPageSaysGermanStreetsAreInvented(t *testing.T) {
+func TestGeoPageSaysGermanStreetsAreOpenStreetMapsAndAPlaceWithoutOneIsLeftOut(t *testing.T) {
 	t.Parallel()
-	b, err := os.ReadFile("../docs/locales/geo.md")
-	if err != nil {
-		t.Fatal(err)
+	section := geoPageSection(t, "German places")
+	if strings.Contains(section, "invented") {
+		t.Errorf("docs/locales/geo.md's German places section still says something is invented:\n%s", section)
 	}
-	_, after, found := strings.Cut(string(b), "## German places")
-	if !found {
-		t.Fatal("docs/locales/geo.md has no section \"German places\"")
-	}
-	section, _, _ := strings.Cut(after, "\n#")
-	if !strings.Contains(section, "invented") {
-		t.Errorf("docs/locales/geo.md's German places section does not say the streets are invented:\n%s", section)
+	for _, want := range []string{"OpenStreetMap", "no street"} {
+		if !strings.Contains(section, want) {
+			t.Errorf("docs/locales/geo.md's German places section does not say %q:\n%s", want, section)
+		}
 	}
 }
