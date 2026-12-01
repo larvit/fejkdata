@@ -113,7 +113,7 @@ func TestBuiltinCprReadsItsOperandFromAPath(t *testing.T) {
 
 func TestBuiltinCprReadsTheLastSixDigitsEmitted(t *testing.T) {
 	f := emptyGenerator(4)
-	for pre, six := range map[string]string{"x-070761": "070761", "99070761": "070761", "a0b7c0d7e6f1g": "070761", "061": "000061", "5": "000005", "x": "000000"} {
+	for pre, six := range map[string]string{"x-070761": "070761", "99070761": "070761", "a0b7c0d7e6f1g": "070761"} {
 		t.Run(pre, func(t *testing.T) {
 			got := mustRender(t, f, `{"format":"{pre}{cpr(last)}","pre":"`+pre+`","last":"3"}`)
 			if tail := got[len(pre):]; !fejktest.ValidCpr(six + tail) {

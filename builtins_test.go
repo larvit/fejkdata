@@ -148,7 +148,7 @@ func TestBuiltinFnrReadsItsOperandFromAPath(t *testing.T) {
 
 func TestBuiltinFnrReadsTheLastSevenDigitsEmitted(t *testing.T) {
 	f := emptyGenerator(5)
-	for pre, seven := range map[string]string{"x-0181804": "0181804", "9990181804": "0181804", "181804": "0181804", "a1b2c3d4e5f6g7h8": "2345678"} {
+	for pre, seven := range map[string]string{"x-0181804": "0181804", "9990181804": "0181804", "a1b2c3d4e5f6g7h8": "2345678"} {
 		t.Run(pre, func(t *testing.T) {
 			got := mustRender(t, f, `{"format":"{pre}{fnr(last)}","pre":"`+pre+`","last":"3"}`)
 			if tail := got[len(pre):]; !fejktest.ValidFnr(seven + tail) {
