@@ -36,9 +36,9 @@ var builtins = withTransforms(map[string]builtin{
 	"cusip":        {calls: []string{"cusip()"}, arity: 0, prep: derive(cusipCheck)},
 	"aba":          {calls: []string{"aba()"}, arity: 0, prep: derive(abaCheck)},
 	"bgmod11":      {calls: []string{"bgmod11(x)"}, arity: 1, checkArgs: plain(bgmod11Arg), prep: bgmod11Prep},
-	"fnr":          {calls: []string{"fnr(x)"}, arity: 1, checkArgs: plain(fnrArg), prep: fnrPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDigit}},
-	"cpr":          {calls: []string{"cpr(x)"}, arity: 1, checkArgs: plain(cprArg), prep: cprPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDigit}},
-	"hetu":         {calls: []string{"hetu(x)", "hetu(x,'issued')"}, arity: -1, checkArgs: plain(hetuArgs), prep: hetuPrep, operands: func(a []string) []string { return a[:1] }, needs: []Need{NeedsDigit}},
+	"fnr":          {calls: []string{"fnr(x)"}, arity: 1, checkArgs: plain(fnrArg), prep: fnrPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDigit}, completes: Completed{Digits: 7}},
+	"cpr":          {calls: []string{"cpr(x)"}, arity: 1, checkArgs: plain(cprArg), prep: cprPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDigit}, completes: Completed{DateLayout: IDShortDateLayout}},
+	"hetu":         {calls: []string{"hetu(x)", "hetu(x,'issued')"}, arity: -1, checkArgs: plain(hetuArgs), prep: hetuPrep, operands: func(a []string) []string { return a[:1] }, needs: []Need{NeedsDigit}, completes: Completed{DateLayout: IDShortDateLayout}},
 	"isikukood":    {calls: []string{"isikukood(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("isikukood")), prep: isikukoodPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsSex, NeedsDate}},
 	"asmenskodas":  {calls: []string{"asmenskodas(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("asmenskodas")), prep: isikukoodPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsSex, NeedsDate}},
 	"personaskods": {calls: []string{"personaskods(d)"}, arity: 1, checkArgs: plain(fieldArgs("personaskods")), prep: personasKodsPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
@@ -48,7 +48,7 @@ var builtins = withTransforms(map[string]builtin{
 	"ulid":         {calls: []string{"ulid()"}, arity: 0, prep: sample(ulid), avoids: fixedRuns(ulidRuns, strings.Repeat("0", 26))},
 	"nanoid":       {calls: []string{"nanoid(n)"}, arity: 1, checkArgs: countArg, prep: chars(nanoidAlphabet), avoids: charRuns(nanoidAlphabet, '0')},
 	"hex":          {calls: []string{"hex(n)"}, arity: 1, checkArgs: countArg, prep: chars(hexDigits), avoids: charRuns(hexDigits, '0')},
-	"digits": {calls: []string{"digits(n)"}, arity: 1, checkArgs: countArg, prep: chars(decimalDigits), avoids: charRuns(decimalDigits, '0'), prints: datatype.String, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {
+	"digits": {calls: []string{"digits(n)"}, arity: 1, checkArgs: countArg, leastDigits: func(p parsed) int { return p.ints[0] }, prep: chars(decimalDigits), avoids: charRuns(decimalDigits, '0'), prints: datatype.String, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {
 		if p.ints[0] == 0 {
 			return proven.Unproven("{" + token + "} prints nothing, which is no number")
 		}
@@ -62,7 +62,7 @@ var builtins = withTransforms(map[string]builtin{
 			return base64.StdEncoding.EncodeToString(randBytes(s, n))
 		}
 	}},
-	"int": {calls: []string{"int(min,max)"}, arity: 2, checkArgs: intRangeArgs, prep: func(_ []string, p parsed) Call {
+	"int": {calls: []string{"int(min,max)"}, arity: 2, checkArgs: intRangeArgs, leastDigits: leastIntDigits, prep: func(_ []string, p parsed) Call {
 		lo, span := p.ints[0], p.ints[1]-p.ints[0]+1
 		return func(s *drawstate.State, _ string, _ []string) string { return strconv.Itoa(lo + s.IntN(span)) }
 	}, prints: datatype.Integer, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {

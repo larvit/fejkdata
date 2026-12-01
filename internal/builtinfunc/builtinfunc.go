@@ -37,6 +37,10 @@ type builtin struct {
 	operands func(args []string) []string
 	// needs is what each operand must print, for an id call; nil for any other builtin.
 	needs []Need
+	// completes is the text before it that an id call completes; zero for any other builtin.
+	completes Completed
+	// leastDigits is the fewest digits a call always prints; nil where nothing bounds them.
+	leastDigits func(p parsed) int
 	// proveNumber bounds the number a call's text reads as, token its body, and says which
 	// datatypes that text is not; set it where every render reads as a finite number, which
 	// makes the call a calc operand, and leave it nil otherwise.
