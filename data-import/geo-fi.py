@@ -9,8 +9,8 @@ BAF lists a street, each weighted by its residents in Statistics Finland's Paavo
 locality's population is its postinumerot's residents summed, and its kunta is the one BAF places most of its
 ranges in. A locality's Swedish name is the one its postinumerot give most often, or its Finnish name where they give
 none. A street is a row for each postinumero that holds residents and lists it, weighted by its ranges under that
-postinumero, and an address prints the postinumero of the row it draws. Its Swedish name is the one Posti gives it most often there,
-or its Finnish name where Posti gives none.
+postinumero, and the address record prints the postinumero of the street row it draws. A street's Swedish name is the one Posti gives
+it most often in its locality, or its Finnish name where Posti gives none.
 
 Statistics Finland's classification names each kunta, in Finnish and in Swedish, and places it in its maakunta, and its
 table 11ra gives both their populations. A kunta's Swedish name is its Finnish one where the classification gives none.

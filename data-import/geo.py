@@ -45,8 +45,7 @@ COLUMNS = {
 	"postal_code": ["code", "locality", "addresses"],
 	"street": ["name", "locality", "addresses"],
 }
-# An address's postal-code template: drawn inside the locality apart from the street, then read from the street's row,
-# which is the row the street field draws, since the name l keeps it.
+# address.json's postal-code field, by paired: drawn apart from the street, or read from the street row the name l keeps.
 POSTAL_CODE = {False: "{l.postal-code.code}", True: "{l.street.postal-code}"}
 # A street table's columns where each row pairs the street with one of its postal codes, as paired_streets does.
 PAIRED_STREET = ["name", "locality", "postal-code", "addresses"]
