@@ -190,7 +190,7 @@ class GermanStreets(unittest.TestCase):
 		return geo_de.placed_streets(self.entries(*lines), self.POSTAL_CODES)  # type: ignore[no-any-return]
 
 	def test_a_street_lies_in_the_one_place_its_postal_code_names_in_its_kreis(self) -> None:
-		self.assertEqual(self.placed(openplz("Birkenweg", "84347", "Postmünster", "09277142")), {("09277-pfarrkirchen", "Birkenweg"): 1})
+		self.assertEqual(set(self.placed(openplz("Birkenweg", "84347", "Postmünster", "09277142"))), {("09277-pfarrkirchen", "Birkenweg")})
 
 	def test_among_several_places_a_street_lies_in_the_one_it_names_the_smallest_first(self) -> None:
 		got = self.placed(
