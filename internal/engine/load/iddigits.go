@@ -12,7 +12,7 @@ import (
 // so the text never holds fewer digits than it says.
 type digitProof struct {
 	l    *tree.LoadFinds
-	seen map[tree.Node]bool
+	seen map[any]bool // the nodes and name bindings being bounded, so a cycle ends
 }
 
 func (p digitProof) ops(ops []tree.Op) int {
@@ -30,7 +30,7 @@ func (p digitProof) op(o tree.Op) int {
 		return builtinfunc.DigitCount(tok.Lit)
 	case readsOneValue(tok):
 		return least(o.Alternatives(), p.read)
-	case tok.Kind == grammar.BuiltinCall && tok.Where == nil && tok.Distinct == nil:
+	case tok.Kind == grammar.BuiltinCall && tok.Where == nil:
 		return builtinfunc.LeastDigits(tok.Fn, tok.Args)
 	}
 	return 0
@@ -56,6 +56,11 @@ func (p digitProof) fallback(a tree.Read) int {
 	if v == nil || !v.MayFallBack() {
 		return math.MaxInt
 	}
+	if p.seen[a.Named()] {
+		return 0
+	}
+	p.seen[a.Named()] = true
+	defer delete(p.seen, a.Named())
 	if r := v.Fallback().Read(); r != nil {
 		return p.read(*r)
 	}

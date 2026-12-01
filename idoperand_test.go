@@ -272,7 +272,7 @@ func TestAnIdCallSaysHowToWriteTheTextItCompletes(t *testing.T) {
 	for tmpl, want := range map[string]string{
 		`{"format":"{pre}-{cpr(x)}","pre":"0181804","x":"1"}`: `the text before the call is not proven a date written 020106: "0181804" does not end in a day written 020106; write one such as 280568, or read a field whose format is {born(min,max,'020106')} or {date(from,to,'020106')}`,
 		`{"format":"{hetu(x)}","x":"1"}`:                      `the text before the call is not proven a date written 020106: no text holding a digit comes before it; write one such as 280568, or read a field whose format is {born(min,max,'020106')} or {date(from,to,'020106')}`,
-		`{"format":"{pre}{fnr(x)}","pre":"018180","x":"1"}`:   `the text before the call is not proven to hold 7 digits, only 6; write them as fixed text, {digits(n)} or {int(min,max)}, here or in the fields it reads`,
+		`{"format":"{pre}{fnr(x)}","pre":"018180","x":"1"}`:   `the text before the call is not proven to hold 7 digits, only 6; write them as fixed text, {digits(n)} or {int(min,max)}, here or in the fields that text reads`,
 	} {
 		t.Run(tmpl, func(t *testing.T) {
 			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {

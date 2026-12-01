@@ -13,7 +13,7 @@ import (
 // printed before it, has digits ending in a day of any year written in layout.
 type dateProof struct {
 	l         *tree.LoadFinds
-	seen      map[tree.Node]bool
+	seen      map[any]bool // the nodes and name bindings being proven, so a cycle ends
 	layout    string
 	completed bool
 }
@@ -25,7 +25,7 @@ func checkIDDates(o tree.Op, l *tree.LoadFinds) error {
 	if o.Token().Kind != grammar.BuiltinCall {
 		return nil
 	}
-	p := dateProof{l: l, seen: map[tree.Node]bool{}, layout: builtinfunc.IDDateLayout}
+	p := dateProof{l: l, seen: map[any]bool{}, layout: builtinfunc.IDDateLayout}
 	for i, need := range builtinfunc.Needs(o.Token().Fn) {
 		if need != builtinfunc.NeedsDate {
 			continue
@@ -60,6 +60,11 @@ func (p dateProof) fallback(a tree.Read) string {
 	if v == nil || !v.MayFallBack() {
 		return ""
 	}
+	if p.seen[a.Named()] {
+		return fmt.Sprintf("the fallback of {%s} reads itself", a.Spelling())
+	}
+	p.seen[a.Named()] = true
+	defer delete(p.seen, a.Named())
 	if r := v.Fallback().Read(); r != nil {
 		return p.read(*r)
 	}
@@ -107,9 +112,9 @@ func (p dateProof) template(t *tree.Template) string {
 	return fmt.Sprintf("it renders %q", t.Format())
 }
 
-// textEnd proves the last of ops that may print a digit, since the digits of what they print end
-// in what it prints. A literal without a digit and a token binding a name print none; noDigit is
-// why the text is no date where every op is one of those.
+// textEnd proves the last op that may print a digit, since the text's last digits are that op's.
+// A literal without a digit and a token binding a name print none; noDigit is why the text is no
+// date where every op is one of those.
 func (p dateProof) textEnd(ops []tree.Op, noDigit string) string {
 	for i := len(ops) - 1; i >= 0; i-- {
 		if !printsNoDigit(ops[i].Token()) {

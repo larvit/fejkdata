@@ -19,7 +19,7 @@ const (
 
 const IDDateLayout = "20060102"
 
-// IDShortDateLayout is the six digits of a day that cpr and hetu complete.
+// IDShortDateLayout writes a day as the six digits that cpr and hetu complete.
 const IDShortDateLayout = "020106"
 
 // Completed is the text an id call completes, which its template printed before the call: text
