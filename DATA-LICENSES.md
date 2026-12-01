@@ -561,7 +561,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Nationale's [dataset page](https://www.data.gouv.fr/datasets/base-adresse-nationale/) state
 - Attribution: "Source : Insee, Fichier d'ensemble des populations en 2023, 18/12/2025": INSEE's
   conditions ask for the date of the data's last update. "Source : Base Adresse Nationale,
-  30/11/2026": the licence asks for the source's name and the date of its last update, and the
+  01/12/2026": the licence asks for the source's name and the date of its last update, and the
   dataset page words no credit of its own
 - Rebuild: `data-import/geo-fr.py`
 

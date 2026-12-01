@@ -38,7 +38,7 @@ func TestGeoStreetHoldsAPostalCodeOfItsLocality(t *testing.T) {
 			codes := geoPairs(t, country, "postal-code", "code", "locality")
 			for pair := range geoPairs(t, country, "street", "postal-code", "locality") {
 				if !codes[pair] {
-					t.Fatalf("geo/%s/street.tsv pairs a street with %q, no postal code and locality of postal-code.tsv", country, pair)
+					t.Fatalf("geo/%s/street.tsv pairs a street with %q, a locality and a postal code that postal-code.tsv does not hold together", country, pair)
 				}
 			}
 		})
@@ -56,7 +56,7 @@ func TestGeoAddressPrintsAStreetBesideAPostalCodeOfThatStreet(t *testing.T) {
 				return fejktest.FakeTemplate(t, f, `{/geo.`+country+`.address as a}{a.street}`+"\t"+`{a.postal-code}`)
 			}, func(got string) {
 				if !streets[got] {
-					t.Fatalf("geo.%s.address printed %q, no street and postal code of one row of street.tsv", country, got)
+					t.Fatalf("geo.%s.address printed %q, a street and a postal code that no one row of street.tsv holds", country, got)
 				}
 			})
 		})

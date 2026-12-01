@@ -93,7 +93,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A cell may read a reference, and each row its own
 - A path is walked once without drawing before it is walked for real
 - A country's postal codes and streets are siblings under its locality
-- A street its source files under postal codes is one row per code, and its country's address reads the code from the street row its name keeps
+- Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew
 - A locale package imports the data packages it reads, and its `Modules()` returns them all
 - The default embed holds every Swedish postort the import can place, with all its streets, and, of the US places that hold most of a postal code's land, every state capital, every place of 100,000 or more and a population-weighted tenth, each with a quarter of its streets, at least ten
 - The default embed holds a tenth of each French commune's streets, at least ten where it has them
