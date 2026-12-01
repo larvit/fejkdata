@@ -155,6 +155,10 @@ class GermanStreets(unittest.TestCase):
 		{"code": "06246", "locality": "15088-bad-lauchstaedt"},
 		{"code": "06246", "locality": "15088-klobikau"},
 		{"code": "06246", "locality": "15088-bad-duerrenberg"},
+		{"code": "06249", "locality": "15088-muecheln"},
+		{"code": "06249", "locality": "15088-muecheln-geiseltal"},
+		{"code": "06255", "locality": "15088-muecheln"},
+		{"code": "06255", "locality": "15088-geiseltal"},
 	]
 
 	def entries(self, *lines: str) -> list[object]:
@@ -182,6 +186,20 @@ class GermanStreets(unittest.TestCase):
 			with self.subTest(bad=bad):
 				self.assertEqual(self.entries(openplz(bad, "84347", "Pfarrkirchen", "09277138")), [])
 
+	def test_a_note_a_route_or_a_description_is_dropped(self) -> None:
+		for bad in (
+			"ohne Namen", "name", "Baustelle", "leider eine Sackgasse", "weg5", "Radweg Blumenfeld - Watterdingen", "Lahnradweg", "Havel-Radweg",
+			"Veloroute 10", "Mautstraße Wallgau - Vorderriß", "ehemalige Kleinbahn Kirchbarkau–Preetz–Lütjenburg", "Nordumgehung Abschnitt 2",
+			"Zufahrt Parkplatz West", "nördlicher Serviceweg am Mittellandkanal", "Schlosspark: Hohenbrünzow",
+		):
+			with self.subTest(bad=bad):
+				self.assertEqual(self.entries(openplz(bad, "84347", "Pfarrkirchen", "09277138")), [])
+
+	def test_an_odd_name_a_street_really_bears_is_kept(self) -> None:
+		names = ["Am Radweg", "An der B 5", "Brücke des 17. Juni", "von-Langen-Straße", "am Anger", "Karl-Marx-Allee", "Baustellenweg"]
+		got = self.entries(*(openplz(name, "84347", "Pfarrkirchen", "09277138") for name in names))
+		self.assertEqual([e.name for e in got], names)
+
 	def test_a_name_that_starts_with_a_number_is_kept(self) -> None:
 		got = self.entries(openplz("91er Str.", "84347", "Pfarrkirchen", "09277138"), openplz("Str. des 17. Juni", "10115", "Berlin", "11000000"))
 		self.assertEqual([e.name for e in got], ["91er Straße", "Straße des 17. Juni"])
@@ -208,6 +226,12 @@ class GermanStreets(unittest.TestCase):
 		)
 		self.assertEqual(set(got), {("01062-reinfeld-holstein", "Am Markt"), ("15088-bad-lauchstaedt", "Parkstraße")})
 
+	def test_a_place_bearing_the_streets_whole_name_wins_over_one_that_starts_with_it(self) -> None:
+		self.assertEqual(set(self.placed(openplz("Am Markt", "06249", "Mücheln", "15088235"))), {("15088-muecheln", "Am Markt")})
+
+	def test_a_gemeinde_goes_by_its_name_without_the_bracket_before_any_place_goes_by_a_part_of_it(self) -> None:
+		self.assertEqual(set(self.placed(openplz("Am Markt", "06255", "Mücheln (Geiseltal)", "15088235"))), {("15088-muecheln", "Am Markt")})
+
 	def test_a_street_whose_place_starts_two_places_names_is_dropped(self) -> None:
 		self.assertEqual(self.placed(openplz("Kurallee", "06246", "Bad", "15088025")), {})
 
@@ -221,12 +245,14 @@ class GermanStreets(unittest.TestCase):
 		got = self.placed(
 			openplz("Reeperbahn", "10115", "Berlin", "11000000", "Mitte"),
 			openplz("Reeperbahn", "10115", "Berlin", "11000000", "Pankow"),
+			openplz("Invalidenstr.", "10115", "Berlin", "11000000"),
+			openplz("Birkenweg", "10115", "Berlin", "11000000"),
+			openplz("Birkenweg", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Birkenweg", "84347", "Pfarrkirchen", "09277138", "", "Altersham"),
+			openplz("Birkenweg", "84347", "Pfarrkirchen", "09277138", "", "Gehring"),
 			openplz("Hauptstr.", "10115", "Berlin", "11000000"),
 			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138"),
 			openplz("Hauptstr.", "06618", "Wethau", "15084560"),
-			openplz("Birkenweg", "10115", "Berlin", "11000000"),
-			openplz("Birkenweg", "84347", "Pfarrkirchen", "09277138"),
-			openplz("Invalidenstr.", "10115", "Berlin", "11000000"),
 		)
 		berlin = sorted((name for locality, name in got if locality == "11000-berlin"), key=lambda name: -got["11000-berlin", name])
 		self.assertEqual(berlin, ["Reeperbahn", "Hauptstraße", "Birkenweg", "Invalidenstraße"])
