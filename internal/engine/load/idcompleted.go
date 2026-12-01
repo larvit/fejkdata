@@ -10,12 +10,12 @@ import (
 
 // checkIDCompleted refuses the id call ops[i] where the text before it, which ops[:i] print and the
 // call completes, is not proven to be what builtinfunc.Completes says the call needs. A render
-// hands a call the text of its own template alone, so only that template's ops are read.
+// hands a call the text of its own template alone, so the proof starts from that template's ops.
 func checkIDCompleted(ops []tree.Op, i int, l *tree.LoadFinds) error {
 	if ops[i].Token().Kind != grammar.BuiltinCall {
 		return nil
 	}
-	c, before, seen := builtinfunc.Completes(ops[i].Token().Fn), ops[:i], map[tree.Node]bool{}
+	c, before, seen := builtinfunc.Completes(ops[i].Token().Fn), ops[:i], map[any]bool{}
 	if c.DateLayout != "" {
 		p := dateProof{l: l, seen: seen, layout: c.DateLayout, completed: true}
 		if why := p.textEnd(before, "no text holding a digit comes before it"); why != "" {
@@ -23,7 +23,7 @@ func checkIDCompleted(ops []tree.Op, i int, l *tree.LoadFinds) error {
 		}
 	}
 	if n := (digitProof{l: l, seen: seen}).ops(before); n < c.Digits {
-		return fmt.Errorf("the text before the call is not proven to hold %d digits, only %d; write them as fixed text, {digits(n)} or {int(min,max)}, here or in the fields it reads", c.Digits, n)
+		return fmt.Errorf("the text before the call is not proven to hold %d digits, only %d; write them as fixed text, {digits(n)} or {int(min,max)}, here or in the fields that text reads", c.Digits, n)
 	}
 	return nil
 }
