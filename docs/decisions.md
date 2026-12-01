@@ -1163,7 +1163,8 @@ Three cases still load and write a wrong id or none, since the load can't prove 
 - `{cpr(x)}` and `{hetu(x)}` take the year that the digits before them name, counted back from
   today, and their tables may not write that year.
 - `nir()`, `cpr`, `fnr` and `hetu` complete the text before them, and the load doesn't prove that
-  text. `todo.md` item 794 refuses such a template at load.
+  text. `todo.md` item 794 refuses such a template at load for `cpr`, `fnr` and `hetu`, and
+  `todo.md` item 800 for `nir()`.
 
 The first two depend on the date the caller gives, which the load doesn't see.
 
