@@ -1,6 +1,7 @@
 package builtinfunc
 
 import (
+	"strconv"
 	"time"
 
 	"github.com/larvit/fejkdata/internal/invariant"
@@ -17,6 +18,45 @@ const (
 )
 
 const IDDateLayout = "20060102"
+
+// IDShortDateLayout is the six digits of a day that cpr and hetu complete.
+const IDShortDateLayout = "020106"
+
+// Completed is the text an id call completes, which its template printed before the call: text
+// whose digits end in a day written in DateLayout, or else text holding at least Digits digits.
+// The load refuses text it cannot prove is that.
+type Completed struct {
+	DateLayout string
+	Digits     int
+}
+
+// Completes is what a call to name completes, zero for a builtin that completes nothing.
+func Completes(name string) Completed { return builtins[name].completes }
+
+// EndsInDate reports whether the digits of text end in a day written in layout, which is digits alone.
+func EndsInDate(text, layout string) bool {
+	digits := digitsOf(text)
+	if len(digits) < len(layout) {
+		return false
+	}
+	_, err := time.Parse(layout, digits[len(digits)-len(layout):])
+	return err == nil
+}
+
+func DigitCount(text string) int { return len(digitsOf(text)) }
+
+// LeastDigits is the fewest digits a call to name always prints, 0 where nothing bounds them.
+func LeastDigits(name string, args []string) int {
+	b := builtins[name]
+	if b.leastDigits == nil {
+		return 0
+	}
+	p, err := b.checkArgs(args)
+	if err != nil {
+		panic(invariant.Broken("builtin args %q reached the digit proof unvalidated: %v", args, err))
+	}
+	return b.leastDigits(p)
+}
 
 // Needs is what each operand of a call to name must print, nil for a builtin that needs nothing of them.
 func Needs(name string) []Need { return builtins[name].needs }
@@ -47,4 +87,13 @@ func provenDigit(name, operand string) byte {
 		panic(invariant.Broken("%s's operand %q is not the digit the load proved", name, operand))
 	}
 	return operand[0]
+}
+
+// leastIntDigits is the digits of an int call's lowest number where none is negative, since no
+// higher one prints fewer.
+func leastIntDigits(p parsed) int {
+	if p.ints[0] < 0 {
+		return 0
+	}
+	return len(strconv.Itoa(p.ints[0]))
 }

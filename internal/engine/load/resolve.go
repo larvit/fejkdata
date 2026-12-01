@@ -143,8 +143,13 @@ func buildOps(ts []TemplateSite, l *tree.LoadFinds) error {
 // that a later token may bind.
 func checkIDCalls(ts []TemplateSite, l *tree.LoadFinds) error {
 	for _, s := range ts {
-		for _, o := range l.Of(s.Template).Compiled().Ops() {
-			if err := checkIDDates(o, l); err != nil {
+		ops := l.Of(s.Template).Compiled().Ops()
+		for i, o := range ops {
+			err := checkIDDates(o, l)
+			if err == nil {
+				err = checkIDCompleted(ops, i, l)
+			}
+			if err != nil {
 				return fmt.Errorf("%s: token {%s}: %w", s.Label, o.Token().Body, err)
 			}
 		}
