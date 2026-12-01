@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 798`
+`Next ID = 799`
 
 ## Renamed
 
@@ -17,6 +17,7 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
+| 798 | 0.10.0 |  | defect | **Pair a street with its postal code in `geo.DE`, so an address prints a code its street runs under.** | 2 | 2 | 2 | 4 | 4 | 3.1 by 5, 1 by 2 | 11.0 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
 | 794 | 0.10.0 |  | decision | **Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -429,6 +430,42 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
+
+### 798. Pair a street with its postal code in `geo.DE`, so an address prints a code its street runs under.
+
+Item 218 gave `geo.DE.street` OpenStreetMap's streets from OpenPLZ's extract, as `name` and `locality`. `geo.DE.address` draws a street and a postal code apart inside one locality. So in a place with several postal codes, an address can print a code its street never runs under. `CHANGELOG.md`'s `geo.DE.street` bullet and `docs/locales/geo.md` → "German places" say so.
+
+OpenPLZ's file has a row for each postal code a street runs under (`Street.postal_code` in `data-import/geo-de.py`). So each street can be one row per code, as item 63 made for Norway, Finland and France with `geo.paired_streets`.
+
+The change:
+
+- `data-import/geo-de.py`: `placed_streets` counts rows per (locality, name) and drops the code. Key it by the code too, and write a `postal-code` column in `main`. A code must be one the locality holds in `postal-code.tsv`.
+- `data/geo/DE/address.json`: print the code of the street's row.
+- Today each German street name of a place draws as often as another. With one row per postal code, a name under three codes would draw three times as often, unless the rows carry a weight. The chunk chooses, and states the choice in the decision and the changelog bullet.
+- Rebuild `street.tsv`, `street.json` and `.fejkdata.json` under `data/geo/DE/`, then the generated shape pin, path listing and npm types.
+- Add `DE` to `pairedCountries` in `data/geo_paired_test.go`. Update `data/geo_de_test.go` and the class `GermanStreets` in `data-import/geo_test.py`.
+- Update `docs/locales/geo.md`, `DATA-LICENSES.md`, and two decisions in `docs/decisions.md`: "A country with no open address register covering it whole takes OpenStreetMap's streets, …" and item 63's on streets filed under postal codes. Add the `CHANGELOG.md` entry.
+
+Item 796's detail says `geo.DE` stays apart because its streets are invented. That no longer holds.
+
+Touches:
+
+- `data-import/geo-de.py`: `placed_streets`, `main`
+- `data-import/geo_test.py`: `GermanStreets`
+- `data/geo/DE/street.tsv`
+- `data/geo/DE/street.json`: lines 1-1 (small)
+- `data/geo/DE/address.json`: lines 3-15 (small)
+- `data/geo/DE/.fejkdata.json`
+- `data/geo_paired_test.go`: lines 12-12 (small)
+- `data/geo_de_test.go`: `TestGeoDEStreetsBelongToAPlaceAndDrawEvenly`, `TestGeoPageSaysGermanStreetsAreOpenStreetMapsAndAPlaceWithoutOneIsLeftOut` (small)
+- `docs/locales/geo.md`: `## German places`
+- `DATA-LICENSES.md`: `` ## `geo/DE/street.tsv` ``
+- `docs/decisions.md`: `` ## A country with no open address register covering it whole takes OpenStreetMap's streets, and `geo.DE` ships a tenth of each place's, the ones OpenPLZ lists most often first `` (small), `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
+- `CHANGELOG.md`: `### Breaking` (small)
+- `testdata/shipped_shape.txt`
+- `docs/shipped-paths.md`
+- `data-listing/paths.json`
+- `npm-package/shipped-paths.d.ts`
 
 ### 795. Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.
 
