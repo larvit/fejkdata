@@ -261,7 +261,7 @@ func geoAddress(t *testing.T, dir string) map[string]json.RawMessage {
 	return readJSON[map[string]json.RawMessage](t, dir+"/address.json")
 }
 
-// A country's address holds the street columns where its tree ships streets, real or invented.
+// A country's address holds the street columns where its tree ships streets.
 func TestEveryGeoAddressHoldsTheColumnsItsTreeHasTablesFor(t *testing.T) {
 	for _, dir := range geoCountryFolders(t) {
 		for _, c := range geoAddressColumnsOf(dir) {

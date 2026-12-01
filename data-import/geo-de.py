@@ -1,6 +1,6 @@
-"""Rebuild data/geo/DE/*.tsv from GeoNames' postal codes of Germany, Destatis' Gemeinden and a language model's recall of street names.
+"""Rebuild data/geo/DE/*.tsv from GeoNames' postal codes of Germany, Destatis' Gemeinden and OpenStreetMap's streets.
 
-    data-import/geo-de.py [--cache DIR] [--out DIR]
+    data-import/geo-de.py [--cache DIR] [--out DIR] [--street-share SHARE] [--min-streets N]
 
 - The regions, municipalities, localities and postal codes are GeoNames' DE.txt (CC BY 4.0). A region is a Land, named
   as ISO 3166-2:DE names it, a municipality a Kreis, and a locality a place name within a Kreis, keyed by the Kreis's
@@ -17,11 +17,19 @@
   (Holstein)" does, matches a Gemeinde of that name, and any other place matches it without the bracket, so "Naumburg
   (Saale), Stadt" is the Gemeinde of Naumburg. A place without a Gemeinde of its name shares what its Kreis has left once
   the people of the places that have one are taken away, by its postal codes. Every place weighs at least one.
-- The streets are a language model's recall of street names common in Germany, as no open register is known to cover the
-  country whole. geo.invented_streets checks them. A street belongs to no place, and each name weighs the same.
+- The streets are OpenStreetMap's, as OpenPLZ extracts them (streets.updated.csv, ODbL 1.0): a street's name, the postal
+  code area and the Gemeinde its centre lies in, and the borough and suburb where OpenStreetMap maps one. OpenPLZ writes
+  "Straße" as "Str.", so the import spells it out again. A name NOT_A_STREET matches or geo.cleanly_written refuses is dropped.
+- A street lies in a place its postal code names in the Gemeinde's Kreis: the only such place, or else the one named as
+  its suburb, its borough or its Gemeinde, the smallest first. A street that names none of several places is dropped.
+- OpenPLZ counts no addresses, so each street of a place weighs the same. A place ships --street-share of its street
+  names, at least --min-streets or all it has: first the names most of OpenPLZ's rows give it, as a street has a row for
+  each postal code, borough and suburb it crosses, then the names most places in Germany hold, then by name. A place with
+  no street ships no place, and no postal code.
 """
 import argparse
 import collections
+import csv
 import io
 import re
 import statistics
@@ -34,7 +42,6 @@ from typing import NamedTuple
 
 import geo
 import source
-import tsv
 
 TIMEZONE = "Europe/Berlin"
 # Each Land's code in GeoNames and ISO 3166-2:DE, and its name in German.
@@ -52,428 +59,12 @@ GV100AD = "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeind
 # The kind of a Kreis by its Textkennzeichen in GV100AD.
 KREIS_KINDS = {"41": "Kreisfreie Stadt", "42": "Stadtkreis", "43": "Kreis", "44": "Landkreis", "45": "Regionalverband"}
 
-STREETS_RECALLED = """
-Hauptstraße
-Bahnhofstraße
-Dorfstraße
-Schulstraße
-Gartenstraße
-Bergstraße
-Kirchstraße
-Poststraße
-Waldstraße
-Ringstraße
-Lindenstraße
-Feldstraße
-Rosenstraße
-Friedhofstraße
-Industriestraße
-Gewerbestraße
-Fabrikstraße
-Hafenstraße
-Neue Straße
-Alte Straße
-Lange Straße
-Kurze Straße
-Breite Straße
-Obere Straße
-Untere Straße
-Mittelstraße
-Querstraße
-Oststraße
-Weststraße
-Nordstraße
-Südstraße
-Sonnenstraße
-Mondstraße
-Sternstraße
-Quellenstraße
-Teichstraße
-Seestraße
-Uferstraße
-Brückenstraße
-Burgstraße
-Schlossstraße
-Klosterstraße
-Mauerstraße
-Turmstraße
-Torstraße
-Marktstraße
-Rathausstraße
-Kaiserstraße
-Königstraße
-Jägerstraße
-Gärtnerstraße
-Bäckerstraße
-Fleischerstraße
-Schmiedestraße
-Müllerstraße
-Schneiderstraße
-Schusterstraße
-Weberstraße
-Töpferstraße
-Zimmerstraße
-Färberstraße
-Mühlenstraße
-
-Goethestraße
-Schillerstraße
-Lessingstraße
-Mozartstraße
-Beethovenstraße
-Bismarckstraße
-Kantstraße
-Uhlandstraße
-Hebelstraße
-Eichendorffstraße
-Heinestraße
-Brahmsstraße
-Schubertstraße
-Haydnstraße
-Wagnerstraße
-Bachstraße
-Humboldtstraße
-Gutenbergstraße
-Röntgenstraße
-Kopernikusstraße
-Keplerstraße
-Einsteinstraße
-Daimlerstraße
-Benzstraße
-Dieselstraße
-Siemensstraße
-Zeppelinstraße
-Lilienthalstraße
-Kleiststraße
-Fontanestraße
-Mörikestraße
-Hölderlinstraße
-Rilkestraße
-Brechtstraße
-Ludwigstraße
-Wilhelmstraße
-Friedrichstraße
-Karlstraße
-Marienstraße
-Josefstraße
-Annastraße
-Luisenstraße
-Charlottenstraße
-Elisabethstraße
-Paulstraße
-Peterstraße
-Martinstraße
-Michaelstraße
-Georgstraße
-Johannisstraße
-Katharinenstraße
-Margaretenstraße
-Barbarastraße
-Albrechtstraße
-Heinrichstraße
-Hermannstraße
-Ernststraße
-Gustavstraße
-Rudolfstraße
-Viktoriastraße
-
-Otto-Hahn-Straße
-Max-Planck-Straße
-Albert-Schweitzer-Straße
-Konrad-Adenauer-Straße
-Willy-Brandt-Straße
-Theodor-Heuss-Straße
-Friedrich-Ebert-Straße
-Karl-Marx-Straße
-Rosa-Luxemburg-Straße
-Thomas-Mann-Straße
-Gerhart-Hauptmann-Straße
-Hermann-Löns-Straße
-Wilhelm-Busch-Straße
-Käthe-Kollwitz-Straße
-Clara-Schumann-Straße
-Robert-Koch-Straße
-Paul-Ehrlich-Straße
-Sebastian-Kneipp-Straße
-Marie-Curie-Straße
-Carl-Benz-Straße
-Robert-Bosch-Straße
-Ernst-Reuter-Straße
-Kurt-Schumacher-Straße
-Erich-Kästner-Straße
-Bertolt-Brecht-Straße
-Heinrich-Heine-Straße
-Johann-Sebastian-Bach-Straße
-Georg-Büchner-Straße
-Friedrich-Schiller-Straße
-Johann-Wolfgang-von-Goethe-Straße
-
-Berliner Straße
-Münchner Straße
-Hamburger Straße
-Kölner Straße
-Frankfurter Straße
-Leipziger Straße
-Dresdner Straße
-Stuttgarter Straße
-Bremer Straße
-Hannoversche Straße
-Nürnberger Straße
-Bonner Straße
-Mainzer Straße
-Wiesbadener Straße
-Lübecker Straße
-Magdeburger Straße
-Potsdamer Straße
-Rostocker Straße
-Kasseler Straße
-Würzburger Straße
-
-Am Markt
-Am Bahnhof
-Am Berg
-Am Bach
-Am Teich
-Am See
-Am Wald
-Am Park
-Am Sportplatz
-Am Rathaus
-Am Schloss
-Am Hang
-Am Graben
-Am Hügel
-Am Anger
-Am Brunnen
-Am Kamp
-Am Ring
-Am Mühlenbach
-Am Waldrand
-Am Feldrain
-Am Sonnenhang
-Am Rosengarten
-
-An der Kirche
-An der Mühle
-An der Linde
-An der Eiche
-An der Schule
-An der Weide
-An der Bahn
-An der Au
-An der Heide
-An der Burg
-An der Stadtmauer
-An der Promenade
-An den Teichen
-An den Wiesen
-An den Linden
-
-Auf dem Berg
-Auf der Höhe
-Auf der Heide
-Auf dem Anger
-Auf der Wiese
-Auf dem Hügel
-Auf der Platte
-Auf der Au
-Auf dem Kamp
-Auf der Schanze
-Auf dem Rücken
-Auf der Hardt
-
-In der Aue
-In den Gärten
-In der Wanne
-Im Winkel
-Im Grund
-Im Tal
-Im Hagen
-Im Feld
-Im Brühl
-Im Dorf
-Im Moos
-Im Sande
-Im Busch
-Im Rosengarten
-Im Wiesengrund
-Im Eichenhain
-Im Birkenwäldchen
-Im Neubruch
-Im Lehmkamp
-
-Zur Mühle
-Zum Sportplatz
-Zur Heide
-Zum Bahnhof
-Zum Wald
-Zur Sonne
-Zum Stausee
-Zur Quelle
-Zum Hafen
-Zur Schule
-Zum Anger
-Zur Ziegelei
-Zum Steinbruch
-Zum Weiher
-Zum Hohenstein
-
-Eichenweg
-Buchenweg
-Tannenweg
-Fichtenweg
-Kiefernweg
-Ahornweg
-Lindenweg
-Ulmenweg
-Erlenweg
-Weidenweg
-Birkenweg
-Rosenweg
-Tulpenweg
-Nelkenweg
-Veilchenweg
-Lilienweg
-Fliederweg
-Jasminweg
-Primelweg
-Akazienweg
-Heckenweg
-Sandweg
-Lehmweg
-Steinweg
-Kiesweg
-Waldweg
-Feldweg
-Wiesenweg
-Heideweg
-Moorweg
-Dammweg
-Schulweg
-Kirchweg
-Postweg
-Bahnweg
-Parkweg
-Gartenweg
-Hohlweg
-Fußweg
-Radweg
-Bergweg
-Talweg
-Höhenweg
-Hangweg
-Rainweg
-Sonnenweg
-Panoramaweg
-Herrenweg
-Mühlenweg
-Lerchenweg
-Finkenweg
-Amselweg
-Drosselweg
-Meisenweg
-Starenweg
-Schwalbenweg
-Storchenweg
-Adlerweg
-Falkenweg
-Fuchsweg
-Hasenweg
-Rehweg
-Hirschweg
-Wolfsweg
-Bärenweg
-Igelweg
-Dachsweg
-
-Kastanienallee
-Lindenallee
-Birkenallee
-Eichenallee
-Buchenallee
-Platanenallee
-Ahornallee
-Kirschenallee
-Apfelallee
-Pappelallee
-Parkallee
-Schlossallee
-Gartenallee
-Bahnhofsallee
-Hindenburgallee
-Stadtallee
-
-Marktplatz
-Bahnhofsplatz
-Kirchplatz
-Schlossplatz
-Rathausplatz
-Marienplatz
-Dorfplatz
-Festplatz
-Messeplatz
-Europaplatz
-Friedensplatz
-Freiheitsplatz
-Lindenplatz
-Brunnenplatz
-Theaterplatz
-Neumarkt
-Altmarkt
-Holzmarkt
-Kornmarkt
-Fischmarkt
-
-Ahrstraße
-Moselstraße
-Saarstraße
-Neckarstraße
-Mainstraße
-Donaustraße
-Elbstraße
-Weserstraße
-Emsstraße
-Rheinstraße
-Harzstraße
-Rhönstraße
-Eifelstraße
-Taunusstraße
-Spessartstraße
-Odenwaldstraße
-Allgäustraße
-Alpenstraße
-Schwarzwaldstraße
-Frankenstraße
-Ostseestraße
-Nordseestraße
-Lahnstraße
-Isarstraße
-Lechstraße
-Innstraße
-Spreestraße
-Havelstraße
-Oderstraße
-Werrastraße
-Fuldastraße
-Leinestraße
-Ruhrstraße
-Lippestraße
-Wuppertalstraße
-Sauerlandstraße
-Westerwaldstraße
-Hunsrückstraße
-Vogelsbergstraße
-Thüringer Straße
-Sächsische Straße
-Bayerische Straße
-Schlesische Straße
-Pommersche Straße
-Holsteiner Straße
-Mecklenburger Straße
-Friesenstraße
-Hessenstraße
-Rheinlandstraße
-"""
+# OpenPLZ's extract of OpenStreetMap's German streets, less the rows its maintainers list as no street.
+OPENPLZ = "https://raw.githubusercontent.com/openpotato/openplzapi.data/main/src/de/osm/streets.updated.csv"
+# The share of a place's street names the default embed holds.
+STREET_SHARE = 0.1
+# What OpenStreetMap's mappers write in a name that is no street's: a quotation mark, or a mark that joins two names.
+NOT_A_STREET = re.compile(r'["/,+&;]')
 
 
 class Entry(NamedTuple):
@@ -591,6 +182,69 @@ def localities_of(rows: Iterable[Entry]) -> tuple[list[geo.Row], list[geo.Row]]:
 	return localities, sorted(postal_codes, key=lambda r: (r["code"], r["locality"]))
 
 
+class Street(NamedTuple):
+	"""A street of OpenPLZ's file: its name, its postal code, its Kreis's code, and the places it names, smallest first."""
+	name: str
+	postal_code: str
+	kreis_code: str
+	places: tuple[str, ...]
+
+
+def street_lines(cache: Path) -> list[str]:
+	"""The lines of OpenPLZ's streets.updated.csv."""
+	return source.fetch(OPENPLZ, cache, "openplz-streets.csv", magic=b"Name,PostalCode").decode("utf-8").splitlines()
+
+
+def street_entries(raw: Iterable[str]) -> list[Street]:
+	"""The streets of OpenPLZ's lines, a CSV under its header. "Str." is spelled "Straße" again, in either case and
+	inside a word too, as OpenPLZ shortens "Straßenberg" to "Str.nberg". A name that NOT_A_STREET matches or
+	geo.cleanly_written refuses is dropped. The Kreis's code is the first five digits of the Gemeinde's key."""
+	out: list[Street] = []
+	for row in csv.DictReader(raw):
+		name = row["Name"].replace("Str.", "Straße").replace("str.", "straße")
+		if NOT_A_STREET.search(name) or not geo.cleanly_written(name):
+			continue
+		named = tuple(p for p in (row["Suburb"], row["Borough"], row["Locality"]) if p)
+		out.append(Street(name, row["PostalCode"], row["RegionalKey"][:5], named))
+	return out
+
+
+def place_of(street: Street, candidates: set[str]) -> str | None:
+	"""The one of candidates, the codes of the localities a street's postal code names in its Kreis, that the street lies
+	in: the only one, or else the first that one of the street's places names, as gemeinde_names reads a name. Where
+	none does, a place also names the one candidate whose name starts or ends with the place's whole words, or the other
+	way round: "Reinfeld" names "Reinfeld (Holstein)", and "Goethestadt Bad Lauchstädt" names "Bad Lauchstädt"."""
+	if len(candidates) == 1:
+		return next(iter(candidates))
+	slugs = [f"{street.kreis_code}-{slug(name)}" for place in street.places for name in gemeinde_names(place)]
+	for code in slugs:
+		if code in candidates:
+			return code
+	for code in slugs:
+		near = [c for c in candidates if any(long.startswith(short + "-") or long.endswith("-" + short[6:]) for long, short in ((c, code), (code, c)))]
+		if len(near) == 1:
+			return near[0]
+	return None
+
+
+def placed_streets(streets: Iterable[Street], postal_codes: Iterable[geo.Row]) -> dict[tuple[str, str], int]:
+	"""Maps each locality's code and street name to the street's rank there, the higher the better known: first by the
+	rows that name the street in the locality, as OpenPLZ lists a street once for each postal code, borough and suburb
+	it crosses, then by the localities that hold a street of that name. postal_codes holds the rows of the postal-code
+	table. A street that place_of finds no locality for is dropped."""
+	localities: collections.defaultdict[tuple[str, str], set[str]] = collections.defaultdict(set)
+	for row in postal_codes:
+		localities[row["code"], row["locality"].split("-")[0]].add(row["locality"])
+	rows: collections.Counter[tuple[str, str]] = collections.Counter()
+	holders: collections.Counter[str] = collections.Counter()
+	for street in streets:
+		locality = place_of(street, localities.get((street.postal_code, street.kreis_code), set()))
+		if locality:
+			rows[locality, street.name] += 1
+			holders[street.name] += rows[locality, street.name] == 1
+	return {(locality, name): n * (len(rows) + 1) + holders[name] for (locality, name), n in rows.items()}
+
+
 def places(raw: Iterable[str], gv100ad: list[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
 	"""The region, municipality, locality and postal-code rows of GeoNames' lines and Destatis' Kreise and Gemeinden, each
 	sorted by key. The script exits on a Kreis that GeoNames places and Destatis does not list, or lists with no Gemeinde."""
@@ -618,17 +272,16 @@ def places(raw: Iterable[str], gv100ad: list[str]) -> tuple[list[geo.Row], list[
 
 
 def main() -> None:
-	p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-	p.add_argument("--cache", default=str(geo.CACHE))
-	p.add_argument("--out", default=str(geo.DATA / "DE"))
-	a = p.parse_args()
+	a = geo.parser(__doc__, "DE", STREET_SHARE).parse_args()
 	cache, out = geo.directories(a)
 	regions, municipalities, localities, postal_codes = places(lines(cache), gv100ad_lines(cache))
-	tsv.write(out / "region.tsv", ["code", "name", "population", "timezone"], regions)
-	tsv.write(out / "municipality.tsv", ["code", "name", "region", "population"], municipalities)
-	tsv.write(out / "locality.tsv", ["code", "name", "municipality", "population", "lat", "lon"], localities)
-	tsv.write(out / "postal-code.tsv", ["code", "locality"], postal_codes)
-	tsv.write(out / "street.tsv", ["name"], geo.invented_streets(STREETS_RECALLED))
+	streets = geo.top_streets(placed_streets(street_entries(street_lines(cache)), postal_codes), a.street_share, a.min_streets, "places")
+	codes_of = collections.Counter(r["locality"] for r in postal_codes)
+	kept, dropped = geo.fence(*({r["code"]: r for r in rows} for rows in (regions, municipalities, localities)), streets, codes_of)
+	geo.log_dropped_localities(dropped["locality"])
+	geo.exit_on_dropped_parents(dropped)
+	shipped = [r for r in postal_codes if r["locality"] in kept["locality"]]
+	geo.write_tables(out, kept, shipped, streets, locality=["code", "name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality"], street=["name", "locality"])
 
 
 if __name__ == "__main__":

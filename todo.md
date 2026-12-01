@@ -4914,7 +4914,7 @@ No open list of state patterns exists: write each state's pattern by hand and ch
 
 ### 275. Add `geo/CN` with China's places and postal codes, and `zh_CN.address` printing them.
 
-`rows.Pins` holds eight pins inline, enough for a five-deep geo tree. If CN's tree runs deeper, raise that number to keep a render off the heap. Find an open source of its places and postal codes, and that source's licence, first. It draws invented streets (decision: no open address register covering it whole).
+`rows.Pins` holds eight pins inline, enough for a five-deep geo tree. If CN's tree runs deeper, raise that number to keep a render off the heap. Find an open source of its places and postal codes, and that source's licence, first. Its streets come from OpenStreetMap under ODbL (decision: a country with no open address register covering it whole takes OpenStreetMap's streets).
 
 ### 279. Add `geo/MX` with Mexico's places and postal codes, and `es_MX.address` printing them.
 
@@ -4926,23 +4926,23 @@ IBGE's CNEFE lists every address with its CEP.
 
 ### 304. Add `geo/IN` with India's places and postal codes, and `hi_IN.address` printing them.
 
-India's PIN code directory is open data on data.gov.in. It draws invented streets (decision: no open address register covering it whole).
+India's PIN code directory is open data on data.gov.in. Its streets come from OpenStreetMap under ODbL (decision: a country with no open address register covering it whole takes OpenStreetMap's streets).
 
 ### 308. Add `geo/EG` with Egypt's places and postal codes, and `ar_EG.address` printing them.
 
-Find an open source of its places and postal codes, and that source's licence, first. It draws invented streets (decision: no open address register covering it whole).
+Find an open source of its places and postal codes, and that source's licence, first. Its streets come from OpenStreetMap under ODbL (decision: a country with no open address register covering it whole takes OpenStreetMap's streets).
 
 ### 312. Add `geo/BD` with Bangladesh's places and postal codes, and `bn_BD.address` printing them.
 
-Find an open source of its places and postal codes, and that source's licence, first. It draws invented streets (decision: no open address register covering it whole).
+Find an open source of its places and postal codes, and that source's licence, first. Its streets come from OpenStreetMap under ODbL (decision: a country with no open address register covering it whole takes OpenStreetMap's streets).
 
 ### 316. Add `geo/ID` with Indonesia's places and postal codes, and `id_ID.address` printing them.
 
-Find an open source of its places and postal codes, and that source's licence, first. It draws invented streets (decision: no open address register covering it whole).
+Find an open source of its places and postal codes, and that source's licence, first. Its streets come from OpenStreetMap under ODbL (decision: a country with no open address register covering it whole takes OpenStreetMap's streets).
 
 ### 320. Add `geo/PK` with Pakistan's places and postal codes, and `ur_PK.address` printing them.
 
-Find an open source of its places and postal codes, and that source's licence, first. It draws invented streets (decision: no open address register covering it whole).
+Find an open source of its places and postal codes, and that source's licence, first. Its streets come from OpenStreetMap under ODbL (decision: a country with no open address register covering it whole takes OpenStreetMap's streets).
 
 ### 280. Give `geo/MX`'s places their streets.
 

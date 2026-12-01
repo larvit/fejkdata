@@ -1,1 +1,1 @@
-{ "format": "{name}", "rows": "street.tsv" }
+{ "format": "{name}", "rows": "street.tsv", "parent": "locality" }
