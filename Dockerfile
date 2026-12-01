@@ -81,7 +81,7 @@ COPY npm-package/ /npm-package/
 COPY --from=npm-wasm /npm-package/ /npm-package/
 COPY LICENSE DATA-LICENSES.md data/en_US/WORDNET-LICENSE.txt /npm-package/
 
-FROM node:26.13.1-slim AS npm-package
+FROM node:26.14.0-slim AS npm-package
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md
 COPY testdata/is_template.json /testdata/is_template.json
@@ -121,7 +121,7 @@ WORKDIR /npm-package
 ENV FEJKDATA_CLI=/fejkdata
 CMD ["stryker", "run", "stryker.config.json"]
 
-FROM node:26.13.1-slim AS npm-package-types
+FROM node:26.14.0-slim AS npm-package-types
 RUN npm install --global --no-fund --no-audit typescript@7.0.2
 COPY npm-package/package.json npm-package/index.d.ts npm-package/shipped-paths.d.ts /npm-package/
 COPY npm-package/typecheck/ /npm-package/typecheck/
