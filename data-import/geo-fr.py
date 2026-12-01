@@ -9,8 +9,8 @@
   address.json weighs each length of house number, bare or followed by bis, by BAN's addresses. An address with another
   suffix, such as ter or a, counts for no length.
 - A street is a street name of a commune in BAN, a row for each code postal its addresses carry, weighted by the
-  addresses under that code that have a house number of 1 to 9999. The address record prints the code of the street row it draws.
-  A name that geo.cleanly_written refuses, such as an empty one, is left out. A commune ships its most-addressed street
+  addresses under that code that have a house number of 1 to 9999. The address record prints the code of the street
+  row it draws. A name that geo.cleanly_written refuses, such as an empty one, is left out. A commune ships its most-addressed street
   names, STREET_SHARE of them rounded up and at least --min-streets, or all it has where that is fewer. A commune with
   no street ships no place. An address under an arrondissement counts for its city, so a city holds its arrondissements'
   streets together.

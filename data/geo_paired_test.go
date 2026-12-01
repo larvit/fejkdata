@@ -38,7 +38,7 @@ func TestGeoStreetHoldsAPostalCodeOfItsLocality(t *testing.T) {
 			codes := geoPairs(t, country, "postal-code", "code", "locality")
 			for pair := range geoPairs(t, country, "street", "postal-code", "locality") {
 				if !codes[pair] {
-					t.Fatalf("geo/%s/street.tsv pairs a street with %q, a locality and a postal code that postal-code.tsv does not hold together", country, pair)
+					t.Fatalf("geo/%s/street.tsv pairs a street with %q, a postal code and a locality that postal-code.tsv does not hold together", country, pair)
 				}
 			}
 		})
