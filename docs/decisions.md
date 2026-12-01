@@ -2694,4 +2694,4 @@ The tables stay siblings under the locality, so every path that loaded before st
 
 Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's and the US's.
 
-Valid while a street row needs one postal code. The three street tables grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 795 pairs them, and `geo.SE` until item 796 does.
+Valid while a street row needs one postal code. The three street tables grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 796 pairs them, and `geo.SE` until item 797 does.
