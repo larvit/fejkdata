@@ -1362,7 +1362,7 @@ the first such country.
   The extract writes `Straße` as `Str.`, so the import spells it out again.
 - **A street lies in a place its postal code names in its Gemeinde's Kreis**, as `data-import/geo-de.py`'s `place_of`
   states. A street that fits no place is dropped.
-- **A place ships a tenth of its street names, at least ten or all it has**, as `geo.FR` does: 165,286 rows in 4.9 MB.
+- **A place ships a tenth of its street names, at least ten or all it has**, as `geo.FR` does: 165,283 rows in 4.9 MB.
   The extract counts no addresses. So the names it lists most often in the place come first, as a street has a row for
   each postal code, borough and suburb it crosses, and a long street is a known one. Then come the names held by the
   largest number of places. Ranked by those places alone, Hamburg shipped no Reeperbahn. Each street of a place weighs the same.
