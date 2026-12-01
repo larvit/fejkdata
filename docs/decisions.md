@@ -1162,11 +1162,24 @@ Three cases still load and write a wrong id or none, since the load can't prove 
 - A `born` call, or a `date` call counted from today, can draw a day outside 1800 to 2099.
 - `{cpr(x)}` and `{hetu(x)}` take the year that the digits before them name, counted back from
   today, and their tables may not write that year.
-- `nir()`, `cpr`, `fnr` and `hetu` complete the text before them, and the load doesn't prove that
-  text. `todo.md` item 794 refuses such a template at load for `cpr`, `fnr` and `hetu`, and
-  `todo.md` item 800 for `nir()`.
+- `nir()` completes the text before it, and the load doesn't prove that text. `todo.md` item 800
+  refuses such a template at load.
 
 The first two depend on the date the caller gives, which the load doesn't see.
+
+`cpr`, `fnr` and `hetu` complete the digits their own template wrote before them, and the load
+proves those too. They used to pad a shorter text with zeros and print a wrong id. Before `cpr` and
+`hetu`, the nearest text holding a digit must be a date written `020106`: fixed text ending in a real
+day, or a `born` or `date` call in that layout, read directly or through reads. A date split over
+tokens, as in `0707{yy}`, is refused. `fnr` can't take that proof. `nb_NO.fodselsnummer` draws
+Skatteetaten's test series, whose months are 81 to 92, from a table column beside digit calls. So
+the text before `fnr` must hold at least seven digits, counted by the fewest each token always
+prints: fixed text, `digits(n)`, `int(lo,hi)` from 0 up, and reads of those. Anything else counts
+none.
+
+Both proofs, and the date operand's, read a name's where clause too. Where the clause may leave no
+value, its fallback must pass the same proof, and a clause without one prints an empty string,
+which doesn't.
 
 ## The US given names come from a mirror of the SSA file
 
