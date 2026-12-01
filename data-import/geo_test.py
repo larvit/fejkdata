@@ -5,7 +5,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 
 import geo
 
@@ -161,7 +161,7 @@ class GermanStreets(unittest.TestCase):
 		{"code": "06255", "locality": "15088-geiseltal"},
 	]
 
-	def entries(self, *lines: str) -> list[object]:
+	def entries(self, *lines: str) -> list[Any]:
 		return geo_de.street_entries([OPENPLZ_HEADER, *lines])  # type: ignore[no-any-return]
 
 	def test_a_street_is_spelled_out_where_openplz_shortens_it(self) -> None:
