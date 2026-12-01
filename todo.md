@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 796`
+`Next ID = 798`
 
 ## Renamed
 
@@ -16,10 +16,12 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
 | 794 | 0.10.0 |  | decision | **Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
+| 796 | 0.10.0 |  | defect | **Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.** | 3 | 2 | 2 | 5 | 6 | 3.1 by 5, 1 by 2 | 3.7 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 616 | 0.10.0 |  |  | **Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -406,6 +408,30 @@
 
 ## Details
 
+### 797. Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.
+
+Question: Will you apply to Lantmäteriet for the address data that pairs a Swedish street with its postnummer?
+
+No open source pairs them. Lantmäteriet's address data does, but it needs an application that only the owner can make. Today `data-import/geo-se.py` places each road segment at the nearest postal code centroid. So `geo.SE.address` draws a street and a postal code apart inside one postort, and can print a code its street never runs under.
+
+Once the data is at hand, the change is the one item 63 made for Norway. Count each street by (postort, street, postnummer). Write the streets with `geo.paired_streets` and the `PAIRED_STREET` columns, and the record with `address_json(..., paired=True)`. Add `SE` to `pairedCountries` in `data/geo_paired_test.go`.
+
+Readers found `streets` in `data-import/geo-se.py` hard to read: it is the likely home of a wrong postal code, and its reason sits in the decision log. Make it easier to read while changing it.
+
+It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
+
+Touches:
+
+- `data-import/geo-se.py`: `streets`, `main`
+- `data/geo/SE/street.tsv`
+- `data/geo/SE/address.json`
+- `data/geo/SE/.fejkdata.json`
+- `data/geo_paired_test.go`: lines 12-12 (small)
+- `docs/locales/geo.md`: `## Swedish places`
+- `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
+- `testdata/shipped_shape.txt`
+- `CHANGELOG.md`: `### Breaking` (small)
+
 ### 795. Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.
 
 `docker compose run --rm --build npm-mutate` ran at item 603's branch: 177 of 203 mutants killed, 2 timed out and 24 survived. No test fails when one of these changes is made:
@@ -475,6 +501,52 @@ Touches:
 - `npm-package/shipped-paths.d.ts`
 - `testdata/shipped_shape.txt`
 - `README.md`
+
+### 796. Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.
+
+Today each of these countries draws a street and a postal code apart inside one locality. So an address can print a code its street never runs under. Each source files every address under a code, so each street can be one row per code it runs under, as item 63 made for Norway, Finland and France.
+
+The change:
+
+- `data-import/geo.py`: key `Counts.streets` by (locality, street, code). `Counts.count` already receives the code. `write_counted` writes the streets with `paired_streets`, the `PAIRED_STREET` columns and `address_json(..., paired=True)`. This covers `geo.EE`, `geo.LT` and `geo.LV`.
+- `data-import/geo-ee.py`: `weighed` unpacks the street keys as pairs, so it must take the third part.
+- `data-import/geo-dk.py`: `tally` counts streets by (place, street) with the code at hand in the same loop. Key it by the code too, and write as geo-no.py now does.
+- `data-import/geo-us.py`: TIGER's address ranges carry a ZIP per range, and `streets` already loops over each range's ZIPs. So count by (place, name, ZIP) and pair `geo.US` the same way.
+- Rebuild each country's `street.tsv`, `address.json` and `.fejkdata.json`, then the generated shape pin, path listing and npm types.
+- Add the five codes to `pairedCountries` in `data/geo_paired_test.go`.
+- Update `docs/locales/geo.md`: its first paragraph and the `street` row, and the five countries' sections. Update the decision whose last line names this item, and add a `CHANGELOG.md` entry.
+
+`geo.DE` stays apart, since its streets are invented. It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
+
+Touches:
+
+- `data-import/geo.py`: `Counts`, `write_counted`
+- `data-import/geo-dk.py`: `Tally`, `tally`, `main`
+- `data-import/geo-ee.py`: `weighed` (small)
+- `data-import/geo-us.py`: `streets`, `main`
+- `data/geo/DK/street.tsv`
+- `data/geo/DK/address.json`
+- `data/geo/DK/.fejkdata.json`
+- `data/geo/EE/street.tsv`
+- `data/geo/EE/address.json`
+- `data/geo/EE/.fejkdata.json`
+- `data/geo/LT/street.tsv`
+- `data/geo/LT/address.json`
+- `data/geo/LT/.fejkdata.json`
+- `data/geo/LV/street.tsv`
+- `data/geo/LV/address.json`
+- `data/geo/LV/.fejkdata.json`
+- `data/geo/US/street.tsv`
+- `data/geo/US/address.json`
+- `data/geo/US/.fejkdata.json`
+- `data/geo_paired_test.go`: lines 12-12 (small)
+- `docs/locales/geo.md`: `` # `geo` ``, `## Danish places`, `## Estonian places`, `## Latvian places`, `## Lithuanian places`, `## US places`
+- `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
+- `CHANGELOG.md`: `### Breaking` (small)
+- `testdata/shipped_shape.txt`
+- `docs/shipped-paths.md`
+- `data-listing/paths.json`
+- `npm-package/shipped-paths.d.ts`
 
 ### 205. Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.
 
