@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 603 | 0.10.0 |  |  | **Add a mutation tool for JavaScript.** | 3 | 1 | 1 | 3 | 3 | code health by 4 | 7.8 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
 | 794 | 0.10.0 |  | decision | **Refuse at load a `nir()`, `cpr`, `fnr` or `hetu` whose text before it may not hold what the call completes, where today it prints no id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -406,24 +405,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 603. Add a mutation tool for JavaScript.
-
-The `mutate` service runs Gremlins, and Gremlins mutates Go only. So no tool mutates `npm-package/index.js`, the package's code. Its tests are `npm-package/render.test.js` and `npm-package/load.deno.js`.
-
-Use StrykerJS (`@stryker-mutator/core`), pinned to 10.1.1. That version needs Node 22 or later, so it runs on Node 26. Its command runner runs Node's built-in test runner, so the tests need no other framework.
-
-The tests need the built `fejkdata.wasm` and the Go binary at `$FEJKDATA_CLI`. So the tool runs as a Dockerfile stage or a compose service beside the `npm-package` stage, and the README's Development section lists it. The package must still have no npm dependency. StrykerJS is installed in that stage at build time, never in `npm-package/package.json`'s `dependencies`.
-
-Item 549's review mutated `index.js` by hand. Of 15 mutants, three lived: removing the global `__fejkdataRun`, retrying a failed load, and a program stopping while it loads. Tests now cover all three. A tool would find the next ones without a reviewer.
-
-Touches:
-
-- `Dockerfile`: `lines 84-120`
-- `compose.yaml`: `lines 55-81`
-- `npm-package/stryker.config.json`
-- `README.md`: `## Development`
-- `renovate.json`
 
 ### 795. Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.
 
