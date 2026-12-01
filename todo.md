@@ -212,7 +212,6 @@
 | 787 | 0.10.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
-| 218 | 0.10.0 |  | decision | **Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.** | 3 | 2 | 2 | 5 | 7 | 1 by 1, 2.1 by 4 | 0.2 |
 | 252 | 0.11.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
 | 568 | 0.11.0 | 567 |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 2 | 2.7 |
 | 220 | 0.11.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 5 by 5 | 2.7 |
@@ -4138,24 +4137,6 @@ Touches:
 - `DATA-LICENSES.md`
 - `AGENTS.md`: `## Project principles` (small)
 - `docs/decisions.md`
-
-### 218. Replace each country's invented streets with its real streets, from OpenStreetMap under ODbL or from the country's register.
-
-Ends the decision "A country with no open address register covering it whole draws invented streets". The decision "The project takes open licences, share-alike ones included" accepts ODbL data, so only the build waits.
-
-Touches:
-
-- `data-import/geo.py`: `invented_streets`
-- `data-import/geo-de.py`: `places`, `main`
-- `data-import/geo_test.py`
-- `data/geo/DE/street.tsv`
-- `data/geo/DE/address.json`
-- `data/geo_de_test.go`: `TestGeoDEStreetsAreInventedNamesDrawnEvenly`, `TestGeoPageSaysGermanStreetsAreInvented`
-- `docs/locales/geo.md`: `## German places`
-- `DATA-LICENSES.md`
-- `AGENTS.md`: `# Decisions` (small)
-- `docs/decisions.md`: `## A country with no open address register covering it whole draws invented streets`
-- `README.md`: `### Shipped data` (small)
 
 ### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
