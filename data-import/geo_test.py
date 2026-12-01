@@ -188,7 +188,7 @@ class GermanStreets(unittest.TestCase):
 
 	def test_a_note_a_route_or_a_description_is_dropped(self) -> None:
 		for bad in (
-			"ohne Namen", "name", "Baustelle", "leider eine Sackgasse", "weg5", "Radweg Blumenfeld - Watterdingen", "Lahnradweg", "Havel-Radweg",
+			"ohne Namen", "name", "Baustelle", "leider eine Sackgasse", "weg5", "Radweg Blumenfeld - Watterdingen", "Lahnradweg", "Havel-Radweg", "Glan-Blies Radweg",
 			"Veloroute 10", "Mautstraße Wallgau - Vorderriß", "ehemalige Kleinbahn Kirchbarkau–Preetz–Lütjenburg", "Nordumgehung Abschnitt 2",
 			"Zufahrt Parkplatz West", "nördlicher Serviceweg am Mittellandkanal", "Schlosspark: Hohenbrünzow",
 		):
