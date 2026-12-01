@@ -217,14 +217,20 @@ class GermanStreets(unittest.TestCase):
 	def test_a_street_whose_postal_code_names_no_place_in_its_kreis_is_dropped(self) -> None:
 		self.assertEqual(self.placed(openplz("Lindenweg", "84347", "Pfarrkirchen", "09271138"), openplz("Lindenweg", "99999", "Berlin", "11000000")), {})
 
-	def test_a_street_counts_the_places_holding_its_name_however_many_rows_name_it(self) -> None:
+	def test_a_street_ranks_by_the_rows_naming_it_in_its_place_then_by_the_places_holding_its_name(self) -> None:
 		got = self.placed(
-			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138"),
-			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138", "Altersham"),
+			openplz("Reeperbahn", "10115", "Berlin", "11000000", "Mitte"),
+			openplz("Reeperbahn", "10115", "Berlin", "11000000", "Pankow"),
 			openplz("Hauptstr.", "10115", "Berlin", "11000000"),
+			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Hauptstr.", "06618", "Wethau", "15084560"),
+			openplz("Birkenweg", "10115", "Berlin", "11000000"),
+			openplz("Birkenweg", "84347", "Pfarrkirchen", "09277138"),
 			openplz("Invalidenstr.", "10115", "Berlin", "11000000"),
 		)
-		self.assertEqual(got, {("09277-pfarrkirchen", "Hauptstraße"): 2, ("11000-berlin", "Hauptstraße"): 2, ("11000-berlin", "Invalidenstraße"): 1})
+		berlin = sorted((name for locality, name in got if locality == "11000-berlin"), key=lambda name: -got["11000-berlin", name])
+		self.assertEqual(berlin, ["Reeperbahn", "Hauptstraße", "Birkenweg", "Invalidenstraße"])
+		self.assertEqual(got["09277-pfarrkirchen", "Hauptstraße"], got["15084-wethau", "Hauptstraße"])
 
 
 def geonames_de(code: str, place: str, land: str, kreis_code: str, kreis: str, lat: str = "50.0", lon: str = "10.0", accuracy: str = "4") -> str:
