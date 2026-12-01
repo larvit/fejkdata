@@ -9,7 +9,7 @@
   address.json weighs each length of house number, bare or followed by bis, by BAN's addresses. An address with another
   suffix, such as ter or a, counts for no length.
 - A street is a street name of a commune in BAN, a row for each code postal its addresses carry, weighted by the
-  addresses under that code that have a house number of 1 to 9999. An address prints the code of the row it draws.
+  addresses under that code that have a house number of 1 to 9999. The address record prints the code of the street row it draws.
   A name that geo.cleanly_written refuses, such as an empty one, is left out. A commune ships its most-addressed street
   names, STREET_SHARE of them rounded up and at least --min-streets, or all it has where that is fewer. A commune with
   no street ships no place. An address under an arrondissement counts for its city, so a city holds its arrondissements'
@@ -55,7 +55,7 @@ class Tally:
 	# Each commune's addresses under each of its codes postaux.
 	codes: collections.defaultdict[str, collections.Counter[str]] = field(default_factory=lambda: collections.defaultdict(collections.Counter))
 	numbers: collections.Counter[tuple[int, bool]] = field(default_factory=collections.Counter)
-	# Each commune's addresses on each street, under the street's name.
+	# Each commune's addresses on each street under each code postal.
 	streets: collections.Counter[tuple[str, str, str]] = field(default_factory=collections.Counter)
 	# Each commune's latitudes summed, its longitudes summed, and how many points that is.
 	points: collections.defaultdict[str, list[float]] = field(default_factory=lambda: collections.defaultdict(lambda: [0.0, 0.0, 0]))
@@ -137,8 +137,8 @@ def places(t: Tally, communes: Mapping[str, geo.Row], departments: Mapping[str, 
 
 
 def address_json(numbers: Mapping[tuple[int, bool], int]) -> str:
-	"""France's address: a street of a commune with the postal code of the row drawn, and a house number whose length is weighted by
-	numbers, which counts house numbers by number_key."""
+	"""France's address: a street of a commune beside the postal code of the street row drawn, and a house number whose
+	length is weighted by numbers, which counts house numbers by number_key."""
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{" bis" if bis else ""}", "weight": {numbers[(i, bis)]} }}'
 		for bis in (False, True) for i, (low, top) in enumerate(geo.NUMBER_RANGES) if numbers[(i, bis)]
