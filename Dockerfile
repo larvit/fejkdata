@@ -113,7 +113,7 @@ RUN cd /npm-package && deno test --no-check --no-lock --allow-net --allow-read -
 
 # Not one of the build's checks: `docker compose run --rm --build npm-mutate` runs it.
 FROM npm-package AS npm-package-mutate
-# StrykerJS stops a run that timed out through `ps`.
+# procps holds `ps`, which StrykerJS calls to stop a run that timed out.
 RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
 RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.1.1
 COPY --from=npm-package-deno /usr/bin/deno /usr/local/bin/deno

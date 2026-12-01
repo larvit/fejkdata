@@ -2265,19 +2265,19 @@ diff`. Pass the main checkout's git folder in `GIT_COMMON_DIR`:
 GIT_COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)" docker compose run --rm mutate
 ```
 
-`npm-mutate` does the same for `npm-package/index.js`, the npm package's code, with
+`npm-mutate` runs mutation tests on `npm-package/index.js`, the npm package's code, with
 [StrykerJS](https://stryker-mutator.io). It isn't one of the checks a pull request must
-pass either. It changes the whole file, one place at a time, whatever the branch changed.
-After each change it runs the package's Node tests and then its Deno tests. A change no
-test fails on prints as `Survived`.
+pass either. Unlike `mutate`, it changes the whole file, one place at a time, whatever
+the branch changed. After each change it runs the package's Node tests and, where those
+pass, its Deno tests. A change no test fails on prints as `Survived`.
 
 ```sh
 docker compose run --rm --build npm-mutate
 ```
 
-`--build` builds the `npm-package-mutate` stage of the `Dockerfile` first, which holds
-the package, its tests and StrykerJS. One run of the tests takes about 25 seconds, and
-StrykerJS makes about 200 changes, so a full run takes about an hour.
+This service mounts no source. `--build` builds the `npm-package-mutate` stage of the
+`Dockerfile` again, so the run holds the package and the tests as they are now. A full
+run makes about 200 changes and takes about 50 minutes.
 
 Commands that rewrite source keep your file ownership when run with `--user`:
 
