@@ -3671,3 +3671,26 @@ Read most (opens and searches):
 - `data-import/geo-no.py` 1
 - `data/geo/DE/.fejkdata.json` 1
 - `data/geo/DE/address.json` 1
+
+## Reading cost, chunk 220f68550a0b, finished 2026-12-02T02:16:28Z
+
+71511 new input tokens before the first commit.
+
+## Reading cost, chunk 83721c97d27c, finished 2026-12-02T03:23:44Z
+
+86259 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/geo.py` 4
+- `data-import/geo_test.py` 4
+- `README.md` 3
+- `data-import/geo-dk.py` 2
+- `data-import/geo_lv_test.py` 2
+- `data-import/geo-ee.py` 1
+- `data-import/geo-no.py` 1
+- `data-import/geo-us.py` 1
+- `data-import/geo_ee_test.py` 1
+- `data-import/geo_lt_test.py` 1
+
+## Reading cost reset, 2026-12-02T03:26:54Z
