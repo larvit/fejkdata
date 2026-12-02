@@ -10,11 +10,11 @@ import (
 // Per python-stdnum's bg.egn, 7523169263 and 8032056031 are valid, in the 1800s by their months 23
 // and 32, and so is 7542011030 in the 2000s by its month 42. The check digit is the first nine
 // digits weighted 2, 4, 8, 5, 10, 9, 7, 3 and 6, added up, modulo 11: 234 gives 3, 155 gives 1 and
-// 110 gives 0. 8501010006 is valid in the 1900s, since its sum of 50 gives 6.
+// 110 gives 0. 8501010006 is valid in the 1900s, since its sum of 50 gives 6. Wikipedia's second example, 1547121580, is valid in the 2000s; its first, 7901050018, adds up to 106, not the 140 it states, so it is not.
 func TestValidEGNAppliesTheWeightsAndTheCenturyOfTheMonth(t *testing.T) {
 	for number, want := range map[string]bool{
-		"7523169263": true, "8032056031": true, "7542011030": true, "8501010006": true,
-		"7523169262": false, "8501010007": false, "752316926": false, "75231692630": false, "752316926a": false,
+		"7523169263": true, "8032056031": true, "7542011030": true, "8501010006": true, "1547121580": true,
+		"7523169262": false, "7901050018": false, "8501010007": false, "752316926": false, "75231692630": false, "752316926a": false,
 		"8500010007": false, "8513010006": false, "8533010006": false, "8553010006": false, "8560010006": false,
 		"8502300006": false, "8502310006": false, "8520010006": false,
 	} {
