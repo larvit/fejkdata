@@ -1041,7 +1041,7 @@ The dates of `da_DK.date`, `de_DE.date`, `en_US.date`, `et_EE.date`, `fi_FI.date
 #### Names and sex
 
 `first-name` and `last-name` are tables weighted by bearers, and `sex` by the people of each sex, from
-SCB, Statistics Norway, DVV, Statistics Finland, INSEE, Statbel (Flanders' names), the SSA and the Census Bureau, for Austria's first names from Statistik Austria's newborn names of 2010 to 2025 and its last names from a language model's recall, for Germany from the city of Munich's newborn names and a
+SCB, Statistics Norway, DVV, Statistics Finland, INSEE, Statbel (Flanders' names on 1 January 2026), the SSA and the Census Bureau, for Austria's first names from Statistik Austria's newborn names of 2010 to 2025 and its last names from a language model's recall, for Germany from the city of Munich's newborn names and a
 language model's recall, for Denmark from Statistics Denmark's top 20 and a
 language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Iceland's first names from Statistics Iceland's commonest 101 of each sex and a language model's recall, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, and for Estonia's names and the last names of Iceland, Latvia and Lithuania from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
 sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Austria's, Belgium's, Estonia's, Iceland's, Lithuania's, Latvia's and France's on 1 January 2025 (Eurostat) and
