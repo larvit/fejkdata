@@ -453,6 +453,15 @@ geo.US.municipality	real	Census Bureau Gazetteer and population estimates
 geo.US.postal-code	real	Census Bureau ZCTA relationships and TIGER/Line
 geo.US.region	real	Census Bureau Gazetteer and population estimates
 geo.US.street	real	Census Bureau ZCTA relationships and TIGER/Line
+hr_HR.first-name	real	a language model's recall of names common in Croatia, not checked against a register
+hr_HR.last-name	real	a language model's recall of names common in Croatia, not checked against a register
+hr_HR.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+hr_HR.person.first	real	a language model's recall of names common in Croatia, not checked against a register
+hr_HR.person.last	real	a language model's recall of names common in Croatia, not checked against a register
+hr_HR.person.prefix	real	the Act on Academic and Professional Titles and Academic Degrees
+hr_HR.person.sex	real	Eurostat's table demo_pjan
+hr_HR.sex	real	Eurostat's table demo_pjan
+hr_HR.title	real	the Act on Academic and Professional Titles and Academic Degrees
 is_IS.first-name	real	Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register
 is_IS.kennitala	valid	the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with
 is_IS.kennitala.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly

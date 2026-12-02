@@ -1661,6 +1661,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>hr_HR</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `hr_HR.first-name` | real | `Zorica` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.first-name.count` | real | `12599` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.first-name.name` | real | `Zorica` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.first-name.sex` | real | `f` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.last-name` | real | `Štefanić` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.last-name.count` | real | `11952` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.last-name.name` | real | `Štefanić` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.person` | real, invented | `Goran Župan` | real first and last names from the locale's name tables; the pairing is invented |
+| `hr_HR.person.first` | real | `Rajko` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.person.last` | real | `Sertić` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.person.prefix` | real | `dr. sc. ` | the Act on Academic and Professional Titles and Academic Degrees |
+| `hr_HR.person.sex` | real | `muškarac` | Eurostat's table demo_pjan |
+| `hr_HR.sex` | real | `muškarac` | Eurostat's table demo_pjan |
+| `hr_HR.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `hr_HR.sex.count` | real | `1892155` | Eurostat's table demo_pjan |
+| `hr_HR.sex.first-name` | real | `Ratko` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.sex.first-name.count` | real | `11180` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.sex.first-name.name` | real | `Ratko` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.sex.first-name.sex` | real | `m` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.sex.name` | real | `muškarac` | Eurostat's table demo_pjan |
+| `hr_HR.title` | real | `dr. sc.` | the Act on Academic and Professional Titles and Academic Degrees |
+| `hr_HR.title.name` | real | `dr. sc.` | the Act on Academic and Professional Titles and Academic Degrees |
+| `hr_HR.title.share` | real | `1` | the Act on Academic and Professional Titles and Academic Degrees |
+
+</details>
+
+<details>
 <summary><code>is_IS</code>, 30 paths</summary>
 
 | Path | Kind | Example | Source |

@@ -2843,3 +2843,17 @@ The change alters what `ascii` returns for Cyrillic letters, so it changes what 
 Rejected: a table for every Cyrillic letter, since no shipped name holds a Russian or Serbian one; and the law's rule for the `ия` ending, since a table maps a letter to letters only.
 
 Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's default table, from Unicode's decomposition of a Vietnamese letter, or from the Bulgarian law.
+
+## `hr_HR`'s names are a language model's recall
+
+2026-12-02, by the chunk of item 634, which added `hr_HR`. Goal 3.2. Applies the project principle on name tables.
+
+The Croatian Bureau of Statistics publishes the counts of the 2021 Census only through a lookup that answers for one name at a time and shows no count under 10. Its 2011 files on data.gov.hr, the commonest surnames by municipality and the commonest first names by county, state "Licence not specified". So no open bulk file of Croatian name counts exists under a licence the project takes. Both name tables are a language model's recall of names common in Croatia, in Croatian's Latin letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `bg_BG`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
+
+A Croatian family name is the same for a woman and a man, so `last-name` has no sex and `person` draws it whatever the first name's sex, as `da_DK`'s does.
+
+`hr_HR.sex` weighs the people of each sex in Croatia by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `dr. sc.` alone: Article 5 of the Act on Academic and Professional Titles and Academic Degrees (NN 123/23) says it is written before a doctor of science's name, and writes `mag.` and `bacc.` after it. The act doesn't state `prof.`, so it is left out.
+
+Rejected: the 2011 files, since they state no licence; a feminine form of a family name, since Croatian writes the same one for both sexes; and `prof.`, since no source stated it.
+
+Valid until an open table of Croatian name counts under a licence the project takes exists.
