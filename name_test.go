@@ -589,3 +589,22 @@ func TestAFieldBoundNameSelectingARowIsRefused(t *testing.T) {
 		t.Errorf("New(a field-bound name selecting a row) = %v, want %s", err, want)
 	}
 }
+
+// Each template prints two reads of one pick either side of a "|", and a read the pick doesn't keep
+// would draw its half afresh.
+func TestANamesPickKeepsTheReadsOfWhatItRenders(t *testing.T) {
+	for name, src := range map[string]string{
+		"a read two templates under the name":          `{"format":"{home as h}{h.addr.no}|{h}","home":{"format":"{addr}","addr":{"format":"{no}","no":["1","2","3","4","5","6","7","8"]}}}`,
+		"a read in a template the name's choice holds": `{"format":"{v as n}{n}|{n.a}","v":[{"format":"{a}","a":["p","q","r","s"]},{"format":"{a}","a":["P","Q","R","S"]}]}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newGenerator(t, writeData(t, map[string]string{"x": src}), WithSeed(1))
+			for i := 0; i < 100; i++ {
+				v := fejktest.Fake(t, f, "x")
+				if left, right, _ := strings.Cut(v, "|"); left == "" || left != right {
+					t.Fatalf("Fake(x) = %q, want both halves one draw", v)
+				}
+			}
+		})
+	}
+}
