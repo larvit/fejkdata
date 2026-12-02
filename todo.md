@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 801`
+`Next ID = 802`
 
 ## Renamed
 
@@ -18,6 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
+| 801 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 3 | code health by 3 | 5.8 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
 | 800 | 0.10.0 |  | decision | **Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 2, 3 by 1 | 4.4 |
@@ -446,6 +447,19 @@ Touches:
 
 - `npm-package/render.test.js`
 - `npm-package/index.js`: `load` (small)
+
+### 801. Lower the reading cost of the files a chunk reads most before its first commit.
+
+`reading-cost` reported a rise at item 796's chunk: the last 5 chunks' median is 98875 new input tokens before their first commit, the 5 before them 77523.
+
+Read most over the last 5, as opens and searches: `data-import/geo.py` 22, `data-import/geo_test.py` 13, `data-import/geo-de.py` 9, `data/geo_de_test.go` 9, `README.md` 8, `DATA-LICENSES.md` 7, `data/geo_fr_test.go` 7, `data-import/geo-fr.py` 5, `data-import/geo_fr_test.py` 5, `data/geo/DE/postal-code.tsv` 3.
+
+`data-import/geo.py` holds every country's shared helpers in one file of 325 lines whose lines run long, and `data-import/geo_test.py` tests several countries' importers in 800 lines. Split each by what a chunk needs to read, so a chunk that changes one country opens less. The chunk that ships this runs `reading-cost --reset`.
+
+Touches:
+
+- `data-import/geo.py`
+- `data-import/geo_test.py`
 
 ### 788. Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.
 
