@@ -15,6 +15,7 @@
 - Prose naming a source states what that source states: read the register's own field
   before paraphrasing it, and name the register you read before claiming none
   publishes a spelling.
+- A credit to Eurostat names the table's link and the day its counts were read, as the form for a customised dataset in its copyright notice asks: `Source: Eurostat, <link>, <date>`.
 - A locale page's credit sentence carries each element that `DATA-LICENSES.md`'s attribution for the source lists, and a
   claim about generated text, a changelog's claim about what an older release printed included, is checked
   against a draw that could break it.
