@@ -179,3 +179,18 @@ func TestNirRefusesTextOfMoreShapesThanTheProofFollows(t *testing.T) {
 		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
 	}
 }
+
+func TestNirRefusesTextOfMoreShapePairsThanTheProofJoins(t *testing.T) {
+	var items []string
+	for i := 0; i < 33; i++ {
+		items = append(items, fmt.Sprintf("%q", strings.NewReplacer("0", "1", "1", "2").Replace(fmt.Sprintf("%06b", i))))
+	}
+	files := map[string]string{"id": `"{/c}{digits(7)}{/c}{nir()}"`, "c": "[" + strings.Join(items, ",") + "]"}
+	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven) {
+		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
+	}
+	files["c"] = "[" + strings.Join(items[:32], ",") + "]"
+	if _, err := loadFence(t, files); err != nil {
+		t.Errorf("New() = %v, want 32 shapes joined to 32 to load", err)
+	}
+}
