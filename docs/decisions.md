@@ -1174,9 +1174,12 @@ which doesn't.
 `nir()` completes the last thirteen letters and digits its own template wrote before it, and the
 load proves those as well. It used to print no key where they were fewer, or no number. The load
 follows every shape the text may take: which of its letters and digits is a digit, a `2`, an `A` or
-`B`, or another letter. Fixed text, `digits(n)`, `int(min,max)` from 0 up, and a `born` or `date`
+`B`, or another letter. Fixed text, `digits(n)`, `int(min,max)` from 0 up, which has a shape per
+length of number it may print, and a `born` or `date`
 call whose layout writes only `2006`, `06`, `01` and `02` have known shapes, and so do reads of
-those. Anything else is unproven. So is text of more than 1024 shapes, and text that reaches a part where its shapes so far times that part's shapes pass 1024. Each shape must end in
+those. Anything else is unproven. So is text of more than 1024 shapes. The load joins each shape of the
+text so far to each shape of its next part, and where those pairs are more than 1024, the text is
+unproven as well. Each shape must end in
 thirteen digits, where the sixth and seventh may be `2A` or `2B`. The load follows a table column
 cell by cell, and doesn't follow a name from one read to the next. So `{d.code}{d.commune}` over a
 table whose codes are two or three characters is refused, though each row holds five. A new column

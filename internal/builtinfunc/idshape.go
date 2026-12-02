@@ -8,8 +8,8 @@ import (
 )
 
 // A shape is the letters and digits that some text may hold, in order, one byte each: shapeTwo
-// for a 2, shapeDigit for any other digit, shapeAB for an A or a B, and shapeLetter for any other
-// letter. It keeps the last ShapeLength of them, which is all an id call reads. A shape that opens
+// for what is always a 2, shapeDigit for any other digit and for one that may be a 2, shapeAB for
+// an A or a B, and shapeLetter for any other letter. It keeps the last ShapeLength of them, which is all an id call reads. A shape that opens
 // with ShapeAny stands for text of which only the letters and digits after it are known.
 const (
 	ShapeAny    = "?"
@@ -114,6 +114,8 @@ func fixedDateField(layout string) (width int, rest string) {
 func NIRUnproven(shape string) string {
 	known := strings.TrimPrefix(shape, ShapeAny)
 	switch {
+	case shape == ShapeAny:
+		return "none of its letters and digits is proven"
 	case known != shape:
 		return fmt.Sprintf("only its last %d letters and digits are proven", len(known))
 	case len(shape) < nirLength:
