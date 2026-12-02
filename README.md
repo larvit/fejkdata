@@ -1122,7 +1122,7 @@ neighbouring postort.
 | Folder | Page | Sections |
 |---|---|---|
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
-| `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names |
+| `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
 | `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers, ITINs and EINs; ABA routing numbers; US last names; US phone numbers |
 | `et_EE` | [Estonian](docs/locales/et_EE.md) | Estonian companies; Estonian dates and emails; Estonian phone numbers; Estonian words |
