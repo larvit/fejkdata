@@ -227,7 +227,7 @@ def main() -> None:
 	geo.exit_on_dropped_parents(dropped)
 	rows = [{"code": c, "locality": loc, "population": n} for loc in kept["locality"] for c, n in postal_codes[loc].items()]
 	geo.write_tables(out, kept, rows, named, municipality=["code", "name", "swedish-name", "region", "population"], locality=["name", "swedish-name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality", "population"], street=["name", "locality", "postal-code", "swedish-name", "addresses"])
-	(out / "address.json").write_text(geo.address_json(numbers, "{lower(1)}", paired=True), encoding="utf-8")
+	(out / "address.json").write_text(geo.address_json(numbers, "{lower(1)}"), encoding="utf-8")
 
 
 if __name__ == "__main__":

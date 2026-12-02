@@ -180,7 +180,7 @@ def main() -> None:
 	tsv.write(out / "municipality.tsv", geo.COLUMNS["municipality"], municipalities)
 	tsv.write(out / "locality.tsv", ["code", *geo.COLUMNS["locality"]], localities)
 	tsv.write(out / "postal-code.tsv", geo.COLUMNS["postal_code"], postal_codes)
-	tsv.write(out / "street.tsv", geo.PAIRED_STREET, streets)
+	tsv.write(out / "street.tsv", geo.COLUMNS["street"], streets)
 	(out / "address.json").write_text(address_json(t.numbers), encoding="utf-8")
 
 

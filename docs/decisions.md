@@ -617,11 +617,10 @@ costs little against the draw it guards.
 
 2026-09-18, Lilleman auf Larv.
 
-No open source pairs a Swedish street with its postnummer, and pairing the US through
-its ZIPs would shape the two trees differently, so both draw inside the pinned locality
-and an address agrees at that level. A street's own code is the exact pairing to add
+No open source pairs a Swedish street with its postnummer, so in `geo.SE` both draw inside
+the pinned locality and an address agrees at that level. A street's own code is the exact pairing to add
 when a source carries it, as the decision "Where a source files a street's addresses under postal
-codes, the street is one row per code" does for `geo.DE`, `geo.FI`, `geo.FR` and `geo.NO`.
+codes, the street is one row per code" does for every other country.
 
 ## A locale package imports the data packages it reads, and its `Modules()` returns them all
 
@@ -2725,4 +2724,4 @@ The tables stay siblings under the locality, so every path that loaded before st
 
 Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's.
 
-Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` are paired the same way, by item 796: `geo.py`'s `Counts` and the tallies of `geo-dk.py` and `geo-us.py` count a street under each postal code, and `write_counted` writes the rows. A US row weighs TIGER's address ranges under its ZCTA. Their five street tables grew by 7.3 MB together, 5.4 MB of it the US's. `geo.SE` draws the two apart until item 797 pairs it.
+Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` are paired the same way, by item 796: `geo.py`'s `Counts` and the tallies of `geo-dk.py` and `geo-us.py` count a street under each postal code, and `paired_streets` makes a row of each. A US row weighs TIGER's address ranges under its ZCTA. Their five street tables grew by 7.3 MB together, 5.4 MB of it the US's. `geo.SE` draws the two apart until item 797 pairs it.

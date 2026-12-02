@@ -142,8 +142,8 @@ def main() -> None:
 	kept, dropped = geo.fence(regions, municipalities, places, named, t.codes)
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
-	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named, street=geo.PAIRED_STREET)
-	(out / "address.json").write_text(geo.address_json(t.numbers, paired=True), encoding="utf-8")
+	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named)
+	(out / "address.json").write_text(geo.address_json(t.numbers), encoding="utf-8")
 
 
 if __name__ == "__main__":

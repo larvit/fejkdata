@@ -41,12 +41,8 @@ COLUMNS = {
 	"municipality": ["code", "name", "region", "population"],
 	"locality": ["name", "municipality", "population", "lat", "lon"],
 	"postal_code": ["code", "locality", "addresses"],
-	"street": ["name", "locality", "addresses"],
+	"street": ["name", "locality", "postal-code", "addresses"],
 }
-# address.json's postal-code field, by paired: drawn apart from the street, or read from the street row the name l keeps.
-POSTAL_CODE = {False: "{l.postal-code.code}", True: "{l.street.postal-code}"}
-# A street table's columns where each row pairs the street with one of its postal codes, as paired_streets does.
-PAIRED_STREET = ["name", "locality", "postal-code", "addresses"]
 
 
 def parser(doc: str, country: str, street_share: float, **own: dict[str, Any]) -> argparse.ArgumentParser:
@@ -269,12 +265,10 @@ def number_range(number: int, lettered: bool) -> tuple[int, bool]:
 	return next(i for i, (_, top) in enumerate(NUMBER_RANGES) if number <= top), lettered
 
 
-def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, layout: str = LAYOUT, paired: bool = False) -> str:
+def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, layout: str = LAYOUT) -> str:
 	"""A country's address, its street-number choice weighted by numbers, which counts house numbers by number_range.
 	letter is the template that draws a number's delivery letter, and layout the format that prints the address.
-	Where paired, the postal code is the one in the drawn street's row, as paired_streets writes it; otherwise the
-	street and the postal code are drawn apart inside the locality."""
-	postal_code = POSTAL_CODE[paired]
+	The postal code is the one in the drawn street's row, as paired_streets writes it."""
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{letter if lettered else ""}", "weight": {numbers[(i, lettered)]} }}'
 		for lettered in (False, True) for i, (low, top) in enumerate(NUMBER_RANGES) if numbers[(i, lettered)]
@@ -283,7 +277,7 @@ def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, l
 		f'{{\n  "format": "{layout}",\n'
 		'  "street": "{.locality as l}{l.street.name}",\n'
 		f'  "street-number": [\n{items}\n  ],\n'
-		f'  "postal-code": "{postal_code}",\n  "locality": "{{l.name}}",\n'
+		f'  "postal-code": "{{l.street.postal-code}}",\n  "locality": "{{l.name}}",\n'
 		'  "municipality": "{l..municipality.name}",\n  "region": "{l..municipality..region.name}"\n}\n'
 	)
 
@@ -299,7 +293,7 @@ def write_tables(out: Path, kept: Tables, postal_codes: Iterable[Row], streets: 
 	tsv.write(out / "street.tsv", columns["street"], [s for locality in sorted(kept["locality"]) for s in streets[locality]])
 
 
-def write_by_code[K](out: Path, regions: Mapping[str, Row], municipalities: Mapping[str, Row], localities: Mapping[K, Row], postal_codes: Mapping[tuple[K, str], int], streets: Mapping[K, list[Row]], street: list[str] = COLUMNS["street"]) -> None:
+def write_by_code[K](out: Path, regions: Mapping[str, Row], municipalities: Mapping[str, Row], localities: Mapping[K, Row], postal_codes: Mapping[tuple[K, str], int], streets: Mapping[K, list[Row]]) -> None:
 	"""Writes the tables of a country that selects a row by its code. It weighs a region, a municipality and a locality
 	by the population each row holds, and a postal code and a street by its addresses. localities holds each locality
 	with an address, and postal_codes maps (locality, postal code) to the addresses they share.
@@ -314,12 +308,12 @@ def write_by_code[K](out: Path, regions: Mapping[str, Row], municipalities: Mapp
 		print(f"{row['code']} {row['name']}: no locality with a street, dropped", file=sys.stderr)
 	rows = sorted((row for locality in kept["locality"] for row in of[locality]), key=lambda r: r["locality"])
 	point = ["lat", "lon"] if any("lat" in row for row in localities.values()) else []
-	write_tables(out, kept, rows, streets, region=["code", "name", "population", "timezone"], municipality=["code", "name", "region", "population"], locality=["code", "name", "municipality", "population", *point], street=street)
+	write_tables(out, kept, rows, streets, region=["code", "name", "population", "timezone"], municipality=["code", "name", "region", "population"], locality=["code", "name", "municipality", "population", *point])
 
 
 def write_counted(out: Path, args: argparse.Namespace, regions: Mapping[str, Row], municipalities: Mapping[str, Row], localities: Mapping[str, Row], counted: Counts, letter: str = UPPER, layout: str = LAYOUT) -> None:
 	"""Writes a country's tables by write_by_code, from the localities that hold a population, and its address.json
 	from the counted house numbers, by address_json. Each street is one row per postal code, as paired_streets writes it."""
 	streets = paired_streets(counted.streets, args.street_share, args.min_streets, "addresses")
-	write_by_code(out, regions, municipalities, {c: row for c, row in localities.items() if "population" in row}, counted.postal_codes, streets, street=PAIRED_STREET)
-	(out / "address.json").write_text(address_json(counted.numbers, letter, layout, paired=True), encoding="utf-8")
+	write_by_code(out, regions, municipalities, {c: row for c, row in localities.items() if "population" in row}, counted.postal_codes, streets)
+	(out / "address.json").write_text(address_json(counted.numbers, letter, layout), encoding="utf-8")
