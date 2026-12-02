@@ -44,6 +44,15 @@ da_DK.word-adj	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-adv	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-noun	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-verb	real	COR₁, Dansk Sprognævn's central word register
+de_AT.first-name	real	Statistik Austria's newborns' names
+de_AT.last-name	real	a language model's recall of names common in Austria, not checked against a register
+de_AT.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+de_AT.person.first	real	Statistik Austria's newborns' names
+de_AT.person.last	real	a language model's recall of names common in Austria, not checked against a register
+de_AT.person.prefix	real	hand-written
+de_AT.person.sex	real	Eurostat's table demo_pjan
+de_AT.sex	real	Eurostat's table demo_pjan
+de_AT.title	real	hand-written
 de_DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 de_DE.address.locality	real	GeoNames' Postleitzahlen of Germany
 de_DE.address.municipality	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis

@@ -121,7 +121,7 @@ var shippedLocales = []shippedLocale{
 	},
 	{
 		name:   "de_AT",
-		names:  &names{map[string]string{"Anna": "f", "Emma": "f", "Lukas": "m", "Noah": "m"}, []string{"Noa"}},
+		names:  &names{map[string]string{"Anna": "f", "Emma": "f", "Lukas": "m", "Felix": "m"}, []string{"Noa"}},
 		person: &person{map[string]string{"f": "Frau", "m": "Mann"}, []string{"Dr.", "Mag.", "Ing.", "Dipl.-Ing.", "Prof."}},
 	},
 	{

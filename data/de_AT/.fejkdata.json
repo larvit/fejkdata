@@ -1,0 +1,10 @@
+{
+	"index": {
+		"de_AT.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"de_AT.last-name": {"paths":["","count","name"]},
+		"de_AT.person": {"paths":["","first","last","prefix","sex"]},
+		"de_AT.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name"]},
+		"de_AT.title": {"paths":["","name","share"]}
+	},
+	"namespace": "de_AT"
+}

@@ -1964,6 +1964,23 @@ weight. The figure is an estimate.
 The sex counts are Eurostat's table demo_pjan for Germany. Valid while no open register of German
 names with counts for the whole population is found; one replaces the file or the recall.
 
+## `de_AT`'s first names are Statistik Austria's newborns
+
+2026-12-02, in the chunk that added `de_AT`. Goal 3.2. `de_AT`'s last names apply the project principle on name tables.
+
+Statistik Austria publishes the first names of the children born in Austria, by year, sex and district,
+as the open data OGDEXT_VORNAMEN_1 under CC BY 4.0. From 2010 the file counts every baby; before that
+only those with Austrian nationality, so the years before 2010 are left out. A name weighs the sum of its
+rows for a sex over 2010 to 2025 and all districts. The names are those of 16 years of newborns, not of
+Austria's adults. Adding a year is a later widening.
+
+No open register publishes Austrian surnames. So the last names are a language model's recall of names
+common in Austria, ranked as `de_DE`'s are, and a ranked name weighs 100000 over the square root of its
+rank, and the rarer ones the 100th's weight, 10000. The figure is an estimate.
+
+The sex counts are Eurostat's table demo_pjan for Austria. Valid while no open register of Austrian
+surnames with counts is found; one replaces the recall.
+
 ## The project takes open licences, share-alike ones included
 
 2026-11-19, the maintainer: "we want to use open licenses in general". Serves goal 3.2. A source under an open
