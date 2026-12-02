@@ -81,11 +81,11 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source: first names: [Statistik Austria](https://www.statistik.at)'s open data
   [OGDEXT_VORNAMEN_1](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1),
   the first given names of the children born in Austria in 2010 to 2025, each name and sex with the
-  sum of its rows over the years and the political districts; the rows of a name that fewer than
-  four children bear in a year are included. Last names: a language model's recall of names
-  common in Austria, as no open register publishes Austrian surname counts: the commoner ones from the
-  most to the least common, each with an estimated count of 100000 over the square root of its rank,
-  then the rarer ones in no order, sharing the count of the last rank
+  sum of its rows over the years and the political districts, less the label `Mädchen`, German for
+  "girl". Last names: a language model's recall of names common in Austria, as no open register
+  publishes Austrian surname counts. The commoner ones come from the most to the least common, each
+  with an estimated count of 100000 over the square root of its rank. The rarer ones come in no
+  order and share the count of the last rank
 - Licence: the first names: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as the
   dataset's metadata page says; the last names: the project's own [LICENSE](LICENSE)
 - Attribution: the first names: "Quelle: STATISTIK AUSTRIA", the licence's name with a link to its
