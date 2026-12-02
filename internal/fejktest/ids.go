@@ -364,8 +364,8 @@ func kennitalaSum(s string) int {
 
 // ValidNationalRegisterNumber is python-stdnum's be.nn check of a Belgian national register number:
 // eleven digits that are not all zero, a month of 0 to 12 and a check number that is 97 minus the
-// remainder of the first nine digits divided by 97. It takes 2,000,000,000 added to those digits
-// for any year, where be.nn does so only up to its own today.
+// remainder of the first nine digits divided by 97. It accepts a check number computed with
+// 2,000,000,000 added to those digits for any year, where be.nn does so only up to its own today.
 func ValidNationalRegisterNumber(s string) bool {
 	if len(s) != 11 || DigitsOnly(s) != s || atoi(s) == 0 || atoi(s[2:4]) > 12 {
 		return false
