@@ -66,7 +66,6 @@
 | 572 | 0.10.0 | 567 |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.10.0 | 567 |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
-| 466 | 0.10.0 |  | decision | **Number a pick's memo slots at load and index child rows by parent row, so a render allocates no per-pick map.** | 3 | 1 | 2 | 4 | 5 | 12.3 by 4, 12.1 by 2 | 3.0 |
 | 730 | 0.10.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 733 | 0.10.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 736 | 0.10.0 |  |  | **Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -323,7 +322,7 @@
 | 472 | 0.14.0 |  | question | **Decide how the shipped data is split into files and modules before it reaches the first size wall.** | 1 | 2 | 1 | 2 | 1 | 2 by 3 | 2.0 |
 | 471 | 0.14.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 2.9 |
 | 467 | 0.14.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
-| 469 | 0.14.0 | 466, 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
+| 469 | 0.14.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 473 | 0.14.0 | 469 | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 12.3 by 3 | 1.6 |
 | 468 | 0.14.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 12.3 by 3 | 1.5 |
 | 465 | 0.14.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 12.2 by 8 | 0.2 |
@@ -1413,24 +1412,6 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`
-
-### 466. Number a pick's memo slots at load and index child rows by parent row, so a render allocates no per-pick map.
-
-- Profile of the README's eight-column person record: garbage collection marks about 19% of the time, `mallocgc` 16%, and string-keyed maps about 20%: the per-pick memo in `renderAt` and `variantOf`, `rows.drawUnder` and `parentRow`. Of a row's allocations, `strings.Builder` growth makes 31%, the memo maps 21% and pick frames 28%.
-- A spike that turned the memo maps into small inline arrays and indexed child rows by parent row, with item 467's changes, took the record from 11.8 to 13.6 µs and 53.8 allocations a row to 8.8 to 10.3 µs and 28.8. `sv_SE.address` ran 22% faster, `sv_SE.person` 19% and a ten-column US record 14%, byte for byte the same on six templates of 200,000 rows each.
-- A plain swap of a map for a slice gained only 3 to 9%: the slots must be numbered at load.
-- Files: `internal/engine/render/pick.go` and `internal/rows/rows.go`.
-- Readability: the comprehension seats found `drawMemo` and `namedPick.readPath` in `internal/engine/render/pick.go` hard to read, `drawMemo` for its one map per syntax feature; where this changes either, make it easier to read.
-- Success: no output byte changes, and the performance gate asserts the allocations a row takes, as the decision "The performance gate asserts allocations, not wall-clock time" says. That assertion is goal 12.1's move.
-
-Touches:
-
-- `internal/engine/render/pick.go`: `drawMemo`, `drawMemo.keep`, `drawMemo.stepDownPins`, `drawMemo.variantOf`, `namedPick.renderAt`, `namedPick.readPath`, `namedPick.draw`
-- `internal/engine/tree/pick.go`: `PickKey`
-- `internal/rows/rows.go`: `Table.drawUnder`, `Table.parentRow`, `Table.groupByParent`, `Table.Link`
-- `perf_test.go`: `TestNoRecordAllocRegression`
-- `docs/decisions.md`
-- `AGENTS.md`: `# Decisions` (small)
 
 ### 730. Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.
 
