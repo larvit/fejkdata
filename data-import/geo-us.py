@@ -204,8 +204,8 @@ def county_ranges(ranges: Iterable[Mapping[str, str]], names: Iterable[Mapping[s
 
 
 def streets(cache: Path, counties: Iterable[str], locality_of_zcta: Mapping[str, str], share: float, minimum: int) -> tuple[dict[str, list[geo.Row]], collections.Counter[str]]:
-	"""The names with most TIGER address ranges per place, one row per ZCTA a name has a range under, and the address
-	ranges per ZCTA."""
+	"""The names with most TIGER edges that carry an address range per place, one row per ZCTA a name has a range
+	under, and the address ranges per ZCTA."""
 	with concurrent.futures.ThreadPoolExecutor(3) as pool:
 		list(pool.map(lambda c: (tiger_zip(cache, "addr", c), tiger_zip(cache, "featnames", c)), counties))
 	addresses: collections.Counter[str] = collections.Counter()
