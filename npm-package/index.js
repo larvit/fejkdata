@@ -30,6 +30,7 @@ export function isTemplate(text) {
 	if (text.includes("{")) {
 		return true;
 	}
+	// Stryker disable next-line Regex: JSON text that starts with no quote or bracket is a number, a boolean, null or an object, and only an object holds a quote or bracket, with a { that returned above.
 	if (!/^\s*["[]/.test(text)) {
 		return false;
 	}
