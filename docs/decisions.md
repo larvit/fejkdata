@@ -530,7 +530,7 @@ renders `Stockholm / Helsinki`, and two items of one choice may select different
 - `..` names the parent table next, `city..country`, as a folder path names the folder it
   enters. `.country` after a row stays the link column's cell.
 - A step down after a `..` draws afresh inside the row stepped up to (`drawAcrossTables`). Under a
-  name, the paths stepping down from one `..` share that draw, which the pick keeps at that level
+  name, the paths stepping down from one `..` share that draw, which the pick keeps at the level of the step down
   (`levelDraw.stepDownPins`), as every level a name's reads pass is shared, so two reads of
   one step down describe one row.
 - A route through another row is another path to the same data, not a second spelling:
