@@ -117,13 +117,13 @@ func TestShippedAddressStructTagsReadOneName(t *testing.T) {
 
 func geoStreetsOfLocality(t *testing.T, country, locality string) int {
 	t.Helper()
-	streets := 0
+	names := map[string]bool{}
 	for _, r := range geoRows(t, country, "street") {
 		if r[1] == locality {
-			streets++
+			names[r[0]] = true
 		}
 	}
-	return streets
+	return len(names)
 }
 
 // 0644000 is Los Angeles.
