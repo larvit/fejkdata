@@ -1450,6 +1450,29 @@ geo.US.street.addresses	string
 geo.US.street.locality	string
 geo.US.street.name	string
 geo.US.street.postal-code	string
+kl_GL.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+kl_GL.first-name.count	string
+kl_GL.first-name.name	string
+kl_GL.first-name.sex	string
+kl_GL.last-name	format "{name}"	key name	weight count	columns name count
+kl_GL.last-name.count	string
+kl_GL.last-name.name	string
+kl_GL.person	format "{prefix}{first} {last}"	reads kl_GL.first-name kl_GL.last-name kl_GL.title	columns first last prefix sex
+kl_GL.person.first	string
+kl_GL.person.last	string
+kl_GL.person.prefix	string null
+kl_GL.person.sex	string
+kl_GL.sex	format "{name}"	key code	name name	weight count	columns code name count
+kl_GL.sex.code	string
+kl_GL.sex.count	string
+kl_GL.sex.first-name
+kl_GL.sex.first-name.count
+kl_GL.sex.first-name.name
+kl_GL.sex.first-name.sex
+kl_GL.sex.name	string
+kl_GL.title	format "{name}"	key name	weight share	columns name share
+kl_GL.title.name	string
+kl_GL.title.share	string
 lt_LT.address	format "{/geo.LT.address as a}{a}"	reads geo.LT.address	columns street street-number postal-code locality municipality region
 lt_LT.address.locality	string
 lt_LT.address.municipality	string
