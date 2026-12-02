@@ -132,12 +132,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `de_DE.address` | real, invented | `Am Kräherwald 91 ⏎ 70376 Stuttgart` | real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented |
+| `de_DE.address` | real, invented | `Friedrichstraße 91 ⏎ 70173 Stuttgart` | real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented |
 | `de_DE.address.locality` | real | `Augsburg` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.municipality` | real | `Kreisfreie Stadt Augsburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `de_DE.address.postal-code` | real | `86153` | GeoNames' Postleitzahlen of Germany |
+| `de_DE.address.postal-code` | real | `86165` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.region` | real | `Bayern` | GeoNames' Postleitzahlen of Germany |
-| `de_DE.address.street` | real | `Rubensstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `de_DE.address.street` | real | `Brunnenstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `de_DE.address.street-number` | invented | `68d` | invented house numbers |
 | `de_DE.color` | real, valid | `Pink` | hand-written colour names, or a random hex code in two draws of three |
 | `de_DE.company` | invented | `Primawald AG` | legal-form weights from Destatis; name shapes from a language model's recall |
@@ -737,16 +737,16 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.DE</code>, 67 paths</summary>
+<summary><code>geo.DE</code>, 71 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
 | `geo.DE.address` | real, invented | `Fliederweg 69 ⏎ 71691 Freiberg am Neckar` | real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented |
 | `geo.DE.address.locality` | real | `Augsburg` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.municipality` | real | `Kreisfreie Stadt Augsburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `geo.DE.address.postal-code` | real | `86153` | GeoNames' Postleitzahlen of Germany |
+| `geo.DE.address.postal-code` | real | `86165` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.region` | real | `Bayern` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.address.street` | real | `Rubensstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.address.street` | real | `Brunnenstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.address.street-number` | invented | `68d` | invented house numbers |
 | `geo.DE.locality` | real | `Nempitz` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.locality.code` | real | `15088-nempitz` | GeoNames' Postleitzahlen of Germany |
@@ -761,6 +761,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.locality.street` | real | `Kirschstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.locality.street.locality` | real | `15088-nempitz` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.locality.street.name` | real | `Kirschstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.locality.street.postal-code` | real | `06231` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.municipality` | real | `Salzlandkreis` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.code` | real | `15089` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality` | real | `Schönebeck (Elbe)` | GeoNames' Postleitzahlen of Germany |
@@ -773,9 +774,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.municipality.locality.postal-code` | real | `39217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.code` | real | `39217` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.municipality.locality.postal-code.locality` | real | `15089-schoenebeck-elbe` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.municipality.locality.street` | real | `Elbenauer Straße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.municipality.locality.street` | real | `Magdeburger Straße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.municipality.locality.street.locality` | real | `15089-schoenebeck-elbe` | OpenStreetMap, as OpenPLZ extracts its German streets |
-| `geo.DE.municipality.locality.street.name` | real | `Elbenauer Straße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.municipality.locality.street.name` | real | `Magdeburger Straße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.municipality.locality.street.postal-code` | real | `39218` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.municipality.name` | real | `Salzlandkreis` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
 | `geo.DE.municipality.population` | real | `178773` | Destatis' Gemeindeverzeichnis, summed over its Gemeinden |
 | `geo.DE.municipality.region` | real | `ST` | GeoNames' Postleitzahlen of Germany |
@@ -799,15 +801,17 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.region.municipality.locality.street` | real | `Dorfstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.region.municipality.locality.street.locality` | real | `15088-merseburg` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.region.municipality.locality.street.name` | real | `Dorfstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.region.municipality.locality.street.postal-code` | real | `06217` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.region.municipality.name` | real | `Saalekreis` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
 | `geo.DE.region.municipality.population` | real | `181327` | Destatis' Gemeindeverzeichnis, summed over its Gemeinden |
 | `geo.DE.region.municipality.region` | real | `ST` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.name` | real | `Sachsen-Anhalt` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.region.population` | real | `2120252` | Destatis' Gemeindeverzeichnis, summed over its Gemeinden |
 | `geo.DE.region.timezone` | real | `Europe/Berlin` | GeoNames' Postleitzahlen of Germany |
-| `geo.DE.street` | real | `Dorfstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
-| `geo.DE.street.locality` | real | `01057-fahren` | OpenStreetMap, as OpenPLZ extracts its German streets |
-| `geo.DE.street.name` | real | `Dorfstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.street` | real | `Am See` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.street.locality` | real | `01057-lammershagen` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.street.name` | real | `Am See` | OpenStreetMap, as OpenPLZ extracts its German streets |
+| `geo.DE.street.postal-code` | real | `24238` | OpenStreetMap, as OpenPLZ extracts its German streets |
 
 </details>
 
