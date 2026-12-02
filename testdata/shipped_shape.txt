@@ -115,6 +115,29 @@ da_DK.word.noun	string
 da_DK.word.noun.definite
 da_DK.word.verb	string
 da_DK.word.verb.present
+de_AT.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+de_AT.first-name.count	string
+de_AT.first-name.name	string
+de_AT.first-name.sex	string
+de_AT.last-name	format "{name}"	key name	weight count	columns name count
+de_AT.last-name.count	string
+de_AT.last-name.name	string
+de_AT.person	format "{prefix}{first} {last}"	reads de_AT.first-name de_AT.last-name de_AT.title	columns first last prefix sex
+de_AT.person.first	string
+de_AT.person.last	string
+de_AT.person.prefix	string null
+de_AT.person.sex	string
+de_AT.sex	format "{name}"	key code	name name	weight count	columns code name count
+de_AT.sex.code	string
+de_AT.sex.count	string
+de_AT.sex.first-name
+de_AT.sex.first-name.count
+de_AT.sex.first-name.name
+de_AT.sex.first-name.sex
+de_AT.sex.name	string
+de_AT.title	format "{name}"	key name	weight share	columns name share
+de_AT.title.name	string
+de_AT.title.share	string
 de_DE.address	format "{/geo.DE.address as a}{a}"	reads geo.DE.address	columns street street-number postal-code locality municipality region
 de_DE.address.locality	string
 de_DE.address.municipality	string
