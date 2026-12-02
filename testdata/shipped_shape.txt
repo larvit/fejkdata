@@ -1,3 +1,5 @@
+bg_BG.egn	format "{/bg_BG.sex as s}{egn(s.sex-digit.digit,birth)}"	reads bg_BG.sex	columns birth
+bg_BG.egn.birth	string
 bg_BG.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 bg_BG.first-name.count	string
 bg_BG.first-name.name	string
@@ -12,6 +14,9 @@ bg_BG.person.last	string
 bg_BG.person.prefix	string null
 bg_BG.person.sex	string
 bg_BG.sex	format "{name}"	key code	name name	weight count	columns code name count
+bg_BG.sex-digit	format "{digit}"	parent sex	columns sex digit
+bg_BG.sex-digit.digit	string
+bg_BG.sex-digit.sex	string
 bg_BG.sex.code	string
 bg_BG.sex.count	string
 bg_BG.sex.first-name
@@ -23,6 +28,9 @@ bg_BG.sex.last-name.count
 bg_BG.sex.last-name.name
 bg_BG.sex.last-name.sex
 bg_BG.sex.name	string
+bg_BG.sex.sex-digit
+bg_BG.sex.sex-digit.digit
+bg_BG.sex.sex-digit.sex
 bg_BG.title	format "{name}"	key name	weight share	columns name share
 bg_BG.title.name	string
 bg_BG.title.share	string
