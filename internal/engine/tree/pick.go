@@ -77,8 +77,8 @@ func AddressedKeys(reads map[*NameBinding][]*Read, l *LoadFinds) map[*NameBindin
 // that {p} renders at "" and the {p.first} beside it both key "first", and read one draw.
 //
 // first is the read's first level under the template's key; a read of the name must address it
-// for the pick to keep the read. Levels is the keys the pick keeps the read's draws under, and its
-// value under the last of them.
+// for the pick to keep the read. Levels is the keys the pick keeps the read's draws under; it keeps
+// the read's value under the last of them.
 type PlacedRead struct {
 	at     PickKey
 	levels []PickKey
@@ -100,17 +100,15 @@ func (p PlacedRead) Levels() []PickKey {
 	return levels
 }
 
-// LandsInPick places a, a read in a template the pick renders under the key at, and reports
-// whether the pick keeps its value; by is then the spelling of the read of the name that addresses
-// a. The load's placing of a pick's reads (load's placeFreshReads) and the name fence both call it,
-// so they agree on what a pick keeps. A reference draws afresh and a read through a name reads its
-// own name's pick, so the pick keeps neither, and neither is placed. The pick keeps any other read
-// whose first level a read of the name addresses.
-func LandsInPick(addressed map[PickKey]string, at PickKey, a Read) (placed PlacedRead, by string, lands bool) {
+// LandsInPick reports whether a name's pick keeps a, a read in a template the pick renders under
+// the key at; by is then the spelling of the read of the name that addresses a. The load's placing
+// of a pick's reads (load's placeFreshReads) and the name fence both call it, so they agree on what
+// a pick keeps. A reference draws afresh and a read through a name reads its own name's pick, so the
+// pick keeps neither. The pick keeps any other read whose first level a read of the name addresses.
+func LandsInPick(addressed map[PickKey]string, at PickKey, a Read) (by string, lands bool) {
 	if grammar.IsRef(a.Head()) || a.Kind() == NamedRead {
-		return PlacedRead{}, "", false
+		return "", false
 	}
-	placed = ReadAt(at, a)
-	by, lands = addressed[placed.first()]
-	return placed, by, lands
+	by, lands = addressed[ReadAt(at, a).first()]
+	return by, lands
 }

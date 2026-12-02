@@ -140,7 +140,10 @@ func compileNamedRead(t *tree.Template, r readSpelling, l *tree.LoadFinds) (tree
 	}
 	w := CompilePath(target.Start(), full)
 	levels := tree.NamedLevels(full)
-	return tree.NewRead(r.text, r.head, tail, levels, w.steps, w.Leaves).ThroughName(b, member, l.Binding(b).Slots().Number(levels)), nil
+	// A read through a name numbers its levels in the name's slots here; placeFreshReads numbers
+	// the levels of the fresh reads the name's pick keeps.
+	slots := l.Binding(b).Slots().Number(levels)
+	return tree.NewRead(r.text, r.head, tail, levels, w.steps, w.Leaves).ThroughName(b, member, slots), nil
 }
 
 // memberRead is the member of b's distinct draw that a reads, counted from 1, or 0 where a reads them

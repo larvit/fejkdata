@@ -45,7 +45,7 @@ func (r route) placedAt(at tree.PickKey, addressed map[tree.PickKey]string) rout
 		return r
 	}
 	r.kind, r.at = routeFresh, at
-	_, by, kept := tree.LandsInPick(addressed, at, *r.a)
+	by, kept := tree.LandsInPick(addressed, at, *r.a)
 	if kept {
 		r.kind, r.by = routeKept, by
 	}

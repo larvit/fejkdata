@@ -19,11 +19,11 @@ func readUnder(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read)
 	if !kept {
 		return readValue{}, false
 	}
-	if d := p.level(slots[len(slots)-1]); d.read {
+	if d := p.level(tree.LeafSlot(slots)); d.read {
 		return d.value, true
 	}
 	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), slots)
-	return p.renderAt(s, leaf, pins, slots[len(slots)-1], env), true
+	return p.renderAt(s, leaf, pins, tree.LeafSlot(slots), env), true
 }
 
 // namedPick is one draw of a name: what it drew at each level a read of it passes, and the table
@@ -37,8 +37,8 @@ func readUnder(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read)
 //     another pick's entered ends with that pick.
 type namedPick struct {
 	named *tree.NameBinding
-	// levels is what the pick drew at each level, by the slot the load numbered the level's key
-	// (tree.PickSlots); nil before the first read.
+	// levels is what the pick drew at each level, indexed by the level's slot (tree.PickSlots);
+	// nil before the first read.
 	levels []levelDraw
 	pins   tree.PinSet
 	// entered is the frames of the other category this pick renders, by the innermost scope a
@@ -133,7 +133,7 @@ func readName(s *drawstate.State, env renderEnv, a tree.Read) readValue {
 		panic(invariant.Broken("name %q is read where no frame of its scope renders", a.Named().Name()))
 	}
 	p := &f.picks[a.Named().Index()]
-	if d := p.level(a.Slots()[len(a.Slots())-1]); d.read {
+	if d := p.level(a.LeafSlot()); d.read {
 		return d.value
 	}
 	if v := a.Named().Values(); v != nil {
@@ -163,15 +163,15 @@ func (p *namedPick) readPath(s *drawstate.State, env renderEnv, a tree.Read) rea
 	if !a.Named().BindsField() {
 		env.frames = p.framesFrom(scopeAround(leaf))
 	}
-	return p.renderAt(s, leaf, pins, a.Slots()[len(a.Slots())-1], env)
+	return p.renderAt(s, leaf, pins, a.LeafSlot(), env)
 }
 
-// draw draws the path from start under p, keeping the variant drawn at each level, whose slots
-// are levels and whose last is the leaf's, and returns the leaf and the pins its row is in.
-func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, levels []int) (tree.Node, *tree.PinSet) {
-	leaf, pins := drawAcrossTables(s, start, steps, &p.pins, &keptDraws{pick: p, levels: levels})
+// draw draws the path from start under p and returns the leaf and the pins its row is in. slots
+// holds the slot of each level of the path, and p keeps the variant drawn at each.
+func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, slots []int) (tree.Node, *tree.PinSet) {
+	leaf, pins := drawAcrossTables(s, start, steps, &p.pins, &keptDraws{pick: p, levels: slots})
 	if c, isChoice := leaf.(*tree.Choice); isChoice {
-		leaf = p.level(levels[len(levels)-1]).variantOf(s, c)
+		leaf = p.level(tree.LeafSlot(slots)).variantOf(s, c)
 	}
 	return leaf, pins
 }
