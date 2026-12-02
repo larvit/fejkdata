@@ -70,15 +70,10 @@ class AddressJson(unittest.TestCase):
 			'  "municipality": "{l..municipality.name}",\n  "region": "{l..municipality..region.name}"\n}\n'
 		))
 
-	def test_a_paired_address_prints_the_postal_code_of_the_street_it_draws(self) -> None:
-		got = geo.address_json(collections.Counter({(0, False): 3}), paired=True)
-		self.assertIn('  "street": "{.locality as l}{l.street.name}",\n', got)
-		self.assertIn('  "postal-code": "{l.street.postal-code}",\n', got)
-
-	def test_an_address_draws_its_street_and_its_postal_code_apart_unless_paired(self) -> None:
+	def test_an_address_prints_the_postal_code_of_the_street_it_draws(self) -> None:
 		got = geo.address_json(collections.Counter({(0, False): 3}))
 		self.assertIn('  "street": "{.locality as l}{l.street.name}",\n', got)
-		self.assertIn('  "postal-code": "{l.postal-code.code}",\n', got)
+		self.assertIn('  "postal-code": "{l.street.postal-code}",\n', got)
 
 
 class PairedStreets(unittest.TestCase):
@@ -119,7 +114,7 @@ class WriteTables(unittest.TestCase):
 			"locality": {"Borg": {"name": "Borg", "municipality": "0101", "population": 4, "lat": "1", "lon": "2"}, "Alby": {"name": "Alby", "municipality": "0101", "population": 8, "lat": "3", "lon": "4"}},
 		}
 		postal_codes = [{"code": "2000", "locality": "Borg"}, {"code": "1000", "locality": "Alby"}]
-		streets = {"Borg": [{"name": "Torvet", "locality": "Borg", "addresses": 3}], "Alby": [{"name": "Gade", "locality": "Alby", "addresses": 9}]}
+		streets = {"Borg": [{"name": "Torvet", "locality": "Borg", "postal-code": "2000", "addresses": 3}], "Alby": [{"name": "Gade", "locality": "Alby", "postal-code": "1000", "addresses": 9}]}
 		with tempfile.TemporaryDirectory() as d:
 			out = Path(d)
 			geo.write_tables(out, kept, postal_codes, streets, postal_code=["code", "locality"])
@@ -129,7 +124,7 @@ class WriteTables(unittest.TestCase):
 			"municipality": "code\tname\tregion\tpopulation\n0101\tBy\t1\t12\n",
 			"locality": "name\tmunicipality\tpopulation\tlat\tlon\nAlby\t0101\t8\t3\t4\nBorg\t0101\t4\t1\t2\n",
 			"postal-code": "code\tlocality\n1000\tAlby\n2000\tBorg\n",
-			"street": "name\tlocality\taddresses\nGade\tAlby\t9\nTorvet\tBorg\t3\n",
+			"street": "name\tlocality\tpostal-code\taddresses\nGade\tAlby\t1000\t9\nTorvet\tBorg\t2000\t3\n",
 		})
 
 
@@ -601,6 +596,21 @@ class NoStreetName(unittest.TestCase):
 				self.assertTrue(geo_no.street_name(name))
 
 
+class UsCountyRanges(unittest.TestCase):
+	def test_a_street_counts_its_address_ranges_under_each_zcta_and_that_zctas_place(self) -> None:
+		ranges = [{"TLID": "1", "ZIP": "11111"}, {"TLID": "1", "ZIP": "22222"}, {"TLID": "2", "ZIP": "11112"}, {"TLID": "3", "ZIP": "99999"}]
+		names = [
+			{"TLID": "1", "FULLNAME": "Main St", "PAFLAG": "P"},
+			{"TLID": "2", "FULLNAME": "Main St", "PAFLAG": "P"},
+			{"TLID": "2", "FULLNAME": "I- 95", "PAFLAG": "P"},
+			{"TLID": "1", "FULLNAME": "Old Rd", "PAFLAG": "A"},
+			{"TLID": "3", "FULLNAME": "Far St", "PAFLAG": "P"},
+		]
+		addresses, streets = geo_us.county_ranges(ranges, names, {"11111": "A", "11112": "A", "22222": "B"})
+		self.assertEqual(addresses, {"11111": 1, "22222": 1, "11112": 1})
+		self.assertEqual(streets, {("A", "Main St", "11111"): 1, ("A", "Main St", "11112"): 1, ("B", "Main St", "22222"): 1})
+
+
 class UsStreetName(unittest.TestCase):
 	def test_a_highway_and_a_name_geo_refuses_are_not_streets(self) -> None:
 		for name in ["I- 95", "Route 9", "Addison Ln,", "Village Ridge Road(Private)", "Island Avenue (Glp)"]:
@@ -747,7 +757,7 @@ class WriteByCode(unittest.TestCase):
 			"A": {"code": "A", "name": "Alby", "municipality": "01", "population": 9, "lat": "3", "lon": "4"},
 			"B": {"code": "B", "name": "Borg", "municipality": "02", "population": 4, "lat": "1", "lon": "2"},
 		}
-		streets = {"A": [{"name": "Gade", "locality": "A", "addresses": 6}]}
+		streets = {"A": [{"name": "Gade", "locality": "A", "postal-code": "1000", "addresses": 6}]}
 		with tempfile.TemporaryDirectory() as d:
 			out = Path(d)
 			geo.write_by_code(out, regions, municipalities, localities, {("A", "2000"): 2, ("A", "1000"): 7, ("B", "3000"): 4}, streets)
@@ -757,14 +767,14 @@ class WriteByCode(unittest.TestCase):
 			"municipality": "code\tname\tregion\tpopulation\n01\tBy\t1\t9\n",
 			"locality": "code\tname\tmunicipality\tpopulation\tlat\tlon\nA\tAlby\t01\t9\t3\t4\n",
 			"postal-code": "code\tlocality\taddresses\n1000\tA\t7\n2000\tA\t2\n",
-			"street": "name\tlocality\taddresses\nGade\tA\t6\n",
+			"street": "name\tlocality\tpostal-code\taddresses\nGade\tA\t1000\t6\n",
 		})
 
 	def test_a_postal_code_two_localities_share_lists_them_in_their_codes_order(self) -> None:
 		regions = {"1": {"code": "1", "name": "Nord", "population": 9, "timezone": "Europe/Riga"}}
 		municipalities = {"01": {"code": "01", "name": "By", "region": "1", "population": 9}}
 		localities = {c: {"code": c, "name": c, "municipality": "01", "population": n, "lat": "1", "lon": "2"} for c, n in (("C", 4), ("A", 5))}
-		streets = {c: [{"name": "Gade", "locality": c, "addresses": 1}] for c in ("A", "C")}
+		streets = {c: [{"name": "Gade", "locality": c, "postal-code": "1000", "addresses": 1}] for c in ("A", "C")}
 		with tempfile.TemporaryDirectory() as d:
 			geo.write_by_code(Path(d), regions, municipalities, localities, {("C", "1000"): 4, ("A", "1000"): 5}, streets)
 			self.assertEqual((Path(d) / "postal-code.tsv").read_text(encoding="utf-8"), "code\tlocality\taddresses\n1000\tA\t5\n1000\tC\t4\n")
@@ -774,7 +784,7 @@ class WriteByCode(unittest.TestCase):
 		municipalities = {"01": {"code": "01", "name": "By", "region": "1", "population": 9}}
 		localities = {"A": {"code": "A", "name": "Alby", "municipality": "01", "population": 9}}
 		with tempfile.TemporaryDirectory() as d:
-			geo.write_by_code(Path(d), regions, municipalities, localities, {("A", "1000"): 9}, {"A": [{"name": "Gade", "locality": "A", "addresses": 6}]})
+			geo.write_by_code(Path(d), regions, municipalities, localities, {("A", "1000"): 9}, {"A": [{"name": "Gade", "locality": "A", "postal-code": "1000", "addresses": 6}]})
 			got = (Path(d) / "locality.tsv").read_text(encoding="utf-8")
 		self.assertEqual(got, "code\tname\tmunicipality\tpopulation\nA\tAlby\t01\t9\n")
 
