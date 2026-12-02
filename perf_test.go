@@ -162,6 +162,35 @@ func TestNoRecordAllocRegression(t *testing.T) {
 	}
 }
 
+// namedPickFS is a record x whose columns each read one pick of p: a field each, and home, whose
+// own read of city the pick keeps beside the column reading it.
+func namedPickFS() fstest.MapFS {
+	p := `{"format":"","home":{"format":"{city}","city":["E","F"]}`
+	x := `{"format":"","home":"{/p as q}{q.home}","city":"{q.home.city}"`
+	for i := 0; i < 12; i++ {
+		p += fmt.Sprintf(`,"f%d":["A","B"]`, i)
+		x += fmt.Sprintf(`,"c%d":"{q.f%d}"`, i, i)
+	}
+	return fstest.MapFS{"p.json": {Data: []byte(p + "}")}, "x.json": {Data: []byte(x + "}")}}
+}
+
+// A named pick keeps its draws in slots the load numbered, so a row allocates the record's three,
+// the frame of the name's scope, the frame's picks, the pick's slots and the text of home, the one
+// column with two tokens: no map that grows with the fields read, and no key joined per read.
+func TestNoNamedPickAllocRegression(t *testing.T) {
+	f, err := New(WithSeed(1), onTestDay, WithDataFS(namedPickFS()))
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	if _, err := f.FakeRecord("x"); err != nil {
+		t.Fatalf("FakeRecord: %v", err)
+	}
+	const base = 7.0
+	if allocs := testing.AllocsPerRun(10000, func() { f.FakeRecord("x") }); allocs > base {
+		t.Errorf("a record of one named pick: %.1f allocs/op, want %.1f; a pick keeping its draws in a map is the usual cause", allocs, base)
+	}
+}
+
 func TestNoStructAllocRegression(t *testing.T) {
 	f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{"x.json": {Data: []byte(`{"format":"","a":"x","b":"y","c":"z"}`)}}))
 	if err != nil {
