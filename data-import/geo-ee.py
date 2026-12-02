@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any
 
 import geo
+import geo_counted
 import source
 
 ADDRESSES = "https://geoportaal.maaruum.ee/docs/aadress/sihtnumbrid.zip"
@@ -140,8 +141,8 @@ def place_of(full: str, near: str) -> Place:
 	return tuple(full.removesuffix(near).split(", ")[:-1])
 
 
-class Tally(geo.Counts):
-	"""What geo.Counts counts, with the sum of each locality's points and the places no locality holds."""
+class Tally(geo_counted.Counts):
+	"""What geo_counted.Counts counts, with the sum of each locality's points and the places no locality holds."""
 
 	def __init__(self) -> None:
 		super().__init__()
@@ -244,7 +245,7 @@ def main() -> None:
 	counted = tally(unzipped(ADDRESSES, cache, "sihtnumbrid.csv").decode("utf-8").splitlines(), code_of)
 	answer = source.fetch(CENSUS, cache, "rl21003.json", magic=b"{", data=json.dumps(QUERY).encode(), headers={"Content-Type": "application/json"})
 	weighed(regions, municipalities, localities, counted, Census(json.loads(answer)))
-	geo.write_counted(out, a, regions, municipalities, localities, counted, letter="{lower(1)}")
+	geo_counted.write_counted(out, a, regions, municipalities, localities, counted, letter="{lower(1)}")
 
 
 if __name__ == "__main__":

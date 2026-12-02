@@ -26,11 +26,6 @@ type Tables = dict[str, dict[Any, Row]]
 DATA = Path(__file__).resolve().parent.parent / "data" / "geo"
 CACHE = Path(__file__).resolve().parent / "cache"
 GEONAMES = "https://download.geonames.org/export/zip/{}.zip"
-# The address a country prints unless its importer passes another.
-LAYOUT = "{street} {street-number}\\n{postal-code} {locality}"
-# The template that draws a house number's delivery letter unless an importer passes another.
-UPPER = "{upper(1)}"
-NUMBER_RANGES = ((1, 9), (10, 99), (100, 999), (1000, 9999))
 # What a register writes badly in a street name: a space at an edge or doubled, a trailing comma or semicolon, a
 # remark in parentheses, the name said twice, or a UTF-8 byte pair read as Latin-1, as in Ã¤.
 BADLY_WRITTEN = re.compile(r"^\s|\s$|\s\s|[,;]$|[()]|^(.+) \1$|[\u00c2-\u00f4][\u0080-\u00bf]")
@@ -98,35 +93,6 @@ class Nearest[T]:
 				return best
 			ring += 1
 		return best
-
-
-class Counts:
-	"""What a country's addresses count: per locality, its addresses, its postal codes and its streets; and over them
-	all, the house numbers by number_range."""
-
-	def __init__(self) -> None:
-		self.addresses: collections.Counter[str] = collections.Counter()
-		self.postal_codes: collections.Counter[tuple[str, str]] = collections.Counter()
-		self.streets: collections.Counter[tuple[str, str, str]] = collections.Counter()
-		self.numbers: collections.Counter[tuple[int, bool]] = collections.Counter()
-
-	def count(self, locality: str, postal_code: str, n: int, street: str | None, number: tuple[int, bool] | None) -> None:
-		"""Counts an address as n of its locality and postal code, and of its street under that code where it has a street
-		and a house number. The house number counts once, however large n is."""
-		self.addresses[locality] += n
-		self.postal_codes[(locality, postal_code)] += n
-		if street and number:
-			self.streets[(locality, street, postal_code)] += n
-			self.numbers[number_range(*number)] += 1
-
-
-def sum_people(regions: Mapping[str, Row], municipalities: Mapping[str, Row], people: Mapping[str, int]) -> None:
-	"""Sets each municipality's population to its code's count in people, and each region's to the sum over its municipalities."""
-	for row in regions.values():
-		row["population"] = 0
-	for code, municipality in municipalities.items():
-		municipality["population"] = people[code]
-		regions[municipality["region"]]["population"] += people[code]
 
 
 def cleanly_written(name: str) -> bool:
@@ -209,79 +175,6 @@ def geonames(cache: Path, country: str) -> list[Row]:
 	return rows
 
 
-def most_addresses_first[K](in_municipality: Mapping[tuple[K, str], int]) -> list[tuple[tuple[K, str], int]]:
-	"""in_municipality's items, the most addresses first, the lower municipality code first in a tie."""
-	return sorted(in_municipality.items(), key=lambda kv: (-kv[1], kv[0][1]))
-
-
-def home_municipalities[K](in_municipality: Mapping[tuple[K, str], int]) -> dict[K, str]:
-	"""Each locality's municipality: the one holding most of its addresses, the lower code winning a tie.
-	in_municipality maps (locality, municipality) to the addresses they share."""
-	home: dict[K, str] = {}
-	for (place, municipality), _ in most_addresses_first(in_municipality):
-		home.setdefault(place, municipality)
-	return home
-
-
-def homes[K](in_municipality: Mapping[tuple[K, str], int], people: Mapping[str, int]) -> dict[K, tuple[str, int]]:
-	"""Each locality's municipality and population. in_municipality maps (locality, municipality) to the addresses they
-	share, and people maps a municipality to its population. A locality's municipality is home_municipalities'. Its
-	population is each municipality's, shared out over that municipality's localities by their addresses there."""
-	of_municipality: collections.Counter[str] = collections.Counter()
-	share: dict[K, float] = collections.defaultdict(float)
-	for (_, municipality), n in in_municipality.items():
-		of_municipality[municipality] += n
-	for (place, municipality), n in most_addresses_first(in_municipality):
-		share[place] += people.get(municipality, 0) * n / of_municipality[municipality]
-	return {place: (municipality, max(1, round(share[place]))) for place, municipality in home_municipalities(in_municipality).items()}
-
-
-def every_counted(municipalities: Iterable[str], counts: Mapping[str, int]) -> None:
-	"""Raises ValueError naming each municipality counts holds no count for."""
-	missing = sorted(set(municipalities) - counts.keys())
-	if missing:
-		raise ValueError(f"the source gives no count for municipality {', '.join(missing)}")
-
-
-def populations[K](addresses: Mapping[K, int], municipality_of: Mapping[K, str], counted: Mapping[K, int], people: Mapping[str, int], outside: Mapping[str, int] | None = None) -> dict[K, int]:
-	"""The population of each locality in addresses, which maps it to its addresses: its count in counted, or else its
-	share of the rest. The rest is what a municipality's people leave once its counted localities are taken away, shared
-	out by addresses over its other localities and its addresses outside every locality. A locality holds at least one
-	person."""
-	rest = collections.Counter(people)
-	for place, n in counted.items():
-		if place in municipality_of:
-			rest[municipality_of[place]] -= n
-	uncounted = collections.Counter(outside or {})
-	for place, n in addresses.items():
-		if place not in counted:
-			uncounted[municipality_of[place]] += n
-	shares = {place: rest[municipality_of[place]] * n / uncounted[municipality_of[place]] for place, n in addresses.items() if place not in counted}
-	return {place: max(1, counted[place] if place in counted else round(shares[place])) for place in addresses}
-
-
-def number_range(number: int, lettered: bool) -> tuple[int, bool]:
-	"""The key address_json counts a house number under: its range's index in NUMBER_RANGES, and whether a letter follows."""
-	return next(i for i, (_, top) in enumerate(NUMBER_RANGES) if number <= top), lettered
-
-
-def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, layout: str = LAYOUT) -> str:
-	"""A country's address, its street-number choice weighted by numbers, which counts house numbers by number_range.
-	letter is the template that draws a number's delivery letter, and layout the format that prints the address.
-	The postal code is the one in the drawn street's row, as paired_streets writes it."""
-	items = ",\n".join(
-		f'    {{ "format": "{{int({low},{top})}}{letter if lettered else ""}", "weight": {numbers[(i, lettered)]} }}'
-		for lettered in (False, True) for i, (low, top) in enumerate(NUMBER_RANGES) if numbers[(i, lettered)]
-	)
-	return (
-		f'{{\n  "format": "{layout}",\n'
-		'  "street": "{.locality as l}{l.street.name}",\n'
-		f'  "street-number": [\n{items}\n  ],\n'
-		f'  "postal-code": "{{l.street.postal-code}}",\n  "locality": "{{l.name}}",\n'
-		'  "municipality": "{l..municipality.name}",\n  "region": "{l..municipality..region.name}"\n}\n'
-	)
-
-
 def write_tables(out: Path, kept: Tables, postal_codes: Iterable[Row], streets: Mapping[Any, Iterable[Row]], **columns: list[str]) -> None:
 	"""Writes out's region, municipality, locality, postal-code and street TSVs: the rows fence kept, sorted by key,
 	postal_codes' rows sorted by code, and streets' rows for each kept locality. Each table takes COLUMNS' columns,
@@ -291,29 +184,3 @@ def write_tables(out: Path, kept: Tables, postal_codes: Iterable[Row], streets: 
 		tsv.write(out / f"{table}.tsv", columns[table], [row for _, row in sorted(kept[table].items())])
 	tsv.write(out / "postal-code.tsv", columns["postal_code"], sorted(postal_codes, key=lambda r: r["code"]))
 	tsv.write(out / "street.tsv", columns["street"], [s for locality in sorted(kept["locality"]) for s in streets[locality]])
-
-
-def write_by_code[K](out: Path, regions: Mapping[str, Row], municipalities: Mapping[str, Row], localities: Mapping[K, Row], postal_codes: Mapping[tuple[K, str], int], streets: Mapping[K, list[Row]]) -> None:
-	"""Writes the tables of a country that selects a row by its code. It weighs a region, a municipality and a locality
-	by the population each row holds, and a postal code and a street by its addresses. localities holds each locality
-	with an address, and postal_codes maps (locality, postal code) to the addresses they share.
-	A locality with no street is dropped and logged, and so is a municipality or a region left with no row under it. The
-	locality table has a lat and a lon column where a locality has a point."""
-	of: dict[K, list[Row]] = collections.defaultdict(list)
-	for (locality, code), n in postal_codes.items():
-		of[locality].append({"code": code, "locality": locality, "addresses": n})
-	kept, dropped = fence(regions, municipalities, localities, streets, of)
-	log_dropped_localities(dropped["locality"])
-	for row in (*dropped["municipality"].values(), *dropped["region"].values()):
-		print(f"{row['code']} {row['name']}: no locality with a street, dropped", file=sys.stderr)
-	rows = sorted((row for locality in kept["locality"] for row in of[locality]), key=lambda r: r["locality"])
-	point = ["lat", "lon"] if any("lat" in row for row in localities.values()) else []
-	write_tables(out, kept, rows, streets, region=["code", "name", "population", "timezone"], municipality=["code", "name", "region", "population"], locality=["code", "name", "municipality", "population", *point])
-
-
-def write_counted(out: Path, args: argparse.Namespace, regions: Mapping[str, Row], municipalities: Mapping[str, Row], localities: Mapping[str, Row], counted: Counts, letter: str = UPPER, layout: str = LAYOUT) -> None:
-	"""Writes a country's tables by write_by_code, from the localities that hold a population, and its address.json
-	from the counted house numbers, by address_json. Each street is one row per postal code, as paired_streets writes it."""
-	streets = paired_streets(counted.streets, args.street_share, args.min_streets, "addresses")
-	write_by_code(out, regions, municipalities, {c: row for c, row in localities.items() if "population" in row}, counted.postal_codes, streets)
-	(out / "address.json").write_text(address_json(counted.numbers, letter, layout), encoding="utf-8")

@@ -28,6 +28,8 @@ from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 
 import geo
+import geo_counted
+import geo_people
 import source
 
 RESOURCE = "https://data.gov.lv/dati/dataset/6b06a7e8-dedf-4705-a47b-2a7c51177473/resource/{}/download/{}.csv"
@@ -108,8 +110,8 @@ def house_number(name: str) -> tuple[int, bool] | None:
 	return (int(m[1]), bool(m[2])) if m else None
 
 
-class Tally(geo.Counts):
-	"""What geo.Counts counts, with the sum of each locality's points and the addresses outside every locality, by
+class Tally(geo_counted.Counts):
+	"""What geo_counted.Counts counts, with the sum of each locality's points and the addresses outside every locality, by
 	municipality."""
 
 	def __init__(self) -> None:
@@ -179,15 +181,15 @@ def people(rows: Iterable[list[str]]) -> dict[str, int]:
 
 
 def weighed(register: Register, counted: Tally, people: Mapping[str, int]) -> None:
-	"""Gives each locality with an address its population by geo.populations and its point, each municipality its
+	"""Gives each locality with an address its population by geo_people.populations and its point, each municipality its
 	people, and each region those of its municipalities. A pilsēta has no count under its code in the register, so it
 	takes its municipality's, which is its own. A municipality the table gives no count for raises ValueError."""
-	geo.every_counted(register.municipalities, people)
+	geo_people.every_counted(register.municipalities, people)
 	municipality_of = {code: row["municipality"] for code, row in register.localities.items()}
-	for code, n in geo.populations(counted.addresses, municipality_of, people, people, counted.outside).items():
+	for code, n in geo_people.populations(counted.addresses, municipality_of, people, people, counted.outside).items():
 		register.localities[code]["population"] = n
 		register.localities[code]["lat"], register.localities[code]["lon"] = counted.point(code)
-	geo.sum_people(register.regions, register.municipalities, people)
+	geo_people.sum_people(register.regions, register.municipalities, people)
 
 
 def table(cache: Path, name: str) -> Iterator[dict[str, str]]:
@@ -203,7 +205,7 @@ def main() -> None:
 	counted = tally(table(cache, "aw_eka"), register, apartments(table(cache, "aw_dziv")))
 	answer = source.fetch(PEOPLE, cache, f"people-{YEAR}.csv", magic=b"\xef\xbb\xbf", data=json.dumps(QUERY).encode(), headers={"Content-Type": "application/json"})
 	weighed(register, counted, people(csv.reader(io.StringIO(answer.decode("utf-8-sig"), newline=""))))
-	geo.write_counted(out, a, register.regions, register.municipalities, register.localities, counted, layout=LAYOUT)
+	geo_counted.write_counted(out, a, register.regions, register.municipalities, register.localities, counted, layout=LAYOUT)
 
 
 if __name__ == "__main__":

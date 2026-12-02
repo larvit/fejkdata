@@ -2,11 +2,9 @@ import argparse
 import tempfile
 import unittest
 from pathlib import Path
-from typing import ClassVar
 
 import geo
 import geo_counted
-import geo_people
 
 
 class WriteByCode(unittest.TestCase):

@@ -2,7 +2,7 @@ import collections
 import unittest
 from typing import Any
 
-import geo
+import geo_address
 from geo_test import script
 
 geo_lv = script("geo-lv")
@@ -206,7 +206,7 @@ class Weighed(unittest.TestCase):
 
 class AddressJson(unittest.TestCase):
 	def test_the_postal_code_follows_the_locality_after_a_comma(self) -> None:
-		got = geo.address_json(collections.Counter({(0, False): 3}), layout=geo_lv.LAYOUT)
+		got = geo_address.address_json(collections.Counter({(0, False): 3}), layout=geo_lv.LAYOUT)
 		self.assertIn('"format": "{street} {street-number}\\n{locality}, {postal-code}"', got)
 
 

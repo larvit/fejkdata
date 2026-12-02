@@ -24,6 +24,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import geo
+import geo_address
+import geo_people
 import source
 
 ADDRESSES = "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_0000_Norge_4258_MatrikkelenAdresse_CSV.zip"
@@ -86,7 +88,7 @@ def tally(addresses: Iterable[Address]) -> Tally:
 		t.in_municipality[(place, municipality)] += 1
 		t.codes[place][code] += 1
 		t.points[place].append({"lat": lat, "lon": lon})
-		t.numbers[geo.number_range(number, bool(letter))] += 1
+		t.numbers[geo_address.number_range(number, bool(letter))] += 1
 		t.written.setdefault(municipality, written)
 		if street_name(street):
 			t.streets[(place, street, code)] += 1
@@ -94,9 +96,9 @@ def tally(addresses: Iterable[Address]) -> Tally:
 
 
 def localities(t: Tally, people: Mapping[str, int], municipalities: Collection[str]) -> dict[str, geo.Row]:
-	"""Each poststed whose kommune SSB classifies, with its kommune and population by geo.homes, and its centre point."""
+	"""Each poststed whose kommune SSB classifies, with its kommune and population by geo_people.homes, and its centre point."""
 	out: dict[str, geo.Row] = {}
-	for place, (municipality, population) in geo.homes(t.in_municipality, people).items():
+	for place, (municipality, population) in geo_people.homes(t.in_municipality, people).items():
 		if municipality not in municipalities:
 			print(f"{place}: kommune {municipality} is not in SSB's classification, dropped", file=sys.stderr)
 			continue
@@ -143,7 +145,7 @@ def main() -> None:
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
 	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named)
-	(out / "address.json").write_text(geo.address_json(t.numbers), encoding="utf-8")
+	(out / "address.json").write_text(geo_address.address_json(t.numbers), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -2379,10 +2379,11 @@ read a table another one writes. `cldr.py` and `timezone.py` read
 `company-no.py` the nb_NO names and `geo/NO`, `company-fr.py` the fr_FR names,
 `company-ee.py` the et_EE names, `company-lt.py` the lt_LT names and `company-lv.py` the lv_LV names.
 
-A country's geo import is a script `data-import/geo-<code>.py`. `data-import/geo.py` holds the steps the
-imports share: their options, the counts of addresses, the sums of people and the writing of the tables.
-`geo-lt.py` and `geo-lv.py` use every step, and `geo-ee.py` all but the sums of people. Read one of them
-and `geo.py` before you write a new country's.
+A country's geo import is a script `data-import/geo-<code>.py`. Four modules in that folder hold the steps the
+imports share. `geo.py` holds their options and the writing of the tables, `geo_people.py` the sums of people,
+`geo_address.py` the `address.json` that weighs house numbers, and `geo_counted.py` the counts of addresses and the
+tables written from them. `geo-lt.py` and `geo-lv.py` use every step, and `geo-ee.py` all but the sums of people.
+Read one of them and the modules it imports before you write a new country's.
 
 Downloads are cached under `data-import/cache/`, which version control ignores and
 which grows past a gigabyte. Delete that folder to fetch afresh, or pass

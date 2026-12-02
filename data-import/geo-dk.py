@@ -4,7 +4,7 @@
 
 DAR, read through Datafordeleren, holds every address in force, each with its street, house number, postnummer,
 postdistrikt and kommune. Each postdistrikt is a locality. Its postnumre and streets are the ones its addresses
-spell, each weighted by its addresses. Its kommune and population follow geo.homes, from Danmarks Statistik's
+spell, each weighted by its addresses. Its kommune and population follow geo_people.homes, from Danmarks Statistik's
 population of each kommune.
 
 Danmarks Statistik numbers the regions and kommuner in three digits, such as 084 and 101. The tables write a kommune
@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import geo
+import geo_address
+import geo_people
 import source
 
 ADDRESSES = "https://services.datafordeler.dk/DAR/DAR/1/rest/husnummer?format=json&Status=3&MedDybde=false&pagesize={}&page={}"
@@ -62,7 +64,7 @@ def tally(addresses: Iterable[Address]) -> Tally:
 	for code, place, municipality, street, number, letter in addresses:
 		t.in_municipality[(place, municipality)] += 1
 		t.codes[place][code] += 1
-		t.numbers[geo.number_range(number, bool(letter))] += 1
+		t.numbers[geo_address.number_range(number, bool(letter))] += 1
 		if geo.cleanly_written(street):
 			t.streets[(place, street, code)] += 1
 	return t
@@ -116,9 +118,9 @@ def population(cache: Path) -> dict[str, int]:
 
 
 def localities(t: Tally, people: Mapping[str, int], points: Mapping[str, geo.Row]) -> dict[str, geo.Row]:
-	"""Each postdistrikt, with its kommune and population by geo.homes, and the centre of its postnumre's points."""
+	"""Each postdistrikt, with its kommune and population by geo_people.homes, and the centre of its postnumre's points."""
 	out: dict[str, geo.Row] = {}
-	for place, (municipality, n) in geo.homes(t.in_municipality, people).items():
+	for place, (municipality, n) in geo_people.homes(t.in_municipality, people).items():
 		centre = geo.centroid([points[c] for c in t.codes[place] if c in points])
 		if not centre:
 			print(f"{place}: GeoNames places none of its postnumre, dropped", file=sys.stderr)
@@ -143,7 +145,7 @@ def main() -> None:
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
 	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named)
-	(out / "address.json").write_text(geo.address_json(t.numbers), encoding="utf-8")
+	(out / "address.json").write_text(geo_address.address_json(t.numbers), encoding="utf-8")
 
 
 if __name__ == "__main__":
