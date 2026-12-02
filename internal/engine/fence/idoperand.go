@@ -19,14 +19,30 @@ var digitNeeds = map[builtinfunc.Need]struct {
 	builtinfunc.NeedsSex:   {1, 2, "1 or 2"},
 }
 
-// proveIDDigits proves, for each id call of t, that each digit operand always prints a digit its
-// call can use. The load already proved each date operand.
-func (p *valueProof) proveIDDigits(label string, t *tree.Template) error {
-	for _, o := range t.Compiled().Ops() {
-		for i, need := range builtinfunc.Needs(o.Token().Fn) {
-			if err := p.proveDigit(need, o.Operands()[i]); err != nil {
-				return fmt.Errorf("%s: token {%s}: %w", label, o.Token().Body, err)
-			}
+// proveIDCalls proves each id call of t: that each operand always prints what the call can use, and
+// that the text before the call is the text it completes.
+func (p *valueProof) proveIDCalls(label string, t *tree.Template) error {
+	ops := t.Compiled().Ops()
+	for i, o := range ops {
+		err := checkIDDates(o)
+		if err == nil {
+			err = checkIDCompleted(ops, i)
+		}
+		if err == nil {
+			err = p.proveIDDigits(o)
+		}
+		if err != nil {
+			return fmt.Errorf("%s: token {%s}: %w", label, o.Token().Body, err)
+		}
+	}
+	return nil
+}
+
+// proveIDDigits proves that each digit operand of o always prints a digit the call can use.
+func (p *valueProof) proveIDDigits(o tree.Op) error {
+	for i, need := range builtinfunc.Needs(o.Token().Fn) {
+		if err := p.proveDigit(need, o.Operands()[i]); err != nil {
+			return err
 		}
 	}
 	return nil

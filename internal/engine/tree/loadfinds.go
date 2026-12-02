@@ -48,8 +48,6 @@ type BindingFinds struct {
 
 func (b *BindingFinds) Target() NameTarget { return b.target }
 
-func (b *BindingFinds) Values() *ValueDraw { return b.values }
-
 // Of is what l holds for t, else what Finish wrote into t. Where Finish hasn't written t and
 // l doesn't hold it, Of panics, naming the phase.
 func (l *LoadFinds) Of(t *Template) *TemplateFinds {

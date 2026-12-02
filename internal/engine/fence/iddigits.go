@@ -1,4 +1,4 @@
-package load
+package fence
 
 import (
 	"math"
@@ -11,7 +11,6 @@ import (
 // digitProof bounds from below the digits that text always holds. What it cannot bound counts 0,
 // so the text never holds fewer digits than it says.
 type digitProof struct {
-	l    *tree.LoadFinds
 	seen map[any]bool // the nodes and name bindings being bounded, so a cycle ends
 }
 
@@ -52,7 +51,7 @@ func (p digitProof) fallback(a tree.Read) int {
 	if a.Kind() != tree.NamedRead {
 		return math.MaxInt
 	}
-	v := p.l.Binding(a.Named()).Values()
+	v := a.Named().Values()
 	if v == nil || !v.MayFallBack() {
 		return math.MaxInt
 	}
@@ -88,7 +87,7 @@ func (p digitProof) template(t *tree.Template) int {
 	if t.Repeat() < 1 {
 		return 0
 	}
-	return p.ops(p.l.Of(t).Compiled().Ops())
+	return p.ops(t.Compiled().Ops())
 }
 
 func (p digitProof) column(c *tree.TableColumn) int {

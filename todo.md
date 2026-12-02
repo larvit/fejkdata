@@ -568,7 +568,7 @@ Prove at load that the text before the call always holds those thirteen characte
 
 Touches:
 
-- `internal/engine/load/iddate.go`
+- `internal/engine/fence/iddate.go`
 - `internal/builtinfunc/idoperand.go`
 - `data/fr_FR/nir.json`
 - `data/fr_FR/department.tsv`

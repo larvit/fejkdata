@@ -1,9 +1,10 @@
-package load
+package fence
 
 import (
 	"fmt"
 
 	"github.com/larvit/fejkdata/internal/builtinfunc"
+	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 )
@@ -12,7 +13,6 @@ import (
 // day of 1800 to 2099 written in layout and nothing else. Completed text, which the call's template
 // printed before it, has digits ending in a day of any year written in layout.
 type dateProof struct {
-	l         *tree.LoadFinds
 	seen      map[any]bool // the nodes and name bindings being proven, so a cycle ends
 	layout    string
 	completed bool
@@ -21,11 +21,11 @@ type dateProof struct {
 // checkIDDates refuses an id call whose date operand is not proven a day the call can use: fixed
 // text naming one, or a date call printing in builtinfunc.IDDateLayout, read directly, through a
 // nested template or from a table column.
-func checkIDDates(o tree.Op, l *tree.LoadFinds) error {
+func checkIDDates(o tree.Op) error {
 	if o.Token().Kind != grammar.BuiltinCall {
 		return nil
 	}
-	p := dateProof{l: l, seen: map[any]bool{}, layout: builtinfunc.IDDateLayout}
+	p := dateProof{seen: map[any]bool{}, layout: builtinfunc.IDDateLayout}
 	for i, need := range builtinfunc.Needs(o.Token().Fn) {
 		if need != builtinfunc.NeedsDate {
 			continue
@@ -56,7 +56,7 @@ func (p dateProof) fallback(a tree.Read) string {
 	if a.Kind() != tree.NamedRead {
 		return ""
 	}
-	v := p.l.Binding(a.Named()).Values()
+	v := a.Named().Values()
 	if v == nil || !v.MayFallBack() {
 		return ""
 	}
@@ -101,12 +101,12 @@ func (p dateProof) node(n tree.Node) string {
 // read of one. Completed text may hold more, so its template is proven by where its text ends.
 func (p dateProof) template(t *tree.Template) string {
 	if p.completed && t.Repeat() >= 1 {
-		return p.textEnd(p.l.Of(t).Compiled().Ops(), fmt.Sprintf("%q holds no digit", t.Format()))
+		return p.textEnd(t.Compiled().Ops(), fmt.Sprintf("%q holds no digit", t.Format()))
 	}
 	if text, fixed := t.FixedText(); fixed && t.Repeat() == 1 {
 		return p.fixed(text)
 	}
-	if o, alone := soleOp(t, p.l); alone && o.Token().Kind != grammar.LiteralRun {
+	if o, alone := load.SoleOp(t, (*tree.Template).Compiled); alone && o.Token().Kind != grammar.LiteralRun {
 		return p.op(o)
 	}
 	return fmt.Sprintf("it renders %q", t.Format())

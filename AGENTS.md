@@ -20,8 +20,8 @@
 - Public texts (README, Docker Hub, GitHub description, package descriptions) use plain words and short sentences with few commas, and read like a person wrote them. They say that related values match, such as a postcode and its city, not only a person's. A text too short to name which checkers refuse an id says that ids pass validation "where possible", since a strict checker refuses some test series. Call the `--repeat` cap "a million rows", not "millions"; item 544 may change the cap, and then this rule changes with it.
 - A README example is a `json` block that loads and renders as a category; `readme_test.go` runs every one. A `python` block, there or in `python-package/README.md`, is followed by a `text` block of what it prints; `python-package/render_test.py` runs every one. A `js` block, there or in `npm-package/README.md`, is followed by a `text` block too, and `npm-package/render.test.js` runs every one. A `go` block is a whole file, type declarations, or statements after an optional `import`; `readme_go_test.go` builds each against the working tree and runs each but the API listing under Library, and a new block needs an entry in the test's `readmeGoBlocks` table.
 - Cyclomatic complexity is gated at 7: split a function that would go over it.
-- A load proof over a `tree.Read` handles a read of a distinct draw joined and a where clause's fallback,
-  as the fence's `proveRead` and the load's `dateProof.read` do.
+- A proof over a `tree.Read` handles a read of a distinct draw joined and a where clause's fallback,
+  as `fence`'s `proveRead`, `dateProof.read` and `digitProof.read` do.
 
 ## Project principles
 
