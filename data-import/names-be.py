@@ -2,17 +2,18 @@
 
     data-import/names-be.py [--cache DIR] [--out DIR]
 
-Statbel's open data is CC BY 4.0 ("Source: Statbel (Belgian statistical office)"). Both tables count the Flemish Region,
-the provinces of Antwerp, West Flanders, East Flanders and Limburg, and the arrondissements of Halle-Vilvoorde and
-Leuven in Flemish Brabant. Their municipalities' NIS codes start with 1, 3, 4, 7, 23 or 24.
+Statbel's open data is CC BY 4.0 ("Source: Statbel (Belgium)"). Both tables count all of Belgium. This script keeps the
+Flemish Region: the provinces of Antwerp, West Flanders, East Flanders and Limburg, and the arrondissements of
+Halle-Vilvoorde and Leuven in Flemish Brabant, whose municipalities' NIS codes start with 1, 3, 4, 7, 23 or 24.
 
 - The first names are "First names of the total population by municipality", the population on 1 January 2026: the
   persons bearing a first name, by sex and municipality. Statbel publishes a name only where five or more persons of
   a municipality bear it. A name's count is the sum of its rows for one sex over the Flemish municipalities. A name
-  that women and men both bear has a row under each sex. A label that is not a name in letters is dropped, as
-  `tsv.NAME` says.
-- The last names are Statbel's list of the 10,000 commonest family names in Belgium on 1 January 2026, in its Flemish
-  Region column, which holds the names that 105 or more persons of the Region bear, with their counts.
+  that women and men both bear has a row under each sex.
+- The last names are Statbel's table of the 10,000 commonest family names on 1 January 2026, with a column for each
+  region. The script reads the Flemish Region column, which holds the names that 105 or more persons of the Region
+  bear, with their counts.
+- A name that `tsv.NAME` refuses is dropped, such as `Op 't Eynde`, whose `'t` has one letter after its apostrophe.
 """
 import argparse
 import sys
@@ -56,7 +57,7 @@ def lasts(cache: str) -> list[dict[str, object]]:
 		sys.exit(f"the fourth to sixth columns are {header}, not {LAST_REGION}")
 	out = []
 	for row in rows:
-		if len(row) < 6 or not row[4]:
+		if len(row) < 6:
 			continue
 		name = tsv.straight(row[4].strip())
 		if tsv.NAME.match(name):
