@@ -10,6 +10,7 @@
 - Until the repository has 10 GitHub stars, CodeRabbit reviews a pull request only when
   asked: once a PR is marked ready, comment `@coderabbitai review`. Its verdict lands in the
   `CodeRabbit` check and its walkthrough comment, and any finding as a review comment.
+- A locale with names or a `sex` table adds its source to the README's "Names and sex" passage, which names every source and date.
 - Hard tabs. No comment by default; delete a restatement, a rationale, history, or a file preamble.
 - Prose naming a source states what that source states: read the register's own field
   before paraphrasing it, and name the register you read before claiming none
