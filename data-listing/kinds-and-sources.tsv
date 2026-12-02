@@ -52,6 +52,8 @@ de_AT.person.last	real	a language model's recall of names common in Austria, not
 de_AT.person.prefix	real	hand-written
 de_AT.person.sex	real	Eurostat's table demo_pjan
 de_AT.sex	real	Eurostat's table demo_pjan
+de_AT.social-insurance-number	valid	the check digit; no test series is published
+de_AT.social-insurance-number.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 de_AT.title	real	hand-written
 de_DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 de_DE.address.locality	real	GeoNames' Postleitzahlen of Germany

@@ -1,6 +1,6 @@
 # `de_AT`
 
-`de_AT`, Austrian German, carries `first-name`, `last-name`, `person`, `sex` and `title`. `de_AT.sex` is `Frau` and `Mann`, and `de_AT.title` is `Dr.`, `Mag.`, `Ing.`, `Dipl.-Ing.` and `Prof.`, drawn whatever the sex. `{/de_AT.person}` renders e.g. `Emilia Jandl`.
+`de_AT`, Austrian German, carries `first-name`, `last-name`, `person`, `sex`, `social-insurance-number` and `title`. `de_AT.sex` is `Frau` and `Mann`, and `de_AT.title` is `Dr.`, `Mag.`, `Ing.`, `Dipl.-Ing.` and `Prof.`, drawn whatever the sex. `{/de_AT.person}` renders e.g. `Emilia Jandl`.
 
 ## Austrian names
 
@@ -11,3 +11,13 @@ No open register publishes Austria's last names with counts, so `last-name` hold
 `de_AT.sex` carries Austria's population on 1 January 2025 from Eurostat's table `demo_pjan`.
 
 A program showing the first names credits "Quelle: STATISTIK AUSTRIA", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), links the [dataset](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1), and says the data was changed: the rows are summed per name and sex. One showing the sex counts credits "Source: Eurostat".
+
+## Austrian social insurance numbers
+
+`de_AT.social-insurance-number` is an Austrian social insurance number, the Versicherungsnummer that the Austrian social insurance gives each person: 10 digits, such as `1237010180`. Its digits are a serial number from 100 to 999, a check digit, and the date of birth as `DDMMYY`. The check digit is the sum of the other nine digits, weighted 3, 7, 9, 5, 8, 4, 2, 1 and 6, modulo 11. Where that is 10, which no digit writes, the register adds 1 to the serial, and `de_AT.social-insurance-number` draws another serial.
+
+A number drawn here may be a living person's. No publisher of the number was found to keep a series for tests or one it never issues, so it draws valid numbers for people born in the last hundred years. The check digit is the check of python-stdnum's `at.vnr`, which accepts every number drawn. A person whose birth date is not known gets a date over 31 or a month over 12 in the register, and `de_AT.social-insurance-number` draws none.
+
+The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Austria on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. A program showing the birth years credits "Source: Eurostat".
+
+`{socialinsurancenumber(d)}` prints a whole number from the day of birth that `d` reads, written `YYYYMMDD`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`. A `born` day outside those years prints no number.

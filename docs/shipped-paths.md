@@ -128,7 +128,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>de_AT</code>, 23 paths</summary>
+<summary><code>de_AT</code>, 25 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -152,6 +152,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_AT.sex.first-name.name` | real | `Osaid` | Statistik Austria's newborns' names |
 | `de_AT.sex.first-name.sex` | real | `m` | Statistik Austria's newborns' names |
 | `de_AT.sex.name` | real | `Mann` | Eurostat's table demo_pjan |
+| `de_AT.social-insurance-number` | valid | `2368031250` | the check digit; no test series is published |
+| `de_AT.social-insurance-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `de_AT.title` | real | `Prof.` | hand-written |
 | `de_AT.title.name` | real | `Prof.` | hand-written |
 | `de_AT.title.share` | real | `1` | hand-written |
