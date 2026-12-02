@@ -1,4 +1,5 @@
 bg_BG.egn	valid	the check digit; no test series is published
+bg_BG.egn.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 bg_BG.first-name	real	a language model's recall of names common in Bulgaria, not checked against a register
 bg_BG.last-name	real	a language model's recall of names common in Bulgaria, not checked against a register
 bg_BG.person	real, invented	real first and last names from the locale's name tables; the pairing is invented

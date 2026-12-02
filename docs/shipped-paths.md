@@ -8,7 +8,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | Path | Kind | Example | Source |
 |---|---|---|---|
 | `bg_BG.egn` | valid | `0452131660` | the check digit; no test series is published |
-| `bg_BG.egn.birth` | valid | `19501203` | the check digit; no test series is published |
+| `bg_BG.egn.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `bg_BG.first-name` | real | `Юлиян` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.first-name.count` | real | `11180` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.first-name.name` | real | `Юлиян` | a language model's recall of names common in Bulgaria, not checked against a register |
