@@ -22,10 +22,12 @@
   "Straße" as "Str.", so the import spells it out again. A name NOT_A_STREET matches or geo.cleanly_written refuses is dropped.
 - A street lies in a place its postal code names in the Gemeinde's Kreis: the only such place, or else the one named as
   its suburb, its borough or its Gemeinde, the smallest first. A street that names none of several places is dropped.
-- OpenPLZ counts no addresses, so each street of a place weighs the same. A place ships --street-share of its street
-  names, at least --min-streets or all it has: first the names with the most rows in the place, since a
-  long street has many, then the names held by the largest number of places in Germany, then by name. A place with
-  no street ships no place, and no postal code.
+- A street is one row for each postal code it runs under in its place, so an address prints a code its street runs under.
+  OpenPLZ counts no addresses, so each row weighs the same, and a name under three codes draws three times as often as
+  one under a single code, as a longer street has more addresses. A place ships --street-share of its street
+  names, at least --min-streets or all it has, each with all its postal codes: first the names with the most rows in the
+  place, since a long street has many, then the names held by the largest number of places in Germany, then by name. A
+  place with no street ships no place, and no postal code.
 """
 import collections
 import csv
@@ -227,22 +229,27 @@ def place_of(street: Street, candidates: set[str]) -> str | None:
 	return None
 
 
-def placed_streets(streets: Iterable[Street], postal_codes: Iterable[geo.Row]) -> dict[tuple[str, str], int]:
-	"""Maps each locality's code and street name to the street's rank there, the higher the better known: first by the
-	rows that name the street in the locality, as OpenPLZ lists a street once for each postal code, borough and suburb
-	it crosses, then by the localities that hold a street of that name. postal_codes holds the rows of the postal-code
-	table. A street that place_of finds no locality for is dropped."""
+def placed_streets(streets: Iterable[Street], postal_codes: Iterable[geo.Row]) -> dict[tuple[str, str, str], int]:
+	"""Maps each locality's code, street name and postal code to the street's rank there, the higher the better known:
+	first by the rows that name the street in the locality, as OpenPLZ lists a street once for each postal code, borough
+	and suburb it crosses, then by the localities that hold a street of that name. A pair's ranks add up over its postal
+	codes, the tie-break counted once, on the lowest code. postal_codes holds the rows of the postal-code table. A street
+	that place_of finds no locality for is dropped."""
 	localities: collections.defaultdict[tuple[str, str], set[str]] = collections.defaultdict(set)
 	for row in postal_codes:
 		localities[row["code"], row["locality"].split("-")[0]].add(row["locality"])
-	rows: collections.Counter[tuple[str, str]] = collections.Counter()
+	rows: dict[tuple[str, str], collections.Counter[str]] = collections.defaultdict(collections.Counter)
 	holders: collections.Counter[str] = collections.Counter()
 	for street in streets:
 		locality = place_of(street, localities.get((street.postal_code, street.kreis_code), set()))
 		if locality:
-			rows[locality, street.name] += 1
-			holders[street.name] += rows[locality, street.name] == 1
-	return {(locality, name): n * (len(rows) + 1) + holders[name] for (locality, name), n in rows.items()}
+			if (locality, street.name) not in rows:
+				holders[street.name] += 1
+			rows[locality, street.name][street.postal_code] += 1
+	return {
+		(locality, name, code): n * (len(rows) + 1) + (holders[name] if code == min(codes) else 0)
+		for (locality, name), codes in rows.items() for code, n in codes.items()
+	}
 
 
 def places(raw: Iterable[str], gv100ad: list[str]) -> tuple[list[geo.Row], list[geo.Row], list[geo.Row], list[geo.Row]]:
@@ -275,14 +282,14 @@ def main() -> None:
 	a = geo.parser(__doc__, "DE", STREET_SHARE).parse_args()
 	cache, out = geo.directories(a)
 	regions, municipalities, localities, postal_codes = places(lines(cache), gv100ad_lines(cache))
-	streets = geo.top_streets(placed_streets(street_entries(street_lines(cache)), postal_codes), a.street_share, a.min_streets, "rank")
+	streets = geo.paired_streets(placed_streets(street_entries(street_lines(cache)), postal_codes), a.street_share, a.min_streets, "rank")
 	codes_of = collections.Counter(r["locality"] for r in postal_codes)
 	by_code = [{r["code"]: r for r in rows} for rows in (regions, municipalities, localities)]
 	kept, dropped = geo.fence(by_code[0], by_code[1], by_code[2], streets, codes_of)
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
 	shipped = [r for r in postal_codes if r["locality"] in kept["locality"]]
-	geo.write_tables(out, kept, shipped, streets, locality=["code", "name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality"], street=["name", "locality"])
+	geo.write_tables(out, kept, shipped, streets, locality=["code", "name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality"], street=["name", "locality", "postal-code"])
 
 
 if __name__ == "__main__":
