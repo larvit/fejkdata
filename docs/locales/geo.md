@@ -1,6 +1,6 @@
 # `geo`
 
-The `geo` namespace holds one tree per country under its alpha-2 code: five [linked tables](../../README.md#linked-tables) named alike, and an `address` record binding one locality and drawing its postal code and its street inside it. In `geo.DE`, `geo.FI`, `geo.FR` and `geo.NO` a street has one row per postal code it runs under, with that code in its `postal-code` column, and the record prints the street beside the code of the row it draws. A locale's `address` prints that record, and each of its columns describes the address printed.
+The `geo` namespace holds one tree per country under its alpha-2 code: five [linked tables](../../README.md#linked-tables) named alike, and an `address` record binding one locality and drawing its postal code and its street inside it. In every country but `geo.SE` a street has one row per postal code it runs under, with that code in its `postal-code` column, and the record prints the street beside the code of the row it draws. A locale's `address` prints that record, and each of its columns describes the address printed.
 
 | Table | `geo.DE` | `geo.DK` | `geo.EE` | `geo.FI` | `geo.FR` | `geo.LT` | `geo.LV` | `geo.NO` | `geo.SE` | `geo.US` | Weight |
 |-------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|--------|
@@ -8,7 +8,7 @@ The `geo` namespace holds one tree per country under its alpha-2 code: five [lin
 | `municipality` | Kreis, by code or name | kommune, by code or name | vald or linn, by EHAK code (`0198`) or name | kunta, by code or name, with its `swedish-name` | département, by code (`2A`) or name | savivaldybė, by its code in the register (`13`) or name | pagasts or pilsēta, by ATVK code (`0048460`) or name | kommune, by code or name | kommun, by code or name | county, by FIPS code or name | population |
 | `locality` | place name within a Kreis, by code: every one with a street and an accuracy, GeoNames' measure of how exactly it knows the point | postdistrikt, by name: every one with a street address in Danmarks Adresseregister | asustusüksus, or a linn whole, by EHAK code (`0784`): every one with a street in the address data | postitoimipaikka, by name, with its `swedish-name`: every one with a street in Posti's basic address file under a normal postinumero with residents | commune, by INSEE code (`75056`): every one with people and a street in the Base Adresse Nationale | gyvenamoji vietovė, by its code in the register (`31003`): every one with an address on a street | pilsēta or ciems, by its code in the State Address Register (`100003003`): every one with an address on a street | poststed, by name: every one with a street address in Kartverket's register | postort, by name; [`geo-se.py`](../../data-import/geo-se.py)'s `localities` picks the candidates, and one with no street is dropped | incorporated place, by GEOID or name; Hawaii has none | DE: the population of the Gemeinde of its name, else a share of what its Kreis has left, by postal codes, as [below](#german-places); DK and NO: the kommune's population, shared out over its postdistrikter or poststeder by their addresses; EE, LT and LV: its population, with [exceptions](#estonian-places); FI: its postinumerot's residents; FR: the commune's population; SE: tätort population, the kommun's where the postort names it, the småort's where one holds the postort's centre, else 200; US: place population |
 | `postal-code` | Postleitzahl, one row per place it holds: every one a shipped place holds | postnummer with a street address, by code | sihtnumber, one row per place it holds | normal postinumero with a street and residents, by code | code postal, one row per commune it holds | pašto kodas, written `LT-04339`, one row per place it holds | pasta indekss, written `LV-1050`, one row per place it holds | postnummer with a street address, by code | postnummer with street delivery, by code | ZCTA, by code | DE: one; DK, EE, FR, LT, LV and NO: addresses; FI: residents in Statistics Finland's Paavo; SE: one; US: address ranges |
-| `street` | street name from OpenStreetMap, per place the tenth its source lists most often, at least ten, or all it has, one row per Postleitzahl | street name, every one in Danmarks Adresseregister | street name, every one that ends in a kind of street, such as `tn` or `tee` | street name, every one [`geo-fi.py`](../../data-import/geo-fi.py)'s `street_name` accepts that runs under a postinumero with residents, with its `swedish-name`, one row per postinumero | street name, per commune the tenth with most addresses, at least ten, or all it has, one row per code postal | street name, every one with a numbered address | street name, every one with a numbered address | street name, every one [`geo-no.py`](../../data-import/geo-no.py)'s `street_name` accepts, one row per postnummer | gatunamn, every one [`geo-se.py`](../../data-import/geo-se.py)'s `street_name` accepts | street name, per place the quarter with most address ranges, at least ten | DE: one; DK, EE, LT and LV: addresses; FI: ranges in Posti's basic address file under the row's postal code; FR and NO: addresses under the row's postal code; SE: segments; US: address ranges |
+| `street` | street name from OpenStreetMap, per place the tenth its source lists most often, at least ten, or all it has, one row per Postleitzahl | street name, every one in Danmarks Adresseregister, one row per postnummer | street name, every one that ends in a kind of street, such as `tn` or `tee`, one row per sihtnumber | street name, every one [`geo-fi.py`](../../data-import/geo-fi.py)'s `street_name` accepts that runs under a postinumero with residents, with its `swedish-name`, one row per postinumero | street name, per commune the tenth with most addresses, at least ten, or all it has, one row per code postal | street name, every one with a numbered address, one row per pašto kodas | street name, every one with a numbered address, one row per pasta indekss | street name, every one [`geo-no.py`](../../data-import/geo-no.py)'s `street_name` accepts, one row per postnummer | gatunamn, every one [`geo-se.py`](../../data-import/geo-se.py)'s `street_name` accepts | street name, per place the quarter with most address ranges, at least ten, one row per ZCTA | DE: one; DK, EE, FR, LT, LV and NO: addresses under the row's postal code; FI: ranges in Posti's basic address file under the row's postal code; SE: segments; US: address ranges under the row's postal code |
 
 ## Across countries
 
@@ -19,7 +19,8 @@ What ports across countries is the five table names, their `name` column, select
 `da_DK.address` prints `geo.DK.address`, such as `Vestergade 12\n8000 Aarhus C`. A postdistrikt such
 as `København K` holds many postnumre. A kommune's `code` is four digits, `0101`, as the address register
 writes it, and a region's is `1084`, as DAGI, the register of Denmark's divisions, writes it. Christiansø ships no place: its addresses lie in the
-postdistrikt Gudhjem, on Bornholm. A Danish street sits under each postdistrikt where it has an address.
+postdistrikt Gudhjem, on Bornholm. A Danish street sits under each postdistrikt where it has an address, as one row for each postnummer its addresses
+there carry, and `{/geo.DK.address}` prints the street beside the postnummer of the row it draws.
 
 ## Estonian places
 
@@ -37,7 +38,8 @@ kind, written as the address data writes it: `tn`, `mnt` and `pst` for tänav, m
 locality with no street is left out, which leaves 1,131 localities holding 78% of the addresses, and leaves out four
 island municipalities whole: Kihnu, Muhu, Ruhnu and Vormsi. A letter to a küla names its vald and its maakond, which
 the record's `municipality` and `region` columns hold. An Estonian street sits under each locality where it has an
-address. A program showing the places credits "Haldus- ja asustusjaotus: Maa- ja Ruumiamet 01.11.2026" and "Source:
+address, as one row for each sihtnumber its addresses there carry, and `{/geo.EE.address}` prints the street beside the
+sihtnumber of the row it draws. A program showing the places credits "Haldus- ja asustusjaotus: Maa- ja Ruumiamet 01.11.2026" and "Source:
 Statistics Estonia", and passes the population columns on under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as
 [DATA-LICENSES.md](../../DATA-LICENSES.md) describes.
 
@@ -136,7 +138,8 @@ locality keeps its nine-digit code in the register. An address on a street is a 
 ciems or a pagasts is a house's name, such as `Riņņi`. A locality with no numbered address on a street is left out,
 which leaves 819 localities holding 83% of the addresses, and leaves out 141 pagasti whole. A house number may end in a
 capital letter, as in `4A`; a korpuss, as in `195 k-1`, is never drawn. A Latvian street sits under each locality where
-it has a numbered address. A program showing the places credits "Izmantoti Valsts adrešu reģistra informācijas
+it has a numbered address, as one row for each pasta indekss its addresses there carry, and `{/geo.LV.address}` prints
+the street beside the pasta indekss of the row it draws. A program showing the places credits "Izmantoti Valsts adrešu reģistra informācijas
 sistēmas dati" and "Centrālā statistikas pārvalde, Oficiālās statistikas portāls", links [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and says the data was changed, as
 [DATA-LICENSES.md](../../DATA-LICENSES.md) describes.
 
@@ -157,7 +160,8 @@ out, which leaves 7,066 localities holding 97% of the addresses, in all sixty mu
 that is not its municipality's seat names the municipality after the postal code. The record's `municipality` column
 holds that name. A house number may end in a capital letter, as in `17A`; a korpusas is never drawn. The register's files
 hold no point, so a Lithuanian locality has no `lat` or `lon`. A Lithuanian street sits under each locality where it
-has a numbered address. A program showing the places credits "VĮ Registrų centras, Adresų registras" and "Valstybės duomenų agentūra", links
+has a numbered address, as one row for each pašto kodas its addresses there carry, and `{/geo.LT.address}` prints the
+street beside the pašto kodas of the row it draws. A program showing the places credits "VĮ Registrų centras, Adresų registras" and "Valstybės duomenų agentūra", links
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and says the data was changed, as
 [DATA-LICENSES.md](../../DATA-LICENSES.md) describes.
 
@@ -187,4 +191,6 @@ drawn with odds by population, every state capital but Honolulu, and every place
 100,000 or more. A smaller city may be missing, so look one up in
 [`locality.tsv`](../../data/geo/US/locality.tsv) before selecting it. A region row
 carries its `timezone`, the state's predominant zone, and a locality its `lat` and
-`lon`.
+`lon`. A US street sits under each place where it has an address range, as one row for
+each ZCTA its ranges there carry, and `{/geo.US.address}` prints the street beside the
+ZCTA of the row it draws.
