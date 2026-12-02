@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 802`
+`Next ID = 803`
 
 ## Renamed
 
@@ -280,6 +280,7 @@
 | 604 | 0.11.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 5 | 1 by 3, 5 by 3 | 1.0 |
 | 544 | 0.11.0 |  |  | **Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.** | 3 | 3 | 2 | 6 | 3 | 12 by 3 | 1.0 |
 | 36 | 0.11.0 |  |  | **Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.** | 3 | 1 | 2 | 4 | 6 | 1 by 3, 5 by 7 | 0.9 |
+| 802 | 0.11.0 |  |  | **Cite Eurostat's reuse policy, not CC BY 4.0, as the licence of the statistical data in `DATA-LICENSES.md`.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
 | 56 | 0.11.0 |  | defect | **Build on a manual run of `test.yml` on `main`.** | 1 | 2 | 1 | 2 | 1 | 1.1 by 1 | 0.7 |
 | 53 | 0.11.0 |  |  | **Let a table column carry a `datatype`, so `--format json` writes `"safe": true` and `--format sql` a boolean.** | 3 | 1 | 2 | 4 | 5 | 1 by 2, 4 by 2 | 0.7 |
 | 404 | 0.11.0 |  |  | **Let a template in a `repeat` or a choice item bind a name to a path through an enclosing name, `{l.street as s}`, so each render draws a fresh row inside the enclosing pick.** | 3 | 2 | 2 | 5 | 6 | 1 by 3, 4 by 4 | 0.6 |
@@ -4348,6 +4349,10 @@ If the cap changes, change AGENTS.md's rule that calls it "a million rows", and 
 ### 36. Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.
 
 `New` and `NewTemplate` stop at the first, so data holding two mistakes takes two runs to fix. Split it into items before starting, one of them the shape a Go caller iterates and the CLI prints, and the order of an inline template's mistakes, which name no path; reword the README's "`New` refuses a mistake in the data" to every mistake.
+
+### 802. Cite Eurostat's reuse policy, not CC BY 4.0, as the licence of the statistical data in `DATA-LICENSES.md`.
+
+Eurostat's copyright notice puts CC BY 4.0 on the editorial content of its website only; for statistical data it authorises reuse with acknowledgement of the source, under the Commission's reuse policy (https://eur-lex.europa.eu/eli/dec/2011/833/oj). `DATA-LICENSES.md` still gives CC BY 4.0 as the licence of the two entries that read Eurostat's `demo_pjan`, under the headings of the two paths whose weights are age bands. `is_IS/kennitala.json`'s entry was reworded in PR #587; give these the same wording. Found by CodeRabbit in that PR.
 
 ### 56. Build on a manual run of `test.yml` on `main`.
 
