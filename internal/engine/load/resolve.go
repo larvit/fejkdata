@@ -74,6 +74,8 @@ func compileFormats(ts []TemplateSite, l *tree.LoadFinds) error {
 //     call takes the layout its date operand prints in.
 //  5. setColumnReads and setAddressed find the column each template reads, and what each name's
 //     reads address, from the compiled reads.
+//  6. placeFreshReads numbers a slot for each fresh read a name's pick keeps, from what the name's
+//     reads address.
 func CompileTemplates(ts []TemplateSite, root map[string]tree.Node, l *tree.LoadFinds) error {
 	if err := resolveAllRefs(ts, root, l); err != nil {
 		return err
@@ -87,6 +89,7 @@ func CompileTemplates(ts []TemplateSite, root map[string]tree.Node, l *tree.Load
 	}
 	setColumnReads(ts, l)
 	setAddressed(ts, l)
+	placeFreshReads(ts, l)
 	return nil
 }
 

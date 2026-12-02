@@ -24,12 +24,12 @@ func drawFresh(s *drawstate.State, n tree.Node, steps []tree.PathStep, pins *tre
 	return drawAcrossTables(s, n, steps, pins, nil)
 }
 
-// keptDraws is where a path drawn for a name's pick keeps its draws: in the pick's memo, under
+// keptDraws is where a path drawn for a name's pick keeps its draws: in the pick, at the slots of
 // the path's levels, so every read of the pick sees them. A nil keptDraws doesn't keep
 // anything, and each draw is fresh.
 type keptDraws struct {
-	memo   *drawMemo
-	levels []tree.PickKey
+	pick   *namedPick
+	levels []int
 }
 
 // variantOf is the variant of c that a step reads, level being the index of the step's level.
@@ -37,7 +37,7 @@ func (k *keptDraws) variantOf(s *drawstate.State, c *tree.Choice, level int) tre
 	if k == nil {
 		return drawThroughChoices(s, c)
 	}
-	return k.memo.variantOf(s, c, k.levels[level])
+	return k.pick.level(k.levels[level]).variantOf(s, c)
 }
 
 // pinsBelow is the pins a step down to a child table draws in, level being the index of the
@@ -50,7 +50,7 @@ func (k *keptDraws) pinsBelow(pins *tree.PinSet, climbedTo *tree.RowsTable, leve
 	case k == nil:
 		return pins.Above(climbedTo)
 	}
-	return k.memo.stepDownPins(pins, climbedTo, k.levels[level])
+	return k.pick.level(k.levels[level]).stepDownPins(pins, climbedTo)
 }
 
 // drawAcrossTables draws the rows and variants a path's steps read from n, into pins, and returns

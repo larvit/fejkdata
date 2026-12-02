@@ -5,6 +5,7 @@ package rows
 import (
 	"fmt"
 	"math"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -42,8 +43,9 @@ type Options struct {
 }
 
 // parentRun is the rows from from to to-1, which sit side by side and share one parent cell. A
-// parent whose rows are scattered has several runs.
-type parentRun struct{ from, to int }
+// parent whose rows are scattered has several runs. parent is the row of the parent table that
+// cell keys, which Link sets.
+type parentRun struct{ from, to, parent int }
 
 func (t *Table[O]) runKey(run parentRun) string { return t.Cell(run.from, t.parentIndex) }
 
@@ -51,8 +53,8 @@ func (t *Table[O]) runKey(run parentRun) string { return t.Cell(run.from, t.pare
 // that needs it.
 type rowLookup struct {
 	byName       map[string][]int
-	rowsByParent map[string][]int
-	childCum     map[string][]float64 // cumulative weights per parent key, nil when uniform
+	rowsByParent [][]int     // by parent row
+	childCum     [][]float64 // cumulative weights by parent row, nil when uniform
 }
 
 // Parse reads the TSV data, the rows of the table at path, and proves what the options
@@ -362,12 +364,13 @@ func (t *Table[O]) Link(p *Table[O], sibling func(name string) *Table[O]) error 
 		return err
 	}
 	linked := make(map[string]bool, p.Len())
-	for _, run := range t.parentRuns {
+	for i, run := range t.parentRuns {
 		k := t.runKey(run)
-		if _, ok := p.byKey[k]; !ok {
+		pr, ok := p.byKey[k]
+		if !ok {
 			return fmt.Errorf("%s line %d: %s %q is no key of %s", t.file, t.Line(run.from), name, k, p.file)
 		}
-		linked[k] = true
+		t.parentRuns[i].parent, linked[k] = pr, true
 	}
 	for r := 0; r < p.Len(); r++ {
 		if k := p.Cell(r, p.keyIndex); !linked[k] {
@@ -448,31 +451,30 @@ func (t *Table[O]) builtLookup() *rowLookup {
 	return &t.lookup
 }
 
-// groupByParent lists each parent key's rows, and, in a table with a weight column, their cumulative weights.
+// groupByParent lists each parent row's rows, and, in a table with a weight column, their cumulative weights.
 func (t *Table[O]) groupByParent() {
-	t.lookup.rowsByParent = map[string][]int{}
+	t.lookup.rowsByParent = make([][]int, t.parent.Len())
 	for _, run := range t.parentRuns {
-		k := t.runKey(run)
-		rows, seen := t.lookup.rowsByParent[k]
-		if !seen {
+		rows := t.lookup.rowsByParent[run.parent]
+		if rows == nil {
 			rows = make([]int, 0, run.to-run.from)
 		}
 		for r := run.from; r < run.to; r++ {
 			rows = append(rows, r)
 		}
-		t.lookup.rowsByParent[k] = rows
+		t.lookup.rowsByParent[run.parent] = rows
 	}
 	if t.weights == nil {
 		return
 	}
-	t.lookup.childCum = make(map[string][]float64, len(t.lookup.rowsByParent))
-	for k, rows := range t.lookup.rowsByParent {
+	t.lookup.childCum = make([][]float64, len(t.lookup.rowsByParent))
+	for pr, rows := range t.lookup.rowsByParent {
 		cum, total := make([]float64, len(rows)), 0.0
 		for i, r := range rows {
 			total += t.weights[r]
 			cum[i] = total
 		}
-		t.lookup.childCum[k] = cum
+		t.lookup.childCum[pr] = cum
 	}
 }
 
@@ -486,12 +488,11 @@ func (t *Table[O]) Draw(s *drawstate.State) int {
 // drawUnder draws a row among those linked to parent row pr.
 func (t *Table[O]) drawUnder(s *drawstate.State, pr int) int {
 	lookup := t.builtLookup()
-	k := t.parent.Cell(pr, t.parent.keyIndex)
-	rows := lookup.rowsByParent[k]
+	rows := lookup.rowsByParent[pr]
 	if lookup.childCum == nil {
 		return rows[s.IntN(len(rows))]
 	}
-	return rows[s.Weighted(lookup.childCum[k])]
+	return rows[s.Weighted(lookup.childCum[pr])]
 }
 
 // DrawIn returns the row of t that p pins. Where p pins no row of t but pins one of an ancestor's,
@@ -511,8 +512,11 @@ func (t *Table[O]) DrawIn(s *drawstate.State, p *Pins[O]) int {
 	return r
 }
 
-// parentRow is the row of t's parent that row r links to.
-func (t *Table[O]) parentRow(r int) int { return t.parent.byKey[t.Cell(r, t.parentIndex)] }
+// parentRow is the row of t's parent that row r links to: the parent of the run holding r.
+func (t *Table[O]) parentRow(r int) int {
+	i := sort.Search(len(t.parentRuns), func(i int) bool { return t.parentRuns[i].to > r })
+	return t.parentRuns[i].parent
+}
 
 // under reports whether row r of t sits inside row pr of ancestor a.
 func (t *Table[O]) under(r int, a *Table[O], pr int) bool {

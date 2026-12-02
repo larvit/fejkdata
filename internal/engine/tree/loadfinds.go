@@ -43,8 +43,13 @@ type BindingFinds struct {
 	// addressed maps each key a read of the name lands on or passes to the spelling of the
 	// first read reaching that key. A pick keeps the draws at these keys only.
 	addressed map[PickKey]string
+	slots     *PickSlots
 	values    *ValueDraw // what a {ref where … as name} or {ref distinct N as name} draws from; nil without either clause
 }
+
+func (b *BindingFinds) Addressed() map[PickKey]string { return b.addressed }
+
+func (b *BindingFinds) Slots() *PickSlots { return b.slots }
 
 func (b *BindingFinds) Target() NameTarget { return b.target }
 
@@ -109,13 +114,20 @@ func (l *LoadFinds) SetColumns(t *Template, columns []RecordColumn, drawOrder []
 
 // SetTarget records what b resolves to, the first find of a binding.
 func (l *LoadFinds) SetTarget(b *NameBinding, target NameTarget) {
-	l.bindings[b] = &BindingFinds{target: target}
+	l.bindings[b] = &BindingFinds{target: target, slots: NewPickSlots()}
 }
 
 // SetAddressed records the keys a read of b lands on or passes, each with the spelling of the
 // first read reaching it.
 func (l *LoadFinds) SetAddressed(b *NameBinding, keys map[PickKey]string) {
 	l.bindings[b].addressed = keys
+}
+
+// EachBinding calls visit with each binding l holds and what l found for it, in no order.
+func (l *LoadFinds) EachBinding(visit func(*NameBinding, *BindingFinds)) {
+	for b, found := range l.bindings {
+		visit(b, found)
+	}
 }
 
 // SetValues records what b's where or distinct clause draws from.

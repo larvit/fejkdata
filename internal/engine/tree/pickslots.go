@@ -1,0 +1,75 @@
+package tree
+
+import "github.com/larvit/fejkdata/internal/invariant"
+
+// PickSlots numbers every key one name's pick can keep a draw under, so a render keeps the pick's
+// draws in a slice a slot indexes, and joins no key. Slot 0 is the key "", where the name's target
+// starts.
+//
+// A load fills it in two steps, and no render changes it:
+//  1. Number, as the load compiles each read through the name, whose levels are fixed keys.
+//  2. Place, as the load walks what the pick renders (load's placeFreshReads): a fresh read in a
+//     template the pick renders is keyed under that template's key, so one read has a slot per
+//     template slot it renders at.
+type PickSlots struct {
+	keys   []PickKey
+	byKey  map[PickKey]int
+	placed [][]placedRead // by the slot of the template rendering, the fresh reads the pick keeps there
+}
+
+// placedRead is a fresh read the pick keeps at one template slot: key is the read's own key, which
+// tells it from the template's other reads, and slots the slot of each of its levels there.
+type placedRead struct {
+	key   PickKey
+	slots []int
+}
+
+func NewPickSlots() *PickSlots {
+	return &PickSlots{keys: []PickKey{""}, byKey: map[PickKey]int{"": 0}, placed: [][]placedRead{nil}}
+}
+
+// Len is how many slots a pick of the name holds.
+func (p *PickSlots) Len() int { return len(p.keys) }
+
+// Key is the key slot numbers.
+func (p *PickSlots) Key(slot int) PickKey { return p.keys[slot] }
+
+// Number is the slot of each of levels, numbering a key on first sight.
+func (p *PickSlots) Number(levels []PickKey) []int {
+	slots := make([]int, len(levels))
+	for i, key := range levels {
+		slot, seen := p.byKey[key]
+		if !seen {
+			slot = len(p.keys)
+			p.keys, p.placed, p.byKey[key] = append(p.keys, key), append(p.placed, nil), slot
+		}
+		slots[i] = slot
+	}
+	return slots
+}
+
+// Place numbers the levels of a, a fresh read the pick keeps in a template rendering at slot at,
+// and returns their slots, which Placed then finds.
+func (p *PickSlots) Place(at int, a Read) []int {
+	if slots, placed := p.Placed(at, a); placed {
+		return slots
+	}
+	slots := p.Number(ReadAt(p.keys[at], a).Levels())
+	p.placed[at] = append(p.placed[at], placedRead{key: a.Key(), slots: slots})
+	return slots
+}
+
+// Placed is the slot of each level of a, a fresh read in a template rendering at slot at, and
+// whether the pick keeps a there: it keeps the reads its load placed.
+func (p *PickSlots) Placed(at int, a Read) (slots []int, kept bool) {
+	key := a.Key()
+	for _, r := range p.placed[at] {
+		if r.key == key {
+			if len(r.slots) != len(a.levels) {
+				panic(invariant.Broken("read %q has %d levels where a read placed under its key %q has %d", a.spelling, len(a.levels), key, len(r.slots)))
+			}
+			return r.slots, true
+		}
+	}
+	return nil, false
+}

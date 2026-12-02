@@ -20,8 +20,8 @@ func TestAReadLandsInAPickWhereAReadOfItsNameAddressesItsFirstLevel(t *testing.T
 		"a field no read addresses":       {"", freshRead("last"), ""},
 		"a field addressed elsewhere":     {"x", freshRead("w"), ""},
 		"a reference a read's key spells": {"k", freshRead(".x"), ""},
-		"a read through a name":           {"", tree.NewRead("", "n", nil, tree.NamedLevels([]string{"first"}), nil, nil).ThroughName(nil, 0), ""},
-		"a read through a name at a key":  {"", tree.NewRead("", "first", nil, tree.FreshLevels("first", nil), nil, nil).ThroughName(nil, 0), ""},
+		"a read through a name":           {"", tree.NewRead("", "n", nil, tree.NamedLevels([]string{"first"}), nil, nil).ThroughName(nil, 0, nil), ""},
+		"a read through a name at a key":  {"", tree.NewRead("", "first", nil, tree.FreshLevels("first", nil), nil, nil).ThroughName(nil, 0, nil), ""},
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, by, lands := tree.LandsInPick(addressed, c.at, c.a)

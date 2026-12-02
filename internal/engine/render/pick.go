@@ -8,37 +8,39 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// readUnder reads a, a read of t, once per pick where env.pick keeps it (tree.LandsInPick), and
-// is false where no pick keeps it.
+// readUnder reads a, a read of t, once per pick where env.pick keeps it, and is false where no
+// pick keeps it. The load placed the reads a pick keeps (tree.PickSlots.Place).
 func readUnder(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read) (readValue, bool) {
 	if env.pick == nil {
 		return readValue{}, false
 	}
-	placed, _, kept := tree.LandsInPick(env.pick.named.Addressed(), env.pickAt, a)
+	p := env.pick
+	slots, kept := p.named.Slots().Placed(env.pickAt, a)
 	if !kept {
 		return readValue{}, false
 	}
-	p, key := env.pick, placed.Key()
-	if d := p.memo.levels[key]; d.read {
+	if d := p.level(slots[len(slots)-1]); d.read {
 		return d.value, true
 	}
-	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), placed.Levels())
-	return p.renderAt(s, leaf, pins, key, env), true
+	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), slots)
+	return p.renderAt(s, leaf, pins, slots[len(slots)-1], env), true
 }
 
-// namedPick is one draw of a name: the variant drawn at each level a read of it addresses, the
-// value each read there produced, by its tree.PickKey, and the table rows they pinned.
+// namedPick is one draw of a name: what it drew at each level a read of it passes, and the table
+// rows those draws pinned.
 //
 // Its life runs in this order:
 //  1. It is created with its frame, by openFrames.with, and holds no draw yet.
 //  2. It draws on the first read of the name.
-//  3. Each read keeps its value by key, so a later read of that key prints the same value.
+//  3. Each read keeps its value at its level, so a later read of that level prints the same value.
 //  4. It ends with its frame, when the render that opened the frame returns. A frame in
 //     another pick's entered ends with that pick.
 type namedPick struct {
 	named *tree.NameBinding
-	memo  drawMemo
-	pins  tree.PinSet
+	// levels is what the pick drew at each level, by the slot the load numbered the level's key
+	// (tree.PickSlots); nil before the first read.
+	levels []levelDraw
+	pins   tree.PinSet
 	// entered is the frames of the other category this pick renders, by the innermost scope a
 	// read lands inside (framesFrom).
 	entered map[*tree.NameScope]openFrames
@@ -46,38 +48,40 @@ type namedPick struct {
 	drawn []string
 }
 
-// drawMemo is what a named pick has drawn at each level, by the level's tree.PickKey.
-type drawMemo struct {
-	levels map[tree.PickKey]levelDraw
-}
-
 // levelDraw is what a named pick keeps of one level.
 type levelDraw struct {
 	// variant is the variant the level's choice was drawn as, so every path under it reads one
 	// variant; nil before that draw.
 	variant tree.Node
-	// value is what the read with this key produced, once the flag read is set, so the same
-	// read written twice reads one value.
+	// value is what the read landing on this level produced, once the flag read is set, so the
+	// same read written twice reads one value.
 	value readValue
 	read  bool
 	// steppedDown is the rows drawn by the step down at this level after a "..", nil before it.
 	steppedDown *tree.PinSet
 }
 
-func (m *drawMemo) keep(level tree.PickKey, d levelDraw) {
-	if m.levels == nil {
-		m.levels = map[tree.PickKey]levelDraw{}
+// level is what p keeps of the level numbered slot.
+func (p *namedPick) level(slot int) *levelDraw {
+	if p.levels == nil {
+		p.levels = make([]levelDraw, p.named.Slots().Len())
 	}
-	m.levels[level] = d
+	return &p.levels[slot]
 }
 
-// stepDownPins is the pins a path steps down into after stepping up to t, drawn once per level
-// and kept in m, so every path of the pick stepping down at that level reads one draw.
-func (m *drawMemo) stepDownPins(pins *tree.PinSet, t *tree.RowsTable, level tree.PickKey) *tree.PinSet {
-	d := m.levels[level]
+// variantOf is the variant of c that the pick reads at this level, drawn now where none was.
+func (d *levelDraw) variantOf(s *drawstate.State, c *tree.Choice) tree.Node {
+	if d.variant == nil {
+		d.variant = drawThroughChoices(s, c)
+	}
+	return d.variant
+}
+
+// stepDownPins is the pins a path steps down into at this level after stepping up to t, drawn
+// once, so every path of the pick stepping down here reads one draw.
+func (d *levelDraw) stepDownPins(pins *tree.PinSet, t *tree.RowsTable) *tree.PinSet {
 	if d.steppedDown == nil {
 		d.steppedDown = pins.Above(t)
-		m.keep(level, d)
 	}
 	return d.steppedDown
 }
@@ -129,7 +133,7 @@ func readName(s *drawstate.State, env renderEnv, a tree.Read) readValue {
 		panic(invariant.Broken("name %q is read where no frame of its scope renders", a.Named().Name()))
 	}
 	p := &f.picks[a.Named().Index()]
-	if d := p.memo.levels[a.Key()]; d.read {
+	if d := p.level(a.Slots()[len(a.Slots())-1]); d.read {
 		return d.value
 	}
 	if v := a.Named().Values(); v != nil {
@@ -155,40 +159,29 @@ func (p *namedPick) readValues(s *drawstate.State, env renderEnv, v *tree.ValueD
 // {a.street} and {a.postal-code} in sv_SE.address read one pick of the name l that
 // geo.SE.address binds.
 func (p *namedPick) readPath(s *drawstate.State, env renderEnv, a tree.Read) readValue {
-	leaf, pins := p.draw(s, a.Named().Target().Start(), a.Steps(), a.Levels())
+	leaf, pins := p.draw(s, a.Named().Target().Start(), a.Steps(), a.Slots())
 	if !a.Named().BindsField() {
 		env.frames = p.framesFrom(scopeAround(leaf))
 	}
-	return p.renderAt(s, leaf, pins, a.Key(), env)
+	return p.renderAt(s, leaf, pins, a.Slots()[len(a.Slots())-1], env)
 }
 
-// draw draws the path from start under p, keeping the variant drawn at each of levels, whose last
-// is the leaf's key, and returns the leaf and the pins its row is in.
-func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, levels []tree.PickKey) (tree.Node, *tree.PinSet) {
-	leaf, pins := drawAcrossTables(s, start, steps, &p.pins, &keptDraws{memo: &p.memo, levels: levels})
+// draw draws the path from start under p, keeping the variant drawn at each level, whose slots
+// are levels and whose last is the leaf's, and returns the leaf and the pins its row is in.
+func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, levels []int) (tree.Node, *tree.PinSet) {
+	leaf, pins := drawAcrossTables(s, start, steps, &p.pins, &keptDraws{pick: p, levels: levels})
 	if c, isChoice := leaf.(*tree.Choice); isChoice {
-		leaf = p.memo.variantOf(s, c, levels[len(levels)-1])
+		leaf = p.level(levels[len(levels)-1]).variantOf(s, c)
 	}
 	return leaf, pins
 }
 
-// renderAt renders leaf, drawn at key into pins, as part of p, and keeps what it rendered.
-func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.PinSet, key tree.PickKey, env renderEnv) readValue {
+// renderAt renders leaf, drawn at the level numbered slot into pins, as part of p, and keeps what
+// it rendered.
+func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.PinSet, slot int, env renderEnv) readValue {
 	env = env.at(leaf, pins)
-	env.pick, env.pickAt = p, key
-	r := renderLeaf(s, leaf, env)
-	d := p.memo.levels[key]
-	d.value, d.read = r, true
-	p.memo.keep(key, d)
-	return r
-}
-
-// variantOf is the variant of c drawn at level, drawn now where none was.
-func (m *drawMemo) variantOf(s *drawstate.State, c *tree.Choice, level tree.PickKey) tree.Node {
-	d := m.levels[level]
-	if d.variant == nil {
-		d.variant = drawThroughChoices(s, c)
-		m.keep(level, d)
-	}
-	return d.variant
+	env.pick, env.pickAt = p, slot
+	d := p.level(slot)
+	d.value, d.read = renderLeaf(s, leaf, env), true
+	return d.value
 }

@@ -18,6 +18,7 @@ type Read struct {
 	kind     ReadKind
 	named    *NameBinding // NamedRead: the binding of the name it reads through
 	member   int          // NamedRead of a distinct draw: the member it reads, counted from 1; 0 reads them joined
+	slots    []int        // NamedRead: the slot of each level in the name's PickSlots
 }
 
 func (a Read) Head() string { return a.head }
@@ -31,6 +32,9 @@ func (a Read) Levels() []PickKey { return a.levels }
 func (a Read) Member() int { return a.member }
 
 func (a Read) Named() *NameBinding { return a.named }
+
+// Slots is the slot of each of a's levels in the pick of the name a reads through.
+func (a Read) Slots() []int { return a.slots }
 
 func (a Read) Spelling() string { return a.spelling }
 
@@ -50,9 +54,10 @@ func NewRead(spelling, head string, tail []string, levels []PickKey, steps []Pat
 	return Read{spelling: spelling, head: head, tail: tail, levels: levels, steps: steps, leaves: leaves}
 }
 
-// ThroughName is a read through b's pick, of b's member where b draws distinct members.
-func (a Read) ThroughName(b *NameBinding, member int) Read {
-	a.kind, a.named, a.member = NamedRead, b, member
+// ThroughName is a read through b's pick, of b's member where b draws distinct members. slots is
+// the slot of each of a's levels, as b's PickSlots number them.
+func (a Read) ThroughName(b *NameBinding, member int, slots []int) Read {
+	a.kind, a.named, a.member, a.slots = NamedRead, b, member, slots
 	return a
 }
 
