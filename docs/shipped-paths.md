@@ -1584,7 +1584,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>is_IS</code>, 28 paths</summary>
+<summary><code>is_IS</code>, 30 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1592,6 +1592,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `is_IS.first-name.count` | real | `325` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
 | `is_IS.first-name.name` | real | `Þorvaldur` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
 | `is_IS.first-name.sex` | real | `m` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.kennitala` | valid | `0312501459` | the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with |
+| `is_IS.kennitala.birth` | valid | `19501203` | the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with |
 | `is_IS.last-name` | real | `Þorvaldsdóttir` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
 | `is_IS.last-name.count` | real | `12217` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
 | `is_IS.last-name.name` | real | `Þorvaldsdóttir` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |

@@ -10,12 +10,13 @@ import (
 )
 
 // dateProof proves that text is a date an id call can use, in one of two ways. An operand is one
-// day of 1800 to 2099 written in layout and nothing else. Completed text, which the call's template
+// day of the years first to 2099 written in layout and nothing else. Completed text, which the call's template
 // printed before it, has digits ending in a day of any year written in layout.
 type dateProof struct {
 	seen      map[any]bool // the nodes and name bindings being proven, so a cycle ends
 	proven    map[tree.Node]bool
 	layout    string
+	first     int // the first year an operand may be of
 	completed bool
 }
 
@@ -28,9 +29,10 @@ func checkIDDates(o tree.Op) error {
 	}
 	p := dateProof{seen: map[any]bool{}, proven: map[tree.Node]bool{}, layout: builtinfunc.IDDateLayout}
 	for i, need := range builtinfunc.Needs(o.Token().Fn) {
-		if need != builtinfunc.NeedsDate {
+		if !need.IsDate() {
 			continue
 		}
+		p.first = need.FirstYear()
 		d := o.Operands()[i]
 		if why := p.read(d); why != "" {
 			return fmt.Errorf("%s is not proven a date written %s: %s; write one such as 19680528, or read a field whose format is {born(min,max,'%[2]s')} or {date(from,to,'%[2]s')}", d.Spelling(), builtinfunc.IDDateLayout, why)
@@ -173,8 +175,8 @@ func (p dateProof) dateCall(tok grammar.Token) string {
 		return fmt.Sprintf("it renders {%s}", tok.Body)
 	case layout != p.layout:
 		return fmt.Sprintf("it prints in '%s'", layout)
-	case !p.completed && !builtinfunc.DrawsOnlyIDDates(tok.Fn, tok.Args):
-		return fmt.Sprintf("{%s} may draw a day outside 1800 to 2099", tok.Body)
+	case !p.completed && !builtinfunc.DrawsOnlyIDDates(tok.Fn, tok.Args, p.first):
+		return fmt.Sprintf("{%s} may draw a day outside %d to 2099", tok.Body, p.first)
 	}
 	return ""
 }
@@ -202,8 +204,8 @@ func (p dateProof) fixed(text string) string {
 		}
 		return ""
 	}
-	if _, ok := builtinfunc.IDDate(text); !ok {
-		return fmt.Sprintf("%q is no day of 1800 to 2099 written %s", text, p.layout)
+	if d, ok := builtinfunc.IDDate(text); !ok || d.Year() < p.first {
+		return fmt.Sprintf("%q is no day of %d to 2099 written %s", text, p.first, p.layout)
 	}
 	return ""
 }
