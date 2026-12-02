@@ -430,6 +430,15 @@ geo.US.municipality	real	Census Bureau Gazetteer and population estimates
 geo.US.postal-code	real	Census Bureau ZCTA relationships and TIGER/Line
 geo.US.region	real	Census Bureau Gazetteer and population estimates
 geo.US.street	real	Census Bureau ZCTA relationships and TIGER/Line
+kl_GL.first-name	real	Statistics Greenland's table NAET5
+kl_GL.last-name	real	Statistics Greenland's table NAET1
+kl_GL.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+kl_GL.person.first	real	Statistics Greenland's table NAET5
+kl_GL.person.last	real	Statistics Greenland's table NAET1
+kl_GL.person.prefix	real	hand-written
+kl_GL.person.sex	real	Statistics Greenland's table BEESTA
+kl_GL.sex	real	Statistics Greenland's table BEESTA
+kl_GL.title	real	hand-written
 lt_LT.address	real, invented	real locality, postal code and street from the Address Register; the house number is invented
 lt_LT.address.locality	real	the Centre of Registers' Address Register
 lt_LT.address.municipality	real	the Centre of Registers' Address Register

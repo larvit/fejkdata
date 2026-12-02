@@ -1,4 +1,4 @@
-"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv and en_US/sex.tsv: the people of each sex.
+"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv, en_US/sex.tsv and kl_GL/sex.tsv: the people of each sex.
 
     data-import/sex-population.py [--cache DIR] [--out-dir DIR]
 
@@ -19,8 +19,10 @@
   "Source: Eurostat"); Eurostat marks the figure provisional
 - en_US: the Census Bureau's national population estimates by age and sex, the resident population on
   1 July 2024 (vintage 2024, public domain)
+- kl_GL: Statistics Greenland's table BEESTA, the population on 1 January 2026, all ages summed ("Data and content
+  may be used with attribution", bank.stat.gl); a cell it leaves out is no one
 
-The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`.
+The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`.
 """
 import argparse
 import csv
@@ -38,11 +40,12 @@ SSB = "https://data.ssb.no/api/v0/en/table/07459"
 DST = "https://api.statbank.dk/v1/data"
 EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?format=JSON&lang=EN&geo={geo}&age=TOTAL&sex=M&sex=F&time=2025"
 STATFIN = "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/vaerak/11rb.px"
+GREENLAND = "https://bank.stat.gl/api/v1/en/Greenland/BE/BE01/BE0120/BEXSTA.px"
 CENSUS = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-agesex-res.csv"
 ROOT = Path(__file__).resolve().parent.parent / "data"
 CACHE = Path(__file__).resolve().parent / "cache"
 JSON = {"Content-Type": "application/json"}
-NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male")}
+NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male"), "kl_GL": ("arnaq", "angut")}
 
 
 def post(url: str, cache: str, name: str, query: object) -> Any:
@@ -129,6 +132,20 @@ def finland(cache: str) -> tuple[int, int]:
 	return women, men
 
 
+def greenland(cache: str) -> tuple[int, int]:
+	"""(women, men) on 1 January 2026."""
+	selections = [("place of birth", ["T"]), ("gender", ["M", "K"]), ("age", ["*"]), ("residence type", ["T"]), ("time", ["2026"])]
+	query = {"query": [{"code": c, "selection": {"filter": "all" if v == ["*"] else "item", "values": v}} for c, v in selections], "response": {"format": "json-stat2"}}
+	cube = post(GREENLAND, cache, "stat-gl-BEXSTA-2026.json", query)
+	sexes, ages = cube["dimension"]["gender"]["category"], cube["size"][2]
+	if cube["id"] != ["place of birth", "gender", "age", "residence type", "time"] or cube["size"] != [1, 2, ages, 1, 1] or sexes["label"] != {"M": "Men", "K": "Women"}:
+		sys.exit(f"table BEESTA answers {cube['id']} of sizes {cube['size']} with sexes {sexes['label']}, not the Men and Women of 2026")
+	if any(cube["status"].get(str(i)) != "-" for i, n in enumerate(cube["value"]) if n is None):
+		sys.exit("table BEESTA leaves out a cell it does not mark as no one")
+	by = {code: sum(n or 0 for n in cube["value"][i * ages:(i + 1) * ages]) for code, i in sexes["index"].items()}
+	return by["K"], by["M"]
+
+
 def america(cache: str) -> tuple[int, int]:
 	"""(women, men) on 1 July 2024."""
 	text = source.fetch(CENSUS, cache, "census-nc-est2024-agesex-res.csv").decode("utf-8")
@@ -143,7 +160,7 @@ def main() -> None:
 	p.add_argument("--cache", default=str(CACHE))
 	p.add_argument("--out-dir", default=str(ROOT))
 	a = p.parse_args()
-	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america)):
+	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america), ("kl_GL", greenland)):
 		(women, men), (woman, man) = read(a.cache), NAMES[locale]
 		tsv.write(Path(a.out_dir) / locale / "sex.tsv", ["code", "name", "count"], [{"code": "f", "name": woman, "count": women}, {"code": "m", "name": man, "count": men}])
 
