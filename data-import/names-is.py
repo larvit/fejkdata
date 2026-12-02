@@ -2,17 +2,18 @@
 
     data-import/names-is.py [--cache DIR] [--out DIR] [--men URL_OR_FILE] [--women URL_OR_FILE]
 
-- The tables MAN11101 and MAN11111 of Statistics Iceland (CC BY 4.0, "Statistics Iceland") count the people living in
-  Iceland on 1 January 2023 by each first name, for the commonest 100 men's names and 101 women's. A name spelt in
+- The tables MAN11101 and MAN11111 of Statistics Iceland (CC BY 4.0, credit "Source: Statistics Iceland") count the people living in
+  Iceland on 1 January 2023 by each first name, for the commonest 101 men's names and 101 women's. A name spelt in
   several ways is counted as one, under the spelling of its first; the script keeps that spelling and the whole count.
-- Every other first name is a language model's recall of a name common in Iceland: the tables publish nothing below
-  their commonest. A list holds the commoner names from the most to the least common, then a line `=`, then the rarer
-  ones. A commoner name, ranked on from the first rank after the published ones, has the smallest published count times
+- Every other first name is a language model's recall of a name common in Iceland: the tables give no count below
+  their commonest. Each recalled list holds the commoner names from the most to the least common, then a line `=`, then
+  the rarer ones. A commoner name, ranked on from the first rank after the published ones, has the smallest published count times
   the number of published names over its rank, and the rarer ones share the count of the last rank. These counts are
   estimates, not published figures. A name given to both sexes, such as `Blær`, is in both lists.
-- Icelanders bear their father's name, not a family's, so no open file counts last names. A last name is a recalled
-  father's name with `son` under `m` and its daughters' form under `f`, and the two share one count: 100000 over the
-  square root of the rank of the father's name, and the rarer ones share the count of the last rank. These counts are
+- Most Icelanders bear a last name made of their father's first name, not a family's, so no open file counts last
+  names. A last name is a recalled father's first name with `son` under `m`, and the same with `dóttir` under `f`, and
+  the two share one count: 100000 over the square root of the rank of the last name, and the rarer ones share the count
+  of the last rank. These counts are
   estimates too.
 """
 import argparse
@@ -63,7 +64,7 @@ Kristveig Líf Lind Nína Rán Sigrid Silja Sóllilja Steina Sunneva
 Svala Tara Hlíf Vala Vera Þórhildur Þórey Þrúður Yrsa Ösp
 """
 
-# Father's names that end in `son` in the genitive's own form, from the commonest to the rarest; the rarer follow the line `=`.
+# Last names made of a father's first name and `son`, from the commonest to the rarest; the rarer follow the line `=`.
 LAST_RECALLED = """
 Jónsson Sigurðsson Guðmundsson Gunnarsson Ólafsson Einarsson Magnússon Stefánsson Kristjánsson Björnsson
 Jóhannsson Árnason Þorsteinsson Bjarnason Eiríksson Pétursson Helgason Haraldsson Jónasson Ragnarsson
@@ -73,7 +74,7 @@ Kjartansson Hermannsson Axelsson Birgisson Hilmarsson Garðarsson Hauksson Sverr
 Finnsson Geirsson Gestsson Grétarsson Guðlaugsson Gunnlaugsson Harðarson Ingólfsson Ingvarsson Tryggvason
 Pálsson Reynisson Sigfússon Skúlason Snorrason Steinsson Þorvaldsson Viðarsson Þorgeirsson Jakobsson
 =
-Aðalsteinsson Agnarsson Alfreðsson Andrason Arason Arnarsson Atlason Böðvarsson Brynjarsson Danielsson
+Aðalsteinsson Agnarsson Alfreðsson Andrason Arason Arnarsson Atlason Böðvarsson Brynjarsson Daníelsson
 Eiðsson Elíasson Elvarsson Emilsson Erlingsson Guðbjörnsson Gústafsson Hannesson Heiðarsson Hjaltason
 Hjörleifsson Hrafnsson Hreinsson Ívarsson Júlíusson Kárason Lárusson Leifsson Matthíasson Njálsson
 Óskarsson Sigurbjörnsson Valsson Vignisson Víðisson Ægisson Ólason Þráinsson Sæmundsson Rögnvaldsson
@@ -110,20 +111,17 @@ def ranked(top: Sequence[tuple[str, int]], recalled: str, what: str) -> list[tup
 	return rows + [(name, last) for name in rarer]
 
 
-DAUGHTERS = {"Sigurðsson": "Sigurðardóttir", "Magnússon": "Magnúsdóttir", "Sigfússon": "Sigfúsdóttir"}
-
-
 def daughter(son: str) -> str:
-	"""The daughters' form of a father's name ending in `son`: `dóttir` for its `son`, save the three names of DAUGHTERS, which drop a letter or spell the father's genitive in full."""
-	if son in DAUGHTERS:
-		return DAUGHTERS[son]
+	"""The women's last name that goes with a man's ending in `son`: `dóttir` for its `son`, save `Sigurðsson`, whose women's form spells the genitive of `Sigurður` in full."""
+	if son == "Sigurðsson":
+		return "Sigurðardóttir"
 	if not son.endswith("son"):
 		sys.exit(f"the last name {son} does not end in son")
 	return son[:-3] + "dóttir"
 
 
 def lasts() -> list[dict[str, object]]:
-	"""The rows (name, sex, count) of the last names: each recalled father's name under m, and its daughters' form under f with the same count."""
+	"""The rows (name, sex, count) of the last names: each recalled last name ending in `son` under m, and the same with `dóttir` under f with the same count."""
 	rows = recalled_names.weighted("last names", LAST_RECALLED, TOP)
 	return [{"name": name, "sex": sex, "count": n} for son, n in rows for sex, name in (("m", son), ("f", daughter(son)))]
 
