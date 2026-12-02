@@ -413,7 +413,7 @@ Question: Will you apply to Lantmäteriet for the address data that pairs a Swed
 
 No open source pairs them. Lantmäteriet's address data does, but it needs an application that only the owner can make. Today `data-import/geo-se.py` places each road segment at the nearest postal code centroid. So `geo.SE.address` draws a street and a postal code apart inside one postort, and can print a code its street never runs under.
 
-Once the data is at hand, the change is the one item 63 made for Norway. Count each street by (postort, street, postnummer). Write the streets with `geo.paired_streets` and the `PAIRED_STREET` columns, and the record with `address_json(..., paired=True)`. Add `SE` to `pairedCountries` in `data/geo_paired_test.go`.
+Once the data is at hand, the change is the one item 63 made for Norway. Count each street by (postort, street, postnummer). Write the streets with `geo.paired_streets` and `geo.COLUMNS["street"]`, and the record with `address_json`. Add `SE` to `pairedCountries` in `data/geo_paired_test.go`.
 
 Readers found `streets` in `data-import/geo-se.py` hard to read: it is the likely home of a wrong postal code, and its reason sits in the decision log. Make it easier to read while changing it.
 
