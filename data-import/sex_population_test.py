@@ -85,5 +85,13 @@ class Belgium(unittest.TestCase):
 		self.assertIn("geo=BE&", fetch.call_args.args[0])
 
 
+class Bulgaria(unittest.TestCase):
+	def test_it_reads_the_eurostat_table_of_bulgaria(self) -> None:
+		with mock.patch.object(sex_population, "eurostat", return_value=(3342220, 3095140)) as eurostat:
+			result: tuple[int, int] = sex_population.bulgaria("cache")
+		self.assertEqual(result, (3342220, 3095140))
+		eurostat.assert_called_once_with("cache", "BG")
+
+
 if __name__ == "__main__":
 	unittest.main()
