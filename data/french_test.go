@@ -61,6 +61,17 @@ func TestFrenchFirstNameUnderItsSexReadsItsCount(t *testing.T) {
 	}
 }
 
+func TestFrenchDepartmentCommuneCodeIsItsCodeAndACommuneInFiveCharacters(t *testing.T) {
+	f := shipped(t)
+	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.department as d}{d.code} {d.commune-code}") }, func(got string) {
+		code, communeCode, _ := strings.Cut(got, " ")
+		commune := strings.TrimPrefix(communeCode, code)
+		if n, err := strconv.Atoi(commune); len(communeCode) != 5 || commune == communeCode || err != nil || n == 0 {
+			t.Fatalf("the department %s has the commune code %q, want its code and a commune of 001 to 999 in five characters", code, communeCode)
+		}
+	})
+}
+
 const frenchNirDraws = 20000
 
 func eachFrenchNir(t *testing.T, check func(got string)) {
