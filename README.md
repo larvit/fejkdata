@@ -949,7 +949,7 @@ The shipped data comes in modules, each a Go package in the folder under [`data/
 its namespace spells, a dot a slash: one per locale (`data/da_DK`, `data/de_DE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/is_IS`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
 `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
-`dadk`, `dede`, `enus`, `etee`, `fifi`, `frfr`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
+`dadk`, `dede`, `enus`, `etee`, `fifi`, `frfr`, `isis`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
 read from disk. The CLI carries every module, and a library loads those it passes to `WithDataFS`
 ([Library](#library)). A directory is a namespace: each JSON file is a category named
 after the file, each subdirectory a dot-path segment, so `mydata/sv_SE/person.json` is
@@ -1043,8 +1043,8 @@ The dates of `da_DK.date`, `de_DE.date`, `en_US.date`, `et_EE.date`, `fi_FI.date
 `first-name` and `last-name` are tables weighted by bearers, and `sex` by the people of each sex, from
 SCB, Statistics Norway, DVV, Statistics Finland, INSEE, the SSA and the Census Bureau, for Germany from the city of Munich's newborn names and a
 language model's recall, for Denmark from Statistics Denmark's top 20 and a
-language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, and for Estonia's names and the last names of Latvia and Lithuania from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
-sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Estonia's, Lithuania's, Latvia's and France's on 1 January 2025 (Eurostat) and
+language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Iceland's first names from Statistics Iceland's commonest 101 of each sex and a language model's recall, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, and for Estonia's names and the last names of Iceland, Latvia and Lithuania from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
+sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Estonia's, Iceland's, Lithuania's, Latvia's and France's on 1 January 2025 (Eurostat) and
 the United States' on 1 July 2024. `first-name` links to `sex`, so `sv_SE.sex[f].first-name`
 draws a woman's name, and a name both sexes carry is a row under each, so
 `en_US.sex[m].first-name[Taylor]` names the one a `first-name[Taylor]` alone cannot.
