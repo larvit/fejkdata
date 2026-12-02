@@ -3751,3 +3751,20 @@ Read most (opens and searches):
 - `internal/engine/fence/names/routewalk.go` 1
 - `internal/engine/render/env.go` 1
 - `internal/rows/pins.go` 1
+
+## Reading cost, chunk 49a1270d4603, finished 2026-12-02T08:32:06Z
+
+201899 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/builtinfunc/builtins.go` 6
+- `internal/engine/fence/iddate.go` 4
+- `data/fr_FR/department.tsv` 3
+- `idoperand_test.go` 3
+- `nir_test.go` 3
+- `data/fr_FR/nonzero-number.json` 2
+- `data/french_test.go` 2
+- `internal/engine/fence/idoperand.go` 2
+- `internal/engine/fence/valueproof.go` 2
+- `README.md` 1
