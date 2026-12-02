@@ -3921,3 +3921,20 @@ Read most (opens and searches):
 - `docs/locales/lv_LV.md` 2
 - `internal/builtinfunc/builtins.go` 2
 - `AGENTS.md` 1
+
+## Reading cost, chunk f64562f4b687, finished 2026-12-02T21:41:57Z
+
+149191 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data/locales_test.go` 4
+- `data-import/names-bg.py` 3
+- `data-import/names-dk.py` 3
+- `README.md` 2
+- `data-import/sex-population.py` 2
+- `docs/locales/bg_BG.md` 2
+- `AGENTS.md` 1
+- `DATA-LICENSES.md` 1
+- `data-import/recalled_names.py` 1
+- `data-import/sex_population_test.py` 1
