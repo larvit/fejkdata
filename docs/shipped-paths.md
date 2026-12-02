@@ -1583,14 +1583,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>kl_GL</code>, 23 paths</summary>
+<summary><code>kl_GL</code>, 31 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
+| `kl_GL.cpr` | valid | `070269-3691` | the CPR office's modulus 11 check; no test series is published |
+| `kl_GL.cpr.birth` | valid | `031250` | the CPR office's modulus 11 check; no test series is published |
 | `kl_GL.first-name` | real | `Tukummeq` | Statistics Greenland's table NAXT5 |
 | `kl_GL.first-name.count` | real | `52` | Statistics Greenland's table NAXT5 |
 | `kl_GL.first-name.name` | real | `Tukummeq` | Statistics Greenland's table NAXT5 |
 | `kl_GL.first-name.sex` | real | `f` | Statistics Greenland's table NAXT5 |
+| `kl_GL.individ` | valid | `0` | the CPR office's modulus 11 check; no test series is published |
+| `kl_GL.individ.digit` | valid | `0` | the CPR office's modulus 11 check; no test series is published |
+| `kl_GL.individ.sex` | valid | `f` | the CPR office's modulus 11 check; no test series is published |
 | `kl_GL.last-name` | real | `Tittussen` | Statistics Greenland's table NAXT1 |
 | `kl_GL.last-name.count` | real | `102` | Statistics Greenland's table NAXT1 |
 | `kl_GL.last-name.name` | real | `Tittussen` | Statistics Greenland's table NAXT1 |
@@ -1606,6 +1611,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `kl_GL.sex.first-name.count` | real | `215` | Statistics Greenland's table NAXT5 |
 | `kl_GL.sex.first-name.name` | real | `Nuka` | Statistics Greenland's table NAXT5 |
 | `kl_GL.sex.first-name.sex` | real | `m` | Statistics Greenland's table NAXT5 |
+| `kl_GL.sex.individ` | valid | `1` | the CPR office's modulus 11 check; no test series is published |
+| `kl_GL.sex.individ.digit` | valid | `1` | the CPR office's modulus 11 check; no test series is published |
+| `kl_GL.sex.individ.sex` | valid | `m` | the CPR office's modulus 11 check; no test series is published |
 | `kl_GL.sex.name` | real | `angut` | Statistics Greenland's table BEXSTA |
 | `kl_GL.title` | real | `prof.` | hand-written |
 | `kl_GL.title.name` | real | `prof.` | hand-written |
