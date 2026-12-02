@@ -186,8 +186,9 @@ def street_name(name: str) -> bool:
 
 
 def county_ranges(ranges: Iterable[Mapping[str, str]], names: Iterable[Mapping[str, str]], locality_of_zcta: Mapping[str, str]) -> tuple[collections.Counter[str], collections.Counter[tuple[str, str, str]]]:
-	"""A county's address ranges per ZCTA, and per (place, street name, ZCTA). ranges holds TIGER's rows of an address
-	range, each with the TLID of its edge and its ZIP, and names the rows that name an edge."""
+	"""A county's address ranges per ZCTA, and per (place, street name, ZCTA) the edges of that name with an address
+	range under that ZCTA. ranges holds TIGER's rows of an address range, each with the TLID of its edge and its ZIP.
+	names holds the rows that name an edge."""
 	addresses: collections.Counter[str] = collections.Counter()
 	count: collections.Counter[tuple[str, str, str]] = collections.Counter()
 	zips = collections.defaultdict(set)
