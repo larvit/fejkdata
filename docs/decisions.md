@@ -2760,3 +2760,15 @@ The tables stay siblings under the locality, so every path that loaded before st
 Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's.
 
 Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` are paired the same way, by item 796: `geo_counted.py`'s `Counts` and the tallies of `geo-dk.py` and `geo-us.py` count a street under each postal code, and `paired_streets` makes a row of each. A US row weighs the street's TIGER edges, its road segments, that have an address range under its ZCTA. Their five street tables grew by 7.3 MB together, 5.4 MB of it the US's. `geo.SE` draws the two apart until item 797 pairs it.
+
+## The Icelandic id draws Registers Iceland's synthetic kennitölur, and a date operand may start in 1900
+
+2026-12-02, Lilleman auf Larv. Applies the project principle on a national id's test series. Serves goal 3.3.
+
+Registers Iceland publishes synthetic data, "gervigögn", whose kennitölur have 14 or 15 as the seventh and eighth digits, where a real person's are 20 to 99. So `is_IS.kennitala` draws one of the two. The check digit is 11 less the first eight digits, weighted 3, 2, 7, 6, 5, 4, 3 and 2, modulo 11. Where it would be 10, `{kennitala(d)}` takes the other of 14 and 15, which moves the sum by 2 and so never gives 10 again. No checker we read refuses the series: python-stdnum's `is_.kennitala` and the island.is `kennitala` package check the date and the digit only.
+
+The last digit names the century, 9 for the 1900s and 0 for the 2000s, so the call takes the date as an operand and prints the whole number, as `{asmenskodas(x,d)}` does. No digit names the 1800s, so the load needs `d` to be a day of 1900 to 2099, and `{personaskods(d)}` and the rest keep 1800 to 2099. The age bands weigh Eurostat's population of Iceland on 1 January 2025.
+
+Rejected: drawing a kennitala that issuers give to real people. A company's kennitala, which adds 40 to the day, is not drawn either.
+
+Valid while Registers Iceland's synthetic data keeps 14 and 15 in those places.

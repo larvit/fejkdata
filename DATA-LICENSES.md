@@ -732,6 +732,19 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Source: Statistics Iceland" for the published counts; none required for the rest
 - Rebuild: `data-import/names-is.py`
 
+## `is_IS/kennitala.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Iceland in 2025: 389,401 people aged 0 to 99, 85,016 of them
+  under 18, 242,676 aged 18 to 64 and 61,709 aged 65 to 99. The seventh and eighth digits of a
+  kennitala, 14 or 15, are the ones that Registers Iceland's [synthetic
+  data](https://www.skra.is/gogn/gervigogn-thjodskrar/) has, and no data of it is copied
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat"
+- Rebuild: —
+
 ## `kl_GL/first-name.tsv`, `last-name.tsv`
 
 - Source: [Statistics Greenland](https://bank.stat.gl)'s Statbank, in 2026: table NAXT5 for the first
