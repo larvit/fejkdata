@@ -135,6 +135,8 @@ de_AT.sex.first-name.count
 de_AT.sex.first-name.name
 de_AT.sex.first-name.sex
 de_AT.sex.name	string
+de_AT.social-insurance-number	format "{socialinsurancenumber(birth)}"	columns birth
+de_AT.social-insurance-number.birth	string
 de_AT.title	format "{name}"	key name	weight share	columns name share
 de_AT.title.name	string
 de_AT.title.share	string
