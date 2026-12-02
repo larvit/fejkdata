@@ -2,12 +2,12 @@
 
     data-import/names-gl.py [--cache DIR] [--out DIR]
 
-- The first names are the Statbank's table NAET5, each with its sex, and the last names its table NAET1, in 2026.
-  Each table lists a name only where more than 24 people bear it, and the counts are the bearers
-  (Statistics Greenland, "Data and content may be used with attribution", bank.stat.gl). A name below that
-  floor is in no table, so the tables hold the commoner names alone.
+- The first names are the Statbank's table NAXT5, each with its sex, and the last names its table NAXT1, in 2026.
+  A table gives a count only where more than 24 people bear the name (of a sex, for NAXT5), and the counts are the
+  bearers (Statistics Greenland, "Data and content may be used with attribution", bank.stat.gl). A name below that
+  floor is missing from the tables, so they hold the commoner names alone.
 - The tables' placeholder `Ikke-navngivet`, Danish for a person not yet named, is dropped, and so is a label that is
-  not a name in letters, as `tsv.NAME` says.
+  not a name in letters, as `tsv.NAME` says: `Uitsatikitsek'` of NAXT1 ends in an apostrophe.
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def query(*selections: tuple[str, list[str]]) -> bytes:
 
 
 def check(cube: dict[str, Any], ids: list[str], sizes: list[int | None]) -> list[str]:
-	"""The cube's names in the order of its first dimension; exits on a cube that is not the ids, with the sizes given where not None."""
+	"""The names of the cube's first dimension in its order; exits unless the cube has these dimensions, and these sizes where a size is not None."""
 	if cube["id"] != ids or any(want is not None and got != want for got, want in zip(cube["size"], sizes)):
 		sys.exit(f"the table answers {cube['id']} of sizes {cube['size']}, not {ids} of sizes {sizes}")
 	index = cube["dimension"][ids[0]]["category"]["index"]
