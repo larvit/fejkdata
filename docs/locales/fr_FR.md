@@ -2,8 +2,9 @@
 
 `fr_FR`, French, carries `address`, `color`, `company`, `company-coined`, `company-word`, `date`, `department`, `email`, `first-name`, `last-name`, `month`, `nir`, `nonzero-number`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `price`, `sentence`, `sex`, `sex-digit`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`. `sex` is
 `femme` and `homme`, and `title` is `Dr` and `Pr`, drawn whatever the sex. `{/fr_FR.person}` renders e.g. `Danielle Faucher`.
-`department` prints the code INSEE gives a department in a NIR, such as `75`, `2A` or `974`, and `nonzero-number` a number
-from 1 up, written with leading zeros: `two` from `01` to `99` and `three` from `001` to `999`. Both exist for `nir`.
+`department` prints the code INSEE gives a department in a NIR, such as `75`, `2A` or `974`, its `commune-code` that code
+and a commune number in five characters, such as `75056` or `97411`, and `nonzero-number` a number
+from 1 up, written with leading zeros: `two` from `01` to `99` and `three` from `001` to `999`. All three exist for `nir`.
 
 `fr_FR.first-name` holds each first name that at least 5 children of a sex got in the births of 1944 to 2023 and
 `fr_FR.last-name` each last name borne by at least 200 people, from INSEE's open files. A first name weighs the children who got it as their first one in those births,
@@ -38,7 +39,8 @@ that exists. Corsica is always `2A` or `2B`, though a birth there before 1976 is
 department is `99`, and the first digits 3, 4, 7 and 8 are not drawn. A fixture of a few hundred thousand rows starts
 to repeat a number, so a `UNIQUE` column needs a category of your own.
 
-`{nir()}` completes a NIR: it reads the last 13 letters and digits emitted and prints the key. To make a number agree
+`{nir()}` completes a NIR: it reads the last 13 letters and digits emitted and prints the key. A template loads only
+where the text before it always ends in those 13. To make a number agree
 with a sex the template binds as `s`, write `fr_FR.sex-digit`'s digit under `s`, then the `body` field of `fr_FR.nir`
 (everything between the sex and the key), then `{nir()}`:
 

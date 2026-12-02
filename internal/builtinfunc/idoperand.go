@@ -23,11 +23,12 @@ const IDDateLayout = "20060102"
 const IDShortDateLayout = "020106"
 
 // Completed is the text an id call completes, which its template printed before the call: text
-// whose digits end in a day written in DateLayout, or else text holding at least Digits digits.
-// The load refuses text it cannot prove is that.
+// whose digits end in a day written in DateLayout, text holding at least Digits digits, or, for
+// NIR, text of a shape for which NIRUnproven finds no fault. The load refuses text it cannot prove is that.
 type Completed struct {
 	DateLayout string
 	Digits     int
+	NIR        bool
 }
 
 // Completes is what a call to name completes, zero for a builtin that completes nothing.

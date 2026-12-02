@@ -607,7 +607,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fr_FR</code>, 122 paths</summary>
+<summary><code>fr_FR</code>, 123 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -643,6 +643,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.department` | real | `04` | INSEE's department codes in a NIR |
 | `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR |
 | `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR |
+| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR |
 | `fr_FR.email` | invented | `zenpanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.domain` | invented | `demo.example.net` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.local` | invented | `chatcool14` | the locale's names and hand-written words, at example domains |
@@ -658,10 +659,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.month` | real | `janvier` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.code` | real | `1` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.name` | real | `janvier` | Unicode CLDR's stand-alone month names |
-| `fr_FR.nir` | valid | `149125578079891` | INSEE's key check; no test series is published |
-| `fr_FR.nir.body` | valid | `320465556805` | INSEE's key check; no test series is published |
+| `fr_FR.nir` | valid | `149125502665757` | INSEE's key check; no test series is published |
+| `fr_FR.nir.body` | valid | `320465555780` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.birth` | valid | `5012` | INSEE's key check; no test series is published |
-| `fr_FR.nir.body.place` | valid | `69669` | INSEE's key check; no test series is published |
+| `fr_FR.nir.body.place` | valid | `69266` | INSEE's key check; no test series is published |
 | `fr_FR.nonzero-number` | invented | `291` | hand-written |
 | `fr_FR.nonzero-number.three` | invented | `719` | hand-written |
 | `fr_FR.nonzero-number.two` | invented | `71` | hand-written |

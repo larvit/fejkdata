@@ -42,13 +42,13 @@ var builtins = withTransforms(map[string]builtin{
 	"isikukood":    {calls: []string{"isikukood(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("isikukood")), prep: isikukoodPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsSex, NeedsDate}},
 	"asmenskodas":  {calls: []string{"asmenskodas(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("asmenskodas")), prep: isikukoodPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsSex, NeedsDate}},
 	"personaskods": {calls: []string{"personaskods(d)"}, arity: 1, checkArgs: plain(fieldArgs("personaskods")), prep: personasKodsPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
-	"nir":          {calls: []string{"nir()"}, arity: 0, prep: derive(nirKey)},
+	"nir":          {calls: []string{"nir()"}, arity: 0, prep: derive(nirKey), completes: Completed{NIR: true}},
 	"steuerid":     {calls: []string{"steuerid()"}, arity: 0, prep: sample(steuerID)},
 	"uuid":         {calls: []string{"uuid()"}, arity: 0, prep: sample(uuidV7), avoids: fixedRuns(uuidRuns, "00000000-0000-0000-0000-000000000000")},
 	"ulid":         {calls: []string{"ulid()"}, arity: 0, prep: sample(ulid), avoids: fixedRuns(ulidRuns, strings.Repeat("0", 26))},
 	"nanoid":       {calls: []string{"nanoid(n)"}, arity: 1, checkArgs: countArg, prep: chars(nanoidAlphabet), avoids: charRuns(nanoidAlphabet, '0')},
 	"hex":          {calls: []string{"hex(n)"}, arity: 1, checkArgs: countArg, prep: chars(hexDigits), avoids: charRuns(hexDigits, '0')},
-	"digits": {calls: []string{"digits(n)"}, arity: 1, checkArgs: countArg, leastDigits: func(p parsed) int { return p.ints[0] }, prep: chars(decimalDigits), avoids: charRuns(decimalDigits, '0'), prints: datatype.String, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {
+	"digits": {calls: []string{"digits(n)"}, arity: 1, checkArgs: countArg, leastDigits: func(p parsed) int { return p.ints[0] }, shapes: func(_ []string, p parsed) []string { return []string{digitsShape(p.ints[0])} }, prep: chars(decimalDigits), avoids: charRuns(decimalDigits, '0'), prints: datatype.String, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {
 		if p.ints[0] == 0 {
 			return proven.Unproven("{" + token + "} prints nothing, which is no number")
 		}
@@ -62,7 +62,7 @@ var builtins = withTransforms(map[string]builtin{
 			return base64.StdEncoding.EncodeToString(randBytes(s, n))
 		}
 	}},
-	"int": {calls: []string{"int(min,max)"}, arity: 2, checkArgs: intRangeArgs, leastDigits: leastIntDigits, prep: func(_ []string, p parsed) Call {
+	"int": {calls: []string{"int(min,max)"}, arity: 2, checkArgs: intRangeArgs, leastDigits: leastIntDigits, shapes: intShapes, prep: func(_ []string, p parsed) Call {
 		lo, span := p.ints[0], p.ints[1]-p.ints[0]+1
 		return func(s *drawstate.State, _ string, _ []string) string { return strconv.Itoa(lo + s.IntN(span)) }
 	}, prints: datatype.Integer, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {
@@ -81,8 +81,8 @@ var builtins = withTransforms(map[string]builtin{
 		return func(s *drawstate.State, _ string, _ []string) string { return iban(s, cc) }
 	}},
 	"vin":       {calls: []string{"vin(WMI)"}, arity: 1, checkArgs: plain(vinArg), prep: vinPrep},
-	"date":      {calls: []string{"date(from,to,'layout')"}, arity: -1, checkArgs: plain(dateArgs), prep: datePrep},
-	"born":      {calls: []string{"born(min,max,'layout')"}, arity: -1, checkArgs: bornArgs, prep: bornPrep},
+	"date":      {calls: []string{"date(from,to,'layout')"}, arity: -1, checkArgs: plain(dateArgs), prep: datePrep, shapes: dateShapes},
+	"born":      {calls: []string{"born(min,max,'layout')"}, arity: -1, checkArgs: bornArgs, prep: bornPrep, shapes: dateShapes},
 	AddDaysName: {calls: []string{AddDaysName + "(d,n)", AddDaysName + "(d,n,'layout')"}, arity: -1, checkArgs: plain(addDaysArgs), operands: addDaysOperands},
 	"tick":      {calls: []string{"tick(start,step,jitter,'layout')"}, arity: -1, checkArgs: tickArgs, prep: tickPrep},
 	"time":      {calls: []string{"time('layout')"}, arity: -1, checkArgs: plain(timeArg), prep: timePrep},

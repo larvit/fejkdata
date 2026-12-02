@@ -1,102 +1,102 @@
-code	commune
-01	{.nonzero-number.three}
-02	{.nonzero-number.three}
-03	{.nonzero-number.three}
-04	{.nonzero-number.three}
-05	{.nonzero-number.three}
-06	{.nonzero-number.three}
-07	{.nonzero-number.three}
-08	{.nonzero-number.three}
-09	{.nonzero-number.three}
-10	{.nonzero-number.three}
-11	{.nonzero-number.three}
-12	{.nonzero-number.three}
-13	{.nonzero-number.three}
-14	{.nonzero-number.three}
-15	{.nonzero-number.three}
-16	{.nonzero-number.three}
-17	{.nonzero-number.three}
-18	{.nonzero-number.three}
-19	{.nonzero-number.three}
-2A	{.nonzero-number.three}
-2B	{.nonzero-number.three}
-21	{.nonzero-number.three}
-22	{.nonzero-number.three}
-23	{.nonzero-number.three}
-24	{.nonzero-number.three}
-25	{.nonzero-number.three}
-26	{.nonzero-number.three}
-27	{.nonzero-number.three}
-28	{.nonzero-number.three}
-29	{.nonzero-number.three}
-30	{.nonzero-number.three}
-31	{.nonzero-number.three}
-32	{.nonzero-number.three}
-33	{.nonzero-number.three}
-34	{.nonzero-number.three}
-35	{.nonzero-number.three}
-36	{.nonzero-number.three}
-37	{.nonzero-number.three}
-38	{.nonzero-number.three}
-39	{.nonzero-number.three}
-40	{.nonzero-number.three}
-41	{.nonzero-number.three}
-42	{.nonzero-number.three}
-43	{.nonzero-number.three}
-44	{.nonzero-number.three}
-45	{.nonzero-number.three}
-46	{.nonzero-number.three}
-47	{.nonzero-number.three}
-48	{.nonzero-number.three}
-49	{.nonzero-number.three}
-50	{.nonzero-number.three}
-51	{.nonzero-number.three}
-52	{.nonzero-number.three}
-53	{.nonzero-number.three}
-54	{.nonzero-number.three}
-55	{.nonzero-number.three}
-56	{.nonzero-number.three}
-57	{.nonzero-number.three}
-58	{.nonzero-number.three}
-59	{.nonzero-number.three}
-60	{.nonzero-number.three}
-61	{.nonzero-number.three}
-62	{.nonzero-number.three}
-63	{.nonzero-number.three}
-64	{.nonzero-number.three}
-65	{.nonzero-number.three}
-66	{.nonzero-number.three}
-67	{.nonzero-number.three}
-68	{.nonzero-number.three}
-69	{.nonzero-number.three}
-70	{.nonzero-number.three}
-71	{.nonzero-number.three}
-72	{.nonzero-number.three}
-73	{.nonzero-number.three}
-74	{.nonzero-number.three}
-75	{.nonzero-number.three}
-76	{.nonzero-number.three}
-77	{.nonzero-number.three}
-78	{.nonzero-number.three}
-79	{.nonzero-number.three}
-80	{.nonzero-number.three}
-81	{.nonzero-number.three}
-82	{.nonzero-number.three}
-83	{.nonzero-number.three}
-84	{.nonzero-number.three}
-85	{.nonzero-number.three}
-86	{.nonzero-number.three}
-87	{.nonzero-number.three}
-88	{.nonzero-number.three}
-89	{.nonzero-number.three}
-90	{.nonzero-number.three}
-91	{.nonzero-number.three}
-92	{.nonzero-number.three}
-93	{.nonzero-number.three}
-94	{.nonzero-number.three}
-95	{.nonzero-number.three}
-971	{.nonzero-number.two}
-972	{.nonzero-number.two}
-973	{.nonzero-number.two}
-974	{.nonzero-number.two}
-976	{.nonzero-number.two}
+code	commune	commune-code
+01	{.nonzero-number.three}	01{.nonzero-number.three}
+02	{.nonzero-number.three}	02{.nonzero-number.three}
+03	{.nonzero-number.three}	03{.nonzero-number.three}
+04	{.nonzero-number.three}	04{.nonzero-number.three}
+05	{.nonzero-number.three}	05{.nonzero-number.three}
+06	{.nonzero-number.three}	06{.nonzero-number.three}
+07	{.nonzero-number.three}	07{.nonzero-number.three}
+08	{.nonzero-number.three}	08{.nonzero-number.three}
+09	{.nonzero-number.three}	09{.nonzero-number.three}
+10	{.nonzero-number.three}	10{.nonzero-number.three}
+11	{.nonzero-number.three}	11{.nonzero-number.three}
+12	{.nonzero-number.three}	12{.nonzero-number.three}
+13	{.nonzero-number.three}	13{.nonzero-number.three}
+14	{.nonzero-number.three}	14{.nonzero-number.three}
+15	{.nonzero-number.three}	15{.nonzero-number.three}
+16	{.nonzero-number.three}	16{.nonzero-number.three}
+17	{.nonzero-number.three}	17{.nonzero-number.three}
+18	{.nonzero-number.three}	18{.nonzero-number.three}
+19	{.nonzero-number.three}	19{.nonzero-number.three}
+2A	{.nonzero-number.three}	2A{.nonzero-number.three}
+2B	{.nonzero-number.three}	2B{.nonzero-number.three}
+21	{.nonzero-number.three}	21{.nonzero-number.three}
+22	{.nonzero-number.three}	22{.nonzero-number.three}
+23	{.nonzero-number.three}	23{.nonzero-number.three}
+24	{.nonzero-number.three}	24{.nonzero-number.three}
+25	{.nonzero-number.three}	25{.nonzero-number.three}
+26	{.nonzero-number.three}	26{.nonzero-number.three}
+27	{.nonzero-number.three}	27{.nonzero-number.three}
+28	{.nonzero-number.three}	28{.nonzero-number.three}
+29	{.nonzero-number.three}	29{.nonzero-number.three}
+30	{.nonzero-number.three}	30{.nonzero-number.three}
+31	{.nonzero-number.three}	31{.nonzero-number.three}
+32	{.nonzero-number.three}	32{.nonzero-number.three}
+33	{.nonzero-number.three}	33{.nonzero-number.three}
+34	{.nonzero-number.three}	34{.nonzero-number.three}
+35	{.nonzero-number.three}	35{.nonzero-number.three}
+36	{.nonzero-number.three}	36{.nonzero-number.three}
+37	{.nonzero-number.three}	37{.nonzero-number.three}
+38	{.nonzero-number.three}	38{.nonzero-number.three}
+39	{.nonzero-number.three}	39{.nonzero-number.three}
+40	{.nonzero-number.three}	40{.nonzero-number.three}
+41	{.nonzero-number.three}	41{.nonzero-number.three}
+42	{.nonzero-number.three}	42{.nonzero-number.three}
+43	{.nonzero-number.three}	43{.nonzero-number.three}
+44	{.nonzero-number.three}	44{.nonzero-number.three}
+45	{.nonzero-number.three}	45{.nonzero-number.three}
+46	{.nonzero-number.three}	46{.nonzero-number.three}
+47	{.nonzero-number.three}	47{.nonzero-number.three}
+48	{.nonzero-number.three}	48{.nonzero-number.three}
+49	{.nonzero-number.three}	49{.nonzero-number.three}
+50	{.nonzero-number.three}	50{.nonzero-number.three}
+51	{.nonzero-number.three}	51{.nonzero-number.three}
+52	{.nonzero-number.three}	52{.nonzero-number.three}
+53	{.nonzero-number.three}	53{.nonzero-number.three}
+54	{.nonzero-number.three}	54{.nonzero-number.three}
+55	{.nonzero-number.three}	55{.nonzero-number.three}
+56	{.nonzero-number.three}	56{.nonzero-number.three}
+57	{.nonzero-number.three}	57{.nonzero-number.three}
+58	{.nonzero-number.three}	58{.nonzero-number.three}
+59	{.nonzero-number.three}	59{.nonzero-number.three}
+60	{.nonzero-number.three}	60{.nonzero-number.three}
+61	{.nonzero-number.three}	61{.nonzero-number.three}
+62	{.nonzero-number.three}	62{.nonzero-number.three}
+63	{.nonzero-number.three}	63{.nonzero-number.three}
+64	{.nonzero-number.three}	64{.nonzero-number.three}
+65	{.nonzero-number.three}	65{.nonzero-number.three}
+66	{.nonzero-number.three}	66{.nonzero-number.three}
+67	{.nonzero-number.three}	67{.nonzero-number.three}
+68	{.nonzero-number.three}	68{.nonzero-number.three}
+69	{.nonzero-number.three}	69{.nonzero-number.three}
+70	{.nonzero-number.three}	70{.nonzero-number.three}
+71	{.nonzero-number.three}	71{.nonzero-number.three}
+72	{.nonzero-number.three}	72{.nonzero-number.three}
+73	{.nonzero-number.three}	73{.nonzero-number.three}
+74	{.nonzero-number.three}	74{.nonzero-number.three}
+75	{.nonzero-number.three}	75{.nonzero-number.three}
+76	{.nonzero-number.three}	76{.nonzero-number.three}
+77	{.nonzero-number.three}	77{.nonzero-number.three}
+78	{.nonzero-number.three}	78{.nonzero-number.three}
+79	{.nonzero-number.three}	79{.nonzero-number.three}
+80	{.nonzero-number.three}	80{.nonzero-number.three}
+81	{.nonzero-number.three}	81{.nonzero-number.three}
+82	{.nonzero-number.three}	82{.nonzero-number.three}
+83	{.nonzero-number.three}	83{.nonzero-number.three}
+84	{.nonzero-number.three}	84{.nonzero-number.three}
+85	{.nonzero-number.three}	85{.nonzero-number.three}
+86	{.nonzero-number.three}	86{.nonzero-number.three}
+87	{.nonzero-number.three}	87{.nonzero-number.three}
+88	{.nonzero-number.three}	88{.nonzero-number.three}
+89	{.nonzero-number.three}	89{.nonzero-number.three}
+90	{.nonzero-number.three}	90{.nonzero-number.three}
+91	{.nonzero-number.three}	91{.nonzero-number.three}
+92	{.nonzero-number.three}	92{.nonzero-number.three}
+93	{.nonzero-number.three}	93{.nonzero-number.three}
+94	{.nonzero-number.three}	94{.nonzero-number.three}
+95	{.nonzero-number.three}	95{.nonzero-number.three}
+971	{.nonzero-number.two}	971{.nonzero-number.two}
+972	{.nonzero-number.two}	972{.nonzero-number.two}
+973	{.nonzero-number.two}	973{.nonzero-number.two}
+974	{.nonzero-number.two}	974{.nonzero-number.two}
+976	{.nonzero-number.two}	976{.nonzero-number.two}
