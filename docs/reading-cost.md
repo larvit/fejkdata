@@ -3768,3 +3768,20 @@ Read most (opens and searches):
 - `internal/engine/fence/idoperand.go` 2
 - `internal/engine/fence/valueproof.go` 2
 - `README.md` 1
+
+## Reading cost, chunk 7d4c474265f0, finished 2026-12-02T09:35:34Z
+
+201176 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/sex-population.py` 7
+- `data/locale_person_test.go` 6
+- `shipped_test.go` 5
+- `data-import/names-lt.py` 4
+- `data/locales_test.go` 4
+- `data-import/names-gl.py` 3
+- `data-import/names_gl_test.py` 3
+- `data/lithuanian_test.go` 3
+- `data/name_tables_test.go` 3
+- `data_test.go` 3
