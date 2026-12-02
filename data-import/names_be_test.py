@@ -42,6 +42,10 @@ class Firsts(unittest.TestCase):
 		men = [first("11001", "Jan-Pieter", 3), first("11001", "B3rt", 3), first("11001", "Ax'l", 3)]
 		self.assertEqual(firsts(men, [first("11001", "Anna", 1)]), [("Anna", "f", 1), ("Jan-Pieter", "m", 3)])
 
+	def test_a_name_loses_the_spaces_around_it_and_writes_a_curly_apostrophe_straight(self) -> None:
+		men = [first("11001", " Jan ", 3), first("11001", "D\u2019Haen", 2)]
+		self.assertEqual(firsts(men, [first("11001", "Anna", 1)]), [("Anna", "f", 1), ("D'Haen", "m", 2), ("Jan", "m", 3)])
+
 	def test_other_columns_stop_the_script(self) -> None:
 		with tempfile.TemporaryDirectory() as cache:
 			Path(cache, "statbel-first-names-men.xlsx").write_bytes(book([{"A": "a", "B": "b"}]))
@@ -63,6 +67,10 @@ class Lasts(unittest.TestCase):
 	def test_a_name_not_in_letters_is_dropped_and_a_name_with_a_space_stays(self) -> None:
 		rows = [{"D": "1", "E": "De Smet", "F": "11771"}, {"D": "2", "E": "X1", "F": "5"}]
 		self.assertEqual(lasts(rows), [("De Smet", 11771)])
+
+	def test_a_name_loses_the_spaces_around_it_and_writes_a_curly_apostrophe_straight(self) -> None:
+		rows = [{"D": "1", "E": " De Smet ", "F": "5"}, {"D": "2", "E": "D\u2019Hondt", "F": "4"}]
+		self.assertEqual(lasts(rows), [("D'Hondt", 4), ("De Smet", 5)])
 
 	def test_other_columns_stop_the_script(self) -> None:
 		with self.assertRaises(SystemExit):

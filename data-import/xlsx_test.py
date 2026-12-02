@@ -37,6 +37,11 @@ class Rows(unittest.TestCase):
 		data = book([{"A": "a", "C": "c"}, {"C": "d"}, {"B": "b"}])
 		self.assertEqual(list(xlsx.rows(data, aligned=True)), [["a", "", "c"], ["", "", "d"], ["", "b"]])
 
+	def test_a_column_past_z_takes_its_place_in_base_26(self) -> None:
+		self.assertEqual([xlsx.column(ref) for ref in ("A1", "Z9", "AA1", "AB12", "BA3")], [0, 25, 26, 27, 52])
+		data = book([{"AB": "x"}])
+		self.assertEqual(list(xlsx.rows(data, aligned=True)), [[""] * 27 + ["x"]])
+
 	def test_a_sheet_is_found_by_its_name(self) -> None:
 		self.assertEqual(list(xlsx.rows(book([{"A": "x"}], "top"), "top")), [["x"]])
 
