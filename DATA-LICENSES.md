@@ -1108,6 +1108,20 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Språkbanken, Nasjonalbiblioteket: Norsk ordbank bokmål 2005, CC BY 4.0"
 - Rebuild: `data-import/word-no.py`
 
+## `nl_BE/first-name.tsv`, `last-name.tsv`
+
+- Source: [Statbel](https://statbel.fgov.be/en)'s open data: the
+  [first names of the population by municipality](https://statbel.fgov.be/en/themes/population/names-and-first-names)
+  on 1 January 2026, which lists a name only where five or more people in the municipality bear it,
+  summed per name and sex over the municipalities of the Flemish Region; and the table of the 10,000
+  commonest [family names](https://statbel.fgov.be/en/themes/population/names-and-first-names) on
+  1 January 2026, its Flemish Region column, for the names that 105 or more bear there
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Attribution: "Source: Statbel (Belgium)", the licence's name with a link to its text, a link to
+  each dataset, and that the first names are summed per name and sex over the municipalities and
+  the family names are cut to the Flemish Region's column
+- Rebuild: `data-import/names-be.py`
+
 ## `nn_NO/word.json` and 4 more
 
 - Files: `nn_NO/word.json`, `word-noun.tsv`, `word-verb.tsv`, `word-adj.tsv`, `word-adv.tsv` and the
@@ -1133,13 +1147,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 14 more
+## `sv_SE/birth-number.tsv` and 15 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
-  `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`, `misc/car.tsv`
+  `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`, `nl_BE/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
-  `kl_GL/title.tsv`, `is_IS/title.tsv` and `de_AT/title.tsv` have no source, `lv_LV/title.tsv` holds
+  `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv` and `nl_BE/title.tsv` have no source, `lv_LV/title.tsv` holds
   the abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
@@ -1243,18 +1257,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 12 more
+## `sv_SE/sex.tsv` and 13 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
-  `kl_GL/sex.tsv`, `is_IS/sex.tsv`
+  `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
   Denmark](https://www.dst.dk/en/)'s table [FOLK1A](https://www.statbank.dk/FOLK1A) on 1 January
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
-  Austria, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure Eurostat marks
+  Austria, Belgium, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure Eurostat marks
   provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
@@ -1262,7 +1276,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
   the population on 1 January 2026; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
-  Germany, Austria, Estonia, Lithuania, Latvia, France, Iceland and Finland; Statistics Greenland's
+  Germany, Austria, Belgium, Estonia, Lithuania, Latvia, France, Iceland and Finland; Statistics Greenland's
   "Data and content may be used with attribution."; public domain
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat"; "Source: Statistics Finland"; "Source: Statistics Greenland"; none required

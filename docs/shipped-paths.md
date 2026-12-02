@@ -2168,6 +2168,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>nl_BE</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `nl_BE.first-name` | real | `William` | Statbel's first names of the population by municipality |
+| `nl_BE.first-name.count` | real | `4425` | Statbel's first names of the population by municipality |
+| `nl_BE.first-name.name` | real | `William` | Statbel's first names of the population by municipality |
+| `nl_BE.first-name.sex` | real | `m` | Statbel's first names of the population by municipality |
+| `nl_BE.last-name` | real | `West` | Statbel's table of the commonest family names |
+| `nl_BE.last-name.count` | real | `155` | Statbel's table of the commonest family names |
+| `nl_BE.last-name.name` | real | `West` | Statbel's table of the commonest family names |
+| `nl_BE.person` | real, invented | `Georges Zutterman` | real first and last names from the locale's name tables; the pairing is invented |
+| `nl_BE.person.first` | real | `Pauline` | Statbel's first names of the population by municipality |
+| `nl_BE.person.last` | real | `Van Herck` | Statbel's table of the commonest family names |
+| `nl_BE.person.prefix` | real | `Ir. ` | hand-written |
+| `nl_BE.person.sex` | real | `vrouw` | Eurostat's table demo_pjan |
+| `nl_BE.sex` | real | `man` | Eurostat's table demo_pjan |
+| `nl_BE.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `nl_BE.sex.count` | real | `5870869` | Eurostat's table demo_pjan |
+| `nl_BE.sex.first-name` | real | `Raymond` | Statbel's first names of the population by municipality |
+| `nl_BE.sex.first-name.count` | real | `3458` | Statbel's first names of the population by municipality |
+| `nl_BE.sex.first-name.name` | real | `Raymond` | Statbel's first names of the population by municipality |
+| `nl_BE.sex.first-name.sex` | real | `m` | Statbel's first names of the population by municipality |
+| `nl_BE.sex.name` | real | `man` | Eurostat's table demo_pjan |
+| `nl_BE.title` | real | `Prof.` | hand-written |
+| `nl_BE.title.name` | real | `Prof.` | hand-written |
+| `nl_BE.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>nn_NO</code>, 74 paths</summary>
 
 | Path | Kind | Example | Source |
