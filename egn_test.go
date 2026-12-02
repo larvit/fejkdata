@@ -32,7 +32,7 @@ func egnOf(t *testing.T, f *Generator, date, sex string) string {
 }
 
 // The date is year, month and day of two digits each, the month raised by 20 for the 1800s and by
-// 40 for the 2000s, as Wikipedia's page on national identification numbers writes them. The ninth
+// 40 for the 2000s, as Wikipedia's article "Unique citizenship number" writes them. The ninth
 // digit is even for a man and odd for a woman.
 func TestBuiltinEgnStartsWithTheDateOfItsCenturyAndEndsInTheParityOfItsSex(t *testing.T) {
 	f := emptyGenerator(21)
