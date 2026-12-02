@@ -1672,7 +1672,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hr_HR.last-name` | real | `Štefanić` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.last-name.count` | real | `11952` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.last-name.name` | real | `Štefanić` | a language model's recall of names common in Croatia, not checked against a register |
-| `hr_HR.person` | real, invented | `Gordan Župan` | real first and last names from the locale's name tables; the pairing is invented |
+| `hr_HR.person` | real, invented | `Goran Župan` | real first and last names from the locale's name tables; the pairing is invented |
 | `hr_HR.person.first` | real | `Ratko` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.person.last` | real | `Sertić` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.person.prefix` | real | `dr. sc. ` | the Act on Academic and Professional Titles and Academic Degrees |

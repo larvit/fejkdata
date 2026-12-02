@@ -2,7 +2,7 @@
 
     data-import/names-hr.py [--out DIR]
 
-- Every name is a language model's recall of a name common in Croatia, written in Croatian's Latin letters.
+- Every name is a language model's recall of a name common in Croatia, written in the Latin alphabet.
 - Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
@@ -33,8 +33,8 @@ Dunja Eva Franciska Frana Glorija Hana Helena Ines Irena Ivona Jadranka
 Jagoda Jozefina Jozica Jurka Karolina Klara Klaudija Kornelija Lidija Lorena
 Lovorka Ljerka Manda Margareta Marica Marijana Marinela Mirela Mirta Monika
 Morana Nađa Nedjeljka Neda Nevenka Nikoleta Olga Olivera Patricija Pavica
-Perica Rajka Rebeka Rita Romana Rozalija Sabina Sofija Stana Stela
-Suzana Tea Tena Tihana Valentina Vanja Vedrana Veronika Viktorija
+Rajka Rebeka Rita Romana Rozalija Sabina Sofija Stana Stela Suzana Tea
+Tena Tihana Valentina Vanja Vedrana Veronika Viktorija
 Vinka Zlata Zora Zrinka
 Alenka Alojzija Amalija Aurora Bernarda Bernardica Bosiljka Dalija Darija Davorina
 Edita Ela Elizabeta Ester Fani Filomena Gita Grozdana Hrvojka Ilinka
@@ -63,7 +63,7 @@ Milivoj Mislav Mijo Nedjeljko Neven Niko Oliver Orsat Pero Rade
 Radovan Rajko Ratko Remi Sandi Saša Silvio Srećko Stipe Šime
 Tadija Tvrtko Valent Veljko Viktor Vinko Vjekoslav Zdenko Zlatan Zvonko
 Aco Bonifacije Cvjetko Damjan Darijo Davorko Dragutin Drago Ervin
-Franko Gojko Hrvoj Ilko Jadran Jasmin Joza Julio
+Franko Gojko Ilko Jadran Jasmin Joza Julio
 Kuzma Lazar Ljudevit Luciano Mato Matej Mile Mirsad Nedo Nino Olivijer Pavle
 Perica Rudolf Slaven Slavomir Stanko Sven Teo Tonči Tomo Vice Vilim Vitomir Zdeslav Zrinko
 """

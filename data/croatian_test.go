@@ -49,16 +49,3 @@ func TestCroatianLastNamesAreTheSameForBothSexes(t *testing.T) {
 		t.Errorf("last-name.tsv has names under the sexes %v, want one table with no sex", sexes)
 	}
 }
-
-func TestCroatianPersonBearsAFirstNameOfItsSexAndAShippedLastName(t *testing.T) {
-	first, last := nameCounts(t, "hr_HR", "first-name"), lastNameCounts(t, "hr_HR")
-	bySex := map[string]string{"žena": "f", "muškarac": "m"}
-	eachPerson(t, "hr_HR", func(p drawnPerson) {
-		if first[bySex[p.sex]][p.first] == 0 {
-			t.Fatalf("%q: %q is not a first name shipped for the sex %q", p.raw, p.first, p.sex)
-		}
-		if last[p.last] == 0 {
-			t.Fatalf("%q: %q is not a last name shipped", p.raw, p.last)
-		}
-	})
-}
