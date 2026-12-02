@@ -629,12 +629,14 @@ nb_NO.word-noun	real	Norsk ordbank bokmål 2005
 nb_NO.word-verb	real	Norsk ordbank bokmål 2005
 nl_BE.first-name	real	Statbel's first names of the population by municipality
 nl_BE.last-name	real	Statbel's table of the commonest family names
+nl_BE.national-register-number	valid	the check digits; no test series is published
 nl_BE.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 nl_BE.person.first	real	Statbel's first names of the population by municipality
 nl_BE.person.last	real	Statbel's table of the commonest family names
 nl_BE.person.prefix	real	hand-written
 nl_BE.person.sex	real	Eurostat's table demo_pjan
 nl_BE.sex	real	Eurostat's table demo_pjan
+nl_BE.sex-digit	valid	the check digits; no test series is published
 nl_BE.title	real	hand-written
 nn_NO.address	real, invented	real poststed, postnummer and street from Kartverket; the house number is invented
 nn_NO.address.locality	real	Kartverket's address register
