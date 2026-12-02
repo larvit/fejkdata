@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
 | 800 | 0.10.0 |  | decision | **Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 2, 3 by 1 | 4.4 |
@@ -428,23 +427,6 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
-
-### 795. Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.
-
-`docker compose run --rm --build npm-mutate` ran at item 603's branch: 177 of 203 mutants killed, 2 timed out and 24 survived. No test fails when one of these changes is made:
-
-- `isTemplate` no longer refuses a value that isn't a string (line 27), and its regex loses its `^` (line 33).
-- `load` no longer refuses options that aren't an object, or `files` that isn't one (lines 45 and 52), and takes a `data` array where only some names are strings (line 49).
-- The message of a `TypeError` is empty, at lines 28, 46, 50, 53, 75, 128 and 139.
-- `globalThis.process?.getBuiltinModule?.(…)` loses either `?.` (line 98). A runtime without `process`, or without `getBuiltinModule`, would show it, and only a browser has neither.
-- A record template that is `null` goes to `JSON.stringify` (line 137).
-
-Add a test for each to `npm-package/render.test.js`, with the message's text taken from `index.js`'s wording for the reader. Where a mutant behaves the same as the code, say so in a comment at the line, and exclude it with StrykerJS's `// Stryker disable next-line` comment.
-
-Touches:
-
-- `npm-package/render.test.js`
-- `npm-package/index.js`: `load` (small)
 
 ### 788. Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.
 
