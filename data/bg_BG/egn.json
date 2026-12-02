@@ -1,0 +1,8 @@
+{
+  "format": "{/bg_BG.sex as s}{egn(s.sex-digit.digit,birth)}",
+  "birth": [
+    { "format": "{born(0,17,'20060102')}", "weight": 1103110 },
+    { "format": "{born(18,64,'20060102')}", "weight": 3790005 },
+    { "format": "{born(65,99,'20060102')}", "weight": 1543806 }
+  ]
+}

@@ -2,6 +2,8 @@
 
 /** A path of the shipped data. */
 export type ShippedPath =
+	| "bg_BG.egn"
+	| "bg_BG.egn.birth"
 	| "bg_BG.first-name"
 	| "bg_BG.first-name.count"
 	| "bg_BG.first-name.name"
@@ -16,6 +18,9 @@ export type ShippedPath =
 	| "bg_BG.person.prefix"
 	| "bg_BG.person.sex"
 	| "bg_BG.sex"
+	| "bg_BG.sex-digit"
+	| "bg_BG.sex-digit.digit"
+	| "bg_BG.sex-digit.sex"
 	| "bg_BG.sex.code"
 	| "bg_BG.sex.count"
 	| "bg_BG.sex.first-name"
@@ -27,6 +32,9 @@ export type ShippedPath =
 	| "bg_BG.sex.last-name.name"
 	| "bg_BG.sex.last-name.sex"
 	| "bg_BG.sex.name"
+	| "bg_BG.sex.sex-digit"
+	| "bg_BG.sex.sex-digit.digit"
+	| "bg_BG.sex.sex-digit.sex"
 	| "bg_BG.title"
 	| "bg_BG.title.name"
 	| "bg_BG.title.share"
