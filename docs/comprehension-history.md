@@ -3217,3 +3217,45 @@ Inherited architect, decided by:
 - Self-sufficiency, Locality: `cli/flags.go:236` `checkNullText`: it and `csvField` each name the other side of the rule they share
 - Self-sufficiency: `internal/engine/doc.go:10` vocabulary: says what a run's template is
 - Locality: `cli/cli.go:142` `system`: disk access enters through one struct
+
+## 2026-12-02T11:38:52Z, PR #587 at b1a57cdd, against 90a9631e
+
+Ruling: same
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | better | worse | better | same | same |
+| Inherited architect | better | worse | same | same | worse |
+| Maintainability senior | same | worse | same | same | same |
+| Junior A | better | same | same | same | better |
+
+Mid A, decided by:
+
+- Locality: `internal/engine/load/pickslots.go:46` `pickWalk.render`: render now trusts a placement that a second load-time walk made by copying render's traversal, so a change to how render walks a pick needs a matching change in load.
+- Shape: `internal/engine/tree/pick.go:82` `PlacedRead`: plain `at` and `levels` fields and a slice indexed by slot replace the older key trick and a map copied in and out.
+- Navigation, Shape: `data-import/geo.py:1` module docstring: the people, address and tally helpers sit in three small modules, each with a one-line docstring.
+- Navigation: `internal/engine/fence/idoperand.go:24` `valueProof.proveIDCalls`: a load error on an id call leads to one entry point and to a file named for each proof.
+- Locality: `internal/builtinfunc/isikukood.go:19` `isikukoodPrep`: the sex digit is trusted to a proof in another package, while the date check still returns "", and only a comment elsewhere says why.
+- Shape: `internal/engine/fence/iddate.go:15` `dateProof`: it repeats the walk of `digitProof` and `shapeProof`, and a `completed` flag makes two proofs of one body.
+
+Inherited architect, decided by:
+
+- Locality, Overall: `internal/engine/load/pickslots.go:9` `placeFreshReads`: three walks of what a pick renders must agree now, the names fence's routes, this load walk and render, where there were two before.
+- Locality, Overall: `internal/engine/tree/pickslots.go:68` `PickSlots.Placed`: a site that the load walk misses returns kept=false with no error, so render draws afresh while the names fence believes the read is kept.
+- Locality: `internal/engine/tree/read.go:15` `Read.levels`: a read carries two parallel indexes of one level, which must stay in step, and `internal/engine/render/record.go:30` `wholeSlots` hard-codes slot 0.
+- Locality: `internal/engine/fence/iddate.go:15` `dateProof`: one `completed` flag switches what it proves, and it overlaps `internal/engine/load/adddays.go:23` `dateLayout`.
+- Locality: `internal/engine/fence/iddigits.go:13` `digitProof`: four proofs each carry their own walk, and a new node kind needs adding to all four.
+- Navigation: `data-import/geo.py:1` module docstring: it names the three smaller modules, so the address template is found by file name.
+- Navigation: `internal/engine/fence/idcompleted.go:14` `checkIDCompleted`: each id proof sits in a file named for what it proves, and each error names its fix.
+
+Maintainability senior, decided by:
+
+- Locality: `internal/engine/load/pickslots.go:46` `pickWalk.render`: the load works out ahead what render used to decide at the read, so a change to render's walk needs a matching change here, and a drift gives no error.
+- Locality: `internal/engine/render/record.go:30` `wholeSlots`: slot 0 is right only because `tree.NewPickSlots` gives the key "" that slot, a convention across two packages.
+- Locality: `internal/engine/fence/idcompleted.go:18` `checkIDCompleted`: one `seen` map goes through three proofs, which each delete their own entries, and the builtins now panic where the fence must have run.
+- Locality: `internal/engine/tree/pick.go:82` `PlacedRead`: plain data replaces the older key trick, a gain smaller than the cost of the extra load-side walk.
+
+Junior A, decided by:
+
+- Navigation, Overall: `data-import/geo.py:1` module docstring: it sends a reader to `geo_people.py`, `geo_address.py` and `geo_counted.py`, each named for what it holds, so a wrong address weight leads to `geo_address.address_json` without a scroll through one 18 KB module.
+- Navigation: `internal/engine/fence/idoperand.go:24` `proveIDCalls`: a load error on an id call leads to one fence entry point and to a file named for each proof.
