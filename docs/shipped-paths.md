@@ -1588,30 +1588,30 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `is_IS.first-name` | real | `Þorvaldur` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.first-name.count` | real | `325` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.first-name.name` | real | `Þorvaldur` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.first-name.sex` | real | `m` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.last-name` | real | `Þorvaldsdóttir` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
-| `is_IS.last-name.count` | real | `12217` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
-| `is_IS.last-name.name` | real | `Þorvaldsdóttir` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
-| `is_IS.last-name.sex` | real | `f` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
+| `is_IS.first-name` | real | `Þorvaldur` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.first-name.count` | real | `325` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.first-name.name` | real | `Þorvaldur` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.first-name.sex` | real | `m` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.last-name` | real | `Þorvaldsdóttir` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
+| `is_IS.last-name.count` | real | `12217` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
+| `is_IS.last-name.name` | real | `Þorvaldsdóttir` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
+| `is_IS.last-name.sex` | real | `f` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
 | `is_IS.person` | real, invented | `Guðný Þórðardóttir` | real first and last names from the locale's name tables; the pairing is invented |
-| `is_IS.person.first` | real | `Skúli` | Statistics Iceland's tables MAN11101 and MAN11111; for the rest a language model's recall, not checked against a register |
-| `is_IS.person.last` | real | `Jónsson` | a language model's recall of fathers' names, not checked against a register |
+| `is_IS.person.first` | real | `Skúli` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.person.last` | real | `Jónsson` | a language model's recall of last names ending in son or dóttir, not checked against a register |
 | `is_IS.person.prefix` | real | `dr. ` | hand-written |
 | `is_IS.person.sex` | real | `karl` | Eurostat's table demo_pjan |
 | `is_IS.sex` | real | `karl` | Eurostat's table demo_pjan |
 | `is_IS.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `is_IS.sex.count` | real | `199732` | Eurostat's table demo_pjan |
-| `is_IS.sex.first-name` | real | `Snorri` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.sex.first-name.count` | real | `586` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.sex.first-name.name` | real | `Snorri` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.sex.first-name.sex` | real | `m` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register |
-| `is_IS.sex.last-name` | real | `Stefánsson` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
-| `is_IS.sex.last-name.count` | real | `35355` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
-| `is_IS.sex.last-name.name` | real | `Stefánsson` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
-| `is_IS.sex.last-name.sex` | real | `m` | a language model's recall of fathers' names, not checked against a register; each with its daughters' form |
+| `is_IS.sex.first-name` | real | `Snorri` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.sex.first-name.count` | real | `586` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.sex.first-name.name` | real | `Snorri` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.sex.first-name.sex` | real | `m` | Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register |
+| `is_IS.sex.last-name` | real | `Stefánsson` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
+| `is_IS.sex.last-name.count` | real | `35355` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
+| `is_IS.sex.last-name.name` | real | `Stefánsson` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
+| `is_IS.sex.last-name.sex` | real | `m` | a language model's recall of last names ending in son, not checked against a register; each with its dóttir form |
 | `is_IS.sex.name` | real | `karl` | Eurostat's table demo_pjan |
 | `is_IS.title` | real | `prófessor` | hand-written |
 | `is_IS.title.name` | real | `prófessor` | hand-written |

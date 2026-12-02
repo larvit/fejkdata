@@ -721,8 +721,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   publishes no count of one below its commonest: the commoner ones are ranked on from 102, each with
   an estimated count of the smallest published count times 101 over its rank, then the rarer ones,
   sharing the count of the last rank
-- Source, last names: a language model's recall of the fathers' names that Icelanders take their
-  last names from, as no open file counts last names. The commoner names are ranked, each with an
+- Source, last names: a language model's recall of last names made of a father's first name, as no
+  open file counts last names. The commoner names are ranked, each with an
   estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the count
   of the last rank. A man's last name ends in `son` and a woman's in `dóttir`, and the two share one
   count
