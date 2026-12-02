@@ -8,9 +8,9 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// 1237010180 is python-stdnum's at.vnr example and 2237010180 changes its first digit, so its check digit no longer matches.
-// 1050010180 has check digit 0 and 9909010180 starts with 9. 3036010180 has a sum of 10 modulo 11,
-// which no digit writes, and 0237010180 starts with 0.
+// 1237010180 is python-stdnum's at.vnr example, and 2237010180 differs from it in the first digit, which
+// the check digit no longer matches. 1050010180 has check digit 0 and 9909010180 starts with 9.
+// 3036010180 has a sum of 10 modulo 11, which is not one digit, and 0237010180 starts with 0.
 func TestValidSocialInsuranceNumberChecksTheFirstDigitAndTheCheckDigit(t *testing.T) {
 	for number, want := range map[string]bool{
 		"1237010180": true, "1050010180": true, "9909010180": true, "1003000000": true,
