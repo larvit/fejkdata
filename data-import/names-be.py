@@ -2,9 +2,9 @@
 
     data-import/names-be.py [--cache DIR] [--out DIR]
 
-Statbel's open data is CC BY 4.0 ("Source: Statbel (Belgium)"). Both tables count all of Belgium. This script keeps the
+Statbel's open data is CC BY 4.0 ("Source: Statbel"). Both tables count all of Belgium. This script keeps the
 Flemish Region: the provinces of Antwerp, West Flanders, East Flanders and Limburg, and the arrondissements of
-Halle-Vilvoorde and Leuven in Flemish Brabant, whose municipalities' NIS codes start with 1, 3, 4, 7, 23 or 24.
+Halle-Vilvoorde and Leuven in Flemish Brabant. The NIS codes of its municipalities start with 1, 3, 4, 7, 23 or 24.
 
 - The first names are "First names of the total population by municipality", the population on 1 January 2026: the
   persons bearing a first name, by sex and municipality. Statbel publishes a name only where five or more persons of

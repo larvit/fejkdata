@@ -1117,9 +1117,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   of the Flemish Region. Last names: the table of the 10,000 commonest family names on 1 January
   2026, its Flemish Region column, for the names that 105 or more bear there
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Attribution: "Source: Statbel (Belgium)", the licence's name with a link to its text, a link to
-  the page of the datasets, and that the first names are summed per name and sex over the
-  municipalities and the family names are cut to the Flemish Region's column
+- Attribution: "Source: Statbel", the licence's name with a link to its text, and that the first
+  names are summed per name and sex over the municipalities and the family names are cut to the
+  Flemish Region's column
 - Rebuild: `data-import/names-be.py`
 
 ## `nn_NO/word.json` and 4 more
