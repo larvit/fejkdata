@@ -120,6 +120,11 @@ var shippedLocales = []shippedLocale{
 		phone:      &phone{"+45", "", danishFixedPhone, nil},
 	},
 	{
+		name:   "de_AT",
+		names:  &names{map[string]string{"Anna": "f", "Emma": "f", "Lukas": "m", "Noah": "m"}, []string{"Noa"}},
+		person: &person{map[string]string{"f": "Frau", "m": "Mann"}, []string{"Dr.", "Mag.", "Ing.", "Dipl.-Ing.", "Prof."}},
+	},
+	{
 		name:     "de_DE",
 		names:    &names{map[string]string{"Emilia": "f", "Marie": "f", "Maximilian": "m", "Felix": "m"}, []string{"Noa"}},
 		words:    map[string]wordTable{"noun": {"plural", capitalisedWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
