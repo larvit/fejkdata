@@ -3819,3 +3819,20 @@ Read most (opens and searches):
 - `data-import/recalled_names.py` 2
 - `data-import/source.py` 2
 - `data-import/tsv.py` 2
+
+## Reading cost, chunk cc0d036976df, finished 2026-12-02T13:59:38Z
+
+98089 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `DATA-LICENSES.md` 3
+- `idoperand_test.go` 3
+- `kennitala_test.go` 3
+- `docs/locales/lv_LV.md` 2
+- `internal/builtinfunc/builtins.go` 2
+- `internal/builtinfunc/idoperand.go` 2
+- `AGENTS.md` 1
+- `CHANGELOG.md` 1
+- `README.md` 1
+- `data/austrian_test.go` 1
