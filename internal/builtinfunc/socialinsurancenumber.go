@@ -17,6 +17,7 @@ func socialInsuranceNumberPrep([]string, parsed) Call {
 			return ""
 		}
 		date := d.Format(IDShortDateLayout)
+		// The register skips a serial whose check would be 10, so the draw takes another.
 		for {
 			serial := fmt.Sprint(100 + s.IntN(900))
 			if check := socialInsuranceNumberCheck(serial + "0" + date); check < 10 {
@@ -27,8 +28,7 @@ func socialInsuranceNumberPrep([]string, parsed) Call {
 }
 
 // socialInsuranceNumberCheck is the check digit of a social insurance number, whose fourth digit it
-// ignores: 10 where the sum modulo 11 is 10, which no digit writes. The register then adds 1 to the
-// serial, which is 100 to 999; the draw takes another serial.
+// ignores: 10 where the sum modulo 11 is 10.
 func socialInsuranceNumberCheck(digits string) int {
 	sum := 0
 	for i, w := range socialInsuranceNumberWeights {
