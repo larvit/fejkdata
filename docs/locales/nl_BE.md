@@ -1,6 +1,6 @@
 # `nl_BE`
 
-`nl_BE`, Flemish Dutch, carries `first-name`, `last-name`, `person`, `sex` and `title`. `nl_BE.sex` is `vrouw` and `man`, and `nl_BE.title` is `Dr.`, `Ir.`, `Mr.` and `Prof.`, drawn whatever the sex. `{/nl_BE.person}` renders e.g. `Georges Zutterman`.
+`nl_BE`, Flemish Dutch, carries `first-name`, `last-name`, `national-register-number`, `person`, `sex`, `sex-digit` and `title`. `nl_BE.sex` is `vrouw` and `man`, and `nl_BE.title` is `Dr.`, `Ir.`, `Mr.` and `Prof.`, drawn whatever the sex. `{/nl_BE.person}` renders e.g. `Georges Zutterman`.
 
 ## Flemish names
 
@@ -11,3 +11,20 @@
 `nl_BE.sex` carries Belgium's whole population on 1 January 2025 from Eurostat's table `demo_pjan`, so its counts are Belgium's, not Flanders'.
 
 A program showing the names credits "Source: Statbel", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and says the data was changed: the first names are summed per name and sex over the municipalities, and the family names are cut to the Flemish Region's column. A program showing the sex counts credits "Source: Eurostat".
+
+## Belgian national register numbers
+
+`nl_BE.national-register-number` is a Belgian national register number, the rijksregisternummer that the National Register gives each person: 11 digits with no dots or hyphen, such as `85073003328`. It passes the check digits but is not synthetic: no issuer was found to publish a test series, so a number may be a living person's. Its digits are the date of birth as `YYMMDD`, a serial number and two check digits. The serial is odd for a man, from 001 to 997, and even for a woman, from 002 to 998. The check digits are 97 less the first nine digits modulo 97, and for someone born from 2000 on, a 2 is written before the nine digits first. The number holds no century, so a day in the 1800s prints the digits of the 1900s. fejkdata takes these rules from [python-stdnum](https://arthurdejong.org/python-stdnum/doc/stdnum.be.nn)'s `be.nn` and from [Wikipedia](https://en.wikipedia.org/wiki/National_identification_number).
+
+fejkdata draws the year of birth by Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Belgium on 1 January 2025 (table `demo_pjan`), the day evenly and the serial evenly. A fixture of some five thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Eurostat".
+
+`{nationalregisternumber(x,d)}` prints a whole number, since its serial depends on the sex. The template below binds the sex as `s` and the `birth` field of `nl_BE.national-register-number`, a day written `YYYYMMDD`, as `b`. The call's operands are the digit of `nl_BE.sex-digit` under `s`, which is `1` for a man and `2` for a woman, and `b`:
+
+```json
+{ "format": "{first} {last}, {number}",
+  "first": "{/nl_BE.sex as s}{s.first-name}",
+  "last": "{/nl_BE.last-name}",
+  "number": "{/nl_BE.national-register-number.birth as b}{nationalregisternumber(s.sex-digit.digit,b)}" }
+```
+
+Renders e.g. `Charlotte Diallo, 62101423439`.

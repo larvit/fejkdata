@@ -2,8 +2,10 @@
 	"index": {
 		"nl_BE.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"nl_BE.last-name": {"paths":["","count","name"]},
+		"nl_BE.national-register-number": {"paths":["","birth"]},
 		"nl_BE.person": {"paths":["","first","last","prefix","sex"]},
-		"nl_BE.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name"]},
+		"nl_BE.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
+		"nl_BE.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
 		"nl_BE.title": {"paths":["","name","share"]}
 	},
 	"namespace": "nl_BE"
