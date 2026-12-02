@@ -9,8 +9,8 @@ import (
 )
 
 // 1201743399 is Wikipedia's example of a person's kennitala. 4504013150 is a company's, whose day
-// holds 40 more, and 1201743398 is the example with the wrong check digit. 1201741428 ends in 8, a
-// century no kennitala names, and 2902990920 is 29 February 2099, which doesn't exist.
+// holds 40 more, and 1201743388 is the example with the wrong check digit. 1201741428 is valid, and
+// ends in 8 for the 1800s, and 2902990920 is 29 February 2099, which doesn't exist.
 func TestValidKennitalaChecksTheDateTheCenturyAndTheCheckDigit(t *testing.T) {
 	for code, want := range map[string]bool{
 		"1201743399": true, "1201741429": true, "1201741509": true, "0101001430": true, "2902001480": true,
