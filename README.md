@@ -935,7 +935,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
   900 to 999, which DVV issues to no one, none of which a real person holds, though a checker that
   requires a month of 1 to 12 refuses the fødselsnummer, and one that applies the extra checks of the
   synthetic henkilötunnus refuses those; Steuer-IDs from ELSTER's test series, which a checker that refuses a leading zero refuses; Danish and Greenlandic CPR numbers that pass the
-  office's modulus 11 check, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Estonian isikukoodid, Latvian personas kodi and Lithuanian asmens kodai that pass the check digit, so a drawn one may be a living person's; Swedish
+  office's modulus 11 check, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Belgian national register numbers, Estonian isikukoodid, Latvian personas kodi and Lithuanian asmens kodai that pass the check digit, so a drawn one may be a living person's; Swedish
   organisationsnummer and VAT numbers that pass the format and the checksum, not a VIES lookup, so a drawn one may be a real organisation's; SSNs
   and ITINs in the ranges the SSA and the IRS assign, so a drawn one may be a real
   person's; EINs with a prefix the IRS assigns, so a drawn one may be a real business's; ABA routing numbers that pass the check digit, so a drawn one may be a bank's; Luhn-valid card numbers; and IBANs for seven European countries. Icelandic kennitölur come from Registers Iceland's synthetic series, so none is a real person's, and no checker we read refuses one. With a `--today` before 2000, python-stdnum refuses the 1800s ones.
