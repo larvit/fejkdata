@@ -383,14 +383,7 @@ func ValidNationalRegisterNumber(s string) bool {
 // to 52 for the 2000s, the date exists, and the tenth is the sum of the first nine weighted 2, 4,
 // 8, 5, 10, 9, 7, 3 and 6, modulo 11, with 10 written as 0.
 func ValidEGN(s string) bool {
-	if len(s) != 10 || DigitsOnly(s) != s {
-		return false
-	}
-	month, day := atoi(s[2:4]), atoi(s[4:6])
-	century := map[int]int{0: 1900, 1: 1800, 2: 2000}[month/20]
-	month %= 20
-	d := time.Date(century+atoi(s[:2]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
-	if century == 0 || month == 0 || month > 12 || d.Month() != time.Month(month) || d.Day() != day {
+	if len(s) != 10 || DigitsOnly(s) != s || !egnDateExists(s) {
 		return false
 	}
 	sum := 0
@@ -398,4 +391,14 @@ func ValidEGN(s string) bool {
 		sum += w * int(s[i]-'0')
 	}
 	return int(s[9]-'0') == sum%11%10
+}
+
+// egnDateExists is whether the first six digits of a number are a date that exists, in the century
+// their month names.
+func egnDateExists(s string) bool {
+	month, day := atoi(s[2:4]), atoi(s[4:6])
+	century := map[int]int{0: 1900, 1: 1800, 2: 2000}[month/20]
+	month %= 20
+	d := time.Date(century+atoi(s[:2]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
+	return century != 0 && month != 0 && month <= 12 && d.Month() == time.Month(month) && d.Day() == day
 }
