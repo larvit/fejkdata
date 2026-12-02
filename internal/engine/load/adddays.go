@@ -51,7 +51,7 @@ func nodeDateLayout(n tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) (st
 
 // templateDateLayout is the layout of the one date call t prints, directly or through a read.
 func templateDateLayout(t *tree.Template, l *tree.LoadFinds, seen map[tree.Node]bool) (string, string) {
-	o, alone := soleOp(t, l)
+	o, alone := SoleOp(t, l.Compiled)
 	if !alone {
 		return "", fmt.Sprintf("it renders %q", t.Format())
 	}
@@ -67,9 +67,10 @@ func templateDateLayout(t *tree.Template, l *tree.LoadFinds, seen map[tree.Node]
 	return "", fmt.Sprintf("it renders %q", t.Format())
 }
 
-// soleOp is the one op t renders once, with no text beside it; false where t renders anything else.
-func soleOp(t *tree.Template, l *tree.LoadFinds) (tree.Op, bool) {
-	ops := l.Of(t).Compiled().Ops()
+// SoleOp is the one op t renders once, with no text beside it; false where t renders anything else.
+// compiled is LoadFinds.Compiled while a load runs, Template.Compiled once it has finished.
+func SoleOp(t *tree.Template, compiled func(*tree.Template) tree.FormatOps) (tree.Op, bool) {
+	ops := compiled(t).Ops()
 	if t.Repeat() != 1 || len(t.Tokens()) != 1 || len(ops) != 1 {
 		return tree.Op{}, false
 	}

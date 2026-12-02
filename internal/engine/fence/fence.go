@@ -1,6 +1,6 @@
 // Package fence proves a finished node tree at load. It refuses a reference cycle, a repeat past
-// the cap, a template that could render a value its datatype or its calc forbids, and one that two
-// readers could read differently.
+// the cap, a template that could render a value its datatype, its calc or an id call forbids, and one
+// that two readers could read differently.
 package fence
 
 import (
@@ -54,7 +54,7 @@ func Check(nodes NodeSet, ts []load.TemplateSite, typedBy *GoStruct) error {
 // Templates runs the template fences over the finished templates of ts.
 func Templates(ts []load.TemplateSite) error {
 	for _, fence := range []func([]load.TemplateSite) error{
-		proveDrawLengths, refuseSelfReads, refuseFilteredTails, names.RefuseReads, proveCallOperands,
+		proveCallOperands, proveDrawLengths, refuseSelfReads, refuseFilteredTails, names.RefuseReads,
 	} {
 		if err := fence(ts); err != nil {
 			return err
@@ -72,7 +72,7 @@ func proveCallOperands(ts []load.TemplateSite) error {
 		if err := proveAddDays(s.Label, s.Template); err != nil {
 			return err
 		}
-		if err := proof.proveIDDigits(s.Label, s.Template); err != nil {
+		if err := proof.proveIDCalls(s.Label, s.Template); err != nil {
 			return err
 		}
 	}
