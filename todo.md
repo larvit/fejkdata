@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 623 | 0.10.0 |  |  | **Add `nl_BE`'s national personal id, the national register number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 628 | 0.10.0 |  |  | **Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 629 | 0.10.0 | 628 |  | **Add `bg_BG`'s national personal id, the EGN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 634 | 0.10.0 |  |  | **Add `hr_HR` with its given names by sex, last names and titles, and `hr_HR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -420,24 +419,6 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
-
-### 623. Add `nl_BE`'s national personal id, the national register number, with its check digits.
-
-Format: YYMMDD, a three-digit serial, odd for men, and two check digits (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/nl_BE/.fejkdata.json`
-- `data/nl_BE/national-register-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/nationalregisternumber.go`
-- `docs/locales/nl_BE.md`
-- `data-listing/kinds-and-sources.tsv`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `testdata/shipped_shape.txt`
-- `README.md`
 
 ### 628. Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.
 
