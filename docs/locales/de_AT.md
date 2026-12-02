@@ -10,4 +10,4 @@ No open register publishes Austria's last names with counts, so `last-name` hold
 
 `de_AT.sex` carries Austria's population on 1 January 2025 from Eurostat's table `demo_pjan`.
 
-A program showing the first names credits "Quelle: STATISTIK AUSTRIA", names the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), links the [dataset](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1), and says the data was changed: the rows are summed per name and sex. One showing the sex counts credits "Source: Eurostat".
+A program showing the first names credits "Quelle: STATISTIK AUSTRIA", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), links the [dataset](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1), and says the data was changed: the rows are summed per name and sex. One showing the sex counts credits "Source: Eurostat".
