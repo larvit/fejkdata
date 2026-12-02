@@ -29,6 +29,8 @@ from pathlib import Path
 from typing import Any
 
 import geo
+import geo_address
+import geo_people
 import source
 
 POSTI = "https://www.posti.fi/webpcode/"
@@ -185,7 +187,7 @@ def tally(baf: Iterable[str], codes: Mapping[str, str]) -> Tally:
 		postal_codes[place].add(code)
 		for n, letter in house_numbers(line):
 			if 0 < n < 10000:
-				numbers[geo.number_range(n, bool(letter))] += 1
+				numbers[geo_address.number_range(n, bool(letter))] += 1
 	return streets, swedish, in_municipality, postal_codes, numbers
 
 
@@ -215,7 +217,7 @@ def main() -> None:
 	codes = normal_codes(pcf, municipality_of)
 	streets, swedish, in_municipality, codes_of, numbers = tally(posti(cache, "BAF"), codes)
 	points = {r["code"]: r for r in geo.geonames(cache, "FI") if r["lat"] is not None}
-	places, postal_codes = localities(codes_of, residents, geo.home_municipalities(in_municipality), points, swedish_places(pcf, codes, municipality_of))
+	places, postal_codes = localities(codes_of, residents, geo_people.home_municipalities(in_municipality), points, swedish_places(pcf, codes, municipality_of))
 	shipped = {pair: n for pair, n in streets.items() if pair[2] in postal_codes.get(pair[0], ())}
 	named = geo.paired_streets(shipped, a.street_share, a.min_streets, "addresses")
 	for place, rows in named.items():
@@ -227,7 +229,7 @@ def main() -> None:
 	geo.exit_on_dropped_parents(dropped)
 	rows = [{"code": c, "locality": loc, "population": n} for loc in kept["locality"] for c, n in postal_codes[loc].items()]
 	geo.write_tables(out, kept, rows, named, municipality=["code", "name", "swedish-name", "region", "population"], locality=["name", "swedish-name", "municipality", "population", "lat", "lon"], postal_code=["code", "locality", "population"], street=["name", "locality", "postal-code", "swedish-name", "addresses"])
-	(out / "address.json").write_text(geo.address_json(numbers, "{lower(1)}"), encoding="utf-8")
+	(out / "address.json").write_text(geo_address.address_json(numbers, "{lower(1)}"), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import geo
+import geo_address
 import source
 import tsv
 
@@ -73,15 +74,15 @@ def city(commune: str) -> str:
 
 def is_house_number(number: str) -> bool:
 	"""Whether number is a house number of 1 to 9999. BAN's 0 and its numbers above 9999 are rare and mark no house."""
-	return number.isdigit() and 1 <= int(number) <= geo.NUMBER_RANGES[-1][1]
+	return number.isdigit() and 1 <= int(number) <= geo_address.NUMBER_RANGES[-1][1]
 
 
 def number_key(number: str, suffix: str) -> tuple[int, bool] | None:
-	"""The key geo.number_range counts a house number under, a number with bis counting as one with a letter; None for a
+	"""The key geo_address.number_range counts a house number under, a number with bis counting as one with a letter; None for a
 	number outside 1 to 9999 or with another suffix."""
 	if not is_house_number(number) or suffix.lower() not in ("", "bis"):
 		return None
-	return geo.number_range(int(number), bool(suffix))
+	return geo_address.number_range(int(number), bool(suffix))
 
 
 def tally(addresses: Iterable[Mapping[str, str]]) -> Tally:
@@ -141,7 +142,7 @@ def address_json(numbers: Mapping[tuple[int, bool], int]) -> str:
 	length is weighted by numbers, which counts house numbers by number_key."""
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{" bis" if bis else ""}", "weight": {numbers[(i, bis)]} }}'
-		for bis in (False, True) for i, (low, top) in enumerate(geo.NUMBER_RANGES) if numbers[(i, bis)]
+		for bis in (False, True) for i, (low, top) in enumerate(geo_address.NUMBER_RANGES) if numbers[(i, bis)]
 	)
 	return (
 		'{\n  "format": "{street-number} {street}\\n{postal-code} {locality}",\n  "street": "{.locality as l}{l.street.name}",\n'

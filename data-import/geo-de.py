@@ -42,6 +42,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import geo
+import geo_people
 import source
 
 TIMEZONE = "Europe/Berlin"
@@ -267,7 +268,7 @@ def places(raw: Iterable[str], gv100ad: list[str]) -> tuple[list[geo.Row], list[
 	if empty:
 		sys.exit(f"Kreis {', '.join(empty)}: GV100AD lists no Gemeinde, where GeoNames places a postal code")
 	kreis_of = {r["code"]: r["municipality"] for r in localities}
-	people = geo.populations(collections.Counter(r["locality"] for r in postal_codes), kreis_of, in_gemeinde, in_kreis)
+	people = geo_people.populations(collections.Counter(r["locality"] for r in postal_codes), kreis_of, in_gemeinde, in_kreis)
 	for row in localities:
 		row["population"] = people[row["code"]]
 	in_land: collections.Counter[str] = collections.Counter()

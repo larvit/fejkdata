@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import Any
 
 import geo
+import geo_counted
+import geo_people
 import source
 
 FILE = "https://www.registrucentras.lt/aduomenys/?byla={}.csv"
@@ -57,7 +59,7 @@ def house_number(number: str) -> tuple[int, bool] | None:
 	return (int(m[1]), bool(m[2])) if m else None
 
 
-class Tally(geo.Counts):
+class Tally(geo_counted.Counts):
 	def add(self, row: Mapping[str, str], register: Register, n: int) -> None:
 		"""Counts an address as n, where it has a postal code and the register holds its locality."""
 		locality = row["GYV_KODAS"]
@@ -96,11 +98,11 @@ def residents(stat: Mapping[str, Any]) -> dict[str, int]:
 def weighed(register: Register, counted: Tally, residents: Mapping[str, int]) -> None:
 	"""Gives each municipality its residents, each region those of its municipalities, and each locality with an address
 	its share, by addresses, of its municipality's. A municipality the table gives no count for raises ValueError."""
-	geo.every_counted(register.municipalities, residents)
+	geo_people.every_counted(register.municipalities, residents)
 	municipality_of = {code: row["municipality"] for code, row in register.localities.items()}
-	for code, n in geo.populations(counted.addresses, municipality_of, {}, residents).items():
+	for code, n in geo_people.populations(counted.addresses, municipality_of, {}, residents).items():
 		register.localities[code]["population"] = n
-	geo.sum_people(register.regions, register.municipalities, residents)
+	geo_people.sum_people(register.regions, register.municipalities, residents)
 
 
 def table(cache: Path, name: str, first_column: str) -> Iterator[dict[str, str]]:
@@ -115,7 +117,7 @@ def main() -> None:
 	register = Register(table(cache, "adr_apskritys", "ADM_KODAS"), table(cache, "adr_savivaldybes", "SAV_KODAS"), table(cache, "adr_gyvenamosios_vietoves", "GYV_KODAS"), table(cache, "adr_gatves", "GAT_KODAS"))
 	counted = tally(table(cache, "adr_stat_lr", "SAV_KODAS"), register, premises(table(cache, "adr_pat_lr", "SAV_KODAS")))
 	weighed(register, counted, residents(json.loads(source.fetch(RESIDENTS, cache, f"municipality-residents-{YEAR}.json", magic=b"{"))))
-	geo.write_counted(out, a, register.regions, register.municipalities, register.localities, counted)
+	geo_counted.write_counted(out, a, register.regions, register.municipalities, register.localities, counted)
 
 
 if __name__ == "__main__":
