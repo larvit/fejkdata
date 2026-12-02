@@ -322,3 +322,27 @@ func atoi(s string) int {
 	n, _ := strconv.Atoi(s)
 	return n
 }
+
+// ValidKennitala is the check of an Icelandic personal kennitala, with Registers Iceland's formula as
+// Wikipedia gives it: ten digits, where the first six are a date that exists written as day, month and
+// two digits of the year, the ninth is a check digit that makes the first nine, weighted 3, 2, 7, 6, 5,
+// 4, 3, 2 and 1, add up to a multiple of 11, and the tenth is 9 for the 1900s or 0 for the 2000s. A
+// company's kennitala adds 40 to the day and is no personal one.
+func ValidKennitala(s string) bool {
+	if len(s) != 10 || DigitsOnly(s) != s || s[9] != '9' && s[9] != '0' {
+		return false
+	}
+	year := 1900 + atoi(s[4:6])
+	if s[9] == '0' {
+		year += 100
+	}
+	month, day := atoi(s[2:4]), atoi(s[:2])
+	if d := time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC); d.Month() != time.Month(month) || d.Day() != day {
+		return false
+	}
+	sum := 0
+	for i, w := range [9]int{3, 2, 7, 6, 5, 4, 3, 2, 1} {
+		sum += w * int(s[i]-'0')
+	}
+	return sum%11 == 0
+}
