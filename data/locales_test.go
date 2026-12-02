@@ -210,6 +210,11 @@ var shippedLocales = []shippedLocale{
 		phone: &phone{"+33", "0", frenchFixedPhone, trunkAreaTables},
 	},
 	{
+		name:   "hr_HR",
+		names:  &names{map[string]string{"Marija": "f", "Ana": "f", "Ivan": "m", "Marko": "m"}, nil},
+		person: &person{map[string]string{"f": "žena", "m": "muškarac"}, []string{"dr. sc."}},
+	},
+	{
 		name:   "is_IS",
 		names:  &names{map[string]string{"Guðrún": "f", "Sigríður": "f", "Jón": "m", "Gunnar": "m"}, []string{"Blær"}},
 		person: &person{map[string]string{"f": "kona", "m": "karl"}, []string{"dr.", "prófessor"}},
