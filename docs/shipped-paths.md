@@ -135,7 +135,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_DE.address` | real, invented | `Friedrichstraße 91 ⏎ 70173 Stuttgart` | real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented |
 | `de_DE.address.locality` | real | `Augsburg` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.municipality` | real | `Kreisfreie Stadt Augsburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `de_DE.address.postal-code` | real | `86165` | GeoNames' Postleitzahlen of Germany; OpenPLZ's streets name the codes each street runs under |
+| `de_DE.address.postal-code` | real | `86165` | GeoNames' Postleitzahlen of Germany; OpenStreetMap's streets, as OpenPLZ extracts them, name the codes each street runs under |
 | `de_DE.address.region` | real | `Bayern` | GeoNames' Postleitzahlen of Germany |
 | `de_DE.address.street` | real | `Brunnenstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `de_DE.address.street-number` | invented | `68d` | invented house numbers |
@@ -744,7 +744,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DE.address` | real, invented | `Fliederweg 69 ⏎ 71691 Freiberg am Neckar` | real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented |
 | `geo.DE.address.locality` | real | `Augsburg` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.municipality` | real | `Kreisfreie Stadt Augsburg` | GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis |
-| `geo.DE.address.postal-code` | real | `86165` | GeoNames' Postleitzahlen of Germany; OpenPLZ's streets name the codes each street runs under |
+| `geo.DE.address.postal-code` | real | `86165` | GeoNames' Postleitzahlen of Germany; OpenStreetMap's streets, as OpenPLZ extracts them, name the codes each street runs under |
 | `geo.DE.address.region` | real | `Bayern` | GeoNames' Postleitzahlen of Germany |
 | `geo.DE.address.street` | real | `Brunnenstraße` | OpenStreetMap, as OpenPLZ extracts its German streets |
 | `geo.DE.address.street-number` | invented | `68d` | invented house numbers |

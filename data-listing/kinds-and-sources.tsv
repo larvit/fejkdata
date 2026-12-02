@@ -47,7 +47,7 @@ da_DK.word-verb	real	COR₁, Dansk Sprognævn's central word register
 de_DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 de_DE.address.locality	real	GeoNames' Postleitzahlen of Germany
 de_DE.address.municipality	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
-de_DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany; OpenPLZ's streets name the codes each street runs under
+de_DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany; OpenStreetMap's streets, as OpenPLZ extracts them, name the codes each street runs under
 de_DE.address.region	real	GeoNames' Postleitzahlen of Germany
 de_DE.address.street	real	OpenStreetMap, as OpenPLZ extracts its German streets
 de_DE.address.street-number	invented	invented house numbers
@@ -281,7 +281,7 @@ fr_FR.word-verb	real	the English Wiktionary's French words, through kaikki.org
 geo.DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 geo.DE.address.locality	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.municipality	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis
-geo.DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany; OpenPLZ's streets name the codes each street runs under
+geo.DE.address.postal-code	real	GeoNames' Postleitzahlen of Germany; OpenStreetMap's streets, as OpenPLZ extracts them, name the codes each street runs under
 geo.DE.address.region	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.street	real	OpenStreetMap, as OpenPLZ extracts its German streets
 geo.DE.address.street-number	invented	invented house numbers
