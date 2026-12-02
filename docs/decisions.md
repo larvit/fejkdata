@@ -1365,7 +1365,13 @@ the first such country.
 - **A place ships a tenth of its street names, at least ten or all it has**, as `geo.FR` does: 165,283 rows in 4.9 MB.
   The extract counts no addresses. So the names it lists most often in the place come first, as a street has a row for
   each postal code, borough and suburb it crosses, and a long street is a known one. Then come the names held by the
-  largest number of places. Ranked by those places alone, Hamburg shipped no Reeperbahn. Each street of a place weighs the same.
+  largest number of places. Ranked by those places alone, Hamburg shipped no Reeperbahn.
+- **A street is one row per postal code it runs under in its place, and each row weighs the same** (item 798), so an address prints
+  a code its street runs under, as the decision on streets filed under postal codes says. The extract counts no
+  addresses, so a name under three codes draws three times as often as one under a single code. A longer street
+  has more addresses, and the rows the extract lists a name under already rank it. The other choice, a weight of
+  one over the codes, keeps every name as likely as before and calls a short street as common as a long one. It
+  rewrites the rows, but not the set of names: 165,283 names became 179,494 rows, and the table grew from 4.9 MB to 6.4 MB.
 - **A place with no street ships no place**, since a parent row with no child row is a load error. That leaves 11,387
   of 13,110 places, holding 98.7% of the people, and 8,054 of 8,173 postal codes.
 
@@ -2703,4 +2709,4 @@ The tables stay siblings under the locality, so every path that loaded before st
 
 Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's and the US's.
 
-Valid while a street row needs one postal code. The three street tables grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 796 pairs them, and `geo.SE` until item 797 does.
+Valid while a street row needs one postal code. The three street tables grew by 4.5 MB together. `geo.DE` is paired too, from OpenPLZ's rows by postal code, which carry no addresses, so each row weighs the same. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 796 pairs them, and `geo.SE` until item 797 does.
