@@ -1,6 +1,6 @@
 # `hr_HR`
 
-`hr_HR`, Croatian, carries `first-name`, `last-name`, `person`, `sex` and `title`. `hr_HR.sex` is `žena` and `muškarac`, and `hr_HR.title` is `dr. sc.` and `dr. art.`. `{/hr_HR.person}` renders e.g. `Dušan Kasumović`.
+`hr_HR`, Croatian, carries `first-name`, `last-name`, `oib`, `person`, `sex` and `title`. `hr_HR.sex` is `žena` and `muškarac`, and `hr_HR.title` is `dr. sc.` and `dr. art.`. `{/hr_HR.person}` renders e.g. `Dušan Kasumović`.
 
 ## Croatian names
 
@@ -11,3 +11,11 @@ A Croatian family name is the same for a woman and a man, so `last-name` has no 
 `hr_HR.sex` carries Croatia's population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 `title` holds `dr. sc.` and `dr. art.`, weighing 9 and 1. The weights are ours. They are the abbreviations that Article 5(2) of the [Act on Academic and Professional Titles and Academic Degrees](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_10_123_1695.html) says are written before the name of a doctor of science and of a doctor of arts.
+
+## Croatian OIB
+
+`hr_HR.oib` is a Croatian personal identification number, the OIB (osobni identifikacijski broj) that Croatia gives each person and company: 11 digits, such as `12345678903`. The first ten are random and hold no date or sex, and the last is the control digit of ISO 7064 MOD 11,10 over them. The format is the one [python-stdnum](https://arthurdejong.org/python-stdnum/doc/stdnum.hr.oib) and [Wikipedia](https://en.wikipedia.org/wiki/National_identification_number) state.
+
+A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `hr_HR.oib` draws any ten digits and the control digit that goes with them. The checkers named above accept every one of them.
+
+`{oib()}` prints a number without a locale's data.
