@@ -1519,6 +1519,7 @@ hr_HR.first-name.sex	string
 hr_HR.last-name	format "{name}"	key name	weight count	columns name count
 hr_HR.last-name.count	string
 hr_HR.last-name.name	string
+hr_HR.oib	format "{oib()}"
 hr_HR.person	format "{prefix}{first} {last}"	reads hr_HR.first-name hr_HR.last-name hr_HR.title	columns first last prefix sex
 hr_HR.person.first	string
 hr_HR.person.last	string
