@@ -25,7 +25,7 @@ def rows(data: bytes, sheet: str | None = None, aligned: bool = False) -> Iterat
 	sheets = {s.get("name"): rels[s.attrib["{" + NS["r"] + "}id"]] for s in ET.fromstring(z.read("xl/workbook.xml")).iter("{" + NS["m"] + "}sheet")}
 	target = sheets[sheet] if sheet else next(iter(sheets.values()))
 	for row in ET.fromstring(z.read("xl/" + target)).findall(".//m:row", NS):
-		cells = []
+		cells: list[str] = []
 		for c in row.findall("m:c", NS):
 			v = c.find("m:v", NS)
 			if aligned:
