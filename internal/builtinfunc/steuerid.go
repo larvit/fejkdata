@@ -8,7 +8,7 @@ func steuerID(r rng) string {
 	for {
 		digits, ok := steuerDigits(r, repeats)
 		if ok {
-			return string(digits[:]) + string(rune('0'+steuerCheck(digits)))
+			return string(digits[:]) + string(rune('0'+mod1110Check(digits)))
 		}
 	}
 }
@@ -66,8 +66,9 @@ func threeInARow(digits [10]byte) bool {
 	return false
 }
 
-// steuerCheck is ELSTER's check digit, ISO 7064 MOD 11,10.
-func steuerCheck(digits [10]byte) int {
+// mod1110Check is the check digit of ISO 7064 MOD 11,10 over ten digits, which a Steueridentifikationsnummer
+// and an OIB both end in.
+func mod1110Check(digits [10]byte) int {
 	product := 10
 	for _, d := range digits {
 		sum := (int(d-'0') + product) % 10

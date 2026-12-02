@@ -1520,6 +1520,7 @@
 	{"path":"hr_HR.last-name","kind":["real"],"example":"Štefanić","source":"a language model's recall of names common in Croatia, not checked against a register"},
 	{"path":"hr_HR.last-name.count","kind":["real"],"example":"11952","source":"a language model's recall of names common in Croatia, not checked against a register"},
 	{"path":"hr_HR.last-name.name","kind":["real"],"example":"Štefanić","source":"a language model's recall of names common in Croatia, not checked against a register"},
+	{"path":"hr_HR.oib","kind":["valid"],"example":"06191669553","source":"the check digit; no test series is published"},
 	{"path":"hr_HR.person","kind":["real","invented"],"example":"Goran Župan","source":"real first and last names from the locale's name tables; the pairing is invented"},
 	{"path":"hr_HR.person.first","kind":["real"],"example":"Ratko","source":"a language model's recall of names common in Croatia, not checked against a register"},
 	{"path":"hr_HR.person.last","kind":["real"],"example":"Sertić","source":"a language model's recall of names common in Croatia, not checked against a register"},
