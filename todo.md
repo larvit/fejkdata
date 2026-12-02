@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 804`
+`Next ID = 805`
 
 ## Renamed
 
@@ -17,6 +17,7 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
+| 804 | 0.10.0 |  | question | **Decide whether the national-id principle covers an id that holds no date, such as `hr_HR.oib`.** | 1 | 1 | 1 | 1 | 2 | 3 by 2 | 1.0 |
 | 635 | 0.10.0 |  |  | **Add `hr_HR`'s national personal id, the OIB, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 640 | 0.10.0 |  |  | **Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 641 | 0.10.0 | 640 |  | **Add `el_CY`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -415,6 +416,12 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
+
+### 804. Decide whether the national-id principle covers an id that holds no date, such as `hr_HR.oib`.
+
+The project principle "A national id whose issuer publishes no test series and no unassigned range draws valid ids for people born over the last hundred years, weighted by age band" can't apply to an id that holds no birth date, such as `hr_HR.oib`: ten random digits and a control digit.
+
+Recommendation: reword the principle to "weighted by age band where the id holds a date", and list `hr_HR.oib` under "Applied by". Item 635 left AGENTS.md as it was, and says on the locale's page that a drawn OIB may be a living person's or a company's.
 
 ### 635. Add `hr_HR`'s national personal id, the OIB, with its check digits.
 
