@@ -199,7 +199,6 @@
 | 787 | 0.10.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
-| 803 | 0.10.0 |  |  | **Credit Eurostat in each locale page and DATA-LICENSES.md entry with the table's link and the day its counts were read.** | 2 | 2 | 1 | 3 | 2 | 3.2 by 2 | 1.0 |
 | 252 | 0.11.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
 | 568 | 0.11.0 | 567 |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 2 | 2.7 |
 | 220 | 0.11.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 5 by 5 | 2.7 |
@@ -3831,21 +3830,6 @@ Touches:
 - `DATA-LICENSES.md`
 - `AGENTS.md`: `## Project principles` (small)
 - `docs/decisions.md`
-
-### 803. Credit Eurostat in each locale page and DATA-LICENSES.md entry with the table's link and the day its counts were read.
-
-An outside reviewer on PR 591 found that Eurostat's copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice) asks, for a customised version of a dataset, the form `Source: Eurostat dataset datacode link, access date`. AGENTS.md now holds that as a rule (`A credit to Eurostat names the table's link and the day its counts were read ... Source: Eurostat, <link>, <date>`), added in item 623's chunk, and `nl_BE`'s entries follow it. Every older credit still says only "Source: Eurostat": find them with `grep -rn 'Source: Eurostat'`, the `nl_BE` ones aside.
-
-Give each the link of its table, such as `demo_pjan`'s or the age-band table's, and the day its counts were read. That access date is the day the entry's counts were read, as its own source text or the git history of the data it credits shows, never the day of this fix. Public credit text only: no code and no data change.
-
-Touches:
-- `DATA-LICENSES.md`: `` ## `de_AT/social-insurance-number.json` `` (small), `` ## `is_IS/kennitala.json` `` (small), `` ## `lt_LT/asmens-kodas.json` `` (small), `` ## `lv_LV/personas-kods.json` `` (small)
-- `docs/locales/de_AT.md`: `lines 11-22` (small)
-- `docs/locales/de_DE.md`: `lines 13-18` (small)
-- `docs/locales/is_IS.md`: `lines 6-20` (small)
-- `docs/locales/fr_FR.md`: `lines 19-22` (small)
-- `docs/locales/lt_LT.md`: `lines 16-31` (small)
-- `docs/locales/lv_LV.md`: `lines 14-34` (small)
 
 ### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
