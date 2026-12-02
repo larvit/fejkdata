@@ -712,10 +712,12 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `kl_GL/first-name.tsv`, `last-name.tsv`
 
 - Source: [Statistics Greenland](https://bank.stat.gl)'s Statbank, in 2026: table NAXT5 for the first
-  names, each with its sex, and table NAXT1 for the last names. A table lists a name only where more
-  than 24 people bear it, so each holds the commoner names alone and the counts are the bearers.
-  The import drops the placeholder `Ikke-navngivet`, Danish for a person not yet named
-- Licence: Statistics Greenland's homepage says "Data and content may be used with attribution."
+  names, each with its sex, and table NAXT1 for the last names. A table gives a count only where more
+  than 24 people bear the name, of a sex for NAXT5, and the counts are the bearers. A rarer name is
+  missing from the tables. The import drops the placeholder `Ikke-navngivet`, Danish for a person
+  not yet named, and the label `Uitsatikitsek'`, which ends in an apostrophe.
+- Licence: the footer of [Statistics Greenland's site](https://stat.gl/en/) says "Data and content
+  may be used with attribution."
 - Attribution: "Source: Statistics Greenland"
 - Rebuild: `data-import/names-gl.py`
 
@@ -1070,8 +1072,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`, `lt_LT/title.tsv`,
   `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `misc/car.tsv`
-- Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv` has no source,
-  `kl_GL/title.tsv` has no source, `lv_LV/title.tsv` holds the
+- Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv` and
+  `kl_GL/title.tsv` have no source, `lv_LV/title.tsv` holds the
   abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
@@ -1191,7 +1193,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
-  the population in 2026; the names are ours
+  the population on 1 January 2026; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Estonia, Lithuania, Latvia, France and Finland; Statistics Greenland's "Data and content
   may be used with attribution."; public domain
