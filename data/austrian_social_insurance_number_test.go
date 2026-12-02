@@ -24,9 +24,8 @@ func TestAustrianSocialInsuranceNumberIsTenDigitsWithAValidCheckDigit(t *testing
 	})
 }
 
-// The number ends in the birth date as day, month and two digits of the year, so its century is not
-// read from it: the draw is of someone born in the 100 years up to the test's day, and a date that
-// exists in one of the two centuries that span them is what the test checks.
+// The number holds only two digits of the year, so the test accepts it where the date exists, in the
+// 1900s or the 2000s, within the 100 years up to the test's day.
 func TestAustrianSocialInsuranceNumberEndsInADateOfSomeoneBornInTheLastHundredYears(t *testing.T) {
 	eachAustrianSocialInsuranceNumber(t, func(got string) {
 		day, _ := strconv.Atoi(got[4:6])
@@ -44,9 +43,8 @@ func TestAustrianSocialInsuranceNumberEndsInADateOfSomeoneBornInTheLastHundredYe
 
 // Eurostat's table demo_pjan, the population on 1 January 2025: 9,195,525 people aged 0 to 99, of
 // whom 1,580,505 were under 18, 5,757,031 were 18 to 64 and 1,857,989 were 65 to 99. A born call
-// counts an age as the difference of two calendar years, so the test does. The two digits of the
-// year leave the century of someone born in 1926 to 1999 or in 2000 to 2025 open, so the test reads
-// the one that puts the person within 100 years.
+// counts an age as the difference of two calendar years, so the test does. The number holds two
+// digits of the year, so the test takes the century that puts the calendar age at 99 or under.
 func TestAustrianSocialInsuranceNumberFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 	bands := map[string]int{}
 	eachAustrianSocialInsuranceNumber(t, func(got string) {
@@ -65,7 +63,7 @@ func TestAustrianSocialInsuranceNumberFollowsTheAgeBandsOfEurostatsPopulation(t 
 			bands["65 to 99"]++
 		}
 	})
-	for band, want := range map[string]float64{"under 18": 17.19, "18 to 64": 62.60, "65 to 99": 20.21} {
+	for band, want := range map[string]float64{"under 18": 17.19, "18 to 64": 62.61, "65 to 99": 20.21} {
 		t.Run(band, func(t *testing.T) {
 			if share := 100 * float64(bands[band]) / austrianSocialInsuranceNumberDraws; share < want-1.5 || share > want+1.5 {
 				t.Errorf("%s were %.1f%% of the numbers, want %.2f%% by Eurostat's population", band, share, want)

@@ -8,7 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// 1237010180 is python-stdnum's at.vnr example and 2237010180 is the same with a wrong check digit.
+// 1237010180 is python-stdnum's at.vnr example and 2237010180 changes its first digit, so its check digit no longer matches.
 // 1050010180 has check digit 0 and 9909010180 starts with 9. 3036010180 has a sum of 10 modulo 11,
 // which no digit writes, and 0237010180 starts with 0.
 func TestValidSocialInsuranceNumberChecksTheFirstDigitAndTheCheckDigit(t *testing.T) {
@@ -28,8 +28,6 @@ func socialInsuranceNumberOf(t *testing.T, f *Generator, date string) string {
 	return mustRender(t, f, fmt.Sprintf(`{"format":"{socialinsurancenumber(d)}","d":"%s"}`, date))
 }
 
-// A number is a serial of three digits, the check digit, then the date as day, month and two digits
-// of the year.
 func TestBuiltinSocialInsuranceNumberEndsWithTheDateAsDayMonthAndTwoDigitsOfTheYear(t *testing.T) {
 	f := emptyGenerator(41)
 	for _, c := range []struct{ date, want string }{
@@ -45,9 +43,7 @@ func TestBuiltinSocialInsuranceNumberEndsWithTheDateAsDayMonthAndTwoDigitsOfTheY
 	}
 }
 
-// The serial is 100 to 999, which Wikipedia's article on the Sozialversicherungsnummer takes from the
-// Hauptverband der österreichischen Sozialversicherungsträger. Where its sum gives 10 modulo 11, which
-// no digit writes, the register adds 1 to the serial, so the draw takes another serial.
+// The serial is 100 to 999, as Wikipedia's article on the Sozialversicherungsnummer says.
 func TestBuiltinSocialInsuranceNumberDrawsASerialFrom100To999WithACheckDigit(t *testing.T) {
 	serials, checks, firsts := map[string]bool{}, map[byte]bool{}, map[byte]bool{}
 	for seed := range uint64(6000) {
