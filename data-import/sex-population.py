@@ -28,7 +28,8 @@
 - nl_BE: Eurostat's table demo_pjan, the population of Belgium on 1 January 2025, from Statbel (CC BY 4.0,
   "Source: Eurostat")
 - bg_BG: Eurostat's table demo_pjan, the population of Bulgaria on 1 January 2025, from the National Statistical
-  Institute (CC BY 4.0, "Source: Eurostat")
+  Institute; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
 
 The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`.
 """

@@ -3,9 +3,9 @@
     data-import/names-bg.py [--out DIR]
 
 - Every name is a language model's recall of a name common in Bulgaria, written in Cyrillic.
-- Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones, sorted. A
+- Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
-  rank. These counts are estimates, not published figures.
+  rank. These counts are estimates.
 - A last name has a row under each sex. One in `ов` or `ев` has the same name with an `а` added under `f`, and one in
   `ски` has its `и` replaced by `а`; the others are the same under both.
 """

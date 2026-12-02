@@ -1632,6 +1632,11 @@ On 2026-11-25 the maintainer confirmed this for scripts such as Han, Devanagari,
 Bengali: the locale ships a romanized column beside each name, such as pinyin or ISO 15919,
 and its emails read that column.
 
+Revised 2026-12-02: `bg_BG` took the Bulgarian alphabet into the table, as the decision on
+the Bulgarian law says, so the table no longer matches ruby-i18n's alone. Bulgarian has one
+official letter-by-letter system and no romanized column is needed. Other scripts keep the
+rule above.
+
 Valid while every non-ASCII letter of a shipped first or last name has an entry in `ascii`'s
 table, which `TestAsciiFoldsEveryShippedNameLetter` checks, and RFC 5322 keeps letters, digits and
 `-` in atext.
@@ -1662,8 +1667,11 @@ them, each mapped to the first letter of its full canonical decomposition in Uni
 `UnicodeData.txt`, so `Ấ` gives `A`. `ascii` already folds a decomposed `ễ`, the letter then its
 marks, as it drops the marks; `slugify` turns each mark into `-`.
 
+Revised 2026-12-02: the table also holds the Bulgarian alphabet, as the decision on the
+Bulgarian law says.
+
 Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's
-default table or from Unicode's decomposition of a Vietnamese letter.
+default table, from Unicode's decomposition of a Vietnamese letter, or from the Bulgarian law.
 
 ## A pull request that changes a workflow or what a release packages runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 
@@ -2811,13 +2819,13 @@ Valid while Statbel keeps publishing both tables under CC BY 4.0.
 
 2026-12-02, by the chunk of item 628, which added `bg_BG`. Goal 3.2. Applies the project principle on name tables.
 
-The National Statistical Institute publishes only the ten commonest first and last names, and its terms of use forbid derivative works. So no open bulk file of Bulgarian name counts exists under a licence the project takes. Both name tables are a language model's recall of names common in Bulgaria, in Cyrillic. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `et_EE`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
+The National Statistical Institute publishes only the commonest names, in PDF reports, and its terms of use forbid derivative works. Searches for an open dataset of Bulgarian name counts, by the civil registration office (GRAO) and on data.egov.bg, found none. So no open bulk file of Bulgarian name counts exists under a licence the project takes. Both name tables are a language model's recall of names common in Bulgaria, in Cyrillic. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `et_EE`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
 
 A Bulgarian woman bears the feminine form of a family name: `Иванова` for `Иванов`, and `Орешарска` for `Орешарски`. So `last-name` links to `sex` and has a row under each, as `et_EE`'s does: a name in `ов` or `ев` takes an `а` under `f`, a name in `ски` has its last letter changed to `а`, and any other name is the same under both. `person` draws the last name under its first name's sex.
 
-`bg_BG.sex` weighs the people of each sex in Bulgaria by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `д-р`, `проф.` and `доц.`, weighing 3, 1 and 1: the Bulgarian Wikipedia's page on abbreviations and the Institute for Bulgarian Language's guide list them, and the guide writes `д-р` without a full stop. No source gave `инж.` or `адв.`, so they are left out.
+`bg_BG.sex` weighs the people of each sex in Bulgaria by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `д-р`, `проф.` and `доц.`, weighing 3, 1 and 1. The weights are ours. The Bulgarian Wikipedia's page on abbreviations and the Institute for Bulgarian Language's guide list the titles, and the guide writes `д-р` without a full stop. No source gave `инж.` or `адв.`, so they are left out.
 
-Rejected: the Institute's top 10, since ten names don't make a table; and a family-name form that adds `а` to every name, since `Орешарски` becomes `Орешарска`.
+Rejected: the National Statistical Institute's top 10, since ten names don't make a table; and a family-name form that adds `а` to every name, since `Орешарски` becomes `Орешарска`.
 
 Valid until an open table of Bulgarian name counts under a licence the project takes exists.
 
@@ -2825,9 +2833,11 @@ Valid until an open table of Bulgarian name counts under a licence the project t
 
 2026-12-02, by the chunk of item 628, which added `bg_BG`. Serves goal 3.3.
 
-`ascii` dropped every Cyrillic letter, so `slugify` gave an empty slug for a Bulgarian name and an email built from `bg_BG.person` had no local part. Goal 3.3 asks that values look real. The table took the 30 letters of the Bulgarian alphabet, each in both cases, as the Streamlined System of Bulgaria's Law on the Transliteration of 2009 writes them: `ж` is `zh`, `ц` is `ts`, `ч` is `ch`, `ш` is `sh`, `щ` is `sht`, `ъ` is `a`, `ь` is `y`, `ю` is `yu` and `я` is `ya`. A capital that becomes two letters keeps its second one lower case: `Ж` is `Zh`.
+`ascii` dropped every Cyrillic letter, so `slugify` gave an empty slug for a Bulgarian name and an email built from `bg_BG.person` had no local part. Goal 3.3 asks that values look real. The table took the 30 letters of the Bulgarian alphabet, each in both cases, as the Streamlined System of Bulgaria's Law on the Transliteration of 2009 writes them: `ж` is `zh`, `ц` is `ts`, `ч` is `ch`, `ш` is `sh`, `щ` is `sht`, `ъ` is `a`, `ь` is `y`, `ю` is `yu` and `я` is `ya`. A capital that becomes more than one letter keeps the rest lower case: `Ж` is `Zh` and `Щ` is `Sht`. So `ascii(uppercase(x))` over `Желязков` gives `ZhELYaZKOV`, as `Þ` already gives `Th`.
 
-The law spells a few endings by context, such as `ия`, which it writes `ia` at the end of a word. `ascii` maps one letter at a time, so it spells `Мария` as `Mariya`.
+The law writes `ия` at the end of a word as `ia`. `ascii` maps one letter at a time, so it spells `Мария` as `Mariya`. Other Cyrillic letters, such as `ё`, are still dropped.
+
+The `slugify` decision above has locales romanize in their data, which fits scripts with no single official system. Bulgarian has one, so the table holds it and no romanized column is needed. Item 569 plans a column for odd Cyrillic names.
 
 The change alters what `ascii` returns for Cyrillic letters, so it changes what exists, and a minor before `v1.0.0` carries it, as the decision on what a major is says. It is named in the changelog.
 

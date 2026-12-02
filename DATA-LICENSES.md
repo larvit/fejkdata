@@ -12,7 +12,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `bg_BG/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Bulgaria. The National Statistical Institute's
-  [name statistics](https://www.nsi.bg/en) list only the commonest names, under a licence that
+  [website](https://www.nsi.bg/en) lists only the commonest names, under a licence that
   forbids derivative works, so none of its counts is used. The commoner 80 names of each list are
   ranked from the most to the least common, each with an estimated count of 100000 over the square
   root of its rank, then the rarer ones, sharing the count of the last rank. A woman's last name is
