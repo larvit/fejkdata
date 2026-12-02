@@ -230,11 +230,11 @@ def place_of(street: Street, candidates: set[str]) -> str | None:
 
 
 def placed_streets(streets: Iterable[Street], postal_codes: Iterable[geo.Row]) -> dict[tuple[str, str, str], int]:
-	"""Maps each locality's code, street name and postal code to the street's rank there, the higher the better known:
-	first by the rows that name the street in the locality, as OpenPLZ lists a street once for each postal code, borough
-	and suburb it crosses, then by the localities that hold a street of that name. A pair's ranks add up over its postal
-	codes, the tie-break counted once, on the lowest code. postal_codes holds the rows of the postal-code table. A street
-	that place_of finds no locality for is dropped."""
+	"""Maps each locality's code, street name and postal code to that code's share of the street's rank in the locality,
+	the higher the better known. A street's rank counts the rows that name it in the locality, as OpenPLZ lists a street
+	once for each postal code, borough and suburb it crosses, then the localities that hold a street of that name, which
+	breaks a tie and is counted once, on the lowest postal code. The shares of one street add up to its rank.
+	postal_codes holds the rows of the postal-code table. A street that place_of finds no locality for is dropped."""
 	localities: collections.defaultdict[tuple[str, str], set[str]] = collections.defaultdict(set)
 	for row in postal_codes:
 		localities[row["code"], row["locality"].split("-")[0]].add(row["locality"])

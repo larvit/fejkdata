@@ -112,9 +112,9 @@ A place ships a tenth of its street names, at least ten, or all of them where it
 most often in the place come first, as a street has a row for each postal code, borough and suburb it crosses. The names
 held by the largest number of places in Germany come next. A name that makes the cut ships with each postal code it runs
 under in the place, as one row each, and the address prints the code of the row it drew. The extract counts no
-addresses, so each row is drawn as often as another, and a name under three postal codes is drawn three times as often as one under a single code,
-as it is the longer street. A place with no street ships no place. That leaves 11,387 of the 13,110 places GeoNames has an accuracy for,
-holding 98.7% of the people, and 8,054 of their 8,173 postal codes.
+addresses, so each row is drawn as often as another, and a name under three postal codes is drawn three times as
+often as one under a single code. A place with no street ships no place. That leaves 11,387 of the 13,110 places
+GeoNames has an accuracy for, holding 98.7% of the people, and 8,054 of their 8,173 postal codes.
 
 A program showing a street credits "© OpenStreetMap contributors", names the licence
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL), and links it. A database made from
