@@ -768,11 +768,12 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Source: a language model's recall of names common in Croatia. The Croatian Bureau of Statistics'
   [lookup of the 2021 Census](https://web.dzs.hr/app/imena21/default_en.aspx) answers one name at a
-  time and hides a count under 10, and the [2011 files](https://data.gov.hr/ckan/en/dataset/popis-stanovni-tva-2011-po-gradovima-op-inama)
-  on data.gov.hr state no licence, so none of its counts is used. The commoner 80 names of each list are
-  ranked from the most to the least common, each with an estimated count of 100000 over the square
-  root of its rank, then the rarer ones, sharing the count of the last rank. A last name is the same
-  for both sexes
+  time, hides a count under 10 and states no licence, and the
+  [2011 files](https://data.gov.hr/ckan/en/dataset/popis-stanovni-tva-2011-po-gradovima-op-inama)
+  on data.gov.hr state none either, so none of those counts is used. The commoner 80 names of each
+  list are ranked from the most to the least common, each with an estimated count of 100000 over the
+  square root of its rank, then the rarer ones, sharing the count of the last rank. A last name is
+  the same for both sexes
 - Licence: the project's own [LICENSE](LICENSE)
 - Attribution: none required
 - Rebuild: `data-import/names-hr.py`
@@ -1212,8 +1213,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv` and `nl_BE/title.tsv` have no source,
   `bg_BG/title.tsv` holds the abbreviations that the Bulgarian Wikipedia's page "Абревиатура" and the
   Institute for Bulgarian Language's "Езиковите съкращения – значение и означения" list for the academic
-  titles, `hr_HR/title.tsv` holds the abbreviation `dr. sc.` that Article 5 of the [Act on Academic and
-  Professional Titles and Academic Degrees](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_10_123_1695.html)
+  titles, `hr_HR/title.tsv` holds the abbreviation `dr. sc.` that Article 5(2) of the
+  [Act on Academic and Professional Titles and Academic Degrees](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_10_123_1695.html)
   (NN 123/23) says is written before a doctor of science's name, `lv_LV/title.tsv` holds the
   abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
