@@ -318,6 +318,20 @@ func personasKodsDateExists(s string) bool {
 	return s[6] <= '2' && d.Month() == time.Month(month) && d.Day() == day
 }
 
+// ValidSocialInsuranceNumber is python-stdnum's check of an Austrian social insurance number, its
+// at.vnr: ten digits, the first not 0, where the fourth is the check digit, the sum of the other
+// nine digits weighted 3, 7, 9, 5, 8, 4, 2, 1 and 6 from the first, modulo 11.
+func ValidSocialInsuranceNumber(s string) bool {
+	if len(s) != 10 || DigitsOnly(s) != s || s[0] == '0' {
+		return false
+	}
+	sum := 0
+	for i, w := range [10]int{3, 7, 9, 0, 5, 8, 4, 2, 1, 6} {
+		sum += w * int(s[i]-'0')
+	}
+	return sum%11 == int(s[3]-'0')
+}
+
 func atoi(s string) int {
 	n, _ := strconv.Atoi(s)
 	return n
