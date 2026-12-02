@@ -740,8 +740,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   under 18, 242,676 aged 18 to 64 and 61,709 aged 65 to 99. The seventh and eighth digits of a
   kennitala, 14 or 15, are the ones that Registers Iceland's [synthetic
   data](https://www.skra.is/gogn/gervigogn-thjodskrar/) has, and fejkdata copies none of that data
-- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
-  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Licence: reuse with acknowledgement of the source, as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) allows for statistical data, under
+  the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
 - Attribution: "Source: Eurostat"
 - Rebuild: —
 

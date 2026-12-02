@@ -432,6 +432,7 @@ geo.US.region	real	Census Bureau Gazetteer and population estimates
 geo.US.street	real	Census Bureau ZCTA relationships and TIGER/Line
 is_IS.first-name	real	Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register
 is_IS.kennitala	valid	the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with
+is_IS.kennitala.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 is_IS.last-name	real	a language model's recall of last names ending in son, not checked against a register; each with its dóttir form
 is_IS.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 is_IS.person.first	real	Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register
