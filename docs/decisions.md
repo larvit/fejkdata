@@ -621,7 +621,7 @@ No open source pairs a Swedish street with its postnummer, and pairing the US th
 its ZIPs would shape the two trees differently, so both draw inside the pinned locality
 and an address agrees at that level. A street's own code is the exact pairing to add
 when a source carries it, as the decision "Where a source files a street's addresses under postal
-codes, the street is one row per code" does for `geo.FI`, `geo.FR` and `geo.NO`.
+codes, the street is one row per code" does for `geo.DE`, `geo.FI`, `geo.FR` and `geo.NO`.
 
 ## A locale package imports the data packages it reads, and its `Modules()` returns them all
 
@@ -1366,13 +1366,13 @@ the first such country.
   The extract counts no addresses. So the names it lists most often in the place come first, as a street has a row for
   each postal code, borough and suburb it crosses, and a long street is a known one. Then come the names held by the
   largest number of places. Ranked by those places alone, Hamburg shipped no Reeperbahn.
-- **A street is one row per postal code it runs under in its place, and each row weighs the same** (item 798), so an address prints
-  a code its street runs under, as the decision on streets filed under postal codes says. The extract counts no
-  addresses, so a name under three codes draws three times as often as one under a single code. The extract lists a
-  name once for each postal code, borough and suburb it crosses, so a longer street has more rows and already ranks
-  higher. The other choice gives each row the weight of one over the number of codes of its name. Every name then
-  stays as likely as before, and a short street is as common as a long one. This choice changes the rows, not the
-  set of names: 165,283 names became 179,494 rows, and the table grew from 4.9 MB to 6.4 MB.
+- **A street is one row per postal code it runs under in its place, and each row weighs the same** (item 798), so an
+  address prints a code its street runs under, as the decision on streets filed under postal codes says. The extract
+  counts no addresses, so a name under three codes draws three times as often as one under a single code. That needs
+  no weight column. The other choice gives each row the weight of one over the number of codes of its name. Every
+  name then stays as likely as before, but a place's short streets weigh as much as its long ones. This choice
+  changes the rows, not the set of names: 165,283 names became 179,494 rows, and the table grew from 4.9 MB to
+  6.4 MB.
 - **A place with no street ships no place**, since a parent row with no child row is a load error. That leaves 11,387
   of 13,110 places, holding 98.7% of the people, and 8,054 of 8,173 postal codes.
 
@@ -2704,10 +2704,10 @@ Valid while the root holds one package, and its library files are few enough for
 
 2026-12-01, by item 63's chunk. Serves goal 3.1: a street and the postal code beside it come from one pick.
 
-Kartverket's address register, Posti's basic address file and the Base Adresse Nationale each file a street's addresses under a postal code. So a street of `geo.NO`, `geo.FI` or `geo.FR` is one row for each postal code it runs under in its locality, with the code in the row's `postal-code` column and the addresses under that code as its weight. The address record still binds one locality as `l` and prints `{l.street.name}`. Its postal code is `{l.street.postal-code}`: the name `l` keeps each row drawn through it, so both fields read one street row. `data-import/geo.py`'s `paired_streets` makes the rows. Its `address_json(paired=True)` writes the Norwegian and the Finnish record, and `geo-fr.py`'s own `address_json` the French one.
+Kartverket's address register, Posti's basic address file and the Base Adresse Nationale each file a street's addresses under a postal code. So a street of `geo.NO`, `geo.FI` or `geo.FR` is one row for each postal code it runs under in its locality, with the code in the row's `postal-code` column and the addresses under that code as its weight. The address record still binds one locality as `l` and prints `{l.street.name}`. Its postal code is `{l.street.postal-code}`: the name `l` keeps each row drawn through it, so both fields read one street row. `data-import/geo.py`'s `paired_streets` makes the rows. Its `address_json(paired=True)` writes the Norwegian and the Finnish record, and `geo-fr.py`'s own `address_json` the French one. `geo.DE` is paired too, by item 798, from OpenPLZ's streets: they list a street under each of its postal codes but count no addresses, so each of its rows weighs the same.
 
 The tables stay siblings under the locality, so every path that loaded before still loads, and `postal-code` still draws a code on its own. A street's share of streets is picked by its addresses over all its codes, so the pick of names doesn't change in Norway and France. In Finland only a postinumero with residents ships, and a street row needs a code that ships. So a range under any other postinumero is no longer counted: 26 streets with no other range left the table, and 15 weigh less. A country that ships only some of its codes pays that price when it is paired. An address now prints a postal code as often as its street rows weigh, where it drew one by the postal-code table's weight before.
 
 Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's and the US's.
 
-Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DE` is paired too, from OpenPLZ's rows by postal code, which carry no addresses, so each row weighs the same. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 796 pairs them, and `geo.SE` until item 797 does.
+Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` draw the two apart until item 796 pairs them, and `geo.SE` until item 797 does.
