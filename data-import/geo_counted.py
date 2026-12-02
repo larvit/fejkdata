@@ -1,4 +1,4 @@
-"""The tables of a country whose localities carry a count of people."""
+"""The tally of a country's addresses, and the tables a country that counts its people writes from it."""
 import argparse
 import collections
 import sys
