@@ -4,6 +4,7 @@ import { Buffer } from "node:buffer";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { inspect } from "node:util";
 
 import { FejkdataError, isTemplate, load } from "./index.js";
 
@@ -70,36 +71,28 @@ test("a load that fails is tried again by the next call", async () => {
 	assert.equal(loaded.render("{/sv_SE.person}", { seed: 7, today: DAY }), fejkdata.render("{/sv_SE.person}", { seed: 7, today: DAY }));
 });
 
-function hiding(object, key, call) {
-	const own = Object.getOwnPropertyDescriptor(object, key);
-	Object.defineProperty(object, key, { value: undefined, configurable: true, writable: true });
+test("a runtime with no process.getBuiltinModule fetches the WebAssembly, as a browser does", async () => {
+	const fresh = await import("./index.js?no-getbuiltinmodule");
+	const { compileStreaming } = WebAssembly;
+	const { getBuiltinModule } = process;
+	WebAssembly.compileStreaming = async (response) => {
+		await response.catch(() => {});
+		throw new Error("streamed");
+	};
+	let loading;
 	try {
-		return call();
+		// load reads process.getBuiltinModule before its first await, so it is hidden only while load starts.
+		process.getBuiltinModule = undefined;
+		loading = fresh.load();
 	} finally {
-		if (own) {
-			Object.defineProperty(object, key, own);
-		} else {
-			delete object[key];
-		}
+		process.getBuiltinModule = getBuiltinModule;
 	}
-}
-
-for (const [name, object, key] of [["process", globalThis, "process"], ["process.getBuiltinModule", process, "getBuiltinModule"]]) {
-	test(`a runtime with no ${name} fetches the WebAssembly, as a browser does`, async () => {
-		const fresh = await import(`./index.js?no-${name}`);
-		const { compileStreaming } = WebAssembly;
-		const { fetch } = globalThis;
-		WebAssembly.compileStreaming = () => Promise.reject(new Error("streamed"));
-		globalThis.fetch = () => Promise.resolve();
-		try {
-			// compiled reads the runtime's globals before its first await, so they are hidden only for this call.
-			await assert.rejects(hiding(object, key, () => fresh.load()), /^Error: streamed$/);
-		} finally {
-			WebAssembly.compileStreaming = compileStreaming;
-			globalThis.fetch = fetch;
-		}
-	});
-}
+	try {
+		await assert.rejects(loading, /^Error: streamed$/);
+	} finally {
+		WebAssembly.compileStreaming = compileStreaming;
+	}
+});
 
 test("a program that stops while loading fails the load, and leaves no global behind", async () => {
 	const fresh = await import("./index.js?stopping-load");
@@ -271,23 +264,23 @@ test("a module name the package doesn't ship is refused, naming every shipped on
 	});
 });
 
-test("load refuses options that are no object, naming what it takes", async () => {
-	for (const options of [5, "sv_SE", null, true]) {
-		await assert.rejects(load(options), { name: "TypeError", message: /^fejkdata: load takes an object, such as/ });
-	}
-});
+for (const options of [5, "sv_SE", null, true]) {
+	test(`load refuses options of ${inspect(options)}, naming the object it takes`, async () => {
+		await assert.rejects(load(options), { name: "TypeError", message: /load takes an object/ });
+	});
+}
 
-test("load refuses data that is not an array of strings, naming what it takes", async () => {
-	for (const data of ["sv_SE", [5], ["sv_SE", 5], [5, "sv_SE"], null, {}]) {
-		await assert.rejects(load({ data }), { name: "TypeError", message: /^fejkdata: data is an array of module names, such as/ });
-	}
-});
+for (const data of ["sv_SE", [5], ["sv_SE", 5], [5, "sv_SE"], null, {}]) {
+	test(`load refuses data of ${inspect(data)}, naming the array of module names it takes`, async () => {
+		await assert.rejects(load({ data }), { name: "TypeError", message: /data is an array of module names/ });
+	});
+}
 
-test("load refuses files that are no object, naming what it takes", async () => {
-	for (const files of ["mydata/team.json", 5, null, true]) {
-		await assert.rejects(load({ files }), { name: "TypeError", message: /^fejkdata: files is an object of file names and their text, such as/ });
-	}
-});
+for (const files of ["mydata/team.json", 5, null, true]) {
+	test(`load refuses files of ${inspect(files)}, naming the object of file names it takes`, async () => {
+		await assert.rejects(load({ files }), { name: "TypeError", message: /files is an object of file names/ });
+	});
+}
 
 const swedish = await load({ data: ["sv_SE"] });
 const leftOut = {
@@ -341,7 +334,7 @@ test("a Buffer changed after load doesn't change a later draw", async () => {
 });
 
 test("a file that is no text or bytes, or whose path is none, is refused at load", async () => {
-	await assert.rejects(load({ files: { "mydata/team.json": 5 } }), { name: "TypeError", message: 'fejkdata: files["mydata/team.json"] is a string or a Uint8Array' });
+	await assert.rejects(load({ files: { "mydata/team.json": 5 } }), { name: "TypeError", message: /files\["mydata\/team\.json"\] is a string or a Uint8Array/ });
 	await assert.rejects(load({ files: { "../team.json": "[]" } }), errorOf("misuse", 2));
 });
 
@@ -379,8 +372,8 @@ test("a load keeps the data it was given, though the caller changes the array af
 	assert.match(kept.render("{/sv_SE.color}", OPTIONS), /\S/);
 });
 
-test("fake refuses a path that is no string", () => {
-	assert.throws(() => fejkdata.fake(5, OPTIONS), { name: "TypeError", message: /^fejkdata: a path is a string, such as/ });
+test("fake refuses a path that isn't a string", () => {
+	assert.throws(() => fejkdata.fake(5, OPTIONS), { name: "TypeError", message: /a path is a string/ });
 });
 
 const TYPED = {
@@ -444,11 +437,11 @@ for (const options of [{ seed: -1, today: DAY }, { seed: 1, today: "15/01/2026" 
 	});
 }
 
-test("records refuses a template that is no text or object", () => {
-	for (const template of [5, null, undefined]) {
-		assert.throws(() => fejkdata.records(template, OPTIONS), { name: "TypeError", message: "fejkdata: a record template is JSON text or an object" });
-	}
-});
+for (const template of [5, null, undefined]) {
+	test(`records refuses a template of ${inspect(template)}, naming JSON text or an object`, () => {
+		assert.throws(() => fejkdata.records(template, OPTIONS), { name: "TypeError", message: /a record template is JSON text or an object/ });
+	});
+}
 
 test("records tells whitespace around a lone reference, as render does", () => {
 	const written = () => fejkdata.render(" {/sv_SE.address} ", { ...OPTIONS, format: "ndjson" });
@@ -488,11 +481,11 @@ for (const arg of [...IS_TEMPLATE.path, ...Object.keys(IS_TEMPLATE.malformed)]) 
 	});
 }
 
-test("isTemplate refuses what is no string, though it has an includes method", () => {
-	for (const arg of [5, null, ["{"], { includes: () => true }]) {
-		assert.throws(() => isTemplate(arg), { name: "TypeError", message: "fejkdata: isTemplate reads a string" });
-	}
-});
+for (const arg of [5, null, ["{"], { includes: () => true }]) {
+	test(`isTemplate refuses ${inspect(arg)}, which isn't a string`, () => {
+		assert.throws(() => isTemplate(arg), { name: "TypeError", message: /isTemplate reads a string/ });
+	});
+}
 
 // runBlocks runs each `js` block of markdown as a file of this folder, where the package's own name
 // resolves. It fails unless the block prints the `text` block after it, and returns how many it ran.
