@@ -7,8 +7,7 @@ Both name tables are a language model's recall of names common in Estonia: the c
 ranked, each weighing 100000 over the square root of its rank, and the rarer ones share one weight. These weights
 are estimates. The lists include the Russian-language names many Estonians bear, and `last-name` links to `sex` so
 that a woman bears the feminine form of one: `Ivanova` where a man bears `Ivanov`. `et_EE.sex` carries Estonia's
-population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source:
-Eurostat".
+population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `et_EE.isikukood` is an Estonian personal identification code, the isikukood that the Population Register gives each
 person: 11 digits with no spaces, such as `36805280109`. It passes the check digit but is not synthetic: the Interior

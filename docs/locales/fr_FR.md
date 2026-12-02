@@ -19,7 +19,7 @@ stays: `Jérôme` needs two accents, and no form with one wins. `fr_FR.sex` carr
 from Eurostat's table `demo_pjan`; Eurostat marks that figure provisional.
 
 A program showing the name counts credits "Source : Insee, Fichier des prénoms, 08/07/2024" and "Source : Insee,
-Fichier des noms de famille, 22/05/2018", one showing the sex counts "Source: Eurostat", and one showing the birth
+Fichier des noms de famille, 22/05/2018", one showing the sex counts "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026", and one showing the birth
 years of a NIR "Source : Insee, Bilan démographique 2025".
 
 ## NIR

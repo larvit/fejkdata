@@ -115,7 +115,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Licence: reuse with acknowledgement of the source, as Eurostat's [copyright
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) allows for statistical data, under
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
-- Attribution: "Source: Eurostat"
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
 - Rebuild: —
 
 ## `de_DE/company.json`, `company-coined.json`, `company-word.json`
@@ -785,7 +786,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Licence: reuse with acknowledgement of the source, as Eurostat's [copyright
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) allows for statistical data, under
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
-- Attribution: "Source: Eurostat"
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
 - Rebuild: —
 
 ## `kl_GL/first-name.tsv`, `last-name.tsv`
@@ -900,7 +902,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   under 18, 1,790,026 aged 18 to 64 and 603,130 aged 65 to 99
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
-- Attribution: "Source: Eurostat"
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026"
 - Rebuild: —
 
 ## `lv_LV/personas-kods.json`
@@ -911,7 +914,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   under 18, 1,110,183 aged 18 to 64 and 406,599 aged 65 to 99
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
-- Attribution: "Source: Eurostat"
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026"
 - Rebuild: —
 
 ## `lv_LV/phone.json`
@@ -1308,9 +1312,10 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Germany, Austria, Belgium, Bulgaria, Estonia, Lithuania, Latvia, France, Iceland and Finland;
   Statistics Greenland's "Data and content may be used with attribution."; public domain
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
-  Eurostat", and for Bulgaria "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"; "Source:
-  Statistics Finland"; "Source: Statistics Greenland"; none required
+  Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
+  being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France, and
+  2 December 2026 for Austria, Belgium, Bulgaria and Iceland; "Source: Statistics Finland"; "Source:
+  Statistics Greenland"; none required
 - Rebuild: `data-import/sex-population.py`
 
 ## `sv_SE/sni.tsv`

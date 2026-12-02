@@ -15,7 +15,7 @@ are estimates. `de_DE.sex` carries Germany's population on 1 January 2025 from E
 A program showing the first names credits "Datenquelle: Landeshauptstadt München, Statistisches Amt", names the
 licence [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0) (`dl-de/by-2-0`), links
 the [dataset](https://opendata.muenchen.de/dataset/vornamen-von-neugeborenen), and says the data was changed: the
-files are summed per name and sex. One showing the sex counts credits "Source: Eurostat".
+files are summed per name and sex. One showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 15 November 2026".
 
 ## Steuer-ID
 

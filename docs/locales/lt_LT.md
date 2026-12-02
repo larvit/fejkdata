@@ -14,7 +14,7 @@ ones are ranked, a first name weighing the smallest published count times 50 ove
 `Kazlauskaitė` for `Kazlauskas`, and the married, `Kazlauskienė`. They share the masculine name's weight. A Russian or Polish name
 takes its own language's ending, `Ivanova` for `Ivanov`.
 `lt_LT.sex` carries Lithuania's population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex
-counts credits "Source: Eurostat".
+counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `lt_LT.asmens-kodas` is a Lithuanian personal identification code, the asmens kodas that the Population Register gives
 each person: 11 digits with no spaces, such as `33309240064`. It passes the check digit but is not synthetic: the
@@ -28,7 +28,7 @@ fejkdata draws the year of birth by Eurostat's counts of people under 18, 18 to 
 `demo_pjan`) and the serial number evenly from 001 to 999. No source states which serial numbers are issued, and the Lithuanian Wikipedia calls it the order
 number of those born that day, so 000 is left out. A fixture of some ten thousand rows starts to repeat a code, and a `UNIQUE` column needs a
 category of your own. fejkdata draws no code with a month or day of 00, which the Lithuanian Wikipedia says a person who
-doesn't know the birth date has, and none that starts with 9, which it says has no date. A program showing the birth years credits "Source: Eurostat".
+doesn't know the birth date has, and none that starts with 9, which it says has no date. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `{asmenskodas(x,d)}` prints a whole code, since its first digit depends on the date that follows. The template below binds
 the sex as `s` and the `birth` field of `lt_LT.asmens-kodas`, a day written `YYYYMMDD`, as `b`. The call's operands are the
