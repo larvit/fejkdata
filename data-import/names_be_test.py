@@ -38,7 +38,7 @@ class Firsts(unittest.TestCase):
 		men = [first("21004", "Jouma", 40), first("25031", "Jouma", 40), first("51004", "Jouma", 40), first("62063", "Jouma", 40), first("83013", "Jouma", 40), first("92094", "Jouma", 40), first("11001", "Jan", 2)]
 		self.assertEqual(firsts(men, [first("11001", "Anna", 1)]), [("Anna", "f", 1), ("Jan", "m", 2)])
 
-	def test_a_name_not_in_letters_is_dropped_and_a_hyphenated_one_stays(self) -> None:
+	def test_a_name_that_the_name_pattern_refuses_is_dropped_and_a_hyphenated_one_stays(self) -> None:
 		men = [first("11001", "Jan-Pieter", 3), first("11001", "B3rt", 3), first("11001", "Ax'l", 3)]
 		self.assertEqual(firsts(men, [first("11001", "Anna", 1)]), [("Anna", "f", 1), ("Jan-Pieter", "m", 3)])
 
