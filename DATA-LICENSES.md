@@ -1110,16 +1110,16 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 ## `nl_BE/first-name.tsv`, `last-name.tsv`
 
-- Source: [Statbel](https://statbel.fgov.be/en)'s open data: the
-  [first names of the population by municipality](https://statbel.fgov.be/en/themes/population/names-and-first-names)
-  on 1 January 2026, which lists a name only where five or more people in the municipality bear it,
-  summed per name and sex over the municipalities of the Flemish Region; and the table of the 10,000
-  commonest [family names](https://statbel.fgov.be/en/themes/population/names-and-first-names) on
-  1 January 2026, its Flemish Region column, for the names that 105 or more bear there
+- Source: [Statbel](https://statbel.fgov.be/en)'s open data on
+  [names and first names](https://statbel.fgov.be/en/themes/population/names-and-first-names).
+  First names: the population by municipality on 1 January 2026, which lists a name only where
+  five or more people of the municipality bear it, summed per name and sex over the municipalities
+  of the Flemish Region. Last names: the table of the 10,000 commonest family names on 1 January
+  2026, its Flemish Region column, for the names that 105 or more bear there
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: "Source: Statbel (Belgium)", the licence's name with a link to its text, a link to
-  each dataset, and that the first names are summed per name and sex over the municipalities and
-  the family names are cut to the Flemish Region's column
+  the page of the datasets, and that the first names are summed per name and sex over the
+  municipalities and the family names are cut to the Flemish Region's column
 - Rebuild: `data-import/names-be.py`
 
 ## `nn_NO/word.json` and 4 more
