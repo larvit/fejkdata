@@ -102,11 +102,6 @@ var (
 
 var shippedLocales = []shippedLocale{
 	{
-		name:   "kl_GL",
-		names:  &names{map[string]string{"Ane": "f", "Abigael": "f", "Hans": "m", "Abel": "m"}, []string{"Nuka", "Nuunu"}},
-		person: &person{map[string]string{"f": "arnaq", "m": "angut"}, []string{"dr.", "prof."}},
-	},
-	{
 		name:     "da_DK",
 		names:    &names{map[string]string{"Mette": "f", "Freja": "f", "Søren": "m", "Mads": "m"}, []string{"Kim"}},
 		words:    definiteForms,
@@ -203,6 +198,11 @@ var shippedLocales = []shippedLocale{
 		emailFold: strings.NewReplacer("à", "a", "â", "a", "ä", "a", "ç", "c", "é", "e", "è", "e", "ê", "e", "ë", "e",
 			"î", "i", "ï", "i", "ô", "o", "ö", "o", "ù", "u", "û", "u", "ü", "u", "ÿ", "y", "æ", "ae", "œ", "oe", "'", "-", " ", "-"),
 		phone: &phone{"+33", "0", frenchFixedPhone, trunkAreaTables},
+	},
+	{
+		name:   "kl_GL",
+		names:  &names{map[string]string{"Ane": "f", "Abigael": "f", "Hans": "m", "Abel": "m"}, []string{"Nuka", "Nuunu"}},
+		person: &person{map[string]string{"f": "arnaq", "m": "angut"}, []string{"dr.", "prof."}},
 	},
 	{
 		name: "lt_LT",
