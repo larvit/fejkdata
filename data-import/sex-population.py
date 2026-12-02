@@ -20,7 +20,7 @@
 - en_US: the Census Bureau's national population estimates by age and sex, the resident population on
   1 July 2024 (vintage 2024, public domain)
 - kl_GL: Statistics Greenland's table BEXSTA, the population on 1 January 2026, all ages summed ("Data and content
-  may be used with attribution", bank.stat.gl); a cell it leaves out and marks "-" counts zero
+  may be used with attribution", footer of stat.gl/en); a cell it leaves out and marks "-" counts zero
 
 The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`.
 """
@@ -138,7 +138,7 @@ def greenland(cache: str) -> tuple[int, int]:
 	query = {"query": [{"code": c, "selection": {"filter": "all" if v == ["*"] else "item", "values": v}} for c, v in selections], "response": {"format": "json-stat2"}}
 	cube = post(GREENLAND, cache, "stat-gl-BEXSTA-2026.json", query)
 	ids = [c for c, _ in selections]
-	if cube["id"] != ids or len(cube["size"]) != len(ids):
+	if cube["id"] != ids:
 		sys.exit(f"table BEXSTA answers {cube['id']} of sizes {cube['size']}, not {ids}")
 	sexes, ages = cube["dimension"]["gender"]["category"], cube["size"][2]
 	if cube["size"] != [1, 2, ages, 1, 1] or sexes["label"] != {"M": "Men", "K": "Women"}:
