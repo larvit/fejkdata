@@ -92,8 +92,8 @@ func TestBuiltinNationalRegisterNumberDrawsAnOddSerialForAManAndAnEvenOneForAWom
 	}
 }
 
-// The number holds no century, so someone born in the 1800s gets the digits of the 1900s, which the
-// register could not tell from theirs either.
+// The number holds no century, so someone born in the 1800s gets the digits of the 1900s, which no
+// check tells from the digits of someone born in the 1900s.
 func TestBuiltinNationalRegisterNumberHoldsNoCenturyForTheEighteenHundreds(t *testing.T) {
 	got := nationalRegisterNumberOf(t, emptyGenerator(13), "18990101", "2")
 	if got[:6] != "990101" || !fejktest.ValidNationalRegisterNumber(got) {
