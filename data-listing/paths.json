@@ -1457,7 +1457,7 @@
 	{"path":"is_IS.first-name.name","kind":["real"],"example":"Þorvaldur","source":"Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register"},
 	{"path":"is_IS.first-name.sex","kind":["real"],"example":"m","source":"Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register"},
 	{"path":"is_IS.kennitala","kind":["valid"],"example":"0312501459","source":"the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with"},
-	{"path":"is_IS.kennitala.birth","kind":["valid"],"example":"19501203","source":"the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with"},
+	{"path":"is_IS.kennitala.birth","kind":["invented"],"example":"19501203","source":"the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly"},
 	{"path":"is_IS.last-name","kind":["real"],"example":"Þorvaldsdóttir","source":"a language model's recall of last names ending in son, not checked against a register; each with its dóttir form"},
 	{"path":"is_IS.last-name.count","kind":["real"],"example":"12217","source":"a language model's recall of last names ending in son, not checked against a register; each with its dóttir form"},
 	{"path":"is_IS.last-name.name","kind":["real"],"example":"Þorvaldsdóttir","source":"a language model's recall of last names ending in son, not checked against a register; each with its dóttir form"},
