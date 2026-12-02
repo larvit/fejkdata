@@ -68,6 +68,8 @@ func (b *NameBinding) Ref() string { return b.ref }
 
 func (b *NameBinding) Scope() *NameScope { return b.scope }
 
+func (b *NameBinding) Slots() *PickSlots { return b.found().slots }
+
 func (b *NameBinding) Target() NameTarget { return b.found().target }
 
 func (b *NameBinding) Values() *ValueDraw { return b.found().values }

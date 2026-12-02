@@ -15,7 +15,7 @@ func Record(s *drawstate.State, t *tree.Template, row Row, emit func(i int, text
 		c := t.Columns()[i]
 		var v readValue
 		if c.BoundWhole() != nil {
-			v = readName(s, env, tree.NewRead("", "", nil, wholeLevels, nil, nil).ThroughName(c.BoundWhole(), 0))
+			v = readName(s, env, tree.NewRead("", "", nil, wholeLevels, nil, nil).ThroughName(c.BoundWhole(), 0, wholeSlots))
 		} else {
 			v = renderLeaf(s, c.Field(), env)
 		}
@@ -25,3 +25,6 @@ func Record(s *drawstate.State, t *tree.Template, row Row, emit func(i int, text
 
 // wholeLevels is the levels of a read of a whole name, as load compiles {n}.
 var wholeLevels = tree.NamedLevels(nil)
+
+// wholeSlots is the slots of wholeLevels in any name's pick: slot 0 numbers the key "".
+var wholeSlots = []int{0}

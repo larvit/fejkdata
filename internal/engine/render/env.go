@@ -28,9 +28,9 @@ type renderEnv struct {
 	frames openFrames
 	fakes  *rewordFakes
 	row    Row
-	// pick is the named pick being rendered, nil outside one; pickAt is the key in it of what renders.
+	// pick is the named pick being rendered, nil outside one; pickAt is the slot in it of what renders.
 	pick   *namedPick
-	pickAt tree.PickKey
+	pickAt int
 }
 
 // openFrames is the frames of the name scopes rendering in one category, outermost first. No

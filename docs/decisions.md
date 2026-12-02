@@ -477,7 +477,7 @@ almost always costs an allocation too (a lost pre-size, a per-item map, an extra
 The benchmark suite (the README's Development) reports time for a human, not as a pass/fail gate.
 
 A case guarding against one allocation per render, such as a render's scope reaching the
-heap through `pickKey.under`, holds at its baseline with no margin: from a baseline of
+heap, holds at its baseline with no margin: from a baseline of
 10, a 10% margin lets that allocation through. Lilleman auf Larv decided it on 2026-10-06.
 
 ## Rows live in a TSV, the shape in JSON
@@ -530,8 +530,8 @@ renders `Stockholm / Helsinki`, and two items of one choice may select different
 - `..` names the parent table next, `city..country`, as a folder path names the folder it
   enters. `.country` after a row stays the link column's cell.
 - A step down after a `..` draws afresh inside the row stepped up to (`drawAcrossTables`). Under a
-  name, the paths stepping down from one `..` share that draw through the pick's memo
-  (`drawMemo.stepDownPins`), as every level a name's reads pass is shared, so two reads of
+  name, the paths stepping down from one `..` share that draw through the pick's level
+  (`levelDraw.stepDownPins`), as every level a name's reads pass is shared, so two reads of
   one step down describe one row.
 - A route through another row is another path to the same data, not a second spelling:
   `city[Oslo]..country.name` and `country[NO].name` both load.
@@ -2349,13 +2349,13 @@ Valid while a shipped table is a TSV, and the shipped data may grow by several t
 
 ## Bulk speed comes from fewer allocations, a higher GC target and rows rendered on every CPU, and a weighted draw stays a binary search over cumulative weights
 
-2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 12.3, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 466, 467, 468, 469 and 473.
+2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 12.3, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 467, 468, 469 and 473; the slots and the child rows of the first step have shipped.
 
 Measured with Go 1.27.4 in a container on 16 CPUs, three runs each. A million rows is 1,048,576, written as CSV to a file: `en_US.person` took 2.95 to 3.25 s, `en_US.address` 6.3 to 7.0 s, `sv_SE.person` 9.4 s, and the README's eight-column `person.json` 13.3 to 13.7 s, 76 to 79 thousand rows a second. Every tool wrote the same ten-column US record: fejkdata ran at 79 to 85 thousand rows a second, gofakeit v7.18.4 at 426 to 465 thousand, faker-js 10.6.0 at 75 to 81 thousand, Mimesis 22.2.0 at 72 to 75 thousand and Faker 40.54.0 at 3.1 thousand. gofakeit's rows don't hold together (a city of Texas under the state WY); fejkdata's do. In a CPU profile of the README's record, garbage collection took about 19%, `mallocgc` 16%, string-keyed maps about 20% and the weighted draw 3.2%.
 
 The path, in order, each step with what its spike measured:
 
-- **Fewer allocations**: four changes together took the README's record from 11.8–13.6 µs and 53.8 allocations a row to 8.8–10.3 µs and 28.8, `sv_SE.address` 22% faster, with the same bytes on six templates of 200,000 rows. They are memo slots numbered at load and child rows indexed by parent row (item 466), and no builder for a one-read template and `CSVLine` written into one buffer (item 467). Swapping a map for a slice without numbering the slots gained only 3 to 9%. Rendering a whole record into one reused buffer would gain a further 15 to 25% (estimated, not spiked; item 467).
+- **Fewer allocations**: four changes together took the README's record from 11.8–13.6 µs and 53.8 allocations a row to 8.8–10.3 µs and 28.8, `sv_SE.address` 22% faster, with the same bytes on six templates of 200,000 rows. They are a pick's slots numbered at load (`tree.PickSlots`) and child rows indexed by parent row (`rows.Table`'s `drawUnder`), which have shipped, and no builder for a one-read template and `CSVLine` written into one buffer (item 467). Measured on 2026-12-02 on 16 CPUs, three runs each, the two that shipped took `BenchmarkAddress`, one `sv_SE.address`, from 5.2–5.6 µs and 19 allocations to 4.0–4.8 µs and 17, and `BenchmarkNamedWide` from 3.5–3.7 µs and 10 allocations to 1.9–2.3 µs and 6. Swapping a map for a slice without numbering the slots gained only 3 to 9%. Rendering a whole record into one reused buffer would gain a further 15 to 25% (estimated, not spiked; item 467).
 - **A GC target of 400 in the CLI**, unless `GOGC` is set, ran the README's record in 10.6 to 11.2 s where the same comparison's default took 12.6 to 13.5 s, for 134 to 149 MB where 64 MB was. `GOGC=off` took 5.3 GB, and `GOMEMLIMIT` alone made no difference (item 468).
 - **Rows rendered on every CPU** ran the README's record at 68 to 82 thousand rows a second on one worker, 296 to 303 thousand on four and 572 to 648 thousand on eight. Every row is seeded from the run's seed and its row number, on the serial path too, so the bytes don't depend on the number of CPUs (goal 9), and `{seq()}` and `--emit`, which need rows in order, render serially without changing another column's values. That changes seeded output once, which the README's Versioning section allows in any release, a patch too (item 469).
 - **Publishing the comparison**: item 473 measures fejkdata again after the steps above, and publishes it with the command that reproduces each row.

@@ -2,7 +2,8 @@ package tree
 
 import "github.com/larvit/fejkdata/internal/grammar"
 
-// PickKey is the key a named pick's memo keeps one level's draw under.
+// PickKey is the key of one level a named pick keeps a draw at. A load numbers each key a name's
+// pick can keep (PickSlots), so a render reads a slot and never a key.
 //
 // A level is one prefix of a read's path, and a read has one for each node it passes; a choice
 // and the variant drawn from it, or a table and its row, share one. A level's key is its path from
@@ -21,8 +22,6 @@ type PickKey string
 
 // Under puts rel beneath k, so PickKey("a").Under("b") is "a.b". Here k is the key of what renders
 // and rel a key from a fresh read's levels.
-// It never returns k itself: on a render k is the key the render's env holds, and a memo keeping it
-// would move every render's env to the heap.
 func (k PickKey) Under(rel PickKey) PickKey {
 	if k == "" {
 		return rel
@@ -66,7 +65,8 @@ func AddressedKeys(reads map[*NameBinding][]*Read, l *LoadFinds) map[*NameBindin
 
 // PlacedRead is a fresh read as a pick keys it: a read in a template the pick renders, with each
 // of its levels moved under that template's key. It is the one rule that lines a fresh read's keys
-// up with a named read's, and load and render both read it.
+// up with a named read's. The load places with it the reads a pick keeps (PickSlots.Place), and the
+// name fence reads it.
 //
 // The two kinds of read share a key because of where their levels start. A named read starts at
 // the node its name's target starts at, and may draw a variant there, so its levels start at that
@@ -79,52 +79,41 @@ func AddressedKeys(reads map[*NameBinding][]*Read, l *LoadFinds) map[*NameBindin
 // first is the read's first level under the template's key; a read of the name must address it
 // for the pick to keep the read. Levels is the keys the pick keeps the read's draws under, and Key
 // the last of them, which its value is kept under.
-//
-// The template's key is kept only as the first atLen bytes of first. On a render it is the key
-// the render's env holds, and the pick keeps the keys Levels returns, so a field holding it would
-// move every render's env to the heap.
 type PlacedRead struct {
-	first  PickKey
-	atLen  int
+	at     PickKey
 	levels []PickKey
 }
 
 // ReadAt places a, a fresh read in a template the pick renders, under at, that template's key.
 func ReadAt(at PickKey, a Read) PlacedRead {
-	return PlacedRead{first: at.Under(a.levels[0]), atLen: len(at), levels: a.levels}
+	return PlacedRead{at: at, levels: a.levels}
 }
 
-func (p PlacedRead) at() PickKey { return p.first[:p.atLen] }
+func (p PlacedRead) first() PickKey { return p.at.Under(p.levels[0]) }
 
-// Key is the key the pick keeps the read's value under, the last of Levels. Render looks a value
-// up by it before it builds the levels.
-func (p PlacedRead) Key() PickKey {
-	if len(p.levels) == 1 {
-		return p.first
-	}
-	return p.at().Under(p.levels[len(p.levels)-1])
-}
+// Key is the key the pick keeps the read's value under, the last of Levels.
+func (p PlacedRead) Key() PickKey { return p.at.Under(p.levels[len(p.levels)-1]) }
 
 // Levels is the read's levels, each moved under the template's key.
 func (p PlacedRead) Levels() []PickKey {
 	levels := make([]PickKey, len(p.levels))
-	levels[0] = p.first
-	for i := 1; i < len(levels); i++ {
-		levels[i] = p.at().Under(p.levels[i])
+	for i := range levels {
+		levels[i] = p.at.Under(p.levels[i])
 	}
 	return levels
 }
 
 // LandsInPick places a, a read in a template the pick renders under the key at, and reports
 // whether the pick keeps its value; by is then the spelling of the read of the name that addresses
-// a. Render and the name fence both call it, so they agree on what a pick keeps. A reference draws
-// afresh and a read through a name reads its own name's pick, so the pick keeps neither, and
-// neither is placed. The pick keeps any other read whose first level a read of the name addresses.
+// a. The load's placing of a pick's reads (load's placeFreshReads) and the name fence both call it,
+// so they agree on what a pick keeps. A reference draws afresh and a read through a name reads its
+// own name's pick, so the pick keeps neither, and neither is placed. The pick keeps any other read
+// whose first level a read of the name addresses.
 func LandsInPick(addressed map[PickKey]string, at PickKey, a Read) (placed PlacedRead, by string, lands bool) {
 	if grammar.IsRef(a.Head()) || a.Kind() == NamedRead {
 		return PlacedRead{}, "", false
 	}
 	placed = ReadAt(at, a)
-	by, lands = addressed[placed.first]
+	by, lands = addressed[placed.first()]
 	return placed, by, lands
 }
