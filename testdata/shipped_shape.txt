@@ -1986,12 +1986,17 @@ nl_BE.first-name.sex	string
 nl_BE.last-name	format "{name}"	key name	weight count	columns name count
 nl_BE.last-name.count	string
 nl_BE.last-name.name	string
+nl_BE.national-register-number	format "{/nl_BE.sex as s}{nationalregisternumber(s.sex-digit.digit,birth)}"	reads nl_BE.sex	columns birth
+nl_BE.national-register-number.birth	string
 nl_BE.person	format "{prefix}{first} {last}"	reads nl_BE.first-name nl_BE.last-name nl_BE.title	columns first last prefix sex
 nl_BE.person.first	string
 nl_BE.person.last	string
 nl_BE.person.prefix	string null
 nl_BE.person.sex	string
 nl_BE.sex	format "{name}"	key code	name name	weight count	columns code name count
+nl_BE.sex-digit	format "{digit}"	parent sex	columns sex digit
+nl_BE.sex-digit.digit	string
+nl_BE.sex-digit.sex	string
 nl_BE.sex.code	string
 nl_BE.sex.count	string
 nl_BE.sex.first-name
@@ -1999,6 +2004,9 @@ nl_BE.sex.first-name.count
 nl_BE.sex.first-name.name
 nl_BE.sex.first-name.sex
 nl_BE.sex.name	string
+nl_BE.sex.sex-digit
+nl_BE.sex.sex-digit.digit
+nl_BE.sex.sex-digit.sex
 nl_BE.title	format "{name}"	key name	weight share	columns name share
 nl_BE.title.name	string
 nl_BE.title.share	string
