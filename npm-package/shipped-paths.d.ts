@@ -1523,6 +1523,7 @@ export type ShippedPath =
 	| "hr_HR.last-name"
 	| "hr_HR.last-name.count"
 	| "hr_HR.last-name.name"
+	| "hr_HR.oib"
 	| "hr_HR.person"
 	| "hr_HR.person.first"
 	| "hr_HR.person.last"

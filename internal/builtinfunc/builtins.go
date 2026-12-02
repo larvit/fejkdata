@@ -48,6 +48,7 @@ var builtins = withTransforms(map[string]builtin{
 	"socialinsurancenumber":  {calls: []string{"socialinsurancenumber(d)"}, arity: 1, checkArgs: plain(fieldArgs("socialinsurancenumber")), prep: socialInsuranceNumberPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
 	"nir":                    {calls: []string{"nir()"}, arity: 0, prep: derive(nirKey), completes: Completed{NIR: true}},
 	"steuerid":               {calls: []string{"steuerid()"}, arity: 0, prep: sample(steuerID)},
+	"oib":                    {calls: []string{"oib()"}, arity: 0, prep: sample(oib)},
 	"uuid":                   {calls: []string{"uuid()"}, arity: 0, prep: sample(uuidV7), avoids: fixedRuns(uuidRuns, "00000000-0000-0000-0000-000000000000")},
 	"ulid":                   {calls: []string{"ulid()"}, arity: 0, prep: sample(ulid), avoids: fixedRuns(ulidRuns, strings.Repeat("0", 26))},
 	"nanoid":                 {calls: []string{"nanoid(n)"}, arity: 1, checkArgs: countArg, prep: chars(nanoidAlphabet), avoids: charRuns(nanoidAlphabet, '0')},

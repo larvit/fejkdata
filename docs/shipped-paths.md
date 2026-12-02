@@ -1661,7 +1661,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>hr_HR</code>, 23 paths</summary>
+<summary><code>hr_HR</code>, 24 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1672,6 +1672,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hr_HR.last-name` | real | `Štefanić` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.last-name.count` | real | `11952` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.last-name.name` | real | `Štefanić` | a language model's recall of names common in Croatia, not checked against a register |
+| `hr_HR.oib` | valid | `06191669553` | the check digit; no test series is published |
 | `hr_HR.person` | real, invented | `Goran Župan` | real first and last names from the locale's name tables; the pairing is invented |
 | `hr_HR.person.first` | real | `Ratko` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.person.last` | real | `Sertić` | a language model's recall of names common in Croatia, not checked against a register |

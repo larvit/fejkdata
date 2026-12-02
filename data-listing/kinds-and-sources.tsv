@@ -455,6 +455,7 @@ geo.US.region	real	Census Bureau Gazetteer and population estimates
 geo.US.street	real	Census Bureau ZCTA relationships and TIGER/Line
 hr_HR.first-name	real	a language model's recall of names common in Croatia, not checked against a register
 hr_HR.last-name	real	a language model's recall of names common in Croatia, not checked against a register
+hr_HR.oib	valid	the check digit; no test series is published
 hr_HR.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 hr_HR.person.first	real	a language model's recall of names common in Croatia, not checked against a register
 hr_HR.person.last	real	a language model's recall of names common in Croatia, not checked against a register
