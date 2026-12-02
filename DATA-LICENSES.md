@@ -9,6 +9,19 @@ heading. `Rebuild:` names the script, or says the table is hand-written or curat
 
 Every other category is hand-written under [`data/`](data), MIT like the code.
 
+## `bg_BG/first-name.tsv`, `last-name.tsv`
+
+- Source: a language model's recall of names common in Bulgaria. The National Statistical Institute's
+  [name statistics](https://www.nsi.bg/en) list only the commonest names, under a licence that
+  forbids derivative works, so none of its counts is used. The commoner 80 names of each list are
+  ranked from the most to the least common, each with an estimated count of 100000 over the square
+  root of its rank, then the rarer ones, sharing the count of the last rank. A woman's last name is
+  the masculine one with an `а` added where it ends in `ов` or `ев`, and with its last letter
+  changed to `а` where it ends in `ски`
+- Licence: the project's own [LICENSE](LICENSE)
+- Attribution: none required
+- Rebuild: `data-import/names-bg.py`
+
 ## `da_DK/company.json`, `company-coined.json`, `company-word.json`
 
 - Source: the weights of the legal forms of `company.json`: [Statistics
@@ -1160,15 +1173,17 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 15 more
+## `sv_SE/birth-number.tsv` and 16 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
-  `nl_BE/title.tsv`, `misc/car.tsv`
+  `nl_BE/title.tsv`, `bg_BG/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv` and `nl_BE/title.tsv` have no source,
-  `lv_LV/title.tsv` holds the abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
+  `bg_BG/title.tsv` holds the abbreviations that the Bulgarian Wikipedia's page "Абревиатура" and the
+  Institute for Bulgarian Language's "Езиковите съкращения – значение и означения" list for the academic
+  titles, `lv_LV/title.tsv` holds the abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
 - Licence: —
@@ -1271,18 +1286,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 13 more
+## `sv_SE/sex.tsv` and 14 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
-  `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`
+  `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
   Denmark](https://www.dst.dk/en/)'s table [FOLK1A](https://www.statbank.dk/FOLK1A) on 1 January
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
-  Austria, Belgium, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure
+  Austria, Belgium, Bulgaria, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure
   Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
@@ -1290,10 +1305,12 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
   the population on 1 January 2026; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
-  Germany, Austria, Belgium, Estonia, Lithuania, Latvia, France, Iceland and Finland; Statistics Greenland's
-  "Data and content may be used with attribution."; public domain
+  Germany, Austria, Belgium, Bulgaria, Estonia, Lithuania, Latvia, France, Iceland and Finland;
+  Statistics Greenland's "Data and content may be used with attribution."; public domain
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
-  Eurostat"; "Source: Statistics Finland"; "Source: Statistics Greenland"; none required
+  Eurostat", and for Bulgaria "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"; "Source:
+  Statistics Finland"; "Source: Statistics Greenland"; none required
 - Rebuild: `data-import/sex-population.py`
 
 ## `sv_SE/sni.tsv`

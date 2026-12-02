@@ -1,0 +1,10 @@
+{
+	"index": {
+		"bg_BG.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"bg_BG.last-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"bg_BG.person": {"paths":["","first","last","prefix","sex"]},
+		"bg_BG.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name"]},
+		"bg_BG.title": {"paths":["","name","share"]}
+	},
+	"namespace": "bg_BG"
+}

@@ -1,3 +1,12 @@
+bg_BG.first-name	real	a language model's recall of names common in Bulgaria, not checked against a register
+bg_BG.last-name	real	a language model's recall of names common in Bulgaria, not checked against a register
+bg_BG.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+bg_BG.person.first	real	a language model's recall of names common in Bulgaria, not checked against a register
+bg_BG.person.last	real	a language model's recall of names common in Bulgaria, not checked against a register
+bg_BG.person.prefix	real	hand-written
+bg_BG.person.sex	real	Eurostat's table demo_pjan
+bg_BG.sex	real	Eurostat's table demo_pjan
+bg_BG.title	real	hand-written
 da_DK.address	real, invented	real postdistrikt, postnummer and street from DAR; the house number is invented
 da_DK.address.locality	real	Danmarks Adresseregister
 da_DK.address.municipality	real	Statistics Denmark's NUTS classification and FOLK1A
