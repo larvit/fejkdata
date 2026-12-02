@@ -927,7 +927,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped data
 
 - **Locales:** the `sv_SE` and `en_US` locales, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
-  fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, and `kl_GL`'s names, persons and CPR numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
+  fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `is_IS`'s names and persons, and `kl_GL`'s names, persons and CPR numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places).
 - **Valid ids:** personnummer and samordningsnummer from Skatteverket's test series, and
@@ -946,7 +946,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped modules
 
 The shipped data comes in modules, each a Go package in the folder under [`data/`](data)
-its namespace spells, a dot a slash: one per locale (`data/da_DK`, `data/de_DE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
+its namespace spells, a dot a slash: one per locale (`data/da_DK`, `data/de_DE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/is_IS`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
 `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
 `dadk`, `dede`, `enus`, `etee`, `fifi`, `frfr`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
@@ -1081,7 +1081,7 @@ Where a value mixes kinds, its source says which part is which. An example is a 
 [`data-listing/paths.json`](data-listing/paths.json) is the same list for programs, with `path`, `kind` (an
 array), `example` (not cut) and `source` for each path.
 
-A locale's line lists its person, address, national id, company and phone paths; each locale but `kl_GL` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
+A locale's line lists its person, address, national id, company and phone paths; each locale but `is_IS` and `kl_GL` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
 places of one country, from region down to street, and `misc` holds what every locale shares.
 
 The main paths of each module:
@@ -1102,6 +1102,7 @@ The main paths of each module:
 - `geo.NO`: `geo.NO.region`, `geo.NO.locality`, `geo.NO.postal-code`, `geo.NO.street`.
 - `geo.SE`: `geo.SE.region`, `geo.SE.locality`, `geo.SE.postal-code`, `geo.SE.street`.
 - `geo.US`: `geo.US.region`, `geo.US.locality`, `geo.US.postal-code`, `geo.US.street`.
+- `is_IS`: `is_IS.person`.
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
 - `lv_LV`: `lv_LV.person`, `lv_LV.address`, `lv_LV.personas-kods`, `lv_LV.company`, `lv_LV.phone`.
@@ -1126,6 +1127,7 @@ neighbouring postort.
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
 | `fr_FR` | [French](docs/locales/fr_FR.md) | NIR; French companies; French dates and emails; French phone numbers; French words |
 | `geo` | [Places](docs/locales/geo.md) | Across countries; Danish places; Estonian places; Finnish places; French places; German places; Latvian places; Lithuanian places; Norwegian places; Swedish places; US places |
+| `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names |
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
 | `lv_LV` | [Latvian](docs/locales/lv_LV.md) | Latvian companies; Latvian dates and emails; Latvian phone numbers; Latvian words |

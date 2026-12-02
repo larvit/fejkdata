@@ -2018,6 +2018,30 @@ draws the last name under its first name's sex. `data-import/names-lt.py` holds 
 The sex counts are Eurostat's table demo_pjan for Lithuania. `title` holds `dr.` and `prof.`, curated. Valid while no open
 register of Lithuanian last names or of names below the top 50 exists; one replaces the recall.
 
+## `is_IS`'s commonest first names are Statistics Iceland's, every other name a language model's recall, and a last name a father's name
+
+2026-12-02, in the chunk that added `is_IS`. Goal 3.2. `is_IS`'s first and last names apply the project principle on name tables.
+
+Statistics Iceland publishes, under CC BY 4.0, the commonest 101 men's names and 101 women's names of the people living in
+Iceland on 1 January 2023, each with its count (tables MAN11101 and MAN11111), and no name below them. The tables list
+a name spelt in several ways once, as `5 Ólafur/Olav`, under the count of the whole group. The import keeps the first spelling and that
+count, so `Olav` isn't a row. A name a table lists on two rows with one count, such as `Pawel`, is kept once, and one listed with two counts stops the import. Every other first name is a language
+model's recall of a name common in Iceland.
+
+A recalled first name doesn't outrank a published one: the commoner ones, 50 per sex, are ranked on from 102, and one of rank `r`
+weighs the smallest published count times 101 over `r`. The rarer ones share the weight of the last rank. `Blær`, a name
+of both sexes, has a row under each. The figures are estimates.
+
+Most Icelanders bear their father's name, not a family's, and no open file counts last names. So `last-name` is a language model's recall
+of 120 fathers' names ending in `son`, the commoner 70 ranked and weighing 100000 over the square root of their rank, and the
+rarer 50 sharing the last rank's weight. A man bears the name, a woman its daughters' form, which replaces `son` with
+`dóttir`, and the two share one weight, so `last-name` links to `sex` and `person` draws the last name under its first
+name's sex. Three names don't follow the rule and `data-import/names-is.py` lists them: `Sigurðardóttir`, `Magnúsdóttir` and
+`Sigfúsdóttir`. A family's name, such as `Blöndal`, and a name taken from the mother aren't drawn.
+
+The sex counts are Eurostat's table demo_pjan for Iceland. `title` holds `dr.` and `prófessor`, curated. Valid while no open file of
+Icelandic names below the commonest or of last names exists; one replaces the recall.
+
 ## `lv_LV`'s first names are the register's first given names, and its last names a language model's recall
 
 2026-11-19, in the chunk that added `lv_LV`. Goal 3.2, goal 3.3. `lv_LV`'s last names apply the project principle on name tables.

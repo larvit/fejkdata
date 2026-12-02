@@ -430,6 +430,15 @@ geo.US.municipality	real	Census Bureau Gazetteer and population estimates
 geo.US.postal-code	real	Census Bureau ZCTA relationships and TIGER/Line
 geo.US.region	real	Census Bureau Gazetteer and population estimates
 geo.US.street	real	Census Bureau ZCTA relationships and TIGER/Line
+is_IS.first-name	real	Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; for the rest a language model's recall, not checked against a register
+is_IS.last-name	real	a language model's recall of fathers' names, not checked against a register; each with its daughters' form
+is_IS.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+is_IS.person.first	real	Statistics Iceland's tables MAN11101 and MAN11111; for the rest a language model's recall, not checked against a register
+is_IS.person.last	real	a language model's recall of fathers' names, not checked against a register
+is_IS.person.prefix	real	hand-written
+is_IS.person.sex	real	Eurostat's table demo_pjan
+is_IS.sex	real	Eurostat's table demo_pjan
+is_IS.title	real	hand-written
 kl_GL.cpr	valid	the CPR office's modulus 11 check; no test series is published
 kl_GL.first-name	real	Statistics Greenland's table NAXT5
 kl_GL.individ	valid	the CPR office's modulus 11 check; no test series is published

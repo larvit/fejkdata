@@ -709,6 +709,29 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/geo-us.py`
 
+## `is_IS/first-name.tsv`, `last-name.tsv`
+
+- Source, first names: [Statistics Iceland](https://statice.is)'s tables
+  [MAN11101](https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__Nofn__Nofnkk/MAN11101.px)
+  and [MAN11111](https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__Nofn__Nofnkvk/MAN11111.px):
+  the people living in Iceland on 1 January 2023 by each of the commonest 101 men's names and 101
+  women's. A name spelt in several ways is one row there, and the import keeps its first spelling
+  with the whole count. A name that a table lists twice with one count is kept once. Every other
+  first name is a language model's recall of a name common in Iceland, as Statistics Iceland
+  publishes no count of one below its commonest: the commoner ones are ranked on from 102, each with
+  an estimated count of the smallest published count times 101 over its rank, then the rarer ones,
+  sharing the count of the last rank
+- Source, last names: a language model's recall of the fathers' names that Icelanders take their
+  last names from, as no open file counts last names. The commoner names are ranked, each with an
+  estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the count
+  of the last rank. A man's last name ends in `son` and a woman's in `dóttir`, and the two share one
+  count
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the published counts, as
+  [Statistics Iceland's open data page](https://statice.is/publications/open-data-access) says;
+  the project's own [LICENSE](LICENSE) for the recalled names and their estimated counts
+- Attribution: "Source: Statistics Iceland" for the published counts; none required for the rest
+- Rebuild: `data-import/names-is.py`
+
 ## `kl_GL/first-name.tsv`, `last-name.tsv`
 
 - Source: [Statistics Greenland](https://bank.stat.gl)'s Statbank, in 2026: table NAXT5 for the first
@@ -1067,13 +1090,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 12 more
+## `sv_SE/birth-number.tsv` and 13 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`, `lt_LT/title.tsv`,
-  `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `misc/car.tsv`
-- Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv` and
-  `kl_GL/title.tsv` have no source, `lv_LV/title.tsv` holds the
+  `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`, `misc/car.tsv`
+- Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
+  `kl_GL/title.tsv` and `is_IS/title.tsv` have no source, `lv_LV/title.tsv` holds the
   abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
@@ -1177,17 +1200,17 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 10 more
+## `sv_SE/sex.tsv` and 11 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
-  `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`, `kl_GL/sex.tsv`
+  `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`, `kl_GL/sex.tsv`, `is_IS/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
   Denmark](https://www.dst.dk/en/)'s table [FOLK1A](https://www.statbank.dk/FOLK1A) on 1 January
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
-  Estonia, Lithuania, Latvia and France on 1 January 2025, a figure Eurostat marks provisional for
+  Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure Eurostat marks provisional for
   France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
@@ -1195,7 +1218,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
   the population on 1 January 2026; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
-  Germany, Estonia, Lithuania, Latvia, France and Finland; Statistics Greenland's "Data and content
+  Germany, Estonia, Lithuania, Latvia, France, Iceland and Finland; Statistics Greenland's "Data and content
   may be used with attribution."; public domain
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat"; "Source: Statistics Finland"; "Source: Statistics Greenland"; none required
