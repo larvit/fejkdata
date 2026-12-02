@@ -739,7 +739,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   on 1 January by age and sex", for Iceland in 2025: 389,401 people aged 0 to 99, 85,016 of them
   under 18, 242,676 aged 18 to 64 and 61,709 aged 65 to 99. The seventh and eighth digits of a
   kennitala, 14 or 15, are the ones that Registers Iceland's [synthetic
-  data](https://www.skra.is/gogn/gervigogn-thjodskrar/) has, and no data of it is copied
+  data](https://www.skra.is/gogn/gervigogn-thjodskrar/) has, and fejkdata copies none of that data
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat"
