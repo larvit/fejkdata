@@ -1,6 +1,6 @@
 # `bg_BG`
 
-`bg_BG`, Bulgarian, carries `first-name`, `last-name`, `person`, `sex` and `title`. `bg_BG.sex` is `жена` and `мъж`, and `bg_BG.title` is `д-р`, `проф.` and `доц.`, drawn whatever the sex. `{/bg_BG.person}` renders e.g. `Дарина Иванова`.
+`bg_BG`, Bulgarian, carries `first-name`, `last-name`, `person`, `sex` and `title`. `bg_BG.sex` is `жена` and `мъж`, and `bg_BG.title` is `д-р`, `проф.` and `доц.`, drawn whatever the sex. `{/bg_BG.person}` renders e.g. `Георги Иванов`.
 
 ## Bulgarian names
 
