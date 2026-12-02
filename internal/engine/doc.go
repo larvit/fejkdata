@@ -24,9 +24,9 @@
 //     on its first read and kept while its scope renders: `tree.NameBinding`,
 //     `render.namedPick`, `render.pickFrame`.
 //   - level, pick key, addressed key — `tree.PickKey`.
-//   - slot — the number a load gives each pick key of a name, which a named pick keeps
-//     that level's draw at, the variant drawn and the value read: `tree.PickSlots`,
-//     `load.placeFreshReads`, `render.levelDraw`.
+//   - slot — the number a load gives a pick key of a name. A named pick keeps what it drew
+//     at a level, the variant and the value read, at the slot of the level's key:
+//     `tree.PickSlots`, `load.placeFreshReads`, `render.levelDraw`.
 //   - pin — fixing which row of a table one path, or one named pick, uses:
 //     `tree.PinSet`, `render.namedPick.pins`, `render.followStep`.
 //   - link — a table's tie to its parent table, each row to its parent row:

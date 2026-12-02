@@ -3,7 +3,7 @@ package tree
 import "github.com/larvit/fejkdata/internal/invariant"
 
 // PickSlots numbers every key one name's pick can keep a draw under, so a render keeps the pick's
-// draws in a slice a slot indexes, and joins no key. Slot 0 is the key "", where the name's target
+// draws in a slice a slot indexes, and builds no key. Slot 0 is the key "", where the name's target
 // starts.
 //
 // A load fills it in two steps, and no render changes it:
@@ -28,10 +28,14 @@ func NewPickSlots() *PickSlots {
 	return &PickSlots{keys: []PickKey{""}, byKey: map[PickKey]int{"": 0}, placed: [][]placedRead{nil}}
 }
 
+// LeafSlot is the last of slots, a read's slot per level: the slot of the level the read's leaf
+// renders at.
+func LeafSlot(slots []int) int { return slots[len(slots)-1] }
+
 // Len is how many slots a pick of the name holds.
 func (p *PickSlots) Len() int { return len(p.keys) }
 
-// Key is the key slot numbers.
+// Key is the key that the load numbered slot.
 func (p *PickSlots) Key(slot int) PickKey { return p.keys[slot] }
 
 // Number is the slot of each of levels, numbering a key on first sight.

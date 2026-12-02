@@ -36,6 +36,9 @@ func (a Read) Named() *NameBinding { return a.named }
 // Slots is the slot of each of a's levels in the pick of the name a reads through.
 func (a Read) Slots() []int { return a.slots }
 
+// LeafSlot is the slot of a's last level, where the pick keeps what a's leaf renders.
+func (a Read) LeafSlot() int { return LeafSlot(a.slots) }
+
 func (a Read) Spelling() string { return a.spelling }
 
 func (a Read) Steps() []PathStep { return a.steps }
