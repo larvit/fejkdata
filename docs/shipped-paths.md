@@ -816,7 +816,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.DK</code>, 72 paths</summary>
+<summary><code>geo.DK</code>, 76 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -841,6 +841,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DK.locality.street.addresses` | real | `17` | Danmarks Adresseregister |
 | `geo.DK.locality.street.locality` | real | `Vissenbjerg` | Danmarks Adresseregister |
 | `geo.DK.locality.street.name` | real | `Mejseparken` | Danmarks Adresseregister |
+| `geo.DK.locality.street.postal-code` | real | `5492` | Danmarks Adresseregister |
 | `geo.DK.municipality` | real | `Aalborg` | Statistics Denmark's NUTS classification and FOLK1A |
 | `geo.DK.municipality.code` | real | `0851` | Statistics Denmark's NUTS classification and FOLK1A |
 | `geo.DK.municipality.locality` | real | `Storvorde` | Danmarks Adresseregister |
@@ -857,6 +858,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DK.municipality.locality.street.addresses` | real | `31` | Danmarks Adresseregister |
 | `geo.DK.municipality.locality.street.locality` | real | `Storvorde` | Danmarks Adresseregister |
 | `geo.DK.municipality.locality.street.name` | real | `Fælledparken` | Danmarks Adresseregister |
+| `geo.DK.municipality.locality.street.postal-code` | real | `9280` | Danmarks Adresseregister |
 | `geo.DK.municipality.name` | real | `Aalborg` | Statistics Denmark's NUTS classification and FOLK1A |
 | `geo.DK.municipality.population` | real | `226404` | Statistics Denmark's NUTS classification and FOLK1A |
 | `geo.DK.municipality.region` | real | `1081` | Statistics Denmark's NUTS classification and FOLK1A |
@@ -882,6 +884,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DK.region.municipality.locality.street.addresses` | real | `53` | Danmarks Adresseregister |
 | `geo.DK.region.municipality.locality.street.locality` | real | `Næstved` | Danmarks Adresseregister |
 | `geo.DK.region.municipality.locality.street.name` | real | `Carl Nielsens Vej` | Danmarks Adresseregister |
+| `geo.DK.region.municipality.locality.street.postal-code` | real | `4700` | Danmarks Adresseregister |
 | `geo.DK.region.municipality.name` | real | `Næstved` | Statistics Denmark's NUTS classification and FOLK1A |
 | `geo.DK.region.municipality.population` | real | `85276` | Statistics Denmark's NUTS classification and FOLK1A |
 | `geo.DK.region.municipality.region` | real | `1085` | Statistics Denmark's NUTS classification and FOLK1A |
@@ -892,11 +895,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.DK.street.addresses` | real | `52` | Danmarks Adresseregister |
 | `geo.DK.street.locality` | real | `Vorbasse` | Danmarks Adresseregister |
 | `geo.DK.street.name` | real | `Hovborgvej` | Danmarks Adresseregister |
+| `geo.DK.street.postal-code` | real | `6623` | Danmarks Adresseregister |
 
 </details>
 
 <details>
-<summary><code>geo.EE</code>, 75 paths</summary>
+<summary><code>geo.EE</code>, 79 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -922,6 +926,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.EE.locality.street.addresses` | real | `23` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.locality.street.locality` | real | `9133` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.locality.street.name` | real | `Tööstuse tn` | Maa- ja Ruumiamet's address data and settlement units |
+| `geo.EE.locality.street.postal-code` | real | `65201` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality` | real | `Vinni vald` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality.code` | real | `0901` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality.locality` | real | `Vinni alevik` | Maa- ja Ruumiamet's address data and settlement units |
@@ -939,6 +944,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.EE.municipality.locality.street.addresses` | real | `103` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality.locality.street.locality` | real | `9375` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality.locality.street.name` | real | `Põllu põik` | Maa- ja Ruumiamet's address data and settlement units |
+| `geo.EE.municipality.locality.street.postal-code` | real | `46601` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality.name` | real | `Vinni vald` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.municipality.population` | real | `6683` | Statistics Estonia's census table RL21003, summed over its settlements |
 | `geo.EE.municipality.region` | real | `0060` | Maa- ja Ruumiamet's address data and settlement units |
@@ -965,6 +971,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.EE.region.municipality.locality.street.addresses` | real | `93` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.region.municipality.locality.street.locality` | real | `6789` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.region.municipality.locality.street.name` | real | `Keskuse tee` | Maa- ja Ruumiamet's address data and settlement units |
+| `geo.EE.region.municipality.locality.street.postal-code` | real | `71101` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.region.municipality.name` | real | `Viljandi vald` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.region.municipality.population` | real | `13407` | Statistics Estonia's census table RL21003, summed over its settlements |
 | `geo.EE.region.municipality.region` | real | `0084` | Maa- ja Ruumiamet's address data and settlement units |
@@ -975,6 +982,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.EE.street.addresses` | real | `86` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.street.locality` | real | `9267` | Maa- ja Ruumiamet's address data and settlement units |
 | `geo.EE.street.name` | real | `Jõesuu tee` | Maa- ja Ruumiamet's address data and settlement units |
+| `geo.EE.street.postal-code` | real | `87603` | Maa- ja Ruumiamet's address data and settlement units |
 
 </details>
 
@@ -1159,14 +1167,14 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.LT</code>, 69 paths</summary>
+<summary><code>geo.LT</code>, 73 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
 | `geo.LT.address` | real, invented | `Lendros g. 69 ⏎ LT-99323 Pašyšiai` | real locality, postal code and street from the Address Register; the house number is invented |
 | `geo.LT.address.locality` | real | `Vilnius` | the Centre of Registers' Address Register |
 | `geo.LT.address.municipality` | real | `Vilniaus miesto savivaldybė` | the Centre of Registers' Address Register |
-| `geo.LT.address.postal-code` | real | `LT-07167` | the Centre of Registers' Address Register |
+| `geo.LT.address.postal-code` | real | `LT-08313` | the Centre of Registers' Address Register |
 | `geo.LT.address.region` | real | `Vilniaus apskritis` | the Centre of Registers' Address Register |
 | `geo.LT.address.street` | real | `Trinapolio g.` | the Centre of Registers' Address Register |
 | `geo.LT.address.street-number` | invented | `71D` | invented house numbers |
@@ -1180,9 +1188,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LT.locality.postal-code.code` | real | `LT-09322` | the Centre of Registers' Address Register |
 | `geo.LT.locality.postal-code.locality` | real | `31003` | the Centre of Registers' Address Register |
 | `geo.LT.locality.street` | real | `Treniotos g.` | the Centre of Registers' Address Register |
-| `geo.LT.locality.street.addresses` | real | `200` | the Centre of Registers' Address Register |
+| `geo.LT.locality.street.addresses` | real | `109` | the Centre of Registers' Address Register |
 | `geo.LT.locality.street.locality` | real | `31003` | the Centre of Registers' Address Register |
 | `geo.LT.locality.street.name` | real | `Treniotos g.` | the Centre of Registers' Address Register |
+| `geo.LT.locality.street.postal-code` | real | `LT-08121` | the Centre of Registers' Address Register |
 | `geo.LT.municipality` | real | `Šilutės rajono savivaldybė` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.code` | real | `88` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.locality` | real | `Šilutė` | the Centre of Registers' Address Register |
@@ -1195,9 +1204,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LT.municipality.locality.postal-code.code` | real | `LT-99142` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.locality.postal-code.locality` | real | `28500` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.locality.street` | real | `Taikos g.` | the Centre of Registers' Address Register |
-| `geo.LT.municipality.locality.street.addresses` | real | `252` | the Centre of Registers' Address Register |
+| `geo.LT.municipality.locality.street.addresses` | real | `90` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.locality.street.locality` | real | `28500` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.locality.street.name` | real | `Taikos g.` | the Centre of Registers' Address Register |
+| `geo.LT.municipality.locality.street.postal-code` | real | `LT-99122` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.name` | real | `Šilutės rajono savivaldybė` | the Centre of Registers' Address Register |
 | `geo.LT.municipality.population` | real | `37906` | the State Data Agency's table M3010202 |
 | `geo.LT.municipality.region` | real | `3` | the Centre of Registers' Address Register |
@@ -1219,9 +1229,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LT.region.municipality.locality.postal-code.code` | real | `LT-28188` | the Centre of Registers' Address Register |
 | `geo.LT.region.municipality.locality.postal-code.locality` | real | `29644` | the Centre of Registers' Address Register |
 | `geo.LT.region.municipality.locality.street` | real | `Aukštakalnio g.` | the Centre of Registers' Address Register |
-| `geo.LT.region.municipality.locality.street.addresses` | real | `633` | the Centre of Registers' Address Register |
+| `geo.LT.region.municipality.locality.street.addresses` | real | `196` | the Centre of Registers' Address Register |
 | `geo.LT.region.municipality.locality.street.locality` | real | `29644` | the Centre of Registers' Address Register |
 | `geo.LT.region.municipality.locality.street.name` | real | `Aukštakalnio g.` | the Centre of Registers' Address Register |
+| `geo.LT.region.municipality.locality.street.postal-code` | real | `LT-28177` | the Centre of Registers' Address Register |
 | `geo.LT.region.municipality.name` | real | `Utenos rajono savivaldybė` | the Centre of Registers' Address Register |
 | `geo.LT.region.municipality.population` | real | `37099` | the State Data Agency's table M3010202 |
 | `geo.LT.region.municipality.region` | real | `9` | the Centre of Registers' Address Register |
@@ -1232,11 +1243,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LT.street.addresses` | real | `44` | the Centre of Registers' Address Register |
 | `geo.LT.street.locality` | real | `31054` | the Centre of Registers' Address Register |
 | `geo.LT.street.name` | real | `Lėvens g.` | the Centre of Registers' Address Register |
+| `geo.LT.street.postal-code` | real | `LT-40100` | the Centre of Registers' Address Register |
 
 </details>
 
 <details>
-<summary><code>geo.LV</code>, 75 paths</summary>
+<summary><code>geo.LV</code>, 79 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1262,6 +1274,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LV.locality.street.addresses` | real | `26` | the State Land Service's State Address Register |
 | `geo.LV.locality.street.locality` | real | `100188845` | the State Land Service's State Address Register |
 | `geo.LV.locality.street.name` | real | `Peldu iela` | the State Land Service's State Address Register |
+| `geo.LV.locality.street.postal-code` | real | `LV-3264` | the State Land Service's State Address Register |
 | `geo.LV.municipality` | real | `Ērģemes pag.` | the State Land Service's State Address Register |
 | `geo.LV.municipality.code` | real | `0053400` | the State Land Service's State Address Register |
 | `geo.LV.municipality.locality` | real | `Ērģeme` | the State Land Service's State Address Register |
@@ -1279,6 +1292,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LV.municipality.locality.street.addresses` | real | `8` | the State Land Service's State Address Register |
 | `geo.LV.municipality.locality.street.locality` | real | `100190890` | the State Land Service's State Address Register |
 | `geo.LV.municipality.locality.street.name` | real | `Vītolu iela` | the State Land Service's State Address Register |
+| `geo.LV.municipality.locality.street.postal-code` | real | `LV-4711` | the State Land Service's State Address Register |
 | `geo.LV.municipality.name` | real | `Ērģemes pag.` | the State Land Service's State Address Register |
 | `geo.LV.municipality.population` | real | `655` | the Central Statistical Bureau's table RIG010 |
 | `geo.LV.municipality.region` | real | `0053000` | the State Land Service's State Address Register |
@@ -1305,6 +1319,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LV.region.municipality.locality.street.addresses` | real | `84` | the State Land Service's State Address Register |
 | `geo.LV.region.municipality.locality.street.locality` | real | `100192716` | the State Land Service's State Address Register |
 | `geo.LV.region.municipality.locality.street.name` | real | `Gravas iela` | the State Land Service's State Address Register |
+| `geo.LV.region.municipality.locality.street.postal-code` | real | `LV-4220` | the State Land Service's State Address Register |
 | `geo.LV.region.municipality.name` | real | `Kocēnu pag.` | the State Land Service's State Address Register |
 | `geo.LV.region.municipality.population` | real | `2691` | the Central Statistical Bureau's table RIG010 |
 | `geo.LV.region.municipality.region` | real | `0054000` | the State Land Service's State Address Register |
@@ -1315,6 +1330,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.LV.street.addresses` | real | `222` | the State Land Service's State Address Register |
 | `geo.LV.street.locality` | real | `100186271` | the State Land Service's State Address Register |
 | `geo.LV.street.name` | real | `Parka iela` | the State Land Service's State Address Register |
+| `geo.LV.street.postal-code` | real | `LV-3891` | the State Land Service's State Address Register |
 
 </details>
 
@@ -1479,7 +1495,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>geo.US</code>, 76 paths</summary>
+<summary><code>geo.US</code>, 80 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1505,6 +1521,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.US.locality.street.addresses` | real | `11` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.locality.street.locality` | real | `5357745` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.locality.street.name` | real | `SE 198th St` | Census Bureau ZCTA relationships and TIGER/Line |
+| `geo.US.locality.street.postal-code` | real | `98058` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.municipality` | real | `Snohomish County` | Census Bureau Gazetteer and population estimates |
 | `geo.US.municipality.code` | real | `53061` | Census Bureau Gazetteer and population estimates |
 | `geo.US.municipality.locality` | real | `Marysville` | Census Bureau Gazetteer and population estimates |
@@ -1522,6 +1539,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.US.municipality.locality.street.addresses` | real | `14` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.municipality.locality.street.locality` | real | `5343955` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.municipality.locality.street.name` | real | `19th Ave NE` | Census Bureau ZCTA relationships and TIGER/Line |
+| `geo.US.municipality.locality.street.postal-code` | real | `98271` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.municipality.name` | real | `Snohomish County` | Census Bureau Gazetteer and population estimates |
 | `geo.US.municipality.population` | real | `870656` | Census Bureau Gazetteer and population estimates |
 | `geo.US.municipality.region` | real | `WA` | Census Bureau Gazetteer and population estimates |
@@ -1549,6 +1567,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.US.region.municipality.locality.street.addresses` | real | `11` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.region.municipality.locality.street.locality` | real | `5337900` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.region.municipality.locality.street.name` | real | `22nd St SE` | Census Bureau ZCTA relationships and TIGER/Line |
+| `geo.US.region.municipality.locality.street.postal-code` | real | `98258` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.region.municipality.name` | real | `Snohomish County` | Census Bureau Gazetteer and population estimates |
 | `geo.US.region.municipality.population` | real | `870656` | Census Bureau Gazetteer and population estimates |
 | `geo.US.region.municipality.region` | real | `WA` | Census Bureau Gazetteer and population estimates |
@@ -1556,9 +1575,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `geo.US.region.population` | real | `8001020` | Census Bureau Gazetteer and population estimates |
 | `geo.US.region.timezone` | real | `America/Los_Angeles` | Census Bureau Gazetteer and population estimates |
 | `geo.US.street` | real | `N Aubrey L White Pkwy` | Census Bureau ZCTA relationships and TIGER/Line |
-| `geo.US.street.addresses` | real | `21` | Census Bureau ZCTA relationships and TIGER/Line |
+| `geo.US.street.addresses` | real | `10` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.street.locality` | real | `5367000` | Census Bureau ZCTA relationships and TIGER/Line |
 | `geo.US.street.name` | real | `N Aubrey L White Pkwy` | Census Bureau ZCTA relationships and TIGER/Line |
+| `geo.US.street.postal-code` | real | `99026` | Census Bureau ZCTA relationships and TIGER/Line |
 
 </details>
 
@@ -1567,10 +1587,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `lt_LT.address` | real, invented | `Ateities g. 91 ⏎ LT-36250 Panevėžys` | real locality, postal code and street from the Address Register; the house number is invented |
+| `lt_LT.address` | real, invented | `Ateities g. 91 ⏎ LT-37341 Panevėžys` | real locality, postal code and street from the Address Register; the house number is invented |
 | `lt_LT.address.locality` | real | `Vilnius` | the Centre of Registers' Address Register |
 | `lt_LT.address.municipality` | real | `Vilniaus miesto savivaldybė` | the Centre of Registers' Address Register |
-| `lt_LT.address.postal-code` | real | `LT-07167` | the Centre of Registers' Address Register |
+| `lt_LT.address.postal-code` | real | `LT-08313` | the Centre of Registers' Address Register |
 | `lt_LT.address.region` | real | `Vilniaus apskritis` | the Centre of Registers' Address Register |
 | `lt_LT.address.street` | real | `Trinapolio g.` | the Centre of Registers' Address Register |
 | `lt_LT.address.street-number` | invented | `71D` | invented house numbers |
@@ -1693,7 +1713,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `lv_LV.address` | real, invented | `Ugāles iela 91 ⏎ Liepāja, LV-3414` | real locality, postal code and street from the State Address Register; the house number is invented |
+| `lv_LV.address` | real, invented | `Ugāles iela 91 ⏎ Liepāja, LV-3407` | real locality, postal code and street from the State Address Register; the house number is invented |
 | `lv_LV.address.locality` | real | `Jēkabpils` | the State Land Service's State Address Register |
 | `lv_LV.address.municipality` | real | `Jēkabpils` | the State Land Service's State Address Register |
 | `lv_LV.address.postal-code` | real | `LV-5201` | the State Land Service's State Address Register |

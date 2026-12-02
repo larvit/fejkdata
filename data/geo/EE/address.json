@@ -9,7 +9,7 @@
     { "format": "{int(10,99)}{lower(1)}", "weight": 53388 },
     { "format": "{int(100,999)}{lower(1)}", "weight": 6166 }
   ],
-  "postal-code": "{l.postal-code.code}",
+  "postal-code": "{l.street.postal-code}",
   "locality": "{l.name}",
   "municipality": "{l..municipality.name}",
   "region": "{l..municipality..region.name}"
