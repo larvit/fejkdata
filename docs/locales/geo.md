@@ -1,6 +1,6 @@
 # `geo`
 
-The `geo` namespace holds one tree per country under its alpha-2 code: five [linked tables](../../README.md#linked-tables) named alike, and an `address` record binding one locality and drawing its postal code and its street inside it. In every country but `geo.SE` a street has one row per postal code it runs under, with that code in its `postal-code` column, and the record prints the street beside the code of the row it draws. A locale's `address` prints that record, and each of its columns describes the address printed.
+The `geo` namespace holds one tree per country under its alpha-2 code: five [linked tables](../../README.md#linked-tables) named alike, and an `address` record binding one locality and drawing a street inside it. In every country but `geo.SE` a street has one row per postal code it runs under, with that code in its `postal-code` column, and the record prints the street beside the code of the row it draws; `geo.SE` draws a postal code of the locality on its own. A locale's `address` prints that record, and each of its columns describes the address printed.
 
 | Table | `geo.DE` | `geo.DK` | `geo.EE` | `geo.FI` | `geo.FR` | `geo.LT` | `geo.LV` | `geo.NO` | `geo.SE` | `geo.US` | Weight |
 |-------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|--------|
@@ -19,8 +19,7 @@ What ports across countries is the five table names, their `name` column, select
 `da_DK.address` prints `geo.DK.address`, such as `Vestergade 12\n8000 Aarhus C`. A postdistrikt such
 as `København K` holds many postnumre. A kommune's `code` is four digits, `0101`, as the address register
 writes it, and a region's is `1084`, as DAGI, the register of Denmark's divisions, writes it. Christiansø ships no place: its addresses lie in the
-postdistrikt Gudhjem, on Bornholm. A Danish street sits under each postdistrikt where it has an address, as one row for each postnummer its addresses
-there carry, and `{/geo.DK.address}` prints the street beside the postnummer of the row it draws.
+postdistrikt Gudhjem, on Bornholm. A Danish street sits under each postdistrikt where it has an address.
 
 ## Estonian places
 
@@ -38,8 +37,7 @@ kind, written as the address data writes it: `tn`, `mnt` and `pst` for tänav, m
 locality with no street is left out, which leaves 1,131 localities holding 78% of the addresses, and leaves out four
 island municipalities whole: Kihnu, Muhu, Ruhnu and Vormsi. A letter to a küla names its vald and its maakond, which
 the record's `municipality` and `region` columns hold. An Estonian street sits under each locality where it has an
-address, as one row for each sihtnumber its addresses there carry, and `{/geo.EE.address}` prints the street beside the
-sihtnumber of the row it draws. A program showing the places credits "Haldus- ja asustusjaotus: Maa- ja Ruumiamet 01.11.2026" and "Source:
+address. A program showing the places credits "Haldus- ja asustusjaotus: Maa- ja Ruumiamet 01.11.2026" and "Source:
 Statistics Estonia", and passes the population columns on under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as
 [DATA-LICENSES.md](../../DATA-LICENSES.md) describes.
 
@@ -138,8 +136,7 @@ locality keeps its nine-digit code in the register. An address on a street is a 
 ciems or a pagasts is a house's name, such as `Riņņi`. A locality with no numbered address on a street is left out,
 which leaves 819 localities holding 83% of the addresses, and leaves out 141 pagasti whole. A house number may end in a
 capital letter, as in `4A`; a korpuss, as in `195 k-1`, is never drawn. A Latvian street sits under each locality where
-it has a numbered address, as one row for each pasta indekss its addresses there carry, and `{/geo.LV.address}` prints
-the street beside the pasta indekss of the row it draws. A program showing the places credits "Izmantoti Valsts adrešu reģistra informācijas
+it has a numbered address. A program showing the places credits "Izmantoti Valsts adrešu reģistra informācijas
 sistēmas dati" and "Centrālā statistikas pārvalde, Oficiālās statistikas portāls", links [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and says the data was changed, as
 [DATA-LICENSES.md](../../DATA-LICENSES.md) describes.
 
@@ -160,8 +157,7 @@ out, which leaves 7,066 localities holding 97% of the addresses, in all sixty mu
 that is not its municipality's seat names the municipality after the postal code. The record's `municipality` column
 holds that name. A house number may end in a capital letter, as in `17A`; a korpusas is never drawn. The register's files
 hold no point, so a Lithuanian locality has no `lat` or `lon`. A Lithuanian street sits under each locality where it
-has a numbered address, as one row for each pašto kodas its addresses there carry, and `{/geo.LT.address}` prints the
-street beside the pašto kodas of the row it draws. A program showing the places credits "VĮ Registrų centras, Adresų registras" and "Valstybės duomenų agentūra", links
+has a numbered address. A program showing the places credits "VĮ Registrų centras, Adresų registras" and "Valstybės duomenų agentūra", links
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and says the data was changed, as
 [DATA-LICENSES.md](../../DATA-LICENSES.md) describes.
 
@@ -191,6 +187,4 @@ drawn with odds by population, every state capital but Honolulu, and every place
 100,000 or more. A smaller city may be missing, so look one up in
 [`locality.tsv`](../../data/geo/US/locality.tsv) before selecting it. A region row
 carries its `timezone`, the state's predominant zone, and a locality its `lat` and
-`lon`. A US street sits under each place where it has an address range, as one row for
-each ZCTA its ranges there carry, and `{/geo.US.address}` prints the street beside the
-ZCTA of the row it draws.
+`lon`.
