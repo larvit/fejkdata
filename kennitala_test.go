@@ -14,8 +14,8 @@ import (
 func TestValidKennitalaChecksTheDateTheCenturyAndTheCheckDigit(t *testing.T) {
 	for code, want := range map[string]bool{
 		"1201743399": true, "1201741429": true, "1201741509": true, "0101001430": true, "2902001480": true,
-		"1201743398": false, "4504013150": false, "3002741429": false, "2902990920": false, "1201741428": false,
-		"1201741439": false, "1201743391": false, "120174339": false, "12017433990": false, "1201743a99": false,
+		"1201741428": true, "1201743388": false, "4504013150": false, "3002741429": false, "2902990920": false,
+		"1201741438": false, "2902001488": false, "1201741421": false, "1201741439": false, "1201743391": false, "120174339": false, "12017433990": false, "1201743a99": false,
 	} {
 		if got := fejktest.ValidKennitala(code); got != want {
 			t.Errorf("ValidKennitala(%q) = %v, want %v", code, got, want)
@@ -29,12 +29,12 @@ func kennitalaOf(t *testing.T, f *Generator, date string) string {
 }
 
 // A kennitala starts with the date as day, month and two digits of the year, then the two digits
-// Registers Iceland's synthetic data marks its kennitölur with, 14 or 15, a check digit and 9 for the
-// 1900s or 0 for the 2000s.
+// Registers Iceland's synthetic data marks its kennitölur with, 14 or 15, a check digit and 8 for the
+// 1800s, 9 for the 1900s or 0 for the 2000s.
 func TestBuiltinKennitalaStartsWithTheDateAndEndsInTheDigitOfItsCentury(t *testing.T) {
 	f := emptyGenerator(31)
 	for _, c := range []struct{ date, start, century string }{
-		{"19000101", "010100", "9"}, {"19741231", "311274", "9"}, {"19991231", "311299", "9"},
+		{"18000101", "010100", "8"}, {"18991231", "311299", "8"}, {"19000101", "010100", "9"}, {"19741231", "311274", "9"}, {"19991231", "311299", "9"},
 		{"20000229", "290200", "0"}, {"20260115", "150126", "0"}, {"20991231", "311299", "0"},
 	} {
 		t.Run(c.date, func(t *testing.T) {
@@ -49,19 +49,19 @@ func TestBuiltinKennitalaStartsWithTheDateAndEndsInTheDigitOfItsCentury(t *testi
 	}
 }
 
-// The check digit of the first eight digits is 11 less their sum modulo 11, and 0 where that sum is
-// 0. Where the sum is 1 the digit would be 10, which no kennitala holds, so the draw takes the other
-// of 14 and 15: 130160 would be 10 with 14 and 090160 would be 10 with 15. 120174 gives 2 with 14 and
-// 0 with 15, and 010100 gives 3 with 14 and 1 with 15.
+// The check digit makes the first nine digits, weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1, add up to a
+// multiple of 11, and no digit does it where the first eight give a sum of 1 modulo 11. Then the draw
+// takes the other of 14 and 15: 130160 gives that with 14 and 090160 with 15. 120174 and 010100 give
+// a digit with both.
 func TestBuiltinKennitalaTakesTheSeventhAndEighthDigitsThatGiveACheckDigit(t *testing.T) {
 	for _, c := range []struct {
 		date string
 		want map[string]bool
 	}{
-		{"19740112", map[string]bool{"1201741429": true, "1201741509": true}},
-		{"20000101", map[string]bool{"0101001430": true, "0101001510": true}},
-		{"19600113", nil},
-		{"19600109", nil},
+		{"19740112", map[string]bool{"14": true, "15": true}},
+		{"20000101", map[string]bool{"14": true, "15": true}},
+		{"19600113", map[string]bool{"15": true}},
+		{"19600109", map[string]bool{"14": true}},
 	} {
 		seen := map[string]bool{}
 		for seed := range uint64(200) {
@@ -69,20 +69,10 @@ func TestBuiltinKennitalaTakesTheSeventhAndEighthDigitsThatGiveACheckDigit(t *te
 			if !fejktest.ValidKennitala(got) {
 				t.Fatalf("seed %d: kennitala for %s = %q, want a valid one", seed, c.date, got)
 			}
-			seen[got] = true
-		}
-		if c.want == nil {
-			rr := map[string]bool{}
-			for got := range seen {
-				rr[got[6:8]] = true
-			}
-			if want := map[string]string{"19600113": "15", "19600109": "14"}[c.date]; len(rr) != 1 || !rr[want] {
-				t.Errorf("200 kennitölur for %s drew the seventh and eighth digits %v, want only %s", c.date, rr, want)
-			}
-			continue
+			seen[got[6:8]] = true
 		}
 		if fmt.Sprint(seen) != fmt.Sprint(c.want) {
-			t.Errorf("200 kennitölur for %s were %v, want %v", c.date, seen, c.want)
+			t.Errorf("200 kennitölur for %s drew the seventh and eighth digits %v, want %v", c.date, seen, c.want)
 		}
 	}
 }
@@ -106,9 +96,9 @@ func TestBuiltinKennitalaReadsTheDateOfABornCall(t *testing.T) {
 	}
 }
 
-func TestBuiltinKennitalaPrintsNoneForABornDayBefore1900(t *testing.T) {
-	f := emptyGenerator(35)
-	if got := mustRender(t, f, `{"format":"{kennitala(date)}","date":"{born(127,130,'20060102')}"}`); got != "" {
-		t.Errorf("kennitala for someone born before 1900 = %q, want nothing", got)
+func TestBuiltinKennitalaPrintsNoneForABornDayAfter2099(t *testing.T) {
+	f := engineOn(35, time.Date(2150, time.June, 1, 0, 0, 0, 0, time.UTC))
+	if got := mustRender(t, f, `{"format":"{kennitala(date)}","date":"{born(0,10,'20060102')}"}`); got != "" {
+		t.Errorf("kennitala for someone born after 2099 = %q, want nothing", got)
 	}
 }

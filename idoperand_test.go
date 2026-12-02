@@ -41,9 +41,6 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 			refused[`{"format":"{e distinct 2 joined '-' as n}`+strings.ReplaceAll(call, "d)", d+")")+`","m":"{n}","x":"1","e":["19680528","19680529","19680530"]}`] = "is not proven a date written 20060102"
 		}
 	}
-	for _, d := range []string{`"18991231"`, `"18000101"`, `"{date(1800-01-01,2099-12-31,'20060102')}"`, `"{date(1899-12-31,1900-01-01,'20060102')}"`} {
-		refused[`{"format":"{kennitala(d)}","d":`+d+`}`] = "is not proven a date written 20060102"
-	}
 	for tmpl, want := range refused {
 		t.Run(tmpl, func(t *testing.T) {
 			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
@@ -66,8 +63,7 @@ func TestAnIdCallLoadsAnOperandProvenUsable(t *testing.T) {
 		`{"format":"{isikukood(x,d)}","x":"1","d":{"format":"{e}","e":["18000101","{born(0,99,'20060102')}"]}}`,
 		`{"format":"{personaskods(d)}","d":"{date(1800-01-01,2099-12-31,'20060102')}"}`,
 		`{"format":"{personaskods(d)}","d":"{date(today-30,today,'20060102')}"}`,
-		`{"format":"{kennitala(d)}","d":["19000101","{born(0,99,'20060102')}"]}`,
-		`{"format":"{kennitala(d)}","d":"{date(1900-01-01,2099-12-31,'20060102')}"}`,
+		`{"format":"{kennitala(d)}","d":["18000101","{born(0,99,'20060102')}"]}`,
 		`{"format":"{f as q}{e where not q else '19680530' as d}{personaskods(d)}","f":"19680528","e":["19680528","19680529"]}`,
 		`{"format":"{f as q}{e where not q else q as d}{personaskods(d)}","f":"19680528","e":["19680528","19680529"]}`,
 		`{"format":"{f as q}{g as w}{e where not q else w as d}{personaskods(d)}","f":"19680528","g":"{born(0,99,'20060102')}","e":["19680528"]}`,
@@ -112,18 +108,6 @@ func TestAnIdCallReadsItsDateFromATableColumnOfDays(t *testing.T) {
 				t.Errorf("NewTemplate reading %s = %v, want an error mentioning %q", d, err, want)
 			}
 		})
-	}
-}
-
-func TestKennitalaNamesTheFirstYearItTakes(t *testing.T) {
-	for tmpl, want := range map[string]string{
-		`{"format":"{kennitala(d)}","d":"18991231"}`:                                    `"18991231" is no day of 1900 to 2099 written 20060102`,
-		`{"format":"{kennitala(d)}","d":"{date(1899-01-01,1999-12-31,'20060102')}"}`:    "may draw a day outside 1900 to 2099",
-		`{"format":"{personaskods(d)}","d":"{date(1799-01-01,1999-12-31,'20060102')}"}`: "may draw a day outside 1800 to 2099",
-	} {
-		if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
-			t.Errorf("compile(%s) = %v, want an error mentioning %q", tmpl, err, want)
-		}
 	}
 }
 

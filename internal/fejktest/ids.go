@@ -323,23 +323,21 @@ func atoi(s string) int {
 	return n
 }
 
-// ValidKennitala is the check of an Icelandic personal kennitala, with Registers Iceland's formula as
-// Wikipedia gives it: ten digits, where the first six are a date that exists written as day, month and
-// two digits of the year, the ninth is a check digit that makes the first nine, weighted 3, 2, 7, 6, 5,
-// 4, 3, 2 and 1, add up to a multiple of 11, and the tenth is 9 for the 1900s or 0 for the 2000s. A
-// company's kennitala adds 40 to the day and is no personal one.
+// ValidKennitala is the check of an Icelandic personal kennitala, with the formula of Registers
+// Iceland's page "Um kennitölur": ten digits, where the first six are a date that exists written as
+// day, month and two digits of the year, the ninth is a check digit that makes the first nine,
+// weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1, add up to a multiple of 11, and the tenth is 8 for the
+// 1800s, 9 for the 1900s or 0 for the 2000s. A company's kennitala adds 40 to the day and is no
+// personal one.
 func ValidKennitala(s string) bool {
-	if len(s) != 10 || DigitsOnly(s) != s || s[9] != '9' && s[9] != '0' {
+	if len(s) != 10 || DigitsOnly(s) != s || s[9] != '8' && s[9] != '9' && s[9] != '0' {
 		return false
 	}
 	return kennitalaDateExists(s) && kennitalaSum(s)%11 == 0
 }
 
 func kennitalaDateExists(s string) bool {
-	year := 1900 + atoi(s[4:6])
-	if s[9] == '0' {
-		year += 100
-	}
+	year := 1800 + 100*strings.IndexByte("890", s[9]) + atoi(s[4:6])
 	month, day := atoi(s[2:4]), atoi(s[:2])
 	d := time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC)
 	return d.Month() == time.Month(month) && d.Day() == day
