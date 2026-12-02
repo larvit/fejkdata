@@ -5,6 +5,7 @@ import (
 	"io/fs"
 
 	dadk "github.com/larvit/fejkdata/data/da_DK"
+	deat "github.com/larvit/fejkdata/data/de_AT"
 	dede "github.com/larvit/fejkdata/data/de_DE"
 	enus "github.com/larvit/fejkdata/data/en_US"
 	etee "github.com/larvit/fejkdata/data/et_EE"
@@ -41,6 +42,7 @@ var shipped = []struct {
 	modules   func() []fs.FS
 }{
 	{"da_DK", dadk.FS, dadk.Modules},
+	{"de_AT", deat.FS, deat.Modules},
 	{"de_DE", dede.FS, dede.Modules},
 	{"en_US", enus.FS, enus.Modules},
 	{"et_EE", etee.FS, etee.Modules},

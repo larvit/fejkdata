@@ -128,6 +128,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>de_AT</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `de_AT.first-name` | real | `Vihaan` | Statistik Austria's newborns' names |
+| `de_AT.first-name.count` | real | `6` | Statistik Austria's newborns' names |
+| `de_AT.first-name.name` | real | `Vihaan` | Statistik Austria's newborns' names |
+| `de_AT.first-name.sex` | real | `m` | Statistik Austria's newborns' names |
+| `de_AT.last-name` | real | `Wolf` | a language model's recall of names common in Austria, not checked against a register |
+| `de_AT.last-name.count` | real | `17408` | a language model's recall of names common in Austria, not checked against a register |
+| `de_AT.last-name.name` | real | `Wolf` | a language model's recall of names common in Austria, not checked against a register |
+| `de_AT.person` | real, invented | `Florian Ziegler` | real first and last names from the locale's name tables; the pairing is invented |
+| `de_AT.person.first` | real | `Nora` | Statistik Austria's newborns' names |
+| `de_AT.person.last` | real | `Schmied` | a language model's recall of names common in Austria, not checked against a register |
+| `de_AT.person.prefix` | real | `Mag. ` | hand-written |
+| `de_AT.person.sex` | real | `Frau` | Eurostat's table demo_pjan |
+| `de_AT.sex` | real | `Mann` | Eurostat's table demo_pjan |
+| `de_AT.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `de_AT.sex.count` | real | `4532880` | Eurostat's table demo_pjan |
+| `de_AT.sex.first-name` | real | `Osaid` | Statistik Austria's newborns' names |
+| `de_AT.sex.first-name.count` | real | `5` | Statistik Austria's newborns' names |
+| `de_AT.sex.first-name.name` | real | `Osaid` | Statistik Austria's newborns' names |
+| `de_AT.sex.first-name.sex` | real | `m` | Statistik Austria's newborns' names |
+| `de_AT.sex.name` | real | `Mann` | Eurostat's table demo_pjan |
+| `de_AT.title` | real | `Prof.` | hand-written |
+| `de_AT.title.name` | real | `Prof.` | hand-written |
+| `de_AT.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>de_DE</code>, 112 paths</summary>
 
 | Path | Kind | Example | Source |
