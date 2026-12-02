@@ -206,7 +206,7 @@ func TestNirFollowsAChoiceOfAsManyShapesAsTheCapAndNoMore(t *testing.T) {
 
 func TestNirJoinsAsManyShapePairsAsTheCapAndNoMore(t *testing.T) {
 	items := lettersAndOnes(33, 6)
-	files := map[string]string{"id": `"{/c}{digits(1)}{/c}{nir()}"`, "c": "[" + strings.Join(items[:32], ",") + "]"}
+	files := map[string]string{"id": `"{/c}{digits(7)}{/c}{nir()}"`, "c": "[" + strings.Join(items[:32], ",") + "]"}
 	wantNirRefusal(t, files, nirHoldsALetter)
 	files["c"] = "[" + strings.Join(items, ",") + "]"
 	wantNirRefusal(t, files, nirNoneProven)
