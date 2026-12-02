@@ -23,6 +23,14 @@ def cube(value: list[int | None], status: dict[str, str], sexes: dict[str, Any] 
 	}
 
 
+class Iceland(unittest.TestCase):
+	def test_it_reads_the_eurostat_table_of_iceland(self) -> None:
+		with mock.patch.object(sex_population, "eurostat", return_value=(189712, 199732)) as eurostat:
+			result: tuple[int, int] = sex_population.iceland("cache")
+		self.assertEqual(result, (189712, 199732))
+		eurostat.assert_called_once_with("cache", "IS")
+
+
 class Greenland(unittest.TestCase):
 	def read(self, answer: dict[str, Any]) -> tuple[int, int]:
 		with tempfile.TemporaryDirectory() as cache:
