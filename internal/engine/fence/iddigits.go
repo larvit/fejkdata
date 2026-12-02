@@ -12,6 +12,7 @@ import (
 // so the text never holds fewer digits than it says.
 type digitProof struct {
 	seen map[any]bool // the nodes and name bindings being bounded, so a cycle ends
+	done map[tree.Node]int
 }
 
 func (p digitProof) ops(ops []tree.Op) int {
@@ -70,8 +71,17 @@ func (p digitProof) node(n tree.Node) int {
 	if p.seen[n] {
 		return 0
 	}
+	if count, isDone := p.done[n]; isDone {
+		return count
+	}
 	p.seen[n] = true
-	defer delete(p.seen, n)
+	count := p.contents(n)
+	delete(p.seen, n)
+	p.done[n] = count
+	return count
+}
+
+func (p digitProof) contents(n tree.Node) int {
 	switch n := n.(type) {
 	case *tree.Choice:
 		return least(n.Items(), p.node)
