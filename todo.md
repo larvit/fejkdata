@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 799 | 0.10.0 |  | defect | **Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.** | 2 | 1 | 2 | 3 | 2 | 5.4 by 2 | 8.3 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
@@ -430,17 +429,6 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
-
-### 799. Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.
-
-A date read through a name whose where clause may fall back, as in `{e where not '19680528' else 'zz' as d}{personaskods(d)}`, loads and prints no code where the fallback is not a date. Prove the fallback too, as the fence's `proveRead` proves a digit operand's: a fallback of fixed text is checked as a date, and one that can't be proven refuses the template.
-
-Split from item 794 by a re-score on 2026-12-01.
-
-Touches:
-
-- `internal/engine/load/iddate.go`
-- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
 
 ### 795. Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.
 
