@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 800 | 0.10.0 |  | decision | **Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 2, 3 by 1 | 4.4 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 616 | 0.10.0 |  |  | **Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -424,21 +423,6 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
-
-### 800. Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.
-
-`nir()` completes the last thirteen letters and digits the template wrote before it. Where they are fewer, or no number once `2A` and `2B` are read as INSEE reads them, the call prints nothing, and the template loads and exits 0 with a NIR without its key in every row.
-
-Prove at load that the text before the call always holds those thirteen characters, and refuse the template otherwise, naming the call and the text. `fr_FR.nir` reads `{d.code}{d.commune}` from one row of `fr_FR.department`, whose code is two or three characters and whose commune fills the rest of the five that open the commune code. So the proof either follows the name `d` row by row, or the shipped data gains one column holding both, with a changelog entry and a re-pin of the shape.
-
-Touches:
-
-- `internal/engine/fence/iddate.go`
-- `internal/builtinfunc/idoperand.go`
-- `data/fr_FR/nir.json`
-- `data/fr_FR/department.tsv`
-- `README.md`: `### Functions` (small)
-- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
 
 ### 205. Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.
 
