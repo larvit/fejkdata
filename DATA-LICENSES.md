@@ -1128,8 +1128,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
   on 1 January by age and sex", for Belgium in 2025: 11,880,328 people aged 0 to 99, 2,332,698 of them
   under 18, 7,145,025 aged 18 to 64 and 2,402,605 aged 65 to 99
-- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
-  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Licence: reuse with acknowledgement of the source, as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) allows for statistical data, under
+  the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
 - Attribution: "Source: Eurostat"
 - Rebuild: —
 

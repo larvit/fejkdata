@@ -630,6 +630,7 @@ nb_NO.word-verb	real	Norsk ordbank bokmål 2005
 nl_BE.first-name	real	Statbel's first names of the population by municipality
 nl_BE.last-name	real	Statbel's table of the commonest family names
 nl_BE.national-register-number	valid	the check digits; no test series is published
+nl_BE.national-register-number.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 nl_BE.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 nl_BE.person.first	real	Statbel's first names of the population by municipality
 nl_BE.person.last	real	Statbel's table of the commonest family names
