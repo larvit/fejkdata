@@ -9,33 +9,33 @@ import (
 )
 
 // kennitalaWeights are the weights Registers Iceland's formula gives the first eight digits of a
-// kennitala: the check digit is 11 less their weighted sum modulo 11, and 0 where that sum is 0.
+// kennitala. The check digit is 11 less their weighted sum modulo 11, and 0 where that is 11.
 var kennitalaWeights = [8]int{3, 2, 7, 6, 5, 4, 3, 2}
 
 // kennitalaSyntheticDigits are the seventh and eighth digits that Registers Iceland's synthetic data
-// (https://www.skra.is/gogn/gervigogn-thjodskrar/) marks each kennitala with, where a real
-// person's are 20 to 99.
+// (https://www.skra.is/gogn/gervigogn-thjodskrar/) marks each kennitala with, where Registers
+// Iceland gives a real person the digits from 20 up.
 var kennitalaSyntheticDigits = [2]string{"14", "15"}
 
 func kennitalaPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		d, ok := IDDate(operands[0])
-		if !ok || d.Year() < 1900 {
+		if !ok {
 			return ""
 		}
 		return kennitalaOf(d, s.IntN(len(kennitalaSyntheticDigits)))
 	}
 }
 
-// kennitalaOf is the kennitala of someone born on d, a day of 1900 to 2099: the date as day, month
-// and two digits of the year, one of kennitalaSyntheticDigits, the check digit, and 9 for the 1900s
-// or 0 for the 2000s. A check digit of 10 is none, so it takes the other of the two pairs of digits,
-// whose sum differs by 2 modulo 11 and so is never 1 too.
+// kennitalaCenturies holds the last digit of a kennitala for each of the 1800s, the 1900s and the 2000s.
+const kennitalaCenturies = "890"
+
+// kennitalaOf is the kennitala of someone born on d: the date as day, month and two digits of the
+// year, one of kennitalaSyntheticDigits, the check digit, and the digit of the century. Where the
+// first pair of digits leaves a check digit of 10, which is none, it takes the other pair, since the
+// two pairs' sums differ by 2 modulo 11, so the other leaves 8 or 1, never 10.
 func kennitalaOf(d time.Time, first int) string {
-	century := "9"
-	if d.Year() >= 2000 {
-		century = "0"
-	}
+	century := string(kennitalaCenturies[(d.Year()-1800)/100])
 	for i := range kennitalaSyntheticDigits {
 		digits := d.Format("020106") + kennitalaSyntheticDigits[(first+i)%len(kennitalaSyntheticDigits)]
 		if check := kennitalaCheck(digits); check < 10 {
