@@ -5,9 +5,9 @@
 - The first names are Statistik Austria's open data OGDEXT_VORNAMEN_1 (CC BY 4.0, "Quelle: STATISTIK AUSTRIA"):
   the first given names of the children born in Austria, by year of birth, sex and political district. From 2010 on
   it counts every child, before that only those with Austrian nationality, so the years 2010 to 2025 are summed. A
-  name's count is the sum of its rows for one sex over the years and the districts, the rows of the names that fewer
-  than four children bear in a year included. A name that girls and boys both bear has a row under each sex. A label
-  that is not a name in letters, as `tsv.NAME` says, is dropped.
+  name's count is the sum of its rows for one sex over the years and the districts. A name that girls and boys both
+  bear has a row under each sex. The label `Mädchen`, German for "girl", is dropped, and so is a label that is not a
+  name in letters, as `tsv.NAME` says.
 - The last names are a language model's recall of names common in Austria, as no open register publishes them.
   `LAST_RECALLED` lists the commoner ones from the most to the least common, then a line `=`, then the rarer ones in
   no order. A commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count
@@ -27,6 +27,7 @@ URL = "https://data.statistik.gv.at/data/OGDEXT_VORNAMEN_1.csv"
 COLUMNS = ["C-JAHR-0", "C-WOHNBEZIRK-0", "C-GESCHLECHT-0", "F-VORNAME_NORMALISIERT", "F-ANZAHL_LGEB"]
 YEARS = range(2010, 2026)
 SEX = {"1": "m", "2": "f"}
+PLACEHOLDER = "Mädchen"
 OUT = Path(__file__).resolve().parent.parent / "data" / "de_AT"
 CACHE = Path(__file__).resolve().parent / "cache"
 
@@ -70,7 +71,7 @@ def firsts(cache: str) -> list[dict[str, object]]:
 		if sex not in SEX:
 			sys.exit(f"{year}: {name!r} has the sex code {sex!r}, not 1 or 2")
 		name = tsv.straight(name.strip())
-		if tsv.NAME.match(name):
+		if name != PLACEHOLDER and tsv.NAME.match(name):
 			counts[(name, SEX[sex])] = counts.get((name, SEX[sex]), 0) + int(count)
 	return [{"name": name, "sex": sex, "count": n} for (name, sex), n in sorted(counts.items())]
 
