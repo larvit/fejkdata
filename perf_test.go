@@ -162,8 +162,9 @@ func TestNoRecordAllocRegression(t *testing.T) {
 	}
 }
 
-// namedPickFS is a record x whose columns each read one pick of p: a field each, and home, whose
-// own read of city the pick keeps beside the column reading it.
+// namedPickFS holds a record x whose columns all read one pick of p. Twelve read a field each.
+// The column home prints p's home, whose format reads city, and the column city reads that city
+// through the name, so the pick keeps one draw for both.
 func namedPickFS() fstest.MapFS {
 	p := `{"format":"","home":{"format":"{city}","city":["E","F"]}`
 	x := `{"format":"","home":"{/p as q}{q.home}","city":"{q.home.city}"`
