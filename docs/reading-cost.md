@@ -3785,3 +3785,20 @@ Read most (opens and searches):
 - `data/lithuanian_test.go` 3
 - `data/name_tables_test.go` 3
 - `data_test.go` 3
+
+## Reading cost, chunk b1385634ab99, finished 2026-12-02T11:51:16Z
+
+155177 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/fejktest/ids.go` 7
+- `personaskods_test.go` 7
+- `idoperand_test.go` 6
+- `README.md` 4
+- `data/icelandic_test.go` 2
+- `data/latvian_test.go` 2
+- `data/lithuanian_asmenskodas_test.go` 2
+- `internal/engine/fence/iddate.go` 2
+- `data/is_IS/.fejkdata.json` 1
+- `data/lv_LV/personas-kods.json` 1
