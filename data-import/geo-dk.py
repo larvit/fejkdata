@@ -42,7 +42,7 @@ class Tally:
 
 	in_municipality: collections.Counter[tuple[str, str]] = field(default_factory=collections.Counter)
 	codes: collections.defaultdict[str, collections.Counter[str]] = field(default_factory=lambda: collections.defaultdict(collections.Counter))
-	streets: collections.Counter[tuple[str, str]] = field(default_factory=collections.Counter)
+	streets: collections.Counter[tuple[str, str, str]] = field(default_factory=collections.Counter)
 	numbers: collections.Counter[tuple[int, bool]] = field(default_factory=collections.Counter)
 
 
@@ -64,7 +64,7 @@ def tally(addresses: Iterable[Address]) -> Tally:
 		t.codes[place][code] += 1
 		t.numbers[geo.number_range(number, bool(letter))] += 1
 		if geo.cleanly_written(street):
-			t.streets[(place, street)] += 1
+			t.streets[(place, street, code)] += 1
 	return t
 
 
@@ -136,14 +136,14 @@ def main() -> None:
 	t = tally(addresses(cache))
 	points = {r["code"]: r for r in geo.geonames(cache, "DK") if r["lat"] is not None}
 	places = localities(t, people, points)
-	named = geo.top_streets(t.streets, a.street_share, a.min_streets, "addresses")
+	named = geo.paired_streets(t.streets, a.street_share, a.min_streets, "addresses")
 	regions = {"1" + c: {"code": "1" + c, "name": n, "population": dst[c], "timezone": TIMEZONE} for c, n in region_names.items()}
 	municipalities = {"0" + c: {"code": "0" + c, "name": n, "region": "1" + region_of[c], "population": dst[c]} for c, n in municipality_names.items() if c in dst and c != CHRISTIANSOE}
 	kept, dropped = geo.fence(regions, municipalities, places, named, t.codes)
 	geo.log_dropped_localities(dropped["locality"])
 	geo.exit_on_dropped_parents(dropped)
-	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named)
-	(out / "address.json").write_text(geo.address_json(t.numbers), encoding="utf-8")
+	geo.write_tables(out, kept, [{"code": c, "locality": loc, "addresses": n} for loc in kept["locality"] for c, n in t.codes[loc].items()], named, street=geo.PAIRED_STREET)
+	(out / "address.json").write_text(geo.address_json(t.numbers, paired=True), encoding="utf-8")
 
 
 if __name__ == "__main__":
