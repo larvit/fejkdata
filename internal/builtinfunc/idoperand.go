@@ -19,7 +19,7 @@ const (
 
 const IDDateLayout = "20060102"
 
-// IDShortDateLayout writes a day as the six digits that cpr and hetu complete and kennitala starts with.
+// IDShortDateLayout writes a day as the six digits DDMMYY.
 const IDShortDateLayout = "020106"
 
 // Completed is the text an id call completes, which its template printed before the call: text
