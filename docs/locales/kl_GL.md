@@ -1,7 +1,7 @@
 # `kl_GL`
 
 `kl_GL`, Greenlandic (Kalaallisut), carries `cpr`, `first-name`, `individ`, `last-name`, `person`, `sex` and `title`, built like [`da_DK`'s](da_DK.md):
-`kl_GL.sex` is `arnaq` and `angut`, and `kl_GL.title` is `dr.` and `prof.`, drawn whatever the sex. `{/kl_GL.person}` renders e.g. `Nuka Petersen`.
+`kl_GL.sex` is `arnaq` and `angut`, and `kl_GL.title` is `dr.` and `prof.`, drawn whatever the sex. `{/kl_GL.person}` renders e.g. `Ib Zeeb`.
 
 `first-name` and `last-name` hold each name that more than 24 people bear in Greenland, each weighted by its bearers in 2026, from
 [Statistics Greenland](https://bank.stat.gl)'s tables NAXT5 and NAXT1. The first names carry the sex of their bearers. A name borne
