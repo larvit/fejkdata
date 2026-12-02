@@ -1151,10 +1151,11 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
-  `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`, `nl_BE/title.tsv`, `misc/car.tsv`
+  `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
+  `nl_BE/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
-  `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv` and `nl_BE/title.tsv` have no source, `lv_LV/title.tsv` holds
-  the abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
+  `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv` and `nl_BE/title.tsv` have no source,
+  `lv_LV/title.tsv` holds the abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
 - Licence: —
@@ -1268,8 +1269,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Denmark](https://www.dst.dk/en/)'s table [FOLK1A](https://www.statbank.dk/FOLK1A) on 1 January
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
-  Austria, Belgium, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure Eurostat marks
-  provisional for France; the
+  Austria, Belgium, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure
+  Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
