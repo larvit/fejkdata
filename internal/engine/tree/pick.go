@@ -77,8 +77,8 @@ func AddressedKeys(reads map[*NameBinding][]*Read, l *LoadFinds) map[*NameBindin
 // that {p} renders at "" and the {p.first} beside it both key "first", and read one draw.
 //
 // first is the read's first level under the template's key; a read of the name must address it
-// for the pick to keep the read. Levels is the keys the pick keeps the read's draws under, and Key
-// the last of them, which its value is kept under.
+// for the pick to keep the read. Levels is the keys the pick keeps the read's draws under, and its
+// value under the last of them.
 type PlacedRead struct {
 	at     PickKey
 	levels []PickKey
@@ -90,9 +90,6 @@ func ReadAt(at PickKey, a Read) PlacedRead {
 }
 
 func (p PlacedRead) first() PickKey { return p.at.Under(p.levels[0]) }
-
-// Key is the key the pick keeps the read's value under, the last of Levels.
-func (p PlacedRead) Key() PickKey { return p.at.Under(p.levels[len(p.levels)-1]) }
 
 // Levels is the read's levels, each moved under the template's key.
 func (p PlacedRead) Levels() []PickKey {
