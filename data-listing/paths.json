@@ -1988,7 +1988,7 @@
 	{"path":"nl_BE.last-name.count","kind":["real"],"example":"155","source":"Statbel's table of the commonest family names"},
 	{"path":"nl_BE.last-name.name","kind":["real"],"example":"West","source":"Statbel's table of the commonest family names"},
 	{"path":"nl_BE.national-register-number","kind":["valid"],"example":"04121316728","source":"the check digits; no test series is published"},
-	{"path":"nl_BE.national-register-number.birth","kind":["valid"],"example":"19501203","source":"the check digits; no test series is published"},
+	{"path":"nl_BE.national-register-number.birth","kind":["invented"],"example":"19501203","source":"the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly"},
 	{"path":"nl_BE.person","kind":["real","invented"],"example":"Georges Zutterman","source":"real first and last names from the locale's name tables; the pairing is invented"},
 	{"path":"nl_BE.person.first","kind":["real"],"example":"Pauline","source":"Statbel's first names of the population by municipality"},
 	{"path":"nl_BE.person.last","kind":["real"],"example":"Van Herck","source":"Statbel's table of the commonest family names"},

@@ -2180,7 +2180,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nl_BE.last-name.count` | real | `155` | Statbel's table of the commonest family names |
 | `nl_BE.last-name.name` | real | `West` | Statbel's table of the commonest family names |
 | `nl_BE.national-register-number` | valid | `04121316728` | the check digits; no test series is published |
-| `nl_BE.national-register-number.birth` | valid | `19501203` | the check digits; no test series is published |
+| `nl_BE.national-register-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `nl_BE.person` | real, invented | `Georges Zutterman` | real first and last names from the locale's name tables; the pairing is invented |
 | `nl_BE.person.first` | real | `Pauline` | Statbel's first names of the population by municipality |
 | `nl_BE.person.last` | real | `Van Herck` | Statbel's table of the commonest family names |
