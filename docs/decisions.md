@@ -2797,12 +2797,12 @@ Valid while Registers Iceland's synthetic data keeps 14 and 15 in those places, 
 
 ## `nl_BE`'s names are Statbel's Flemish counts
 
-2026-12-02, in the chunk that added `nl_BE`. Goal 3.2. Statbel publishes counts of both first and last names under CC BY 4.0, so `nl_BE` doesn't apply the project principle on name tables with no open bulk file.
+2026-12-02, by the chunk of item 622, which added `nl_BE`. Goal 3.2. Statbel publishes counts of both first and last names under CC BY 4.0, so `nl_BE` doesn't apply the project principle on name tables with no open bulk file.
 
-`nl_BE` is Flemish Dutch, so its names are the Flemish Region's. Statbel's first-name files list the people of each municipality by sex, and a name only where five or more people of that municipality bear it. A name weighs the sum of its rows for a sex over the municipalities whose NIS code starts with 1, 3, 4, 7, 23 or 24, which are those of the five Flemish provinces. A name that is rarer in every municipality has no row, and the lowest first-name weight is 5. Statbel's family-name table holds the 10,000 commonest names with a column per region, and `last-name` takes the Flemish Region's, whose lowest count is 105. A name with a character outside the shipped letters, such as `Op 't Eynde`, is dropped, as in every locale.
+`nl_BE` is Flemish Dutch, so its names are the Flemish Region's. Statbel's first-name files list the people of each municipality by sex, and a name only where five or more people of that municipality bear it. A name weighs the sum of its rows for a sex over the municipalities whose NIS code starts with 1, 3, 4, 7, 23 or 24, which are the Flemish Region's. A name that fewer than five people bear in every municipality has no row, and the lowest first-name weight is 5. Statbel's family-name table holds the 10,000 commonest names with a column per region, and `last-name` takes the Flemish Region's, whose lowest count is 105. The import drops a name that `tsv.NAME` refuses, such as `Op 't Eynde`, whose `'t` has one letter after its apostrophe.
 
-`nl_BE.sex` weighs the people of each sex in Belgium as a whole, from Eurostat's table `demo_pjan`, as for the other Eurostat countries. The weights say how many women and men Belgium has, not Flanders. The ratio differs little, and the sex counts only choose `sex[f]` against `sex[m]`.
+`nl_BE.sex` weighs the people of each sex in Belgium as a whole, from Eurostat's table `demo_pjan`, as for the other Eurostat countries. The weights say how many women and men Belgium has, not Flanders. No draw of `nl_BE.person` reads them: they only weigh `sex[f]` against `sex[m]` where a template draws a sex first.
 
-Rejected: Brussels' and Wallonia's names, since the locale is Flemish; and a language model's recall, since an open table exists.
+Rejected: Brussels' and Wallonia's names, since the locale is Flemish; a language model's recall, since an open table exists; and the Flemish Region's women and men from Statbel's population structure table, since it would add a second import for weights that no `person` draw reads.
 
 Valid while Statbel keeps publishing both tables under CC BY 4.0.
