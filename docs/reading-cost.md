@@ -3836,3 +3836,20 @@ Read most (opens and searches):
 - `CHANGELOG.md` 1
 - `README.md` 1
 - `data/austrian_test.go` 1
+
+## Reading cost, chunk fce30abd9f3d, finished 2026-12-02T14:57:01Z
+
+136381 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `shipped_test.go` 6
+- `data-import/sex-population.py` 5
+- `data/locales_test.go` 5
+- `data_test.go` 4
+- `README.md` 2
+- `data-import/names-at.py` 2
+- `data/de_AT/sex.tsv` 2
+- `data/de_AT/title.tsv` 2
+- `compose.yaml` 1
+- `data-import/geo_test.py` 1
