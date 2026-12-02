@@ -7,10 +7,11 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// A shape is the letters and digits that some text may hold, in order, one byte each: shapeTwo
-// for what is always a 2, shapeDigit for any other digit and for one that may be a 2, shapeAB for
-// an A or a B, and shapeLetter for any other letter. It keeps the last ShapeLength of them, which is all an id call reads. A shape that opens
-// with ShapeAny stands for text of which only the letters and digits after it are known.
+// A shape is the letters and digits that some text may hold, in order, one byte each: shapeAB for
+// an A or a B, shapeLetter for any other letter, shapeTwo for what is always a 2 and may come
+// before an A or a B, and shapeDigit for any other digit. It keeps the last ShapeLength of them,
+// which is all an id call reads. A shape that opens with ShapeAny stands for text of which only the
+// letters and digits after it are known.
 const (
 	ShapeAny    = "?"
 	ShapeLength = nirLength
@@ -44,13 +45,21 @@ func shapeByte(c byte) byte {
 	return shapeLetter
 }
 
-// JoinShapes is the shape of text of the shape before followed by text of the shape after.
+// JoinShapes is the shape of text of the shape before followed by text of the shape after. A 2 that
+// a digit or another letter follows is a digit like any other, so text of fixed digits has one shape
+// per length, or two where it may end in a 2.
 func JoinShapes(before, after string) string {
 	if strings.HasPrefix(after, ShapeAny) {
 		return after
 	}
-	joined := before + after
-	return joined[max(0, len(joined)-ShapeLength):]
+	joined := []byte(before + after)
+	joined = joined[max(0, len(joined)-ShapeLength):]
+	for i := 0; i+1 < len(joined); i++ {
+		if joined[i] == shapeTwo && joined[i+1] != shapeAB {
+			joined[i] = shapeDigit
+		}
+	}
+	return string(joined)
 }
 
 // CallShapes are the shapes of what a call to name may print, nil where nothing says them.
