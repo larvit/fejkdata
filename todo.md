@@ -423,6 +423,10 @@ The project principle "A national id whose issuer publishes no test series and n
 
 Recommendation: reword the principle to "weighted by age band where the id holds a date", and list `hr_HR.oib` under "Applied by". Item 635 left AGENTS.md as it was, and says on the locale's page that a drawn OIB may be a living person's or a company's.
 
+Touches:
+
+- `AGENTS.md`
+
 ### 635. Add `hr_HR`'s national personal id, the OIB, with its check digits.
 
 Format: 11 digits, ten random and one control digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.

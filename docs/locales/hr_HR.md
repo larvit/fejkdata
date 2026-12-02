@@ -14,8 +14,8 @@ A Croatian family name is the same for a woman and a man, so `last-name` has no 
 
 ## Croatian OIB
 
-`hr_HR.oib` is a Croatian personal identification number, the OIB (osobni identifikacijski broj) that Croatia gives each person and company: 11 digits, such as `12345678903`. The first ten are random and hold no date or sex. The last is the control digit of ISO 7064 MOD 11,10 over them, which [python-stdnum](https://arthurdejong.org/python-stdnum/doc/stdnum.hr.oib) checks. [Wikipedia](https://en.wikipedia.org/wiki/National_identification_number) states the length and the random digits.
+`hr_HR.oib` is a Croatian personal identification number, the OIB (osobni identifikacijski broj) that Croatia gives each person and company: 11 digits, such as `12345678903`. The first ten are random and hold no date or sex. The last is the control digit of ISO 7064 MOD 11,10 over them, the check of [python-stdnum](https://arthurdejong.org/python-stdnum/doc/stdnum.hr.oib). [Wikipedia](https://en.wikipedia.org/wiki/National_identification_number) gives the length and says the ten are random.
 
-A number drawn here may be a living person's or a company's. No issuer was found to publish a series for tests or one it never issues, so `hr_HR.oib` draws any ten digits and the control digit that goes with them, and python-stdnum accepts every one. Ten digits allow about ten billion numbers, so a fixture of 100,000 rows has about a 40% chance of repeating one, and a `UNIQUE` column needs a category of your own.
+A number drawn here may be a living person's or a company's. No issuer was found to publish a series for tests or one it never issues, so `hr_HR.oib` draws any ten digits and the control digit that goes with them. python-stdnum accepts every number drawn. Ten digits allow about ten billion numbers, so a fixture of 100,000 rows has about a 40% chance of repeating one, and a `UNIQUE` column needs a category of your own.
 
 `hr_HR.oib` renders the builtin `{oib()}`, which a template can call with no locale loaded.
