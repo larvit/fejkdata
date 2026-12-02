@@ -440,12 +440,11 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [`streets.updated.csv`](https://github.com/openpotato/openplzapi.data/blob/main/src/de/osm/streets.updated.csv)
   extracts them, fetched on 1 December 2026: each street's name, read with `Str.` spelled out as
   `Straße`, and its postal code, Gemeinde, borough and suburb, which place it in a locality of
-  `geo/DE/locality.tsv`. A name with a quotation mark, a bracket, a colon or a mark that joins
+  `geo/DE/locality.tsv` and give it a row for each postal code it runs under there. A name with a quotation mark, a bracket, a colon or a mark that joins
   two names is left out, as is a mapper's note, a cycle route, an access road or a numbered
   section of a road, and so is a street that fits no place. A place ships a tenth of its street
-  names, at least ten or all it has, the names the extract lists most often in it first, and
-  every street of
-  a place weighs the same. A place with no street is left out of `locality.tsv` and
+  names, at least ten or all it has, the names the extract lists most often in it first, each
+  with all its postal codes, and every row of a place weighs the same. A place with no street is left out of `locality.tsv` and
   `postal-code.tsv`
 - Licence: [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL),
   share-alike: a database made from the table stays under the ODbL
