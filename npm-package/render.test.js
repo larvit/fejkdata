@@ -81,7 +81,7 @@ test("a runtime with no process.getBuiltinModule fetches the WebAssembly, as a b
 	};
 	let loading;
 	try {
-		// load reads process.getBuiltinModule before its first await, so it is hidden only while load starts.
+		// load reads process.getBuiltinModule before it returns, so it is hidden only while load starts.
 		process.getBuiltinModule = undefined;
 		loading = fresh.load();
 	} finally {
