@@ -24,6 +24,10 @@ class Firsts(unittest.TestCase):
 		rows = firsts("2012;101;1;Hans-Peter;3\r\n2012;101;1;B3rt;3\r\n2012;101;1;O’Brien;2\r\n")
 		self.assertEqual(rows, [("Hans-Peter", "m", 3), ("O'Brien", "m", 2)])
 
+	def test_the_label_for_a_girl_that_has_no_name_yet_is_dropped(self) -> None:
+		rows = firsts("2012;101;2;Mädchen;3\r\n2012;101;2;Anna;3\r\n")
+		self.assertEqual(rows, [("Anna", "f", 3)])
+
 	def test_a_sex_code_but_1_and_2_stops_the_script(self) -> None:
 		with self.assertRaises(SystemExit):
 			firsts("2012;101;3;Alex;3\r\n")
