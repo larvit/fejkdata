@@ -25,5 +25,18 @@ func checkIDCompleted(ops []tree.Op, i int) error {
 	if n := (digitProof{seen: seen, done: map[tree.Node]int{}}).ops(before); n < c.Digits {
 		return fmt.Errorf("the text before the call is not proven to hold %d digits, only %d; write them as fixed text, {digits(n)} or {int(min,max)}, here or in the fields that text reads", c.Digits, n)
 	}
+	if c.NIR {
+		return checkNIRCompleted(before, seen)
+	}
+	return nil
+}
+
+// checkNIRCompleted refuses text some shape of which nir() cannot complete.
+func checkNIRCompleted(before []tree.Op, seen map[any]bool) error {
+	for _, shape := range (shapeProof{seen: seen, done: map[tree.Node][]string{}}).ops(before) {
+		if why := builtinfunc.NIRUnproven(shape); why != "" {
+			return fmt.Errorf("the text before the call is not proven to end in the thirteen characters a NIR's key completes: %s; write the sex, the year and month of birth, the place and the order number as fixed digits, {digits(n)}, {int(min,max)} or {born(min,max,'0601')}, here or in the fields that text reads", why)
+		}
+	}
 	return nil
 }

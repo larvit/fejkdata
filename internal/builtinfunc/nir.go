@@ -3,6 +3,8 @@ package builtinfunc
 import (
 	"fmt"
 	"strconv"
+
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // nirLength is the number of characters of a NIR before its key: the sex, the year and month of
@@ -11,11 +13,11 @@ const nirLength = 13
 
 // nirKey is the key of the NIR made of the last nirLength letters and digits of emitted, as INSEE
 // defines it: 97 less the remainder of the number divided by 97, where Corsica's 2A and 2B count as
-// 19 and 18. It is empty where those characters are not that many, or not a number.
+// 19 and 18. The load proved those characters are that many, and a number.
 func nirKey(emitted string) string {
 	n, ok := nirNumber(alnumTail(emitted, nirLength))
 	if !ok {
-		return ""
+		panic(invariant.Broken("nir() follows %q, which does not end in the thirteen characters the load proved", emitted))
 	}
 	return fmt.Sprintf("%02d", 97-n%97)
 }

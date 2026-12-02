@@ -1171,15 +1171,25 @@ Both proofs, and the date operand's, read a name's where clause too. Where the c
 value, its fallback must pass the same proof, and a clause without one prints an empty string,
 which doesn't.
 
-Three cases still load and write a wrong id or none, since the load can't prove them:
+`nir()` completes the last thirteen letters and digits its own template wrote before it, and the
+load proves those as well. It used to print no key where they were fewer, or no number. The load
+follows every shape the text may take: which of its letters and digits is a digit, a `2`, an `A` or
+`B`, or another letter. Fixed text, `digits(n)`, `int(min,max)` from 0 up, and a `born` or `date`
+call whose layout writes only `2006`, `06`, `01` and `02` have known shapes, and so do reads of
+those. Anything else is unproven, and so is text of more than 1024 shapes. Each shape must end in
+thirteen digits, where the sixth and seventh may be `2A` or `2B`. The load follows a table column
+cell by cell, and doesn't follow a name from one read to the next. So `{d.code}{d.commune}` over a
+table whose codes are two or three characters is refused, though each row holds five. A new column
+of `fr_FR.department`, `commune-code`, holds both for `fr_FR.nir` to read: following a name row by
+row would need the proof to repeat what a render does with a pick.
+
+Two cases still load and write a wrong id or none, since the load can't prove them:
 
 - A `born` call, or a `date` call counted from today, can draw a day outside 1800 to 2099.
 - `{cpr(x)}` and `{hetu(x)}` take the year that the digits before them name, counted back from
   today, and their tables may not write that year.
-- `nir()` completes the text before it, and the load doesn't prove that text. `todo.md` item 800
-  refuses such a template at load.
 
-The first two depend on the date the caller gives, which the load doesn't see.
+Both depend on the date the caller gives, which the load doesn't see.
 
 ## The US given names come from a mirror of the SSA file
 

@@ -6,7 +6,7 @@
 		"fr_FR.company-coined": {"paths":["","count","word"]},
 		"fr_FR.company-word": {"paths":["","count","word"]},
 		"fr_FR.date": {"paths":[""]},
-		"fr_FR.department": {"paths":["","code","commune"]},
+		"fr_FR.department": {"paths":["","code","commune","commune-code"]},
 		"fr_FR.email": {"paths":["","domain","local","local.n","reserved"]},
 		"fr_FR.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"fr_FR.last-name": {"paths":["","count","name"]},

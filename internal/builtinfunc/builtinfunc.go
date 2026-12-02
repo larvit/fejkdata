@@ -41,6 +41,9 @@ type builtin struct {
 	completes Completed
 	// leastDigits is the fewest digits a call always prints; nil where nothing bounds them.
 	leastDigits func(p parsed) int
+	// shapes are the shapes of what a call may print, as idshape.go defines a shape; nil where
+	// nothing says them.
+	shapes func(args []string, p parsed) []string
 	// proveNumber bounds the number a call's text reads as, token its body, and says which
 	// datatypes that text is not; set it where every render reads as a finite number, which
 	// makes the call a calc operand, and leave it nil otherwise.

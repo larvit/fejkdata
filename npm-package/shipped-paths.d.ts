@@ -598,6 +598,7 @@ export type ShippedPath =
 	| "fr_FR.department"
 	| "fr_FR.department.code"
 	| "fr_FR.department.commune"
+	| "fr_FR.department.commune-code"
 	| "fr_FR.email"
 	| "fr_FR.email.domain"
 	| "fr_FR.email.local"
