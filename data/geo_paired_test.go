@@ -9,7 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-var pairedCountries = []string{"FI", "FR", "NO"}
+var pairedCountries = []string{"DE", "FI", "FR", "NO"}
 
 // geoPairs returns each row of a table as its cells under the named columns, joined by a tab.
 func geoPairs(t *testing.T, country, table string, columns ...string) map[string]bool {
