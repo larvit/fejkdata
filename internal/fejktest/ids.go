@@ -238,6 +238,24 @@ func steuerCheckDigit(d [11]int) int {
 	return (11 - product) % 10
 }
 
+// ValidOIB is the check on a Croatian OIB: eleven digits, the last the control digit of ISO 7064
+// MOD 11,10 over the first ten, which python-stdnum's `hr.oib` and Wikipedia's page on national
+// identification numbers state.
+func ValidOIB(s string) bool {
+	if len(s) != 11 || DigitsOnly(s) != s {
+		return false
+	}
+	carry := 10
+	for _, r := range s[:10] {
+		sum := (int(r-'0') + carry) % 10
+		if sum == 0 {
+			sum = 10
+		}
+		carry = 2 * sum % 11
+	}
+	return int(s[10]-'0') == (11-carry)%10
+}
+
 // ValidNir is INSEE's check of a NIR: thirteen digits, where Corsica's department may be 2A or
 // 2B, then a key that is 97 less the remainder of those digits divided by 97, with 2A and 2B
 // counted as 19 and 18.
