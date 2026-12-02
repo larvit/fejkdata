@@ -17,8 +17,7 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 616 | 0.10.0 |  |  | **Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 617 | 0.10.0 | 616 |  | **Add `de_AT`'s national personal id, the social insurance number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 617 | 0.10.0 |  |  | **Add `de_AT`'s national personal id, the social insurance number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 622 | 0.10.0 |  |  | **Add `nl_BE` with its given names by sex, last names and titles, and `nl_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 623 | 0.10.0 | 622 |  | **Add `nl_BE`'s national personal id, the national register number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 628 | 0.10.0 |  |  | **Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -80,7 +79,7 @@
 | 772 | 0.10.0 |  |  | **Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 775 | 0.10.0 |  |  | **Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 326 | 0.10.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 618 | 0.10.0 | 616 |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 618 | 0.10.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 624 | 0.10.0 | 622 |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 630 | 0.10.0 | 628 |  | **Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 636 | 0.10.0 | 634 |  | **Add `hr_HR.phone`, drawn from Croatia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
@@ -103,7 +102,7 @@
 | 790 | 0.10.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 593 | 0.10.0 | 567 |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
 | 328 | 0.10.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 619 | 0.10.0 | 616 |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 619 | 0.10.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 625 | 0.10.0 | 622 |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 631 | 0.10.0 | 628 |  | **Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 637 | 0.10.0 | 634 |  | **Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
@@ -167,7 +166,7 @@
 | 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.10.0 |  | decision | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 620 | 0.10.0 | 616 |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 632 | 0.10.0 | 628 |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 638 | 0.10.0 | 634 |  | **Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 650 | 0.10.0 | 646 |  | **Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -422,47 +421,6 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
-
-### 616. Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.
-
-nl_BE|BE|Belgium|national register number|y
-bg_BG|BG|Bulgaria|EGN|y
-hr_HR|HR|Croatia|OIB|y
-el_CY|CY|Cyprus|identity card number|n
-cs_CZ|CZ|Czechia|rodné číslo|y
-el_GR|GR|Greece|AMKA|y
-hu_HU|HU|Hungary|personal identification number|y
-en_IE|IE|Ireland|PPS number|y
-it_IT|IT|Italy|codice fiscale|y
-fr_LU|LU|Luxembourg|national identification number|y
-mt_MT|MT|Malta|identity card number|n
-nl_NL|NL|the Netherlands|BSN|y
-pl_PL|PL|Poland|PESEL|y
-pt_PT|PT|Portugal|NIF|y
-ro_RO|RO|Romania|CNP|y
-sk_SK|SK|Slovakia|rodné číslo|y
-sl_SI|SI|Slovenia|EMŠO|y
-es_ES|ES|Spain|DNI|y
-
-Touches:
-
-- `data/de_AT/.fejkdata.json`
-- `data/de_AT/fs.go`
-- `data/de_AT/first-name.json`
-- `data/de_AT/last-name.json`
-- `data/de_AT/person.json`
-- `data/de_AT/sex.json`
-- `data/de_AT/title.json`
-- `data/modules.go`
-- `data-import/names-at.py`
-- `docs/locales/de_AT.md`
-- `DATA-LICENSES.md`
-- `data-listing/kinds-and-sources.tsv`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `testdata/shipped_shape.txt`
-- `README.md`
 
 ### 617. Add `de_AT`'s national personal id, the social insurance number, with its check digits.
 
