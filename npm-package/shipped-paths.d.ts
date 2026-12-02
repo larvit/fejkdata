@@ -139,6 +139,8 @@ export type ShippedPath =
 	| "de_AT.sex.first-name.name"
 	| "de_AT.sex.first-name.sex"
 	| "de_AT.sex.name"
+	| "de_AT.social-insurance-number"
+	| "de_AT.social-insurance-number.birth"
 	| "de_AT.title"
 	| "de_AT.title.name"
 	| "de_AT.title.share"

@@ -136,6 +136,8 @@
 	{"path":"de_AT.sex.first-name.name","kind":["real"],"example":"Osaid","source":"Statistik Austria's newborns' names"},
 	{"path":"de_AT.sex.first-name.sex","kind":["real"],"example":"m","source":"Statistik Austria's newborns' names"},
 	{"path":"de_AT.sex.name","kind":["real"],"example":"Mann","source":"Eurostat's table demo_pjan"},
+	{"path":"de_AT.social-insurance-number","kind":["valid"],"example":"2368031250","source":"the check digit; no test series is published"},
+	{"path":"de_AT.social-insurance-number.birth","kind":["invented"],"example":"19501203","source":"the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly"},
 	{"path":"de_AT.title","kind":["real"],"example":"Prof.","source":"hand-written"},
 	{"path":"de_AT.title.name","kind":["real"],"example":"Prof.","source":"hand-written"},
 	{"path":"de_AT.title.share","kind":["real"],"example":"1","source":"hand-written"},

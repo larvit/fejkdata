@@ -45,9 +45,9 @@ func TestBuiltinSocialInsuranceNumberEndsWithTheDateAsDayMonthAndTwoDigitsOfTheY
 	}
 }
 
-// No source states which serial numbers the register gives, so all of 100 to 999 are drawn: the
-// first digit is never 0, which python-stdnum refuses, and a serial whose sum is 10 modulo 11,
-// which has no check digit, is left out.
+// The serial is 100 to 999, which Wikipedia's article on the Sozialversicherungsnummer takes from the
+// Hauptverband der österreichischen Sozialversicherungsträger. Where its sum gives 10 modulo 11, which
+// no digit writes, the register adds 1 to the serial, so the draw takes another serial.
 func TestBuiltinSocialInsuranceNumberDrawsASerialFrom100To999WithACheckDigit(t *testing.T) {
 	serials, checks, firsts := map[string]bool{}, map[byte]bool{}, map[byte]bool{}
 	for seed := range uint64(6000) {
