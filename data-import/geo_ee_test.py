@@ -130,12 +130,12 @@ class TallyOfAddresses(unittest.TestCase):
 	def test_a_linnaosas_addresses_count_for_its_linn(self) -> None:
 		counted = tally(address("11911", "Pirita tee 26", "Harju maakond, Tallinn, Pirita linnaosa"), address("11611", "Pärnu mnt 300", "Harju maakond, Tallinn, Nõmme linnaosa"))
 		self.assertEqual(counted.addresses, {"0784": 2})
-		self.assertEqual(counted.streets, {("0784", "Pirita tee"): 1, ("0784", "Pärnu mnt"): 1})
+		self.assertEqual(counted.streets, {("0784", "Pirita tee", "11911"): 1, ("0784", "Pärnu mnt", "11611"): 1})
 
 	def test_a_street_counts_each_address_on_it_and_a_farm_is_no_street(self) -> None:
 		ruhnu, tabasalu = "Saare maakond, Ruhnu vald, Ruhnu küla", "Harju maakond, Harku vald, Tabasalu alevik"
 		counted = tally(address("93001", "Antsu", ruhnu), address("76901", "Sarapuu tn 70", tabasalu), address("76901", "Sarapuu tn 72-1", tabasalu))
-		self.assertEqual(counted.streets, {("8009", "Sarapuu tn"): 2})
+		self.assertEqual(counted.streets, {("8009", "Sarapuu tn", "76901"): 2})
 		self.assertEqual(counted.addresses, {"7185": 1, "8009": 2})
 
 	def test_house_numbers_count_by_their_length_and_letter(self) -> None:
@@ -146,7 +146,7 @@ class TallyOfAddresses(unittest.TestCase):
 	def test_an_address_in_a_vaikekoht_counts_for_its_asustusyksus(self) -> None:
 		counted = tally(address("76901", "Aia AÜ, Roosi tn 5", "Harju maakond, Harku vald, Tabasalu alevik"))
 		self.assertEqual((counted.addresses, counted.unplaced), ({"8009": 1}, {}))
-		self.assertEqual(counted.streets, {("8009", "Roosi tn"): 1})
+		self.assertEqual(counted.streets, {("8009", "Roosi tn", "76901"): 1})
 
 	def test_a_house_number_of_zero_or_of_five_digits_counts_for_no_street(self) -> None:
 		keila = "Harju maakond, Keila linn"
