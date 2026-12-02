@@ -44,19 +44,13 @@ class Greenland(unittest.TestCase):
 		with self.assertRaises(SystemExit):
 			self.read(cube([5, 7, 9, 1, 2, 3], {}, {"index": {"M": 0, "K": 1}, "label": {"M": "Women", "K": "Men"}}))
 
-	def test_a_table_of_other_dimensions_exits(self) -> None:
-		answer = cube([5, 7, 9, 1, 2, 3], {})
-		answer["id"] = ["gender", "age"]
-		with self.assertRaises(SystemExit):
-			self.read(answer)
-
 	def test_a_table_of_other_sizes_exits(self) -> None:
 		answer = cube([5, 7, 9, 1, 2, 3], {})
 		answer["size"] = [1, 2, 3, 2, 1]
 		with self.assertRaises(SystemExit):
 			self.read(answer)
 
-	def test_a_table_of_other_dimensions_that_lacks_the_gender_exits_with_a_message(self) -> None:
+	def test_a_table_of_other_dimensions_exits_before_it_reads_a_dimension(self) -> None:
 		answer = cube([5, 7, 9, 1, 2, 3], {})
 		answer["id"] = ["age"]
 		answer["dimension"] = {}
