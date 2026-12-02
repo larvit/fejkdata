@@ -3710,3 +3710,44 @@ Read most (opens and searches):
 - `data-import/geo_counted_test.py` 1
 - `data-import/geo_fr_test.py` 1
 - `data-import/geo_no_test.py` 1
+
+## Reading cost, chunk 38444874a199, finished 2026-12-02T04:28:56Z
+
+89065 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `npm-package/render.test.js` 9
+- `npm-package/index.js` 2
+
+## Reading cost, chunk 6d9b1fd747ad, finished 2026-12-02T05:08:42Z
+
+136605 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data/locales_test.go` 7
+- `data-import/source.py` 3
+- `data-import/tsv.py` 3
+- `shipped_test.go` 3
+- `README.md` 2
+- `data-import/names-dk.py` 2
+- `data-import/names-lv.py` 2
+- `data-import/names_lv_test.py` 2
+- `data-import/recalled_names.py` 2
+- `data-import/sex-population.py` 2
+
+## Reading cost, chunk b24c042104aa, finished 2026-12-02T05:47:43Z
+
+144545 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/render/pick.go` 5
+- `internal/engine/tree/pick.go` 4
+- `internal/rows/rows.go` 3
+- `internal/engine/render/path.go` 2
+- `README.md` 1
+- `internal/engine/fence/names/routewalk.go` 1
+- `internal/engine/render/env.go` 1
+- `internal/rows/pins.go` 1
