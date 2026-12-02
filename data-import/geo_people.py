@@ -1,4 +1,4 @@
-"""How a country's people are counted: a municipality's people shared out over the localities in it."""
+"""A municipality's people shared out over the localities in it."""
 import collections
 from collections.abc import Iterable, Mapping
 

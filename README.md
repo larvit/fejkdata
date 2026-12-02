@@ -2379,11 +2379,16 @@ read a table another one writes. `cldr.py` and `timezone.py` read
 `company-no.py` the nb_NO names and `geo/NO`, `company-fr.py` the fr_FR names,
 `company-ee.py` the et_EE names, `company-lt.py` the lt_LT names and `company-lv.py` the lv_LV names.
 
-A country's geo import is a script `data-import/geo-<code>.py`. Four modules in that folder hold the steps the
-imports share. `geo.py` holds their options and the writing of the tables, `geo_people.py` the sums of people,
-`geo_address.py` the `address.json` that weighs house numbers, and `geo_counted.py` the counts of addresses and the
-tables written from them. `geo-lt.py` and `geo-lv.py` use every step, and `geo-ee.py` all but the sums of people.
-Read one of them and the modules it imports before you write a new country's.
+A country's geo import is a script `data-import/geo-<code>.py`. It shares steps with the other imports through four
+modules in that folder:
+
+- `geo.py`: the options and the writing of the tables.
+- `geo_people.py`: sharing a municipality's people out over its localities.
+- `geo_address.py`: the `address.json` that weighs house numbers.
+- `geo_counted.py`: the counts of addresses and the tables written from them.
+
+`geo-lt.py` and `geo-lv.py` use all four, and `geo-ee.py` all but `geo_people.py`. Read one of them and the modules
+it imports before you write a new country's.
 
 Downloads are cached under `data-import/cache/`, which version control ignores and
 which grows past a gigabyte. Delete that folder to fetch afresh, or pass

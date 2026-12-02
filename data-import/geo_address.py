@@ -16,7 +16,7 @@ def number_range(number: int, lettered: bool) -> tuple[int, bool]:
 def address_json(numbers: Mapping[tuple[int, bool], int], letter: str = UPPER, layout: str = LAYOUT) -> str:
 	"""A country's address, its street-number choice weighted by numbers, which counts house numbers by number_range.
 	letter is the template that draws a number's delivery letter, and layout the format that prints the address.
-	The postal code is the one in the drawn street's row, as paired_streets writes it."""
+	The postal code is the one in the drawn street's row, as geo.paired_streets writes it."""
 	items = ",\n".join(
 		f'    {{ "format": "{{int({low},{top})}}{letter if lettered else ""}", "weight": {numbers[(i, lettered)]} }}'
 		for lettered in (False, True) for i, (low, top) in enumerate(NUMBER_RANGES) if numbers[(i, lettered)]
