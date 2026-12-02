@@ -3,10 +3,12 @@
 The README's [Every shipped path](../README.md#every-shipped-path) says what a kind, an example and a source are.
 
 <details>
-<summary><code>bg_BG</code>, 28 paths</summary>
+<summary><code>bg_BG</code>, 36 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
+| `bg_BG.egn` | valid | `0452131660` | the check digit; no test series is published |
+| `bg_BG.egn.birth` | valid | `19501203` | the check digit; no test series is published |
 | `bg_BG.first-name` | real | `Юлиян` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.first-name.count` | real | `11180` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.first-name.name` | real | `Юлиян` | a language model's recall of names common in Bulgaria, not checked against a register |
@@ -21,6 +23,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `bg_BG.person.prefix` | real | `д-р ` | hand-written |
 | `bg_BG.person.sex` | real | `мъж` | Eurostat's table demo_pjan |
 | `bg_BG.sex` | real | `мъж` | Eurostat's table demo_pjan |
+| `bg_BG.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `bg_BG.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `bg_BG.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
 | `bg_BG.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `bg_BG.sex.count` | real | `3095140` | Eurostat's table demo_pjan |
 | `bg_BG.sex.first-name` | real | `Рашко` | a language model's recall of names common in Bulgaria, not checked against a register |
@@ -32,6 +37,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `bg_BG.sex.last-name.name` | real | `Спасов` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.sex.last-name.sex` | real | `m` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.sex.name` | real | `мъж` | Eurostat's table demo_pjan |
+| `bg_BG.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `bg_BG.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `bg_BG.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
 | `bg_BG.title` | real | `доц.` | hand-written |
 | `bg_BG.title.name` | real | `доц.` | hand-written |
 | `bg_BG.title.share` | real | `1` | hand-written |
