@@ -3259,3 +3259,12 @@ Junior A, decided by:
 
 - Navigation, Overall: `data-import/geo.py:1` module docstring: it sends a reader to `geo_people.py`, `geo_address.py` and `geo_counted.py`, each named for what it holds, so a wrong address weight leads to `geo_address.address_json` without a scroll through one 18 KB module.
 - Navigation: `internal/engine/fence/idoperand.go:24` `proveIDCalls`: a load error on an id call leads to one fence entry point and to a file named for each proof.
+
+## 2026-12-02T12:39:17Z, PR #588 at b15a08d6, against b9420735
+
+Ruling: same
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | same | same | same | same | same |
+| Inherited architect | same | same | same | same | same |
