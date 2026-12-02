@@ -377,3 +377,25 @@ func ValidNationalRegisterNumber(s string) bool {
 	}
 	return false
 }
+
+// ValidEGN is python-stdnum's check of a Bulgarian personal number, its bg.egn: ten digits, where
+// the month of the third and fourth digits is 21 to 32 for the 1800s, 1 to 12 for the 1900s and 41
+// to 52 for the 2000s, the date exists, and the tenth is the sum of the first nine weighted 2, 4,
+// 8, 5, 10, 9, 7, 3 and 6, modulo 11, with 10 written as 0.
+func ValidEGN(s string) bool {
+	if len(s) != 10 || DigitsOnly(s) != s {
+		return false
+	}
+	month, day := atoi(s[2:4]), atoi(s[4:6])
+	century := map[int]int{0: 1900, 1: 1800, 2: 2000}[month/20]
+	month %= 20
+	d := time.Date(century+atoi(s[:2]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
+	if century == 0 || month == 0 || month > 12 || d.Month() != time.Month(month) || d.Day() != day {
+		return false
+	}
+	sum := 0
+	for i, w := range [9]int{2, 4, 8, 5, 10, 9, 7, 3, 6} {
+		sum += w * int(s[i]-'0')
+	}
+	return int(s[9]-'0') == sum%11%10
+}
