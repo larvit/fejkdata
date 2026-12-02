@@ -971,3 +971,15 @@ func TestCSVFieldQuotesWhatEncodingCSVQuotes(t *testing.T) {
 		}
 	}
 }
+
+func TestRecordColumnBoundWholeKeepsTheReadsItsNameAddresses(t *testing.T) {
+	dir := writeData(t, map[string]string{
+		"trip": `{"format":"{home as h}","home":{"format":"{city}","city":["A","B","C","D","E","F","G","H"]},"city":"{h.city}"}`,
+	})
+	f := newGenerator(t, dir, WithSeed(1))
+	eachRecordOf(t, f, "trip", 100, func(r *Record) {
+		if m := valuesByColumn(r); m["home"] != m["city"] {
+			t.Fatalf("record %s, want home to print the city its name's pick drew", r.JSON())
+		}
+	})
+}
