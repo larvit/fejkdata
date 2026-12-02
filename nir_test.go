@@ -1,6 +1,8 @@
 package fejkdata
 
 import (
+	"fmt"
+	"strings"
 	"testing"
 
 	"github.com/larvit/fejkdata/internal/fejktest"
@@ -62,13 +64,118 @@ func TestBuiltinNirReadsOnlyTheLastThirteenLettersAndDigitsEmitted(t *testing.T)
 	}
 }
 
-func TestBuiltinNirRendersNothingWhereTheThirteenAreNoNumber(t *testing.T) {
-	f := emptyGenerator(1)
-	for _, pre := range []string{"", "121127713123", "18505cx041012", "185052C041012", "185052a041012", "185051A041012", "121127713123a2", "2A12345678901"} {
-		t.Run(pre, func(t *testing.T) {
-			if got := mustRender(t, f, `{"format":"{pre}{nir()}","pre":"`+pre+`"}`); got != pre {
-				t.Errorf("nir() after %q = %q, want nothing after it", pre, got)
+const nirUnproven = "the text before the call is not proven to end in the thirteen characters a NIR's key completes"
+
+func TestNirRefusesTextBeforeItNotProvenThirteenCharactersOfANir(t *testing.T) {
+	refused := map[string]string{}
+	for _, pre := range []string{
+		`""`, `"121127713123"`, `"18505cx041012"`, `"185052C041012"`, `"185052a041012"`, `"185051A041012"`, `"121127713123a2"`, `"2A12345678901"`,
+		`"{digits(12)}"`, `"{digits(5)}2A{digits(5)}"`, `"{digits(6)}A{digits(6)}"`, `"{digits(12)}{int(-9,9)}"`,
+		`"{upper(13)}"`, `"{digits(9)}{born(0,99,'Jan6')}"`, `"{digits(9)}{born(0,99,'6-1')}"`, `"{digits(12)}{steuerid()}"`,
+		`["1211277131232","121127713123"]`, `["1211277131232","{digits(5)}3A{digits(6)}"]`,
+		`{"format":"{e}","e":"121127713123"}`, `{"format":"{e}","e":"1211277131232","repeat":0}`,
+		`{"format":"{e distinct 2 joined ''}","e":["1211277","1211278","1211279"]}`,
+	} {
+		refused[`{"format":"{pre}{nir()}","pre":`+pre+`}`] = nirUnproven
+	}
+	for _, fallback := range []string{"", " else 'zz'", " else '121127713123'", " else w"} {
+		refused[`{"format":"{f as q}{g as w}{e where not q`+fallback+` as d}{d}{nir()}","f":"1211277131232","g":"121127713123","e":["1211277131232","1211277131233"]}`] = nirUnproven
+	}
+	refused[`{"format":"{nir()}"}`] = nirUnproven
+	refused[`{"format":"1211277131232{id}","id":"{nir()}"}`] = nirUnproven
+	refused[`{"format":"{pre}{nir()}{e as pre}","e":"121127713123"}`] = nirUnproven
+	refused[`{"format":"{f as q}{digits(13) where not q else 'x'}{nir()}","f":"1234567890123"}`] = nirUnproven
+	for tmpl, want := range refused {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("compile(%s) = %v, want an error mentioning %q", tmpl, err, want)
 			}
 		})
+	}
+}
+
+func TestNirLoadsTextBeforeItProvenThirteenCharactersOfANir(t *testing.T) {
+	f := emptyGenerator(1)
+	for _, tmpl := range []string{
+		`{"format":"{digits(13)}{nir()}"}`,
+		`{"format":"{digits(40)}{nir()}"}`,
+		`{"format":"{upper(3)} {digits(5)}2{a|b}{digits(6)}{nir()}","a":"A","b":"B"}`,
+		`{"format":"{int(1,2)}{born(0,99,'0601')}{dep}{digits(6)}{nir()}","dep":["75","2A","2B","{int(10,99)}"]}`,
+		`{"format":"{int(1,2)} {born(0,99,'06 01')}{date(2000-01-01,2000-12-31,'2006-01-02')}{nir()}"}`,
+		`{"format":"{pre}{nir()}","pre":{"format":"{e}{digits(1)}","e":["121127713123","185052A04101"]}}`,
+		`{"format":"{x as s}{digits(12)}{s}{nir()}","x":"1"}`,
+		`{"format":"{pre}{nir()}{e as pre}","e":"1211277131232"}`,
+		`{"format":"{id}","id":{"format":"{pre}{nir()}","pre":"1211277131232"}}`,
+		`{"format":"{f as q}{e where not q else '185052B041012' as d}{d}{nir()}","f":"1211277131232","e":["1211277131232","1211277131233"]}`,
+		`{"format":"{f as q}{g as w}{e where not q else w as d}{d}{nir()}","f":"1211277131232","g":"{digits(13)}","e":["1211277131232"]}`,
+	} {
+		t.Run(tmpl, func(t *testing.T) {
+			for range 50 {
+				got := strings.NewReplacer(" ", "", "-", "").Replace(mustRender(t, f, tmpl))
+				if !fejktest.ValidNir(got[len(got)-15:]) {
+					t.Fatalf("%s ends in %q without its spaces and hyphens, want a NIR with a valid key", tmpl, got)
+				}
+			}
+		})
+	}
+}
+
+func TestNirCompletesTextReadFromATableColumnRowByRow(t *testing.T) {
+	files := map[string]string{
+		"dep.json": `{"format":"{code}","rows":"dep.tsv","key":"code"}`,
+		"dep.tsv":  "code\tcommune\twhole\tshort\n75\t{digits(3)}\t75{digits(3)}\t75{digits(3)}\n2A\t{digits(3)}\t2A{digits(3)}\t2A{digits(3)}\n971\t{digits(2)}\t971{digits(2)}\t971{digits(1)}\n",
+	}
+	f := newGenerator(t, writeFiles(t, files))
+	whole := `{"format":"1{digits(4)}{/dep.whole}{digits(3)}{nir()}"}`
+	tp, err := f.NewTemplate(whole)
+	if err != nil {
+		t.Fatalf("NewTemplate(%s): %v", whole, err)
+	}
+	for range 50 {
+		if got := tp.Fake(); !fejktest.ValidNir(got) {
+			t.Fatalf("%s = %q, want a NIR with a valid key", whole, got)
+		}
+	}
+	for _, tmpl := range []string{
+		`{"format":"1{digits(4)}{/dep.short}{digits(3)}{nir()}"}`,
+		`{"format":"1{digits(4)}{/dep as d}{d.code}{d.commune}{digits(3)}{nir()}"}`,
+	} {
+		if _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), nirUnproven) {
+			t.Errorf("NewTemplate(%s) = %v, want an error mentioning %q", tmpl, err, nirUnproven)
+		}
+	}
+}
+
+func TestNirSaysWhyTheTextBeforeItIsNotProvenAndHowToWriteIt(t *testing.T) {
+	const fix = "; write the sex, the year and month of birth, the place and the order number as fixed digits, {digits(n)}, {int(min,max)} or {born(min,max,'0601')}, here or in the fields that text reads"
+	for tmpl, why := range map[string]string{
+		`{"format":"{pre}{nir()}","pre":"121127713123"}`:           "it may hold only 12 letters and digits",
+		`{"format":"{upper(3)}{pre}{nir()}","pre":"121127713123"}`: "only its last 12 letters and digits are proven",
+		`{"format":"{pre}{nir()}","pre":"185052C041012"}`:          "its last thirteen letters and digits may hold a letter other than the A or B of a department 2A or 2B, written sixth and seventh",
+		`{"format":"{digits(6)}A{digits(6)}{nir()}"}`:              "its last thirteen letters and digits may hold a letter other than the A or B of a department 2A or 2B, written sixth and seventh",
+	} {
+		t.Run(tmpl, func(t *testing.T) {
+			want := "token {nir()}: " + nirUnproven + ": " + why + fix
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("compile(%s) = %v, want an error ending %q", tmpl, err, want)
+			}
+		})
+	}
+}
+
+func TestNirProvesACategoryManyCategoriesReadOnce(t *testing.T) {
+	files := map[string]string{"l0": `"1211277131232"`, "id": `"{/l40}{nir()}"`}
+	for i := 1; i <= 40; i++ {
+		files[fmt.Sprintf("l%d", i)] = fmt.Sprintf(`["{/l%d}","{/l%d}"]`, i-1, i-1)
+	}
+	if _, err := loadFence(t, files); err != nil {
+		t.Errorf("New() = %v, want it to load", err)
+	}
+}
+
+func TestNirRefusesTextOfMoreShapesThanTheProofFollows(t *testing.T) {
+	files := map[string]string{"id": `"{/c}{/c}{/c}{/c}{/c}{/c}{digits(1)}{nir()}"`, "c": `["{digits(2)}","22","2{digits(1)}","{digits(1)}2"]`}
+	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven) {
+		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
 	}
 }
