@@ -1131,7 +1131,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Licence: reuse with acknowledgement of the source, as Eurostat's [copyright
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) allows for statistical data, under
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
-- Attribution: "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
 - Rebuild: —
 
 ## `nn_NO/word.json` and 4 more
