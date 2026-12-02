@@ -1451,6 +1451,34 @@ geo.US.street.addresses	string
 geo.US.street.locality	string
 geo.US.street.name	string
 geo.US.street.postal-code	string
+is_IS.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+is_IS.first-name.count	string
+is_IS.first-name.name	string
+is_IS.first-name.sex	string
+is_IS.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+is_IS.last-name.count	string
+is_IS.last-name.name	string
+is_IS.last-name.sex	string
+is_IS.person	format "{prefix}{first} {last}"	reads is_IS.first-name is_IS.title	columns first last prefix sex
+is_IS.person.first	string
+is_IS.person.last	string
+is_IS.person.prefix	string null
+is_IS.person.sex	string
+is_IS.sex	format "{name}"	key code	name name	weight count	columns code name count
+is_IS.sex.code	string
+is_IS.sex.count	string
+is_IS.sex.first-name
+is_IS.sex.first-name.count
+is_IS.sex.first-name.name
+is_IS.sex.first-name.sex
+is_IS.sex.last-name
+is_IS.sex.last-name.count
+is_IS.sex.last-name.name
+is_IS.sex.last-name.sex
+is_IS.sex.name	string
+is_IS.title	format "{name}"	key name	weight share	columns name share
+is_IS.title.name	string
+is_IS.title.share	string
 kl_GL.cpr	format "{/kl_GL.sex as s}{birth}-{cpr(s.individ.digit)}"	reads kl_GL.sex	columns birth
 kl_GL.cpr.birth	string
 kl_GL.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
