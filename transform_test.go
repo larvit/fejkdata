@@ -17,7 +17,7 @@ func TestTransforms(t *testing.T) {
 		// Vietnamese: Ơ, Ư and U+1EA0 to U+1EF9, which ruby-i18n's table lacks.
 		`{"format":"{ascii(x)}","x":"Nguyễn Đặng"}`: "Nguyen Dang",
 		`{"format":"{ascii(x)}","x":"ƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ"}`: "OoUuAaAaAaAaAaAaAaAaAaAaAaAaEeEeEeEeEeEeEeEeIiIiOoOoOoOoOoOoOoOoOoOoOoOoUuUuUuUuUuUuUuYyYyYyYy",
-		// Bulgarian: the letters of its alphabet, as the Streamlined System of the 2009 Law on the Transliteration writes them.
+		// Bulgarian: the letters of its alphabet, as the Streamlined System of the 2009 Law on Transliteration writes them.
 		`{"format":"{ascii(x)}","x":"абвгдежзийклмнопрстуфхцчшщъьюя"}`:        "abvgdezhziyklmnoprstufhtschshshtayyuya",
 		`{"format":"{ascii(x)}","x":"АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ"}`:        "ABVGDEZhZIYKLMNOPRSTUFHTsChShShtAYYuYa",
 		`{"format":"{ascii(x)}","x":"Желязков Христо Цонев Щилиянов Йордан"}`: "Zhelyazkov Hristo Tsonev Shtiliyanov Yordan",

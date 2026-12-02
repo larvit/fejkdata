@@ -196,7 +196,7 @@ In [docs/decisions.md](docs/decisions.md):
 - The root package's tests stay beside its library files, and the README's Layout names those files first
 - The Icelandic id draws Registers Iceland's synthetic kennitölur, and keeps their check digit
 - `nl_BE`'s names are Statbel's Flemish counts
-- `ascii` folds the Bulgarian alphabet as the 2009 Law on the Transliteration writes it
+- `ascii` folds the Bulgarian alphabet as the 2009 Law on Transliteration writes it
 
 # Scoring run
 
