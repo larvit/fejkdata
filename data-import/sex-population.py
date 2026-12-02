@@ -19,7 +19,7 @@
   "Source: Eurostat"); Eurostat marks the figure provisional
 - en_US: the Census Bureau's national population estimates by age and sex, the resident population on
   1 July 2024 (vintage 2024, public domain)
-- kl_GL: Statistics Greenland's table BEESTA, the population on 1 January 2026, all ages summed ("Data and content
+- kl_GL: Statistics Greenland's table BEXSTA, the population on 1 January 2026, all ages summed ("Data and content
   may be used with attribution", bank.stat.gl); a cell it leaves out is no one
 
 The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`.
@@ -139,9 +139,9 @@ def greenland(cache: str) -> tuple[int, int]:
 	cube = post(GREENLAND, cache, "stat-gl-BEXSTA-2026.json", query)
 	sexes, ages = cube["dimension"]["gender"]["category"], cube["size"][2]
 	if cube["id"] != ["place of birth", "gender", "age", "residence type", "time"] or cube["size"] != [1, 2, ages, 1, 1] or sexes["label"] != {"M": "Men", "K": "Women"}:
-		sys.exit(f"table BEESTA answers {cube['id']} of sizes {cube['size']} with sexes {sexes['label']}, not the Men and Women of 2026")
+		sys.exit(f"table BEXSTA answers {cube['id']} of sizes {cube['size']} with sexes {sexes['label']}, not the Men and Women of 2026")
 	if any(cube["status"].get(str(i)) != "-" for i, n in enumerate(cube["value"]) if n is None):
-		sys.exit("table BEESTA leaves out a cell it does not mark as no one")
+		sys.exit("table BEXSTA leaves out a cell it does not mark as no one")
 	by = {code: sum(n or 0 for n in cube["value"][i * ages:(i + 1) * ages]) for code, i in sexes["index"].items()}
 	return by["K"], by["M"]
 
