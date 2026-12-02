@@ -17,13 +17,13 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
+| 799 | 0.10.0 |  | defect | **Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.** | 2 | 1 | 2 | 3 | 2 | 5.4 by 2 | 8.3 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
 | 794 | 0.10.0 |  | defect | **Refuse at load a `cpr`, `fnr` or `hetu` whose text before it may not hold the digits the call completes, where today it prints a wrong id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
-| 796 | 0.10.0 |  | defect | **Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.** | 3 | 2 | 2 | 5 | 6 | 3.1 by 5, 1 by 2 | 3.7 |
-| 799 | 0.10.0 |  | defect | **Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.** | 2 | 1 | 2 | 3 | 2 | 5.4 by 2 | 8.3 |
 | 800 | 0.10.0 | 794 | decision | **Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 2, 3 by 1 | 4.4 |
+| 796 | 0.10.0 |  | defect | **Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.** | 3 | 2 | 2 | 5 | 6 | 3.1 by 5, 1 by 2 | 3.7 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 616 | 0.10.0 |  |  | **Add `de_AT` with its given names by sex, last names and titles, and `de_AT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -408,17 +408,6 @@
 
 ## Details
 
-### 799. Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.
-
-A date read through a name whose where clause may fall back, as in `{e where not '19680528' else 'zz' as d}{personaskods(d)}`, loads and prints no code where the fallback is not a date. Prove the fallback too, as the fence's `proveRead` proves a digit operand's: a fallback of fixed text is checked as a date, and one that can't be proven refuses the template.
-
-Split from item 794 by a re-score on 2026-12-01.
-
-Touches:
-
-- `internal/engine/load/iddate.go`
-- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
-
 ### 797. Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.
 
 Question: Will you apply to Lantmäteriet for the address data that pairs a Swedish street with its postnummer?
@@ -442,6 +431,17 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
+
+### 799. Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.
+
+A date read through a name whose where clause may fall back, as in `{e where not '19680528' else 'zz' as d}{personaskods(d)}`, loads and prints no code where the fallback is not a date. Prove the fallback too, as the fence's `proveRead` proves a digit operand's: a fallback of fixed text is checked as a date, and one that can't be proven refuses the template.
+
+Split from item 794 by a re-score on 2026-12-01.
+
+Touches:
+
+- `internal/engine/load/iddate.go`
+- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
 
 ### 795. Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.
 
@@ -514,6 +514,21 @@ Touches:
 - `testdata/shipped_shape.txt`
 - `README.md`
 
+### 800. Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.
+
+`nir()` completes the last thirteen letters and digits the template wrote before it. Where they are fewer, or no number once `2A` and `2B` are read as INSEE reads them, the call prints nothing, and the template loads and exits 0 with a NIR without its key in every row.
+
+Prove at load that the text before the call always holds those thirteen characters, and refuse the template otherwise, naming the call and the text. `fr_FR.nir` reads `{d.code}{d.commune}` from one row of `fr_FR.department`, whose code is two or three characters and whose commune fills the rest of the five that open the commune code. So the proof either follows the name `d` row by row, or the shipped data gains one column holding both, with a changelog entry and a re-pin of the shape.
+
+Touches:
+
+- `internal/engine/fence/iddate.go`
+- `internal/builtinfunc/idoperand.go`
+- `data/fr_FR/nir.json`
+- `data/fr_FR/department.tsv`
+- `README.md`: `### Functions` (small)
+- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
+
 ### 796. Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.
 
 Today each of these countries draws a street and a postal code apart inside one locality. So an address can print a code its street never runs under. Each source files every address under a code, so each street can be one row per code it runs under, as item 63 made for Norway, Finland and France.
@@ -559,21 +574,6 @@ Touches:
 - `docs/shipped-paths.md`
 - `data-listing/paths.json`
 - `npm-package/shipped-paths.d.ts`
-
-### 800. Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.
-
-`nir()` completes the last thirteen letters and digits the template wrote before it. Where they are fewer, or no number once `2A` and `2B` are read as INSEE reads them, the call prints nothing, and the template loads and exits 0 with a NIR without its key in every row.
-
-Prove at load that the text before the call always holds those thirteen characters, and refuse the template otherwise, naming the call and the text. `fr_FR.nir` reads `{d.code}{d.commune}` from one row of `fr_FR.department`, whose code is two or three characters and whose commune fills the rest of the five that open the commune code. So the proof either follows the name `d` row by row, or the shipped data gains one column holding both, with a changelog entry and a re-pin of the shape.
-
-Touches:
-
-- `internal/engine/fence/iddate.go`
-- `internal/builtinfunc/idoperand.go`
-- `data/fr_FR/nir.json`
-- `data/fr_FR/department.tsv`
-- `README.md`: `### Functions` (small)
-- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
 
 ### 205. Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.
 
