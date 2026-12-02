@@ -36,7 +36,7 @@ const kennitalaCenturies = "890"
 func kennitalaOf(d time.Time, first int) string {
 	century := string(kennitalaCenturies[(d.Year()-1800)/100])
 	for i := range kennitalaSyntheticDigits {
-		digits := d.Format("020106") + kennitalaSyntheticDigits[(first+i)%len(kennitalaSyntheticDigits)]
+		digits := d.Format(IDShortDateLayout) + kennitalaSyntheticDigits[(first+i)%len(kennitalaSyntheticDigits)]
 		if check := kennitalaCheck(digits); check < 10 {
 			return digits + fmt.Sprint(check) + century
 		}
