@@ -80,9 +80,9 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 	}
 }
 
-// asciiFolds maps the Latin letters with diacritics or ligatures, and the Bulgarian ones, to ASCII. The rows after ẞ hold Ơ, Ư
+// asciiFolds maps Latin letters with diacritics or ligatures, and the Bulgarian alphabet, to ASCII. The rows after ẞ hold Ơ, Ư
 // and U+1EA0 to U+1EF9, each folded to the first letter of its full canonical decomposition in Unicode 17.0.
-// The last rows hold the Bulgarian alphabet, as the Streamlined System of the 2009 Law on the Transliteration writes it.
+// The Cyrillic rows are the Streamlined System of the 2009 Law on the Transliteration.
 var asciiFolds = map[rune]string{
 	'À': "A", 'Á': "A", 'Â': "A", 'Ã': "A", 'Ä': "A", 'Å': "A", 'Æ': "AE", 'Ç': "C",
 	'È': "E", 'É': "E", 'Ê': "E", 'Ë': "E", 'Ì': "I", 'Í': "I", 'Î': "I", 'Ï': "I",
@@ -131,8 +131,8 @@ var asciiFolds = map[rune]string{
 	'ш': "sh", 'щ': "sht", 'ъ': "a", 'ь': "y", 'ю': "yu", 'я': "ya",
 }
 
-// asciiFold rewrites s to ASCII: folded Latin letters stay, any other non-ASCII
-// rune is dropped.
+// asciiFold rewrites s to ASCII: a letter in asciiFolds becomes its fold, any other
+// non-ASCII rune is dropped.
 func asciiFold(s string) string {
 	var b strings.Builder
 	for _, r := range s {
