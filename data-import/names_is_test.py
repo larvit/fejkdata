@@ -1,5 +1,12 @@
+import contextlib
+import io
+import json
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from typing import Any
+from unittest import mock
 
 from geo_test import script
 
@@ -66,14 +73,48 @@ class Ranked(unittest.TestCase):
 			names_is.ranked([("Aa", 100)], "Aa", "names")
 
 
+class Query(unittest.TestCase):
+	def test_it_asks_for_one_unit_of_every_rank_as_json_stat2(self) -> None:
+		want = {"query": [{"code": "Unit", "selection": {"filter": "item", "values": ["Fjoldi"]}}], "response": {"format": "json-stat2"}}
+		self.assertEqual(json.loads(names_is.query("Fjoldi")), want)
+
+
+class Main(unittest.TestCase):
+	def run_main(self) -> tuple[list[Any], list[list[str]], list[list[str]]]:
+		answers = {"men.px": cube([("1 Aa (1)", 100)]), "women.px": cube([("1 Bb (1)", 90)])}
+		fetched = mock.patch.object(names_is.source, "fetch", side_effect=lambda url, *a, **k: json.dumps(answers[url]).encode())
+		with tempfile.TemporaryDirectory() as out, fetched as fetch:
+			argv = ["names-is.py", "--men", "men.px", "--women", "women.px", "--cache", "cache", "--out", out]
+			with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+				names_is.main()
+			first, last = ([line.split("\t") for line in Path(out, f"{name}.tsv").read_text(encoding="utf-8").splitlines()] for name in ("first-name", "last-name"))
+		return fetch.call_args_list, first, last
+
+	def test_it_asks_for_the_number_of_men_and_the_unit_zero_of_women(self) -> None:
+		calls, _, _ = self.run_main()
+		self.assertEqual([(c.args[0], c.args[1], c.args[2]) for c in calls], [("men.px", "cache", "hagstofa-MAN11101.json"), ("women.px", "cache", "hagstofa-MAN11111.json")])
+		self.assertEqual([json.loads(c.kwargs["data"])["query"][0]["selection"]["values"] for c in calls], [["Fjoldi"], ["0"]])
+
+	def test_each_table_is_written_with_its_header_and_its_rows_by_name_then_sex(self) -> None:
+		_, first, last = self.run_main()
+		self.assertEqual(first[0], ["name", "sex", "count"])
+		self.assertEqual(last[0], ["name", "sex", "count"])
+		for rows in (first[1:], last[1:]):
+			self.assertEqual(rows, sorted(rows, key=lambda r: (r[0], r[1])))
+		keys = [tuple(r[:2]) for r in first]
+		self.assertIn(("Aa", "m"), keys)
+		self.assertIn(("Bb", "f"), keys)
+		self.assertEqual(keys.index(("Blær", "f")) + 1, keys.index(("Blær", "m")))
+
+
 class Daughter(unittest.TestCase):
 	def test_a_son_name_takes_dottir_where_it_ends_in_son(self) -> None:
-		for son, daughter in [("Jónsson", "Jónsdóttir"), ("Árnason", "Árnadóttir"), ("Þórðarson", "Þórðardóttir"), ("Hjartarson", "Hjartardóttir"), ("Karlsson", "Karlsdóttir")]:
+		for son, daughter in [("Jónsson", "Jónsdóttir"), ("Árnason", "Árnadóttir"), ("Þórðarson", "Þórðardóttir"), ("Hjartarson", "Hjartardóttir"), ("Karlsson", "Karlsdóttir"), ("Magnússon", "Magnúsdóttir"), ("Sigfússon", "Sigfúsdóttir")]:
 			with self.subTest(son=son):
 				self.assertEqual(names_is.daughter(son), daughter)
 
-	def test_a_name_that_spells_its_daughters_differently_takes_its_own_form(self) -> None:
-		for son, daughter in [("Sigurðsson", "Sigurðardóttir"), ("Magnússon", "Magnúsdóttir"), ("Sigfússon", "Sigfúsdóttir")]:
+	def test_sigurdsson_takes_its_own_form(self) -> None:
+		for son, daughter in [("Sigurðsson", "Sigurðardóttir")]:
 			with self.subTest(son=son):
 				self.assertEqual(names_is.daughter(son), daughter)
 
