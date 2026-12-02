@@ -1512,6 +1512,29 @@ geo.US.street.addresses	string
 geo.US.street.locality	string
 geo.US.street.name	string
 geo.US.street.postal-code	string
+hr_HR.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+hr_HR.first-name.count	string
+hr_HR.first-name.name	string
+hr_HR.first-name.sex	string
+hr_HR.last-name	format "{name}"	key name	weight count	columns name count
+hr_HR.last-name.count	string
+hr_HR.last-name.name	string
+hr_HR.person	format "{prefix}{first} {last}"	reads hr_HR.first-name hr_HR.last-name hr_HR.title	columns first last prefix sex
+hr_HR.person.first	string
+hr_HR.person.last	string
+hr_HR.person.prefix	string null
+hr_HR.person.sex	string
+hr_HR.sex	format "{name}"	key code	name name	weight count	columns code name count
+hr_HR.sex.code	string
+hr_HR.sex.count	string
+hr_HR.sex.first-name
+hr_HR.sex.first-name.count
+hr_HR.sex.first-name.name
+hr_HR.sex.first-name.sex
+hr_HR.sex.name	string
+hr_HR.title	format "{name}"	key name	weight share	columns name share
+hr_HR.title.name	string
+hr_HR.title.share	string
 is_IS.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 is_IS.first-name.count	string
 is_IS.first-name.name	string
