@@ -114,9 +114,7 @@ class Daughter(unittest.TestCase):
 				self.assertEqual(names_is.daughter(son), daughter)
 
 	def test_sigurdsson_takes_its_own_form(self) -> None:
-		for son, daughter in [("Sigurðsson", "Sigurðardóttir")]:
-			with self.subTest(son=son):
-				self.assertEqual(names_is.daughter(son), daughter)
+		self.assertEqual(names_is.daughter("Sigurðsson"), "Sigurðardóttir")
 
 	def test_a_name_that_does_not_end_in_son_exits(self) -> None:
 		with self.assertRaises(SystemExit):
