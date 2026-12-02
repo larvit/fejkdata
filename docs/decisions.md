@@ -453,7 +453,7 @@ writes as the load check proved it; a `Value any` would hand every caller a type
 
 2026-09-29, Lilleman auf Larv.
 
-Code health wants a name to reach one unit: `drawMemo` is what a draw is kept in, `readValue` what
+Code health wants a name to reach one unit: `levelDraw` is what a pick drew at one level, `readValue` what
 a read drew.
 
 ## One name, one meaning
@@ -530,7 +530,7 @@ renders `Stockholm / Helsinki`, and two items of one choice may select different
 - `..` names the parent table next, `city..country`, as a folder path names the folder it
   enters. `.country` after a row stays the link column's cell.
 - A step down after a `..` draws afresh inside the row stepped up to (`drawAcrossTables`). Under a
-  name, the paths stepping down from one `..` share that draw through the pick's level
+  name, the paths stepping down from one `..` share that draw, which the pick keeps at that level
   (`levelDraw.stepDownPins`), as every level a name's reads pass is shared, so two reads of
   one step down describe one row.
 - A route through another row is another path to the same data, not a second spelling:
@@ -2349,7 +2349,7 @@ Valid while a shipped table is a TSV, and the shipped data may grow by several t
 
 ## Bulk speed comes from fewer allocations, a higher GC target and rows rendered on every CPU, and a weighted draw stays a binary search over cumulative weights
 
-2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 12.3, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 467, 468, 469 and 473; the slots and the child rows of the first step have shipped.
+2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 12.3, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 467, 468, 469 and 473.
 
 Measured with Go 1.27.4 in a container on 16 CPUs, three runs each. A million rows is 1,048,576, written as CSV to a file: `en_US.person` took 2.95 to 3.25 s, `en_US.address` 6.3 to 7.0 s, `sv_SE.person` 9.4 s, and the README's eight-column `person.json` 13.3 to 13.7 s, 76 to 79 thousand rows a second. Every tool wrote the same ten-column US record: fejkdata ran at 79 to 85 thousand rows a second, gofakeit v7.18.4 at 426 to 465 thousand, faker-js 10.6.0 at 75 to 81 thousand, Mimesis 22.2.0 at 72 to 75 thousand and Faker 40.54.0 at 3.1 thousand. gofakeit's rows don't hold together (a city of Texas under the state WY); fejkdata's do. In a CPU profile of the README's record, garbage collection took about 19%, `mallocgc` 16%, string-keyed maps about 20% and the weighted draw 3.2%.
 

@@ -81,8 +81,7 @@ func BenchmarkNamedDeep(b *testing.B) {
 	benchPath(b, WithDataPath(dir), "addr")
 }
 
-// BenchmarkNamedWide reads ten paths through one name: the point where the maps a pick keeps
-// outgrow a single bucket.
+// BenchmarkNamedWide reads ten paths through one name, so a pick keeps ten values.
 func BenchmarkNamedWide(b *testing.B) {
 	dir := tmpData(b, "row", `{"format":"{r as s}{s.a}{s.b}{s.c}{s.d}{s.e}{s.f}{s.g}{s.h}{s.i}{s.j}","r":[
 		{"format":"x","a":"1","b":"2","c":"3","d":"4","e":"5","f":"6","g":"7","h":"8","i":"9","j":"0"},
