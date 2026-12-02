@@ -46,8 +46,8 @@ func TestBuiltinNationalRegisterNumberStartsWithTheDateOfBirth(t *testing.T) {
 	}
 }
 
-// The check number is 97 less the first nine digits modulo 97, and for someone born from 2000 on
-// the nine digits have a 2 before them.
+// The check number is 97 minus the remainder of the first nine digits divided by 97, and for someone
+// born from 2000 on 2,000,000,000 is added to those nine digits first.
 func TestBuiltinNationalRegisterNumberChecksTheNineDigitsWithATwoFrom2000(t *testing.T) {
 	f := emptyGenerator(12)
 	for _, c := range []struct {

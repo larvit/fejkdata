@@ -9,8 +9,8 @@ import (
 
 // nationalRegisterNumberPrep draws a Belgian national register number: the birth date as YYMMDD, a
 // serial number and two check digits. A man's serial is odd, from 001 to 997, and a woman's even,
-// from 002 to 998, as Dutch Wikipedia's page on the rijksregisternummer states; no issuer publishes
-// 000 or 999 as unassigned, so they are neither a test series nor drawn. The number holds no
+// from 002 to 998, as Dutch Wikipedia's page on the rijksregisternummer states. No issuer
+// publishes 000 or 999 as unassigned, so the draw stays within those ranges. The number holds no
 // century, so a day in the 1800s prints the digits of the 1900s.
 func nationalRegisterNumberPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
