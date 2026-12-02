@@ -10,7 +10,7 @@ No open register publishes Austria's last names with counts, so `last-name` hold
 
 `de_AT.sex` carries Austria's population on 1 January 2025 from Eurostat's table `demo_pjan`.
 
-A program showing the first names credits "Quelle: STATISTIK AUSTRIA", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), links the [dataset](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1), and says the data was changed: the rows are summed per name and sex. One showing the sex counts credits "Source: Eurostat".
+A program showing the first names credits "Quelle: STATISTIK AUSTRIA", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), links the [dataset](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_VORNAMEN_1), and says the data was changed: the rows are summed per name and sex. One showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
 
 ## Austrian social insurance numbers
 
@@ -18,6 +18,6 @@ A program showing the first names credits "Quelle: STATISTIK AUSTRIA", links the
 
 A number drawn here may be a living person's. No publisher of the number was found to keep a series for tests or one it never issues. So `de_AT.social-insurance-number` draws valid numbers for people born in the last hundred years. python-stdnum's `at.vnr` accepts every number drawn. Where every serial of a birth date is taken, the register gives a made-up date, one whose day or month can't exist, such as a day over 31 or a month over 12. `de_AT.social-insurance-number` doesn't draw one, so a parser that must accept such numbers needs a fixture of your own.
 
-The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Austria on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. A program showing the birth years credits "Source: Eurostat".
+The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Austria on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
 
 `{socialinsurancenumber(d)}` prints a complete social insurance number from the day of birth that `d` reads, written `YYYYMMDD`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`. A `born` day outside those years prints no number. `{/de_AT.social-insurance-number.birth as b}{b} {socialinsurancenumber(b)}` prints the birth date beside its number, such as `19380409 7869090438`.

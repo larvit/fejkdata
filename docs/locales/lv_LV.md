@@ -11,8 +11,7 @@ The office's open data holds first names only, so `last-name` is a language mode
 are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share one weight. These weights
 are estimates. `last-name` links to `sex` so that a woman bears the feminine form of a last name, such as `Bērziņa` for
 `Bērziņš` and `Balode` for `Balodis`; a name such as `Liepa` is the same for both. `lv_LV.sex` carries Latvia's
-population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source:
-Eurostat".
+population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `lv_LV.personas-kods` is a Latvian personal code, the personas kods that the Office of Citizenship and Migration
 Affairs gives each person: 11 digits with no hyphen, such as `16117519997`, though forms often write one after the
@@ -31,7 +30,7 @@ fejkdata draws the year of birth by Eurostat's counts of people under 18, 18 to 
 person born from 1 July 2017 gets a code that starts with `32`, eight digits drawn evenly and the check digit: some
 9% of the codes drawn in 2026, and a larger share each year until 2035. A person registered from 1 July 2017 but born
 earlier, such as an immigrant, also holds a `32` code in the register, which fejkdata doesn't draw. A fixture of a few thousand rows starts to repeat a code, and a `UNIQUE` column needs a category of your own. A
-program showing the birth years credits "Source: Eurostat".
+program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `{personaskods(d)}` prints a whole code for the `YYYYMMDD` date that `d` reads, since the date decides the century digit
 and whether the code starts with `32`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years
