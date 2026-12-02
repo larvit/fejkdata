@@ -1214,7 +1214,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Institute for Bulgarian Language's "Езиковите съкращения – значение и означения" list for the academic
   titles, `hr_HR/title.tsv` holds the abbreviation `dr. sc.` that Article 5 of the [Act on Academic and
   Professional Titles and Academic Degrees](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_10_123_1695.html)
-  (NN 123/23) says is written before a doctor of science's name, `lv_LV/title.tsv` holds the abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
+  (NN 123/23) says is written before a doctor of science's name, `lv_LV/title.tsv` holds the
+  abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
 - Licence: —
@@ -1328,7 +1329,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Denmark](https://www.dst.dk/en/)'s table [FOLK1A](https://www.statbank.dk/FOLK1A) on 1 January
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
-  Austria, Belgium, Bulgaria, Croatia, Estonia, Lithuania, Latvia, France and Iceland on 1 January 2025, a figure
+  Austria, Belgium, Bulgaria, Croatia, Estonia, Lithuania, Latvia, France and Iceland on 1 January
+  2025, a figure
   Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
