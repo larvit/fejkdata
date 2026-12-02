@@ -18,7 +18,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 804 | 0.10.0 |  | question | **Decide whether the national-id principle covers an id that holds no date, such as `hr_HR.oib`.** | 1 | 1 | 1 | 1 | 2 | 3 by 2 | 1.0 |
-| 635 | 0.10.0 |  |  | **Add `hr_HR`'s national personal id, the OIB, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 640 | 0.10.0 |  |  | **Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 641 | 0.10.0 | 640 |  | **Add `el_CY`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 646 | 0.10.0 |  |  | **Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -426,24 +425,6 @@ Recommendation: reword the principle to "weighted by age band where the id holds
 Touches:
 
 - `AGENTS.md`
-
-### 635. Add `hr_HR`'s national personal id, the OIB, with its check digits.
-
-Format: 11 digits, ten random and one control digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/hr_HR/.fejkdata.json`
-- `data/hr_HR/oib.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/oib.go`
-- `docs/locales/hr_HR.md`
-- `data-listing/kinds-and-sources.tsv`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `testdata/shipped_shape.txt`
-- `README.md`
 
 ### 640. Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.
 
