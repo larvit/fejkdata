@@ -1,3 +1,31 @@
+bg_BG.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+bg_BG.first-name.count	string
+bg_BG.first-name.name	string
+bg_BG.first-name.sex	string
+bg_BG.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+bg_BG.last-name.count	string
+bg_BG.last-name.name	string
+bg_BG.last-name.sex	string
+bg_BG.person	format "{prefix}{first} {last}"	reads bg_BG.first-name bg_BG.title	columns first last prefix sex
+bg_BG.person.first	string
+bg_BG.person.last	string
+bg_BG.person.prefix	string null
+bg_BG.person.sex	string
+bg_BG.sex	format "{name}"	key code	name name	weight count	columns code name count
+bg_BG.sex.code	string
+bg_BG.sex.count	string
+bg_BG.sex.first-name
+bg_BG.sex.first-name.count
+bg_BG.sex.first-name.name
+bg_BG.sex.first-name.sex
+bg_BG.sex.last-name
+bg_BG.sex.last-name.count
+bg_BG.sex.last-name.name
+bg_BG.sex.last-name.sex
+bg_BG.sex.name	string
+bg_BG.title	format "{name}"	key name	weight share	columns name share
+bg_BG.title.name	string
+bg_BG.title.share	string
 da_DK.address	format "{/geo.DK.address as a}{a}"	reads geo.DK.address	columns street street-number postal-code locality municipality region
 da_DK.address.locality	string
 da_DK.address.municipality	string
