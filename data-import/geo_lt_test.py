@@ -113,7 +113,7 @@ class TallyOfAddresses(unittest.TestCase):
 		counted = tally(address("40", code="156841097"), address("5", "", "14415", "LT-33264", code="155218235"), premises={"156841097": 12})
 		self.assertEqual(counted.addresses, {"31003": 13, "14415": 1})
 		self.assertEqual(counted.postal_codes, {("31003", "LT-04339"): 13, ("14415", "LT-33264"): 1})
-		self.assertEqual(counted.streets, {("31003", "Laisvės pr."): 13})
+		self.assertEqual(counted.streets, {("31003", "Laisvės pr.", "LT-04339"): 13})
 		self.assertEqual(counted.numbers, {(1, False): 1})
 
 
