@@ -332,17 +332,23 @@ func ValidKennitala(s string) bool {
 	if len(s) != 10 || DigitsOnly(s) != s || s[9] != '9' && s[9] != '0' {
 		return false
 	}
+	return kennitalaDateExists(s) && kennitalaSum(s)%11 == 0
+}
+
+func kennitalaDateExists(s string) bool {
 	year := 1900 + atoi(s[4:6])
 	if s[9] == '0' {
 		year += 100
 	}
 	month, day := atoi(s[2:4]), atoi(s[:2])
-	if d := time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC); d.Month() != time.Month(month) || d.Day() != day {
-		return false
-	}
+	d := time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC)
+	return d.Month() == time.Month(month) && d.Day() == day
+}
+
+func kennitalaSum(s string) int {
 	sum := 0
 	for i, w := range [9]int{3, 2, 7, 6, 5, 4, 3, 2, 1} {
 		sum += w * int(s[i]-'0')
 	}
-	return sum%11 == 0
+	return sum
 }
