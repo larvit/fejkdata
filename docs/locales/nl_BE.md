@@ -27,4 +27,4 @@ Renders e.g. `Charlotte Diallo, 62101423439`.
 
 `nl_BE.sex` carries Belgium's whole population on 1 January 2025 from Eurostat's table `demo_pjan`, so its counts are Belgium's, not Flanders'.
 
-A program showing the names credits "Source: Statbel", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and says the data was changed: the first names are summed per name and sex over the municipalities, and the family names are cut to the Flemish Region's column. A program showing the sex counts credits "Source: Eurostat".
+A program showing the names credits "Source: Statbel", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and says the data was changed: the first names are summed per name and sex over the municipalities, and the family names are cut to the Flemish Region's column. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
