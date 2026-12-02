@@ -926,7 +926,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 
 ### Shipped data
 
-- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names and persons, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
+- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
   fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `is_IS`'s names, persons and kennitölur, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places).
@@ -935,7 +935,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
   900 to 999, which DVV issues to no one, none of which a real person holds, though a checker that
   requires a month of 1 to 12 refuses the fødselsnummer, and one that applies the extra checks of the
   synthetic henkilötunnus refuses those; Steuer-IDs from ELSTER's test series, which a checker that refuses a leading zero refuses; Danish and Greenlandic CPR numbers that pass the
-  office's modulus 11 check, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Estonian isikukoodid, Latvian personas kodi, Lithuanian asmens kodai and Bulgarian EGNs that pass the check digit, and Belgian national register numbers that pass the two check digits, so a drawn one may be a living person's; Swedish
+  office's modulus 11 check, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Estonian isikukoodid, Latvian personas kodi, Lithuanian asmens kodai, Bulgarian EGNs and Croatian OIBs that pass the check digit, and Belgian national register numbers that pass the two check digits, so a drawn one may be a living person's; Swedish
   organisationsnummer and VAT numbers that pass the format and the checksum, not a VIES lookup, so a drawn one may be a real organisation's; SSNs
   and ITINs in the ranges the SSA and the IRS assign, so a drawn one may be a real
   person's; EINs with a prefix the IRS assigns, so a drawn one may be a real business's; ABA routing numbers that pass the check digit, so a drawn one may be a bank's; Luhn-valid card numbers; and IBANs for seven European countries. Icelandic kennitölur come from Registers Iceland's synthetic series, so none is a real person's, and no checker we read refuses one. With a `--today` before 2000, python-stdnum refuses the 1800s ones.
@@ -1104,7 +1104,7 @@ The main paths of each module:
 - `geo.NO`: `geo.NO.region`, `geo.NO.locality`, `geo.NO.postal-code`, `geo.NO.street`.
 - `geo.SE`: `geo.SE.region`, `geo.SE.locality`, `geo.SE.postal-code`, `geo.SE.street`.
 - `geo.US`: `geo.US.region`, `geo.US.locality`, `geo.US.postal-code`, `geo.US.street`.
-- `hr_HR`: `hr_HR.person`.
+- `hr_HR`: `hr_HR.person`, `hr_HR.oib`.
 - `is_IS`: `is_IS.person`, `is_IS.kennitala`.
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
@@ -1133,7 +1133,7 @@ neighbouring postort.
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
 | `fr_FR` | [French](docs/locales/fr_FR.md) | NIR; French companies; French dates and emails; French phone numbers; French words |
 | `geo` | [Places](docs/locales/geo.md) | Across countries; Danish places; Estonian places; Finnish places; French places; German places; Latvian places; Lithuanian places; Norwegian places; Swedish places; US places |
-| `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names |
+| `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names; Croatian OIB |
 | `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names; Icelandic kennitölur |
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
@@ -1507,6 +1507,7 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{hex(n)}` | sample | `n` lowercase hex digits |
 | `{base64(n)}` | sample | `n` random bytes, base64 |
 | `{steuerid()}` | sample | a German Steueridentifikationsnummer of ELSTER's test series, with a leading zero (see [Steuer-ID](docs/locales/de_DE.md#steuer-id)) |
+| `{oib()}` | sample | a Croatian OIB: ten digits and the control digit of ISO 7064 MOD 11,10 (see [Croatian OIB](docs/locales/hr_HR.md#croatian-oib)) |
 | `{uuid()}` | sample | UUID v7 (`misc.uuid` ships v4 as data) |
 | `{ulid()}` | sample | ULID, 26 Crockford base32 chars |
 | `{nanoid(n)}` | sample | URL-safe Nano ID, `n` chars |
