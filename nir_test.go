@@ -147,11 +147,12 @@ func TestNirCompletesTextReadFromATableColumnRowByRow(t *testing.T) {
 }
 
 func TestNirSaysWhyTheTextBeforeItIsNotProvenAndHowToWriteIt(t *testing.T) {
-	const fix = "; write the sex, the year and month of birth, the place and the order number as fixed digits, {digits(n)}, {int(min,max)} or {born(min,max,'0601')}, here or in the fields that text reads"
+	const fix = "; write the sex, the year and month of birth, the place and the order number as fixed text, {digits(n)}, {int(min,max)} from 0 up between numbers of one length, or {born(min,max,'0601')}, here or in the fields that text reads"
 	for tmpl, why := range map[string]string{
 		`{"format":"{pre}{nir()}","pre":"121127713123"}`:           "it may hold only 12 letters and digits",
 		`{"format":"{upper(3)}{pre}{nir()}","pre":"121127713123"}`: "only its last 12 letters and digits are proven",
 		`{"format":"{pre}{nir()}","pre":"185052C041012"}`:          "its last thirteen letters and digits may hold a letter other than the A or B of a department 2A or 2B, written sixth and seventh",
+		`{"format":"{digits(12)}{int(-9,9)}{nir()}"}`:              "none of its letters and digits is proven",
 		`{"format":"{digits(6)}A{digits(6)}{nir()}"}`:              "its last thirteen letters and digits may hold a letter other than the A or B of a department 2A or 2B, written sixth and seventh",
 	} {
 		t.Run(tmpl, func(t *testing.T) {

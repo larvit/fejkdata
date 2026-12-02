@@ -31,11 +31,11 @@ func checkIDCompleted(ops []tree.Op, i int) error {
 	return nil
 }
 
-// checkNIRCompleted refuses text some shape of which nir() cannot complete.
+// checkNIRCompleted refuses text that may take a shape nir() cannot complete.
 func checkNIRCompleted(before []tree.Op, seen map[any]bool) error {
 	for _, shape := range (shapeProof{seen: seen, done: map[tree.Node][]string{}}).ops(before) {
 		if why := builtinfunc.NIRUnproven(shape); why != "" {
-			return fmt.Errorf("the text before the call is not proven to end in the thirteen characters a NIR's key completes: %s; write the sex, the year and month of birth, the place and the order number as fixed digits, {digits(n)}, {int(min,max)} or {born(min,max,'0601')}, here or in the fields that text reads", why)
+			return fmt.Errorf("the text before the call is not proven to end in the thirteen characters a NIR's key completes: %s; write the sex, the year and month of birth, the place and the order number as fixed text, {digits(n)}, {int(min,max)} from 0 up between numbers of one length, or {born(min,max,'0601')}, here or in the fields that text reads", why)
 		}
 	}
 	return nil
