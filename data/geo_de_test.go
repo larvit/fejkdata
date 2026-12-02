@@ -239,14 +239,15 @@ func TestGermanAddressIsAStreetOfItsPlaceAndANumberThenAPostalCodeAndThePlace(t 
 	})
 }
 
-func TestGeoDEStreetsBelongToAPlaceAndDrawEvenly(t *testing.T) {
+func TestGeoDEStreetsBelongToAPlaceAndOneOfItsPostalCodesAndEachRowDrawsEvenly(t *testing.T) {
 	t.Parallel()
 	names, _ := germanPlaces(t)
 	withStreet := map[string]bool{}
 	seen := map[string]bool{}
+	pairs := map[string]bool{}
 	for _, r := range fejktest.TSVRows(t, "geo/DE/street.tsv") {
-		if len(r) != 2 {
-			t.Fatalf("a street row holds %v, want its name and its locality", r)
+		if len(r) != 3 {
+			t.Fatalf("a street row holds %v, want its name, its locality and its postal code", r)
 		}
 		if _, held := names[r["locality"]]; !held {
 			t.Fatalf("the street %q lies in the locality %q, which geo/DE/locality.tsv does not hold", r["name"], r["locality"])
@@ -254,11 +255,12 @@ func TestGeoDEStreetsBelongToAPlaceAndDrawEvenly(t *testing.T) {
 		if strings.Contains(strings.ToLower(r["name"]), "str.") {
 			t.Errorf("geo/DE/street.tsv holds %q, want Straße spelled out", r["name"])
 		}
-		if key := r["locality"] + "|" + r["name"]; seen[key] {
-			t.Errorf("geo/DE/street.tsv holds %q twice in %q", r["name"], r["locality"])
+		if key := r["locality"] + "|" + r["name"] + "|" + r["postal-code"]; pairs[key] {
+			t.Errorf("geo/DE/street.tsv holds %q twice under %s in %q", r["name"], r["postal-code"], r["locality"])
 		} else {
-			seen[key] = true
+			pairs[key] = true
 		}
+		seen[r["locality"]+"|"+r["name"]] = true
 		withStreet[r["locality"]] = true
 	}
 	for code, name := range names {

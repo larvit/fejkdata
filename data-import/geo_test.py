@@ -204,11 +204,11 @@ class GermanStreets(unittest.TestCase):
 		got = self.entries(openplz("91er Str.", "84347", "Pfarrkirchen", "09277138"), openplz("Str. des 17. Juni", "10115", "Berlin", "11000000"))
 		self.assertEqual([e.name for e in got], ["91er Straße", "Straße des 17. Juni"])
 
-	def placed(self, *lines: str) -> dict[tuple[str, str], int]:
+	def placed(self, *lines: str) -> dict[tuple[str, str, str], int]:
 		return geo_de.placed_streets(self.entries(*lines), self.POSTAL_CODES)  # type: ignore[no-any-return]
 
 	def test_a_street_lies_in_the_one_place_its_postal_code_names_in_its_kreis(self) -> None:
-		self.assertEqual(set(self.placed(openplz("Birkenweg", "84347", "Postmünster", "09277142"))), {("09277-pfarrkirchen", "Birkenweg")})
+		self.assertEqual(set(self.placed(openplz("Birkenweg", "84347", "Postmünster", "09277142"))), {("09277-pfarrkirchen", "Birkenweg", "84347")})
 
 	def test_among_several_places_a_street_lies_in_the_one_it_names_the_smallest_first(self) -> None:
 		got = self.placed(
@@ -217,20 +217,20 @@ class GermanStreets(unittest.TestCase):
 			openplz("Saalstr.", "06628", "Naumburg (Saale)", "15084355", "Bad Kösen"),
 			openplz("Am Hang", "06628", "Lanitz-Hassel-Tal", "15084286", "", "Bad Kösen"),
 		)
-		self.assertEqual(set(got), {("15084-naumburg", "Markt"), ("15084-wethau", "Dorfstraße"), ("15084-bad-koesen", "Saalstraße"), ("15084-bad-koesen", "Am Hang")})
+		self.assertEqual(set(got), {("15084-naumburg", "Markt", "06618"), ("15084-wethau", "Dorfstraße", "06618"), ("15084-bad-koesen", "Saalstraße", "06628"), ("15084-bad-koesen", "Am Hang", "06628")})
 
 	def test_a_place_also_goes_by_the_words_its_name_starts_or_ends_with_where_one_place_fits(self) -> None:
 		got = self.placed(
 			openplz("Am Markt", "23858", "Reinfeld", "01062061"),
 			openplz("Parkstr.", "06246", "Goethestadt Bad Lauchstädt", "15088025"),
 		)
-		self.assertEqual(set(got), {("01062-reinfeld-holstein", "Am Markt"), ("15088-bad-lauchstaedt", "Parkstraße")})
+		self.assertEqual(set(got), {("01062-reinfeld-holstein", "Am Markt", "23858"), ("15088-bad-lauchstaedt", "Parkstraße", "06246")})
 
 	def test_a_place_bearing_the_streets_whole_name_wins_over_one_that_starts_with_it(self) -> None:
-		self.assertEqual(set(self.placed(openplz("Am Markt", "06249", "Mücheln", "15088235"))), {("15088-muecheln", "Am Markt")})
+		self.assertEqual(set(self.placed(openplz("Am Markt", "06249", "Mücheln", "15088235"))), {("15088-muecheln", "Am Markt", "06249")})
 
 	def test_a_gemeinde_goes_by_its_name_without_the_bracket_before_any_place_goes_by_a_part_of_it(self) -> None:
-		self.assertEqual(set(self.placed(openplz("Am Markt", "06255", "Mücheln (Geiseltal)", "15088235"))), {("15088-muecheln", "Am Markt")})
+		self.assertEqual(set(self.placed(openplz("Am Markt", "06255", "Mücheln (Geiseltal)", "15088235"))), {("15088-muecheln", "Am Markt", "06255")})
 
 	def test_a_street_whose_place_starts_two_places_names_is_dropped(self) -> None:
 		self.assertEqual(self.placed(openplz("Kurallee", "06246", "Bad", "15088025")), {})
@@ -254,9 +254,19 @@ class GermanStreets(unittest.TestCase):
 			openplz("Hauptstr.", "84347", "Pfarrkirchen", "09277138"),
 			openplz("Hauptstr.", "06618", "Wethau", "15084560"),
 		)
-		berlin = sorted((name for locality, name in got if locality == "11000-berlin"), key=lambda name: -got["11000-berlin", name])
+		berlin = sorted((name for locality, name, _ in got if locality == "11000-berlin"), key=lambda name: -got["11000-berlin", name, "10115"])
 		self.assertEqual(berlin, ["Reeperbahn", "Hauptstraße", "Birkenweg", "Invalidenstraße"])
-		self.assertEqual(got["09277-pfarrkirchen", "Hauptstraße"], got["15084-wethau", "Hauptstraße"])
+		self.assertEqual(got["09277-pfarrkirchen", "Hauptstraße", "84347"], got["15084-wethau", "Hauptstraße", "06618"])
+
+	def test_a_street_under_two_postal_codes_of_its_place_is_one_pair_each_and_ranks_as_if_under_one(self) -> None:
+		got = self.placed(
+			openplz("Markt", "06618", "Naumburg (Saale)", "15084355"),
+			openplz("Markt", "06628", "Naumburg (Saale)", "15084355"),
+			openplz("Hauptweg", "84347", "Pfarrkirchen", "09277138"),
+			openplz("Hauptweg", "84347", "Pfarrkirchen", "09277138", "", "Altersham"),
+		)
+		self.assertEqual({key[1:] for key in got if key[0] == "15084-naumburg"}, {("Markt", "06618"), ("Markt", "06628")})
+		self.assertEqual(got["15084-naumburg", "Markt", "06618"] + got["15084-naumburg", "Markt", "06628"], got["09277-pfarrkirchen", "Hauptweg", "84347"])
 
 
 def geonames_de(code: str, place: str, land: str, kreis_code: str, kreis: str, lat: str = "50.0", lon: str = "10.0", accuracy: str = "4") -> str:
