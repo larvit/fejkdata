@@ -17,6 +17,10 @@ func TestTransforms(t *testing.T) {
 		// Vietnamese: Ơ, Ư and U+1EA0 to U+1EF9, which ruby-i18n's table lacks.
 		`{"format":"{ascii(x)}","x":"Nguyễn Đặng"}`: "Nguyen Dang",
 		`{"format":"{ascii(x)}","x":"ƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ"}`: "OoUuAaAaAaAaAaAaAaAaAaAaAaAaEeEeEeEeEeEeEeEeIiIiOoOoOoOoOoOoOoOoOoOoOoOoUuUuUuUuUuUuUuYyYyYyYy",
+		// Bulgarian: the letters of its alphabet, as the Streamlined System of the 2009 Law on the Transliteration writes them.
+		`{"format":"{ascii(x)}","x":"абвгдежзийклмнопрстуфхцчшщъьюя"}`: "abvgdezhziyklmnoprstufhtschshshtayyuya",
+		`{"format":"{ascii(x)}","x":"АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ"}`: "ABVGDEZhZIYKLMNOPRSTUFHTsChShShtAYYuYa",
+		`{"format":"{ascii(x)}","x":"Желязков Христо Цонев Щилиянов Йордан"}`: "Zhelyazkov Hristo Tsonev Shtiliyanov Yordan",
 	} {
 		t.Run(src, func(t *testing.T) {
 			if got := mustRender(t, f, src); got != want {
@@ -46,6 +50,8 @@ func TestSlugify(t *testing.T) {
 		"ŉ":          "",
 		"Nguyễn":     "nguyen",
 		"Đặng":       "dang",
+		"Желязков":   "zhelyazkov",
+		"Щилиянов":   "shtiliyanov",
 	} {
 		t.Run(name, func(t *testing.T) {
 			src := `{"format":"{slugify(x)}","x":"` + name + `"}`
