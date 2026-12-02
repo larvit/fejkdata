@@ -3621,3 +3621,36 @@ Read most (opens and searches):
 - `README.md` 1
 - `compose.yaml` 1
 - `data-import/geo-ee.py` 1
+
+## Reading cost, chunk c61cacaf52dc, finished 2026-12-01T22:27:17Z
+
+93625 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 4
+- `renovate.json` 2
+- `.dockerignore` 1
+- `Dockerfile` 1
+- `compose.yaml` 1
+- `npm-package/index.js` 1
+- `npm-package/load.deno.js` 1
+- `npm-package/package.json` 1
+- `npm-package/render.test.js` 1
+
+## Reading cost, chunk 3674b20d7d1d, finished 2026-12-02T00:00:22Z
+
+114537 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/geo.py` 9
+- `data/geo_de_test.go` 7
+- `data-import/geo-de.py` 5
+- `data-import/geo_test.py` 5
+- `data/geo/DE/postal-code.tsv` 3
+- `CHANGELOG.md` 2
+- `data-import/tsv.py` 2
+- `data/geo_fr_test.go` 2
+- `AGENTS.md` 1
+- `DATA-LICENSES.md` 1
