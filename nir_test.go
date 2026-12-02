@@ -175,39 +175,61 @@ func TestNirProvesACategoryManyCategoriesReadOnce(t *testing.T) {
 	}
 }
 
-func TestNirRefusesTextOfMoreShapesThanTheProofFollows(t *testing.T) {
-	files := map[string]string{"id": `"{/c}{/c}{/c}{/c}{/c}{/c}{digits(1)}{nir()}"`, "c": `["{digits(2)}","22","2{digits(1)}","{digits(1)}2"]`}
-	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven) {
-		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
+const (
+	nirHoldsALetter = "its last thirteen letters and digits may hold a letter other than the A or B of a department 2A or 2B"
+	nirNoneProven   = "none of its letters and digits is proven"
+)
+
+// lettersAndOnes lists the first n texts of the given width that hold only a 1 or an a at each place.
+func lettersAndOnes(n, width int) []string {
+	var items []string
+	for i := 0; i < n; i++ {
+		items = append(items, fmt.Sprintf("%q", strings.NewReplacer("0", "1", "1", "a").Replace(fmt.Sprintf("%0*b", width, i))))
 	}
+	return items
 }
 
-func TestNirRefusesTextOfMoreShapePairsThanTheProofJoins(t *testing.T) {
-	var items []string
-	for i := 0; i < 33; i++ {
-		items = append(items, fmt.Sprintf("%q", strings.NewReplacer("0", "1", "1", "2").Replace(fmt.Sprintf("%06b", i))))
-	}
-	files := map[string]string{"id": `"{/c}{digits(7)}{/c}{nir()}"`, "c": "[" + strings.Join(items, ",") + "]"}
-	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven) {
-		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
-	}
-	files["c"] = "[" + strings.Join(items[:32], ",") + "]"
-	if _, err := loadFence(t, files); err != nil {
-		t.Errorf("New() = %v, want 32 shapes joined to 32 to load", err)
+func wantNirRefusal(t *testing.T, files map[string]string, why string) {
+	t.Helper()
+	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven+": "+why) {
+		t.Errorf("New() = %v, want an error holding %q", err, nirUnproven+": "+why)
 	}
 }
 
 func TestNirFollowsAChoiceOfAsManyShapesAsTheCapAndNoMore(t *testing.T) {
-	var items []string
-	for i := 0; i < 1024; i++ {
-		items = append(items, fmt.Sprintf("%q", "111"+strings.NewReplacer("0", "1", "1", "2").Replace(fmt.Sprintf("%010b", i))))
+	items := lettersAndOnes(1025, 13)
+	files := map[string]string{"id": `"{/c}{nir()}"`, "c": "[" + strings.Join(items[:1024], ",") + "]"}
+	wantNirRefusal(t, files, nirHoldsALetter)
+	files["c"] = "[" + strings.Join(items, ",") + "]"
+	wantNirRefusal(t, files, nirNoneProven)
+}
+
+func TestNirJoinsAsManyShapePairsAsTheCapAndNoMore(t *testing.T) {
+	items := lettersAndOnes(33, 6)
+	files := map[string]string{"id": `"{/c}{digits(1)}{/c}{nir()}"`, "c": "[" + strings.Join(items[:32], ",") + "]"}
+	wantNirRefusal(t, files, nirHoldsALetter)
+	files["c"] = "[" + strings.Join(items, ",") + "]"
+	wantNirRefusal(t, files, nirNoneProven)
+}
+
+func TestNirLoadsFieldsOfFixedDigitsHoweverManyHoldATwo(t *testing.T) {
+	numbers := func(from, to int, format string) string {
+		var items []string
+		for i := from; i <= to; i++ {
+			items = append(items, fmt.Sprintf(`"`+format+`"`, i))
+		}
+		return "[" + strings.Join(items, ",") + "]"
 	}
-	files := map[string]string{"id": `"{/c}{nir()}"`, "c": "[" + strings.Join(items, ",") + "]"}
-	if _, err := loadFence(t, files); err != nil {
-		t.Errorf("New() = %v, want a choice of 1024 shapes to load", err)
+	tmpl := `{"format":"{sex}{yy}{mm}{dep}{com}{ord}{nir()}","sex":["1","2"],"yy":` + numbers(0, 99, "%02d") + `,"mm":` + numbers(1, 12, "%02d") +
+		`,"dep":["01","02","20","22","75","2A"],"com":` + numbers(1, 999, "%03d") + `,"ord":` + numbers(1, 999, "%03d") + `}`
+	f := emptyGenerator(1)
+	tm, err := f.NewTemplate(tmpl)
+	if err != nil {
+		t.Fatalf("NewTemplate() = %v, want fields of fixed digits to load", err)
 	}
-	files["c"] = "[" + strings.Join(append(items, `"2111111111111"`), ",") + "]"
-	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven) {
-		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
+	for i := 0; i < 200; i++ {
+		if got := tm.Fake(); !fejktest.ValidNir(got) {
+			t.Fatalf("Fake() = %q, want a valid NIR", got)
+		}
 	}
 }
