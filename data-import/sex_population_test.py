@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +33,7 @@ class Greenland(unittest.TestCase):
 	def test_each_sex_sums_its_ages_and_women_come_first(self) -> None:
 		self.assertEqual(self.read(cube([5, 7, 9, 1, 2, 3], {})), (6, 21))
 
-	def test_a_cell_marked_as_no_one_counts_zero(self) -> None:
+	def test_a_cell_marked_as_zero_people_counts_zero(self) -> None:
 		self.assertEqual(self.read(cube([5, None, 9, 1, 2, 3], {"1": "-"})), (6, 14))
 
 	def test_a_cell_left_out_without_that_mark_exits(self) -> None:
@@ -48,6 +49,32 @@ class Greenland(unittest.TestCase):
 		answer["id"] = ["gender", "age"]
 		with self.assertRaises(SystemExit):
 			self.read(answer)
+
+	def test_a_table_of_other_sizes_exits(self) -> None:
+		answer = cube([5, 7, 9, 1, 2, 3], {})
+		answer["size"] = [1, 2, 3, 2, 1]
+		with self.assertRaises(SystemExit):
+			self.read(answer)
+
+	def test_a_table_of_other_dimensions_that_lacks_the_gender_exits_with_a_message(self) -> None:
+		answer = cube([5, 7, 9, 1, 2, 3], {})
+		answer["id"] = ["age"]
+		answer["dimension"] = {}
+		with self.assertRaises(SystemExit):
+			self.read(answer)
+
+	def test_the_request_asks_for_every_age_and_names_the_other_values(self) -> None:
+		with mock.patch.object(sex_population, "post", return_value=cube([5, 7, 9, 1, 2, 3], {})) as post:
+			sex_population.greenland("cache")
+		url, _, _, query = post.call_args.args
+		self.assertTrue(url.endswith("/BEXSTA.px"))
+		self.assertEqual(query["query"], [
+			{"code": "place of birth", "selection": {"filter": "item", "values": ["T"]}},
+			{"code": "gender", "selection": {"filter": "item", "values": ["M", "K"]}},
+			{"code": "age", "selection": {"filter": "all", "values": ["*"]}},
+			{"code": "residence type", "selection": {"filter": "item", "values": ["T"]}},
+			{"code": "time", "selection": {"filter": "item", "values": ["2026"]}},
+		])
 
 
 if __name__ == "__main__":

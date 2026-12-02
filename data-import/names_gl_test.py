@@ -1,3 +1,4 @@
+import json
 import unittest
 from typing import Any
 
@@ -54,6 +55,36 @@ class Firsts(unittest.TestCase):
 	def test_a_cube_that_holds_no_published_count_exits(self) -> None:
 		with self.assertRaises(SystemExit):
 			names_gl.firsts(firsts_cube(["Abel"], [None, None]))
+
+
+class Request(unittest.TestCase):
+	def test_a_star_asks_for_every_value_of_a_variable_and_a_list_for_those_it_names(self) -> None:
+		body = json.loads(names_gl.query(("first name", ["*"]), ("unit", ["0"])))
+		self.assertEqual(body["query"], [
+			{"code": "first name", "selection": {"filter": "all", "values": ["*"]}},
+			{"code": "unit", "selection": {"filter": "item", "values": ["0"]}},
+		])
+		self.assertEqual(body["response"], {"format": "json-stat2"})
+
+
+class Shape(unittest.TestCase):
+	def test_a_cube_of_other_dimensions_exits(self) -> None:
+		cube = firsts_cube(["Abel"], [81, None])
+		cube["id"] = ["first name", "sex"]
+		with self.assertRaises(SystemExit):
+			names_gl.firsts(cube)
+
+	def test_a_cube_of_other_sizes_exits(self) -> None:
+		cube = firsts_cube(["Abel"], [81, None])
+		cube["size"] = [1, 1, 3, 1]
+		with self.assertRaises(SystemExit):
+			names_gl.firsts(cube)
+
+	def test_a_cube_of_surnames_of_other_dimensions_exits(self) -> None:
+		cube = lasts_cube(["Olsen"], [900])
+		cube["id"] = ["surname", "time"]
+		with self.assertRaises(SystemExit):
+			names_gl.lasts(cube)
 
 
 class Lasts(unittest.TestCase):
