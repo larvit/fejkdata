@@ -3,6 +3,42 @@
 The README's [Every shipped path](../README.md#every-shipped-path) says what a kind, an example and a source are.
 
 <details>
+<summary><code>bg_BG</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `bg_BG.first-name` | real | `Юлиян` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.first-name.count` | real | `11180` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.first-name.name` | real | `Юлиян` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.first-name.sex` | real | `m` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.last-name` | real | `Шопов` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.last-name.count` | real | `11180` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.last-name.name` | real | `Шопов` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.last-name.sex` | real | `m` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.person` | real, invented | `Димчо Янчев` | real first and last names from the locale's name tables; the pairing is invented |
+| `bg_BG.person.first` | real | `Рангел` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.person.last` | real | `Мехмедов` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.person.prefix` | real | `д-р ` | hand-written |
+| `bg_BG.person.sex` | real | `мъж` | Eurostat's table demo_pjan |
+| `bg_BG.sex` | real | `мъж` | Eurostat's table demo_pjan |
+| `bg_BG.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `bg_BG.sex.count` | real | `3095140` | Eurostat's table demo_pjan |
+| `bg_BG.sex.first-name` | real | `Рашко` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.first-name.count` | real | `11180` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.first-name.name` | real | `Рашко` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.first-name.sex` | real | `m` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.last-name` | real | `Спасов` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.last-name.count` | real | `12910` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.last-name.name` | real | `Спасов` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.last-name.sex` | real | `m` | a language model's recall of names common in Bulgaria, not checked against a register |
+| `bg_BG.sex.name` | real | `мъж` | Eurostat's table demo_pjan |
+| `bg_BG.title` | real | `доц.` | hand-written |
+| `bg_BG.title.name` | real | `доц.` | hand-written |
+| `bg_BG.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>da_DK</code>, 117 paths</summary>
 
 | Path | Kind | Example | Source |

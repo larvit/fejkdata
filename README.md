@@ -926,7 +926,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 
 ### Shipped data
 
-- **Locales:** the `sv_SE` and `en_US` locales, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
+- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names and persons, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
   fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `is_IS`'s names, persons and kennitölur, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places).
@@ -946,10 +946,10 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped modules
 
 The shipped data comes in modules, each a Go package in the folder under [`data/`](data)
-its namespace spells, a dot a slash: one per locale (`data/da_DK`, `data/de_AT`, `data/de_DE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/is_IS`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
+its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/is_IS`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
 `data/nl_BE`, `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
-`dadk`, `deat`, `dede`, `enus`, `etee`, `fifi`, `frfr`, `isis`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
+`bgbg`, `dadk`, `deat`, `dede`, `enus`, `etee`, `fifi`, `frfr`, `isis`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
 read from disk. The CLI carries every module, and a library loads those it passes to `WithDataFS`
 ([Library](#library)). A directory is a namespace: each JSON file is a category named
 after the file, each subdirectory a dot-path segment, so `mydata/sv_SE/person.json` is
@@ -1043,8 +1043,8 @@ The dates of `da_DK.date`, `de_DE.date`, `en_US.date`, `et_EE.date`, `fi_FI.date
 `first-name` and `last-name` are tables weighted by bearers, and `sex` by the people of each sex, from
 SCB, Statistics Norway, DVV, Statistics Finland, INSEE, Statbel (Flanders' names on 1 January 2026), the SSA and the Census Bureau, for Austria's first names from Statistik Austria's newborn names of 2010 to 2025 and its last names from a language model's recall, for Germany from the city of Munich's newborn names and a
 language model's recall, for Denmark from Statistics Denmark's top 20 and a
-language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Iceland's first names from Statistics Iceland's commonest 101 of each sex and a language model's recall, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, and for Estonia's names and the last names of Iceland, Latvia and Lithuania from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
-sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Austria's, Belgium's, Estonia's, Iceland's, Lithuania's, Latvia's and France's on 1 January 2025 (Eurostat) and
+language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Iceland's first names from Statistics Iceland's commonest 101 of each sex and a language model's recall, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, and for Bulgaria's and Estonia's names and the last names of Iceland, Latvia and Lithuania from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
+sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Austria's, Belgium's, Bulgaria's, Estonia's, Iceland's, Lithuania's, Latvia's and France's on 1 January 2025 (Eurostat) and
 the United States' on 1 July 2024. `first-name` links to `sex`, so `sv_SE.sex[f].first-name`
 draws a woman's name, and a name both sexes carry is a row under each, so
 `en_US.sex[m].first-name[Taylor]` names the one a `first-name[Taylor]` alone cannot.
@@ -1081,11 +1081,12 @@ Where a value mixes kinds, its source says which part is which. An example is a 
 [`data-listing/paths.json`](data-listing/paths.json) is the same list for programs, with `path`, `kind` (an
 array), `example` (not cut) and `source` for each path.
 
-A locale's line lists its person, address, national id, company and phone paths; each locale but `de_AT`, `is_IS`, `kl_GL` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
+A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `de_AT`, `is_IS`, `kl_GL` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
 places of one country, from region down to street, and `misc` holds what every locale shares.
 
 The main paths of each module:
 
+- `bg_BG`: `bg_BG.person`.
 - `da_DK`: `da_DK.person`, `da_DK.address`, `da_DK.cpr`, `da_DK.company`, `da_DK.phone`.
 - `de_AT`: `de_AT.person`, `de_AT.social-insurance-number`.
 - `de_DE`: `de_DE.person`, `de_DE.address`, `de_DE.steuer-id`, `de_DE.company`, `de_DE.phone`.
@@ -1122,6 +1123,7 @@ neighbouring postort.
 
 | Folder | Page | Sections |
 |---|---|---|
+| `bg_BG` | [Bulgarian](docs/locales/bg_BG.md) | Bulgarian names |
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
 | `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
@@ -1639,7 +1641,7 @@ that is sometimes zero `Inf`: both print rather than fail, except in a
 `{lowercase(x)}`, `{uppercase(x)}`, `{ascii(x)}` and `{slugify(x)}` rewrite the value of `x` — a
 field, a path, a `..path` or a [name](#names) — and nest. `ascii` folds the Latin letters of the default table of
 ruby-i18n, Rails' translation library: Latin-1's and most of Latin Extended-A's (`Åsa Öberg` → `Asa Oberg`, `Wałęsa` → `Walesa`). It
-also folds the Vietnamese letters, which that table lacks (`Nguyễn` → `Nguyen`, `Đặng` → `Dang`), and drops any other non-ASCII rune, such as the `日` of `日本`. `slugify` folds as `ascii` does, except that it changes a non-ASCII rune `ascii` would drop
+also folds the Vietnamese letters, which that table lacks (`Nguyễn` → `Nguyen`, `Đặng` → `Dang`), and the Bulgarian ones as its 2009 Law on the Transliteration writes them (`Желязков` → `Zhelyazkov`), and drops any other non-ASCII rune, such as the `日` of `日本`. `slugify` folds as `ascii` does, except that it changes a non-ASCII rune `ascii` would drop
 to `-`. It then lowercases, changes each run of characters outside `a` to `z` and `0` to `9`
 to one `-`, and trims `-` from both ends: `Anna Lena` → `anna-lena`, `Åsa Öberg` →
 `asa-oberg`, `O'Brien` → `o-brien`, `日本` → the empty string. Two non-empty slugs joined by
