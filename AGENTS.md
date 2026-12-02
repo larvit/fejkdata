@@ -194,6 +194,7 @@ In [docs/decisions.md](docs/decisions.md):
 - One `RecordWriter` frames every record format, and a format's options are fields of its value
 - The root package's tests stay beside its library files, and the README's Layout names those files first
 - The Icelandic id draws Registers Iceland's synthetic kennitölur, and keeps their check digit
+- `nl_BE`'s names are Statbel's Flemish counts
 
 # Scoring run
 
