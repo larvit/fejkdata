@@ -14,6 +14,7 @@ import (
 // printed before it, has digits ending in a day of any year written in layout.
 type dateProof struct {
 	seen      map[any]bool // the nodes and name bindings being proven, so a cycle ends
+	proven    map[tree.Node]bool
 	layout    string
 	completed bool
 }
@@ -25,7 +26,7 @@ func checkIDDates(o tree.Op) error {
 	if o.Token().Kind != grammar.BuiltinCall {
 		return nil
 	}
-	p := dateProof{seen: map[any]bool{}, layout: builtinfunc.IDDateLayout}
+	p := dateProof{seen: map[any]bool{}, proven: map[tree.Node]bool{}, layout: builtinfunc.IDDateLayout}
 	for i, need := range builtinfunc.Needs(o.Token().Fn) {
 		if need != builtinfunc.NeedsDate {
 			continue
@@ -84,8 +85,17 @@ func (p dateProof) node(n tree.Node) string {
 	if p.seen[n] {
 		return "it reads itself"
 	}
+	if p.proven[n] {
+		return ""
+	}
 	p.seen[n] = true
-	defer delete(p.seen, n)
+	why := p.contents(n)
+	delete(p.seen, n)
+	p.proven[n] = why == ""
+	return why
+}
+
+func (p dateProof) contents(n tree.Node) string {
 	switch n := n.(type) {
 	case *tree.Choice:
 		return p.nodes(n.Items())
