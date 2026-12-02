@@ -1,6 +1,6 @@
 # `hr_HR`
 
-`hr_HR`, Croatian, carries `first-name`, `last-name`, `person`, `sex` and `title`. `hr_HR.sex` is `žena` and `muškarac`, and `hr_HR.title` is `dr. sc.`. `{/hr_HR.person}` renders e.g. `Sofija Vidaković`.
+`hr_HR`, Croatian, carries `first-name`, `last-name`, `person`, `sex` and `title`. `hr_HR.sex` is `žena` and `muškarac`, and `hr_HR.title` is `dr. sc.`. `{/hr_HR.person}` renders e.g. `Dušan Kasumović`.
 
 ## Croatian names
 
