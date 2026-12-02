@@ -42,6 +42,7 @@ var builtins = withTransforms(map[string]builtin{
 	"isikukood":    {calls: []string{"isikukood(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("isikukood")), prep: isikukoodPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsSex, NeedsDate}},
 	"asmenskodas":  {calls: []string{"asmenskodas(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("asmenskodas")), prep: isikukoodPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsSex, NeedsDate}},
 	"personaskods": {calls: []string{"personaskods(d)"}, arity: 1, checkArgs: plain(fieldArgs("personaskods")), prep: personasKodsPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
+	"kennitala":    {calls: []string{"kennitala(d)"}, arity: 1, checkArgs: plain(fieldArgs("kennitala")), prep: kennitalaPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate1900}},
 	"nir":          {calls: []string{"nir()"}, arity: 0, prep: derive(nirKey), completes: Completed{NIR: true}},
 	"steuerid":     {calls: []string{"steuerid()"}, arity: 0, prep: sample(steuerID)},
 	"uuid":         {calls: []string{"uuid()"}, arity: 0, prep: sample(uuidV7), avoids: fixedRuns(uuidRuns, "00000000-0000-0000-0000-000000000000")},

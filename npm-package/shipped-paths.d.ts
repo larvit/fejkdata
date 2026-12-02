@@ -1459,6 +1459,8 @@ export type ShippedPath =
 	| "is_IS.first-name.count"
 	| "is_IS.first-name.name"
 	| "is_IS.first-name.sex"
+	| "is_IS.kennitala"
+	| "is_IS.kennitala.birth"
 	| "is_IS.last-name"
 	| "is_IS.last-name.count"
 	| "is_IS.last-name.name"

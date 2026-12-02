@@ -12,10 +12,22 @@ import (
 type Need int
 
 const (
-	NeedsDigit Need = iota + 1 // one digit, 0 to 9
-	NeedsSex                   // 1 for a man, 2 for a woman
-	NeedsDate                  // a day of 1800 to 2099, written in IDDateLayout
+	NeedsDigit    Need = iota + 1 // one digit, 0 to 9
+	NeedsSex                      // 1 for a man, 2 for a woman
+	NeedsDate                     // a day of 1800 to 2099, written in IDDateLayout
+	NeedsDate1900                 // a day of 1900 to 2099, written in IDDateLayout
 )
+
+// IsDate reports whether n is one of the needs of a day.
+func (n Need) IsDate() bool { return n == NeedsDate || n == NeedsDate1900 }
+
+// FirstYear is the first year of the days a date need allows; the last is 2099.
+func (n Need) FirstYear() int {
+	if n == NeedsDate1900 {
+		return 1900
+	}
+	return 1800
+}
 
 const IDDateLayout = "20060102"
 
@@ -68,10 +80,11 @@ func IDDate(text string) (time.Time, bool) {
 	return d, err == nil && d.Year() >= 1800 && d.Year() <= 2099
 }
 
-// DrawsOnlyIDDates reports whether every day a date or born call may draw is one of 1800 to 2099, as
-// far as its arguments say: false for a date call whose fixed bounds reach outside those years. A
-// born call and a date call relative to today depend on the caller's today, so they report true.
-func DrawsOnlyIDDates(name string, args []string) bool {
+// DrawsOnlyIDDates reports whether every day a date or born call may draw is one of the years first
+// to 2099, as far as its arguments say: false for a date call whose fixed bounds reach outside
+// those years. A born call and a date call relative to today depend on the caller's today, so they
+// report true.
+func DrawsOnlyIDDates(name string, args []string, first int) bool {
 	if name != "date" {
 		return true
 	}
@@ -79,7 +92,7 @@ func DrawsOnlyIDDates(name string, args []string) bool {
 	if err != nil {
 		panic(invariant.Broken("builtin args %q reached the id date proof unvalidated: %v", args[:2], err))
 	}
-	return from.relative || (from.day.Year() >= 1800 && to.day.Year() <= 2099)
+	return from.relative || (from.day.Year() >= first && to.day.Year() <= 2099)
 }
 
 // provenDigit is the one digit operand holds, which the load proved it holds.
