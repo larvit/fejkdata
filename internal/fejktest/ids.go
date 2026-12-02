@@ -324,11 +324,8 @@ func atoi(s string) int {
 }
 
 // ValidKennitala is the check of an Icelandic personal kennitala, with the formula of Registers
-// Iceland's page "Um kennitölur": ten digits, where the first six are a date that exists written as
-// day, month and two digits of the year, the ninth is a check digit that makes the first nine,
-// weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1, add up to a multiple of 11, and the tenth is 8 for the
-// 1800s, 9 for the 1900s or 0 for the 2000s. A company's kennitala adds 40 to the day and is no
-// personal one.
+// Iceland's page "Um kennitölur", which docs/locales/is_IS.md states. A company's kennitala adds 40
+// to the day and is no personal one.
 func ValidKennitala(s string) bool {
 	if len(s) != 10 || DigitsOnly(s) != s || s[9] != '8' && s[9] != '9' && s[9] != '0' {
 		return false

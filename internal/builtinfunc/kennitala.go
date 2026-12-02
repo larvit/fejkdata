@@ -8,8 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// kennitalaWeights are the weights Registers Iceland's formula gives the first eight digits of a
-// kennitala. The check digit is 11 less their weighted sum modulo 11, and 0 where that is 11.
+// kennitalaWeights are the weights of the first eight digits, per docs/locales/is_IS.md.
 var kennitalaWeights = [8]int{3, 2, 7, 6, 5, 4, 3, 2}
 
 // kennitalaSyntheticDigits are the seventh and eighth digits that Registers Iceland's synthetic data
@@ -32,8 +31,8 @@ const kennitalaCenturies = "890"
 
 // kennitalaOf is the kennitala of someone born on d: the date as day, month and two digits of the
 // year, one of kennitalaSyntheticDigits, the check digit, and the digit of the century. Where the
-// first pair of digits leaves a check digit of 10, which is none, it takes the other pair, since the
-// two pairs' sums differ by 2 modulo 11, so the other leaves 8 or 1, never 10.
+// first pair of digits leaves a check digit of 10, which no digit writes, it takes the other pair: 15
+// adds 2 to the weighted sum that 14 gives, so the check digit is then 8 or 1.
 func kennitalaOf(d time.Time, first int) string {
 	century := string(kennitalaCenturies[(d.Year()-1800)/100])
 	for i := range kennitalaSyntheticDigits {
