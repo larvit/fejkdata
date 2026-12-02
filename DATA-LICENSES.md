@@ -713,8 +713,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Source: [Statistics Greenland](https://bank.stat.gl)'s Statbank, in 2026: table NAXT5 for the first
   names, each with its sex, and table NAXT1 for the last names. A table gives a count only where more
-  than 24 people bear the name, of a sex for NAXT5, and the counts are the bearers. A rarer name is
-  missing from the tables. The import drops the placeholder `Ikke-navngivet`, Danish for a person
+  than 24 people bear the name, and NAXT5 counts each sex apart. The counts are the bearers. The
+  import drops each name with no count, the placeholder `Ikke-navngivet`, Danish for a person
   not yet named, and the label `Uitsatikitsek'`, which ends in an apostrophe.
 - Licence: the footer of [Statistics Greenland's site](https://stat.gl/en/) says "Data and content
   may be used with attribution."

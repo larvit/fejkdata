@@ -8,7 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// kl_GL.cpr is da_DK.cpr under kl_GL.sex: the Danish tests hold the numbers' dates, ages and shares, so these hold that the files stay one.
+// kl_GL.cpr is da_DK.cpr under kl_GL.sex, so the Danish tests cover its dates, ages and shares; this one holds that its three files stay copies of the Danish ones.
 func TestGreenlandicCprFilesAreTheDanishOnesUnderItsOwnLocale(t *testing.T) {
 	for _, name := range []string{"cpr.json", "individ.json", "individ.tsv"} {
 		t.Run(name, func(t *testing.T) {

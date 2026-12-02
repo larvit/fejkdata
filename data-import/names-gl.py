@@ -3,9 +3,9 @@
     data-import/names-gl.py [--cache DIR] [--out DIR]
 
 - The first names are the Statbank's table NAXT5, each with its sex, and the last names its table NAXT1, in 2026.
-  A table gives a count only where more than 24 people bear the name (of a sex, for NAXT5), and the counts are the
-  bearers (Statistics Greenland, "Data and content may be used with attribution", bank.stat.gl). A name below that
-  floor is missing from the tables, so they hold the commoner names alone.
+  A table gives a count only where more than 24 people bear the name, and NAXT5 counts each sex apart. The counts
+  are the bearers (Statistics Greenland, "Data and content may be used with attribution", footer of stat.gl/en).
+  A name with no count is dropped, so the output holds the commoner names alone.
 - The tables' placeholder `Ikke-navngivet`, Danish for a person not yet named, is dropped, and so is a label that is
   not a name in letters, as `tsv.NAME` says: `Uitsatikitsek'` of NAXT1 ends in an apostrophe.
 """
@@ -45,7 +45,7 @@ def kept(name: str) -> bool:
 
 
 def firsts(cube: dict[str, Any]) -> list[dict[str, object]]:
-	"""The rows (name, sex, count) of the published first names; exits where the table publishes none."""
+	"""The rows (name, sex, count) of the published first names; exits where the table gives no count."""
 	names = check(cube, ["first name", "unit", "sex", "time"], [None, 1, 2, 1])
 	sexes = cube["dimension"]["sex"]["category"]
 	if sexes["label"] != {"M": "Men", "K": "Women"}:
@@ -56,16 +56,16 @@ def firsts(cube: dict[str, Any]) -> list[dict[str, object]]:
 		if cube["value"][i * 2 + sexes["index"][code]] is not None
 	]
 	if not rows:
-		sys.exit("the table of first names publishes no count")
+		sys.exit("the table of first names gives no count")
 	return sorted(rows, key=lambda r: (str(r["name"]), str(r["sex"])))
 
 
 def lasts(cube: dict[str, Any]) -> list[dict[str, object]]:
-	"""The rows (name, count) of the published last names; exits where the table publishes none."""
+	"""The rows (name, count) of the published last names; exits where the table gives no count."""
 	names = check(cube, ["surname", "rank", "time"], [None, 1, 1])
 	rows = [{"name": name, "count": cube["value"][i]} for i, name in enumerate(names) if kept(name) and cube["value"][i] is not None]
 	if not rows:
-		sys.exit("the table of last names publishes no count")
+		sys.exit("the table of last names gives no count")
 	return sorted(rows, key=lambda r: str(r["name"]))
 
 
