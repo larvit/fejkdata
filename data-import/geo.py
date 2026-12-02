@@ -1,5 +1,5 @@
-"""The steps every country's geo import shares: its options, fences and tables. `geo_people.py`, `geo_address.py` and
-`geo_counted.py` hold the steps only some share.
+"""The steps a country's geo import may share with another's: its options, fences and tables. `geo_people.py`,
+`geo_address.py` and `geo_counted.py` hold the steps fewer imports share.
 
 In this folder a file named with a hyphen, such as `geo-se.py`, is a script to run, and one named with an underscore
 or a single word, such as this one, is a module the scripts import.
