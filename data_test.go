@@ -321,7 +321,7 @@ func femaleFirstNamesDrawnBesidePeopleOfTheirSex(t *testing.T, f *Generator, loc
 // from one pick, and that two names bound to one person category are two people.
 func TestShippedPersonIsOneNamedPick(t *testing.T) {
 	f := shippedGenerator(t, WithSeed(9))
-	for _, locale := range []string{"sv_SE", "en_US", "nb_NO", "da_DK", "de_DE", "et_EE", "lt_LT", "lv_LV", "fr_FR"} {
+	for _, locale := range []string{"sv_SE", "en_US", "nb_NO", "da_DK", "de_DE", "et_EE", "lt_LT", "lv_LV", "fr_FR", "kl_GL"} {
 		t.Run(locale, func(t *testing.T) {
 			if !twoPeopleOf300RendersDrawApart(t, f, locale) {
 				t.Errorf("%s: two names bound to person drew one first name in 300 renders, want two people", locale)
@@ -443,6 +443,8 @@ func TestShippedSexIsWeightedByPopulation(t *testing.T) {
 		"lt_LT.sex[m].count": "1373683",
 		"lv_LV.sex[f].count": "997641",
 		"lv_LV.sex[m].count": "862924",
+		"kl_GL.sex[f].count": "26879",
+		"kl_GL.sex[m].count": "29861",
 	} {
 		t.Run(path, func(t *testing.T) {
 			if got := fejktest.Fake(t, f, path); got != want {
