@@ -1450,10 +1450,15 @@ geo.US.street.addresses	string
 geo.US.street.locality	string
 geo.US.street.name	string
 geo.US.street.postal-code	string
+kl_GL.cpr	format "{/kl_GL.sex as s}{birth}-{cpr(s.individ.digit)}"	reads kl_GL.sex	columns birth
+kl_GL.cpr.birth	string
 kl_GL.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 kl_GL.first-name.count	string
 kl_GL.first-name.name	string
 kl_GL.first-name.sex	string
+kl_GL.individ	format "{digit}"	parent sex	columns sex digit
+kl_GL.individ.digit	string
+kl_GL.individ.sex	string
 kl_GL.last-name	format "{name}"	key name	weight count	columns name count
 kl_GL.last-name.count	string
 kl_GL.last-name.name	string
@@ -1469,6 +1474,9 @@ kl_GL.sex.first-name
 kl_GL.sex.first-name.count
 kl_GL.sex.first-name.name
 kl_GL.sex.first-name.sex
+kl_GL.sex.individ
+kl_GL.sex.individ.digit
+kl_GL.sex.individ.sex
 kl_GL.sex.name	string
 kl_GL.title	format "{name}"	key name	weight share	columns name share
 kl_GL.title.name	string
