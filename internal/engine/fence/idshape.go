@@ -8,7 +8,8 @@ import (
 	"github.com/larvit/fejkdata/internal/grammar"
 )
 
-// maxShapes caps the shapes the proof follows for one text: text of more is unproven.
+// maxShapes caps the shapes the proof follows for one text, and the pairs it joins to find them:
+// text of more is unproven.
 const maxShapes = 1024
 
 // unproven is the shapes of text the proof knows nothing of.
@@ -25,8 +26,13 @@ type shapeProof struct {
 func (p shapeProof) ops(ops []tree.Op) []string {
 	shapes := []string{""}
 	for _, o := range ops {
+		next := p.op(o)
+		if len(shapes)*len(next) > maxShapes {
+			shapes = unproven
+			continue
+		}
 		joined := map[string]bool{}
-		for _, after := range p.op(o) {
+		for _, after := range next {
 			for _, before := range shapes {
 				joined[builtinfunc.JoinShapes(before, after)] = true
 			}
