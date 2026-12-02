@@ -14,8 +14,17 @@ A Bulgarian family name has a form for each sex. A name ending in `ов` or `е�
 
 ## Bulgarian EGN
 
-`bg_BG.egn` is a Bulgarian personal number, the unified civil number (ЕГН) that Bulgaria assigns each citizen: 10 digits, such as `0452131660`. The first six are the date of birth as `YYMMDD`, with 20 added to the month for the 1800s and 40 for the 2000s. The next three digits are an order number among those born that day in a district, whose last digit is even for a man and odd for a woman. The tenth is the check digit: each of the first nine digits times its weight, 2, 4, 8, 5, 10, 9, 7, 3 and 6, added up, modulo 11, with 10 written as 0. Wikipedia's page on the number states this, and python-stdnum's check agrees.
+`bg_BG.egn` is a Bulgarian personal number, the unified civil number (ЕГН) that Bulgaria assigns each citizen: 10 digits, such as `0452131660`. The first six are the date of birth as `YYMMDD`, with 20 added to the month for the 1800s and 40 for the 2000s. The next three digits are an order number among those born that day in a district, whose last digit is even for a man and odd for a woman. The tenth is the check digit: each of the first nine digits times its weight, 2, 4, 8, 5, 10, 9, 7, 3 and 6, added up, modulo 11, with 10 written as 0. The rules are those of Wikipedia's article "Unique citizenship number" and python-stdnum's `bg.egn`, which agree.
 
-A number drawn here may be a living person's. No publisher of the number was found to keep a series for tests or one it never issues. So `bg_BG.egn` draws valid numbers for people born in the last hundred years, weighted by age band, and its sex agrees with the sex it reads. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Bulgaria on 1 January 2025 (table `demo_pjan`). Each district has its own range of order numbers, and fejkdata doesn't follow them: it draws the first two digits of the order number evenly, from 00 to 99. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+A number drawn here may be a living person's. No issuer of the number publishes a series for tests or one it never issues. So `bg_BG.egn` draws valid numbers for people born in the last hundred years, weighted by age band, and the ninth digit says the sex of the `bg_BG.sex` row the call reads. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Bulgaria on 1 January 2025 (table `demo_pjan`). Each district has its own range of order numbers, and fejkdata doesn't follow them: it draws the first two digits of the order number evenly, from 00 to 99. A fixture of some eight thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-`{egn(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. `bg_BG.sex-digit` holds the digit of each sex, so `{/bg_BG.sex as s}{egn(s.sex-digit.digit,birth)}` agrees with a sex that is named.
+`{egn(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. `bg_BG.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `bg_BG.egn`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
+
+```json
+{ "format": "{first} {last}, {number}",
+  "first": "{/bg_BG.sex as s}{s.first-name}",
+  "last": "{s.last-name}",
+  "number": "{/bg_BG.egn.birth as b}{egn(s.sex-digit.digit,b)}" }
+```
+
+Renders e.g. `Рашко Спасов, 0452131660`.
