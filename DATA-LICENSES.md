@@ -1213,9 +1213,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv` and `nl_BE/title.tsv` have no source,
   `bg_BG/title.tsv` holds the abbreviations that the Bulgarian Wikipedia's page "Абревиатура" and the
   Institute for Bulgarian Language's "Езиковите съкращения – значение и означения" list for the academic
-  titles, `hr_HR/title.tsv` holds the abbreviation `dr. sc.` that Article 5(2) of the
+  titles, `hr_HR/title.tsv` holds the abbreviations `dr. sc.` and `dr. art.` that Article 5(2) of the
   [Act on Academic and Professional Titles and Academic Degrees](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_10_123_1695.html)
-  (NN 123/23) says is written before a doctor of science's name, `lv_LV/title.tsv` holds the
+  (NN 123/23) says are written before a doctor's name, with weights of ours, `lv_LV/title.tsv` holds the
   abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)

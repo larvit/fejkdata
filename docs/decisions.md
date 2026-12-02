@@ -2852,7 +2852,7 @@ The Croatian Bureau of Statistics publishes the counts of the 2021 Census only t
 
 A Croatian family name is the same for a woman and a man, so `last-name` has no sex and `person` draws it whatever the first name's sex, as `da_DK`'s does.
 
-`hr_HR.sex` weighs the people of each sex in Croatia by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `dr. sc.` alone. Article 5(2) of the Act on Academic and Professional Titles and Academic Degrees (NN 123/23) writes `dr. sc.` and `dr. art.` before a name, and Articles 9 and 10 write `bacc.` and `mag.` after it. `dr. art.` is left out, since no count says how much rarer a doctor of arts is than a doctor of science and a weight would be a guess. The act doesn't state `prof.`, and the Agency for Science and Higher Education's list of titles, which Article 7(1) names, wasn't read.
+`hr_HR.sex` weighs the people of each sex in Croatia by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `dr. sc.` and `dr. art.`, weighing 9 and 1. The weights are ours. Article 5(2) of the Act on Academic and Professional Titles and Academic Degrees (NN 123/23) writes both before a name, and Articles 9 and 10 write `bacc.` and `mag.` after it, so they are no prefix. The act doesn't state `prof.`, and the Agency for Science and Higher Education's list of titles, which Article 7(1) names, wasn't read.
 
 Rejected: the 2011 files, since they state no licence; and a feminine form of a family name, since Croatian writes the same one for both sexes.
 

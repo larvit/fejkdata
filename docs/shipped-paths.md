@@ -1685,8 +1685,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hr_HR.sex.first-name.name` | real | `Roko` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.sex.first-name.sex` | real | `m` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.sex.name` | real | `muškarac` | Eurostat's table demo_pjan |
-| `hr_HR.title` | real | `dr. sc.` | the Act on Academic and Professional Titles and Academic Degrees |
-| `hr_HR.title.name` | real | `dr. sc.` | the Act on Academic and Professional Titles and Academic Degrees |
+| `hr_HR.title` | real | `dr. art.` | the Act on Academic and Professional Titles and Academic Degrees |
+| `hr_HR.title.name` | real | `dr. art.` | the Act on Academic and Professional Titles and Academic Degrees |
 | `hr_HR.title.share` | real | `1` | the Act on Academic and Professional Titles and Academic Degrees |
 
 </details>

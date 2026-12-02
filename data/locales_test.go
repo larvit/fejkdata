@@ -212,7 +212,7 @@ var shippedLocales = []shippedLocale{
 	{
 		name:   "hr_HR",
 		names:  &names{map[string]string{"Marija": "f", "Ana": "f", "Ivan": "m", "Marko": "m"}, nil},
-		person: &person{map[string]string{"f": "žena", "m": "muškarac"}, []string{"dr. sc."}},
+		person: &person{map[string]string{"f": "žena", "m": "muškarac"}, []string{"dr. sc.", "dr. art."}},
 	},
 	{
 		name:   "is_IS",
