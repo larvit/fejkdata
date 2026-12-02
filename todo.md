@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 617 | 0.10.0 |  |  | **Add `de_AT`'s national personal id, the social insurance number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 622 | 0.10.0 |  |  | **Add `nl_BE` with its given names by sex, last names and titles, and `nl_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 623 | 0.10.0 | 622 |  | **Add `nl_BE`'s national personal id, the national register number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 628 | 0.10.0 |  |  | **Add `bg_BG` with its given names by sex, last names and titles, and `bg_BG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -421,24 +420,6 @@ Touches:
 - `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 - `testdata/shipped_shape.txt`
 - `CHANGELOG.md`: `### Breaking` (small)
-
-### 617. Add `de_AT`'s national personal id, the social insurance number, with its check digits.
-
-Format: 10 digits, the fourth a check digit, then the birth date as DDMMYY (https://arthurdejong.org/python-stdnum/doc/stdnum.at.vnr). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/de_AT/.fejkdata.json`
-- `data/de_AT/social-insurance-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/socialinsurancenumber.go`
-- `docs/locales/de_AT.md`
-- `data-listing/kinds-and-sources.tsv`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `testdata/shipped_shape.txt`
-- `README.md`
 
 ### 622. Add `nl_BE` with its given names by sex, last names and titles, and `nl_BE.person`.
 
