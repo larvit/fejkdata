@@ -25,7 +25,7 @@ func TestIcelandicKennitalaIsTenDigitsWithAValidDateAndCheckDigit(t *testing.T) 
 }
 
 // Registers Iceland's synthetic data marks each kennitala with 14 or 15 as its seventh and eighth
-// digits, where a real person's are 20 to 99.
+// digits, where a real person's are 20 and up.
 func TestIcelandicKennitalaHoldsTheDigitsRegistersIcelandMarksSyntheticDataWith(t *testing.T) {
 	seen := map[string]bool{}
 	eachIcelandicKennitala(t, func(got string) {
