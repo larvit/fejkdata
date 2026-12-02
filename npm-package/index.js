@@ -30,8 +30,7 @@ export function isTemplate(text) {
 	if (text.includes("{")) {
 		return true;
 	}
-	// Stryker disable next-line Regex: JSON text that starts with no quote or bracket is a number, a boolean, null or an object, and only an object holds a quote or bracket, with a { that returned above.
-	if (!/^\s*["[]/.test(text)) {
+	if (!['"', "["].includes(text.trimStart()[0])) {
 		return false;
 	}
 	try {
@@ -95,8 +94,9 @@ async function start() {
 }
 
 // Node's fetch refuses a file: URL, so a runtime with Node's fs reads a file on disk. A browser fetches.
+// wasm_exec.js gives a runtime with no process a stub of one, which has no getBuiltinModule.
 async function compiled(url) {
-	const fs = url.protocol === "file:" && globalThis.process?.getBuiltinModule?.("node:fs/promises");
+	const fs = url.protocol === "file:" && globalThis.process.getBuiltinModule?.("node:fs/promises");
 	return fs ? WebAssembly.compile(await fs.readFile(url)) : WebAssembly.compileStreaming(fetch(url));
 }
 
