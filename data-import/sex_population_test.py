@@ -71,5 +71,13 @@ class Greenland(unittest.TestCase):
 		])
 
 
+class Belgium(unittest.TestCase):
+	def test_it_reads_the_eurostat_table_of_belgium(self) -> None:
+		with mock.patch.object(sex_population, "eurostat", return_value=(6012626, 5870869)) as eurostat:
+			result: tuple[int, int] = sex_population.belgium("cache")
+		self.assertEqual(result, (6012626, 5870869))
+		eurostat.assert_called_once_with("cache", "BE")
+
+
 if __name__ == "__main__":
 	unittest.main()

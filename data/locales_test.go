@@ -271,6 +271,11 @@ var shippedLocales = []shippedLocale{
 		phone:      &phone{"+47", "", norwegianFixedPhone, nil},
 	},
 	{
+		name:   "nl_BE",
+		names:  &names{map[string]string{"Maria": "f", "Emma": "f", "Marc": "m", "Jan": "m"}, []string{"Noah"}},
+		person: &person{map[string]string{"f": "vrouw", "m": "man"}, []string{"Dr.", "Ir.", "Mr.", "Prof."}},
+	},
+	{
 		name:       "nn_NO",
 		words:      definiteForms,
 		months:     []string{"januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"},
