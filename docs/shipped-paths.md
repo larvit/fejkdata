@@ -1583,6 +1583,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>kl_GL</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `kl_GL.first-name` | real | `Tukummeq` | Statistics Greenland's table NAET5 |
+| `kl_GL.first-name.count` | real | `52` | Statistics Greenland's table NAET5 |
+| `kl_GL.first-name.name` | real | `Tukummeq` | Statistics Greenland's table NAET5 |
+| `kl_GL.first-name.sex` | real | `f` | Statistics Greenland's table NAET5 |
+| `kl_GL.last-name` | real | `Tittussen` | Statistics Greenland's table NAET1 |
+| `kl_GL.last-name.count` | real | `102` | Statistics Greenland's table NAET1 |
+| `kl_GL.last-name.name` | real | `Tittussen` | Statistics Greenland's table NAET1 |
+| `kl_GL.person` | real, invented | `Ib Zeeb` | real first and last names from the locale's name tables; the pairing is invented |
+| `kl_GL.person.first` | real | `Nuka` | Statistics Greenland's table NAET5 |
+| `kl_GL.person.last` | real | `Petersen` | Statistics Greenland's table NAET1 |
+| `kl_GL.person.prefix` | real | `dr. ` | hand-written |
+| `kl_GL.person.sex` | real | `angut` | Statistics Greenland's table BEESTA |
+| `kl_GL.sex` | real | `angut` | Statistics Greenland's table BEESTA |
+| `kl_GL.sex.code` | real | `m` | Statistics Greenland's table BEESTA |
+| `kl_GL.sex.count` | real | `29861` | Statistics Greenland's table BEESTA |
+| `kl_GL.sex.first-name` | real | `Nuka` | Statistics Greenland's table NAET5 |
+| `kl_GL.sex.first-name.count` | real | `215` | Statistics Greenland's table NAET5 |
+| `kl_GL.sex.first-name.name` | real | `Nuka` | Statistics Greenland's table NAET5 |
+| `kl_GL.sex.first-name.sex` | real | `m` | Statistics Greenland's table NAET5 |
+| `kl_GL.sex.name` | real | `angut` | Statistics Greenland's table BEESTA |
+| `kl_GL.title` | real | `prof.` | hand-written |
+| `kl_GL.title.name` | real | `prof.` | hand-written |
+| `kl_GL.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>lt_LT</code>, 118 paths</summary>
 
 | Path | Kind | Example | Source |
