@@ -1,6 +1,7 @@
 package fejkdata
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -279,5 +280,15 @@ func TestAnIdCallSaysHowToWriteTheTextItCompletes(t *testing.T) {
 				t.Errorf("compile(%s) = %v, want an error ending %q", tmpl, err, want)
 			}
 		})
+	}
+}
+
+func TestFnrProvesACategoryManyCategoriesReadOnce(t *testing.T) {
+	files := map[string]string{"l0": `"0181804"`, "id": `{"format":"{/l40}{fnr(x)}","x":"1"}`}
+	for i := 1; i <= 40; i++ {
+		files[fmt.Sprintf("l%d", i)] = fmt.Sprintf(`["{/l%d}","{/l%d}"]`, i-1, i-1)
+	}
+	if _, err := loadFence(t, files); err != nil {
+		t.Errorf("New() = %v, want it to load", err)
 	}
 }
