@@ -591,9 +591,10 @@ fr_FR.company.sas.name
 fr_FR.company.snc	string
 fr_FR.company.snc.name
 fr_FR.date	format "{date(1970-01-01,2029-12-31,'02/01/2006')}"
-fr_FR.department	format "{code}"	key code	reads fr_FR.nonzero-number	columns code commune
+fr_FR.department	format "{code}"	key code	reads fr_FR.nonzero-number	columns code commune commune-code
 fr_FR.department.code	string
 fr_FR.department.commune	string
+fr_FR.department.commune-code	string
 fr_FR.email	format "{local}@{domain}"	reads fr_FR.email fr_FR.first-name fr_FR.last-name	columns local domain reserved
 fr_FR.email.domain	string
 fr_FR.email.local	string
