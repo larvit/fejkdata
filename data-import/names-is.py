@@ -11,9 +11,9 @@
   the number of published names over its rank, and the rarer ones share the count of the last rank. These counts are
   estimates, not published figures. A name given to both sexes, such as `Blær`, is in both lists.
 - Most Icelanders bear a last name made of their father's first name, not a family's, so no open file counts last
-  names. A last name is a recalled father's first name with `son` under `m`, and the same with `dóttir` under `f`, and
-  the two share one count: 100000 over the square root of the rank of the last name, and the rarer ones share the count
-  of the last rank. These counts are
+  names. A last name is a recalled name ending in `son` under `m`, and the same name ending in `dóttir` under `f`, and the
+  two share one count: 100000 over the square root of the name's rank, and the rarer names share the count of the last
+  rank. These counts are
   estimates too.
 """
 import argparse
@@ -64,7 +64,7 @@ Kristveig Líf Lind Nína Rán Sigrid Silja Sóllilja Steina Sunneva
 Svala Tara Hlíf Vala Vera Þórhildur Þórey Þrúður Yrsa Ösp
 """
 
-# Last names made of a father's first name and `son`, from the commonest to the rarest; the rarer follow the line `=`.
+# Last names ending in `son`: the commoner ones from the most to the least common, then a line `=`, then the rarer ones.
 LAST_RECALLED = """
 Jónsson Sigurðsson Guðmundsson Gunnarsson Ólafsson Einarsson Magnússon Stefánsson Kristjánsson Björnsson
 Jóhannsson Árnason Þorsteinsson Bjarnason Eiríksson Pétursson Helgason Haraldsson Jónasson Ragnarsson
@@ -112,7 +112,7 @@ def ranked(top: Sequence[tuple[str, int]], recalled: str, what: str) -> list[tup
 
 
 def daughter(son: str) -> str:
-	"""The women's last name that goes with a man's ending in `son`: `dóttir` for its `son`, save `Sigurðsson`, whose women's form spells the genitive of `Sigurður` in full."""
+	"""The woman's last name that goes with a man's ending in `son`: `dóttir` for its `son`, save `Sigurðsson`, whose women's form spells the genitive of `Sigurður` in full."""
 	if son == "Sigurðsson":
 		return "Sigurðardóttir"
 	if not son.endswith("son"):

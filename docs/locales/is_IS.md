@@ -9,4 +9,4 @@
 
 Most Icelanders bear a last name made of their father's first name, not a family's: `Jónsson` is a son of a man called `Jón`, and `Jónsdóttir` a daughter of one. No open file counts these, so `last-name` holds a language model's recall of 120 last names ending in `son`, each with its `dóttir` form. The commoner ones are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share one weight. These weights are estimates too.
 
-`last-name` links to `sex`, so a man bears a name ending in `son` and a woman the same name ending in `dóttir`, and the two share one weight. The `dóttir` form replaces `son` with `dóttir`, as `Árnason` and `Árnadóttir`. One name spells the father's genitive in full: `Sigurðsson` and `Sigurðardóttir`. A last name that is a family's, such as `Blöndal`, isn't drawn.
+`last-name` links to `sex`, so a man bears a name ending in `son` and a woman the same name ending in `dóttir`, and the two share one weight. `Sigurðsson` is the one name that changes more than its ending: its `dóttir` form is `Sigurðardóttir`. A last name that is a family's, such as `Blöndal`, isn't drawn.
