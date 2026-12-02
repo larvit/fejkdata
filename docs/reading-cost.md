@@ -3802,3 +3802,20 @@ Read most (opens and searches):
 - `internal/engine/fence/iddate.go` 2
 - `data/is_IS/.fejkdata.json` 1
 - `data/lv_LV/personas-kods.json` 1
+
+## Reading cost, chunk 1a1afb8b4147, finished 2026-12-02T12:50:18Z
+
+122700 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/sex-population.py` 6
+- `shipped_test.go` 6
+- `data-import/sex_population_test.py` 4
+- `docs/decisions.md` 4
+- `data-import/names-de.py` 3
+- `DATA-LICENSES.md` 2
+- `data-import/names_de_test.py` 2
+- `data-import/recalled_names.py` 2
+- `data-import/source.py` 2
+- `data-import/tsv.py` 2
