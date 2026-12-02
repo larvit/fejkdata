@@ -2387,8 +2387,8 @@ modules in that folder:
 - `geo_address.py`: the `address.json` that weighs house numbers.
 - `geo_counted.py`: the counts of addresses and the tables written from them.
 
-`geo-lt.py` and `geo-lv.py` use all four, and `geo-ee.py` all but `geo_people.py`. Read one of them and the modules
-it imports before you write a new country's.
+`geo-lt.py` and `geo-lv.py` use all four, and `geo-ee.py` all but `geo_people.py`. Read one of them and the four
+modules before you write a new country's.
 
 Downloads are cached under `data-import/cache/`, which version control ignores and
 which grows past a gigabyte. Delete that folder to fetch afresh, or pass

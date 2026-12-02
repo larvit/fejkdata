@@ -1,4 +1,4 @@
-"""The tally of a country's addresses, and the tables a country that counts its people writes from it."""
+"""The tally of a country's addresses per locality, postal code and street, and the tables and address.json written from it."""
 import argparse
 import collections
 import sys
