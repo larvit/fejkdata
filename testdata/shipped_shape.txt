@@ -1455,6 +1455,8 @@ is_IS.first-name	format "{name}"	name name	weight count	parent sex	columns name 
 is_IS.first-name.count	string
 is_IS.first-name.name	string
 is_IS.first-name.sex	string
+is_IS.kennitala	format "{kennitala(birth)}"	columns birth
+is_IS.kennitala.birth	string
 is_IS.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 is_IS.last-name.count	string
 is_IS.last-name.name	string
