@@ -186,11 +186,12 @@ def street_name(name: str) -> bool:
 
 
 def streets(cache: Path, counties: Iterable[str], locality_of_zcta: Mapping[str, str], share: float, minimum: int) -> tuple[dict[str, list[geo.Row]], collections.Counter[str]]:
-	"""The names with most TIGER address ranges per place, and the address ranges per ZCTA."""
+	"""The names with most TIGER address ranges per place, one row per ZCTA a name has a range under, and the address
+	ranges per ZCTA."""
 	with concurrent.futures.ThreadPoolExecutor(3) as pool:
 		list(pool.map(lambda c: (tiger_zip(cache, "addr", c), tiger_zip(cache, "featnames", c)), counties))
 	addresses: collections.Counter[str] = collections.Counter()
-	count: collections.Counter[tuple[str, str]] = collections.Counter()
+	count: collections.Counter[tuple[str, str, str]] = collections.Counter()
 	for county in counties:
 		zips = collections.defaultdict(set)
 		for r in tiger(cache, "addr", county, {"TLID", "ZIP"}):
@@ -200,8 +201,8 @@ def streets(cache: Path, counties: Iterable[str], locality_of_zcta: Mapping[str,
 		for r in tiger(cache, "featnames", county, {"TLID", "FULLNAME", "PAFLAG"}):
 			if r["PAFLAG"] == "P" and street_name(r["FULLNAME"]):
 				for z in zips.get(r["TLID"], ()):
-					count[(locality_of_zcta[z], r["FULLNAME"])] += 1
-	return geo.top_streets(count, share, minimum, "addresses"), addresses
+					count[(locality_of_zcta[z], r["FULLNAME"], z)] += 1
+	return geo.paired_streets(count, share, minimum, "addresses"), addresses
 
 
 def main() -> None:
@@ -237,7 +238,7 @@ def main() -> None:
 	geo.log_dropped_localities(dropped["locality"])
 	print(f"counties without a place, dropped: {len(dropped['municipality'])}; states without a county, dropped: {sorted(dropped['region'])}", file=sys.stderr)
 	postal_codes = [{"code": z, "locality": loc, "addresses": addresses[z]} for loc in kept["locality"] for z in zctas[loc]]
-	geo.write_tables(out, kept, postal_codes, named, region=["abbr", "code", "name", "population", "timezone"], locality=["code", "name", "municipality", "population", "lat", "lon"])
+	geo.write_tables(out, kept, postal_codes, named, region=["abbr", "code", "name", "population", "timezone"], locality=["code", "name", "municipality", "population", "lat", "lon"], street=geo.PAIRED_STREET)
 
 
 if __name__ == "__main__":

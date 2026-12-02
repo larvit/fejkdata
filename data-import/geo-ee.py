@@ -215,7 +215,7 @@ def weighed(regions: Mapping[str, geo.Row], municipalities: Mapping[str, geo.Row
 	and at least one person. Gives each municipality and region the census counts of its localities, estimates left
 	out. A locality with neither count nor estimate is left out if it has no street, and raises ValueError if it has
 	one."""
-	streeted = {locality for locality, _ in counted.streets}
+	streeted = {locality for locality, _, _ in counted.streets}
 	for row in (*regions.values(), *municipalities.values()):
 		row["population"] = 0
 	for code, locality in localities.items():

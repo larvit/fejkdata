@@ -10,5 +10,5 @@
   "locality": "{l.name}",
   "municipality": "{l..municipality.name}",
   "region": "{l..municipality..region.abbr}",
-  "postal-code": "{l.postal-code.code}"
+  "postal-code": "{l.street.postal-code}"
 }
