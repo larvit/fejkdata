@@ -3853,3 +3853,20 @@ Read most (opens and searches):
 - `data/de_AT/title.tsv` 2
 - `compose.yaml` 1
 - `data-import/geo_test.py` 1
+
+## Reading cost, chunk 3238dd136e9f, finished 2026-12-02T17:12:40Z
+
+116588 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 10
+- `idoperand_test.go` 3
+- `isikukood_test.go` 3
+- `data/estonian_test.go` 2
+- `data/et_EE/isikukood.json` 2
+- `docs/locales/et_EE.md` 2
+- `docs/locales/lv_LV.md` 2
+- `docs/locales/nl_BE.md` 2
+- `internal/builtinfunc/builtins.go` 2
+- `internal/builtinfunc/idoperand.go` 2
