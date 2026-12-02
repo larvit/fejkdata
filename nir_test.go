@@ -71,7 +71,7 @@ func TestNirRefusesTextBeforeItNotProvenThirteenCharactersOfANir(t *testing.T) {
 	for _, pre := range []string{
 		`""`, `"121127713123"`, `"18505cx041012"`, `"185052C041012"`, `"185052a041012"`, `"185051A041012"`, `"121127713123a2"`, `"2A12345678901"`,
 		`"{digits(12)}"`, `"{digits(5)}2A{digits(5)}"`, `"{digits(6)}A{digits(6)}"`, `"{digits(12)}{int(-9,9)}"`,
-		`"{upper(13)}"`, `"{digits(9)}{born(0,99,'Jan6')}"`, `"{digits(9)}{born(0,99,'6-1')}"`, `"{digits(12)}{steuerid()}"`,
+		`"{upper(13)}"`, `"{digits(12)}{born(0,99,'Jan6')}"`, `"{digits(9)}{born(0,99,'Jan6')}"`, `"{digits(9)}{born(0,99,'6-1')}"`, `"{digits(12)}{steuerid()}"`,
 		`["1211277131232","121127713123"]`, `["1211277131232","{digits(5)}3A{digits(6)}"]`,
 		`{"format":"{e}","e":"121127713123"}`, `{"format":"{e}","e":"1211277131232","repeat":0}`,
 		`{"format":"{e distinct 2 joined ''}","e":["1211277","1211278","1211279"]}`,
@@ -99,6 +99,7 @@ func TestNirLoadsTextBeforeItProvenThirteenCharactersOfANir(t *testing.T) {
 	for _, tmpl := range []string{
 		`{"format":"{digits(13)}{nir()}"}`,
 		`{"format":"{digits(40)}{nir()}"}`,
+		`{"format":"{digits(12)}{int(0,9)}{nir()}"}`,
 		`{"format":"{upper(3)} {digits(5)}2{a|b}{digits(6)}{nir()}","a":"A","b":"B"}`,
 		`{"format":"{int(1,2)}{born(0,99,'0601')}{dep}{digits(6)}{nir()}","dep":["75","2A","2B","{int(10,99)}"]}`,
 		`{"format":"{int(1,2)} {born(0,99,'06 01')}{date(2000-01-01,2000-12-31,'2006-01-02')}{nir()}"}`,
@@ -193,5 +194,20 @@ func TestNirRefusesTextOfMoreShapePairsThanTheProofJoins(t *testing.T) {
 	files["c"] = "[" + strings.Join(items[:32], ",") + "]"
 	if _, err := loadFence(t, files); err != nil {
 		t.Errorf("New() = %v, want 32 shapes joined to 32 to load", err)
+	}
+}
+
+func TestNirFollowsAChoiceOfAsManyShapesAsTheCapAndNoMore(t *testing.T) {
+	var items []string
+	for i := 0; i < 1024; i++ {
+		items = append(items, fmt.Sprintf("%q", "111"+strings.NewReplacer("0", "1", "1", "2").Replace(fmt.Sprintf("%010b", i))))
+	}
+	files := map[string]string{"id": `"{/c}{nir()}"`, "c": "[" + strings.Join(items, ",") + "]"}
+	if _, err := loadFence(t, files); err != nil {
+		t.Errorf("New() = %v, want a choice of 1024 shapes to load", err)
+	}
+	files["c"] = "[" + strings.Join(append(items, `"2111111111111"`), ",") + "]"
+	if _, err := loadFence(t, files); err == nil || !strings.Contains(err.Error(), nirUnproven) {
+		t.Errorf("New() = %v, want an error mentioning %q", err, nirUnproven)
 	}
 }
