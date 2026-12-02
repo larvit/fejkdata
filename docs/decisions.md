@@ -1352,7 +1352,8 @@ while `{{` and `}}` are the template syntax's only escape.
 2026-10-11, Lilleman auf Larv; revised 2026-10-31 to order locales by region, in place of
 Ethnologue's ten most-spoken languages. Serves goal 2.1.
 
-The Nordic countries are `sv_SE`, `nb_NO` with `nn_NO`, `da_DK`, `fi_FI` and `is_IS`. The
+The Nordic countries are `sv_SE`, `nb_NO` with `nn_NO`, `da_DK`, `fi_FI` and `is_IS`, with
+`kl_GL`, Greenland, a Nordic territory of Denmark's realm. The
 rest of the EU filed so far is `de_DE` and `fr_FR`. The rest of the world filed so far comes
 from the old ranking, [the Ethnologue
 200](https://www.ethnologue.com/insights/ethnologue200/) for 2026, each language in the
