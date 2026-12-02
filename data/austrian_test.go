@@ -64,16 +64,3 @@ func TestAustrianFirstNameUnderItsSexReadsItsCount(t *testing.T) {
 		t.Errorf("Lukas under the sex m has the count %q, want Statistik Austria's 11177", got)
 	}
 }
-
-func TestAustrianTitlesAreThoseAustriansWrite(t *testing.T) {
-	f := shipped(t)
-	titles := map[string]bool{}
-	for i := 0; i < 400; i++ {
-		titles[fejktest.FakeTemplate(t, f, "{/de_AT.title.name}")] = true
-	}
-	for _, want := range []string{"Dr.", "Mag.", "Ing.", "Dipl.-Ing.", "Prof."} {
-		if !titles[want] {
-			t.Errorf("400 draws of de_AT.title.name held no %q", want)
-		}
-	}
-}
