@@ -73,10 +73,16 @@ class Greenland(unittest.TestCase):
 
 class Belgium(unittest.TestCase):
 	def test_it_reads_the_eurostat_table_of_belgium(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(6012626, 5870869)) as eurostat:
+		table = {
+			"id": ["freq", "unit", "age", "sex", "geo", "time"],
+			"size": [1, 1, 1, 2, 1, 1],
+			"dimension": {"sex": {"category": {"index": {"M": 0, "F": 1}, "label": {"M": "Males", "F": "Females"}}}},
+			"value": {"0": 5870869, "1": 6012626},
+		}
+		with mock.patch.object(sex_population.source, "fetch", return_value=json.dumps(table).encode()) as fetch:
 			result: tuple[int, int] = sex_population.belgium("cache")
 		self.assertEqual(result, (6012626, 5870869))
-		eurostat.assert_called_once_with("cache", "BE")
+		self.assertIn("geo=BE&", fetch.call_args.args[0])
 
 
 if __name__ == "__main__":
