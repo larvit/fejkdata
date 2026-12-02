@@ -532,7 +532,7 @@ class DkTally(unittest.TestCase):
 	def test_a_street_geo_refuses_counts_for_its_place_and_codes_and_for_no_street(self) -> None:
 		addresses = [("8000", "Aarhus", "0751", street, 12, "") for street in ["Vestergade", "Kolonihaverne Ved Lykkesholmsvej (Nord)", "Vestergade  Syd"]]
 		counted = geo_dk.tally(addresses)
-		self.assertEqual(dict(counted.streets), {("Aarhus", "Vestergade"): 1})
+		self.assertEqual(dict(counted.streets), {("Aarhus", "Vestergade", "8000"): 1})
 		self.assertEqual(dict(counted.codes["Aarhus"]), {"8000": 3})
 
 
@@ -783,7 +783,7 @@ class Counts(unittest.TestCase):
 	def test_an_address_counts_n_for_its_locality_and_postal_code_and_a_street_with_a_number_counts_n_for_the_street(self) -> None:
 		counts = geo.Counts()
 		counts.count("A", "1000", 3, "Gade", (12, False))
-		self.assertEqual((counts.addresses, counts.postal_codes, counts.streets, counts.numbers), ({"A": 3}, {("A", "1000"): 3}, {("A", "Gade"): 3}, {(1, False): 1}))
+		self.assertEqual((counts.addresses, counts.postal_codes, counts.streets, counts.numbers), ({"A": 3}, {("A", "1000"): 3}, {("A", "Gade", "1000"): 3}, {(1, False): 1}))
 
 	def test_an_address_with_no_street_or_no_number_counts_for_no_street_and_no_house_number(self) -> None:
 		counts = geo.Counts()
@@ -811,8 +811,8 @@ class WriteCounted(unittest.TestCase):
 		municipalities = {"01": {"code": "01", "name": "By", "region": "1", "population": 9}}
 		localities: dict[str, geo.Row] = {"A": {"code": "A", "name": "Alby", "municipality": "01", "population": 9}, "B": {"code": "B", "name": "Borg", "municipality": "01"}}
 		counts = geo.Counts()
-		for street, n in (("Gade", 3), ("Vej", 1), ("Allé", 1)):
-			counts.count("A", "1000", n, street, (12, True))
+		for street, code, n in (("Gade", "1001", 1), ("Gade", "1000", 2), ("Vej", "1000", 1), ("Allé", "1000", 1)):
+			counts.count("A", code, n, street, (12, True))
 		counts.count("B", "2000", 1, "Vej", (3, False))
 		with tempfile.TemporaryDirectory() as d:
 			geo.write_counted(Path(d), args, regions, municipalities, localities, counts, **address)
@@ -821,16 +821,17 @@ class WriteCounted(unittest.TestCase):
 	def test_it_writes_the_localities_with_a_population_and_the_streets_street_share_keeps(self) -> None:
 		written = self.written(argparse.Namespace(street_share=0.5, min_streets=1))
 		self.assertEqual(written["locality.tsv"], "code\tname\tmunicipality\tpopulation\nA\tAlby\t01\t9\n")
-		self.assertEqual(written["street.tsv"], "name\tlocality\taddresses\nGade\tA\t3\nAllé\tA\t1\n")
+		self.assertEqual(written["street.tsv"], "name\tlocality\tpostal-code\taddresses\nGade\tA\t1000\t2\nGade\tA\t1001\t1\nAllé\tA\t1000\t1\n")
 
 	def test_it_keeps_at_least_min_streets_streets(self) -> None:
 		written = self.written(argparse.Namespace(street_share=0.1, min_streets=3))
-		self.assertEqual(written["street.tsv"].count("\n"), 4)
+		self.assertEqual(written["street.tsv"].count("\n"), 5)
 
 	def test_the_address_weighs_its_house_numbers_by_the_counted_ones_and_prints_the_layout_and_letter_given(self) -> None:
 		address = self.written(argparse.Namespace(street_share=1.0, min_streets=1), letter="{lower(1)}", layout="{street}")["address.json"]
 		self.assertIn('"format": "{street}"', address)
-		self.assertIn('{ "format": "{int(10,99)}{lower(1)}", "weight": 3 }', address)
+		self.assertIn('{ "format": "{int(10,99)}{lower(1)}", "weight": 4 }', address)
+		self.assertIn('"postal-code": "{l.street.postal-code}"', address)
 		self.assertIn('{ "format": "{int(1,9)}", "weight": 1 }', address)
 
 

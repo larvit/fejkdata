@@ -103,7 +103,7 @@ class HouseNumber(unittest.TestCase):
 class TallyOfAddresses(unittest.TestCase):
 	def test_an_address_on_a_street_counts_for_the_street_its_locality_and_its_postal_code(self) -> None:
 		counted = tally(address("18", "100366498", IELA), address("4A", "100366498", IELA), address("2", "100462850", IELA, "LV-4036"))
-		self.assertEqual(counted.streets, {("100003366", "Aizsaules iela"): 2, ("100003366", "Akmeņu iela"): 1})
+		self.assertEqual(counted.streets, {("100003366", "Aizsaules iela", "LV-4035"): 2, ("100003366", "Akmeņu iela", "LV-4036"): 1})
 		self.assertEqual(counted.addresses, {"100003366": 3})
 		self.assertEqual(counted.postal_codes, {("100003366", "LV-4035"): 2, ("100003366", "LV-4036"): 1})
 
@@ -143,7 +143,7 @@ class TallyOfAddresses(unittest.TestCase):
 		counted = tally(address("18", "100366498", IELA, code="101000034"), address("Riņņi", "100013922", PAGASTS, code="101000042"), apartments={"101000034": 3, "101000042": 1})
 		self.assertEqual(counted.addresses, {"100003366": 4})
 		self.assertEqual(counted.postal_codes, {("100003366", "LV-4035"): 4})
-		self.assertEqual(counted.streets, {("100003366", "Aizsaules iela"): 4})
+		self.assertEqual(counted.streets, {("100003366", "Aizsaules iela", "LV-4035"): 4})
 		self.assertEqual(counted.outside, {"0051400": 2})
 		self.assertEqual(counted.numbers, {(1, False): 1})
 

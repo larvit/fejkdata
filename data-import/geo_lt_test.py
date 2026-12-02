@@ -80,7 +80,7 @@ class HouseNumber(unittest.TestCase):
 class TallyOfAddresses(unittest.TestCase):
 	def test_an_address_on_a_street_counts_for_the_street_its_locality_and_its_postal_code(self) -> None:
 		counted = tally(address("40"), address("42A"), address("17", "1307783", postal_code="LT-04340"))
-		self.assertEqual(counted.streets, {("31003", "Laisvės pr."): 2, ("31003", "Plento g."): 1})
+		self.assertEqual(counted.streets, {("31003", "Laisvės pr.", "LT-04339"): 2, ("31003", "Plento g.", "LT-04340"): 1})
 		self.assertEqual(counted.addresses, {"31003": 3})
 		self.assertEqual(counted.postal_codes, {("31003", "LT-04339"): 2, ("31003", "LT-04340"): 1})
 
