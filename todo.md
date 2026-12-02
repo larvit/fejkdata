@@ -19,10 +19,9 @@
 | 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 799 | 0.10.0 |  | defect | **Refuse at load an id call whose date is read through a where clause that may fall back to text that is no date.** | 2 | 1 | 2 | 3 | 2 | 5.4 by 2 | 8.3 |
 | 795 | 0.10.0 |  |  | **Kill the 24 mutants of `npm-package/index.js` that StrykerJS reports as survived.** | 1 | 1 | 1 | 1 | 2 | code health by 3 | 7.8 |
-| 794 | 0.10.0 |  | defect | **Refuse at load a `cpr`, `fnr` or `hetu` whose text before it may not hold the digits the call completes, where today it prints a wrong id.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 3, 3 by 1 | 6.5 |
 | 788 | 0.10.0 |  |  | **Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 789 | 0.10.0 | 788 |  | **Add `kl_GL.cpr`, drawn as `da_DK.cpr` draws it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2, 2.1 by 3, 3 by 3 | 4.4 |
-| 800 | 0.10.0 | 794 | decision | **Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 2, 3 by 1 | 4.4 |
+| 800 | 0.10.0 |  | decision | **Refuse at load a `nir()` whose text before it may not hold the thirteen characters it completes, where today it prints no key.** | 3 | 1 | 2 | 4 | 4 | 5.4 by 2, 3 by 1 | 4.4 |
 | 796 | 0.10.0 |  | defect | **Pair a street with its postal code in `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US`, so an address prints a code its street runs under.** | 3 | 2 | 2 | 5 | 6 | 3.1 by 5, 1 by 2 | 3.7 |
 | 205 | 0.10.0 |  |  | **Add `is_IS` with its given names by sex, last names and titles, and `is_IS.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 327 | 0.10.0 | 205 |  | **Add `is_IS`'s national personal id, the kennitala, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -459,22 +458,6 @@ Touches:
 
 - `npm-package/render.test.js`
 - `npm-package/index.js`: `load` (small)
-
-### 794. Refuse at load a `cpr`, `fnr` or `hetu` whose text before it may not hold the digits the call completes, where today it prints a wrong id.
-
-Each of these calls completes the digits the template wrote before it: `cpr` and `hetu` the six digits of a date written `020106`, `fnr` those six and the first individ digit. Where the text holds fewer digits, the call pads them with zeros, and the template loads and exits 0 with a wrong id in every row. The decision "An id call whose operand is not proven usable fails to load" names this as the gap its operand proofs leave.
-
-Prove at load that the text before the call always holds those digits, and refuse the template otherwise, naming the call and the text. For `cpr` and `hetu`, prove the six digits as the date operand is proven: fixed text checked once, or a `born` or `date` call in the layout `020106`, read directly or through reads. `fnr` can't take that proof, since `nb_NO.fodselsnummer` draws Skatteetaten's test series, whose months are 81 to 92 and come from a table column beside digit calls. Prove instead that the text before `fnr` always holds at least seven digits.
-
-A re-score on 2026-12-01 split this item: the where clause's fallback went to item 799, and `nir()` to item 800.
-
-Touches:
-
-- `internal/engine/load/iddate.go`
-- `internal/engine/load/read.go`: `withCall` (small)
-- `internal/builtinfunc/idoperand.go`
-- `README.md`: `### Functions` (small)
-- `docs/decisions.md`: `## An id call whose operand is not proven usable fails to load` (small)
 
 ### 788. Add `kl_GL` with its given names by sex, last names and titles, and `kl_GL.person`.
 
