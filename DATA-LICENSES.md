@@ -9,6 +9,18 @@ heading. `Rebuild:` names the script, or says the table is hand-written or curat
 
 Every other category is hand-written under [`data/`](data), MIT like the code.
 
+## `bg_BG/egn.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Bulgaria in 2025: 6,436,921 people aged 0 to 99, 1,103,110 of them
+  under 18, 3,790,005 aged 18 to 64 and 1,543,806 aged 65 to 99, read on 2 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
+- Rebuild: —
+
 ## `bg_BG/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Bulgaria. The National Statistical Institute's
