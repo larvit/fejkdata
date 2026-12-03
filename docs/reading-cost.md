@@ -3989,3 +3989,20 @@ Read most (opens and searches):
 - `data-import/names-hr.py` 1
 - `data-import/names-lv.py` 1
 - `data-import/names_bg_test.py` 1
+
+## Reading cost, chunk 23aa37f6c04b, finished 2026-12-03T12:30:45Z
+
+88758 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 3
+- `data/croatian_oib_test.go` 2
+- `data/cypriot_test.go` 2
+- `internal/fejktest/ids.go` 2
+- `data-listing/kinds-and-sources.tsv` 1
+- `data/el_CY/.fejkdata.json` 1
+- `data/en_US/ein.json` 1
+- `data/hr_HR/.fejkdata.json` 1
+- `data/hr_HR/oib.json` 1
+- `docs/locales/el_CY.md` 1
