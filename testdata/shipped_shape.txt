@@ -867,6 +867,34 @@ fr_FR.word.any	string
 fr_FR.word.noun	string
 fr_FR.word.noun.plural
 fr_FR.word.verb	string
+fr_LU.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+fr_LU.first-name.count	string
+fr_LU.first-name.name	string
+fr_LU.first-name.sex	string
+fr_LU.last-name	format "{name}"	key name	weight count	columns name count
+fr_LU.last-name.count	string
+fr_LU.last-name.name	string
+fr_LU.person	format "{prefix}{first} {last}"	reads fr_LU.first-name fr_LU.last-name	columns first last prefix sex
+fr_LU.person.first	string
+fr_LU.person.last	string
+fr_LU.person.prefix	string null
+fr_LU.person.sex	string
+fr_LU.sex	format "{name}"	key code	name name	weight count	columns code name count
+fr_LU.sex.code	string
+fr_LU.sex.count	string
+fr_LU.sex.first-name
+fr_LU.sex.first-name.count
+fr_LU.sex.first-name.name
+fr_LU.sex.first-name.sex
+fr_LU.sex.name	string
+fr_LU.sex.title
+fr_LU.sex.title.name
+fr_LU.sex.title.sex
+fr_LU.sex.title.share
+fr_LU.title	format "{name}"	name name	weight share	parent sex	columns name sex share
+fr_LU.title.name	string
+fr_LU.title.sex	string
+fr_LU.title.share	string
 geo.DE.address	format "{street} {street-number}\n{postal-code} {locality}"	reads geo.DE.locality	columns street street-number postal-code locality municipality region
 geo.DE.address.locality	string
 geo.DE.address.municipality	string
