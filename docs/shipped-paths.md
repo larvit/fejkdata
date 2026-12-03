@@ -374,8 +374,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_GR.last-name.count` | real | `13608` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name.name` | real | `Χατζηγεωργίου` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.person` | real, invented | `Διαμάντω Χριστοπούλου` | real first and last names from the locale's name tables; the pairing is invented |
-| `el_GR.person.first` | real | `Πέτρος` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person` | real, invented | `Διονύσιος Χριστόπουλος` | real first and last names from the locale's name tables; the pairing is invented |
+| `el_GR.person.first` | real | `Ορέστης` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person.last` | real | `Μανιάτης` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person.prefix` | real | `Δρ. ` | hand-written |
 | `el_GR.person.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
