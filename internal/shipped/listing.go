@@ -37,7 +37,6 @@ const (
 // KindWords is every kind a path may have, in the order a path lists its kinds.
 var KindWords = []string{"real", "valid", "invented", "invalid"}
 
-// invalidWord is the word that a path says, and a path's kinds hold, where its values are wrong on purpose.
 const invalidWord = "invalid"
 
 // Path is one line of the listing. Its JSON keys and KindWords are the listing's contract: the
@@ -84,8 +83,7 @@ func readKinds(tsv []byte) (map[string]*kindRow, []string) {
 }
 
 // invalidMistake is what is wrong where a path's kinds hold invalid and its path doesn't say it, or
-// the other way round, else "". A path says invalid when invalid is a word of one of its segments:
-// goal 3 lets no other path draw a value that is wrong on purpose.
+// the other way round, else "". A path says it when a dot or a hyphen cuts a word `invalid` from it.
 func invalidMistake(path string, kinds []string) string {
 	says := slices.Contains(strings.FieldsFunc(path, func(r rune) bool { return r == '.' || r == '-' }), invalidWord)
 	has := slices.Contains(kinds, invalidWord)

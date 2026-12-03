@@ -31,8 +31,8 @@ func refusedAsAName(name string) bool {
 
 func TestMiscEdgeNameDrawsNamesAFormShouldAcceptEachWithTheBeliefItBreaks(t *testing.T) {
 	names := drawnEdgeNames(t, "misc.edge-name")
-	if len(names) < 8 {
-		t.Errorf("misc.edge-name drew %d names over 400 draws, want at least 8", len(names))
+	if len(names) != 10 {
+		t.Errorf("misc.edge-name drew %d names over 400 draws, want its 10 rows", len(names))
 	}
 	var mononym, apostrophe bool
 	for name, breaks := range names {
@@ -52,8 +52,8 @@ func TestMiscEdgeNameDrawsNamesAFormShouldAcceptEachWithTheBeliefItBreaks(t *tes
 
 func TestMiscEdgeNameInvalidDrawsNamesAValidatorShouldRefuseEachWithTheBeliefItBreaks(t *testing.T) {
 	names := drawnEdgeNames(t, "misc.edge-name-invalid")
-	if len(names) < 4 {
-		t.Errorf("misc.edge-name-invalid drew %d names over 400 draws, want at least 4", len(names))
+	if len(names) != 5 {
+		t.Errorf("misc.edge-name-invalid drew %d names over 400 draws, want its 5 rows", len(names))
 	}
 	accepted := drawnEdgeNames(t, "misc.edge-name")
 	for name, breaks := range names {
