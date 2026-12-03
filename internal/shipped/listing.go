@@ -35,7 +35,10 @@ const (
 )
 
 // KindWords is every kind a path may have, in the order a path lists its kinds.
-var KindWords = []string{"real", "valid", "invented"}
+var KindWords = []string{"real", "valid", "invented", "invalid"}
+
+// invalidWord is the word that a path says, and a path's kinds hold, where its values are wrong on purpose.
+const invalidWord = "invalid"
 
 // Path is one line of the listing. Its JSON keys and KindWords are the listing's contract: the
 // README's Versioning table says what a change to either is, and ListingShape pins both.
@@ -80,6 +83,21 @@ func readKinds(tsv []byte) (map[string]*kindRow, []string) {
 	return rows, mistakes
 }
 
+// invalidMistake is what is wrong where a path's kinds hold invalid and its path doesn't say it, or
+// the other way round, else "". A path says invalid when invalid is a word of one of its segments:
+// goal 3 lets no other path draw a value that is wrong on purpose.
+func invalidMistake(path string, kinds []string) string {
+	says := slices.Contains(strings.FieldsFunc(path, func(r rune) bool { return r == '.' || r == '-' }), invalidWord)
+	has := slices.Contains(kinds, invalidWord)
+	switch {
+	case has && !says:
+		return path + " has the kind invalid, and its path doesn't say invalid"
+	case says && !has:
+		return path + " says invalid, and its kinds hold no invalid"
+	}
+	return ""
+}
+
 func inKindOrder(kinds []string) bool {
 	last := -1
 	for _, k := range kinds {
@@ -108,6 +126,9 @@ func (d *Data) Listing(kinds []byte, state func() *drawstate.State) ([]Path, err
 			continue
 		}
 		used[row] = true
+		if mistake := invalidMistake(path, rows[row].kinds); mistake != "" {
+			mistakes = append(mistakes, KindsFile+": "+mistake)
+		}
 		template, err := engine.LoadTemplate(&d.root, "{/"+path+"}", "template")
 		if err != nil {
 			panic(invariant.Broken("the listed path %s does not load as a reference: %v", path, err))
