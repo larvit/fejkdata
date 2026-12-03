@@ -3285,3 +3285,21 @@ Mid A, decided by:
 Inherited architect, decided by:
 
 - Locality: `data-import/recalled_names.py:28` `ranked`: the rule that weighs a published top list and then recalled names had two copies and has one, so changing it is one edit
+
+## 2026-12-03T15:02:17Z, PR #605 at 447cffb6, against 9c06f7f1
+
+Ruling: same
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | same | better | same | same | same |
+| Inherited architect | same | better | same | same | same |
+
+Mid A, decided by:
+
+- Locality: `data-import/recalled_names.py:28` `ranked`: the weighting that `names-is.py` and `names-lt.py` each copied lives once, and `names-hu.py` calls it too
+- Locality: `data-import/greek_last_names.py:9` `feminine`: the Greek feminine endings are written once and `names-cy.py` and `names-gr.py` share them
+
+Inherited architect, decided by:
+
+- Locality: `data-import/recalled_names.py:28` `ranked`: the rule that weighs a published top list and then recalled names had two copies and has one, so changing it is one edit
