@@ -123,7 +123,6 @@ func TestLocalePersonHasAShippedLastName(t *testing.T) {
 	})
 }
 
-// The locales that write a person's last name before the first, as Hungarian does.
 var lastNameFirst = map[string]bool{"hu_HU": true}
 
 func TestLocalePersonIsItsPrefixFirstNameAndLastName(t *testing.T) {

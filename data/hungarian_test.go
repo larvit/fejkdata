@@ -2,7 +2,6 @@ package data_test
 
 import (
 	"regexp"
-	"strings"
 	"testing"
 )
 
@@ -73,28 +72,5 @@ func TestHungarianNamesAreWrittenInHungarianLetters(t *testing.T) {
 func TestHungarianLastNamesAreTheSameForBothSexes(t *testing.T) {
 	if sexes := nameCounts(t, "hu_HU", "last-name"); len(sexes) != 1 || sexes[""] == nil {
 		t.Errorf("last-name.tsv has names under the sexes %v, want one table with no sex", sexes)
-	}
-}
-
-func TestHungarianPersonWritesTheLastNameBeforeTheFirst(t *testing.T) {
-	eachPerson(t, "hu_HU", func(p drawnPerson) {
-		if want := p.prefix + p.last + " " + p.first; p.whole != want {
-			t.Fatalf("%q: want %q, the title, the last name and the first name", p.raw, want)
-		}
-	})
-}
-
-func TestHungarianTitleIsWrittenBeforeTheLastName(t *testing.T) {
-	titled := 0
-	eachPerson(t, "hu_HU", func(p drawnPerson) {
-		if p.prefix != "" {
-			titled++
-			if p.prefix != "dr. " || !strings.HasPrefix(p.whole, "dr. "+p.last) {
-				t.Fatalf("%q: the title is %q, want \"dr. \" before the last name", p.raw, p.prefix)
-			}
-		}
-	})
-	if titled == 0 {
-		t.Error("no person of 2000 bore a title")
 	}
 }
