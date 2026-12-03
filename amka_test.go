@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
@@ -57,5 +58,12 @@ func TestBuiltinAmkaDrawsItsThreeDigitSerialEvenly(t *testing.T) {
 	}
 	if len(seen) < 950 {
 		t.Errorf("20000 numbers drew %d of the 1000 serials, want nearly all", len(seen))
+	}
+}
+
+func TestBuiltinAmkaPrintsNoNumberForABornDayAfter2099(t *testing.T) {
+	f := engineOn(12, time.Date(2150, time.June, 1, 0, 0, 0, 0, time.UTC))
+	if got := mustRender(t, f, `{"format":"{amka(sex,date)}","date":"{born(0,10,'20060102')}","sex":"1"}`); got != "" {
+		t.Errorf("amka for someone born after 2099 = %q, want nothing", got)
 	}
 }
