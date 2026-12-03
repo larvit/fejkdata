@@ -1,6 +1,6 @@
 # `el_CY`
 
-`el_CY`, Greek as written in Cyprus, carries `first-name`, `last-name`, `person`, `sex` and `title`. `el_CY.sex` is `γυναίκα` and `άνδρας`, and `el_CY.title` is `Δρ.`. `{/el_CY.person}` renders e.g. `Ειρήνη Χρυσοστόμου`.
+`el_CY`, Greek as written in Cyprus, carries `first-name`, `identity-card-number`, `last-name`, `person`, `sex` and `title`. `el_CY.sex` is `γυναίκα` and `άνδρας`, and `el_CY.title` is `Δρ.`. `{/el_CY.person}` renders e.g. `Ειρήνη Χρυσοστόμου`.
 
 ## Cypriot Greek names
 
@@ -11,3 +11,9 @@ A last name has a feminine form where Greek writes one, and `last-name` holds bo
 `el_CY.sex` carries Cyprus's population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 `title` holds `Δρ.`, which `person` writes before a name about once in twenty draws. It is the abbreviation of a doctor's title in Greek. Cyprus's rule on how a title is written couldn't be read, so the word and its weight are ours.
+
+## Cypriot identity card number
+
+`el_CY.identity-card-number` is a Cypriot identity card number: 10 digits, such as `4821907356`. It holds no date, sex or check digit. The format is the one [Microsoft Purview](https://learn.microsoft.com/en-gb/Purview/sit-defn-cyprus-identity-card) states for the card, with "Not applicable" as its checksum. The issuer's own rule wasn't read.
+
+A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `el_CY.identity-card-number` draws any ten digits. A checker that holds a list of issued numbers or a stricter rule than Purview's can refuse one.

@@ -926,7 +926,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 
 ### Shipped data
 
-- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names and persons, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
+- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
   fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `is_IS`'s names, persons and kennitölur, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
@@ -935,7 +935,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
   900 to 999, which DVV issues to no one, none of which a real person holds, though a checker that
   requires a month of 1 to 12 refuses the fødselsnummer, and one that applies the extra checks of the
   synthetic henkilötunnus refuses those; Steuer-IDs from ELSTER's test series, which a checker that refuses a leading zero refuses; Danish and Greenlandic CPR numbers that pass the
-  office's modulus 11 check, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Estonian isikukoodid, Latvian personas kodi, Lithuanian asmens kodai, Bulgarian EGNs and Croatian OIBs that pass the check digit, and Belgian national register numbers that pass the two check digits, so a drawn one may be a living person's; Swedish
+  office's modulus 11 check, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Estonian isikukoodid, Latvian personas kodi, Lithuanian asmens kodai, Bulgarian EGNs and Croatian OIBs that pass the check digit, and Belgian national register numbers that pass the two check digits, and Cypriot identity card numbers, any ten digits, so a drawn one may be a living person's; Swedish
   organisationsnummer and VAT numbers that pass the format and the checksum, not a VIES lookup, so a drawn one may be a real organisation's; SSNs
   and ITINs in the ranges the SSA and the IRS assign, so a drawn one may be a real
   person's; EINs with a prefix the IRS assigns, so a drawn one may be a real business's; ABA routing numbers that pass the check digit, so a drawn one may be a bank's; Luhn-valid card numbers; and IBANs for seven European countries. Icelandic kennitölur come from Registers Iceland's synthetic series, so none is a real person's, and no checker we read refuses one. With a `--today` before 2000, python-stdnum refuses the 1800s ones.
@@ -1090,7 +1090,7 @@ The main paths of each module:
 - `da_DK`: `da_DK.person`, `da_DK.address`, `da_DK.cpr`, `da_DK.company`, `da_DK.phone`.
 - `de_AT`: `de_AT.person`, `de_AT.social-insurance-number`.
 - `de_DE`: `de_DE.person`, `de_DE.address`, `de_DE.steuer-id`, `de_DE.company`, `de_DE.phone`.
-- `el_CY`: `el_CY.person`.
+- `el_CY`: `el_CY.person`, `el_CY.identity-card-number`.
 - `en_US`: `en_US.person`, `en_US.address`, `en_US.ssn`, `en_US.company`, `en_US.phone`.
 - `et_EE`: `et_EE.person`, `et_EE.address`, `et_EE.isikukood`, `et_EE.company`, `et_EE.phone`.
 - `fi_FI`: `fi_FI.person`, `fi_FI.address`, `fi_FI.henkilotunnus`, `fi_FI.company`, `fi_FI.phone`.
@@ -1129,7 +1129,7 @@ neighbouring postort, or beside another street's postal code.
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
 | `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
-| `el_CY` | [Cypriot Greek](docs/locales/el_CY.md) | Cypriot Greek names |
+| `el_CY` | [Cypriot Greek](docs/locales/el_CY.md) | Cypriot Greek names; Cypriot identity card numbers |
 | `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers, ITINs and EINs; ABA routing numbers; US last names; US phone numbers |
 | `et_EE` | [Estonian](docs/locales/et_EE.md) | Estonian companies; Estonian dates and emails; Estonian phone numbers; Estonian words |
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
