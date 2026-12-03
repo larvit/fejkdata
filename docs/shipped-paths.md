@@ -325,7 +325,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>el_CY</code>, 28 paths</summary>
+<summary><code>el_CY</code>, 29 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -333,6 +333,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_CY.first-name.count` | real | `50000` | a language model's recall of names common among Greek Cypriots, not checked against a register |
 | `el_CY.first-name.name` | real | `Χρίστος` | a language model's recall of names common among Greek Cypriots, not checked against a register |
 | `el_CY.first-name.sex` | real | `m` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.identity-card-number` | valid | `0619166955` | ten digits, the pattern Microsoft Purview states; the card has no check digit and no test series is published |
 | `el_CY.last-name` | real | `Χριστοδούλου` | a language model's recall of names common among Greek Cypriots, not checked against a register |
 | `el_CY.last-name.count` | real | `44721` | a language model's recall of names common among Greek Cypriots, not checked against a register |
 | `el_CY.last-name.name` | real | `Χριστοδούλου` | a language model's recall of names common among Greek Cypriots, not checked against a register |
