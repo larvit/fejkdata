@@ -109,7 +109,7 @@ var shippedLocales = []shippedLocale{
 	{
 		name:   "cs_CZ",
 		names:  &names{map[string]string{"Marie": "f", "Jana": "f", "Jiří": "m", "Jan": "m"}, nil},
-		person: &person{map[string]string{"f": "žena", "m": "muž"}, []string{"Ing.", "Mgr."}},
+		person: &person{map[string]string{"f": "žena", "m": "muž"}, []string{"Ing.", "Mgr.", "Bc.", "MUDr.", "MVDr.", "JUDr.", "PhDr.", "RNDr."}},
 	},
 	{
 		name:     "da_DK",

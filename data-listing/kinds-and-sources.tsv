@@ -10,6 +10,15 @@ bg_BG.person.sex	real	Eurostat's table demo_pjan
 bg_BG.sex	real	Eurostat's table demo_pjan
 bg_BG.sex-digit	valid	the check digit; no test series is published
 bg_BG.title	real	hand-written
+cs_CZ.first-name	real	a language model's recall of names common in Czechia, not checked against a register
+cs_CZ.last-name	real	a language model's recall of names common in Czechia, not checked against a register
+cs_CZ.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+cs_CZ.person.first	real	a language model's recall of names common in Czechia, not checked against a register
+cs_CZ.person.last	real	a language model's recall of names common in Czechia, not checked against a register
+cs_CZ.person.prefix	real	hand-written
+cs_CZ.person.sex	real	Eurostat's table demo_pjan
+cs_CZ.sex	real	Eurostat's table demo_pjan
+cs_CZ.title	real	the Act on Higher Education Institutions
 da_DK.address	real, invented	real postdistrikt, postnummer and street from DAR; the house number is invented
 da_DK.address.locality	real	Danmarks Adresseregister
 da_DK.address.municipality	real	Statistics Denmark's NUTS classification and FOLK1A

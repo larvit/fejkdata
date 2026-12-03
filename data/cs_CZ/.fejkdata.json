@@ -1,0 +1,10 @@
+{
+	"index": {
+		"cs_CZ.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"cs_CZ.last-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"cs_CZ.person": {"paths":["","first","last","prefix","sex"]},
+		"cs_CZ.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name"]},
+		"cs_CZ.title": {"paths":["","name","share"]}
+	},
+	"namespace": "cs_CZ"
+}
