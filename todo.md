@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 647 | 0.10.0 |  |  | **Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 653 | 0.10.0 |  |  | **Add `el_GR`'s national personal id, the AMKA, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 659 | 0.10.0 |  |  | **Add `hu_HU`'s national personal id, the personal identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 665 | 0.10.0 |  |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 670 | 0.10.0 |  |  | **Add `it_IT` with its given names by sex, last names and titles, and `it_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -397,20 +396,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/rodnecislo.go`
 - `docs/locales/cs_CZ.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 653. Add `el_GR`'s national personal id, the AMKA, with its check digits.
-
-Format: 11 digits, DDMMYY, four digits and a Luhn check digit (https://arthurdejong.org/python-stdnum/doc/stdnum.gr.amka). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/el_GR/.fejkdata.json`
-- `data/el_GR/amka.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/amka.go`
-- `docs/locales/el_GR.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 

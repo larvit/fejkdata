@@ -398,10 +398,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>el_GR</code>, 28 paths</summary>
+<summary><code>el_GR</code>, 36 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
+| `el_GR.amka` | valid | `13120416774` | the check digit; no test series is published |
+| `el_GR.amka.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `el_GR.first-name` | real | `Χαρίκλεια` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.first-name.count` | real | `20851` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.first-name.name` | real | `Χαρίκλεια` | a language model's recall of names common in Greece, not checked against a register |
@@ -416,6 +418,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_GR.person.prefix` | real | `Δρ. ` | hand-written |
 | `el_GR.person.sex` | real | `γυναίκα` | Eurostat's table demo_pjan |
 | `el_GR.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_GR.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `el_GR.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `el_GR.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
 | `el_GR.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `el_GR.sex.count` | real | `5094094` | Eurostat's table demo_pjan |
 | `el_GR.sex.first-name` | real | `Ονήσιμος` | a language model's recall of names common in Greece, not checked against a register |
@@ -427,6 +432,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_GR.sex.last-name.name` | real | `Παπανικολάου` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.sex.last-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.sex.name` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_GR.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `el_GR.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `el_GR.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
 | `el_GR.title` | real | `Δρ.` | hand-written |
 | `el_GR.title.name` | real | `Δρ.` | hand-written |
 | `el_GR.title.share` | real | `1` | hand-written |

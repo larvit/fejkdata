@@ -1,6 +1,6 @@
 # `el_GR`
 
-`el_GR`, Greek as written in Greece, carries `first-name`, `last-name`, `person`, `sex` and `title`. `el_GR.sex` is `γυναίκα` and `άνδρας`, and `el_GR.title` is `Δρ.`. `{/el_GR.person}` renders e.g. `Γεωργία Ιωακειμίδου`.
+`el_GR`, Greek as written in Greece, carries `amka`, `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `el_GR.sex` is `γυναίκα` and `άνδρας`, and `el_GR.title` is `Δρ.`. `{/el_GR.person}` renders e.g. `Γεωργία Ιωακειμίδου`.
 
 ## Greek names
 
@@ -19,3 +19,20 @@ An accented ending keeps its accent, so `-ίδης` becomes `-ίδου`, `-ός`
 `el_GR.sex` carries Greece's population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 `title` holds `Δρ.`, which `person` writes before a name about once in twenty draws. It is the abbreviation of a doctor's title in Greek. A web search found no rule on how a title is written in Greece, so the word and its weight are ours.
+
+## Greek AMKA
+
+`el_GR.amka` is a Greek AMKA, the Αριθμός Μητρώου Κοινωνικής Ασφάλισης that Greece gives each person for social security: 11 digits, such as `01013099997`. The first six are the date of birth as `DDMMYY`. The next four are a serial number, whose last digit is odd for a man and even for a woman. The eleventh is the Luhn check digit over the first ten. The rules are those of python-stdnum's [`gr.amka`](https://arthurdejong.org/python-stdnum/doc/stdnum.gr.amka).
+
+A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `el_GR.amka` draws valid numbers for people born in the last hundred years, weighted by age band. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Greece on 1 January 2025 (table `demo_pjan`). fejkdata draws the first three digits of the serial number evenly, from 000 to 999, and the tenth by the sex it draws. `el_GR.amka` prints no number where `--today` puts a drawn birth day outside 1800 to 2099. A fixture of some twenty thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+`{amka(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. The number holds only the two digits of the year, and python-stdnum reads them as 19YY, or as 20YY where that day doesn't exist in 19YY. So a birth in the 1800s or the 2000s prints the digits of the same day in the 1900s, and python-stdnum reads it there. `el_GR.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `el_GR.amka`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
+
+```json
+{ "format": "{first} {last}, {number}",
+  "first": "{/el_GR.sex as s}{s.first-name}",
+  "last": "{s.last-name}",
+  "number": "{/el_GR.amka.birth as b}{amka(s.sex-digit.digit,b)}" }
+```
+
+Renders e.g. `Ανθή Θεοδωρίδου, 14106223440`.

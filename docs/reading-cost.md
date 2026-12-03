@@ -4006,3 +4006,20 @@ Read most (opens and searches):
 - `data/hr_HR/.fejkdata.json` 1
 - `data/hr_HR/oib.json` 1
 - `docs/locales/el_CY.md` 1
+
+## Reading cost, chunk 873695a22106, finished 2026-12-03T14:37:57Z
+
+112722 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `shipped_test.go` 5
+- `data-import/names-cy.py` 3
+- `data_test.go` 3
+- `data-import/sex-population.py` 2
+- `data/cypriot_test.go` 2
+- `data/locales_test.go` 2
+- `docs/locales/el_CY.md` 2
+- `data-import/recalled_names.py` 1
+- `data-import/tsv.py` 1
+- `data-listing/kinds-and-sources.tsv` 1
