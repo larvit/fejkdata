@@ -435,27 +435,31 @@ func ValidRodneCislo(s string) bool {
 		return false
 	}
 	digits := s[:6] + s[7:]
-	if (len(digits) != 9 && len(digits) != 10) || DigitsOnly(digits) != digits {
+	if !rodneCisloDigitsHold(digits) {
 		return false
 	}
-	year := 1900 + atoi(digits[:2])
+	year := rodneCisloYear(digits)
 	month, day := time.Month(atoi(digits[2:4])%50%20), atoi(digits[4:6])
-	if len(digits) == 9 && year >= 1980 {
-		year -= 100
-	}
-	if len(digits) == 9 && year > 1953 {
+	d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+	return d.Month() == month && d.Day() == day && (len(digits) == 10 || year <= 1953)
+}
+
+func rodneCisloDigitsHold(digits string) bool {
+	if len(digits) != 9 && len(digits) != 10 {
 		return false
 	}
-	if len(digits) == 10 {
-		if year < 1954 {
-			year += 100
-		}
-		if strconv.Itoa(atoi(digits[:9])%11%10) != digits[9:] {
-			return false
-		}
+	return DigitsOnly(digits) == digits && (len(digits) == 9 || strconv.Itoa(atoi(digits[:9])%11%10) == digits[9:])
+}
+
+func rodneCisloYear(digits string) int {
+	year := 1900 + atoi(digits[:2])
+	switch {
+	case len(digits) == 9 && year >= 1980:
+		return year - 100
+	case len(digits) == 10 && year < 1954:
+		return year + 100
 	}
-	d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
-	return d.Month() == month && d.Day() == day
+	return year
 }
 
 // ValidPersonalIdentificationNumber is the check of a Hungarian személyi szám by the Hungarian
@@ -467,13 +471,18 @@ func ValidPersonalIdentificationNumber(s string) bool {
 	if len(s) != 11 || DigitsOnly(s) != s || s[0] < '1' || s[0] > '4' {
 		return false
 	}
+	return personalIdentificationNumberCheckHolds(s) && personalIdentificationNumberDateExists(s)
+}
+
+func personalIdentificationNumberCheckHolds(s string) bool {
 	sum := 0
 	for i := range 10 {
 		sum += (i + 1) * int(s[i]-'0')
 	}
-	if sum%11 == 10 || strconv.Itoa(sum%11) != s[10:] {
-		return false
-	}
+	return sum%11 != 10 && strconv.Itoa(sum%11) == s[10:]
+}
+
+func personalIdentificationNumberDateExists(s string) bool {
 	month, day := time.Month(atoi(s[3:5])), atoi(s[5:7])
 	for _, century := range map[byte][]int{'1': {1900}, '2': {1900}, '3': {1800, 2000}, '4': {1800, 2000}}[s[0]] {
 		if d := time.Date(century+atoi(s[1:3]), month, day, 0, 0, 0, 0, time.UTC); d.Month() == month && d.Day() == day {
@@ -490,21 +499,23 @@ var ppsLetters = "WABCDEFGHIJKLMNOPQRSTUV"
 // each times 8 less its place from 0, plus 9 times the place in `ppsLetters` of a second letter A, B
 // or H, modulo 23, as a place in `ppsLetters`.
 func ValidPPS(s string) bool {
-	if len(s) != 8 && len(s) != 9 || DigitsOnly(s[:7]) != s[:7] || !strings.Contains(ppsLetters, s[7:8]) {
+	if !ppsShapeHolds(s) {
 		return false
 	}
 	second := 0
-	if len(s) == 9 {
-		if !strings.Contains("ABHWTX", s[8:]) {
-			return false
-		}
-		if strings.Contains("ABH", s[8:]) {
-			second = strings.Index(ppsLetters, s[8:])
-		}
+	if len(s) == 9 && strings.Contains("ABH", s[8:]) {
+		second = strings.Index(ppsLetters, s[8:])
 	}
 	sum := 9 * second
 	for i := range 7 {
 		sum += (8 - i) * int(s[i]-'0')
 	}
 	return ppsLetters[sum%23] == s[7]
+}
+
+func ppsShapeHolds(s string) bool {
+	if len(s) != 8 && len(s) != 9 {
+		return false
+	}
+	return DigitsOnly(s[:7]) == s[:7] && strings.Contains(ppsLetters, s[7:8]) && (len(s) == 8 || strings.Contains("ABHWTX", s[8:]))
 }
