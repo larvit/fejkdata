@@ -2968,15 +2968,15 @@ A last name is the same under both sexes, so `last-name` is a table with no sex,
 Rejected: one `Dott.` for both sexes, since `Dott. Maria Rossi` reads wrong to an Italian reader. Rejected: scraping ISTAT's counter for the first names, since the project's name tables rebuild from a published file or a recall, and the counter has no surnames to match.
 
 Valid until a file of Italian name counts under a licence the project takes exists.
-## `fr_LU`'s first names are the national register's ranked list, and every other name a language model's recall
+## `fr_LU`'s first names take their weight from their rank in the national register's list of the names most given in 2020
 
 2026-12-03, by the chunk of item 676, which added `fr_LU`. Goal 3.2. `fr_LU`'s first and last names apply the project principle on name tables, with ranks where the principle says counts.
 
-Luxembourg's national register publishes on data.public.lu, under CC0, the list "Prénoms les plus donnés au Luxembourg": 103 first names, 49 men's and 54 women's, in the order of their rank and with no count. STATEC and the register publish no other first name and no last name as open data. The newborns' names that STATEC's press releases list are a handful a year and no file.
+Luxembourg's national register publishes on data.public.lu, under CC0, the list "Prénoms les plus donnés au Luxembourg", the names most given in 2020: 103 entries, 49 men's and 54 women's, in one order and with no count. Like `de_AT`'s and `de_DE`'s, they are the names of one year's births, not of everyone living. STATEC and the register publish no other first name and no last name as open data. The newborns' names that STATEC's press releases list are a handful a year and no file.
 
-So the register's names weigh by the rank the list gives them, and the recalled names rank on after them: a name of rank `r` weighs 100000 over the square root of `r`, as `et_EE`'s and `lv_LV`'s recalled names do. A recalled name therefore never outweighs a published one. The rarer recalled names share the last rank's weight. The weights are estimates, and the README and `DATA-LICENSES.md` say so. The list is Windows-1252 and marks a name's sex `M` or `F`, so a name that both sexes bear, `Lou`, has a row under each.
+So the register's names weigh by their rank, and the recalled names rank on after them: a name of rank `r` weighs 100000 over the square root of `r`, as `et_EE`'s and `lv_LV`'s recalled names do. A sex's names rank among that sex's, in the list's order, since a draw picks the sex first. A recalled name therefore never outweighs a published one. The rarer recalled names share the last rank's weight. The README and `DATA-LICENSES.md` call these weights estimates. A name that both sexes bear, `Lou`, has a row under each.
 
-The recalled names mix the country's languages: Luxembourgish and German, Portuguese, French and Italian ones, as its people do. `fr_LU.sex` weighs the people of each sex in Luxembourg by Eurostat's table `demo_pjan` on 1 January 2025. `fr_LU.title` holds `Dr`, `M.` and `Mme`, which French writes with a period only on `M.`.
+The recalled names are those of the people living in Luxembourg: Luxembourgish and German, Portuguese, French and Italian ones. `fr_LU.sex` weighs the people of each sex in Luxembourg by Eurostat's table `demo_pjan` on 1 January 2025. `fr_LU.title` holds `Dr`, `M.` and `Mme`, which French writes with a period only on `M.`.
 
 Rejected: a last name with a feminine form, since French has none; and the list's other years, since the portal holds this one only.
 

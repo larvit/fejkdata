@@ -530,10 +530,11 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Source, first names: the national register's (Registre national des personnes physiques) list
   [Prénoms les plus donnés au Luxembourg](https://data.public.lu/fr/datasets/prenoms-les-plus-donnes-au-luxembourg/),
-  the 103 commonest first names, 49 men's and 54 women's, ranked by sex with no count. Every other
-  first name is a language model's recall of a name common in Luxembourg, as the register publishes no
-  more: the commoner ones are ranked on after the published ones, then the rarer ones, sharing the last
-  rank's weight. A name of rank `r` weighs an estimated 100000 over the square root of `r`
+  the names most given in 2020, 103 entries, 49 men's and 54 women's, in one order with no count. A
+  sex's names rank among that sex's. Every other first name is a language model's recall of a name
+  common in Luxembourg, as the register publishes no more: the commoner ones are ranked on after the
+  published ones, then the rarer ones, sharing the last rank's weight. A name of rank `r` weighs an
+  estimated 100000 over the square root of `r`
 - Source, last names: a language model's recall of names common in Luxembourg, as no open file of
   them was found. The commoner names are ranked and weigh as the first names do, then the rarer ones,
   sharing the last rank's weight

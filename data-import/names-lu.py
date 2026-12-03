@@ -3,14 +3,14 @@
     data-import/names-lu.py [--cache DIR] [--out DIR] [--source URL_OR_FILE]
 
 - The register is the Registre national des personnes physiques' list of the most given first names in Luxembourg, in
-  the open data portal under CC0 (data.public.lu, "Prénoms les plus donnés au Luxembourg"). It ranks 103 names, 49 men's
-  and 54 women's, and publishes no count. It is a CSV in Windows-1252 of the columns `PRENOM` and `SEXE`, `M` or `F`. A
-  name that both sexes bear has a row under each.
+  the open data portal under CC0 (data.public.lu, "Prénoms les plus donnés au Luxembourg"). It lists the names most
+  given in 2020, in one order, 103 entries, 49 men's and 54 women's, and publishes no count. It is a CSV in Windows-1252 of the columns `PRENOM` and `SEXE`, `M` or `F`. A
+  name that both sexes bear has a row under each, and a sex's names rank among that sex's, in the list's order.
 - Every other first name is a language model's recall of a name common in Luxembourg, and so is every last name: no open
-  file of Luxembourg's last names was found, and the register's list stops at 103. A list holds the commoner names from the
+  file of Luxembourg's last names was found, and the register's list stops at 103. A recalled list holds the commoner names from the
   most to the least common, then a line `=`, then the rarer ones. A published name ranks first, in the register's order;
   the commoner recalled names rank on after them, and the rarer ones share the last rank. A name of rank `r` has the count
-  100000 over the square root of `r`. These counts are estimates, not published figures.
+  100000 over the square root of `r`. These counts are estimates.
 """
 import argparse
 import csv
@@ -29,9 +29,9 @@ TOP = 100000
 
 MEN_RECALLED = """
 Jean Marc Pierre Paul Patrick Michel Claude Jacques Romain Thomas
-Antoine Tom Marco Guy Georges Joao Pedro Miguel Carlos Manuel
-Jose Andre Francisco Rui Paulo Fernando Jeff Max Kevin Pol
-Christian Alain Laurent Yves Marcel Roger Rene Serge Gilles Raphaël
+Antoine Tom Marco Guy Georges João Pedro Miguel Carlos Manuel
+José André Francisco Rui Paulo Fernando Jeff Max Kevin Pol
+Christian Alain Laurent Yves Marcel Roger René Serge Gilles Raphaël
 Julien Mathieu Sébastien Vincent Olivier Philippe Frank Steve Jerry Michael
 Stefan Peter Andrea Giuseppe Francesco Antonio Luigi Mario Roberto Alberto
 Jean-Paul Jean-Marc Jean-Pierre Jérôme Loïc Gaël Joël Stéphane Frédéric Bruno
@@ -73,7 +73,7 @@ Wagener Kayser Bauer Heinen Back Braun Weis Schneider Thiel Wolff
 Mersch Pauly Kirsch Molitor Lentz Gillen Jacoby Hengen Backes Klensch
 Feltgen Schiltz Bintz Biver Arend Kohl Wirtz Flammang Goedert Hames
 Silva Santos Ferreira Pereira Costa Rodrigues Martins Fernandes Gomes Lopes
-Oliveira Carvalho Sousa Ribeiro Almeida Marques Alves Goncalves Teixeira Correia
+Oliveira Carvalho Sousa Ribeiro Almeida Marques Alves Gonçalves Teixeira Correia
 Martin Dubois Bernard Thomas Petit Robert Richard Durand Moreau Simon
 Laurent Lefebvre Michel Garcia Dupont Leroy Fontaine Mathieu Collin Lambert
 Rossi Russo Ferrari Esposito Bianchi Romano Colombo Ricci Marino Greco

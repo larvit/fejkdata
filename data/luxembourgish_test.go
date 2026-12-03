@@ -8,7 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// The register's list of the commonest first names ranks them by sex: a name of rank r weighs 100000 over the square root of r.
+// The register's list of the names most given in 2020 is one order; a sex's names rank among that sex's, and a name of rank r weighs 100000 over the square root of r.
 func TestLuxembourgishFirstNamesWeighByTheirRankInTheRegistersList(t *testing.T) {
 	first := nameCounts(t, "fr_LU", "first-name")
 	if len(first) != 2 {
