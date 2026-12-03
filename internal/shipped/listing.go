@@ -98,6 +98,17 @@ func invalidMistake(path string, kinds []string) string {
 	return ""
 }
 
+// unlisted is a mistake for each row of rows that no listed path used.
+func unlisted(rows map[string]*kindRow, used map[string]bool) []string {
+	var mistakes []string
+	for p := range rows {
+		if !used[p] {
+			mistakes = append(mistakes, KindsFile+": "+p+" is no shipped path")
+		}
+	}
+	return mistakes
+}
+
 func inKindOrder(kinds []string) bool {
 	last := -1
 	for _, k := range kinds {
@@ -135,11 +146,7 @@ func (d *Data) Listing(kinds []byte, state func() *drawstate.State) ([]Path, err
 		}
 		out = append(out, Path{Path: path, Kind: rows[row].kinds, Example: template.Draw(state()), Source: rows[row].source})
 	}
-	for p := range rows {
-		if !used[p] {
-			mistakes = append(mistakes, KindsFile+": "+p+" is no shipped path")
-		}
-	}
+	mistakes = append(mistakes, unlisted(rows, used)...)
 	if len(mistakes) > 0 {
 		sort.Strings(mistakes)
 		return nil, errors.New(strings.Join(mistakes, "\n"))
