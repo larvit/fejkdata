@@ -1,6 +1,6 @@
 # `el_CY`
 
-`el_CY`, Greek as written in Cyprus, carries `first-name`, `last-name`, `person`, `sex` and `title`. `el_CY.sex` is `γυναίκα` and `άνδρας`, and `el_CY.title` is `Δρ.`. `{/el_CY.person}` renders e.g. `Ελένη Χρυσοστόμου`.
+`el_CY`, Greek as written in Cyprus, carries `first-name`, `last-name`, `person`, `sex` and `title`. `el_CY.sex` is `γυναίκα` and `άνδρας`, and `el_CY.title` is `Δρ.`. `{/el_CY.person}` renders e.g. `Ειρήνη Χρυσοστόμου`.
 
 ## Cypriot Greek names
 
