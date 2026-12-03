@@ -20,8 +20,7 @@
 | 653 | 0.10.0 |  |  | **Add `el_GR`'s national personal id, the AMKA, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 658 | 0.10.0 |  |  | **Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 659 | 0.10.0 | 658 |  | **Add `hu_HU`'s national personal id, the personal identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 664 | 0.10.0 |  |  | **Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 665 | 0.10.0 | 664 |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 665 | 0.10.0 |  |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 670 | 0.10.0 |  |  | **Add `it_IT` with its given names by sex, last names and titles, and `it_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 671 | 0.10.0 | 670 |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 676 | 0.10.0 |  |  | **Add `fr_LU` with its given names by sex, last names and titles, and `fr_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -75,7 +74,7 @@
 | 648 | 0.10.0 |  |  | **Add `cs_CZ.phone`, drawn from Czechia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 654 | 0.10.0 |  |  | **Add `el_GR.phone`, drawn from Greece's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 660 | 0.10.0 | 658 |  | **Add `hu_HU.phone`, drawn from Hungary's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 666 | 0.10.0 | 664 |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 666 | 0.10.0 |  |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 672 | 0.10.0 | 670 |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 678 | 0.10.0 | 676 |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 684 | 0.10.0 | 682 |  | **Add `mt_MT.phone`, drawn from Malta's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
@@ -98,7 +97,7 @@
 | 649 | 0.10.0 |  |  | **Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 655 | 0.10.0 |  |  | **Add `el_GR.company`, `el_GR.email` and `el_GR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 661 | 0.10.0 | 658 |  | **Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 667 | 0.10.0 | 664 |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 667 | 0.10.0 |  |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 673 | 0.10.0 | 670 |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 679 | 0.10.0 | 676 |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 685 | 0.10.0 | 682 |  | **Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
@@ -122,7 +121,7 @@
 | 743 | 0.10.0 | 742 |  | **Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 744 | 0.10.0 | 742 |  | **Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 746 | 0.10.0 | 745 |  | **Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 668 | 0.10.0 | 664 |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 668 | 0.10.0 |  |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 747 | 0.10.0 | 668, 745 |  | **Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 749 | 0.10.0 | 748 |  | **Add `en_MT.company`, `en_MT.email` and `en_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 686 | 0.10.0 | 682 |  | **Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -445,24 +444,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/personalidentificationnumber.go`
 - `docs/locales/hu_HU.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 664. Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.
-
-Touches:
-
-- `data/en_IE/.fejkdata.json`
-- `data/en_IE/fs.go`
-- `data/en_IE/first-name.json`
-- `data/en_IE/last-name.json`
-- `data/en_IE/person.json`
-- `data/en_IE/sex.json`
-- `data/en_IE/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-ie.py`
-- `docs/locales/en_IE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
