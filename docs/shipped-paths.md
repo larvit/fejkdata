@@ -1915,6 +1915,42 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>it_IT</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `it_IT.first-name` | real | `Veronica` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.first-name.count` | real | `16013` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.first-name.name` | real | `Veronica` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.first-name.sex` | real | `f` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.last-name` | real | `Vitale` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.last-name.count` | real | `17408` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.last-name.name` | real | `Vitale` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.person` | real, invented | `Emilio Zito` | real first and last names from the locale's name tables; the pairing is invented |
+| `it_IT.person.first` | real | `Paolo` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.person.last` | real | `Rossi` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.person.prefix` | real | `Dott. ` | hand-written |
+| `it_IT.person.sex` | real | `uomo` | Eurostat's table demo_pjan |
+| `it_IT.sex` | real | `uomo` | Eurostat's table demo_pjan |
+| `it_IT.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `it_IT.sex.count` | real | `28871717` | Eurostat's table demo_pjan |
+| `it_IT.sex.first-name` | real | `Osvaldo` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.sex.first-name.count` | real | `11180` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.sex.first-name.name` | real | `Osvaldo` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.sex.first-name.sex` | real | `m` | a language model's recall of names common in Italy, not checked against a register |
+| `it_IT.sex.name` | real | `uomo` | Eurostat's table demo_pjan |
+| `it_IT.sex.title` | real | `Ing.` | hand-written |
+| `it_IT.sex.title.name` | real | `Ing.` | hand-written |
+| `it_IT.sex.title.sex` | real | `m` | hand-written |
+| `it_IT.sex.title.share` | real | `4` | hand-written |
+| `it_IT.title` | real | `Prof.ssa` | hand-written |
+| `it_IT.title.name` | real | `Prof.ssa` | hand-written |
+| `it_IT.title.sex` | real | `f` | hand-written |
+| `it_IT.title.share` | real | `3` | hand-written |
+
+</details>
+
+<details>
 <summary><code>kl_GL</code>, 31 paths</summary>
 
 | Path | Kind | Example | Source |
