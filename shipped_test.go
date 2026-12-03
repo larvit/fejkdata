@@ -15,6 +15,7 @@ import (
 
 	"github.com/larvit/fejkdata/data"
 	"github.com/larvit/fejkdata/data/bg_BG"
+	"github.com/larvit/fejkdata/data/cs_CZ"
 	"github.com/larvit/fejkdata/data/da_DK"
 	"github.com/larvit/fejkdata/data/de_AT"
 	"github.com/larvit/fejkdata/data/de_DE"
@@ -83,6 +84,7 @@ func shippedModules(t testing.TB) []shippedModule {
 	t.Helper()
 	out := []shippedModule{
 		{fsys: bgbg.FS, modules: bgbg.Modules},
+		{fsys: cscz.FS, modules: cscz.Modules},
 		{fsys: dadk.FS, modules: dadk.Modules},
 		{fsys: deat.FS, modules: deat.Modules},
 		{fsys: dede.FS, modules: dede.Modules},
