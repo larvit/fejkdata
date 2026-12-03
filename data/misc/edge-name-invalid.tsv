@@ -1,7 +1,6 @@
 name	breaks
 	a name is not empty
-   	a name holds a character that is not a space
-1234567	a name holds a letter
--	a name holds a letter
+1234567	a name is not only digits
+???	a name is not only punctuation
 <b>Anna</b>	a name holds no markup
 Anna<script>alert(1)</script>	a name holds no markup

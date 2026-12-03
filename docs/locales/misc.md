@@ -119,7 +119,7 @@ row names the belief it breaks in its `breaks` column:
 
 - `misc.edge-name`: made-up names a form should accept, such as `Ng`, `J` and `Zoë Müller-Łukasiewicz`.
   Its kind is `invented`, and no name is a real person's.
-- `misc.edge-name-invalid`: names a validator should refuse, such as an empty name, a name of spaces
+- `misc.edge-name-invalid`: names a validator should refuse, such as an empty name, a name of digits
   and a name with markup. Its kind is `invalid`.
 
 `invalid` is the fourth kind in [Every shipped path](../../README.md#every-shipped-path). A path holds
