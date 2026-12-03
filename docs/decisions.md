@@ -2968,6 +2968,7 @@ A last name is the same under both sexes, so `last-name` is a table with no sex,
 Rejected: one `Dott.` for both sexes, since `Dott. Maria Rossi` reads wrong to an Italian reader. Rejected: scraping ISTAT's counter for the first names, since the project's name tables rebuild from a published file or a recall, and the counter has no surnames to match.
 
 Valid until a file of Italian name counts under a licence the project takes exists.
+
 ## `fr_LU`'s first names take their weight from their rank in the national register's list of the names most given in 2020
 
 2026-12-03, by the chunk of item 676, which added `fr_LU`. Goal 3.2. `fr_LU`'s first and last names apply the project principle on name tables, with ranks where the principle says counts.
@@ -2995,3 +2996,17 @@ A Maltese family name is the same for a woman and a man, so `last-name` has no s
 Rejected: a feminine form of a family name, since Maltese writes the same one for both sexes.
 
 Valid until an open table of Maltese name counts under a licence the project takes exists.
+
+## A path holds the `invalid` kind only where a word of one of its segments is `invalid`, and `misc.edge-name` holds the odd names, `misc.edge-name-invalid` the refused ones
+
+2026-12-03, by the chunk of item 567. Serves goal 3, whose fourth kind is invalid: wrong on purpose, shipped only under a path that says `invalid`.
+
+`internal/shipped`'s listing refuses a path whose kinds hold `invalid` while no word of its segments is `invalid`, and one that says `invalid` while its kinds hold none. A word is what a dot or a hyphen cuts a path into, so `misc.edge-name-invalid` and `misc.edge-name-invalid.name` say it. No other path can draw an invalid value by accident, since a draw takes a path whole, and a user who writes `invalid` has asked for one. The kind word `invalid` joins `real`, `valid` and `invented` in `testdata/listing_shape.txt`, as a minor: it adds a word and removes none.
+
+A panel of four readers, seated as the validator-facing author, the coding agent, the hand fixture author and the data author, chose the spellings. Three of four chose `misc.edge-name` over `misc.edge.name`, `misc.odd-name` and `misc.falsehood-name`: it is flat like `misc.iban-test`, and `edge` is the word they already use for a boundary case. The data author chose `odd-name`, since `edge` could cover the invalid rows too. All four chose `misc.edge-name-invalid` over `misc.invalid-edge-name` and `misc.invalid.edge-name`, because it sorts and greps beside its sibling and ends in the kind's word. All four chose `breaks` over `assumption`, `falsehood` and `tests`: a row breaks the belief the column holds. Two readers saw `edge` read as a graph edge or the Edge browser, and `--list`'s kind column answers it.
+
+`misc.edge-name` is `invented` and holds ten made-up names: a mononym, two letters, one letter, an apostrophe and hyphens, a name in several words, accents, a long name, a repeated word, lower case and a suffix. `misc.edge-name-invalid` is `invalid` and holds six: an empty name, spaces, digits, a hyphen and two with markup. Each has a `breaks` column holding the belief the row breaks, written as the belief, as `awesome-falsehood`'s articles on names list them. No row is a real person's, and none holds a character a TSV cell can't carry: the strings with a tab, a line break or a NUL are item 572's. Default draws keep their real weights, because no category reads either table; a user mixes odd names in with the weights of a choice.
+
+Rejected: a `sv_SE.edge` beside `misc`, since an odd name isn't tied to a country, and item 569's names in scripts belong in `misc` too.
+
+Valid while the panel's words read as the audience writes them.

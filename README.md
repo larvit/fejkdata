@@ -1067,13 +1067,15 @@ table per module that opens and folds, with its kind, a seeded example and its s
 such as `sv_SE.person.personnummer`, has its own kind and source where they differ from the category's, and
 otherwise takes the category's. A table linked below a category, such as `sv_SE.sex.personnummer`, takes the
 linked table's, and a field of it the kind and source that field has in its own table. A `kind` is `real`,
-`valid` or `invented`, or several of them in that order:
+`valid`, `invented` or `invalid`, or several of them in that order:
 
 - `real`: a thing that exists, such as the territory `SE`. A first or last name a language model recalled
   is `real` too: it is a name in use, though no register checked it.
 - `valid`: made up, and passing the check the real system applies, such as a personnummer. A valid value
   may still belong to someone.
 - `invented`: made up, and passing no check, such as a town that doesn't exist.
+- `invalid`: wrong on purpose, such as a name that is empty. A path holds it only where a word of one of
+  its segments is `invalid`, as in `misc.edge-name-invalid`, and no other path draws it.
 
 Where a value mixes kinds, its source says which part is which. An example is a render with `--seed 1` and
 `--today 2026-01-15`, cut at 48 characters; `⏎` is a line break and `(empty)` is an empty string.
@@ -1116,7 +1118,7 @@ The main paths of each module:
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
 - `lv_LV`: `lv_LV.person`, `lv_LV.address`, `lv_LV.personas-kods`, `lv_LV.company`, `lv_LV.phone`.
-- `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`.
+- `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`, `misc.edge-name`, `misc.edge-name-invalid`.
 - `mt_MT`: `mt_MT.person`.
 - `nb_NO`: `nb_NO.person`, `nb_NO.address`, `nb_NO.fodselsnummer`, `nb_NO.company`, `nb_NO.phone`.
 - `nl_BE`: `nl_BE.person`, `nl_BE.national-register-number`.
@@ -1153,7 +1155,7 @@ neighbouring postort, or beside another street's postal code.
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
 | `lv_LV` | [Latvian](docs/locales/lv_LV.md) | Latvian companies; Latvian dates and emails; Latvian phone numbers; Latvian words |
-| `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Securities identifiers; Registry tables; Territories; Time zones |
+| `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Securities identifiers; Registry tables; Territories; Time zones; Odd names |
 | `mt_MT` | [Maltese](docs/locales/mt_MT.md) | Maltese names |
 | `nb_NO` | [Norwegian Bokmål](docs/locales/nb_NO.md) | Fødselsnummer; Fødselsnummer matched to a sex; Norwegian companies; Norwegian dates and emails; Norwegian phone numbers; Norwegian words |
 | `nl_BE` | [Flemish Dutch](docs/locales/nl_BE.md) | Belgian national register numbers; Flemish names |

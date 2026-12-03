@@ -24,6 +24,7 @@ with its replacement, and each removed path, column or flag.
 
 ### Added
 
+- `invalid` is a fourth kind in `data-listing/paths.json`: values that are wrong on purpose, which a path holds only where a word of one of its segments is `invalid`. `misc.edge-name` draws made-up names that break an assumption about names, such as `Ng` or `J`, and `misc.edge-name-invalid` draws names a validator should refuse, such as an empty name or one with markup. Each row's `breaks` column says which belief it breaks, and `{/misc.edge-name as n}{n} {n.breaks}` prints both.
 - `fr_FR.department.commune-code` prints a department's code and a commune number in it as five characters, such as `75056`, `2A004` or `97105`: the place of birth in a NIR.
 - `en_US.ein` draws an employer identification number: one of the 83 prefixes the IRS assigns, a hyphen and seven digits.
 - `en_US.phone-area` draws one of the 378 geographic area codes of the US that NANPA lists in service, territories included, each as often as another. `en_US.phone`, `en_US.phone-mobile` and `en_US.phone-fixed` read it, so their numbers start with one of 378 area codes, where they started with one of 21.
