@@ -1649,6 +1649,29 @@ hr_HR.sex.name	string
 hr_HR.title	format "{name}"	key name	weight share	columns name share
 hr_HR.title.name	string
 hr_HR.title.share	string
+hu_HU.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+hu_HU.first-name.count	string
+hu_HU.first-name.name	string
+hu_HU.first-name.sex	string
+hu_HU.last-name	format "{name}"	key name	weight count	columns name count
+hu_HU.last-name.count	string
+hu_HU.last-name.name	string
+hu_HU.person	format "{prefix}{last} {first}"	reads hu_HU.first-name hu_HU.last-name hu_HU.title	columns first last prefix sex
+hu_HU.person.first	string
+hu_HU.person.last	string
+hu_HU.person.prefix	string null
+hu_HU.person.sex	string
+hu_HU.sex	format "{name}"	key code	name name	weight count	columns code name count
+hu_HU.sex.code	string
+hu_HU.sex.count	string
+hu_HU.sex.first-name
+hu_HU.sex.first-name.count
+hu_HU.sex.first-name.name
+hu_HU.sex.first-name.sex
+hu_HU.sex.name	string
+hu_HU.title	format "{name}"	key name	weight share	columns name share
+hu_HU.title.name	string
+hu_HU.title.share	string
 is_IS.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 is_IS.first-name.count	string
 is_IS.first-name.name	string
