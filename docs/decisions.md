@@ -2959,12 +2959,12 @@ Valid while the CSO keeps publishing these tables under CC BY 4.0.
 
 2026-12-03, by the chunk of item 670, which added `it_IT`. Goal 3.2. Applies the project principle on name tables.
 
-The project found no open table of Italian name counts. The Italian National Institute of Statistics (ISTAT) offers a name counter, which answers for one first name at a time, offers no file of counts to download and has no counter for surnames. Both name tables are a language model's recall of names common in Italy, in Latin letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
+The project found no open table of Italian name counts. The Italian National Institute of Statistics (ISTAT) offers a name counter. The counter answers for one first name at a time and offers no file to download, so a rebuild would have to scrape an interactive page. ISTAT has no counter for surnames. Both name tables are a language model's recall of names common in Italy, in Latin letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
 
 A last name is the same under both sexes, so `last-name` is a table with no sex, as `hr_HR`'s is. A list holds one word to a name, so a name written in two words, such as `De Luca`, is left out; a name with an apostrophe, such as `D'Angelo`, is kept.
 
 `it_IT.sex` weighs the people of each sex in Italy by Eurostat's table `demo_pjan` on 1 January 2025. `title` is a table under `sex`, since Italian writes a doctor and a professor in the feminine as `Dott.ssa` and `Prof.ssa`, and `Avv.`, `Arch.` and `Ing.` for both. Its words and weights are ours, and `person` draws a title for about one person in 21.
 
-Rejected: one `Dott.` for both sexes, since `Dott. Maria Rossi` reads wrong to an Italian reader.
+Rejected: one `Dott.` for both sexes, since `Dott. Maria Rossi` reads wrong to an Italian reader. Rejected: scraping ISTAT's counter for the first names, since the project's name tables rebuild from a published file or a recall, and the counter has no surnames to match.
 
 Valid until a file of Italian name counts under a licence the project takes exists.
