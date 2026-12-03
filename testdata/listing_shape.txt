@@ -5,3 +5,4 @@ key source
 kind real
 kind valid
 kind invented
+kind invalid
