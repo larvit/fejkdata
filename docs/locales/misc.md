@@ -124,7 +124,7 @@ row names the belief it breaks in its `breaks` column:
 
 `invalid` is the fourth kind in [Every shipped path](../../README.md#every-shipped-path). A path holds
 it only where a word of one of its segments is `invalid`, so no other path draws such a value, and
-`--list` shows which paths do.
+[`docs/shipped-paths.md`](../shipped-paths.md) shows which paths do.
 
 `{misc.edge-name}` prints a name, and a name keeps its row, so the name and the belief it breaks agree:
 
