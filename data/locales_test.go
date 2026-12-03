@@ -162,6 +162,9 @@ var shippedLocales = []shippedLocale{
 		name:   "el_GR",
 		names:  &names{map[string]string{"Μαρία": "f", "Ελένη": "f", "Γεώργιος": "m", "Ιωάννης": "m"}, nil},
 		person: &person{map[string]string{"f": "γυναίκα", "m": "άνδρας"}, []string{"Δρ."}},
+		name:   "en_IE",
+		names:  &names{map[string]string{"Aoife": "f", "Saoirse": "f", "Cian": "m", "Oisín": "m"}, []string{"Alex"}},
+		person: &person{map[string]string{"f": "female", "m": "male"}, []string{"Dr", "Miss", "Mr", "Mrs", "Ms"}},
 	},
 	{
 		name:       "en_US",

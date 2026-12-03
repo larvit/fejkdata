@@ -122,6 +122,12 @@ class Greece(unittest.TestCase):
 			result: tuple[int, int] = sex_population.greece("cache")
 		self.assertEqual(result, (5278241, 5094094))
 		eurostat.assert_called_once_with("cache", "EL")
+class Ireland(unittest.TestCase):
+	def test_it_reads_the_eurostat_table_of_ireland(self) -> None:
+		with mock.patch.object(sex_population, "eurostat", return_value=(2749740, 2690538)) as eurostat:
+			result: tuple[int, int] = sex_population.ireland("cache")
+		self.assertEqual(result, (2749740, 2690538))
+		eurostat.assert_called_once_with("cache", "IE")
 
 
 if __name__ == "__main__":
