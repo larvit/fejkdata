@@ -2863,20 +2863,6 @@ Rejected: the 2011 files, since they state no licence; and a feminine form of a 
 
 Valid until an open table of Croatian name counts under a licence the project takes exists.
 
-## `mt_MT`'s names are a language model's recall
-
-2026-12-03, by the chunk of item 682, which added `mt_MT`. Goal 3.2. Applies the project principle on name tables.
-
-Malta's National Statistics Office publishes no bulk file of first-name or last-name counts under a licence the project takes. Identità, the registry, stated in 2024 only the three commonest first names of each sex, with no counts, and no last names. So no count is kept. Both name tables are a language model's recall of names common in Malta, in the Latin alphabet with the Maltese letters `ċ`, `ġ`, `ħ` and `ż`. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `hr_HR`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
-
-A Maltese family name is the same for a woman and a man, so `last-name` has no sex and `person` draws it whatever the first name's sex.
-
-`mt_MT.sex` weighs the people of each sex in Malta by Eurostat's table `demo_pjan` on 1 January 2025, under the words `mara` and `raġel`, which are ours. `title` holds `Dr`, the abbreviation Maltese writes before a doctor's name. It has no source.
-
-Rejected: a feminine form of a family name, since Maltese writes the same one for both sexes.
-
-Valid until an open table of Maltese name counts under a licence the project takes exists.
-
 ## `el_CY`'s last names carry a feminine form, and its title is `Δρ.`
 
 2026-12-03, by the chunk of item 640, which added `el_CY`. Goal 3.2. Applies the project principle on name tables.
@@ -2995,3 +2981,18 @@ The recalled names are those of the people living in Luxembourg: Luxembourgish a
 Rejected: a last name with a feminine form, since French has none; and the list's other years, since the portal holds this one only.
 
 Valid while no open file of Luxembourg's names with counts exists under a licence the project takes.
+
+
+## `mt_MT`'s names are a language model's recall
+
+2026-12-03, by the chunk of item 682, which added `mt_MT`. Goal 3.2. Applies the project principle on name tables.
+
+No open bulk file of Maltese first-name or last-name counts under a licence the project takes was found. In 2024, Identità, the registry, named the three commonest girls' and boys' names of that year's births in a statement, with no counts, and no last names. So no count is kept. Both name tables are a language model's recall of names common in Malta, in the Latin alphabet with the Maltese letters `ċ`, `ġ`, `ħ` and `ż`. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `hr_HR`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
+
+A Maltese family name is the same for a woman and a man, so `last-name` has no sex and `person` draws it whatever the first name's sex.
+
+`mt_MT.sex` weighs the people of each sex in Malta by Eurostat's table `demo_pjan` on 1 January 2025, under the words `mara` and `raġel`, which are ours. `title` holds `Dr`, the abbreviation Maltese writes before a doctor's name. It has no source.
+
+Rejected: a feminine form of a family name, since Maltese writes the same one for both sexes.
+
+Valid until an open table of Maltese name counts under a licence the project takes exists.
