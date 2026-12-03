@@ -1109,6 +1109,7 @@ The main paths of each module:
 - `geo.SE`: `geo.SE.region`, `geo.SE.locality`, `geo.SE.postal-code`, `geo.SE.street`.
 - `geo.US`: `geo.US.region`, `geo.US.locality`, `geo.US.postal-code`, `geo.US.street`.
 - `hr_HR`: `hr_HR.person`, `hr_HR.oib`.
+- `hu_HU`: `hu_HU.person`.
 - `is_IS`: `is_IS.person`, `is_IS.kennitala`.
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
@@ -1142,6 +1143,7 @@ neighbouring postort, or beside another street's postal code.
 | `fr_FR` | [French](docs/locales/fr_FR.md) | NIR; French companies; French dates and emails; French phone numbers; French words |
 | `geo` | [Places](docs/locales/geo.md) | Across countries; Danish places; Estonian places; Finnish places; French places; German places; Latvian places; Lithuanian places; Norwegian places; Swedish places; US places |
 | `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names; Croatian OIB |
+| `hu_HU` | [Hungarian](docs/locales/hu_HU.md) | Hungarian names |
 | `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names; Icelandic kennitölur |
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |

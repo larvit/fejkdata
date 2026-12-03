@@ -20,7 +20,6 @@ import argparse
 import json
 import re
 import sys
-from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -100,17 +99,6 @@ def published(cube: dict[str, Any]) -> list[tuple[str, int]]:
 	return list(rows.items())
 
 
-def ranked(top: Sequence[tuple[str, int]], recalled: str, what: str) -> list[tuple[str, int]]:
-	"""The rows (name, count) of a list: the published names as published, the commoner recalled names in order, then the rarer recalled ones, which share a count."""
-	ordered, rarer = recalled_names.split(what, recalled, [name for name, _ in top])
-	smallest = min(n for _, n in top)
-	rows = list(top)
-	for rank, name in enumerate(ordered, start=len(top) + 1):
-		rows.append((name, smallest * len(top) // rank))
-	last = smallest * len(top) // (len(top) + len(ordered))
-	return rows + [(name, last) for name in rarer]
-
-
 def daughter(son: str) -> str:
 	"""The woman's last name that goes with a man's ending in `son`: `dóttir` for its `son`, save `Sigurðsson`, whose women's form spells the genitive of `Sigurður` in full."""
 	if son == "Sigurðsson":
@@ -141,8 +129,8 @@ def main() -> None:
 	a = p.parse_args()
 	men = published(json.loads(source.fetch(a.men, a.cache, "hagstofa-MAN11101.json", magic=b"{", data=query("Fjoldi"), headers=JSON)))
 	women = published(json.loads(source.fetch(a.women, a.cache, "hagstofa-MAN11111.json", magic=b"{", data=query("0"), headers=JSON)))
-	first = [{"name": n, "sex": "m", "count": c} for n, c in ranked(men, MEN_RECALLED, "men's names")]
-	first += [{"name": n, "sex": "f", "count": c} for n, c in ranked(women, WOMEN_RECALLED, "women's names")]
+	first = [{"name": n, "sex": "m", "count": c} for n, c in recalled_names.ranked(men, MEN_RECALLED, "men's names")]
+	first += [{"name": n, "sex": "f", "count": c} for n, c in recalled_names.ranked(women, WOMEN_RECALLED, "women's names")]
 	out = Path(a.out)
 	out.mkdir(parents=True, exist_ok=True)
 	tsv.write(out / "first-name.tsv", ["name", "sex", "count"], sorted(first, key=lambda r: (str(r["name"]), str(r["sex"]))))

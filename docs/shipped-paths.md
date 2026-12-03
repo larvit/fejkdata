@@ -1838,6 +1838,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>hu_HU</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `hu_HU.first-name` | real | `Ádám` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.first-name.count` | real | `642` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.first-name.name` | real | `Ádám` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.first-name.sex` | real | `m` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.last-name` | real | `Váradi` | a language model's recall of names common in Hungary, not checked against a register |
+| `hu_HU.last-name.count` | real | `11180` | a language model's recall of names common in Hungary, not checked against a register |
+| `hu_HU.last-name.name` | real | `Váradi` | a language model's recall of names common in Hungary, not checked against a register |
+| `hu_HU.person` | real, invented | `Hegedűs Árpád` | real first and last names from the locale's name tables; the pairing is invented |
+| `hu_HU.person.first` | real | `Rafael` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.person.last` | real | `Szarka` | a language model's recall of names common in Hungary, not checked against a register |
+| `hu_HU.person.prefix` | real | `dr. ` | hand-written |
+| `hu_HU.person.sex` | real | `férfi` | Eurostat's table demo_pjan |
+| `hu_HU.sex` | real | `férfi` | Eurostat's table demo_pjan |
+| `hu_HU.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `hu_HU.sex.count` | real | `4605666` | Eurostat's table demo_pjan |
+| `hu_HU.sex.first-name` | real | `Róbert` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.sex.first-name.count` | real | `179` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.sex.first-name.name` | real | `Róbert` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.sex.first-name.sex` | real | `m` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
+| `hu_HU.sex.name` | real | `férfi` | Eurostat's table demo_pjan |
+| `hu_HU.title` | real | `dr.` | hand-written |
+| `hu_HU.title.name` | real | `dr.` | hand-written |
+| `hu_HU.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>is_IS</code>, 30 paths</summary>
 
 | Path | Kind | Example | Source |

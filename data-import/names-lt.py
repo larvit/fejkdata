@@ -16,7 +16,6 @@
 """
 import argparse
 import json
-from collections.abc import Sequence
 from pathlib import Path
 
 import recalled_names
@@ -96,17 +95,6 @@ def published(text: str) -> list[tuple[str, int]]:
 	return [(r["vardas"].title(), int(r["viso_vardas"])) for r in rows]
 
 
-def ranked(top: Sequence[tuple[str, int]], recalled: str, what: str) -> list[tuple[str, int]]:
-	"""The rows (name, count) of a list: the published names as published, the commoner recalled names in order, then the rarer recalled ones, which share a count."""
-	ordered, rarer = recalled_names.split(what, recalled, [name for name, _ in top])
-	smallest = min(n for _, n in top)
-	rows = list(top)
-	for rank, name in enumerate(ordered, start=len(top) + 1):
-		rows.append((name, smallest * len(top) // rank))
-	last = smallest * len(top) // (len(top) + len(ordered))
-	return rows + [(name, last) for name in rarer]
-
-
 FEMININE = (("ius", "iūtė"), ("us", "utė"), ("ys", "ytė"), ("is", "ytė"), ("as", "aitė"), ("a", "aitė"))
 
 
@@ -138,8 +126,8 @@ def main() -> None:
 	a = p.parse_args()
 	men = published(source.fetch(a.men, a.cache, "rc-vyru-vardai.json", magic=b"{").decode("utf-8"))
 	women = published(source.fetch(a.women, a.cache, "rc-moteru-vardai.json", magic=b"{").decode("utf-8"))
-	first = [{"name": n, "sex": "m", "count": c} for n, c in ranked(men, MEN_RECALLED, "men's names")]
-	first += [{"name": n, "sex": "f", "count": c} for n, c in ranked(women, WOMEN_RECALLED, "women's names")]
+	first = [{"name": n, "sex": "m", "count": c} for n, c in recalled_names.ranked(men, MEN_RECALLED, "men's names")]
+	first += [{"name": n, "sex": "f", "count": c} for n, c in recalled_names.ranked(women, WOMEN_RECALLED, "women's names")]
 	out = Path(a.out)
 	out.mkdir(parents=True, exist_ok=True)
 	tsv.write(out / "first-name.tsv", ["name", "sex", "count"], sorted(first, key=lambda r: (str(r["name"]), str(r["sex"]))))

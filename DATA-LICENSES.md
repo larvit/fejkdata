@@ -833,6 +833,26 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-hr.py`
 
+## `hu_HU/first-name.tsv`, `last-name.tsv`
+
+- Source: first names: the 50 commonest boys' names and the 50 commonest girls' names of the children
+  born in 2025, with their counts, from the Hungarian Central Statistical Office's infographic
+  [Nevek 2015-2025](https://www.ksh.hu/infografika/2026/nevek_2015-2025.pdf), which takes them from
+  the Ministry of the Interior's register; a ligature of the PDF, such as `ﬁ` in `Szoﬁa`, is written
+  as its letters. Every other first name, and every last name, is a language model's recall of names
+  common in Hungary: the infographic counts no name below its top 50 and no last name, and the
+  register's own top-100 files state no licence, so none of their counts is used. The commoner 40 names
+  of each sex, and the commoner 80 last names, are ranked from the most to the least common. A first
+  name ranked on from 51 has the smallest published count times 50 over its rank, a last name 100000
+  over the square root of its rank. The rarer ones come in no order and share the count of the last
+  rank. A last name is the same for both sexes
+- Licence: the first names the infographic counts: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  as the Office's [terms of use](https://www.ksh.hu/copyright) say of its site's content, infographics
+  included; every other name: the project's own [LICENSE](LICENSE)
+- Attribution: the first names the infographic counts: "Source: HCSO / ksh.hu" with an active link to
+  ksh.hu, and the licence's name with a link to its text; the other names: none required
+- Rebuild: `data-import/names-hu.py`
+
 ## `is_IS/first-name.tsv`, `last-name.tsv`
 
 - Source, first names: [Statistics Iceland](https://statice.is)'s tables
