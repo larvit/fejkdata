@@ -4,9 +4,9 @@ package builtinfunc
 const ppsLetters = "WABCDEFGHIJKLMNOPQRSTUV"
 
 // ppsNumber draws an Irish PPS number of the format for an individual that Ireland has issued since
-// 2013: seven random digits, a check letter and an A. The check letter is the sum of the digits,
-// each times 8 less its place from 0, plus 9 times the value of the A, modulo 23, as the letter of
-// that value in ppsLetters.
+// 2013: seven random digits, a check letter and an A. The check letter is the one in ppsLetters at
+// the place that 8, 7, 6, 5, 4, 3 and 2 times the seven digits, plus 9 times the A's value of 1,
+// add up to modulo 23.
 func ppsNumber(r rng) string {
 	var digits [7]byte
 	sum := 9 // the A, whose value is 1
