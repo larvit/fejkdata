@@ -4,7 +4,7 @@
 
 ## Luxembourg names
 
-`first-name` holds the names that the national register's list [Prénoms les plus donnés au Luxembourg](https://data.public.lu/fr/datasets/prenoms-les-plus-donnes-au-luxembourg/) gives as the most given in 2020, 49 men's and 54 women's entries, under CC0. They are the names of that year's births. The list publishes no count, only the order. Every other first name is a language model's recall of a name common in Luxembourg. A name that men and women both bear, such as `Lou`, has a row under each sex.
+`first-name` holds the names that the national register's list [Prénoms les plus donnés au Luxembourg](https://data.public.lu/fr/datasets/prenoms-les-plus-donnes-au-luxembourg/) gives as the most given in 2020, 49 men's and 54 women's entries, under CC0. They are the names given in 2020, so they lean young. The list publishes no count, only the order. Every other first name is a language model's recall of a name common in Luxembourg. A name that men and women both bear, such as `Lou`, has a row under each sex.
 
 `last-name` is a language model's recall of names common in Luxembourg: no open file of them was found. They are German, Luxembourgish, Portuguese, French and Italian, as the people living there are.
 
