@@ -18,8 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 646 | 0.10.0 |  |  | **Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 647 | 0.10.0 | 646 |  | **Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 652 | 0.10.0 |  |  | **Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 653 | 0.10.0 | 652 |  | **Add `el_GR`'s national personal id, the AMKA, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 653 | 0.10.0 |  |  | **Add `el_GR`'s national personal id, the AMKA, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 658 | 0.10.0 |  |  | **Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 659 | 0.10.0 | 658 |  | **Add `hu_HU`'s national personal id, the personal identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 664 | 0.10.0 |  |  | **Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -75,7 +74,7 @@
 | 636 | 0.10.0 |  |  | **Add `hr_HR.phone`, drawn from Croatia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 642 | 0.10.0 |  |  | **Add `el_CY.phone`, drawn from Cyprus's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 648 | 0.10.0 | 646 |  | **Add `cs_CZ.phone`, drawn from Czechia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 654 | 0.10.0 | 652 |  | **Add `el_GR.phone`, drawn from Greece's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 654 | 0.10.0 |  |  | **Add `el_GR.phone`, drawn from Greece's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 660 | 0.10.0 | 658 |  | **Add `hu_HU.phone`, drawn from Hungary's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 666 | 0.10.0 | 664 |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 672 | 0.10.0 | 670 |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
@@ -98,7 +97,7 @@
 | 637 | 0.10.0 |  |  | **Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 643 | 0.10.0 |  |  | **Add `el_CY.company`, `el_CY.email` and `el_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 649 | 0.10.0 | 646 |  | **Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 655 | 0.10.0 | 652 |  | **Add `el_GR.company`, `el_GR.email` and `el_GR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 655 | 0.10.0 |  |  | **Add `el_GR.company`, `el_GR.email` and `el_GR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 661 | 0.10.0 | 658 |  | **Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 667 | 0.10.0 | 664 |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 673 | 0.10.0 | 670 |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
@@ -161,7 +160,7 @@
 | 632 | 0.10.0 |  |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 638 | 0.10.0 |  |  | **Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 650 | 0.10.0 | 646 |  | **Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 656 | 0.10.0 | 652 |  | **Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 656 | 0.10.0 |  |  | **Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 662 | 0.10.0 | 658 |  | **Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 698 | 0.10.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 704 | 0.10.0 | 700 |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -419,24 +418,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/rodnecislo.go`
 - `docs/locales/cs_CZ.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 652. Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.
-
-Touches:
-
-- `data/el_GR/.fejkdata.json`
-- `data/el_GR/fs.go`
-- `data/el_GR/first-name.json`
-- `data/el_GR/last-name.json`
-- `data/el_GR/person.json`
-- `data/el_GR/sex.json`
-- `data/el_GR/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-gr.py`
-- `docs/locales/el_GR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
