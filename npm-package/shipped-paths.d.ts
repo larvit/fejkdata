@@ -296,6 +296,7 @@ export type ShippedPath =
 	| "el_CY.first-name.count"
 	| "el_CY.first-name.name"
 	| "el_CY.first-name.sex"
+	| "el_CY.identity-card-number"
 	| "el_CY.last-name"
 	| "el_CY.last-name.count"
 	| "el_CY.last-name.name"
