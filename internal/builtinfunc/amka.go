@@ -8,7 +8,7 @@ import (
 
 // amkaPrep draws a Greek AMKA: the birth date as DDMMYY, three digits it picks, a tenth digit that
 // is odd for a man and even for a woman, as python-stdnum's gr.amka reads it, and a Luhn check
-// digit. The number holds no century, so a day in the 1800s prints the digits of the 1900s.
+// digit. The number holds only the two digits of the year, so a day in the 1800s prints the digits of the same day in the 1900s.
 func amkaPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		sex := provenDigit("amka", operands[0])
