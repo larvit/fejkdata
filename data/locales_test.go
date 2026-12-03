@@ -246,9 +246,9 @@ var shippedLocales = []shippedLocale{
 		person: &person{map[string]string{"f": "kona", "m": "karl"}, []string{"dr.", "prófessor"}},
 	},
 	{
-		name:   "it_IT",
-		names:  &names{map[string]string{"Maria": "f", "Giulia": "f", "Giuseppe": "m", "Marco": "m"}, nil},
-		person: &person{map[string]string{"f": "donna", "m": "uomo"}, []string{"Dott.", "Dott.ssa", "Prof.", "Prof.ssa", "Avv.", "Arch.", "Ing."}},
+		name:  "it_IT",
+		names: &names{map[string]string{"Maria": "f", "Giulia": "f", "Giuseppe": "m", "Marco": "m"}, nil},
+		// italian_test.go covers its person, sex and title: a title there belongs to both sexes, which TestLocaleSexAndTitleAreSelectable cannot select.
 	},
 	{
 		name:   "kl_GL",
