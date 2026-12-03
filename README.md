@@ -1075,7 +1075,7 @@ linked table's, and a field of it the kind and source that field has in its own 
   may still belong to someone.
 - `invented`: made up, and passing no check, such as a town that doesn't exist.
 - `invalid`: wrong on purpose, such as a name that is empty. A path holds it only where `invalid` is a whole
-  word of its name, cut at dots and hyphens, as in `misc.edge-name-invalid`. A path that doesn't say it never holds it.
+  word of its name, cut at dots and hyphens, as in `misc.edge-name-invalid`.
 
 Where a value mixes kinds, its source says which part is which. An example is a render with `--seed 1` and
 `--today 2026-01-15`, cut at 48 characters; `⏎` is a line break and `(empty)` is an empty string.
