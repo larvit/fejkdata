@@ -2114,6 +2114,29 @@ misc.useragent.ua	string
 misc.uuid	format "{hex(8)}-{hex(4)}-4{hex(3)}-{variant}{hex(3)}-{hex(12)}"	columns variant
 misc.uuid.variant	string
 misc.version	format "{pre}{n}.{n}.{n}{suffix}"
+mt_MT.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+mt_MT.first-name.count	string
+mt_MT.first-name.name	string
+mt_MT.first-name.sex	string
+mt_MT.last-name	format "{name}"	key name	weight count	columns name count
+mt_MT.last-name.count	string
+mt_MT.last-name.name	string
+mt_MT.person	format "{prefix}{first} {last}"	reads mt_MT.first-name mt_MT.last-name mt_MT.title	columns first last prefix sex
+mt_MT.person.first	string
+mt_MT.person.last	string
+mt_MT.person.prefix	string null
+mt_MT.person.sex	string
+mt_MT.sex	format "{name}"	key code	name name	weight count	columns code name count
+mt_MT.sex.code	string
+mt_MT.sex.count	string
+mt_MT.sex.first-name
+mt_MT.sex.first-name.count
+mt_MT.sex.first-name.name
+mt_MT.sex.first-name.sex
+mt_MT.sex.name	string
+mt_MT.title	format "{name}"	key name	weight share	columns name share
+mt_MT.title.name	string
+mt_MT.title.share	string
 nb_NO.address	format "{/geo.NO.address as a}{a}"	reads geo.NO.address	columns street street-number postal-code locality municipality region
 nb_NO.address.locality	string
 nb_NO.address.municipality	string
