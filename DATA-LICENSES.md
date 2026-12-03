@@ -203,8 +203,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   an estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the
   count of the last rank. A last name has a row under each sex: a name that ends in `-όπουλος`,
   `-ιδης`, `-αδης` (with or without an accent) or `-άκης` has a feminine form, written by
-  `data-import/greek_last_names.py`, and any other name that doesn't end in `ς`, or ends in `ους`, such as
-  `Γεωργίου`, is the same for both sexes
+  `data-import/greek_last_names.py`, and any other name that doesn't end in `ς`, or ends in `ους`,
+  such as `Γεωργίου`, is the same for both sexes
 - Licence: the project's own [LICENSE](LICENSE)
 - Attribution: none required
 - Rebuild: `data-import/names-cy.py`
@@ -217,8 +217,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   an estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the
   count of the last rank. A last name has a row under each sex: a name that ends in `-όπουλος`,
   `-ιδης`, `-αδης`, `-ος`, `-ης` or `-ας` (with or without an accent) has a feminine form, written by
-  `data-import/greek_last_names.py`, and any other name that doesn't end in `ς`, or ends in `ους`, such as
-  `Γεωργίου`, is the same for both sexes
+  `data-import/greek_last_names.py`, and any other name that doesn't end in `ς`, or ends in `ους`,
+  such as `Γεωργίου`, is the same for both sexes
 - Licence: the project's own [LICENSE](LICENSE)
 - Attribution: none required
 - Rebuild: `data-import/names-gr.py`
@@ -1352,15 +1352,16 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
-  `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`, `el_GR/sex.tsv`
+  `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
+  `el_GR/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
   Denmark](https://www.dst.dk/en/)'s table [FOLK1A](https://www.statbank.dk/FOLK1A) on 1 January
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
-  Austria, Belgium, Bulgaria, Croatia, Cyprus, Estonia, Greece, Lithuania, Latvia, France and Iceland on 1 January
-  2025, a figure
+  Austria, Belgium, Bulgaria, Croatia, Cyprus, Estonia, Greece, Lithuania, Latvia, France and
+  Iceland on 1 January 2025, a figure
   Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
@@ -1374,7 +1375,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France, and
-  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for Cyprus and Greece;
+  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland,
+  3 December 2026 for Cyprus and Greece;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required
 - Rebuild: `data-import/sex-population.py`
