@@ -3051,8 +3051,6 @@ Touches:
 
 ### 805. Correct the README comparison table's count of countries with national ids and with a test series.
 
-**Correct the README comparison table's count of countries with national ids and with a test series.**
-
 The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and the Applied-by list of the test-series principle in AGENTS.md names more than four. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
 
 Touches:
