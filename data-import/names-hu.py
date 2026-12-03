@@ -11,7 +11,7 @@
   list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A commoner first
   name, ranked on from 51, has the smallest published count times 50 over its rank, and the rarer ones share the count
   of the last rank. A commoner last name has the count 100000 over the square root of its rank, and the rarer ones share
-  the count of the last rank. These counts are estimates, not published figures.
+  the count of the last rank. These counts are estimates.
 - A last name is the same under both sexes, so its table has no sex column.
 """
 import argparse
@@ -112,7 +112,7 @@ Szilvási Tőke Tompa Zalai Zelei Kertész Sipos Csányi Péter
 
 
 def published(text: str, what: str) -> list[tuple[str, int]]:
-	"""The rows (name, count) of a list of `name count` pairs, in the order of their ranks; a ligature of the PDF is its letters, and a count above the one before it or a name listed twice exits."""
+	"""The rows (name, count) of a list of `name count` pairs, in the order of their ranks; a ligature of the PDF is its letters, and the script exits on a count above the one before it, a name listed twice or a name with no count."""
 	words = unicodedata.normalize("NFKC", text).split()
 	if len(words) % 2:
 		sys.exit(f"{what}: the published names are not pairs of a name and a count")
