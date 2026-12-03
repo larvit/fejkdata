@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 807`
+`Next ID = 808`
 
 ## Renamed
 
@@ -16,6 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
 | 647 | 0.10.0 |  |  | **Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 659 | 0.10.0 |  |  | **Add `hu_HU`'s national personal id, the personal identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 665 | 0.10.0 |  |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -380,6 +381,23 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
+
+### 807. Lower the reading cost of the files a chunk reads most before its first commit.
+
+`reading-cost` reports the last 5 chunks' median at 141069 new input tokens before their first commit, the 5 before them at 95939. The files read most over the last 5 chunks, by opens and searches:
+
+- `data-import/sex-population.py` 15
+- `shipped_test.go` 14
+- `data-import/names-cy.py` 13
+- `data/locales_test.go` 9
+- `data_test.go` 7
+- `docs/decisions.md` 7
+- `data-import/names-is.py` 5
+- `data-import/names-lt.py` 5
+- `internal/fejktest/ids.go` 5
+- `DATA-LICENSES.md` 4
+
+Touches: none predicted; the change depends on what the cheapest cut of each file is.
 
 ### 647. Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.
 
