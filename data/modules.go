@@ -27,6 +27,7 @@ import (
 	geose "github.com/larvit/fejkdata/data/geo/SE"
 	geous "github.com/larvit/fejkdata/data/geo/US"
 	hrhr "github.com/larvit/fejkdata/data/hr_HR"
+	huhu "github.com/larvit/fejkdata/data/hu_HU"
 	isis "github.com/larvit/fejkdata/data/is_IS"
 	klgl "github.com/larvit/fejkdata/data/kl_GL"
 	ltlt "github.com/larvit/fejkdata/data/lt_LT"
@@ -71,6 +72,7 @@ var shipped = []struct {
 	{"geo.SE", geose.FS, geose.Modules},
 	{"geo.US", geous.FS, geous.Modules},
 	{"hr_HR", hrhr.FS, hrhr.Modules},
+	{"hu_HU", huhu.FS, huhu.Modules},
 	{"is_IS", isis.FS, isis.Modules},
 	{"kl_GL", klgl.FS, klgl.Modules},
 	{"lt_LT", ltlt.FS, ltlt.Modules},

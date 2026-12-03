@@ -1,0 +1,10 @@
+{
+	"index": {
+		"hu_HU.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"hu_HU.last-name": {"paths":["","count","name"]},
+		"hu_HU.person": {"paths":["","first","last","prefix","sex"]},
+		"hu_HU.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name"]},
+		"hu_HU.title": {"paths":["","name","share"]}
+	},
+	"namespace": "hu_HU"
+}
