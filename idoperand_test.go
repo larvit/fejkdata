@@ -50,6 +50,20 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 	}
 }
 
+func TestRodneCisloRefusesADayOutside1880To2053(t *testing.T) {
+	for _, d := range []string{
+		`"18000101"`, `"18791231"`, `"20540101"`, `"20991231"`, `["19680528","18791231"]`,
+		`"{date(1800-01-01,2099-12-31,'20060102')}"`, `"{date(1879-12-31,1900-01-01,'20060102')}"`, `"{date(2000-01-01,2054-01-01,'20060102')}"`,
+	} {
+		tmpl := `{"format":"{rodnecislo(x,d)}","d":` + d + `,"x":"1"}`
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not proven a date written 20060102") {
+				t.Errorf("compile(%s) = %v, want an error mentioning the date proof", tmpl, err)
+			}
+		})
+	}
+}
+
 func TestAnIdCallLoadsAnOperandProvenUsable(t *testing.T) {
 	for _, tmpl := range []string{
 		`{"format":"{pre}{fnr(x)}","pre":"0181804","x":"{int(0,9)}"}`,
@@ -57,7 +71,8 @@ func TestAnIdCallLoadsAnOperandProvenUsable(t *testing.T) {
 		`{"format":"{pre}{hetu(x,'issued')}","pre":"131052","x":{"format":"{d}","d":"4"}}`,
 		`{"format":"{isikukood(x,d)}","x":"{int(1,2)}","d":["18000101","20991231"]}`,
 		`{"format":"{egn(x,d)}","x":"{int(1,2)}","d":["18000101","20991231"]}`,
-		`{"format":"{rodnecislo(x,d)}","x":"{int(1,2)}","d":["18000101","20991231"]}`,
+		`{"format":"{rodnecislo(x,d)}","x":"{int(1,2)}","d":["18800101","20531231"]}`,
+		`{"format":"{rodnecislo(x,d)}","x":"1","d":"{date(1880-01-01,2053-12-31,'20060102')}"}`,
 		`{"format":"{personalidentificationnumber(x,d)}","x":"{int(1,2)}","d":["18000101","20991231"]}`,
 		`{"format":"{asmenskodas(x,d)}","x":"2","d":["{born(0,99,'20060102')}","{date(1990-01-01,1999-12-31,'20060102')}"]}`,
 		`{"format":"{b as d}{personaskods(d)}","b":"{born(18,64,'20060102')}"}`,
