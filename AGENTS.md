@@ -7,6 +7,7 @@
 - `CHANGELOG.md`'s `Unreleased` holds `###` subsections, so a chunk writes its bullet in the branch, under the right one, before its first review round, and finishes its item with `--no-changelog`.
 - One-line commit messages: no ticket prefix, no repo name, no authorship trailers.
 - Use `gh` for pull requests. Merges are fast-forward only: rebase the branch onto main, push it with `git push --force-with-lease origin <branch>`, then `gh pr merge --rebase`.
+- After each rebase onto main, run `generate` and commit the files it changes (`data-listing/paths.json`, `docs/shipped-paths.md`, `npm-package/shipped-paths.d.ts`), re-pin `testdata/shipped_shape.txt` if the shape changed, and recount every count and list in the README that the chunk touched. Chunks run in parallel, and their plan items name the generated files and the README's counts as no overlap, so a merge can be clean and still leave them wrong.
 - Until the repository has 10 GitHub stars, CodeRabbit reviews a pull request only when
   asked: once a PR is marked ready, comment `@coderabbitai review`. Its verdict lands in the
   `CodeRabbit` check and its walkthrough comment, and any finding as a review comment.
