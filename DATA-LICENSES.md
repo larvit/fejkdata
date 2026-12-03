@@ -203,8 +203,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   an estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the
   count of the last rank. A last name has a row under each sex: a name that ends in `-όπουλος`,
   `-ιδης`, `-αδης` (with or without an accent) or `-άκης` has a feminine form, written by
-  `data-import/names-cy.py`, and any other name that doesn't end in `ς`, such as `Γεωργίου`, is the
-  same for both
+  `data-import/names-cy.py`, and any other name that doesn't end in `ς`, or ends in `ους`, such as
+  `Γεωργίου`, is the same for both
 - Licence: the project's own [LICENSE](LICENSE)
 - Attribution: none required
 - Rebuild: `data-import/names-cy.py`
