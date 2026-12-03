@@ -669,6 +669,15 @@ misc.tld	real	IANA's Root Zone Database
 misc.useragent	real	microlinkhq's top-user-agents lists
 misc.uuid	valid	hand-written
 misc.version	invented	hand-written
+mt_MT.first-name	real	a language model's recall of names common in Malta, not checked against a register
+mt_MT.last-name	real	a language model's recall of names common in Malta, not checked against a register
+mt_MT.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+mt_MT.person.first	real	a language model's recall of names common in Malta, not checked against a register
+mt_MT.person.last	real	a language model's recall of names common in Malta, not checked against a register
+mt_MT.person.prefix	real	hand-written
+mt_MT.person.sex	real	Eurostat's table demo_pjan
+mt_MT.sex	real	Eurostat's table demo_pjan
+mt_MT.title	real	hand-written
 nb_NO.address	real, invented	real poststed, postnummer and street from Kartverket; the house number is invented
 nb_NO.address.locality	real	Kartverket's address register
 nb_NO.address.municipality	real	Statistics Norway's fylke and kommune classifications
