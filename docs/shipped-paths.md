@@ -366,25 +366,25 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
-| `el_GR.first-name` | real | `Χλόη` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.first-name.count` | real | `11180` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.first-name.name` | real | `Χλόη` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.first-name` | real | `Χαρίκλεια` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.first-name.count` | real | `20851` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.first-name.name` | real | `Χαρίκλεια` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.first-name.sex` | real | `f` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name` | real | `Χατζηγεωργίου` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name.count` | real | `13608` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name.name` | real | `Χατζηγεωργίου` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.person` | real, invented | `Δημήτριος Χριστόπουλος` | real first and last names from the locale's name tables; the pairing is invented |
-| `el_GR.person.first` | real | `Παναγιώτης` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person` | real, invented | `Διαμάντω Χριστοπούλου` | real first and last names from the locale's name tables; the pairing is invented |
+| `el_GR.person.first` | real | `Πέτρος` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person.last` | real | `Μανιάτης` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person.prefix` | real | `Δρ. ` | hand-written |
 | `el_GR.person.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
 | `el_GR.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
 | `el_GR.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `el_GR.sex.count` | real | `5094094` | Eurostat's table demo_pjan |
-| `el_GR.sex.first-name` | real | `Παντελής` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.sex.first-name.count` | real | `14907` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.sex.first-name.name` | real | `Παντελής` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.first-name` | real | `Ονήσιμος` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.first-name.count` | real | `11180` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.first-name.name` | real | `Ονήσιμος` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.sex.first-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.sex.last-name` | real | `Παπανικολάου` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.sex.last-name.count` | real | `17150` | a language model's recall of names common in Greece, not checked against a register |
