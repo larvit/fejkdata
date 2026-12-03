@@ -415,24 +415,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 658. Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.
-
-Touches:
-
-- `data/hu_HU/.fejkdata.json`
-- `data/hu_HU/fs.go`
-- `data/hu_HU/first-name.json`
-- `data/hu_HU/last-name.json`
-- `data/hu_HU/person.json`
-- `data/hu_HU/sex.json`
-- `data/hu_HU/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-hu.py`
-- `docs/locales/hu_HU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
 ### 659. Add `hu_HU`'s national personal id, the personal identification number, with its check digits.
 
 Format: G YYMMDD XXX C, C a check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
