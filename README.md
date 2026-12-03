@@ -926,7 +926,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 
 ### Shipped data
 
-- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `cs_CZ`'s names and persons, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `el_GR`'s names, persons and AMKAs, `en_IE`'s names and persons, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `hu_HU`'s names and persons, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `mt_MT`'s names and persons, `nb_NO`'s names, persons,
+- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `cs_CZ`'s names, persons and rodná čísla, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `el_GR`'s names, persons and AMKAs, `en_IE`'s names, persons and PPS numbers, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `hu_HU`'s names, persons and personal identification numbers, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `mt_MT`'s names and persons, `nb_NO`'s names, persons,
   fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `fr_LU`'s names and persons, `is_IS`'s names, persons and kennitölur, `it_IT`'s names and persons, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
@@ -1089,13 +1089,13 @@ places of one country, from region down to street, and `misc` holds what every l
 The main paths of each module:
 
 - `bg_BG`: `bg_BG.person`, `bg_BG.egn`.
-- `cs_CZ`: `cs_CZ.person`.
+- `cs_CZ`: `cs_CZ.person`, `cs_CZ.rodne-cislo`.
 - `da_DK`: `da_DK.person`, `da_DK.address`, `da_DK.cpr`, `da_DK.company`, `da_DK.phone`.
 - `de_AT`: `de_AT.person`, `de_AT.social-insurance-number`.
 - `de_DE`: `de_DE.person`, `de_DE.address`, `de_DE.steuer-id`, `de_DE.company`, `de_DE.phone`.
 - `el_CY`: `el_CY.person`, `el_CY.identity-card-number`.
 - `el_GR`: `el_GR.person`, `el_GR.amka`.
-- `en_IE`: `en_IE.person`.
+- `en_IE`: `en_IE.person`, `en_IE.pps-number`.
 - `en_US`: `en_US.person`, `en_US.address`, `en_US.ssn`, `en_US.company`, `en_US.phone`.
 - `et_EE`: `et_EE.person`, `et_EE.address`, `et_EE.isikukood`, `et_EE.company`, `et_EE.phone`.
 - `fi_FI`: `fi_FI.person`, `fi_FI.address`, `fi_FI.henkilotunnus`, `fi_FI.company`, `fi_FI.phone`.
@@ -1112,7 +1112,7 @@ The main paths of each module:
 - `geo.SE`: `geo.SE.region`, `geo.SE.locality`, `geo.SE.postal-code`, `geo.SE.street`.
 - `geo.US`: `geo.US.region`, `geo.US.locality`, `geo.US.postal-code`, `geo.US.street`.
 - `hr_HR`: `hr_HR.person`, `hr_HR.oib`.
-- `hu_HU`: `hu_HU.person`.
+- `hu_HU`: `hu_HU.person`, `hu_HU.personal-identification-number`.
 - `is_IS`: `is_IS.person`, `is_IS.kennitala`.
 - `it_IT`: `it_IT.person`.
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
@@ -1135,13 +1135,13 @@ neighbouring postort, or beside another street's postal code.
 | Folder | Page | Sections |
 |---|---|---|
 | `bg_BG` | [Bulgarian](docs/locales/bg_BG.md) | Bulgarian names; Bulgarian EGN |
-| `cs_CZ` | [Czech](docs/locales/cs_CZ.md) | Czech names |
+| `cs_CZ` | [Czech](docs/locales/cs_CZ.md) | Czech names; Czech rodné číslo |
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
 | `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
 | `el_CY` | [Cypriot Greek](docs/locales/el_CY.md) | Cypriot Greek names; Cypriot identity card number |
 | `el_GR` | [Greek](docs/locales/el_GR.md) | Greek names; Greek AMKA |
-| `en_IE` | [Irish English](docs/locales/en_IE.md) | Irish names |
+| `en_IE` | [Irish English](docs/locales/en_IE.md) | Irish names; Irish PPS number |
 | `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers, ITINs and EINs; ABA routing numbers; US last names; US phone numbers |
 | `et_EE` | [Estonian](docs/locales/et_EE.md) | Estonian companies; Estonian dates and emails; Estonian phone numbers; Estonian words |
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
@@ -1149,7 +1149,7 @@ neighbouring postort, or beside another street's postal code.
 | `fr_LU` | [Luxembourg French](docs/locales/fr_LU.md) | Luxembourg names |
 | `geo` | [Places](docs/locales/geo.md) | Across countries; Danish places; Estonian places; Finnish places; French places; German places; Latvian places; Lithuanian places; Norwegian places; Swedish places; US places |
 | `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names; Croatian OIB |
-| `hu_HU` | [Hungarian](docs/locales/hu_HU.md) | Hungarian names |
+| `hu_HU` | [Hungarian](docs/locales/hu_HU.md) | Hungarian names; Hungarian personal identification number |
 | `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names; Icelandic kennitölur |
 | `it_IT` | [Italian](docs/locales/it_IT.md) | Italian names |
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
@@ -1511,6 +1511,9 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{nir()}` | derivation | the key of a French NIR: two digits, 97 less the remainder, divided by 97, of the last 13 letters and digits emitted, where the sixth and seventh may be `2A` or `2B`, counted as 19 or 18; a template loads only where the text before the call always ends in such 13, all digits but for that `2A` or `2B`, written as fixed text, `{digits(n)}`, `{int(min,max)}` from 0 up between numbers of one length, or a `{born(min,max,'layout')}` or `{date(from,to,'layout')}` whose layout holds only `2006`, `06`, `01`, `02` and punctuation, in the template or in the fields that text reads |
 | `{asmenskodas(x,d)}` | derivation | a Lithuanian asmens kodas, 11 digits: the digit for the sex that `x` reads, `1` for a man or `2` for a woman, raised by 2 for each century after the 1800s; the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`; a serial number from 001 to 999 it picks; and the check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no code ([Lithuanian personal codes](docs/locales/lt_LT.md)) |
 | `{egn(x,d)}` | derivation | a Bulgarian EGN, 10 digits: the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`, its month raised by 20 for the 1800s and by 40 for the 2000s; two digits it picks; a ninth digit it picks, even if `x` is `1`, a man, and odd if `x` is `2`, a woman; and the check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, or a `date` or `born` call written `YYYYMMDD`; where `--today` puts the day of a `born` call or a `date` call counted from today outside 1800 to 2099, it prints no number ([Bulgarian EGN](docs/locales/bg_BG.md)) |
+| `{rodnecislo(x,d)}` | derivation | a Czech rodné číslo: the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`, its month raised by 50 if `x` is `2`, a woman; a slash; three digits it picks; and, for a day from 1954, a check digit, the first nine digits modulo 11. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day, a `date` call or a `born` call, each written `YYYYMMDD`; a day outside 1880 to 2053 prints no number ([Czech rodné číslo](docs/locales/cs_CZ.md)) |
+| `{personalidentificationnumber(x,d)}` | derivation | a Hungarian personal identification number, 11 digits: `1` for a man or `2` for a woman born in the 1900s, `3` or `4` for the 1800s or the 2000s, by `x`, which is `1` or `2`; the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`; three digits it picks; and the check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a day outside those years prints no number ([Hungarian personal identification number](docs/locales/hu_HU.md)) |
+| `{ppsnumber()}` | sample | an Irish PPS number: seven digits, a check letter and the letter `A` ([Irish PPS number](docs/locales/en_IE.md)) |
 | `{amka(x,d)}` | derivation | a Greek AMKA, 11 digits: the date that `d` reads, written `YYYYMMDD`, as `DDMMYY`; three digits it picks; a tenth digit it picks, odd if `x` is `1`, a man, and even if `x` is `2`, a woman; and the Luhn check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a day outside those years prints no number ([Greek AMKA](docs/locales/el_GR.md)) |
 | `{kennitala(d)}` | derivation | an Icelandic kennitala, 10 digits: the date that `d` reads, written `YYYYMMDD`, as `DDMMYY`; `14` or `15`, the digits Registers Iceland's synthetic series has there; the check digit; and `8` for the 1800s, `9` for the 1900s or `0` for the 2000s. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no code, and python-stdnum refuses a final `8` ([Icelandic kennitölur](docs/locales/is_IS.md)) |
 | `{isikukood(x,d)}` | derivation | an Estonian isikukood, 11 digits: the digit for the sex that `x` reads, `1` for a man or `2` for a woman, raised by 2 for each century after the 1800s; the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`; a serial number from 001 to 999 it picks; and the check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no code ([Estonian personal codes](docs/locales/et_EE.md)) |

@@ -1,6 +1,6 @@
 # `cs_CZ`
 
-`cs_CZ`, Czech, carries `first-name`, `last-name`, `person`, `sex` and `title`. `cs_CZ.sex` is `žena` and `muž`, and `cs_CZ.title` is `Ing.`, `Mgr.`, `Bc.`, `MUDr.`, `MVDr.`, `JUDr.`, `PhDr.` and `RNDr.`. `{/cs_CZ.person}` renders e.g. `Michaela Kratochvílová`.
+`cs_CZ`, Czech, carries `first-name`, `last-name`, `person`, `rodne-cislo`, `sex`, `sex-digit` and `title`. `cs_CZ.sex` is `žena` and `muž`, and `cs_CZ.title` is `Ing.`, `Mgr.`, `Bc.`, `MUDr.`, `MVDr.`, `JUDr.`, `PhDr.` and `RNDr.`. `{/cs_CZ.person}` renders e.g. `Michaela Kratochvílová`.
 
 ## Czech names
 
@@ -11,3 +11,20 @@ A last name has a feminine form, and `last-name` holds both under the matching s
 `cs_CZ.sex` carries Czechia's population on 1 January 2025 from Eurostat's table `demo_pjan`. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 `title` holds eight of the abbreviations that §45 and §46 of the [Act on Higher Education Institutions](https://www.zakonyprolidi.cz/cs/1998-111) (No. 111/1998 Coll.) say are written before the name of a bachelor, a master and a doctor: `Ing.`, `Mgr.`, `Bc.`, `MUDr.`, `MVDr.`, `JUDr.`, `PhDr.` and `RNDr.`, weighing 6, 6, 4, 2, 1, 1, 1 and 1. The Act gives more, and the weights are ours. `person` writes one before a name about once in twenty draws.
+
+## Czech rodné číslo
+
+`cs_CZ.rodne-cislo` is a Czech rodné číslo, the birth number that Czechia gives each person: ten digits after a slash for a birth from 1954, such as `710319/2745`, and nine for an earlier one. The first six digits are the date of birth as `YYMMDD`, with 50 added to a woman's month. Three digits of serial number follow. A number of 1954 or later ends in a check digit, the first nine digits modulo 11. A number before 1954 has none. The rules are those of python-stdnum's [`cz.rc`](https://arthurdejong.org/python-stdnum/doc/stdnum.cz.rc).
+
+A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `cs_CZ.rodne-cislo` draws valid numbers for people born in the last hundred years, weighted by age band. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Czechia on 1 January 2025 (table `demo_pjan`). fejkdata draws the serial number evenly, from 000 to 999, and leaves out each one that would make the remainder 10, so every number of 1954 or later is divisible by 11. `cs_CZ.rodne-cislo` prints no number where `--today` puts a drawn birth day outside 1880 to 2053, the years a two-digit year can tell apart. The weights' credit reads "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+`{rodnecislo(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. `cs_CZ.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `cs_CZ.rodne-cislo`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
+
+```json
+{ "format": "{first} {last}, {number}",
+  "first": "{/cs_CZ.sex as s}{s.first-name}",
+  "last": "{s.last-name}",
+  "number": "{/cs_CZ.rodne-cislo.birth as b}{rodnecislo(s.sex-digit.digit,b)}" }
+```
+
+Renders e.g. `Denisa Jirásková, 626014/4055`.

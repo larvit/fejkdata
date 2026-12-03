@@ -1,6 +1,6 @@
 # `en_IE`
 
-`en_IE`, Irish English, carries `first-name`, `last-name`, `person`, `sex` and `title`. `en_IE.sex` is `female` and `male`, and `en_IE.title` is `Dr`, `Miss`, `Mr`, `Mrs` and `Ms` under the sex that bears it, with `Dr` under both. `{/en_IE.person}` renders e.g. `Eibhlín Wilson`.
+`en_IE`, Irish English, carries `first-name`, `last-name`, `person`, `pps-number`, `sex` and `title`. `en_IE.sex` is `female` and `male`, and `en_IE.title` is `Dr`, `Miss`, `Mr`, `Mrs` and `Ms` under the sex that bears it, with `Dr` under both. `{/en_IE.person}` renders e.g. `Eibhlín Wilson`.
 
 ## Irish names
 
@@ -11,3 +11,9 @@
 `en_IE.sex` carries Ireland's population on 1 January 2025 from Eurostat's table `demo_pjan`. `en_IE.title` has no source: its shares are ours.
 
 A program showing the names credits "Source: Central Statistics Office, Ireland", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and says the data was changed: the counts are summed over the years. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026".
+
+## Irish PPS number
+
+`en_IE.pps-number` is an Irish Personal Public Service number, such as `9137250CA`: seven digits, a check letter and the letter `A`. The check letter comes from the seven digits and the `A`, as python-stdnum's [`ie.pps`](https://arthurdejong.org/python-stdnum/doc/stdnum.ie.pps) computes it: each digit times a weight from 8 down to 2, the `A` times 9, the sum modulo 23, and a letter of `WABCDEFGHIJKLMNOPQRSTUV`. A number issued before 2013 has no second letter, and the number never holds a date or a sex, so `en_IE.pps-number` has no age bands: it draws the seven digits evenly.
+
+A number drawn here may be a real person's. No issuer was found to publish a series for tests or one it never issues. `{ppsnumber()}` prints one with no operand.

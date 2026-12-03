@@ -47,7 +47,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>cs_CZ</code>, 28 paths</summary>
+<summary><code>cs_CZ</code>, 36 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -64,7 +64,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `cs_CZ.person.last` | real | `Nejedlý` | a language model's recall of names common in Czechia, not checked against a register |
 | `cs_CZ.person.prefix` | real | `Mgr. ` | the Act on Higher Education Institutions |
 | `cs_CZ.person.sex` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.rodne-cislo` | valid | `041213/1676` | the check digit, for a birth from 1954 on; no test series is published |
+| `cs_CZ.rodne-cislo.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `cs_CZ.sex` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.sex-digit` | valid | `2` | the check digit, for a birth from 1954 on; no test series is published |
+| `cs_CZ.sex-digit.digit` | valid | `2` | the check digit, for a birth from 1954 on; no test series is published |
+| `cs_CZ.sex-digit.sex` | valid | `f` | the check digit, for a birth from 1954 on; no test series is published |
 | `cs_CZ.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `cs_CZ.sex.count` | real | `5354579` | Eurostat's table demo_pjan |
 | `cs_CZ.sex.first-name` | real | `Robert` | a language model's recall of names common in Czechia, not checked against a register |
@@ -76,6 +81,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `cs_CZ.sex.last-name.name` | real | `Sýkora` | a language model's recall of names common in Czechia, not checked against a register |
 | `cs_CZ.sex.last-name.sex` | real | `m` | a language model's recall of names common in Czechia, not checked against a register |
 | `cs_CZ.sex.name` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.sex.sex-digit` | valid | `1` | the check digit, for a birth from 1954 on; no test series is published |
+| `cs_CZ.sex.sex-digit.digit` | valid | `1` | the check digit, for a birth from 1954 on; no test series is published |
+| `cs_CZ.sex.sex-digit.sex` | valid | `m` | the check digit, for a birth from 1954 on; no test series is published |
 | `cs_CZ.title` | real | `RNDr.` | the Act on Higher Education Institutions |
 | `cs_CZ.title.name` | real | `RNDr.` | the Act on Higher Education Institutions |
 | `cs_CZ.title.share` | real | `1` | the Act on Higher Education Institutions |
@@ -442,7 +450,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_IE</code>, 28 paths</summary>
+<summary><code>en_IE</code>, 29 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -458,6 +466,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_IE.person.last` | real | `O'Hanlon` | the Central Statistics Office's counts of babies' surnames, table VSA110 |
 | `en_IE.person.prefix` | real | `Mr ` | hand-written |
 | `en_IE.person.sex` | real | `male` | Eurostat's table demo_pjan |
+| `en_IE.pps-number` | valid | `0619166UA` | the check letter; no test series is published |
 | `en_IE.sex` | real | `male` | Eurostat's table demo_pjan |
 | `en_IE.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `en_IE.sex.count` | real | `2690538` | Eurostat's table demo_pjan |
@@ -1882,7 +1891,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>hu_HU</code>, 23 paths</summary>
+<summary><code>hu_HU</code>, 31 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1898,7 +1907,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hu_HU.person.last` | real | `Szarka` | a language model's recall of names common in Hungary, not checked against a register |
 | `hu_HU.person.prefix` | real | `dr. ` | hand-written |
 | `hu_HU.person.sex` | real | `férfi` | Eurostat's table demo_pjan |
+| `hu_HU.personal-identification-number` | valid | `30412131671` | the check digit; no test series is published |
+| `hu_HU.personal-identification-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `hu_HU.sex` | real | `férfi` | Eurostat's table demo_pjan |
+| `hu_HU.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `hu_HU.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `hu_HU.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
 | `hu_HU.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `hu_HU.sex.count` | real | `4605666` | Eurostat's table demo_pjan |
 | `hu_HU.sex.first-name` | real | `Róbert` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
@@ -1906,6 +1920,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hu_HU.sex.first-name.name` | real | `Róbert` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
 | `hu_HU.sex.first-name.sex` | real | `m` | the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register |
 | `hu_HU.sex.name` | real | `férfi` | Eurostat's table demo_pjan |
+| `hu_HU.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `hu_HU.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `hu_HU.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
 | `hu_HU.title` | real | `dr.` | hand-written |
 | `hu_HU.title.name` | real | `dr.` | hand-written |
 | `hu_HU.title.share` | real | `1` | hand-written |

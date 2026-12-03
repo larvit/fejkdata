@@ -3,7 +3,9 @@
 		"cs_CZ.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"cs_CZ.last-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"cs_CZ.person": {"paths":["","first","last","prefix","sex"]},
-		"cs_CZ.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name"]},
+		"cs_CZ.rodne-cislo": {"paths":["","birth"]},
+		"cs_CZ.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
+		"cs_CZ.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
 		"cs_CZ.title": {"paths":["","name","share"]}
 	},
 	"namespace": "cs_CZ"
