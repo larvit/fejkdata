@@ -149,6 +149,11 @@ var shippedLocales = []shippedLocale{
 		phone:      &phone{"+49", "0", germanFixedPhone, trunkAreaTables},
 	},
 	{
+		name:   "el_CY",
+		names:  &names{map[string]string{"Μαρία": "f", "Ελένη": "f", "Ανδρέας": "m", "Γεώργιος": "m"}, nil},
+		person: &person{map[string]string{"f": "γυναίκα", "m": "άνδρας"}, []string{"Δρ."}},
+	},
+	{
 		name:       "en_US",
 		names:      &names{map[string]string{"Delilah": "f", "Brielle": "f", "Jakob": "m", "Tobias": "m"}, []string{"Taylor"}},
 		words:      map[string]wordTable{"noun": {"", asciiWord}, "verb": {"present", asciiWord}, "adj": {"", asciiWord}, "adv": {"", asciiWord}},
