@@ -507,9 +507,9 @@ func personalIdentificationNumberYears(s string) []int {
 var ppsLetters = "WABCDEFGHIJKLMNOPQRSTUV"
 
 // ValidPPS is python-stdnum's check of an Irish PPS number, its ie.pps: seven digits, a check
-// letter and, optionally, a second letter among ABHWTX. The check letter is the one in `ppsLetters`
-// at the place that 8, 7, 6, 5, 4, 3 and 2 times the seven digits, plus 9 times the place of a
-// second letter A, B or H, add up to modulo 23.
+// letter and, optionally, a second letter among ABHWTX. The check letter is the one of `ppsLetters`
+// at the place given by the seven digits times 8, 7, 6, 5, 4, 3 and 2, plus 9 times the place of a
+// second letter A, B or H, taken modulo 23.
 func ValidPPS(s string) bool {
 	if !ppsShapeHolds(s) {
 		return false
