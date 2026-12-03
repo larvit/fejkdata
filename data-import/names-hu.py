@@ -15,6 +15,7 @@
 - A last name is the same under both sexes, so its table has no sex column.
 """
 import argparse
+import itertools
 import sys
 import unicodedata
 from pathlib import Path
@@ -119,7 +120,7 @@ def published(text: str, what: str) -> list[tuple[str, int]]:
 	names = [name for name, _ in rows]
 	if len(set(names)) != len(names):
 		sys.exit(f"{what}: a published name is listed twice")
-	if any(later > earlier for (_, earlier), (_, later) in zip(rows, rows[1:])):
+	if any(later > earlier for (_, earlier), (_, later) in itertools.pairwise(rows)):
 		sys.exit(f"{what}: a count is above the one before it, so the names are not in the order of their ranks")
 	return rows
 
