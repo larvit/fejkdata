@@ -2893,7 +2893,7 @@ Valid while every entry of `ascii`'s table maps a letter to letters and the deci
 
 ## `el_GR`'s first names are the register's forms, and its last names take `greek_last_names`'s feminine forms
 
-2026-12-03, by the chunk of item 652, which added `el_GR`. Goal 3.2. Applies the project principle on name tables.
+2026-12-03, by the chunk that added `el_GR`. Goal 3.2. Applies the project principle on name tables.
 
 The project found no open bulk file of name counts for Greece. The Hellenic Statistical Authority's 2021 census release ranks the 20 commonest first names of each birth year, as [a news report](https://www.aftodioikisi.gr/koinonia/elstat-ta-dimofilestera-ellinika-onomata-ta-teleytaia-80-chronia/) gives it. They are shares of that year's births, which is no table of counts, and the project found no table of last names. Both name tables are a language model's recall of names common in Greece, in Greek letters, ranked and weighed as `el_CY`'s are, with the 80th's weight 11180, and listed `real`. The weights are estimates, and the locale's page and `DATA-LICENSES.md` say so.
 
