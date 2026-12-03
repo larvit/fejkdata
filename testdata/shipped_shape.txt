@@ -292,6 +292,7 @@ el_CY.first-name	format "{name}"	name name	weight count	parent sex	columns name 
 el_CY.first-name.count	string
 el_CY.first-name.name	string
 el_CY.first-name.sex	string
+el_CY.identity-card-number	format "{digits(10)}"
 el_CY.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 el_CY.last-name.count	string
 el_CY.last-name.name	string
