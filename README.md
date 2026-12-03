@@ -949,7 +949,7 @@ The shipped data comes in modules, each a Go package in the folder under [`data/
 its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/cs_CZ`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/el_CY`, `data/el_GR`, `data/en_IE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/fr_LU`, `data/hr_HR`, `data/hu_HU`, `data/is_IS`, `data/it_IT`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/mt_MT`, `data/nb_NO`,
 `data/nl_BE`, `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
-`bgbg`, `cscz`, `dadk`, `deat`, `dede`, `elcy`, `elgr`, `enie`, `enus`, `etee`, `fifi`, `frfr`, `frlu`, `hrhr`, `huhu`, `isis`, `itit`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
+`bgbg`, `cscz`, `dadk`, `deat`, `dede`, `elcy`, `elgr`, `enie`, `enus`, `etee`, `fifi`, `frfr`, `frlu`, `hrhr`, `huhu`, `isis`, `itit`, `klgl`, `ltlt`, `lvlv`, `mtmt`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
 read from disk. The CLI carries every module, and a library loads those it passes to `WithDataFS`
 ([Library](#library)). A directory is a namespace: each JSON file is a category named
 after the file, each subdirectory a dot-path segment, so `mydata/sv_SE/person.json` is
