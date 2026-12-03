@@ -46,7 +46,7 @@
 	{"path":"cs_CZ.person","kind":["real","invented"],"example":"Ivan Žižka","source":"real first and last names from the locale's name tables; the pairing is invented"},
 	{"path":"cs_CZ.person.first","kind":["real"],"example":"Robert","source":"a language model's recall of names common in Czechia, not checked against a register"},
 	{"path":"cs_CZ.person.last","kind":["real"],"example":"Nejedlý","source":"a language model's recall of names common in Czechia, not checked against a register"},
-	{"path":"cs_CZ.person.prefix","kind":["real"],"example":"Mgr. ","source":"hand-written"},
+	{"path":"cs_CZ.person.prefix","kind":["real"],"example":"Mgr. ","source":"the Act on Higher Education Institutions"},
 	{"path":"cs_CZ.person.sex","kind":["real"],"example":"muž","source":"Eurostat's table demo_pjan"},
 	{"path":"cs_CZ.sex","kind":["real"],"example":"muž","source":"Eurostat's table demo_pjan"},
 	{"path":"cs_CZ.sex.code","kind":["real"],"example":"m","source":"Eurostat's table demo_pjan"},

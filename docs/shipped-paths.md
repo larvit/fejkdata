@@ -62,7 +62,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `cs_CZ.person` | real, invented | `Ivan Žižka` | real first and last names from the locale's name tables; the pairing is invented |
 | `cs_CZ.person.first` | real | `Robert` | a language model's recall of names common in Czechia, not checked against a register |
 | `cs_CZ.person.last` | real | `Nejedlý` | a language model's recall of names common in Czechia, not checked against a register |
-| `cs_CZ.person.prefix` | real | `Mgr. ` | hand-written |
+| `cs_CZ.person.prefix` | real | `Mgr. ` | the Act on Higher Education Institutions |
 | `cs_CZ.person.sex` | real | `muž` | Eurostat's table demo_pjan |
 | `cs_CZ.sex` | real | `muž` | Eurostat's table demo_pjan |
 | `cs_CZ.sex.code` | real | `m` | Eurostat's table demo_pjan |

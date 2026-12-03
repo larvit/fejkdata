@@ -7,8 +7,9 @@
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
 - A last name has a row under each sex. The recalled name is the man's. A name in `ý` takes `á` for a woman, one in
-  `í` is the same under both, one in `ek` takes `ková`, one in `a` takes `ová` in place of the `a`, and any other
-  consonant takes `ová`; `IRREGULAR` holds the names that differ. The import stops at a name ending in another way.
+  `í` is the same under both, one in `něk` takes `ňková`, one in `ek` takes `ková`, one in `a` takes `ová` in place of
+  the `a`, and any other consonant takes `ová`; `IRREGULAR` holds the names that differ. The import stops at a name in
+  `ec`, `el` or `ěk` (the forms vary), and at one in a vowel or `y` that `a` and `í` don't cover.
 """
 import argparse
 import sys
@@ -101,11 +102,13 @@ def feminine(name: str) -> str:
 		return name[:-1] + "á"
 	if name.endswith("í"):
 		return name
+	if name.endswith("něk"):
+		return name[:-3] + "ňková"
 	if name.endswith("ek"):
 		return name[:-2] + "ková"
 	if name.endswith("a"):
 		return name[:-1] + "ová"
-	if name.endswith(("ec", "el")) or name[-1] in "áéěóuúůy":
+	if name.endswith(("ec", "el", "ěk")) or name[-1] in "áeéěioóuúůy":
 		sys.exit(f"last names: no feminine form is known for {name}")
 	return name + "ová"
 
