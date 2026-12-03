@@ -6,7 +6,7 @@ ENDINGS = (("όπουλος", "οπούλου"), ("ιδης", "ιδου"), ("ί�
 
 
 def feminine(name: str) -> str:
-	"""The form a woman bears: the name itself where it doesn't end in `ς`, or ends in `ους`; exits on any other ending."""
+	"""The form a woman bears: the name itself where it doesn't end in `ς`, or ends in `ους`; exits on an ending in `ς` it has no rule for."""
 	if not name.endswith("ς") or name.endswith(BOTH):
 		return name
 	for man, woman in ENDINGS:
