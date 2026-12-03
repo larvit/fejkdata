@@ -373,6 +373,34 @@ el_GR.sex.name	string
 el_GR.title	format "{name}"	key name	weight share	columns name share
 el_GR.title.name	string
 el_GR.title.share	string
+en_IE.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+en_IE.first-name.count	string
+en_IE.first-name.name	string
+en_IE.first-name.sex	string
+en_IE.last-name	format "{name}"	key name	weight count	columns name count
+en_IE.last-name.count	string
+en_IE.last-name.name	string
+en_IE.person	format "{prefix}{first} {last}"	reads en_IE.first-name en_IE.last-name	columns first last prefix sex
+en_IE.person.first	string
+en_IE.person.last	string
+en_IE.person.prefix	string null
+en_IE.person.sex	string
+en_IE.sex	format "{name}"	key code	name name	weight count	columns code name count
+en_IE.sex.code	string
+en_IE.sex.count	string
+en_IE.sex.first-name
+en_IE.sex.first-name.count
+en_IE.sex.first-name.name
+en_IE.sex.first-name.sex
+en_IE.sex.name	string
+en_IE.sex.title
+en_IE.sex.title.name
+en_IE.sex.title.sex
+en_IE.sex.title.share
+en_IE.title	format "{name}"	name name	weight share	parent sex	columns name sex share
+en_IE.title.name	string
+en_IE.title.sex	string
+en_IE.title.share	string
 en_US.address	format "{/geo.US.address as a}{a}"	reads geo.US.address	columns street street-number locality municipality region postal-code
 en_US.address.locality	string
 en_US.address.municipality	string
