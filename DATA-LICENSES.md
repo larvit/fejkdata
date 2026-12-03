@@ -526,6 +526,22 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   under CC BY-SA 4.0
 - Rebuild: `data-import/word-fr.py`
 
+## `fr_LU/first-name.tsv`, `last-name.tsv`
+
+- Source, first names: the national register's (Registre national des personnes physiques) list
+  [Prénoms les plus donnés au Luxembourg](https://data.public.lu/fr/datasets/prenoms-les-plus-donnes-au-luxembourg/),
+  the 103 commonest first names, 49 men's and 54 women's, ranked by sex with no count. Every other
+  first name is a language model's recall of a name common in Luxembourg, as the register publishes no
+  more: the commoner ones are ranked on after the published ones, then the rarer ones, sharing the last
+  rank's weight. A name of rank `r` weighs an estimated 100000 over the square root of `r`
+- Source, last names: a language model's recall of names common in Luxembourg, as no open file of
+  them was found. The commoner names are ranked and weigh as the first names do, then the rarer ones,
+  sharing the last rank's weight
+- Licence: CC0 1.0 for the published list; the project's own [LICENSE](LICENSE) for the recalled
+  names and the estimated weights
+- Attribution: none required
+- Rebuild: `data-import/names-lu.py`
+
 ## `geo/DE/region.tsv`, `municipality.tsv`, `locality.tsv`, `postal-code.tsv`
 
 - Source: [GeoNames](https://www.geonames.org/)' [Postleitzahlen of
@@ -1425,12 +1441,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 21 more
+## `sv_SE/sex.tsv` and 22 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
-  `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`
+  `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
+  `fr_LU/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1438,7 +1455,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Lithuania, Latvia, France and Iceland on 1 January 2025, a figure
+  Lithuania, Luxembourg, Latvia, France and Iceland on 1 January 2025, a figure
   Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
@@ -1447,13 +1464,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the population on 1 January 2026; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
-  Italy, Lithuania, Latvia, France, Iceland and Finland;
+  Italy, Lithuania, Luxembourg, Latvia, France, Iceland and Finland;
   Statistics Greenland's "Data and content may be used with attribution."; public domain
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
   2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, and 3 December 2026 for
-  Cyprus, Czechia, Greece, Hungary, Ireland and Italy;
+  Cyprus, Czechia, Greece, Hungary, Ireland, Italy and Luxembourg;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required
 - Rebuild: `data-import/sex-population.py`

@@ -16,6 +16,7 @@ import (
 	etee "github.com/larvit/fejkdata/data/et_EE"
 	fifi "github.com/larvit/fejkdata/data/fi_FI"
 	frfr "github.com/larvit/fejkdata/data/fr_FR"
+	frlu "github.com/larvit/fejkdata/data/fr_LU"
 	geode "github.com/larvit/fejkdata/data/geo/DE"
 	geodk "github.com/larvit/fejkdata/data/geo/DK"
 	geoee "github.com/larvit/fejkdata/data/geo/EE"
@@ -62,6 +63,7 @@ var shipped = []struct {
 	{"et_EE", etee.FS, etee.Modules},
 	{"fi_FI", fifi.FS, fifi.Modules},
 	{"fr_FR", frfr.FS, frfr.Modules},
+	{"fr_LU", frlu.FS, frlu.Modules},
 	{"geo.DE", geode.FS, geode.Modules},
 	{"geo.DK", geodk.FS, geodk.Modules},
 	{"geo.EE", geoee.FS, geoee.Modules},
