@@ -375,10 +375,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_GR.last-name.name` | real | `Χατζηγεωργίου` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.last-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person` | real, invented | `Διονύσιος Χριστόπουλος` | real first and last names from the locale's name tables; the pairing is invented |
-| `el_GR.person.first` | real | `Ορέστης` | a language model's recall of names common in Greece, not checked against a register |
-| `el_GR.person.last` | real | `Μανιάτης` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person.first` | real | `Ολυμπία` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person.last` | real | `Μανιάτη` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person.prefix` | real | `Δρ. ` | hand-written |
-| `el_GR.person.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_GR.person.sex` | real | `γυναίκα` | Eurostat's table demo_pjan |
 | `el_GR.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
 | `el_GR.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `el_GR.sex.count` | real | `5094094` | Eurostat's table demo_pjan |
