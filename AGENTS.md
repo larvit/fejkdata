@@ -205,7 +205,7 @@ In [docs/decisions.md](docs/decisions.md):
 - `en_IE`'s names weigh the Central Statistics Office's counts of babies' names
 - `hu_HU`'s top 50 newborn names are the Statistical Office's, every other name a language model's recall, and a person writes the last name first
 - `it_IT`'s titles carry the first name's sex, and its last names are one word each
-- `fr_LU`'s first names are the national register's ranked list, and every other name a language model's recall
+- `fr_LU`'s first names take their weight from their rank in the national register's list of the names most given in 2020
 
 # Scoring run
 
