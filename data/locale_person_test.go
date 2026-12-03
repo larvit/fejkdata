@@ -123,11 +123,18 @@ func TestLocalePersonHasAShippedLastName(t *testing.T) {
 	})
 }
 
+// The locales that write a person's last name before the first, as Hungarian does.
+var lastNameFirst = map[string]bool{"hu_HU": true}
+
 func TestLocalePersonIsItsPrefixFirstNameAndLastName(t *testing.T) {
 	eachLocale(t, hasPerson, func(t *testing.T, l shippedLocale) {
 		eachPerson(t, l.name, func(p drawnPerson) {
-			if p.whole != p.prefix+p.first+" "+p.last {
-				t.Fatalf("%q: the person is not its prefix, first name and last name", p.raw)
+			want := p.prefix + p.first + " " + p.last
+			if lastNameFirst[l.name] {
+				want = p.prefix + p.last + " " + p.first
+			}
+			if p.whole != want {
+				t.Fatalf("%q: the person is not its prefix, first name and last name, in the order its locale writes them", p.raw)
 			}
 		})
 	})

@@ -443,6 +443,8 @@ func TestShippedSexIsWeightedByPopulation(t *testing.T) {
 		"en_IE.sex[m].count": "2690538",
 		"hr_HR.sex[f].count": "1982195",
 		"hr_HR.sex[m].count": "1892155",
+		"hu_HU.sex[f].count": "4933836",
+		"hu_HU.sex[m].count": "4605666",
 		"nl_BE.sex[f].count": "6012626",
 		"nl_BE.sex[m].count": "5870869",
 		"de_AT.sex[f].count": "4664333",
