@@ -4040,3 +4040,20 @@ Read most (opens and searches):
 - `data-import/names-hr.py` 2
 - `data-import/names_bg_test.py` 2
 - `data/bg_BG/sex.tsv` 2
+
+## Reading cost, chunk 820e14d5b865, finished 2026-12-03T15:47:02Z
+
+158904 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/names-cy.py` 4
+- `data-import/sex-population.py` 4
+- `data/locales_test.go` 4
+- `data-import/names-be.py` 3
+- `data-import/names_be_test.py` 2
+- `data/en_US/title.tsv` 2
+- `docs/decisions.md` 2
+- `shipped_test.go` 2
+- `.gitignore` 1
+- `README.md` 1
