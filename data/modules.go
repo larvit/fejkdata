@@ -9,6 +9,7 @@ import (
 	deat "github.com/larvit/fejkdata/data/de_AT"
 	dede "github.com/larvit/fejkdata/data/de_DE"
 	elcy "github.com/larvit/fejkdata/data/el_CY"
+	elgr "github.com/larvit/fejkdata/data/el_GR"
 	enus "github.com/larvit/fejkdata/data/en_US"
 	etee "github.com/larvit/fejkdata/data/et_EE"
 	fifi "github.com/larvit/fejkdata/data/fi_FI"
@@ -50,6 +51,7 @@ var shipped = []struct {
 	{"de_AT", deat.FS, deat.Modules},
 	{"de_DE", dede.FS, dede.Modules},
 	{"el_CY", elcy.FS, elcy.Modules},
+	{"el_GR", elgr.FS, elgr.Modules},
 	{"en_US", enus.FS, enus.Modules},
 	{"et_EE", etee.FS, etee.Modules},
 	{"fi_FI", fifi.FS, fifi.Modules},

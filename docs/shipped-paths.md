@@ -362,6 +362,42 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>el_GR</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `el_GR.first-name` | real | `Χλόη` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.first-name.count` | real | `11180` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.first-name.name` | real | `Χλόη` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.first-name.sex` | real | `f` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.last-name` | real | `Χατζηγεωργίου` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.last-name.count` | real | `13608` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.last-name.name` | real | `Χατζηγεωργίου` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.last-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person` | real, invented | `Δημήτριος Χριστόπουλος` | real first and last names from the locale's name tables; the pairing is invented |
+| `el_GR.person.first` | real | `Παναγιώτης` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person.last` | real | `Μανιάτης` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.person.prefix` | real | `Δρ. ` | hand-written |
+| `el_GR.person.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_GR.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_GR.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `el_GR.sex.count` | real | `5094094` | Eurostat's table demo_pjan |
+| `el_GR.sex.first-name` | real | `Παντελής` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.first-name.count` | real | `14907` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.first-name.name` | real | `Παντελής` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.first-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.last-name` | real | `Παπανικολάου` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.last-name.count` | real | `17150` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.last-name.name` | real | `Παπανικολάου` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.last-name.sex` | real | `m` | a language model's recall of names common in Greece, not checked against a register |
+| `el_GR.sex.name` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_GR.title` | real | `Δρ.` | hand-written |
+| `el_GR.title.name` | real | `Δρ.` | hand-written |
+| `el_GR.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>en_US</code>, 106 paths</summary>
 
 | Path | Kind | Example | Source |
