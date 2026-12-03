@@ -29,6 +29,7 @@ import (
 	hrhr "github.com/larvit/fejkdata/data/hr_HR"
 	huhu "github.com/larvit/fejkdata/data/hu_HU"
 	isis "github.com/larvit/fejkdata/data/is_IS"
+	itit "github.com/larvit/fejkdata/data/it_IT"
 	klgl "github.com/larvit/fejkdata/data/kl_GL"
 	ltlt "github.com/larvit/fejkdata/data/lt_LT"
 	lvlv "github.com/larvit/fejkdata/data/lv_LV"
@@ -74,6 +75,7 @@ var shipped = []struct {
 	{"hr_HR", hrhr.FS, hrhr.Modules},
 	{"hu_HU", huhu.FS, huhu.Modules},
 	{"is_IS", isis.FS, isis.Modules},
+	{"it_IT", itit.FS, itit.Modules},
 	{"kl_GL", klgl.FS, klgl.Modules},
 	{"lt_LT", ltlt.FS, ltlt.Modules},
 	{"lv_LV", lvlv.FS, lvlv.Modules},

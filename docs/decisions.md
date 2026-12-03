@@ -2954,3 +2954,17 @@ The CSO's tables VSA50 and VSA60 list the names of the boys and of the girls in 
 Rejected: a language model's recall, since an open table exists.
 
 Valid while the CSO keeps publishing these tables under CC BY 4.0.
+
+## `it_IT`'s titles carry the first name's sex, and its last names are one word each
+
+2026-12-03, by the chunk of item 670, which added `it_IT`. Goal 3.2. Applies the project principle on name tables.
+
+The project found no open table of Italian name counts. The Italian National Institute of Statistics (ISTAT) offers a name counter, which answers for one name at a time and states no licence for its data, and it has no table of surnames. Both name tables are a language model's recall of names common in Italy, in Italian letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
+
+A last name is the same under both sexes, so `last-name` is a table with no sex, as `hr_HR`'s is. A list holds one word to a name, so a name written in two words, such as `De Luca`, is left out; a name with an apostrophe, such as `D'Angelo`, is kept.
+
+`it_IT.sex` weighs the people of each sex in Italy by Eurostat's table `demo_pjan` on 1 January 2025. `title` is a table under `sex`, since Italian writes a doctor and a professor in the feminine as `Dott.ssa` and `Prof.ssa`, and `Avv.`, `Arch.` and `Ing.` for both. Its words and weights are ours, and `person` draws one for one in twenty.
+
+Rejected: one `Dott.` for both sexes, since `Dott. Maria Rossi` reads wrong to an Italian reader.
+
+Valid until an open table of Italian name counts under a licence the project takes exists.
