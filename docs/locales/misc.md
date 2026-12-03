@@ -114,8 +114,8 @@ giving that name no territory — spell it as the text `"UTC"`.
 
 ## Odd names
 
-People assume too much about names. Two tables hold names that break such an assumption, and each
-row's `breaks` column says which:
+People assume too much about names. Two tables of edge cases hold names that break such an assumption,
+and each row's `breaks` column says which:
 
 - `misc.edge-name`: made-up names a form should accept, such as `Ng`, `J` and `Zoë Müller-Łukasiewicz`.
   Its kind is `invented`. Each name is made up, not taken from a person, and a real person may
@@ -126,14 +126,13 @@ row's `breaks` column says which:
 [`docs/shipped-paths.md`](../shipped-paths.md) lists the kind of every path, and the README's
 [Every shipped path](../../README.md#every-shipped-path) says what `invalid` means.
 
-`{/misc.edge-name}` prints a name, and a name keeps its row, so the name and what it breaks agree.
-A template is read from stdin:
+`as n` keeps the drawn row, so the name and what it breaks agree:
 
 ```sh
 echo '{/misc.edge-name as n}{n} breaks "{n.breaks}"' | fejkdata
 ```
 
-No path reads these tables, so none draws an odd name. To mix them in at a weight of your own, give a choice the weights:
+No other path reads these tables, so no other path draws an odd name. To mix them in at a weight of your own, give a choice the weights:
 
 ```json
 [
