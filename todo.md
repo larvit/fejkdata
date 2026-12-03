@@ -403,7 +403,7 @@ Touches:
 - `internal/builtinfunc/identitycardnumber.go`
 - `docs/locales/el_CY.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 646. Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.
 
@@ -421,7 +421,7 @@ Touches:
 - `docs/locales/cs_CZ.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 647. Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.
 
@@ -435,7 +435,7 @@ Touches:
 - `internal/builtinfunc/rodnecislo.go`
 - `docs/locales/cs_CZ.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 652. Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.
 
@@ -453,7 +453,7 @@ Touches:
 - `docs/locales/el_GR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 653. Add `el_GR`'s national personal id, the AMKA, with its check digits.
 
@@ -467,7 +467,7 @@ Touches:
 - `internal/builtinfunc/amka.go`
 - `docs/locales/el_GR.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 658. Add `hu_HU` with its given names by sex, last names and titles, and `hu_HU.person`.
 
@@ -485,7 +485,7 @@ Touches:
 - `docs/locales/hu_HU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 659. Add `hu_HU`'s national personal id, the personal identification number, with its check digits.
 
@@ -499,7 +499,7 @@ Touches:
 - `internal/builtinfunc/personalidentificationnumber.go`
 - `docs/locales/hu_HU.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 664. Add `en_IE` with its given names by sex, last names and titles, and `en_IE.person`.
 
@@ -517,7 +517,7 @@ Touches:
 - `docs/locales/en_IE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 665. Add `en_IE`'s national personal id, the PPS number, with its check digits.
 
@@ -531,7 +531,7 @@ Touches:
 - `internal/builtinfunc/ppsnumber.go`
 - `docs/locales/en_IE.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 670. Add `it_IT` with its given names by sex, last names and titles, and `it_IT.person`.
 
@@ -549,7 +549,7 @@ Touches:
 - `docs/locales/it_IT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
 
@@ -563,7 +563,7 @@ Touches:
 - `internal/builtinfunc/codicefiscale.go`
 - `docs/locales/it_IT.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 676. Add `fr_LU` with its given names by sex, last names and titles, and `fr_LU.person`.
 
@@ -581,7 +581,7 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 677. Add `fr_LU`'s national personal id, the national identification number, with its check digits.
 
@@ -595,7 +595,7 @@ Touches:
 - `internal/builtinfunc/nationalidentificationnumber.go`
 - `docs/locales/fr_LU.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 682. Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.
 
@@ -613,7 +613,7 @@ Touches:
 - `docs/locales/mt_MT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 683. Add `mt_MT`'s national personal id, the identity card number.
 
@@ -627,7 +627,7 @@ Touches:
 - `internal/builtinfunc/identitycardnumber.go`
 - `docs/locales/mt_MT.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 688. Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.
 
@@ -645,7 +645,7 @@ Touches:
 - `docs/locales/nl_NL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 689. Add `nl_NL`'s national personal id, the BSN, with its check digits.
 
@@ -659,7 +659,7 @@ Touches:
 - `internal/builtinfunc/bsn.go`
 - `docs/locales/nl_NL.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
 
@@ -677,7 +677,7 @@ Touches:
 - `docs/locales/pl_PL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 695. Add `pl_PL`'s national personal id, the PESEL, with its check digits.
 
@@ -691,7 +691,7 @@ Touches:
 - `internal/builtinfunc/pesel.go`
 - `docs/locales/pl_PL.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 700. Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.
 
@@ -709,7 +709,7 @@ Touches:
 - `docs/locales/pt_PT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 701. Add `pt_PT.nif`, Portugal's tax number, with its check digit.
 
@@ -723,7 +723,7 @@ Touches:
 - `internal/builtinfunc/nif.go`
 - `docs/locales/pt_PT.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
 
@@ -741,7 +741,7 @@ Touches:
 - `docs/locales/ro_RO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 707. Add `ro_RO`'s national personal id, the CNP, with its check digits.
 
@@ -755,7 +755,7 @@ Touches:
 - `internal/builtinfunc/cnp.go`
 - `docs/locales/ro_RO.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 712. Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.
 
@@ -773,7 +773,7 @@ Touches:
 - `docs/locales/sk_SK.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 713. Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.
 
@@ -787,7 +787,7 @@ Touches:
 - `internal/builtinfunc/rodnecislo.go`
 - `docs/locales/sk_SK.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 718. Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.
 
@@ -805,7 +805,7 @@ Touches:
 - `docs/locales/sl_SI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 719. Add `sl_SI`'s national personal id, the EMŠO, with its check digits.
 
@@ -819,7 +819,7 @@ Touches:
 - `internal/builtinfunc/emso.go`
 - `docs/locales/sl_SI.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 724. Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.
 
@@ -837,7 +837,7 @@ Touches:
 - `docs/locales/es_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 725. Add `es_ES`'s national personal id, the DNI, with its check digits.
 
@@ -851,7 +851,7 @@ Touches:
 - `internal/builtinfunc/dni.go`
 - `docs/locales/es_ES.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 782. Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.
 
@@ -869,7 +869,7 @@ Touches:
 - `docs/locales/fo_FO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
 
@@ -883,7 +883,7 @@ Touches:
 - `internal/builtinfunc/ptal.go`
 - `docs/locales/fo_FO.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 778. Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.
 
@@ -901,7 +901,7 @@ Touches:
 - `docs/locales/sv_AX.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 780. Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.
 
@@ -914,7 +914,7 @@ Touches:
 - `docs/locales/sv_AX.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 - `data/sv_AX/henkilotunnus.json`
 
 ### 567. Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.
@@ -995,7 +995,7 @@ Touches:
 - `docs/locales/fr_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 733. Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.
 
@@ -1013,7 +1013,7 @@ Touches:
 - `docs/locales/de_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 736. Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.
 
@@ -1031,7 +1031,7 @@ Touches:
 - `docs/locales/lb_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 739. Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.
 
@@ -1049,7 +1049,7 @@ Touches:
 - `docs/locales/de_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 742. Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.
 
@@ -1067,7 +1067,7 @@ Touches:
 - `docs/locales/sv_FI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 745. Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.
 
@@ -1085,7 +1085,7 @@ Touches:
 - `docs/locales/ga_IE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 748. Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.
 
@@ -1103,7 +1103,7 @@ Touches:
 - `docs/locales/en_MT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 751. Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.
 
@@ -1121,7 +1121,7 @@ Touches:
 - `docs/locales/tr_CY.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 754. Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.
 
@@ -1139,7 +1139,7 @@ Touches:
 - `docs/locales/ca_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 757. Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.
 
@@ -1157,7 +1157,7 @@ Touches:
 - `docs/locales/eu_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 760. Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.
 
@@ -1175,7 +1175,7 @@ Touches:
 - `docs/locales/gl_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 763. Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.
 
@@ -1193,7 +1193,7 @@ Touches:
 - `docs/locales/fy_NL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 766. Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.
 
@@ -1211,7 +1211,7 @@ Touches:
 - `docs/locales/de_IT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 769. Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.
 
@@ -1229,7 +1229,7 @@ Touches:
 - `docs/locales/se_NO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 772. Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.
 
@@ -1247,7 +1247,7 @@ Touches:
 - `docs/locales/se_SE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 775. Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.
 
@@ -1265,7 +1265,7 @@ Touches:
 - `docs/locales/se_FI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
@@ -1280,7 +1280,7 @@ Touches:
 - `docs/locales/is_IS.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 618. Add `de_AT.phone`, drawn from Austria's numbering plan.
 
@@ -1293,7 +1293,7 @@ Touches:
 - `docs/locales/de_AT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 624. Add `nl_BE.phone`, drawn from Belgium's numbering plan.
 
@@ -1306,7 +1306,7 @@ Touches:
 - `docs/locales/nl_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 630. Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.
 
@@ -1319,7 +1319,7 @@ Touches:
 - `docs/locales/bg_BG.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 636. Add `hr_HR.phone`, drawn from Croatia's numbering plan.
 
@@ -1332,7 +1332,7 @@ Touches:
 - `docs/locales/hr_HR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 642. Add `el_CY.phone`, drawn from Cyprus's numbering plan.
 
@@ -1345,7 +1345,7 @@ Touches:
 - `docs/locales/el_CY.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 648. Add `cs_CZ.phone`, drawn from Czechia's numbering plan.
 
@@ -1358,7 +1358,7 @@ Touches:
 - `docs/locales/cs_CZ.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 654. Add `el_GR.phone`, drawn from Greece's numbering plan.
 
@@ -1371,7 +1371,7 @@ Touches:
 - `docs/locales/el_GR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 660. Add `hu_HU.phone`, drawn from Hungary's numbering plan.
 
@@ -1384,7 +1384,7 @@ Touches:
 - `docs/locales/hu_HU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 666. Add `en_IE.phone`, drawn from Ireland's numbering plan.
 
@@ -1397,7 +1397,7 @@ Touches:
 - `docs/locales/en_IE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 672. Add `it_IT.phone`, drawn from Italy's numbering plan.
 
@@ -1410,7 +1410,7 @@ Touches:
 - `docs/locales/it_IT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 678. Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.
 
@@ -1423,7 +1423,7 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 684. Add `mt_MT.phone`, drawn from Malta's numbering plan.
 
@@ -1436,7 +1436,7 @@ Touches:
 - `docs/locales/mt_MT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 690. Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.
 
@@ -1449,7 +1449,7 @@ Touches:
 - `docs/locales/nl_NL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 696. Add `pl_PL.phone`, drawn from Poland's numbering plan.
 
@@ -1462,7 +1462,7 @@ Touches:
 - `docs/locales/pl_PL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 702. Add `pt_PT.phone`, drawn from Portugal's numbering plan.
 
@@ -1475,7 +1475,7 @@ Touches:
 - `docs/locales/pt_PT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 708. Add `ro_RO.phone`, drawn from Romania's numbering plan.
 
@@ -1488,7 +1488,7 @@ Touches:
 - `docs/locales/ro_RO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 714. Add `sk_SK.phone`, drawn from Slovakia's numbering plan.
 
@@ -1501,7 +1501,7 @@ Touches:
 - `docs/locales/sk_SK.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 720. Add `sl_SI.phone`, drawn from Slovenia's numbering plan.
 
@@ -1514,7 +1514,7 @@ Touches:
 - `docs/locales/sl_SI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 726. Add `es_ES.phone`, drawn from Spain's numbering plan.
 
@@ -1527,7 +1527,7 @@ Touches:
 - `docs/locales/es_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 784. Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.
 
@@ -1540,7 +1540,7 @@ Touches:
 - `docs/locales/fo_FO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 790. Add `kl_GL.phone`, drawn from Greenland's numbering plan.
 
@@ -1553,7 +1553,7 @@ Touches:
 - `docs/locales/kl_GL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
 
@@ -1587,7 +1587,7 @@ Touches:
 - `docs/locales/is_IS.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 619. Add `de_AT.company`, `de_AT.email` and `de_AT.date`.
 
@@ -1602,7 +1602,7 @@ Touches:
 - `docs/locales/de_AT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 625. Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.
 
@@ -1617,7 +1617,7 @@ Touches:
 - `docs/locales/nl_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 631. Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.
 
@@ -1632,7 +1632,7 @@ Touches:
 - `docs/locales/bg_BG.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 637. Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.
 
@@ -1647,7 +1647,7 @@ Touches:
 - `docs/locales/hr_HR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 643. Add `el_CY.company`, `el_CY.email` and `el_CY.date`.
 
@@ -1662,7 +1662,7 @@ Touches:
 - `docs/locales/el_CY.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 649. Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.
 
@@ -1677,7 +1677,7 @@ Touches:
 - `docs/locales/cs_CZ.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 655. Add `el_GR.company`, `el_GR.email` and `el_GR.date`.
 
@@ -1692,7 +1692,7 @@ Touches:
 - `docs/locales/el_GR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 661. Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.
 
@@ -1707,7 +1707,7 @@ Touches:
 - `docs/locales/hu_HU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 667. Add `en_IE.company`, `en_IE.email` and `en_IE.date`.
 
@@ -1722,7 +1722,7 @@ Touches:
 - `docs/locales/en_IE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 673. Add `it_IT.company`, `it_IT.email` and `it_IT.date`.
 
@@ -1737,7 +1737,7 @@ Touches:
 - `docs/locales/it_IT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 679. Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.
 
@@ -1752,7 +1752,7 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 685. Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.
 
@@ -1767,7 +1767,7 @@ Touches:
 - `docs/locales/mt_MT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 691. Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.
 
@@ -1782,7 +1782,7 @@ Touches:
 - `docs/locales/nl_NL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 697. Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.
 
@@ -1797,7 +1797,7 @@ Touches:
 - `docs/locales/pl_PL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 703. Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.
 
@@ -1812,7 +1812,7 @@ Touches:
 - `docs/locales/pt_PT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 709. Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.
 
@@ -1827,7 +1827,7 @@ Touches:
 - `docs/locales/ro_RO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 715. Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.
 
@@ -1842,7 +1842,7 @@ Touches:
 - `docs/locales/sk_SK.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 721. Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.
 
@@ -1857,7 +1857,7 @@ Touches:
 - `docs/locales/sl_SI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 727. Add `es_ES.company`, `es_ES.email` and `es_ES.date`.
 
@@ -1872,7 +1872,7 @@ Touches:
 - `docs/locales/es_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 731. Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.
 
@@ -1887,7 +1887,7 @@ Touches:
 - `docs/locales/fr_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 626. Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.
 
@@ -1911,7 +1911,7 @@ Touches:
 - `docs/locales/nl_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 732. Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.
 
@@ -1935,7 +1935,7 @@ Touches:
 - `docs/locales/de_BE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 735. Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.
 
@@ -1959,7 +1959,7 @@ Touches:
 - `docs/locales/lb_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 680. Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.
 
@@ -1983,7 +1983,7 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 738. Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.
 
@@ -2007,7 +2007,7 @@ Touches:
 - `docs/locales/de_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 741. Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.
 
@@ -2031,7 +2031,7 @@ Touches:
 - `docs/locales/sv_FI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 744. Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.
 
@@ -2055,7 +2055,7 @@ Touches:
 - `docs/locales/ga_IE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 668. Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.
 
@@ -2079,7 +2079,7 @@ Touches:
 - `docs/locales/en_IE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 747. Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.
 
@@ -2103,7 +2103,7 @@ Touches:
 - `docs/locales/en_MT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 686. Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.
 
@@ -2127,7 +2127,7 @@ Touches:
 - `docs/locales/mt_MT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 750. Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.
 
@@ -2151,7 +2151,7 @@ Touches:
 - `docs/locales/tr_CY.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 644. Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.
 
@@ -2175,7 +2175,7 @@ Touches:
 - `docs/locales/el_CY.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 753. Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.
 
@@ -2199,7 +2199,7 @@ Touches:
 - `docs/locales/ca_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 728. Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.
 
@@ -2223,7 +2223,7 @@ Touches:
 - `docs/locales/es_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 756. Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.
 
@@ -2247,7 +2247,7 @@ Touches:
 - `docs/locales/eu_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 759. Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.
 
@@ -2271,7 +2271,7 @@ Touches:
 - `docs/locales/gl_ES.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 762. Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.
 
@@ -2295,7 +2295,7 @@ Touches:
 - `docs/locales/fy_NL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 692. Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.
 
@@ -2319,7 +2319,7 @@ Touches:
 - `docs/locales/nl_NL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 765. Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.
 
@@ -2343,7 +2343,7 @@ Touches:
 - `docs/locales/de_IT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 674. Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.
 
@@ -2367,7 +2367,7 @@ Touches:
 - `docs/locales/it_IT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 768. Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.
 
@@ -2391,7 +2391,7 @@ Touches:
 - `docs/locales/se_NO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 771. Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.
 
@@ -2415,7 +2415,7 @@ Touches:
 - `docs/locales/se_SE.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 774. Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.
 
@@ -2439,7 +2439,7 @@ Touches:
 - `docs/locales/se_FI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 777. Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.
 
@@ -2463,7 +2463,7 @@ Touches:
 - `docs/locales/sv_AX.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 785. Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.
 
@@ -2478,7 +2478,7 @@ Touches:
 - `docs/locales/fo_FO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 791. Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.
 
@@ -2493,7 +2493,7 @@ Touches:
 - `docs/locales/kl_GL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
 
@@ -2544,7 +2544,7 @@ Touches:
 - `docs/locales/is_IS.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 620. Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.
 
@@ -2568,7 +2568,7 @@ Touches:
 - `docs/locales/de_AT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 632. Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.
 
@@ -2592,7 +2592,7 @@ Touches:
 - `docs/locales/bg_BG.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 638. Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.
 
@@ -2616,7 +2616,7 @@ Touches:
 - `docs/locales/hr_HR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 650. Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.
 
@@ -2640,7 +2640,7 @@ Touches:
 - `docs/locales/cs_CZ.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 656. Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.
 
@@ -2664,7 +2664,7 @@ Touches:
 - `docs/locales/el_GR.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 662. Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.
 
@@ -2688,7 +2688,7 @@ Touches:
 - `docs/locales/hu_HU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 698. Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.
 
@@ -2712,7 +2712,7 @@ Touches:
 - `docs/locales/pl_PL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 704. Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.
 
@@ -2736,7 +2736,7 @@ Touches:
 - `docs/locales/pt_PT.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 710. Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.
 
@@ -2760,7 +2760,7 @@ Touches:
 - `docs/locales/ro_RO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 716. Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.
 
@@ -2784,7 +2784,7 @@ Touches:
 - `docs/locales/sk_SK.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 722. Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.
 
@@ -2808,7 +2808,7 @@ Touches:
 - `docs/locales/sl_SI.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 781. Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.
 
@@ -2832,7 +2832,7 @@ Touches:
 - `docs/locales/sv_AX.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 786. Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.
 
@@ -2856,7 +2856,7 @@ Touches:
 - `docs/locales/fo_FO.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 792. Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.
 
@@ -2880,7 +2880,7 @@ Touches:
 - `docs/locales/kl_GL.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`
+- `README.md`: `counts and lists` (small)
 
 ### 325. Give `geo/IS`'s places their streets.
 
