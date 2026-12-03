@@ -1,12 +1,12 @@
 # `misc`
 
 `misc` carries `bic` (ISO 9362), `car`, `coordinate`, `creditcard`
-(Luhn-valid), `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `emoji`, `httpmethod`,
+(Luhn-valid), `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name` and `edge-name-invalid` (odd names), `emoji`, `httpmethod`,
 `httpstatus`, `iban-test`, `ip` (IPv4, or IPv6 one time in nine), `ipv6` (in `2001:db8::/32`), `isin` (ISO 6166), `language` (ISO 639-1, with its 639-2/T code), `loglevel` (syslog
 severity), `mac`, `mimetype`, `objectid`, `port`, `protocol`, `territory` (ISO
 3166-1), `timezone` (IANA), `tld` (IANA root zone), `useragent`, `uuid` (v4) and `version` (such as `1.24.3` or `v2.0.1-rc.1`). Many
 carry sub-fields — `misc.currency.symbol`, `misc.territory.alpha2`,
-`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-test`, `currency`, `httpmethod`,
+`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `httpmethod`,
 `httpstatus`, `iban-test`, `language`, `loglevel`, `mimetype`, `port`, `protocol`, `territory`,
 `timezone`, `tld` and `useragent` are [tables](../../README.md#table), so
 `misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car` and
@@ -111,3 +111,32 @@ avoids. A zone tzdb named recently — `Europe/Kyiv`, `America/Ciudad_Juarez` �
 rejected outright by a consumer resolving it against older tzdata, so where the
 consumer validates the zone, pin one rather than draw it. There is no `UTC` row, tzdb
 giving that name no territory — spell it as the text `"UTC"`.
+
+## Odd names
+
+People assume too much about names. Two tables hold names that break such an assumption, and each
+row names the belief it breaks in its `breaks` column:
+
+- `misc.edge-name`: made-up names a form should accept, such as `Ng`, `J` and `Zoë Müller-Łukasiewicz`.
+  Its kind is `invented`, and no name is a real person's.
+- `misc.edge-name-invalid`: names a validator should refuse, such as an empty name, a name of spaces
+  and a name with markup. Its kind is `invalid`.
+
+`invalid` is the fourth kind in [Every shipped path](../../README.md#every-shipped-path). A path holds
+it only where a word of one of its segments is `invalid`, so no other path draws such a value, and
+`--list` shows which paths do.
+
+`{misc.edge-name}` prints a name, and a name keeps its row, so the name and the belief it breaks agree:
+
+```sh
+fejkdata '{/misc.edge-name as n}{n} breaks "{n.breaks}"'
+```
+
+No default path draws an odd name. To mix them in at a weight of your own, give a choice the weights:
+
+```json
+[
+  { "format": "{/en_US.person}", "weight": 9 },
+  { "format": "{/misc.edge-name}", "weight": 1 }
+]
+```

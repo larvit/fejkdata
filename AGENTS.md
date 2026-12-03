@@ -117,6 +117,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A table whose register publishes no frequency draws evenly
 - `misc.timezone` weighs a zone by the people living in it
 - `misc.creditcard-test` and `misc.iban-test` are tables of published test numbers
+- A path holds the `invalid` kind only where a word of one of its segments is `invalid`, and `misc.edge-name` holds the odd names, `misc.edge-name-invalid` the refused ones
 - `misc.car` is one flat table, not a make linked to its models
 - `misc.territory` names its sovereign in a column, and there is no `misc.country` table
 - `misc.loglevel` is a table keyed by POSIX's keyword, carrying the code
