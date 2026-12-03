@@ -39,7 +39,7 @@ func TestLuxembourgishFirstNameBorneByBothSexesHasARowUnderEach(t *testing.T) {
 func TestLuxembourgishRecalledFirstNamesWeighLessThanTheLastRankedOneAndTheRarerOnesShareAWeight(t *testing.T) {
 	first := nameCounts(t, "fr_LU", "first-name")
 	lastRanked := map[string]int{"m": 14286, "f": 13608}
-	for _, c := range []struct{ sex, name string }{{"m", "Marc"}, {"m", "Jean"}, {"f", "Nathalie"}, {"f", "Marie"}} {
+	for _, c := range []struct{ sex, name string }{{"m", "Marc"}, {"m", "Jean"}, {"f", "Nathalie"}, {"f", "Isabelle"}} {
 		if n := first[c.sex][c.name]; n == 0 || n >= lastRanked[c.sex] {
 			t.Errorf("%q of sex %q weighs %d, want a recalled weight below the last published one, %d", c.name, c.sex, n, lastRanked[c.sex])
 		}
