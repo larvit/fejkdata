@@ -1074,8 +1074,8 @@ linked table's, and a field of it the kind and source that field has in its own 
 - `valid`: made up, and passing the check the real system applies, such as a personnummer. A valid value
   may still belong to someone.
 - `invented`: made up, and passing no check, such as a town that doesn't exist.
-- `invalid`: wrong on purpose, such as a name that is empty. A path holds it only where a word of one of
-  its segments is `invalid`, as in `misc.edge-name-invalid`, and no other path draws it.
+- `invalid`: wrong on purpose, such as a name that is empty. A path holds it only where `invalid` is a whole
+  word of its name, cut at dots and hyphens, as in `misc.edge-name-invalid`. A path that doesn't say it never holds it.
 
 Where a value mixes kinds, its source says which part is which. An example is a render with `--seed 1` and
 `--today 2026-01-15`, cut at 48 characters; `⏎` is a line break and `(empty)` is an empty string.
