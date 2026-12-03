@@ -203,6 +203,7 @@ In [docs/decisions.md](docs/decisions.md):
 - `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time, with `υ` as `u`
 - `el_GR`'s first names are the register's forms, and its last names take `greek_last_names`'s feminine forms
 - `en_IE`'s names weigh the Central Statistics Office's counts of babies' names
+- `hu_HU`'s top 50 newborn names are the Statistical Office's, every other name a language model's recall, and a person writes the last name first
 
 # Scoring run
 
