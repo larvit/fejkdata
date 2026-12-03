@@ -462,34 +462,46 @@ func rodneCisloYear(digits string) int {
 	return year
 }
 
-// ValidPersonalIdentificationNumber is the check of a Hungarian személyi szám by the Hungarian
+// ValidPersonalIdentificationNumber is the check of a Hungarian személyi azonosító by the Hungarian
 // Wikipedia's page on it: eleven digits, the first 1 or 2 for someone born in 1900 to 1999 and 3 or
 // 4 for 1800 to 1899 or 2000 on, then the birth date as YYMMDD, then three serial digits, and the
-// remainder of the first ten digits, each times its place from 1 to 10, divided by 11, as the
-// last. A remainder of 10 is never issued.
+// remainder of the first ten digits, each times its place from 1 to 10 for a birth up to
+// 1996-12-31 and from 10 to 1 for a birth from 1997-01-01, divided by 11, as the last. A remainder
+// of 10 is never issued.
 func ValidPersonalIdentificationNumber(s string) bool {
 	if len(s) != 11 || DigitsOnly(s) != s || s[0] < '1' || s[0] > '4' {
 		return false
 	}
-	return personalIdentificationNumberCheckHolds(s) && personalIdentificationNumberDateExists(s)
-}
-
-func personalIdentificationNumberCheckHolds(s string) bool {
-	sum := 0
-	for i := range 10 {
-		sum += (i + 1) * int(s[i]-'0')
-	}
-	return strconv.Itoa(sum%11) == s[10:]
-}
-
-func personalIdentificationNumberDateExists(s string) bool {
-	month, day := time.Month(atoi(s[3:5])), atoi(s[5:7])
-	for _, century := range map[byte][]int{'1': {1900}, '2': {1900}, '3': {1800, 2000}, '4': {1800, 2000}}[s[0]] {
-		if d := time.Date(century+atoi(s[1:3]), month, day, 0, 0, 0, 0, time.UTC); d.Month() == month && d.Day() == day {
+	for _, year := range personalIdentificationNumberYears(s) {
+		if personalIdentificationNumberCheckHolds(s, year >= 1997) {
 			return true
 		}
 	}
 	return false
+}
+
+func personalIdentificationNumberCheckHolds(s string, reversed bool) bool {
+	sum := 0
+	for i := range 10 {
+		weight := i + 1
+		if reversed {
+			weight = 10 - i
+		}
+		sum += weight * int(s[i]-'0')
+	}
+	return strconv.Itoa(sum%11) == s[10:]
+}
+
+func personalIdentificationNumberYears(s string) []int {
+	var years []int
+	month, day := time.Month(atoi(s[3:5])), atoi(s[5:7])
+	for _, century := range map[byte][]int{'1': {1900}, '2': {1900}, '3': {1800, 2000}, '4': {1800, 2000}}[s[0]] {
+		year := century + atoi(s[1:3])
+		if d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC); d.Month() == month && d.Day() == day {
+			years = append(years, year)
+		}
+	}
+	return years
 }
 
 var ppsLetters = "WABCDEFGHIJKLMNOPQRSTUV"
