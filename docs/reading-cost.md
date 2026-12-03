@@ -4023,3 +4023,20 @@ Read most (opens and searches):
 - `data-import/recalled_names.py` 1
 - `data-import/tsv.py` 1
 - `data-listing/kinds-and-sources.tsv` 1
+
+## Reading cost, chunk c1d1eae451a8, finished 2026-12-03T15:10:10Z
+
+201583 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/names-bg.py` 4
+- `data-import/sex-population.py` 4
+- `data-import/names-cy.py` 3
+- `data-import/recalled_names.py` 3
+- `data/locales_test.go` 3
+- `shipped_test.go` 3
+- `DATA-LICENSES.md` 2
+- `data-import/names-hr.py` 2
+- `data-import/names_bg_test.py` 2
+- `data/bg_BG/sex.tsv` 2
