@@ -301,6 +301,11 @@ var shippedLocales = []shippedLocale{
 		phone:            &phone{"+371", "", latvianFixedPhone, nil},
 	},
 	{
+		name:   "mt_MT",
+		names:  &names{map[string]string{"Maria": "f", "Josephine": "f", "Joseph": "m", "Mario": "m"}, nil},
+		person: &person{map[string]string{"f": "mara", "m": "raġel"}, []string{"Dr"}},
+	},
+	{
 		name:     "nb_NO",
 		names:    &names{map[string]string{"Kari": "f", "Nora": "f", "Ola": "m", "Jakob": "m"}, []string{"Kim"}},
 		words:    definiteForms,
