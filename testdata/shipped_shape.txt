@@ -47,7 +47,12 @@ cs_CZ.person.first	string
 cs_CZ.person.last	string
 cs_CZ.person.prefix	string null
 cs_CZ.person.sex	string
+cs_CZ.rodne-cislo	format "{/cs_CZ.sex as s}{rodnecislo(s.sex-digit.digit,birth)}"	reads cs_CZ.sex	columns birth
+cs_CZ.rodne-cislo.birth	string
 cs_CZ.sex	format "{name}"	key code	name name	weight count	columns code name count
+cs_CZ.sex-digit	format "{digit}"	parent sex	columns sex digit
+cs_CZ.sex-digit.digit	string
+cs_CZ.sex-digit.sex	string
 cs_CZ.sex.code	string
 cs_CZ.sex.count	string
 cs_CZ.sex.first-name
@@ -59,6 +64,9 @@ cs_CZ.sex.last-name.count
 cs_CZ.sex.last-name.name
 cs_CZ.sex.last-name.sex
 cs_CZ.sex.name	string
+cs_CZ.sex.sex-digit
+cs_CZ.sex.sex-digit.digit
+cs_CZ.sex.sex-digit.sex
 cs_CZ.title	format "{name}"	key name	weight share	columns name share
 cs_CZ.title.name	string
 cs_CZ.title.share	string
@@ -393,6 +401,7 @@ en_IE.person.first	string
 en_IE.person.last	string
 en_IE.person.prefix	string null
 en_IE.person.sex	string
+en_IE.pps-number	format "{ppsnumber()}"
 en_IE.sex	format "{name}"	key code	name name	weight count	columns code name count
 en_IE.sex.code	string
 en_IE.sex.count	string
@@ -1697,7 +1706,12 @@ hu_HU.person.first	string
 hu_HU.person.last	string
 hu_HU.person.prefix	string null
 hu_HU.person.sex	string
+hu_HU.personal-identification-number	format "{/hu_HU.sex as s}{personalidentificationnumber(s.sex-digit.digit,birth)}"	reads hu_HU.sex	columns birth
+hu_HU.personal-identification-number.birth	string
 hu_HU.sex	format "{name}"	key code	name name	weight count	columns code name count
+hu_HU.sex-digit	format "{digit}"	parent sex	columns sex digit
+hu_HU.sex-digit.digit	string
+hu_HU.sex-digit.sex	string
 hu_HU.sex.code	string
 hu_HU.sex.count	string
 hu_HU.sex.first-name
@@ -1705,6 +1719,9 @@ hu_HU.sex.first-name.count
 hu_HU.sex.first-name.name
 hu_HU.sex.first-name.sex
 hu_HU.sex.name	string
+hu_HU.sex.sex-digit
+hu_HU.sex.sex-digit.digit
+hu_HU.sex.sex-digit.sex
 hu_HU.title	format "{name}"	key name	weight share	columns name share
 hu_HU.title.name	string
 hu_HU.title.share	string
