@@ -434,6 +434,42 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>en_IE</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `en_IE.first-name` | real | `Tony` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.first-name.count` | real | `797` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.first-name.name` | real | `Tony` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.first-name.sex` | real | `m` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.last-name` | real | `Walsh` | the Central Statistics Office's counts of babies' surnames, table VSA110 |
+| `en_IE.last-name.count` | real | `1052` | the Central Statistics Office's counts of babies' surnames, table VSA110 |
+| `en_IE.last-name.name` | real | `Walsh` | the Central Statistics Office's counts of babies' surnames, table VSA110 |
+| `en_IE.person` | real, invented | `Eibhlín Wilson` | real first and last names from the locale's name tables; the pairing is invented |
+| `en_IE.person.first` | real | `Patrick` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.person.last` | real | `O'Hanlon` | the Central Statistics Office's counts of babies' surnames, table VSA110 |
+| `en_IE.person.prefix` | real | `Mr ` | hand-written |
+| `en_IE.person.sex` | real | `male` | Eurostat's table demo_pjan |
+| `en_IE.sex` | real | `male` | Eurostat's table demo_pjan |
+| `en_IE.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `en_IE.sex.count` | real | `2690538` | Eurostat's table demo_pjan |
+| `en_IE.sex.first-name` | real | `Patrick` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.sex.first-name.count` | real | `50100` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.sex.first-name.name` | real | `Patrick` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.sex.first-name.sex` | real | `m` | the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60 |
+| `en_IE.sex.name` | real | `male` | Eurostat's table demo_pjan |
+| `en_IE.sex.title` | real | `Mr` | hand-written |
+| `en_IE.sex.title.name` | real | `Mr` | hand-written |
+| `en_IE.sex.title.sex` | real | `m` | hand-written |
+| `en_IE.sex.title.share` | real | `60` | hand-written |
+| `en_IE.title` | real | `Ms` | hand-written |
+| `en_IE.title.name` | real | `Ms` | hand-written |
+| `en_IE.title.sex` | real | `f` | hand-written |
+| `en_IE.title.share` | real | `30` | hand-written |
+
+</details>
+
+<details>
 <summary><code>en_US</code>, 106 paths</summary>
 
 | Path | Kind | Example | Source |
