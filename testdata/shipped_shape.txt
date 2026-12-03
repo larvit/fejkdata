@@ -2040,6 +2040,12 @@ misc.currency.numeric	string
 misc.currency.symbol	string
 misc.cusip	format "{c}{cusip()}"
 misc.datetime	format "{date(2000-01-01,2029-12-31,'2006-01-02T15:04:05Z')}"
+misc.edge-name	format "{name}"	columns name breaks
+misc.edge-name-invalid	format "{name}"	columns name breaks
+misc.edge-name-invalid.breaks	string
+misc.edge-name-invalid.name	string
+misc.edge-name.breaks	string
+misc.edge-name.name	string
 misc.emoji
 misc.httpmethod	format "{method}"	key method	columns idempotent method safe
 misc.httpmethod.idempotent	string
