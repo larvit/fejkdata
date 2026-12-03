@@ -9,7 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-var italianLetters = regexp.MustCompile(`^[A-Za-zÀÈÉÌÒÙàèéìòù']+$`)
+var latinLetters = regexp.MustCompile(`^[A-Za-zÀÈÉÌÒÙàèéìòù']+$`)
 
 func TestItalianNamesWeighByRankAndTheRarerOnesShareTheLast(t *testing.T) {
 	first, last := nameCounts(t, "it_IT", "first-name"), nameCounts(t, "it_IT", "last-name")[""]
@@ -32,18 +32,18 @@ func TestItalianNamesWeighByRankAndTheRarerOnesShareTheLast(t *testing.T) {
 	}
 }
 
-func TestItalianNamesAreWrittenInItalianLetters(t *testing.T) {
+func TestItalianNamesAreWrittenInLatinLetters(t *testing.T) {
 	first, last := nameCounts(t, "it_IT", "first-name"), lastNameCounts(t, "it_IT")
 	for sex, names := range first {
 		for name := range names {
-			if !italianLetters.MatchString(name) {
-				t.Errorf("first-name.tsv has %q of sex %q, which is not written in Italian letters", name, sex)
+			if !latinLetters.MatchString(name) {
+				t.Errorf("first-name.tsv has %q of sex %q, which is not written in Latin letters", name, sex)
 			}
 		}
 	}
 	for name := range last {
-		if !italianLetters.MatchString(name) {
-			t.Errorf("last-name.tsv has %q, which is not written in Italian letters", name)
+		if !latinLetters.MatchString(name) {
+			t.Errorf("last-name.tsv has %q, which is not written in Latin letters", name)
 		}
 	}
 }
@@ -62,6 +62,7 @@ func TestShippedItalianTitleAgreesWithSex(t *testing.T) {
 		title, sex, _ := strings.Cut(got, "|")
 		title = strings.TrimSpace(title)
 		seen[title] = true
+		seen[title+"|"+sex] = true
 		if title == "Dott." && sex != "uomo" || title == "Prof." && sex != "uomo" || strings.HasSuffix(title, ".ssa") && sex != "donna" {
 			t.Fatalf("%q: the title contradicts the sex", got)
 		}
@@ -69,6 +70,13 @@ func TestShippedItalianTitleAgreesWithSex(t *testing.T) {
 	for _, want := range []string{"", "Dott.", "Dott.ssa", "Prof.", "Prof.ssa", "Avv.", "Arch.", "Ing."} {
 		if !seen[want] {
 			t.Errorf("it_IT.person.prefix never drew %q in 3000 draws", want)
+		}
+	}
+	for _, title := range []string{"Avv.", "Arch.", "Ing."} {
+		for _, sex := range []string{"donna", "uomo"} {
+			if !seen[title+"|"+sex] {
+				t.Errorf("it_IT.person.prefix never drew %q before a person of sex %q in 3000 draws", title, sex)
+			}
 		}
 	}
 }
