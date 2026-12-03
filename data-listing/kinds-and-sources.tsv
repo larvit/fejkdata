@@ -132,6 +132,8 @@ el_CY.person.prefix	real	hand-written
 el_CY.person.sex	real	Eurostat's table demo_pjan
 el_CY.sex	real	Eurostat's table demo_pjan
 el_CY.title	real	hand-written
+el_GR.amka	valid	the check digit; no test series is published
+el_GR.amka.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 el_GR.first-name	real	a language model's recall of names common in Greece, not checked against a register
 el_GR.last-name	real	a language model's recall of names common in Greece, not checked against a register
 el_GR.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
@@ -140,6 +142,7 @@ el_GR.person.last	real	a language model's recall of names common in Greece, not 
 el_GR.person.prefix	real	hand-written
 el_GR.person.sex	real	Eurostat's table demo_pjan
 el_GR.sex	real	Eurostat's table demo_pjan
+el_GR.sex-digit	valid	the check digit; no test series is published
 el_GR.title	real	hand-written
 en_IE.first-name	real	the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60
 en_IE.last-name	real	the Central Statistics Office's counts of babies' surnames, table VSA110
