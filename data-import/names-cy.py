@@ -6,8 +6,8 @@
 - Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
-- A last name has a row under each sex: the form `greek_last_names.feminine` gives a woman, and the name itself under
-  a man.
+- A last name has a row under each sex: under a woman the form `greek_last_names.feminine` gives, under a man
+  the name itself.
 """
 import argparse
 from pathlib import Path
