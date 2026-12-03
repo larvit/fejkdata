@@ -926,7 +926,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 
 ### Shipped data
 
-- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `cs_CZ`'s names and persons, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `el_GR`'s names, persons and AMKAs, `en_IE`'s names and persons, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `hu_HU`'s names and persons, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
+- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `cs_CZ`'s names and persons, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `el_GR`'s names, persons and AMKAs, `en_IE`'s names and persons, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `hu_HU`'s names and persons, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `mt_MT`'s names and persons, `nb_NO`'s names, persons,
   fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `fr_LU`'s names and persons, `is_IS`'s names, persons and kennitölur, `it_IT`'s names and persons, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
@@ -946,7 +946,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped modules
 
 The shipped data comes in modules, each a Go package in the folder under [`data/`](data)
-its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/cs_CZ`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/el_CY`, `data/el_GR`, `data/en_IE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/fr_LU`, `data/hr_HR`, `data/hu_HU`, `data/is_IS`, `data/it_IT`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
+its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/cs_CZ`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/el_CY`, `data/el_GR`, `data/en_IE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/fr_LU`, `data/hr_HR`, `data/hu_HU`, `data/is_IS`, `data/it_IT`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/mt_MT`, `data/nb_NO`,
 `data/nl_BE`, `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
 `bgbg`, `cscz`, `dadk`, `deat`, `dede`, `elcy`, `elgr`, `enie`, `enus`, `etee`, `fifi`, `frfr`, `frlu`, `hrhr`, `huhu`, `isis`, `itit`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
@@ -1081,7 +1081,7 @@ Where a value mixes kinds, its source says which part is which. An example is a 
 [`data-listing/paths.json`](data-listing/paths.json) is the same list for programs, with `path`, `kind` (an
 array), `example` (not cut) and `source` for each path.
 
-A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
+A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL`, `mt_MT` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
 places of one country, from region down to street, and `misc` holds what every locale shares.
 
 The main paths of each module:
@@ -1117,6 +1117,7 @@ The main paths of each module:
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
 - `lv_LV`: `lv_LV.person`, `lv_LV.address`, `lv_LV.personas-kods`, `lv_LV.company`, `lv_LV.phone`.
 - `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`.
+- `mt_MT`: `mt_MT.person`.
 - `nb_NO`: `nb_NO.person`, `nb_NO.address`, `nb_NO.fodselsnummer`, `nb_NO.company`, `nb_NO.phone`.
 - `nl_BE`: `nl_BE.person`, `nl_BE.national-register-number`.
 - `nn_NO`: `nn_NO.person`, `nn_NO.address`, `nn_NO.fodselsnummer`, `nn_NO.company`, `nn_NO.phone`.
@@ -1153,6 +1154,7 @@ neighbouring postort, or beside another street's postal code.
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
 | `lv_LV` | [Latvian](docs/locales/lv_LV.md) | Latvian companies; Latvian dates and emails; Latvian phone numbers; Latvian words |
 | `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Securities identifiers; Registry tables; Territories; Time zones |
+| `mt_MT` | [Maltese](docs/locales/mt_MT.md) | Maltese names |
 | `nb_NO` | [Norwegian Bokmål](docs/locales/nb_NO.md) | Fødselsnummer; Fødselsnummer matched to a sex; Norwegian companies; Norwegian dates and emails; Norwegian phone numbers; Norwegian words |
 | `nl_BE` | [Flemish Dutch](docs/locales/nl_BE.md) | Belgian national register numbers; Flemish names |
 | `nn_NO` | [Norwegian Nynorsk](docs/locales/nn_NO.md) | Persons, ids, contact details and companies; Nynorsk months, weekdays and titles; Nynorsk words |

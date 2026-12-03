@@ -2367,6 +2367,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>mt_MT</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `mt_MT.first-name` | real | `Zachary` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.first-name.count` | real | `12127` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.first-name.name` | real | `Zachary` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.first-name.sex` | real | `m` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.last-name` | real | `Zahra` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.last-name.count` | real | `16222` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.last-name.name` | real | `Zahra` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.person` | real, invented | `Eric Zarb` | real first and last names from the locale's name tables; the pairing is invented |
+| `mt_MT.person.first` | real | `Paul` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.person.last` | real | `Pulis` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.person.prefix` | real | `Dr ` | hand-written |
+| `mt_MT.person.sex` | real | `raġel` | Eurostat's table demo_pjan |
+| `mt_MT.sex` | real | `raġel` | Eurostat's table demo_pjan |
+| `mt_MT.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `mt_MT.sex.count` | real | `304947` | Eurostat's table demo_pjan |
+| `mt_MT.sex.first-name` | real | `Paul` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.sex.first-name.count` | real | `50000` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.sex.first-name.name` | real | `Paul` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.sex.first-name.sex` | real | `m` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.sex.name` | real | `raġel` | Eurostat's table demo_pjan |
+| `mt_MT.title` | real | `Dr` | hand-written |
+| `mt_MT.title.name` | real | `Dr` | hand-written |
+| `mt_MT.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>nb_NO</code>, 125 paths</summary>
 
 | Path | Kind | Example | Source |
