@@ -133,7 +133,7 @@ In [docs/decisions.md](docs/decisions.md):
 - The node types sit in `internal/engine/tree`, compiling, binding, linking and resolving in `internal/engine/load`, every proof and fence of the finished tree in `internal/engine/fence`, with the name rules in its package `names`, drawing in `internal/engine/render`, and the pipeline and lazy loading in `internal/engine`, with the root the public API and its options; compile builds each node with its syntax, and `LoadFinds.Finish` writes into it what its load found, save a folder's children, which its load puts, and a table's `siblings`, which `load.LinkTable` sets; what reads no engine type, a table's rows included, sits in `internal/`; `internal/shipped` generates the files about the shipped data from a loaded tree
 - Goal 4.1's `{…}` covers `{{`, `}}` and a lone `}`, so the goal names no escape
 - Goal 6.2 holds while a first template can be written with no escape; a literal brace still takes `{{` or `}}`
-- Locales ship by region: the Nordic countries, then the rest of the EU, then the rest of Europe, then the rest of the world
+- Locales start by region: the Nordic countries, then the rest of the EU, then the rest of Europe, then the rest of the world
 - A country with no open address register covering it whole takes OpenStreetMap's streets, and `geo.DE` ships a tenth of each place's, the ones OpenPLZ lists most often first
 - `is_IS`'s commonest first names are Statistics Iceland's, every other name a language model's recall, and a last name made of a father's first name
 - `lv_LV`'s first names are the register's first given names, and its last names a language model's recall
