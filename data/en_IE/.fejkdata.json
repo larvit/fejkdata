@@ -3,6 +3,7 @@
 		"en_IE.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"en_IE.last-name": {"paths":["","count","name"]},
 		"en_IE.person": {"paths":["","first","last","prefix","sex"]},
+		"en_IE.pps-number": {"paths":[""]},
 		"en_IE.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","title","title.name","title.sex","title.share"]},
 		"en_IE.title": {"parent":"sex","paths":["","name","sex","share"]}
 	},

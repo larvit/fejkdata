@@ -210,6 +210,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-cz.py`
 
+## `cs_CZ/rodne-cislo.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Czechia in 2025: 10,908,523 people aged 0 to 99, 2,070,933 of them
+  under 18, 6,582,680 aged 18 to 64 and 2,254,910 aged 65 to 99, read on 3 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
+- Rebuild: —
+
 ## `el_CY/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common among Greek Cypriots, written in Greek letters.
@@ -881,6 +893,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: the first names the infographic counts: "Source: HCSO / ksh.hu" with an active link to
   ksh.hu, and the licence's name with a link to its text; the other names: none required
 - Rebuild: `data-import/names-hu.py`
+
+## `hu_HU/personal-identification-number.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Hungary in 2025: 9,538,405 people aged 0 to 99, 1,661,281 of them
+  under 18, 5,887,221 aged 18 to 64 and 1,989,903 aged 65 to 99, read on 3 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
+- Rebuild: —
 
 ## `is_IS/first-name.tsv`, `last-name.tsv`
 

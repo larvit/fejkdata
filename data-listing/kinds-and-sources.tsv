@@ -17,7 +17,10 @@ cs_CZ.person.first	real	a language model's recall of names common in Czechia, no
 cs_CZ.person.last	real	a language model's recall of names common in Czechia, not checked against a register
 cs_CZ.person.prefix	real	the Act on Higher Education Institutions
 cs_CZ.person.sex	real	Eurostat's table demo_pjan
+cs_CZ.rodne-cislo	valid	the check digit, for a birth from 1954 on; no test series is published
+cs_CZ.rodne-cislo.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 cs_CZ.sex	real	Eurostat's table demo_pjan
+cs_CZ.sex-digit	valid	the check digit, for a birth from 1954 on; no test series is published
 cs_CZ.title	real	the Act on Higher Education Institutions
 da_DK.address	real, invented	real postdistrikt, postnummer and street from DAR; the house number is invented
 da_DK.address.locality	real	Danmarks Adresseregister
@@ -151,6 +154,7 @@ en_IE.person.first	real	the Central Statistics Office's counts of babies' first 
 en_IE.person.last	real	the Central Statistics Office's counts of babies' surnames, table VSA110
 en_IE.person.prefix	real	hand-written
 en_IE.person.sex	real	Eurostat's table demo_pjan
+en_IE.pps-number	valid	the check letter; no test series is published
 en_IE.sex	real	Eurostat's table demo_pjan
 en_IE.title	real	hand-written
 en_US.address	real, invented	real place, postal code and street from the Census Bureau; the house number is invented
@@ -519,7 +523,10 @@ hu_HU.person.first	real	the Hungarian Central Statistical Office's top 50 boys' 
 hu_HU.person.last	real	a language model's recall of names common in Hungary, not checked against a register
 hu_HU.person.prefix	real	hand-written
 hu_HU.person.sex	real	Eurostat's table demo_pjan
+hu_HU.personal-identification-number	valid	the check digit; no test series is published
+hu_HU.personal-identification-number.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 hu_HU.sex	real	Eurostat's table demo_pjan
+hu_HU.sex-digit	valid	the check digit; no test series is published
 hu_HU.title	real	hand-written
 is_IS.first-name	real	Statistics Iceland's tables MAN11101 and MAN11111, the commonest 101 of each sex; every other name a language model's recall, not checked against a register
 is_IS.kennitala	valid	the check digit, and the digits 14 and 15 that Registers Iceland's synthetic data marks its kennitölur with
