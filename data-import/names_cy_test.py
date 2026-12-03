@@ -28,21 +28,6 @@ class Lasts(unittest.TestCase):
 		self.assertNotIn(("Χριστοδουλίδης", "f"), rows)
 
 
-class Feminine(unittest.TestCase):
-	def test_a_name_that_is_no_nominative_stays_as_it_is(self) -> None:
-		self.assertEqual([names_cy.feminine(n) for n in ("Γεωργίου", "Σάββα", "Χαραλάμπους", "Μιχαήλ")], ["Γεωργίου", "Σάββα", "Χαραλάμπους", "Μιχαήλ"])
-
-	def test_the_endings_opoulos_ides_adis_and_akis_change(self) -> None:
-		self.assertEqual(
-			[names_cy.feminine(n) for n in ("Παπαδόπουλος", "Παυλίδης", "Γεωργιάδης", "Νικολαΐδης", "Πιττάκης")],
-			["Παπαδοπούλου", "Παυλίδου", "Γεωργιάδου", "Νικολαΐδου", "Πιττάκη"],
-		)
-
-	def test_a_nominative_of_another_ending_stops_the_import(self) -> None:
-		with self.assertRaises(SystemExit):
-			names_cy.feminine("Σιακόλας")
-
-
 class Firsts(unittest.TestCase):
 	def test_a_first_name_has_the_sex_of_its_list(self) -> None:
 		rows = {(str(r["name"]), str(r["sex"])): int(str(r["count"])) for r in names_cy.firsts()}

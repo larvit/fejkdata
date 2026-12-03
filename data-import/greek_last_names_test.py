@@ -11,6 +11,7 @@ class FeminineTest(unittest.TestCase):
 			"Γεωργιάδης": "Γεωργιάδου",
 			"Νικολαΐδης": "Νικολαΐδου",
 			"Παπαδάκης": "Παπαδάκη",
+			"Πιττάκης": "Πιττάκη",
 			"Μακρής": "Μακρή",
 			"Καραγιάννης": "Καραγιάννη",
 			"Παππάς": "Παππά",
@@ -22,7 +23,7 @@ class FeminineTest(unittest.TestCase):
 				self.assertEqual(greek_last_names.feminine(man), woman)
 
 	def test_a_name_in_the_genitive_is_the_same_for_a_woman(self) -> None:
-		for name in ("Γεωργίου", "Χαραλάμπους", "Ιωάννου"):
+		for name in ("Γεωργίου", "Σάββα", "Χαραλάμπους", "Μιχαήλ"):
 			with self.subTest(name=name):
 				self.assertEqual(greek_last_names.feminine(name), name)
 
