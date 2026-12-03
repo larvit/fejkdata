@@ -34,6 +34,34 @@ bg_BG.sex.sex-digit.sex
 bg_BG.title	format "{name}"	key name	weight share	columns name share
 bg_BG.title.name	string
 bg_BG.title.share	string
+cs_CZ.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+cs_CZ.first-name.count	string
+cs_CZ.first-name.name	string
+cs_CZ.first-name.sex	string
+cs_CZ.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+cs_CZ.last-name.count	string
+cs_CZ.last-name.name	string
+cs_CZ.last-name.sex	string
+cs_CZ.person	format "{prefix}{first} {last}"	reads cs_CZ.first-name cs_CZ.title	columns first last prefix sex
+cs_CZ.person.first	string
+cs_CZ.person.last	string
+cs_CZ.person.prefix	string null
+cs_CZ.person.sex	string
+cs_CZ.sex	format "{name}"	key code	name name	weight count	columns code name count
+cs_CZ.sex.code	string
+cs_CZ.sex.count	string
+cs_CZ.sex.first-name
+cs_CZ.sex.first-name.count
+cs_CZ.sex.first-name.name
+cs_CZ.sex.first-name.sex
+cs_CZ.sex.last-name
+cs_CZ.sex.last-name.count
+cs_CZ.sex.last-name.name
+cs_CZ.sex.last-name.sex
+cs_CZ.sex.name	string
+cs_CZ.title	format "{name}"	key name	weight share	columns name share
+cs_CZ.title.name	string
+cs_CZ.title.share	string
 da_DK.address	format "{/geo.DK.address as a}{a}"	reads geo.DK.address	columns street street-number postal-code locality municipality region
 da_DK.address.locality	string
 da_DK.address.municipality	string
