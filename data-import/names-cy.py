@@ -6,15 +6,13 @@
 - Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
-- A last name has a row under each sex. A woman's form of a name in `όπουλος` ends in `οπούλου`. A name in `ιδης` or
-  `αδης`, with or without an accent, ends in `ου` for a woman, and a name in `άκης` drops its `ς`. Any other name that
-  doesn't end in `ς`, or ends in `ους`, such as `Γεωργίου` or `Χαραλάμπους`, is the same under both sexes. Any other
-  name ending in `ς` stops the import.
+- A last name has a row under each sex: the form `greek_last_names.feminine` gives a woman, and the name itself under
+  a man.
 """
 import argparse
-import sys
 from pathlib import Path
 
+import greek_last_names
 import recalled_names
 import tsv
 
@@ -97,22 +95,10 @@ LAST_RECALLED = """
 """
 
 
-def feminine(name: str) -> str:
-	if name.endswith("όπουλος"):
-		return name[: -len("όπουλος")] + "οπούλου"
-	if name.endswith(("ιδης", "ίδης", "ΐδης", "αδης", "άδης")):
-		return name[:-2] + "ου"
-	if name.endswith("άκης"):
-		return name[:-1]
-	if name.endswith("ς") and not name.endswith("ους"):
-		sys.exit(f"last names: no feminine form is known for {name}")
-	return name
-
-
 def lasts() -> list[dict[str, object]]:
 	"""The rows (name, sex, count) of the last names: each recalled name under m, and its feminine form under f."""
 	rows = recalled_names.weighted("last names", LAST_RECALLED, TOP)
-	return [{"name": form(name), "sex": sex, "count": n} for name, n in rows for sex, form in (("f", feminine), ("m", str))]
+	return [{"name": form(name), "sex": sex, "count": n} for name, n in rows for sex, form in (("f", greek_last_names.feminine), ("m", str))]
 
 
 def firsts() -> list[dict[str, object]]:

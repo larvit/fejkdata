@@ -2867,7 +2867,7 @@ Valid until an open table of Croatian name counts under a licence the project ta
 
 The project found no open bulk file of name counts from the Statistical Service of Cyprus. Both name tables are a language model's recall of names common among Greek Cypriots, in Greek letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
 
-A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cy.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ιδης` and `-αδης`, with or without an accent, become `-ιδου` and `-αδου`, `-άκης` drops its `ς`, and any other name that doesn't end in `ς`, or ends in `ους`, such as `Γεωργίου` or `Χαραλάμπους`, stays. The import stops at any other name that ends in `ς` but not in `ους`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
+A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/greek_last_names.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ιδης` and `-αδης`, with or without an accent, become `-ιδου` and `-αδου`, `-άκης` drops its `ς`, and any other name that doesn't end in `ς`, or ends in `ους`, such as `Γεωργίου` or `Χαραλάμπους`, stays. The import stops at any other name that ends in `ς` but not in `ους`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
 
 `el_CY.sex` weighs the people of each sex in Cyprus by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `Δρ.` alone. The sites that publish Cyprus's rule on titles before a name refused the project's requests, so the rule wasn't read, and the word and its weight are ours. The locale's page says so.
 
@@ -2890,3 +2890,17 @@ The change alters what `ascii` returns for Greek letters, so it changes what exi
 Rejected: ELOT 743's digraph rules, since a table maps a letter to letters only; and `υ` as `y`, since it gives `Georgioy` for `Γεωργίου`.
 
 Valid while every entry of `ascii`'s table maps a letter to letters and the decision that `ascii` folds the Bulgarian alphabet as the 2009 Law on Transliteration writes it holds.
+
+## `el_GR`'s first names are the register's forms, and its last names take `greek_last_names`'s feminine forms
+
+2026-12-03, by the chunk of item 652, which added `el_GR`. Goal 3.2. Applies the project principle on name tables.
+
+The project found no open bulk file of name counts for Greece. The Hellenic Statistical Authority's 2021 census release ranks the 20 commonest first names of each birth year, as shares of that year's births, which is no table of counts, and the project found no table of last names. Both name tables are a language model's recall of names common in Greece, in Greek letters, ranked and weighed as `el_CY`'s are, with the 80th's weight 11180, and listed `real`. The weights are estimates, and the locale's page and `DATA-LICENSES.md` say so.
+
+A first name is the form a register writes, `Γεώργιος` and not `Γιώργος`, so a draw matches the names on a Greek document. A last name is a table under `sex`, as `el_CY`'s is. Greece's last names end in more forms than Cyprus's, so the feminine rule moved from `data-import/names-cy.py` to `data-import/greek_last_names.py`, which both imports use: `-όπουλος` becomes `-οπούλου`, `-ιδης` and `-αδης` become `-ιδου` and `-αδου`, any other `-ος` or `-ός` becomes `-ου` or `-ού`, `-ης` and `-ής` become `-η` and `-ή`, `-ας` and `-άς` become `-α` and `-ά`, and a name that doesn't end in `ς`, or ends in `ους`, stays. Any other ending stops the import. The change leaves `el_CY`'s tables as they were.
+
+`el_GR.sex` weighs the people of each sex in Greece by Eurostat's table `demo_pjan` on 1 January 2025, and `title` holds `Δρ.` alone, as `el_CY`'s does. No rule on titles before a name in Greece was found, so the word and its weight are ours.
+
+Rejected: a diminutive first name such as `Γιώργος`, which Greeks say and no register writes; and one last name for both sexes, for the reason `el_CY`'s decision gives.
+
+Valid until an open table of Greek name counts under a licence the project takes exists, or the Greek rule on titles is found.

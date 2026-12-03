@@ -123,6 +123,15 @@ el_CY.person.prefix	real	hand-written
 el_CY.person.sex	real	Eurostat's table demo_pjan
 el_CY.sex	real	Eurostat's table demo_pjan
 el_CY.title	real	hand-written
+el_GR.first-name	real	a language model's recall of names common in Greece, not checked against a register
+el_GR.last-name	real	a language model's recall of names common in Greece, not checked against a register
+el_GR.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+el_GR.person.first	real	a language model's recall of names common in Greece, not checked against a register
+el_GR.person.last	real	a language model's recall of names common in Greece, not checked against a register
+el_GR.person.prefix	real	hand-written
+el_GR.person.sex	real	Eurostat's table demo_pjan
+el_GR.sex	real	Eurostat's table demo_pjan
+el_GR.title	real	hand-written
 en_US.address	real, invented	real place, postal code and street from the Census Bureau; the house number is invented
 en_US.address.locality	real	Census Bureau Gazetteer and population estimates
 en_US.address.municipality	real	Census Bureau Gazetteer and population estimates

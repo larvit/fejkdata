@@ -1,0 +1,10 @@
+{
+	"index": {
+		"el_GR.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"el_GR.last-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"el_GR.person": {"paths":["","first","last","prefix","sex"]},
+		"el_GR.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name"]},
+		"el_GR.title": {"paths":["","name","share"]}
+	},
+	"namespace": "el_GR"
+}
