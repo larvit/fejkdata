@@ -2265,7 +2265,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>misc</code>, 94 paths</summary>
+<summary><code>misc</code>, 100 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2289,6 +2289,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.currency.symbol` | real | `$` | datasets/currency-codes (ISO 4217), with symbols from Unicode CLDR |
 | `misc.cusip` | valid | `XRO1B7604` | hand-written, with ANSI X9.6's check digit |
 | `misc.datetime` | invented | `2000-12-02T22:30:33Z` | hand-written |
+| `misc.edge-name` | invented | `Zephyra` | hand-written, each name made up to break one belief that awesome-falsehood's articles on names list |
+| `misc.edge-name-invalid` | invalid | (empty) | hand-written, each name made up for a validator to refuse |
+| `misc.edge-name-invalid.breaks` | invalid | `a name is not empty` | hand-written, each name made up for a validator to refuse |
+| `misc.edge-name-invalid.name` | invalid | (empty) | hand-written, each name made up for a validator to refuse |
+| `misc.edge-name.breaks` | invented | `a person has a first name and a last name` | hand-written, each name made up to break one belief that awesome-falsehood's articles on names list |
+| `misc.edge-name.name` | invented | `Zephyra` | hand-written, each name made up to break one belief that awesome-falsehood's articles on names list |
 | `misc.emoji` | real | `😂` | hand-written |
 | `misc.httpmethod` | real | `CONNECT` | IANA's HTTP Method Registry |
 | `misc.httpmethod.idempotent` | real | `false` | IANA's HTTP Method Registry |

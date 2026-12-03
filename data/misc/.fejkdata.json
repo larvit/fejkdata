@@ -8,6 +8,8 @@
 		"misc.currency": {"paths":["","code","decimals","name","numeric","symbol"]},
 		"misc.cusip": {"paths":[""]},
 		"misc.datetime": {"paths":[""]},
+		"misc.edge-name": {"paths":["","breaks","name"]},
+		"misc.edge-name-invalid": {"paths":["","breaks","name"]},
 		"misc.emoji": {"paths":[""]},
 		"misc.httpmethod": {"paths":["","idempotent","method","safe"]},
 		"misc.httpstatus": {"paths":["","code","reason"]},
