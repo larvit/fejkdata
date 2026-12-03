@@ -2905,6 +2905,28 @@ Rejected: ELOT 743's digraph rules, since a table maps a letter to letters only;
 
 Valid while every entry of `ascii`'s table maps a letter to letters and the decision that `ascii` folds the Bulgarian alphabet as the 2009 Law on Transliteration writes it holds.
 
+## `hu_HU`'s top 50 newborn names are the Statistical Office's, every other name a language model's recall, and a person writes the last name first
+
+2026-12-03, in the chunk that added `hu_HU`. Goal 3.2. `hu_HU`'s first and last names apply the project principle on name tables.
+
+The Hungarian Central Statistical Office (HCSO, `ksh.hu`) publishes the 50 commonest boys' names and girls' names of the children born in each
+year from 2015 to 2025, with their counts, in an infographic that takes them from the Ministry of the Interior's register. HCSO licenses
+the content of its site, infographics included, under CC BY 4.0 and asks for "Source: HCSO / ksh.hu" with an active link. The
+Ministry's registry files of the top 100 first names, as far as we could read them, state no licence, so none of their counts is used, and no source we found publishes a last name's count. So the
+top 50 of each sex of 2025 keep their published counts, and every other first name and every last name is a language model's recall of
+a name common in Hungary. The published counts are the newborns' of one year, not the living's.
+
+A recalled first name doesn't outrank a published one: the commoner ones, 40 per sex, are ranked on from 51, and one of rank `r` weighs
+the smallest published count times 50 over `r`. The rarer ones share the weight of the last rank. A recalled last name weighs 100000 over
+the square root of its rank, as `lt_LT`'s do, and the rarer ones share the last rank's weight. The figures are estimates, and the
+names are listed `real`, as the principle says.
+
+Hungarian writes the family name first, so `person` is `{prefix}{last} {first}`, and `dr.` stands before the last name. A last name is the
+same for both sexes, so `last-name` has no sex. A name the PDF writes with a ligature, such as `Szoﬁa`, is stored as its letters.
+
+The sex counts are Eurostat's table demo_pjan for Hungary. Valid while no open register of Hungarian last names, or of first names below
+the top 50, exists; one replaces the recall.
+
 ## `el_GR`'s first names are the register's forms, and its last names take `greek_last_names`'s feminine forms
 
 2026-12-03, by the chunk that added `el_GR`. Goal 3.2. Applies the project principle on name tables.
