@@ -479,7 +479,7 @@ func personalIdentificationNumberCheckHolds(s string) bool {
 	for i := range 10 {
 		sum += (i + 1) * int(s[i]-'0')
 	}
-	return sum%11 != 10 && strconv.Itoa(sum%11) == s[10:]
+	return strconv.Itoa(sum%11) == s[10:]
 }
 
 func personalIdentificationNumberDateExists(s string) bool {
