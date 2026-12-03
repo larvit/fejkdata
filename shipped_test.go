@@ -19,6 +19,7 @@ import (
 	"github.com/larvit/fejkdata/data/de_AT"
 	"github.com/larvit/fejkdata/data/de_DE"
 	"github.com/larvit/fejkdata/data/el_CY"
+	"github.com/larvit/fejkdata/data/el_GR"
 	"github.com/larvit/fejkdata/data/en_US"
 	"github.com/larvit/fejkdata/data/et_EE"
 	"github.com/larvit/fejkdata/data/fi_FI"
@@ -86,6 +87,7 @@ func shippedModules(t testing.TB) []shippedModule {
 		{fsys: deat.FS, modules: deat.Modules},
 		{fsys: dede.FS, modules: dede.Modules},
 		{fsys: elcy.FS, modules: elcy.Modules},
+		{fsys: elgr.FS, modules: elgr.Modules},
 		{fsys: enus.FS, modules: enus.Modules},
 		{fsys: etee.FS, modules: etee.Modules},
 		{fsys: fifi.FS, modules: fifi.Modules},

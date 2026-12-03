@@ -7,8 +7,6 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-var greek = regexp.MustCompile(`^\p{Greek}+$`)
-
 func TestCypriotNamesWeighByRankAndTheRarerOnesShareTheLast(t *testing.T) {
 	first, last := nameCounts(t, "el_CY", "first-name"), nameCounts(t, "el_CY", "last-name")
 	for _, c := range []struct {
