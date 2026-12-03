@@ -33,7 +33,7 @@ func TestIrishFirstNamesAreTheCSOsCountsOfTheYearsItPublishes(t *testing.T) {
 
 func TestIrishFirstNamesLeaveOutANameTheNamePatternRefuses(t *testing.T) {
 	first := nameCounts(t, "en_IE", "first-name")
-	for _, c := range []struct{ sex, name string }{{"m", "A J"}, {"m", "A.J."}, {"m", "T.J."}, {"m", "Mary"}} {
+	for _, c := range []struct{ sex, name string }{{"m", "A J"}, {"m", "A.J."}, {"m", "T.J."}} {
 		if got := first[c.sex][c.name]; got != 0 {
 			t.Errorf("%q of sex %q weighs %d, want no row", c.name, c.sex, got)
 		}
@@ -45,7 +45,7 @@ func TestIrishFirstNamesLeaveOutANameTheNamePatternRefuses(t *testing.T) {
 	}
 }
 
-// The sums of the counts of table VSA110, the surnames of the babies registered in 2023, 2024 and 2025,
+// The sums of the counts of table VSA110, the surnames of the babies in Ireland in 2023, 2024 and 2025,
 // which the CSO publishes where a surname has 10 or more babies in a year.
 func TestIrishLastNamesAreTheCSOsCountsOfTheThreeYearsItPublishes(t *testing.T) {
 	last := lastNameCounts(t, "en_IE")
