@@ -409,3 +409,19 @@ func egnDateExists(s string) bool {
 	d := time.Date(century+atoi(s[:2]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
 	return century != 0 && month != 0 && month <= 12 && d.Month() == time.Month(month) && d.Day() == day
 }
+
+// ValidAMKA is python-stdnum's check of a Greek AMKA, its gr.amka: eleven digits, the Luhn check
+// over all of them, and a first six that are a date, DDMMYY, existing in 1900 plus the two-digit
+// year or else in 2000 plus it.
+func ValidAMKA(s string) bool {
+	if len(s) != 11 || DigitsOnly(s) != s || !LuhnValid(s) {
+		return false
+	}
+	day, month := atoi(s[:2]), time.Month(atoi(s[2:4]))
+	for _, century := range []int{1900, 2000} {
+		if d := time.Date(century+atoi(s[4:6]), month, day, 0, 0, 0, 0, time.UTC); d.Month() == month && d.Day() == day {
+			return true
+		}
+	}
+	return false
+}
