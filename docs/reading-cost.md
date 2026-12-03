@@ -3938,3 +3938,37 @@ Read most (opens and searches):
 - `DATA-LICENSES.md` 1
 - `data-import/recalled_names.py` 1
 - `data-import/sex_population_test.py` 1
+
+## Reading cost, chunk cce751bcd42e, finished 2026-12-03T10:17:11Z
+
+91341 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 3
+- `internal/fejktest/ids.go` 3
+- `data/german_test.go` 2
+- `data/locales_test.go` 2
+- `internal/builtinfunc/builtins.go` 2
+- `internal/builtinfunc/steuerid.go` 2
+- `steuerid_test.go` 2
+- `data-listing/kinds-and-sources.tsv` 1
+- `data/bg_BG/egn.json` 1
+- `data/bulgarian_egn_test.go` 1
+
+## Reading cost, chunk 92ea3b756913, finished 2026-12-03T10:17:22Z
+
+95939 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/geo_test.py` 8
+- `data-import/geo_fr_test.py` 4
+- `data/geo_test.go` 4
+- `data-import/geo-fi.py` 3
+- `data-import/geo-fr.py` 3
+- `data-import/geo.py` 3
+- `data-import/geo-no.py` 2
+- `README.md` 1
+- `data-import/geo_dk_test.py` 1
+- `data-import/geo_fi_test.py` 1
