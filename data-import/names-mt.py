@@ -79,7 +79,7 @@ Theuma Vassallo Aquilina Bartolo Bezzina Bonello Briffa Cardona Cilia Darmanin
 Degabriele Debattista Formosa Frendo Galdes Gialanze Grima Hili Lia Magro
 Mallia Mercieca Montebello Mamo Meilak Pulis Refalo Rapa Sultana Tanti
 =
-Testa Zerafa Zarb Ciantar Abdilla Aguis Ambrosio Anastasi Arpa Axisa
+Testa Zerafa Zarb Ciantar Abdilla Ambrosio Anastasi Arpa Axisa
 Bajada Balzan Barbara Bartolotti Bellia Bondin Bonett Borda Brincat Bruno
 Bugelli Buhagiar Busietta Callus Carabott Casha Cassola Catania Cauchi
 Cefai Chetcuti Ciappara Cordina Coppini Cremona Curmi Dalli Debrincat Decelis
