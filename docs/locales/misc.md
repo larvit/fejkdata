@@ -9,7 +9,7 @@ carry sub-fields — `misc.currency.symbol`, `misc.territory.alpha2`,
 `misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `httpmethod`,
 `httpstatus`, `iban-test`, `language`, `loglevel`, `mimetype`, `port`, `protocol`, `territory`,
 `timezone`, `tld` and `useragent` are [tables](../../README.md#table), so
-`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car` and
+`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `edge-name`, `edge-name-invalid` and
 `useragent` carry no key or name, so they are drawn from rather than selected in.
 `misc.useragent` carries `browser`, `device` and `os` beside the string, and `misc.car` a `make` and a `model`, until an international source replaces them.
 
@@ -115,24 +115,25 @@ giving that name no territory — spell it as the text `"UTC"`.
 ## Odd names
 
 People assume too much about names. Two tables hold names that break such an assumption, and each
-row names the belief it breaks in its `breaks` column:
+row's `breaks` column says which:
 
 - `misc.edge-name`: made-up names a form should accept, such as `Ng`, `J` and `Zoë Müller-Łukasiewicz`.
-  Its kind is `invented`, and no name is a real person's.
+  Its kind is `invented`. Each name is made up, not taken from a person, and a real person may
+  still have it. `breaks` holds the false belief the name breaks.
 - `misc.edge-name-invalid`: names a validator should refuse, such as an empty name, a name of digits
-  and a name with markup. Its kind is `invalid`.
+  and a name with markup. Its kind is `invalid`. `breaks` holds the rule the name breaks.
 
-`invalid` is the fourth kind in [Every shipped path](../../README.md#every-shipped-path). A path holds
-it only where a word of one of its segments is `invalid`, so no other path draws such a value, and
-[`docs/shipped-paths.md`](../shipped-paths.md) shows which paths do.
+[`docs/shipped-paths.md`](../shipped-paths.md) lists the kind of every path, and the README's
+[Every shipped path](../../README.md#every-shipped-path) says what `invalid` means.
 
-`{misc.edge-name}` prints a name, and a name keeps its row, so the name and the belief it breaks agree:
+`{/misc.edge-name}` prints a name, and a name keeps its row, so the name and what it breaks agree.
+A template is read from stdin:
 
 ```sh
-fejkdata '{/misc.edge-name as n}{n} breaks "{n.breaks}"'
+echo '{/misc.edge-name as n}{n} breaks "{n.breaks}"' | fejkdata
 ```
 
-No default path draws an odd name. To mix them in at a weight of your own, give a choice the weights:
+No path reads these tables, so none draws an odd name. To mix them in at a weight of your own, give a choice the weights:
 
 ```json
 [
