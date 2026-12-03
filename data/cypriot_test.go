@@ -3,6 +3,8 @@ package data_test
 import (
 	"regexp"
 	"testing"
+
+	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
 var greek = regexp.MustCompile(`^\p{Greek}+$`)
@@ -66,5 +68,21 @@ func TestCypriotWomenBearTheFeminineFormOfALastName(t *testing.T) {
 		if last[c.sex][c.name] != 0 {
 			t.Errorf("last-name.tsv has %q of sex %q", c.name, c.sex)
 		}
+	}
+}
+
+var tenDigits = regexp.MustCompile(`^[0-9]{10}$`)
+
+func TestCypriotIdentityCardNumberIsTenDigitsAndVaries(t *testing.T) {
+	f := shipped(t)
+	seen := map[string]int{}
+	fejktest.EachDraw(2000, func() string { return fejktest.Fake(t, f, "el_CY.identity-card-number") }, func(got string) {
+		if !tenDigits.MatchString(got) {
+			t.Fatalf("el_CY.identity-card-number = %q, want ten digits", got)
+		}
+		seen[got]++
+	})
+	if len(seen) < 1990 {
+		t.Errorf("2000 draws gave %d distinct numbers, want almost all of them", len(seen))
 	}
 }
