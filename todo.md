@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
-| 665 | 0.10.0 |  |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 671 | 0.10.0 |  |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
@@ -396,20 +395,6 @@
 - `DATA-LICENSES.md` 4
 
 Touches: none predicted; the change depends on what the cheapest cut of each file is.
-
-### 665. Add `en_IE`'s national personal id, the PPS number, with its check digits.
-
-Format: 7 digits, a mod-23 check letter and an optional second letter (https://en.wikipedia.org/wiki/Personal_Public_Service_Number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/en_IE/.fejkdata.json`
-- `data/en_IE/pps-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/ppsnumber.go`
-- `docs/locales/en_IE.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
 
