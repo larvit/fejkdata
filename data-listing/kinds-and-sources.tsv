@@ -15,7 +15,7 @@ cs_CZ.last-name	real	a language model's recall of names common in Czechia, not c
 cs_CZ.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 cs_CZ.person.first	real	a language model's recall of names common in Czechia, not checked against a register
 cs_CZ.person.last	real	a language model's recall of names common in Czechia, not checked against a register
-cs_CZ.person.prefix	real	hand-written
+cs_CZ.person.prefix	real	the Act on Higher Education Institutions
 cs_CZ.person.sex	real	Eurostat's table demo_pjan
 cs_CZ.sex	real	Eurostat's table demo_pjan
 cs_CZ.title	real	the Act on Higher Education Institutions
