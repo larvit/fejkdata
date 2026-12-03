@@ -16,6 +16,10 @@ class Published(unittest.TestCase):
 		with self.assertRaises(SystemExit):
 			names_hu.published("Dominik 1267\nOlivér 1268\n", "boys")
 
+	def test_a_name_with_no_count_exits(self) -> None:
+		with self.assertRaises(SystemExit):
+			names_hu.published("Dominik 1267\nOlivér\n", "boys")
+
 	def test_a_name_listed_twice_exits(self) -> None:
 		with self.assertRaises(SystemExit):
 			names_hu.published("Dominik 1267\nDominik 984\n", "boys")
