@@ -212,11 +212,11 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `el_GR/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Greece, written in Greek letters.
-  The project found no open bulk file of name counts from the Hellenic Statistical Authority, so none
-  is used. The commoner 80 names of each list are ranked from the most to the least common, each with
-  an estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the
-  count of the last rank. A last name has a row under each sex: a name that ends in `-όπουλος`,
-  `-ιδης`, `-αδης`, `-ος`, `-ης` or `-ας` (with or without an accent) has a feminine form, written by
+  The project found no table of Greek name counts under an open licence, so none is used.
+  The commoner 80 names of each list are ranked from the most to the least common, each with an
+  estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the count
+  of the last rank. A last name has a row under each sex: a name that ends in `-ος`,
+  `-ης` or `-ας` (with or without an accent) has a feminine form, written by
   `data-import/greek_last_names.py`, and any other name that doesn't end in `ς`, or ends in `ους`,
   such as `Γεωργίου`, is the same for both sexes
 - Licence: the project's own [LICENSE](LICENSE)
@@ -1236,7 +1236,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
-  `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`, `el_GR/title.tsv`, `misc/car.tsv`
+  `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
+  `el_GR/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`
   `el_CY/title.tsv` and `el_GR/title.tsv` have no source,
@@ -1374,9 +1375,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   Statistics Greenland's "Data and content may be used with attribution."; public domain
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
-  being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France, and
-  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland,
-  3 December 2026 for Cyprus and Greece;
+  being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
+  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, and 3 December 2026 for Cyprus
+  and Greece;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required
 - Rebuild: `data-import/sex-population.py`
