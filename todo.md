@@ -23,46 +23,10 @@
 | 671 | 0.10.0 | 670 |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 676 | 0.10.0 |  |  | **Add `fr_LU` with its given names by sex, last names and titles, and `fr_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 677 | 0.10.0 | 676 |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 682 | 0.10.0 |  |  | **Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 683 | 0.10.0 | 682 |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 688 | 0.10.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 689 | 0.10.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 701 | 0.10.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 713 | 0.10.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 718 | 0.10.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 719 | 0.10.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 724 | 0.10.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 725 | 0.10.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 782 | 0.10.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 778 | 0.10.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 780 | 0.10.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 2 | 3.3 |
 | 567 | 0.10.0 |  |  | **Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.** | 2 | 1 | 2 | 3 | 4 | 1 by 5, 3 by 4, 4 by 2 | 3.1 |
 | 572 | 0.10.0 | 567 |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.10.0 | 567 |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
-| 730 | 0.10.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 733 | 0.10.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 736 | 0.10.0 |  |  | **Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 739 | 0.10.0 |  |  | **Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 742 | 0.10.0 |  |  | **Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 745 | 0.10.0 |  |  | **Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 748 | 0.10.0 |  |  | **Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 751 | 0.10.0 |  |  | **Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 754 | 0.10.0 |  |  | **Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 757 | 0.10.0 |  |  | **Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 760 | 0.10.0 |  |  | **Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 763 | 0.10.0 |  |  | **Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 766 | 0.10.0 |  |  | **Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 769 | 0.10.0 |  |  | **Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 772 | 0.10.0 |  |  | **Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 775 | 0.10.0 |  |  | **Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 326 | 0.10.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 618 | 0.10.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 624 | 0.10.0 |  |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
@@ -75,15 +39,6 @@
 | 666 | 0.10.0 |  |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 672 | 0.10.0 | 670 |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 678 | 0.10.0 | 676 |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 684 | 0.10.0 | 682 |  | **Add `mt_MT.phone`, drawn from Malta's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 690 | 0.10.0 | 688 |  | **Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 696 | 0.10.0 | 694 |  | **Add `pl_PL.phone`, drawn from Poland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 702 | 0.10.0 | 700 |  | **Add `pt_PT.phone`, drawn from Portugal's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 708 | 0.10.0 | 706 |  | **Add `ro_RO.phone`, drawn from Romania's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 714 | 0.10.0 | 712 |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 720 | 0.10.0 | 718 |  | **Add `sl_SI.phone`, drawn from Slovenia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 726 | 0.10.0 | 724 |  | **Add `es_ES.phone`, drawn from Spain's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 784 | 0.10.0 | 782 |  | **Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 790 | 0.10.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 593 | 0.10.0 | 567 |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
 | 328 | 0.10.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
@@ -98,73 +53,21 @@
 | 667 | 0.10.0 |  |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 673 | 0.10.0 | 670 |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 679 | 0.10.0 | 676 |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 685 | 0.10.0 | 682 |  | **Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 691 | 0.10.0 | 688 |  | **Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 697 | 0.10.0 | 694 |  | **Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 703 | 0.10.0 | 700 |  | **Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 709 | 0.10.0 | 706 |  | **Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 715 | 0.10.0 | 712 |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 721 | 0.10.0 | 718 |  | **Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 727 | 0.10.0 | 724 |  | **Add `es_ES.company`, `es_ES.email` and `es_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 731 | 0.10.0 | 730 |  | **Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 626 | 0.10.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 732 | 0.10.0 | 626, 730 |  | **Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 734 | 0.10.0 | 733 |  | **Add `de_BE.company`, `de_BE.email` and `de_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 735 | 0.10.0 | 626, 733 |  | **Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 737 | 0.10.0 | 736 |  | **Add `lb_LU.company`, `lb_LU.email` and `lb_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 680 | 0.10.0 | 676 |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 738 | 0.10.0 | 680, 736 |  | **Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 740 | 0.10.0 | 739 |  | **Add `de_LU.company`, `de_LU.email` and `de_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 741 | 0.10.0 | 680, 739 |  | **Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 743 | 0.10.0 | 742 |  | **Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 744 | 0.10.0 | 742 |  | **Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 746 | 0.10.0 | 745 |  | **Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 668 | 0.10.0 |  |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 747 | 0.10.0 | 668, 745 |  | **Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 749 | 0.10.0 | 748 |  | **Add `en_MT.company`, `en_MT.email` and `en_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 686 | 0.10.0 | 682 |  | **Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 750 | 0.10.0 | 686, 748 |  | **Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 752 | 0.10.0 | 751 |  | **Add `tr_CY.company`, `tr_CY.email` and `tr_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 644 | 0.10.0 |  |  | **Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 753 | 0.10.0 | 644, 751 |  | **Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 755 | 0.10.0 | 754 |  | **Add `ca_ES.company`, `ca_ES.email` and `ca_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 728 | 0.10.0 | 724 |  | **Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 756 | 0.10.0 | 728, 754 |  | **Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 758 | 0.10.0 | 757 |  | **Add `eu_ES.company`, `eu_ES.email` and `eu_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 759 | 0.10.0 | 728, 757 |  | **Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 761 | 0.10.0 | 760 |  | **Add `gl_ES.company`, `gl_ES.email` and `gl_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 762 | 0.10.0 | 728, 760 |  | **Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 764 | 0.10.0 | 763 |  | **Add `fy_NL.company`, `fy_NL.email` and `fy_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 692 | 0.10.0 | 688 |  | **Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 765 | 0.10.0 | 692, 763 |  | **Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 767 | 0.10.0 | 766 |  | **Add `de_IT.company`, `de_IT.email` and `de_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 674 | 0.10.0 | 670 |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 768 | 0.10.0 | 674, 766 |  | **Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 770 | 0.10.0 | 769 |  | **Add `se_NO.company`, `se_NO.email` and `se_NO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 771 | 0.10.0 | 769 |  | **Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 773 | 0.10.0 | 772 |  | **Add `se_SE.company`, `se_SE.email` and `se_SE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 774 | 0.10.0 | 772 |  | **Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 776 | 0.10.0 | 775 |  | **Add `se_FI.company`, `se_FI.email` and `se_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 777 | 0.10.0 | 775 |  | **Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 779 | 0.10.0 | 778 |  | **Add `sv_AX.company`, `sv_AX.email` and `sv_AX.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 785 | 0.10.0 | 782 |  | **Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.10.0 |  | decision | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 805 | 0.10.0 |  |  | **Correct the README comparison table's count of countries with national ids and with a test series.** | 1 | 1 | 1 | 1 | 1 | 3 by 2 | 1.3 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 626 | 0.10.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 632 | 0.10.0 |  |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 638 | 0.10.0 |  |  | **Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 644 | 0.10.0 |  |  | **Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 650 | 0.10.0 |  |  | **Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 656 | 0.10.0 |  |  | **Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 662 | 0.10.0 |  |  | **Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 698 | 0.10.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 704 | 0.10.0 | 700 |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 710 | 0.10.0 | 706 |  | **Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 716 | 0.10.0 | 712 |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 722 | 0.10.0 | 718 |  | **Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 781 | 0.10.0 | 778 |  | **Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 786 | 0.10.0 | 782 |  | **Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 668 | 0.10.0 |  |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 674 | 0.10.0 | 670 |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 680 | 0.10.0 | 676 |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 792 | 0.10.0 |  |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 325 | 0.10.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 621 | 0.10.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
@@ -178,29 +81,65 @@
 | 669 | 0.10.0 | 668 |  | **Give `geo/IE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 675 | 0.10.0 | 674 |  | **Give `geo/IT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 681 | 0.10.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 687 | 0.10.0 | 686 |  | **Give `geo/MT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 693 | 0.10.0 | 692 |  | **Give `geo/NL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 699 | 0.10.0 | 698 |  | **Give `geo/PL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 705 | 0.10.0 | 704 |  | **Give `geo/PT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 711 | 0.10.0 | 710 |  | **Give `geo/RO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 717 | 0.10.0 | 716 |  | **Give `geo/SK`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 723 | 0.10.0 | 722 |  | **Give `geo/SI`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 729 | 0.10.0 | 728 |  | **Give `geo/ES`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 787 | 0.10.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 806 | 0.11.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
+| 682 | 0.11.0 |  |  | **Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 683 | 0.11.0 | 682 |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 688 | 0.11.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 689 | 0.11.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 694 | 0.11.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 695 | 0.11.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 700 | 0.11.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 701 | 0.11.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 706 | 0.11.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 707 | 0.11.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 712 | 0.11.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 713 | 0.11.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 718 | 0.11.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 719 | 0.11.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 724 | 0.11.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 725 | 0.11.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 782 | 0.11.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 783 | 0.11.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 778 | 0.11.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 780 | 0.11.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 2 | 3.3 |
 | 252 | 0.11.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
 | 568 | 0.11.0 | 567 |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 2 | 2.7 |
 | 220 | 0.11.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 5 by 5 | 2.7 |
 | 30 | 0.11.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 2.6 |
 | 534 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 2.6 |
+| 730 | 0.11.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 733 | 0.11.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 736 | 0.11.0 |  |  | **Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 739 | 0.11.0 |  |  | **Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 742 | 0.11.0 |  |  | **Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 745 | 0.11.0 |  |  | **Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 748 | 0.11.0 |  |  | **Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 751 | 0.11.0 |  |  | **Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 754 | 0.11.0 |  |  | **Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 757 | 0.11.0 |  |  | **Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 760 | 0.11.0 |  |  | **Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 763 | 0.11.0 |  |  | **Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 766 | 0.11.0 |  |  | **Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 769 | 0.11.0 |  |  | **Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 772 | 0.11.0 |  |  | **Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 775 | 0.11.0 |  |  | **Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 255 | 0.11.0 |  |  | **Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 1, 3 by 3, 2 by 2 | 2.5 |
 | 117 | 0.11.0 |  |  | **List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 4 | 2.5 |
 | 596 | 0.11.0 |  | owner | **Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 4 | 2.4 |
 | 168 | 0.11.0 |  | principle | **Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
 | 457 | 0.11.0 |  |  | **Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
 | 257 | 0.11.0 |  |  | **Add `misc.ean`, `upc`, `gtin`, `isbn`, `issn`, `imei`, `asin` and `sku`, with their check digits, under GS1's demo prefix 952 where one applies.** | 2 | 1 | 2 | 3 | 4 | 1 by 2, 2 by 3, 3 by 3 | 2.2 |
+| 684 | 0.11.0 | 682 |  | **Add `mt_MT.phone`, drawn from Malta's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 690 | 0.11.0 | 688 |  | **Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 696 | 0.11.0 | 694 |  | **Add `pl_PL.phone`, drawn from Poland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 702 | 0.11.0 | 700 |  | **Add `pt_PT.phone`, drawn from Portugal's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 708 | 0.11.0 | 706 |  | **Add `ro_RO.phone`, drawn from Romania's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 714 | 0.11.0 | 712 |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 720 | 0.11.0 | 718 |  | **Add `sl_SI.phone`, drawn from Slovenia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 726 | 0.11.0 | 724 |  | **Add `es_ES.phone`, drawn from Spain's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 784 | 0.11.0 | 782 |  | **Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 389 | 0.11.0 |  |  | **Add `misc.rrule`, recurrence rules a test checks against RFC 5545's grammar.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2 by 1, 3 by 2 | 2.2 |
 | 530 | 0.11.0 |  |  | **Draw `en_US.ssn` from the series the SSA never issues, area `000`, `666` or `900` to `999`, and say in the README which checker refuses it.** | 2 | 2 | 2 | 4 | 3 | 3.3 by 6 | 2.2 |
 | 406 | 0.11.0 |  |  | **Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.** | 2 | 1 | 1 | 2 | 2 | 1 by 2, 4 by 2 | 2.2 |
@@ -234,6 +173,51 @@
 | 605 | 0.11.0 |  |  | **Run linked templates from the Python and npm packages, with a function that takes each template and its count.** | 2 | 2 | 3 | 5 | 3 | 1.3 by 4 | 1.7 |
 | 196 | 0.11.0 |  | decision | **Name, in the error for a reference nothing loaded provides, the module the reader's manifest reads by default that would provide it, or say none does.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 5 by 6 | 1.7 |
 | 263 | 0.11.0 |  |  | **Add `misc.color` names with their hex, rgb, hsl and cmyk forms.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 1 | 1.7 |
+| 685 | 0.11.0 | 682 |  | **Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 691 | 0.11.0 | 688 |  | **Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 697 | 0.11.0 | 694 |  | **Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 703 | 0.11.0 | 700 |  | **Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 709 | 0.11.0 | 706 |  | **Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 715 | 0.11.0 | 712 |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 721 | 0.11.0 | 718 |  | **Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 727 | 0.11.0 | 724 |  | **Add `es_ES.company`, `es_ES.email` and `es_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 731 | 0.11.0 | 730 |  | **Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 732 | 0.11.0 | 626, 730 |  | **Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 734 | 0.11.0 | 733 |  | **Add `de_BE.company`, `de_BE.email` and `de_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 735 | 0.11.0 | 626, 733 |  | **Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 737 | 0.11.0 | 736 |  | **Add `lb_LU.company`, `lb_LU.email` and `lb_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 738 | 0.11.0 | 680, 736 |  | **Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 740 | 0.11.0 | 739 |  | **Add `de_LU.company`, `de_LU.email` and `de_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 741 | 0.11.0 | 680, 739 |  | **Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 743 | 0.11.0 | 742 |  | **Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 744 | 0.11.0 | 742 |  | **Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 746 | 0.11.0 | 745 |  | **Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 747 | 0.11.0 | 668, 745 |  | **Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 749 | 0.11.0 | 748 |  | **Add `en_MT.company`, `en_MT.email` and `en_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 686 | 0.11.0 | 682 |  | **Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 750 | 0.11.0 | 686, 748 |  | **Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 752 | 0.11.0 | 751 |  | **Add `tr_CY.company`, `tr_CY.email` and `tr_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 753 | 0.11.0 | 644, 751 |  | **Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 755 | 0.11.0 | 754 |  | **Add `ca_ES.company`, `ca_ES.email` and `ca_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 728 | 0.11.0 | 724 |  | **Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 756 | 0.11.0 | 728, 754 |  | **Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 758 | 0.11.0 | 757 |  | **Add `eu_ES.company`, `eu_ES.email` and `eu_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 759 | 0.11.0 | 728, 757 |  | **Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 761 | 0.11.0 | 760 |  | **Add `gl_ES.company`, `gl_ES.email` and `gl_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 762 | 0.11.0 | 728, 760 |  | **Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 764 | 0.11.0 | 763 |  | **Add `fy_NL.company`, `fy_NL.email` and `fy_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 692 | 0.11.0 | 688 |  | **Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 765 | 0.11.0 | 692, 763 |  | **Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 767 | 0.11.0 | 766 |  | **Add `de_IT.company`, `de_IT.email` and `de_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 768 | 0.11.0 | 674, 766 |  | **Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 770 | 0.11.0 | 769 |  | **Add `se_NO.company`, `se_NO.email` and `se_NO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 771 | 0.11.0 | 769 |  | **Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 773 | 0.11.0 | 772 |  | **Add `se_SE.company`, `se_SE.email` and `se_SE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 774 | 0.11.0 | 772 |  | **Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 776 | 0.11.0 | 775 |  | **Add `se_FI.company`, `se_FI.email` and `se_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 777 | 0.11.0 | 775 |  | **Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 779 | 0.11.0 | 778 |  | **Add `sv_AX.company`, `sv_AX.email` and `sv_AX.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 785 | 0.11.0 | 782 |  | **Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 405 | 0.11.0 |  |  | **Let `repeat` take a range, such as 5 to 15, drawing the count on each render.** | 2 | 1 | 1 | 2 | 3 | 1 by 2, 4 by 2 | 1.7 |
 | 13 | 0.11.0 |  | defect | **Place xlsx cells by their `r` reference in `data-import/xlsx.py`.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.2 by 2 | 1.6 |
 | 165 | 0.11.0 |  |  | **Let a table carry `name` with neither `key` nor `parent`, and list the rows a name matches by their line where it matches several.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 2 | 1.6 |
@@ -258,8 +242,24 @@
 | 163 | 0.11.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
 | 194 | 0.11.0 |  | decision | **Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.** | 2 | 1 | 2 | 3 | 4 | 1 by 1, 5 by 4 | 1.2 |
 | 573 | 0.11.0 | 567, 568, 569, 570, 571, 572 |  | **Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 2 | 1.2 |
+| 698 | 0.11.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 704 | 0.11.0 | 700 |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 710 | 0.11.0 | 706 |  | **Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 716 | 0.11.0 | 712 |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 722 | 0.11.0 | 718 |  | **Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 781 | 0.11.0 | 778 |  | **Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 786 | 0.11.0 | 782 |  | **Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 269 | 0.11.0 |  |  | **Add `misc.direction`, `misc.continent` and `misc.ulid`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 1 | 1.2 |
 | 361 | 0.11.0 |  |  | **Test `@larvit/fejkdata` in the gate on Node, Bun, Deno and a headless browser, and pin that its seeded renders match the Go library's byte for byte.** | 3 | 1 | 2 | 4 | 4 | 1.2 by 4 | 1.2 |
+| 687 | 0.11.0 | 686 |  | **Give `geo/MT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 693 | 0.11.0 | 692 |  | **Give `geo/NL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 699 | 0.11.0 | 698 |  | **Give `geo/PL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 705 | 0.11.0 | 704 |  | **Give `geo/PT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 711 | 0.11.0 | 710 |  | **Give `geo/RO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 717 | 0.11.0 | 716 |  | **Give `geo/SK`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 723 | 0.11.0 | 722 |  | **Give `geo/SI`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 729 | 0.11.0 | 728 |  | **Give `geo/ES`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 787 | 0.11.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 161 | 0.11.0 |  |  | **Let a field whose name starts or ends with whitespace be bound to a name, or refuse such an identifier, so `{ x as p}` means one thing.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 1 | 1.1 |
 | 29 | 0.11.0 |  |  | **Let a path go from a selected row into the template beside its family: `geo.US.locality[1714000].address`.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 3 | 1.0 |
 | 604 | 0.11.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 5 | 1 by 3, 5 by 3 | 1.0 |
@@ -490,6 +490,997 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
+
+### 567. Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.
+
+From a user's feedback, citing `awesome-falsehoods-programmers-believe`: people assume too much about names and addresses. The engine carries any string, but the shipped data holds few odd ones. Default draws keep their real weights; a user mixes odd values in at a weight of their own.
+
+A bench of the audience picks the spelling, and the column that names the broken assumption (working name `breaks`). Weigh a locale's own odd values, `sv_SE.edge`, against `misc`. Goal 3 has a fourth kind, invalid, so `internal/shipped` and `testdata/listing_shape.txt` need that kind word. Ship one small table with it, names, so the shape is proven. An odd value is never a real person's and reaches nothing real.
+
+Touches:
+
+- `internal/shipped/listing.go`: `KindWords`
+- `testdata/listing_shape.txt`
+- `data/misc/edge-name.json`
+- `data/misc/edge-name.tsv`
+- `data/misc/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/misc.md`
+- `README.md`: `## Goals`, `### Locale categories`
+- `data/generator_test.go`
+- `docs/decisions.md`
+- `AGENTS.md`: `# Decisions` (small)
+
+### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
+
+Check the list's licence and add it to `DATA-LICENSES.md`. Unicode: decomposed accents, zero-width, right-to-left, astral, `İ` and `ı`, `ß`, lookalikes, odd spaces. Emoji: skin tones, flags, joined families, keycaps. Lookalikes: `null`, `true`, `=1+1`, `1/2`, `MARCH1`. A tab, line break or NUL needs an escape in a TSV cell, or a JSON category. Rows with brackets or quotes need item 166 where the cell is a key. A test renders every row through each format that can carry it and reads it back, and checks the refusal or the folding in the others.
+
+Touches:
+
+- `data-import/naughty.py`
+- `data/misc/edge-string.json`
+- `data/misc/edge-string.tsv`
+- `data/misc/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `format_test.go`
+- `docs/locales/misc.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 589. Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.
+
+The round trip today is through Python's CSV and JSON readers, run once by hand: 516 strings, no mismatch. Pin both images to a full patch version.
+
+Compare the value only where the format can carry it. Test the rest on their own: `sql` and `pgcopy` refuse a NUL, or follow whatever item 566 ships, and `tsv` turns tabs and line breaks into spaces.
+
+Touches:
+
+- `compose.yaml`
+- `.github/workflows/test.yml`
+- `cli/dbload_test.go`
+- `README.md`: `## Development`
+
+### 569. Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.
+
+A handful of common real names per script, from an open source such as Wikidata, each with its script as a column. Each row carries a romanized column, as the `slugify` decision says, so an email can be built from it.
+
+Touches:
+
+- `data-import/edge-names.py`
+- `data/misc/edge-name-script.json`
+- `data/misc/edge-name-script.tsv`
+- `data/misc/.fejkdata.json`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/misc.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
+
+Find the numbering plan and its licence first.
+
+Touches:
+
+- `data/is_IS/.fejkdata.json`
+- `data/is_IS/phone.json`
+- `data/is_IS/phone-mobile.json`
+- `data/is_IS/phone-fixed.json`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 618. Add `de_AT.phone`, drawn from Austria's numbering plan.
+
+Touches:
+
+- `data/de_AT/.fejkdata.json`
+- `data/de_AT/phone.json`
+- `data/de_AT/phone-mobile.json`
+- `data/de_AT/phone-fixed.json`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 624. Add `nl_BE.phone`, drawn from Belgium's numbering plan.
+
+Touches:
+
+- `data/nl_BE/.fejkdata.json`
+- `data/nl_BE/phone.json`
+- `data/nl_BE/phone-mobile.json`
+- `data/nl_BE/phone-fixed.json`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 630. Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.
+
+Touches:
+
+- `data/bg_BG/.fejkdata.json`
+- `data/bg_BG/phone.json`
+- `data/bg_BG/phone-mobile.json`
+- `data/bg_BG/phone-fixed.json`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 636. Add `hr_HR.phone`, drawn from Croatia's numbering plan.
+
+Touches:
+
+- `data/hr_HR/.fejkdata.json`
+- `data/hr_HR/phone.json`
+- `data/hr_HR/phone-mobile.json`
+- `data/hr_HR/phone-fixed.json`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 642. Add `el_CY.phone`, drawn from Cyprus's numbering plan.
+
+Touches:
+
+- `data/el_CY/.fejkdata.json`
+- `data/el_CY/phone.json`
+- `data/el_CY/phone-mobile.json`
+- `data/el_CY/phone-fixed.json`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 648. Add `cs_CZ.phone`, drawn from Czechia's numbering plan.
+
+Touches:
+
+- `data/cs_CZ/.fejkdata.json`
+- `data/cs_CZ/phone.json`
+- `data/cs_CZ/phone-mobile.json`
+- `data/cs_CZ/phone-fixed.json`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 654. Add `el_GR.phone`, drawn from Greece's numbering plan.
+
+Touches:
+
+- `data/el_GR/.fejkdata.json`
+- `data/el_GR/phone.json`
+- `data/el_GR/phone-mobile.json`
+- `data/el_GR/phone-fixed.json`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 660. Add `hu_HU.phone`, drawn from Hungary's numbering plan.
+
+Touches:
+
+- `data/hu_HU/.fejkdata.json`
+- `data/hu_HU/phone.json`
+- `data/hu_HU/phone-mobile.json`
+- `data/hu_HU/phone-fixed.json`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 666. Add `en_IE.phone`, drawn from Ireland's numbering plan.
+
+Touches:
+
+- `data/en_IE/.fejkdata.json`
+- `data/en_IE/phone.json`
+- `data/en_IE/phone-mobile.json`
+- `data/en_IE/phone-fixed.json`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 672. Add `it_IT.phone`, drawn from Italy's numbering plan.
+
+Touches:
+
+- `data/it_IT/.fejkdata.json`
+- `data/it_IT/phone.json`
+- `data/it_IT/phone-mobile.json`
+- `data/it_IT/phone-fixed.json`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 678. Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.
+
+Touches:
+
+- `data/fr_LU/.fejkdata.json`
+- `data/fr_LU/phone.json`
+- `data/fr_LU/phone-mobile.json`
+- `data/fr_LU/phone-fixed.json`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 790. Add `kl_GL.phone`, drawn from Greenland's numbering plan.
+
+Touches:
+
+- `data/kl_GL/.fejkdata.json`
+- `data/kl_GL/phone.json`
+- `data/kl_GL/phone-mobile.json`
+- `data/kl_GL/phone-fixed.json`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
+
+Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
+
+Touches:
+
+- `data/misc/invalid-iban.json`
+- `data/misc/invalid-creditcard.json`
+- `data/misc/invalid-id.json`
+- `data/misc/invalid-id.tsv`
+- `data/misc/.fejkdata.json`
+- `data/fr_FR/nir.json`
+- `data/fr_FR/department.tsv`
+- `nir_test.go`
+- `iban_test.go`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/fr_FR.md`: `## NIR`
+- `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
+
+### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
+
+Touches:
+
+- `data/is_IS/.fejkdata.json`
+- `data/is_IS/company.json`
+- `data/is_IS/company-word.json`
+- `data/is_IS/date.json`
+- `data/is_IS/email.json`
+- `data-import/company-is.py`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 619. Add `de_AT.company`, `de_AT.email` and `de_AT.date`.
+
+Touches:
+
+- `data/de_AT/.fejkdata.json`
+- `data/de_AT/company.json`
+- `data/de_AT/company-word.json`
+- `data/de_AT/date.json`
+- `data/de_AT/email.json`
+- `data-import/company-at.py`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 625. Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.
+
+Touches:
+
+- `data/nl_BE/.fejkdata.json`
+- `data/nl_BE/company.json`
+- `data/nl_BE/company-word.json`
+- `data/nl_BE/date.json`
+- `data/nl_BE/email.json`
+- `data-import/company-be.py`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 631. Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.
+
+Touches:
+
+- `data/bg_BG/.fejkdata.json`
+- `data/bg_BG/company.json`
+- `data/bg_BG/company-word.json`
+- `data/bg_BG/date.json`
+- `data/bg_BG/email.json`
+- `data-import/company-bg.py`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 637. Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.
+
+Touches:
+
+- `data/hr_HR/.fejkdata.json`
+- `data/hr_HR/company.json`
+- `data/hr_HR/company-word.json`
+- `data/hr_HR/date.json`
+- `data/hr_HR/email.json`
+- `data-import/company-hr.py`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 643. Add `el_CY.company`, `el_CY.email` and `el_CY.date`.
+
+Touches:
+
+- `data/el_CY/.fejkdata.json`
+- `data/el_CY/company.json`
+- `data/el_CY/company-word.json`
+- `data/el_CY/date.json`
+- `data/el_CY/email.json`
+- `data-import/company-cy.py`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 649. Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.
+
+Touches:
+
+- `data/cs_CZ/.fejkdata.json`
+- `data/cs_CZ/company.json`
+- `data/cs_CZ/company-word.json`
+- `data/cs_CZ/date.json`
+- `data/cs_CZ/email.json`
+- `data-import/company-cz.py`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 655. Add `el_GR.company`, `el_GR.email` and `el_GR.date`.
+
+Touches:
+
+- `data/el_GR/.fejkdata.json`
+- `data/el_GR/company.json`
+- `data/el_GR/company-word.json`
+- `data/el_GR/date.json`
+- `data/el_GR/email.json`
+- `data-import/company-gr.py`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 661. Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.
+
+Touches:
+
+- `data/hu_HU/.fejkdata.json`
+- `data/hu_HU/company.json`
+- `data/hu_HU/company-word.json`
+- `data/hu_HU/date.json`
+- `data/hu_HU/email.json`
+- `data-import/company-hu.py`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 667. Add `en_IE.company`, `en_IE.email` and `en_IE.date`.
+
+Touches:
+
+- `data/en_IE/.fejkdata.json`
+- `data/en_IE/company.json`
+- `data/en_IE/company-word.json`
+- `data/en_IE/date.json`
+- `data/en_IE/email.json`
+- `data-import/company-ie.py`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 673. Add `it_IT.company`, `it_IT.email` and `it_IT.date`.
+
+Touches:
+
+- `data/it_IT/.fejkdata.json`
+- `data/it_IT/company.json`
+- `data/it_IT/company-word.json`
+- `data/it_IT/date.json`
+- `data/it_IT/email.json`
+- `data-import/company-it.py`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 679. Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.
+
+Touches:
+
+- `data/fr_LU/.fejkdata.json`
+- `data/fr_LU/company.json`
+- `data/fr_LU/company-word.json`
+- `data/fr_LU/date.json`
+- `data/fr_LU/email.json`
+- `data-import/company-lu.py`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 791. Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.
+
+Touches:
+
+- `data/kl_GL/.fejkdata.json`
+- `data/kl_GL/company.json`
+- `data/kl_GL/company-word.json`
+- `data/kl_GL/date.json`
+- `data/kl_GL/email.json`
+- `data-import/company-gl.py`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
+
+Ends the decision "`et_EE`'s names are a language model's recall".
+
+Change `data-import/names-ee.py` to read the office's published counts by sex and year, as `names-de.py` reads Munich's, and keep the feminine form of a Russian surname under `f`. Name the licence, its share-alike terms and the attribution in `DATA-LICENSES.md`, and say in the README's License section what share-alike data asks of a user: the table needs its attribution, and a changed copy stays CC BY-SA 4.0. Remove `et_EE.first-name` and `et_EE.last-name` from the name-table principle's list in `AGENTS.md`.
+
+Touches:
+
+- `data-import/names-ee.py`: `feminine`, `lasts`, `main`
+- `data/et_EE/first-name.tsv`
+- `data/et_EE/last-name.tsv`
+- `data/estonian_test.go`: `TestEstonianNamesWeighByRankAndTheRarerOnesShareTheLast`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `README.md`: `## License`
+- `AGENTS.md`: `## Project principles` (small), `# Decisions` (small)
+- `docs/decisions.md`
+- `docs/locales/et_EE.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+
+### 805. Correct the README comparison table's count of countries with national ids and with a test series.
+
+The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and the Applied-by list of the test-series principle in AGENTS.md names more than four. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
+
+Touches:
+
+- `README.md`: lines 89-89 (small)
+
+### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
+
+Read them from the register the streets item names, Staðfangaskrá, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/IS/.fejkdata.json`
+- `data/geo/IS/fs.go`
+- `data/geo/IS/address.json`
+- `data/geo/IS/locality.json`
+- `data/geo/IS/municipality.json`
+- `data/geo/IS/postal-code.json`
+- `data/geo/IS/region.json`
+- `data/is_IS/address.json`
+- `data/is_IS/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-is.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/is_IS.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 620. Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/AT/.fejkdata.json`
+- `data/geo/AT/fs.go`
+- `data/geo/AT/address.json`
+- `data/geo/AT/locality.json`
+- `data/geo/AT/municipality.json`
+- `data/geo/AT/postal-code.json`
+- `data/geo/AT/region.json`
+- `data/de_AT/address.json`
+- `data/de_AT/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-at.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/de_AT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 626. Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/BE/.fejkdata.json`
+- `data/geo/BE/fs.go`
+- `data/geo/BE/address.json`
+- `data/geo/BE/locality.json`
+- `data/geo/BE/municipality.json`
+- `data/geo/BE/postal-code.json`
+- `data/geo/BE/region.json`
+- `data/nl_BE/address.json`
+- `data/nl_BE/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-be.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/nl_BE.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 632. Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/BG/.fejkdata.json`
+- `data/geo/BG/fs.go`
+- `data/geo/BG/address.json`
+- `data/geo/BG/locality.json`
+- `data/geo/BG/municipality.json`
+- `data/geo/BG/postal-code.json`
+- `data/geo/BG/region.json`
+- `data/bg_BG/address.json`
+- `data/bg_BG/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-bg.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/bg_BG.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 638. Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/HR/.fejkdata.json`
+- `data/geo/HR/fs.go`
+- `data/geo/HR/address.json`
+- `data/geo/HR/locality.json`
+- `data/geo/HR/municipality.json`
+- `data/geo/HR/postal-code.json`
+- `data/geo/HR/region.json`
+- `data/hr_HR/address.json`
+- `data/hr_HR/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-hr.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/hr_HR.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 644. Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/CY/.fejkdata.json`
+- `data/geo/CY/fs.go`
+- `data/geo/CY/address.json`
+- `data/geo/CY/locality.json`
+- `data/geo/CY/municipality.json`
+- `data/geo/CY/postal-code.json`
+- `data/geo/CY/region.json`
+- `data/el_CY/address.json`
+- `data/el_CY/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-cy.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/el_CY.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 650. Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/CZ/.fejkdata.json`
+- `data/geo/CZ/fs.go`
+- `data/geo/CZ/address.json`
+- `data/geo/CZ/locality.json`
+- `data/geo/CZ/municipality.json`
+- `data/geo/CZ/postal-code.json`
+- `data/geo/CZ/region.json`
+- `data/cs_CZ/address.json`
+- `data/cs_CZ/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-cz.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/cs_CZ.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 656. Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/GR/.fejkdata.json`
+- `data/geo/GR/fs.go`
+- `data/geo/GR/address.json`
+- `data/geo/GR/locality.json`
+- `data/geo/GR/municipality.json`
+- `data/geo/GR/postal-code.json`
+- `data/geo/GR/region.json`
+- `data/el_GR/address.json`
+- `data/el_GR/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-gr.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/el_GR.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 662. Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/HU/.fejkdata.json`
+- `data/geo/HU/fs.go`
+- `data/geo/HU/address.json`
+- `data/geo/HU/locality.json`
+- `data/geo/HU/municipality.json`
+- `data/geo/HU/postal-code.json`
+- `data/geo/HU/region.json`
+- `data/hu_HU/address.json`
+- `data/hu_HU/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-hu.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/hu_HU.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 668. Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/IE/.fejkdata.json`
+- `data/geo/IE/fs.go`
+- `data/geo/IE/address.json`
+- `data/geo/IE/locality.json`
+- `data/geo/IE/municipality.json`
+- `data/geo/IE/postal-code.json`
+- `data/geo/IE/region.json`
+- `data/en_IE/address.json`
+- `data/en_IE/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-ie.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/en_IE.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 674. Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/IT/.fejkdata.json`
+- `data/geo/IT/fs.go`
+- `data/geo/IT/address.json`
+- `data/geo/IT/locality.json`
+- `data/geo/IT/municipality.json`
+- `data/geo/IT/postal-code.json`
+- `data/geo/IT/region.json`
+- `data/it_IT/address.json`
+- `data/it_IT/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-it.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/it_IT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 680. Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/LU/.fejkdata.json`
+- `data/geo/LU/fs.go`
+- `data/geo/LU/address.json`
+- `data/geo/LU/locality.json`
+- `data/geo/LU/municipality.json`
+- `data/geo/LU/postal-code.json`
+- `data/geo/LU/region.json`
+- `data/fr_LU/address.json`
+- `data/fr_LU/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-lu.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/fr_LU.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 792. Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.
+
+Read them from the register the streets item uses, where it holds them; else find an open source first.
+
+Touches:
+
+- `data/geo/GL/.fejkdata.json`
+- `data/geo/GL/fs.go`
+- `data/geo/GL/address.json`
+- `data/geo/GL/locality.json`
+- `data/geo/GL/municipality.json`
+- `data/geo/GL/postal-code.json`
+- `data/geo/GL/region.json`
+- `data/kl_GL/address.json`
+- `data/kl_GL/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-gl.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 325. Give `geo/IS`'s places their streets.
+
+Staðfangaskrá, Iceland's address register, holds every street with its póstnúmer.
+
+Touches:
+
+- `data/geo/IS/street.json`
+- `data/geo/IS/.fejkdata.json`
+- `data-import/geo-is.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 621. Give `geo/AT`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/AT/street.json`
+- `data/geo/AT/.fejkdata.json`
+- `data-import/geo-at.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 627. Give `geo/BE`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/BE/street.json`
+- `data/geo/BE/.fejkdata.json`
+- `data-import/geo-be.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 633. Give `geo/BG`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/BG/street.json`
+- `data/geo/BG/.fejkdata.json`
+- `data-import/geo-bg.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 639. Give `geo/HR`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/HR/street.json`
+- `data/geo/HR/.fejkdata.json`
+- `data-import/geo-hr.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 645. Give `geo/CY`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/CY/street.json`
+- `data/geo/CY/.fejkdata.json`
+- `data-import/geo-cy.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 651. Give `geo/CZ`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/CZ/street.json`
+- `data/geo/CZ/.fejkdata.json`
+- `data-import/geo-cz.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 657. Give `geo/GR`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/GR/street.json`
+- `data/geo/GR/.fejkdata.json`
+- `data-import/geo-gr.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 663. Give `geo/HU`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/HU/street.json`
+- `data/geo/HU/.fejkdata.json`
+- `data-import/geo-hu.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 669. Give `geo/IE`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/IE/street.json`
+- `data/geo/IE/.fejkdata.json`
+- `data-import/geo-ie.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 675. Give `geo/IT`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/IT/street.json`
+- `data/geo/IT/.fejkdata.json`
+- `data-import/geo-it.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 681. Give `geo/LU`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/LU/street.json`
+- `data/geo/LU/.fejkdata.json`
+- `data-import/geo-lu.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 793. Give `geo/GL`'s places their streets.
+
+Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
+
+Touches:
+
+- `data/geo/GL/street.json`
+- `data/geo/GL/.fejkdata.json`
+- `data-import/geo-gl.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
+
+The human chose this when asked whether a locale's `word` should be a project principle: "Why without rude words? Skip that rule, just random instead and then make it a principle."
+
+Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete `TestLocaleWordTablesDropTheRudeWordsListed` from `data/locale_word_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Revise the three decisions that cite this item, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
+
+Touches:
+
+- `data-import/wordtables.py`: `rude`, `rows`, `main`
+- `data-import/wordtables_test.py`
+- `data-import/word-us.py`: `rude_domains`, `candidates`
+- `data-import/word-se.py`
+- `data-import/word-no.py`
+- `data-import/word-dk.py`
+- `data-import/word-fi.py`
+- `data-import/word-de.py`
+- `data/sv_SE/word-noun.tsv`
+- `data/en_US/word-noun.tsv`
+- `data/en_US/word-adj.tsv`
+- `data/nb_NO/word-noun.tsv`
+- `data/nn_NO/word-noun.tsv`
+- `data/da_DK/word-noun.tsv`
+- `data/fi_FI/word-noun.tsv`
+- `data/de_DE/word-noun.tsv`
+- `data/locale_word_test.go`: `TestLocaleWordTablesDropTheRudeWordsListed`
+- `data/english_test.go`: `TestEnglishWordTablesDropProperNounsAndSlurs`
+- `README.md`: `### Locale categories`
+- `docs/locales/sv_SE.md`: `## Swedish words` (small)
+- `docs/locales/en_US.md`: `## English words` (small)
+- `docs/locales/nb_NO.md`: `## Norwegian words` (small)
+- `docs/locales/nn_NO.md`: `## Nynorsk words` (small)
+- `docs/locales/da_DK.md`: `## Danish words` (small)
+- `docs/locales/fi_FI.md`: `## Finnish words` (small)
+- `docs/locales/de_DE.md`: `## German words` (small)
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `AGENTS.md`: `## Project principles` (small)
+- `docs/decisions.md`
+
+### 806. Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.
+
+`geo.SE.address` draws a street and a postal code each on its own inside one postort, so it can print a code its street never runs under. The maintainer ruled out Lantmäteriet's address data on 2026-12-03. The project takes ODbL, and OpenStreetMap tags an address with `addr:street` and `addr:postcode`.
+
+Count, per postort, the Swedish objects that carry both tags, against the streets `data/geo/SE/street.tsv` ships. Record the coverage in `docs/research/research-geo-se.md`. Where the tags cover the country well enough to pair every shipped street, file the item that pairs `geo.SE` as item 63 paired Norway. Otherwise say so in the decision on paired streets, and name the coverage found.
+
+Touches:
+
+- `docs/research/research-geo-se.md`
+- `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
 
 ### 682. Add `mt_MT` with its given names by sex, last names and titles, and `mt_MT.person`.
 
@@ -811,67 +1802,76 @@ Touches:
 - `README.md`: `counts and lists` (small)
 - `data/sv_AX/henkilotunnus.json`
 
-### 567. Ship a home for odd values, such as `misc.edge.name`, whose rows each say which assumption they break, with invalid values only under a path that says `invalid`.
+### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
-From a user's feedback, citing `awesome-falsehoods-programmers-believe`: people assume too much about names and addresses. The engine carries any string, but the shipped data holds few odd ones. Default draws keep their real weights; a user mixes odd values in at a weight of their own.
+The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what that chunk dropped: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 285ed85:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in both workflows, and the README's Install line and secret bullet.
 
-A bench of the audience picks the spelling, and the column that names the broken assumption (working name `breaks`). Weigh a locale's own odd values, `sv_SE.edge`, against `misc`. Goal 3 has a fourth kind, invalid, so `internal/shipped` and `testdata/listing_shape.txt` need that kind word. Ship one small table with it, names, so the shape is proven. An odd value is never a real person's and reaches nothing real.
+### 568. Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.
 
-Touches:
+Cover: a single name, one letter, `O'Brien` with both apostrophes, `St. John`, `de la Cruz`, hyphenated and spaced double surnames, Spanish two-part surnames, `Null`, `True`, `Test`, digits, inner capitals, equal first and last names, a suffix, ALL CAPS, lower case, `Last, First`, and family name first. Draw from W3C's "Personal names around the world" and the names gist, and cite them.
 
-- `internal/shipped/listing.go`: `KindWords`
-- `testdata/listing_shape.txt`
-- `data/misc/edge-name.json`
-- `data/misc/edge-name.tsv`
-- `data/misc/.fejkdata.json`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/misc.md`
-- `README.md`: `## Goals`, `### Locale categories`
-- `data/generator_test.go`
-- `docs/decisions.md`
-- `AGENTS.md`: `# Decisions` (small)
+### 534. Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.
 
-### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
+The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) at 722762ad (PR #554) and at 70dc8bbb (PR #557) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88, 6.50, 6.13 and 6.00, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63, 6.88, 6.75 and 6.63, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50, 7.13, 6.63 and 6.75 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50, 7.00, 6.63 and 6.50, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
 
-Check the list's licence and add it to `DATA-LICENSES.md`. Unicode: decomposed accents, zero-width, right-to-left, astral, `İ` and `ı`, `ß`, lookalikes, odd spaces. Emoji: skin tones, flags, joined families, keycaps. Lookalikes: `null`, `true`, `=1+1`, `1/2`, `MARCH1`. A tab, line break or NUL needs an escape in a TSV cell, or a JSON category. Rows with brackets or quotes need item 166 where the cell is a key. A test renders every row through each format that can carry it and reads it back, and checks the refusal or the folding in the others.
+- Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: dotted string keys and `first[:atLen]` shaped to keep the render env off the heap, not by meaning
+- Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: one rule, a name keeps one pick, enforced across render, tree and fence/names that must agree
+- Locality: `internal/engine/render/pick.go:157` `readPath`: frame swaps, framesFrom's memo and steppedDown pins; unclear that sibling fields reach one memo entry
+- Locality: `internal/engine/render/render.go:32` `render`: the type switch must stay in step with tree.RenderEdges by convention only
+- Locality: `internal/engine/tree/renderedge.go:34` `RenderEdges`: a render path added without its Rendered method leaves a hole in three fences
+- Shape: `internal/engine/load/read.go:121` `compileNamedRead`: `Read.tail` is relative to the name while levels and steps span the path, and no type says which
+- Self-sufficiency: `internal/engine/fence/names/pickreads.go:73` `keyOf`: agrees with grammar's JoinSegments only for the inputs it sees, which nothing states
+- Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: early return justified by an invariant whose source wasn't found
+- Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: rendersField adds a fourth, negative condition the doc doesn't list
+- Shape: `internal/engine/tree/loadfinds.go:12` `LoadFinds`: tree holds cross-phase working state, not only node types
+- Shape: `internal/engine/fence/names/refusetwicedrawn.go:32` `readTwiceApart`: nearly the same boolean over route ends as readsFieldApart, and nothing says why they stay separate
+- Self-sufficiency: `internal/engine/tree/read.go:11` `Read`: says levels run from the head, wrong for named reads whose levels start at ""
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a nil keptDraws means fresh, invisible at the call sites
+- Shape: `internal/engine/render/pick.go:38` `namedPick`: render/pick.go would read truer as namedpick.go, with keptDraws beside it
+- Locality: `internal/engine/fence/names/refusefreshdraw.go:104` `rendersField`: a negative exception that holds only if you know how render draws a fresh read beneath a pick
+- Locality: `internal/engine/load/table.go:227` `routeThrough`: fromRow, drawsRow, past and stepUpRoute interact when a selector is followed by `..`
+- Locality: `internal/engine/entry.go:29` `loadOn`: builds a fresh LoadFinds per lazy load without saying why that is safe
+- Locality: `internal/engine/load/path.go:132` `walkEvery`: a full-slice expression keeps each variant's append from overwriting
+- Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scanner with a special case for `{x as where}`
+- Shape: `internal/engine/tree/name.go:136` `NameScope.Kind`: the same rule as `opensScope` at `internal/engine/load/name.go:54`, in another package with no comment linking them, and its check order is load-bearing
+- Shape: `internal/engine/fence/names/route.go:87` `drawsDownTo`: indexes the levels, though `route`'s doc says no rule does
+- Self-sufficiency: `internal/engine/render/render.go:150` `readSibling`: clearing the pick is what makes every `{…}` draw afresh, and nothing nearby says so
+- Locality: `internal/engine/tree/renderedge.go:9` file header: rendering a child outside the `Rendered*` methods skips the cycle check, the repeat cap and the name fence, and `render/render.go:32` doesn't repeat it (PR #550's run)
+- Shape: `internal/engine/tree/table.go:29` `RowsTable`: the pin set and the table each have two names, `rows.Pins` and `tree.PinSet` (PR #550's second run)
 
-Touches:
+- Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
+- Self-sufficiency: `internal/engine/fence/names/refusekeptandfreshfield.go:72` `readsFieldApart`: a reader can't tell why it is a rule apart from `refuseFreshDraw` (PR #554's second run)
 
-- `data-import/naughty.py`
-- `data/misc/edge-string.json`
-- `data/misc/edge-string.tsv`
-- `data/misc/.fejkdata.json`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `format_test.go`
-- `docs/locales/misc.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
+- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
+- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
+- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
+- Locality: `internal/engine/lazy.go:76` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
 
-### 589. Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.
+Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
 
-The round trip today is through Python's CSV and JSON readers, run once by hand: 516 strings, no mismatch. Pin both images to a full patch version.
-
-Compare the value only where the format can carry it. Test the rest on their own: `sql` and `pgcopy` refuse a NUL, or follow whatever item 566 ships, and `tsv` turns tabs and line breaks into spaces.
-
-Touches:
-
-- `compose.yaml`
-- `.github/workflows/test.yml`
-- `cli/dbload_test.go`
-- `README.md`: `## Development`
-
-### 569. Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.
-
-A handful of common real names per script, from an open source such as Wikidata, each with its script as a column. Each row carries a romanized column, as the `slugify` decision says, so an email can be built from it.
+The release review of 0.9.0 added three places no item covered, each with the fix its architecture pass named. `load.CompileTemplates` at `internal/engine/load/resolve.go:77` runs five stages whose order only runtime panics enforce: give each stage's result its own type that the next stage takes, so the compiler holds the order. `position` at `internal/engine/load/node.go:57` never states in one place where a datatype or a null is allowed: write one table of what each `place` allows, which `position`'s methods read. `proven.Facts` at `internal/proven/proven.go:19` claims the most in its zero value, so a forgotten field proves too much: invert its fields so the zero value claims nothing. The same pass named fixes for three places listed above: one function over a table of cases that says when a path draws a row, in place of the five helpers around `routeThrough`; `cutWord`'s token rules stated as a small grammar in its doc comment, with a test for each; and one of `tree.Table` and `rows.Table` renamed, so the alias at `tree/table.go:31` goes.
 
 Touches:
 
-- `data-import/edge-names.py`
-- `data/misc/edge-name-script.json`
-- `data/misc/edge-name-script.tsv`
-- `data/misc/.fejkdata.json`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/misc.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `internal/engine/tree/pick.go`
+- `internal/engine/tree/renderedge.go`: `RenderEdges`, `templateEdges`, `choiceEdges`, `cellEdges`
+- `internal/engine/tree/read.go`
+- `internal/engine/fence/names/refusetwicedrawn.go`: `readTwiceApart`
+- `internal/engine/load/read.go`: `compileNamedRead`
+- `internal/engine/load/resolve.go`: `setAddressed` (small)
+- `internal/engine/render/render.go`: `render`
+- `internal/engine/render/pick.go`: `readUnder`, `namedPick.readPath`, `namedPick.framesFrom`
+- `internal/engine/render/path.go`: `drawFresh` (small)
+- `internal/engine/fence/names/pickreads.go`: `keyOf`, `pickReads.keyAt`, `pickReads.addresses`
+- `internal/engine/fence/names/route.go`: `route.placedAt`
+- `internal/engine/fence/names/routewalk.go`: `routesUnder` (small), `walkRoutes` (small)
+- `internal/engine/fence/names/refusefreshdraw.go`: `refuseFreshDraw`, `rendersField`
+- `internal/engine/fence/names/refusedrawnapart.go`: `sharedDraw`
+- `internal/engine/fence/names/refusekeptandfreshfield.go`: `drawnAfresh` (small), `freshFieldReads` (small), `readsFieldApart` (small)
+- `internal/engine/tree/name.go`: `NameScope.Kind`
+- `internal/engine/load/name.go`: `opensScope`
+- `internal/engine/entry.go`: `loadOn` (small)
+- `internal/engine/doc.go`: `lines 10-26` (small)
 
 ### 730. Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.
 
@@ -1161,163 +2161,38 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
+### 255. Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.
 
-Find the numbering plan and its licence first.
+A table and its template, from each network's rules, which are facts.
 
-Touches:
+### 117. List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.
 
-- `data/is_IS/.fejkdata.json`
-- `data/is_IS/phone.json`
-- `data/is_IS/phone-mobile.json`
-- `data/is_IS/phone-fixed.json`
-- `docs/locales/is_IS.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Today the refusal names only the missing field, so a data author fixing a typo opens the category to find the spelling. Item 92 covers the hyphenated `calc` operand only.
 
-### 618. Add `de_AT.phone`, drawn from Austria's numbering plan.
+### 596. Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.
 
-Touches:
+The maintainer does this item, not a chunk: each step speaks for the project in public. The loop skips it.
 
-- `data/de_AT/.fejkdata.json`
-- `data/de_AT/phone.json`
-- `data/de_AT/phone-mobile.json`
-- `data/de_AT/phone-fixed.json`
-- `docs/locales/de_AT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+- The article: the checks behind the Swedish personnummer, the Norwegian fødselsnummer and the Finnish henkilötunnus, the test series their issuers keep, and why a postal code must match its town.
+- Posts: Go and testing communities and newsletters, and lists of database-seeding and fake-data tools.
 
-### 624. Add `nl_BE.phone`, drawn from Belgium's numbering plan.
+Awesome Go is done from our side: the pull request there is approved and waits to be merged. Item 548's monthly table shows whether each step moved what LLMs answer.
 
-Touches:
+### 168. Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.
 
-- `data/nl_BE/.fejkdata.json`
-- `data/nl_BE/phone.json`
-- `data/nl_BE/phone-mobile.json`
-- `data/nl_BE/phone-fixed.json`
-- `docs/locales/nl_BE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Against "Most, if not all, code should have automated tests" in `technical-principles.md`: no Python under `data-import/` has a test, and the gate, `docker build .`, runs Go alone. Today `geo.fence` is checked only by regenerating both countries' TSVs from the full downloads and diffing them. Each locale's places item adds a geo script for its country, each calling `fence`.
 
-### 630. Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.
+The tests also cover the rules of `company-no.py`: `shape_of` reads an unlisted word in an ENK name as the owner's last name, `roots` takes a word carried in at least two forms, and `register`, `without_wording`, `kind`, `count_shapes` and `endings` hold the rest. They cover `word_usage` and `trade_words` in `company_names.py`, which `company-se.py` and `company-no.py` share; its `Vocabulary.acronym_max` makes a word in capitals an acronym only up to that many letters or where it has no vowel.
 
-Touches:
+They cover `scb_smaorter`, `inside` and `population_of` in `geo-se.py` too, where no gate test kills a mutant today, such as a swapped latitude and longitude or a dropped kommun filter.
 
-- `data/bg_BG/.fejkdata.json`
-- `data/bg_BG/phone.json`
-- `data/bg_BG/phone-mobile.json`
-- `data/bg_BG/phone-fixed.json`
-- `docs/locales/bg_BG.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 457. Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.
 
-### 636. Add `hr_HR.phone`, drawn from Croatia's numbering plan.
+A script under `data-import/` is named with a hyphen, as `geo-se.py`, and a module with an underscore, as `company_names.py`. A test reaches a script only through `geo_test.script`, which loads it by file path. `mutate-changes` (mutmut 3) cannot map such a file to its mutants: on the chunk that shipped mypy it stopped with "tests recorded trampoline hits but none match any mutant key", so it tested no mutant in any Python folder. The comprehension panel names the same split as a place: "hyphen against underscore tells script from module, stated nowhere", which `geo.py`'s docstring now states. Rename the scripts, update each command the README lists and the Dockerfile's stages, drop `geo_test.script`, and check that `mutate-changes` then runs over `data-import/` and `release-tooling/`. While renaming, move the six shared modules, `cldr.py`, `company_names.py`, `geo.py`, `source.py`, `tsv.py` and `xlsx.py`, with their tests, into one folder under `data-import/` named for what it holds, and leave the scripts at the top: the 0.6.0 release review found that a reader must open each of the 44 files to tell a module from a script. Related: item 168 adds the tests the mutants need.
 
-Touches:
+### 257. Add `misc.ean`, `upc`, `gtin`, `isbn`, `issn`, `imei`, `asin` and `sku`, with their check digits, under GS1's demo prefix 952 where one applies.
 
-- `data/hr_HR/.fejkdata.json`
-- `data/hr_HR/phone.json`
-- `data/hr_HR/phone-mobile.json`
-- `data/hr_HR/phone-fixed.json`
-- `docs/locales/hr_HR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 642. Add `el_CY.phone`, drawn from Cyprus's numbering plan.
-
-Touches:
-
-- `data/el_CY/.fejkdata.json`
-- `data/el_CY/phone.json`
-- `data/el_CY/phone-mobile.json`
-- `data/el_CY/phone-fixed.json`
-- `docs/locales/el_CY.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 648. Add `cs_CZ.phone`, drawn from Czechia's numbering plan.
-
-Touches:
-
-- `data/cs_CZ/.fejkdata.json`
-- `data/cs_CZ/phone.json`
-- `data/cs_CZ/phone-mobile.json`
-- `data/cs_CZ/phone-fixed.json`
-- `docs/locales/cs_CZ.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 654. Add `el_GR.phone`, drawn from Greece's numbering plan.
-
-Touches:
-
-- `data/el_GR/.fejkdata.json`
-- `data/el_GR/phone.json`
-- `data/el_GR/phone-mobile.json`
-- `data/el_GR/phone-fixed.json`
-- `docs/locales/el_GR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 660. Add `hu_HU.phone`, drawn from Hungary's numbering plan.
-
-Touches:
-
-- `data/hu_HU/.fejkdata.json`
-- `data/hu_HU/phone.json`
-- `data/hu_HU/phone-mobile.json`
-- `data/hu_HU/phone-fixed.json`
-- `docs/locales/hu_HU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 666. Add `en_IE.phone`, drawn from Ireland's numbering plan.
-
-Touches:
-
-- `data/en_IE/.fejkdata.json`
-- `data/en_IE/phone.json`
-- `data/en_IE/phone-mobile.json`
-- `data/en_IE/phone-fixed.json`
-- `docs/locales/en_IE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 672. Add `it_IT.phone`, drawn from Italy's numbering plan.
-
-Touches:
-
-- `data/it_IT/.fejkdata.json`
-- `data/it_IT/phone.json`
-- `data/it_IT/phone-mobile.json`
-- `data/it_IT/phone-fixed.json`
-- `docs/locales/it_IT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 678. Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.
-
-Touches:
-
-- `data/fr_LU/.fejkdata.json`
-- `data/fr_LU/phone.json`
-- `data/fr_LU/phone-mobile.json`
-- `data/fr_LU/phone-fixed.json`
-- `docs/locales/fr_LU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Templates; the check-digit rules are facts.
 
 ### 684. Add `mt_MT.phone`, drawn from Malta's numbering plan.
 
@@ -1436,217 +2311,128 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 790. Add `kl_GL.phone`, drawn from Greenland's numbering plan.
+### 389. Add `misc.rrule`, recurrence rules a test checks against RFC 5545's grammar.
+
+From a real-world use case, a scheduler's fixtures, whose author called it niche, and it would have replaced most of one fixture's template. No register publishes how often each rule is used, so it draws evenly, as the decision "A table whose register publishes no frequency draws evenly" states, rather than the weighted mix the author asked for.
+
+### 530. Draw `en_US.ssn` from the series the SSA never issues, area `000`, `666` or `900` to `999`, and say in the README which checker refuses it.
+
+Found while shipping the project principle for ids with no test series (PR #469): `data/en_US/ssn.json` draws areas 001 to 665 and 667 to 899, so every number it prints may be a living person's. `docs/locales/en_US.md` says so, but it is the one national id left under neither national-id principle in `AGENTS.md`.
+
+The SSA publishes that it assigns no area 000, 666 or 900 to 999, no group 00 and no serial 0000 (the randomization pages that page links). That is a series the issuer never issues, which the principle "A national id draws a series its issuer keeps for tests or never issues, where one is published" asks for, under goal 3.3. Many validators refuse such numbers, so the README says which one does; the draw may then fail a real check, a trade goal 3 weighs, so the first step is to check each of the SSA's published rules against the common checkers.
+
+Recommendation: ship the never-issued series as the default path, and keep today's issued draw as a second path (as `fi_FI.henkilotunnus-issued` does for the Finnish id), so a user chooses. Area 900 to 999 overlaps `en_US.itin`, whose groups differ, so the two stay apart by group. Record the choice in `docs/decisions.md`, and add the category to the principle's "Applied by" list. Its draw changes what exists, so it follows the README's Versioning table.
+
+### 406. Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.
+
+A record's columns are flat, so a parent with an array of children renders as a text template whose format spells JSON, such as `{{"summary":"{s}"}}`. A drawn value holding `"`, `\` or a newline breaks that JSON, as a company name or a sentence may. The transform writes the value with JSON's string escapes, beside `lowercase`, `uppercase`, `ascii` and `slugify`. A writer panel picks its name.
+
+### 570. Ship odd valid emails, and invalid ones under an `invalid` path.
+
+Valid by RFC 5321 and RFC 6531: `+tag`, capitals, apostrophe, quoted local part, 64-character local part, 254 characters in all, an internationalised domain, an IP literal. Invalid: two `@`, a trailing dot, two dots in a row, a 65-character local part. Every domain is a reserved one, and an IP literal is from a documentation range.
+
+### 260. Add `misc.element`, `misc.unit` and `misc.planet`.
+
+Tables, from PubChem, BIPM and NASA, under public domain and CC BY 4.0 terms.
+
+### 261. Add `misc.animal` by class, and `misc.plant`.
+
+Tables, from Wikidata (CC0).
+
+### 164. Let a table's format or a cell bind a name, which lives in that format or cell and keeps one pick through the draw.
+
+The maintainer ruled so on 2026-10-09: a name is a lexical closure, as the decision "A name lives in the category binding it, or in the repeat or choice item binding it, and is drawn on its first read" now states. Today `table.go` refuses `{/sv_SE.person as p}{p.first} {p.last}` in a cell with `a table binds no name`. A cell reads no name its table's format binds. Revise that decision's title and the README's Names list with it.
+
+### 262. Add `misc.bloodtype`, weighted by its global distribution.
+
+A choice, from AABB's figures, which are facts. Item 242 adds a Swedish one.
+
+### 50. Reword `prove`'s refusal of a typed column reading a row, `{/region}`.
+
+Say the format is the table's own (`region's format "{name}"`), name the read to write, `{/region.<column>}` with its columns, and stop calling a one-column format, `{code}`, composed text.
+
+### 52. Name the file a link error comes from beside its category path, `sub.x (/d/a/sub/x.json): …`.
+
+With several `--data-path` layers the author has to work out which directory won, while a parse error on the same file names it.
+
+### 92. Name the hyphenated field in a `calc`'s refusal, and say to rename it: today `{calc(postal-code * 2)}` reports `no field "postal"`.
+
+A hyphen is always subtraction in a calc, and the shipped data has hyphenated fields (`postal-code` and `street-number` in `geo.SE.address`). The refusal names the first fragment, not the field the author meant.
+
+### 228. Offer `{/path as p}` where a token starts with a name nothing binds and no loaded path starts with, in a record's format too: today `{p.first}` with `p` unbound suggests `{/p.first}`.
+
+From the 2026-10-11 audience bench, a Go test author tagging `{p.first}` before binding `p`. The hint is built in `checkFieldRead` before the root is known, and only where the template has no fields; offering the binding there also told `{sv_SE.person.last}` to bind a name `sv_SE`. Decide between the reference and the binding once the root is loaded.
+
+### 602. Render a second template from the npm package in under 10 ms, today about 100 ms, by keeping the loaded data between renders.
+
+The npm package's `render` runs the CLI once per call, so each call builds a generator anew: `fejkdata.New` over every shipped module. Item 549 measured about 0.1 seconds a call in Node 26, Bun and Deno, whatever the template. A test suite that renders a few values in each of several hundred tests pays that each time. The Python package pays a process start per call in the same way.
+
+Keep what a load builds between calls, and give each call its own seed and day, so a render still keeps no state a caller can see: the same seed and day must print the same bytes whatever was rendered before. `npm-package/render.test.js` holds that test, and its comparison with the Go binary must still pass.
 
 Touches:
 
-- `data/kl_GL/.fejkdata.json`
-- `data/kl_GL/phone.json`
-- `data/kl_GL/phone-mobile.json`
-- `data/kl_GL/phone-fixed.json`
-- `docs/locales/kl_GL.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+- `npm-package/wasm/main.go`
+- `cli/cli.go`: `Execute` (small)
+- `npm-package/render.test.js`
+- `npm-package/README.md`: `## Size and speed` (small)
 
-### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
+### 38. Compare `calcParser.binary`'s operator as a rune.
 
-Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
+`byte(p.rs[p.pos])` reads U+012B `ī` as `+`, so `{calc(a ī b)}` compiles as `a + b`.
 
-Touches:
+### 44. Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.
 
-- `data/misc/invalid-iban.json`
-- `data/misc/invalid-creditcard.json`
-- `data/misc/invalid-id.json`
-- `data/misc/invalid-id.tsv`
-- `data/misc/.fejkdata.json`
-- `data/fr_FR/nir.json`
-- `data/fr_FR/department.tsv`
-- `nir_test.go`
-- `iban_test.go`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/fr_FR.md`: `## NIR`
-- `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
+The decision "`misc.tld` keys carry the leading dot, where other tables key on a bare code" leaves `misc.tld[se]` missing today.
 
-### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
+### 45. Name the node a selector follows in `childNamed`'s refusal.
 
-Touches:
+`sv_SE.person[1].first` answers `1 is not a table`.
 
-- `data/is_IS/.fejkdata.json`
-- `data/is_IS/company.json`
-- `data/is_IS/company-word.json`
-- `data/is_IS/date.json`
-- `data/is_IS/email.json`
-- `data-import/company-is.py`
-- `docs/locales/is_IS.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 49. Report a CRLF rows file holding only its header as having no rows.
 
-### 619. Add `de_AT.company`, `de_AT.email` and `de_AT.date`.
+`parseRows` answers "line 2 is empty".
 
-Touches:
+### 110. Refuse an empty segment in a path `Fake` and `FakeRecord` take, as a reference does: `sv_SE.person.` reports `path has an empty segment`.
 
-- `data/de_AT/.fejkdata.json`
-- `data/de_AT/company.json`
-- `data/de_AT/company-word.json`
-- `data/de_AT/date.json`
-- `data/de_AT/email.json`
-- `data-import/company-at.py`
-- `docs/locales/de_AT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Today `Fake("sv_SE.person.")` reports `no field ""`, while `{/sv_SE.person.}` reports `path has an empty segment`. `grammar.CheckSegments` is the check a reference, a sibling path and a step up `..` run.
 
-### 625. Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.
+### 355. Run `docker build .` and the Packages dry run on a release commit.
 
-Touches:
+The 0.2.0 commit changed only `CHANGELOG.md`, so the `changes` job skipped the `docker build` jobs and the dry run, and the release job tagged a commit neither had built.
 
-- `data/nl_BE/.fejkdata.json`
-- `data/nl_BE/company.json`
-- `data/nl_BE/company-word.json`
-- `data/nl_BE/date.json`
-- `data/nl_BE/email.json`
-- `data-import/company-be.py`
-- `docs/locales/nl_BE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Make the `changes` job count a change to `CHANGELOG.md`'s top heading from `Unreleased` to a version as a code and packaging change, so the release commit builds through `docker build .` and runs the dry run before it is tagged. Adding `CHANGELOG.md` to the `code` and `packaging` lists would do the same, but it would also run the full build on every changelog fix-up and the dry run on every data pull request, which slows every such pull request.
 
-### 631. Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.
+### 181. Fail a load where two sources define one category, unless the library's option or the CLI's flag says the later replaces the earlier, and then make every read reach the replacement.
 
-Touches:
+Carries out the decision "The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0". Proposed spellings: `WithReplace()` and a boolean `--replace` covering every `-d`, so it goes anywhere on the line. Bench the option, the flag and the clash error with the data and hand fixture authors before merging; the error names the option or the flag. A clash is found from the categories each source's index names and the files each source without a manifest holds, without parsing them. Revises the decision "A `--data-path` override rebinds every reference to the category it replaces", ending its conflict with goal 8.3. The changelog names the flag, the option and the new refusal. The same `embed.FS` passed twice, as `svse.Modules()` beside `data.Modules()` passes `geose.FS`, loads once and is no clash. Until then, a `-d` file replacing `sv_SE/first-name.json` breaks `{/sv_SE.person}` with `token {n.name}: no variant of this 2-way choice carries "name"`, naming no replacement; the clash error ends that.
 
-- `data/bg_BG/.fejkdata.json`
-- `data/bg_BG/company.json`
-- `data/bg_BG/company-word.json`
-- `data/bg_BG/date.json`
-- `data/bg_BG/email.json`
-- `data-import/company-bg.py`
-- `docs/locales/bg_BG.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 81. Refuse at load every `calc` operand not proven numeric and every divisor not proven nonzero, in a string column too.
 
-### 637. Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.
+The decision "A constant zero divisor is a load error; in a string column a divisor that is not constant prints `Inf`" lets `{calc(a/(b*c))}` with `b` fixed at `"0"` write `Inf` into every row. An operand that is sometimes not a number prints `NaN`. Both work against goals 5.1 and 3. `valueproof.go` already proves a typed column's divisor nonzero. Item 414 made calc read text as a number one way, through `proven.Literal`, which refuses `NaN` and `Inf`.
 
-Touches:
+### 265. Add `misc.commit` messages, branch names and `sha`s.
 
-- `data/hr_HR/.fejkdata.json`
-- `data/hr_HR/company.json`
-- `data/hr_HR/company-word.json`
-- `data/hr_HR/date.json`
-- `data/hr_HR/email.json`
-- `data-import/company-hr.py`
-- `docs/locales/hr_HR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Templates, from lists an LLM writes and `{hex(40)}`.
 
-### 643. Add `el_CY.company`, `el_CY.email` and `el_CY.date`.
+### 258. Add `misc.product` names, adjectives, materials and departments, and `misc.garmentsize`.
 
-Touches:
+Tables or choices, from lists an LLM writes.
 
-- `data/el_CY/.fejkdata.json`
-- `data/el_CY/company.json`
-- `data/el_CY/company-word.json`
-- `data/el_CY/date.json`
-- `data/el_CY/email.json`
-- `data-import/company-cy.py`
-- `docs/locales/el_CY.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 266. Add `misc.password`, `hash`, `jwt`, `slug`, `hostname`, `avatar` and `placeholderimage`.
 
-### 649. Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.
+Templates, by each one's shape. A JWT's parts take `{base64url(n)}`, which item 35 adds.
 
-Touches:
+### 605. Run linked templates from the Python and npm packages, with a function that takes each template and its count.
 
-- `data/cs_CZ/.fejkdata.json`
-- `data/cs_CZ/company.json`
-- `data/cs_CZ/company-word.json`
-- `data/cs_CZ/date.json`
-- `data/cs_CZ/email.json`
-- `data-import/company-cz.py`
-- `docs/locales/cs_CZ.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Filed from item 393's product-owner review. The Python package's `render` always passes `--repeat` and a template on stdin, both of which `--emit` refuses, so a Python caller can't write linked templates; the npm package's `render` is shaped the same way. Add a function per package, such as `render_run({"customers": 100, "orders": 500}, format="sql", seed=1, today=...)`, that passes `--emit` and returns each template's output. Bench its spelling with the audience before it ships.
 
-### 655. Add `el_GR.company`, `el_GR.email` and `el_GR.date`.
+### 196. Name, in the error for a reference nothing loaded provides, the module the reader's manifest reads by default that would provide it, or say none does.
 
-Touches:
+Carries out the decision "The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0", and ends the locale-address decision's conflict with goal 5.2. Carved out of item 182 on 2026-10-11, after six rounds of the comprehension panel ruled each attempt worse. Tried and ruled worse: a module list carried per category from each source's manifest (two routes, `walked` and `indexed`); the union of every manifest's list on the `Generator`, noted at four entry points; and the same noted inside `loadReached`, its list threaded through `loadInline` and `structCompile`. Each named every module read, even loaded ones, until the list held namespaces and the note named only those nothing in the tree provides, which the product-owner and goals reviewers accepted. A shipped locale's `Modules()` already carries its places, so this serves a bare `FS` beside a stand-in, a `--data-path` folder and anyone else's module; the error names the module and points to `Modules()`, as the 2026-10-11 bench asked. Bench the manifest key and the note's wording with the data author, since entries changed from import paths to namespaces after the 2026-10-11 bench.
 
-- `data/el_GR/.fejkdata.json`
-- `data/el_GR/company.json`
-- `data/el_GR/company-word.json`
-- `data/el_GR/date.json`
-- `data/el_GR/email.json`
-- `data-import/company-gr.py`
-- `docs/locales/el_GR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 263. Add `misc.color` names with their hex, rgb, hsl and cmyk forms.
 
-### 661. Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.
-
-Touches:
-
-- `data/hu_HU/.fejkdata.json`
-- `data/hu_HU/company.json`
-- `data/hu_HU/company-word.json`
-- `data/hu_HU/date.json`
-- `data/hu_HU/email.json`
-- `data-import/company-hu.py`
-- `docs/locales/hu_HU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 667. Add `en_IE.company`, `en_IE.email` and `en_IE.date`.
-
-Touches:
-
-- `data/en_IE/.fejkdata.json`
-- `data/en_IE/company.json`
-- `data/en_IE/company-word.json`
-- `data/en_IE/date.json`
-- `data/en_IE/email.json`
-- `data-import/company-ie.py`
-- `docs/locales/en_IE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 673. Add `it_IT.company`, `it_IT.email` and `it_IT.date`.
-
-Touches:
-
-- `data/it_IT/.fejkdata.json`
-- `data/it_IT/company.json`
-- `data/it_IT/company-word.json`
-- `data/it_IT/date.json`
-- `data/it_IT/email.json`
-- `data-import/company-it.py`
-- `docs/locales/it_IT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 679. Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.
-
-Touches:
-
-- `data/fr_LU/.fejkdata.json`
-- `data/fr_LU/company.json`
-- `data/fr_LU/company-word.json`
-- `data/fr_LU/date.json`
-- `data/fr_LU/email.json`
-- `data-import/company-lu.py`
-- `docs/locales/fr_LU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+A table and its templates, from CSS Color 4 (W3C) and the XKCD colour survey (CC0).
 
 ### 685. Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.
 
@@ -1783,30 +2569,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 626. Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.
-
-Read them from the register the streets item uses, where it holds them; else find an open source first.
-
-Touches:
-
-- `data/geo/BE/.fejkdata.json`
-- `data/geo/BE/fs.go`
-- `data/geo/BE/address.json`
-- `data/geo/BE/locality.json`
-- `data/geo/BE/municipality.json`
-- `data/geo/BE/postal-code.json`
-- `data/geo/BE/region.json`
-- `data/nl_BE/address.json`
-- `data/nl_BE/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-be.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/nl_BE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
 ### 732. Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.
 
 Touches:
@@ -1851,30 +2613,6 @@ Touches:
 - `data/lb_LU/email.json`
 - `data-import/company-lu.py`
 - `docs/locales/lb_LU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 680. Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.
-
-Read them from the register the streets item uses, where it holds them; else find an open source first.
-
-Touches:
-
-- `data/geo/LU/.fejkdata.json`
-- `data/geo/LU/fs.go`
-- `data/geo/LU/address.json`
-- `data/geo/LU/locality.json`
-- `data/geo/LU/municipality.json`
-- `data/geo/LU/postal-code.json`
-- `data/geo/LU/region.json`
-- `data/fr_LU/address.json`
-- `data/fr_LU/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-lu.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/fr_LU.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
@@ -1951,30 +2689,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 668. Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.
-
-Read them from the register the streets item uses, where it holds them; else find an open source first.
-
-Touches:
-
-- `data/geo/IE/.fejkdata.json`
-- `data/geo/IE/fs.go`
-- `data/geo/IE/address.json`
-- `data/geo/IE/locality.json`
-- `data/geo/IE/municipality.json`
-- `data/geo/IE/postal-code.json`
-- `data/geo/IE/region.json`
-- `data/en_IE/address.json`
-- `data/en_IE/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-ie.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/en_IE.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
 ### 747. Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.
 
 Touches:
@@ -2043,30 +2757,6 @@ Touches:
 - `data/tr_CY/email.json`
 - `data-import/company-cy.py`
 - `docs/locales/tr_CY.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 644. Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.
-
-Read them from the register the streets item uses, where it holds them; else find an open source first.
-
-Touches:
-
-- `data/geo/CY/.fejkdata.json`
-- `data/geo/CY/fs.go`
-- `data/geo/CY/address.json`
-- `data/geo/CY/locality.json`
-- `data/geo/CY/municipality.json`
-- `data/geo/CY/postal-code.json`
-- `data/geo/CY/region.json`
-- `data/el_CY/address.json`
-- `data/el_CY/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-cy.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/el_CY.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
@@ -2239,30 +2929,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 674. Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.
-
-Read them from the register the streets item uses, where it holds them; else find an open source first.
-
-Touches:
-
-- `data/geo/IT/.fejkdata.json`
-- `data/geo/IT/fs.go`
-- `data/geo/IT/address.json`
-- `data/geo/IT/locality.json`
-- `data/geo/IT/municipality.json`
-- `data/geo/IT/postal-code.json`
-- `data/geo/IT/region.json`
-- `data/it_IT/address.json`
-- `data/it_IT/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-it.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/it_IT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
 ### 768. Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.
 
 Touches:
@@ -2374,215 +3040,99 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 791. Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.
+### 405. Let `repeat` take a range, such as 5 to 15, drawing the count on each render.
 
-Touches:
+An epic holds 5 to 15 stories, an order 1 to 8 lines. Today `repeat` is one integer, so a varied count takes a weighted choice of templates that differ only in their `repeat`. The repeat cap counts a range's upper bound. A writer panel picks the spelling, such as `"repeat": [5, 15]`; the README's Repeat section and the decision "The repeat cap bounds renders, not bytes" name it. Pairs with item 404, for a parent with a varying number of children.
 
-- `data/kl_GL/.fejkdata.json`
-- `data/kl_GL/company.json`
-- `data/kl_GL/company-word.json`
-- `data/kl_GL/date.json`
-- `data/kl_GL/email.json`
-- `data-import/company-gl.py`
-- `docs/locales/kl_GL.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 13. Place xlsx cells by their `r` reference in `data-import/xlsx.py`.
 
-### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
+A sheet omitting an empty cell shifts every later column left.
 
-Ends the decision "`et_EE`'s names are a language model's recall".
+### 165. Let a table carry `name` with neither `key` nor `parent`, and list the rows a name matches by their line where it matches several.
 
-Change `data-import/names-ee.py` to read the office's published counts by sex and year, as `names-de.py` reads Munich's, and keep the feminine form of a Russian surname under `f`. Name the licence, its share-alike terms and the attribution in `DATA-LICENSES.md`, and say in the README's License section what share-alike data asks of a user: the table needs its attribution, and a changed copy stays CC BY-SA 4.0. Remove `et_EE.first-name` and `et_EE.last-name` from the name-table principle's list in `AGENTS.md`.
+The maintainer ruled so on 2026-10-09. Today `bindOptions` in `internal/rows` refuses such a table, since `ambiguous`, which reports a name matching several rows, lists those rows by key. Afterwards `ambiguous` lists them by line, the header being line 1, and ends with "make the names unique, or add a key column".
 
-Touches:
+### 166. Let a key or name cell hold a bracket, a brace, a double quote or a pipe, so the table loads, its row draws at random, and only a selector cannot reach it.
 
-- `data-import/names-ee.py`: `feminine`, `lasts`, `main`
-- `data/et_EE/first-name.tsv`
-- `data/et_EE/last-name.tsv`
-- `data/estonian_test.go`: `TestEstonianNamesWeighByRankAndTheRarerOnesShareTheLast`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `README.md`: `## License`
-- `AGENTS.md`: `## Project principles` (small), `# Decisions` (small)
-- `docs/decisions.md`
-- `docs/locales/et_EE.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+The maintainer ruled so on 2026-10-09. Today `checkSelectorCells` in `internal/rows` refuses the whole table. Afterwards a path naming such a key fails with an error naming the character a selector cannot spell, and the README says a row whose name holds such a character is still selected by its key.
 
-### 805. Correct the README comparison table's count of countries with national ids and with a test series.
+### 39. Stop the `fence.FieldKinds` suggestion naming a field's own kind or a narrower one.
 
-The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and the Applied-by list of the test-series principle in AGENTS.md names more than four. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
+An `int64` or `float64` field unproven in range is told to become itself, and a `uint64` one to become `int64`.
 
-Touches:
+### 42. Refuse a struct tag's `datatype` other than its Go type's before proving its values, as the README's Library section promises.
 
-- `README.md`: lines 89-89 (small)
+`datatype: boolean` over `{int(1,2)}` on an `int` field answers `prints an integer, not a boolean`.
 
-### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
+### 46. Report the same error every load for a table with two bad options.
 
-Read them from the register the streets item names, Staðfangaskrá, where it holds them; else find an open source first.
+`readTableOptions` in `table.go` returns on the first in Go's map order.
 
-Touches:
+### 51. Spell a table one way across the errors that name it.
 
-- `data/geo/IS/.fejkdata.json`
-- `data/geo/IS/fs.go`
-- `data/geo/IS/address.json`
-- `data/geo/IS/locality.json`
-- `data/geo/IS/municipality.json`
-- `data/geo/IS/postal-code.json`
-- `data/geo/IS/region.json`
-- `data/is_IS/address.json`
-- `data/is_IS/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-is.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/is_IS.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+In `internal/rows`, `Pins.PinRow` names `t.path` and `Pins.MustRow` panics with `t.segment`, so one table is `territory` and `misc.territory`, and the short spelling names no file where two folders hold that name.
 
-### 620. Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.
+### 115. Spell a rows file's line one way in every error, naming the file.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+Today a cell reads `g.t.b, line 3` (`containedNode.labelIn`), a cell check `t.tsv: line 3, b` (`compileCells`) and a link `t.tsv line 3` (`rows.Table.Link`). A reference cycle found from a table's format through a cell names no line at all: `reference cycle: g.t -> format -> b -> b -> /h -> …`, where the column-to-cell step in `renderEdges` repeats the column name.
 
-Touches:
+### 259. Add `misc.airport` with its IATA and ICAO codes, territory and municipality, `misc.airline`, `misc.aircraft`, and `misc.flight`, `seat` and `pnr`.
 
-- `data/geo/AT/.fejkdata.json`
-- `data/geo/AT/fs.go`
-- `data/geo/AT/address.json`
-- `data/geo/AT/locality.json`
-- `data/geo/AT/municipality.json`
-- `data/geo/AT/postal-code.json`
-- `data/geo/AT/region.json`
-- `data/de_AT/address.json`
-- `data/de_AT/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-at.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/de_AT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Tables and templates, from OurAirports (public domain) and Wikidata (CC0).
 
-### 632. Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.
+### 610. Set `@larvit/fejkdata`'s publishing access to "Require two-factor authentication and disallow tokens", and check its live page, once 0.9.0 is published.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+Only an owner of the npm organization `larvit` can set the access. Do it after the `npm` job has published 0.9.0, since npmjs.com takes the setting on a package that exists and the job publishes through the trusted publisher, not a token. Then open the package's page and check the README, the provenance badge and the files.
 
-Touches:
+The trusted publisher (repository `larvit/fejkdata`, workflow `test.yml`, environment `npm`, `npm publish` allowed) lapses unless it publishes within two days of being set, and it was set on 2026-11-27. If it has lapsed when 0.9.0 is ready, set it again at most two days before the cut. npm 11.15.0 or later sets it with `npm trust github @larvit/fejkdata --file test.yml --repo larvit/fejkdata --env npm --allow-publish`. The agent that finds the release ready reminds the maintainer.
 
-- `data/geo/BG/.fejkdata.json`
-- `data/geo/BG/fs.go`
-- `data/geo/BG/address.json`
-- `data/geo/BG/locality.json`
-- `data/geo/BG/municipality.json`
-- `data/geo/BG/postal-code.json`
-- `data/geo/BG/region.json`
-- `data/bg_BG/address.json`
-- `data/bg_BG/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-bg.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/bg_BG.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 571. Ship odd dates, prices and numbers at their boundaries.
 
-### 638. Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.
+Dates: leap day, years 1 and 9999, ISO week 53, epoch 0 and -1, 2038, a leap second as text. Prices: 0, negative, huge, 3 and 4 decimals, accounting `(12.00)`, `1'234`, and `1 234` with a no-break space. Numbers: int32 and int64 limits, 2^53+1, `-0`, `1e400`, `NaN` as text, `007`, `1E5`.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+### 267. Add `misc.book` titles and authors, `misc.genre`, `misc.instrument`, and `misc.dish` and `misc.ingredient`.
 
-Touches:
+Tables, from Project Gutenberg's catalog, MusicBrainz and USDA, each CC0.
 
-- `data/geo/HR/.fejkdata.json`
-- `data/geo/HR/fs.go`
-- `data/geo/HR/address.json`
-- `data/geo/HR/locality.json`
-- `data/geo/HR/municipality.json`
-- `data/geo/HR/postal-code.json`
-- `data/geo/HR/region.json`
-- `data/hr_HR/address.json`
-- `data/hr_HR/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-hr.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/hr_HR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 264. Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.
 
-### 650. Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.
+Tables or choices, from GitHub Linguist (MIT) and curated lists. Item 32 adds `misc.browser`.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+### 268. Add `misc.lorem`, `hacker`, `hipster`, `catchphrase`, `buzzword` and `quote`.
 
-Touches:
+Tables or choices, from lorem ipsum and lists an LLM writes.
 
-- `data/geo/CZ/.fejkdata.json`
-- `data/geo/CZ/fs.go`
-- `data/geo/CZ/address.json`
-- `data/geo/CZ/locality.json`
-- `data/geo/CZ/municipality.json`
-- `data/geo/CZ/postal-code.json`
-- `data/geo/CZ/region.json`
-- `data/cs_CZ/address.json`
-- `data/cs_CZ/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-cz.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/cs_CZ.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 387. Let a template draw a number from a bounded normal distribution, so durations and start times cluster without weighted ranges.
 
-### 656. Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.
+From a real-world use case, a scheduler's fixtures: durations cluster around 2 hours and starts around 08:00. A weighted choice of `{int()}` ranges fills a typed column today, coarsely. Bounds are required, so a typed column's proof and `calc`'s still hold. A writer panel picks the spelling, between a third argument to `{int()}` and a function of its own, and what a draw outside the bounds does.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+### 109. Indent every script under `data-import/` with hard tabs, as `AGENTS.md` requires and `release-tooling/` does.
 
-Touches:
+Technical principle: indent with hard tabs. All 19 scripts indent with four spaces, so an edit there either keeps the wrong style or rewrites the whole file.
 
-- `data/geo/GR/.fejkdata.json`
-- `data/geo/GR/fs.go`
-- `data/geo/GR/address.json`
-- `data/geo/GR/locality.json`
-- `data/geo/GR/municipality.json`
-- `data/geo/GR/postal-code.json`
-- `data/geo/GR/region.json`
-- `data/el_GR/address.json`
-- `data/el_GR/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-gr.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/el_GR.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 91. Accept a path through a name as a `calc` operand, so `{/misc.coordinate as c}{c}: {calc(c.lat * 60)}` computes from the coordinate `{c}` prints.
 
-### 662. Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.
+A calc operand parses as a bare identifier, so `{calc(c.lat * 60)}` fails with `unexpected ".lat * 60"`, and a second binding of `/misc.coordinate.lat` would draw another coordinate. Resolve the path through `compileRead`'s leaves, as `operandNodes` does for a bare name. A data author who bound a row, `{.product as p}`, then bound its column, `{p.price as pr}`, got `no field "p"; a binding names a field, or a reference…` though `p` is a bound name.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+### 23. Give every other shipped category that could reach something real a path that never does.
 
-Touches:
+`phone` draws live PTS, NANP and Nkom ranges — PTS's five fiction series are the Swedish inert set, sourced in [research-sources-se.md](docs/research/research-sources-se.md), and the NANP and Norwegian ones still want a source — and `bankgiro`, `plusgiro` and `routing` draw live prefixes.
 
-- `data/geo/HU/.fejkdata.json`
-- `data/geo/HU/fs.go`
-- `data/geo/HU/address.json`
-- `data/geo/HU/locality.json`
-- `data/geo/HU/municipality.json`
-- `data/geo/HU/postal-code.json`
-- `data/geo/HU/region.json`
-- `data/hu_HU/address.json`
-- `data/hu_HU/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-hu.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/hu_HU.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+### 158. Drop a UTF-8 byte order mark that starts stdin, and say in the README how to stop PowerShell 5.1 sending `Göteborg` as `G?teborg`.
+
+A file a Windows editor saves with a BOM prints an invisible U+FEFF first, and a JSON template with one is read as a format string. PowerShell 5.1 encodes what it pipes to a program by `$OutputEncoding`, ASCII by default. Measured on a GitHub `windows-latest` runner (PowerShell 5.1.26100) while writing the README's PowerShell section: `$OutputEncoding` read US-ASCII, yet a pipe to a program still began with the bytes `EF BB BF`, so a JSON template exited 2 (`'{' inside a token in "\ufeff{…`) and a lone reference under `--format` exited 2 (`an inline record has no fields`). PowerShell 7.6.7 sent no BOM.
+
+### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
+
+The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
+
+### 194. Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.
+
+Goal 5.3 has an author prove their module, and goal 8.1 has fejkdata's data load as anyone's; today only fejkdata's own test, `TestShippedManifestsAreCurrent` over `indexEntry`, writes and checks an index. A category file the index leaves out never loads, silently.
+
+### 573. Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.
+
+The recipe works today: `"last": ["{/sv_SE.last-name}", {"format": "O'Brien", "weight": 0.05}]`. The page is the one agents and searchers land on, so it names each assumption in words. Each later item that ships an odd value adds its row.
 
 ### 698. Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.
 
@@ -2752,173 +3302,21 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 792. Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.
+### 269. Add `misc.direction`, `misc.continent` and `misc.ulid`.
 
-Read them from the register the streets item uses, where it holds them; else find an open source first.
+Choices and a template.
 
-Touches:
+### 361. Test `@larvit/fejkdata` in the gate on Node, Bun, Deno and a headless browser, and pin that its seeded renders match the Go library's byte for byte.
 
-- `data/geo/GL/.fejkdata.json`
-- `data/geo/GL/fs.go`
-- `data/geo/GL/address.json`
-- `data/geo/GL/locality.json`
-- `data/geo/GL/municipality.json`
-- `data/geo/GL/postal-code.json`
-- `data/geo/GL/region.json`
-- `data/kl_GL/address.json`
-- `data/kl_GL/.fejkdata.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/geo-gl.py`
-- `data-import/geo.py`
-- `docs/locales/geo.md`
-- `docs/locales/kl_GL.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
+Goal 9.2 holds only while a test checks it: render a fixed set of seeded templates, records included, in Go and through the package on each runtime, and fail on any byte that differs. Each runtime runs in a container pinned to its full patch version, as a target of `docker build .` or a compose service the README's Development section lists.
 
-### 325. Give `geo/IS`'s places their streets.
+Item 549 already does this on Node 26.13.1, Node 22.3.0, Bun and Deno, byte for byte against the Go build. What remains:
 
-Staðfangaskrá, Iceland's address register, holds every street with its póstnúmer.
+- A headless browser. The test loads the package as a page would, without a bundler.
+- A bundler. A test builds a small app that imports the package with Vite or webpack, and checks that the WASM file is found and renders.
+- Jest and Vitest. The package is an ES module only, so a test loads it from a Jest test and from a Vitest test, as a user's test suite would.
 
-Touches:
-
-- `data/geo/IS/street.json`
-- `data/geo/IS/.fejkdata.json`
-- `data-import/geo-is.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 621. Give `geo/AT`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/AT/street.json`
-- `data/geo/AT/.fejkdata.json`
-- `data-import/geo-at.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 627. Give `geo/BE`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/BE/street.json`
-- `data/geo/BE/.fejkdata.json`
-- `data-import/geo-be.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 633. Give `geo/BG`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/BG/street.json`
-- `data/geo/BG/.fejkdata.json`
-- `data-import/geo-bg.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 639. Give `geo/HR`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/HR/street.json`
-- `data/geo/HR/.fejkdata.json`
-- `data-import/geo-hr.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 645. Give `geo/CY`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/CY/street.json`
-- `data/geo/CY/.fejkdata.json`
-- `data-import/geo-cy.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 651. Give `geo/CZ`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/CZ/street.json`
-- `data/geo/CZ/.fejkdata.json`
-- `data-import/geo-cz.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 657. Give `geo/GR`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/GR/street.json`
-- `data/geo/GR/.fejkdata.json`
-- `data-import/geo-gr.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 663. Give `geo/HU`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/HU/street.json`
-- `data/geo/HU/.fejkdata.json`
-- `data-import/geo-hu.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 669. Give `geo/IE`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/IE/street.json`
-- `data/geo/IE/.fejkdata.json`
-- `data-import/geo-ie.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 675. Give `geo/IT`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/IT/street.json`
-- `data/geo/IT/.fejkdata.json`
-- `data-import/geo-it.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 681. Give `geo/LU`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/LU/street.json`
-- `data/geo/LU/.fejkdata.json`
-- `data-import/geo-lu.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
+Item 549's review left the last two open.
 
 ### 687. Give `geo/MT`'s places their streets.
 
@@ -3027,404 +3425,6 @@ Touches:
 - `data-import/geo-fo.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 793. Give `geo/GL`'s places their streets.
-
-Find an open address register, or OpenStreetMap under ODbL, that holds every street with its postal code.
-
-Touches:
-
-- `data/geo/GL/street.json`
-- `data/geo/GL/.fejkdata.json`
-- `data-import/geo-gl.py`
-- `docs/locales/geo.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
-
-The human chose this when asked whether a locale's `word` should be a project principle: "Why without rude words? Skip that rule, just random instead and then make it a principle."
-
-Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete `TestLocaleWordTablesDropTheRudeWordsListed` from `data/locale_word_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Revise the three decisions that cite this item, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
-
-Touches:
-
-- `data-import/wordtables.py`: `rude`, `rows`, `main`
-- `data-import/wordtables_test.py`
-- `data-import/word-us.py`: `rude_domains`, `candidates`
-- `data-import/word-se.py`
-- `data-import/word-no.py`
-- `data-import/word-dk.py`
-- `data-import/word-fi.py`
-- `data-import/word-de.py`
-- `data/sv_SE/word-noun.tsv`
-- `data/en_US/word-noun.tsv`
-- `data/en_US/word-adj.tsv`
-- `data/nb_NO/word-noun.tsv`
-- `data/nn_NO/word-noun.tsv`
-- `data/da_DK/word-noun.tsv`
-- `data/fi_FI/word-noun.tsv`
-- `data/de_DE/word-noun.tsv`
-- `data/locale_word_test.go`: `TestLocaleWordTablesDropTheRudeWordsListed`
-- `data/english_test.go`: `TestEnglishWordTablesDropProperNounsAndSlurs`
-- `README.md`: `### Locale categories`
-- `docs/locales/sv_SE.md`: `## Swedish words` (small)
-- `docs/locales/en_US.md`: `## English words` (small)
-- `docs/locales/nb_NO.md`: `## Norwegian words` (small)
-- `docs/locales/nn_NO.md`: `## Nynorsk words` (small)
-- `docs/locales/da_DK.md`: `## Danish words` (small)
-- `docs/locales/fi_FI.md`: `## Finnish words` (small)
-- `docs/locales/de_DE.md`: `## German words` (small)
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `AGENTS.md`: `## Project principles` (small)
-- `docs/decisions.md`
-
-### 806. Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.
-
-`geo.SE.address` draws a street and a postal code each on its own inside one postort, so it can print a code its street never runs under. The maintainer ruled out Lantmäteriet's address data on 2026-12-03. The project takes ODbL, and OpenStreetMap tags an address with `addr:street` and `addr:postcode`.
-
-Count, per postort, the Swedish objects that carry both tags, against the streets `data/geo/SE/street.tsv` ships. Record the coverage in `docs/research/research-geo-se.md`. Where the tags cover the country well enough to pair every shipped street, file the item that pairs `geo.SE` as item 63 paired Norway. Otherwise say so in the decision on paired streets, and name the coverage found.
-
-Touches:
-
-- `docs/research/research-geo-se.md`
-- `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
-
-### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
-
-The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what that chunk dropped: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 285ed85:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in both workflows, and the README's Install line and secret bullet.
-
-### 568. Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.
-
-Cover: a single name, one letter, `O'Brien` with both apostrophes, `St. John`, `de la Cruz`, hyphenated and spaced double surnames, Spanish two-part surnames, `Null`, `True`, `Test`, digits, inner capitals, equal first and last names, a suffix, ALL CAPS, lower case, `Last, First`, and family name first. Draw from W3C's "Personal names around the world" and the names gist, and cite them.
-
-### 534. Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.
-
-The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) at 722762ad (PR #554) and at 70dc8bbb (PR #557) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88, 6.50, 6.13 and 6.00, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63, 6.88, 6.75 and 6.63, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50, 7.13, 6.63 and 6.75 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50, 7.00, 6.63 and 6.50, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
-
-- Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: dotted string keys and `first[:atLen]` shaped to keep the render env off the heap, not by meaning
-- Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: one rule, a name keeps one pick, enforced across render, tree and fence/names that must agree
-- Locality: `internal/engine/render/pick.go:157` `readPath`: frame swaps, framesFrom's memo and steppedDown pins; unclear that sibling fields reach one memo entry
-- Locality: `internal/engine/render/render.go:32` `render`: the type switch must stay in step with tree.RenderEdges by convention only
-- Locality: `internal/engine/tree/renderedge.go:34` `RenderEdges`: a render path added without its Rendered method leaves a hole in three fences
-- Shape: `internal/engine/load/read.go:121` `compileNamedRead`: `Read.tail` is relative to the name while levels and steps span the path, and no type says which
-- Self-sufficiency: `internal/engine/fence/names/pickreads.go:73` `keyOf`: agrees with grammar's JoinSegments only for the inputs it sees, which nothing states
-- Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: early return justified by an invariant whose source wasn't found
-- Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: rendersField adds a fourth, negative condition the doc doesn't list
-- Shape: `internal/engine/tree/loadfinds.go:12` `LoadFinds`: tree holds cross-phase working state, not only node types
-- Shape: `internal/engine/fence/names/refusetwicedrawn.go:32` `readTwiceApart`: nearly the same boolean over route ends as readsFieldApart, and nothing says why they stay separate
-- Self-sufficiency: `internal/engine/tree/read.go:11` `Read`: says levels run from the head, wrong for named reads whose levels start at ""
-- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a nil keptDraws means fresh, invisible at the call sites
-- Shape: `internal/engine/render/pick.go:38` `namedPick`: render/pick.go would read truer as namedpick.go, with keptDraws beside it
-- Locality: `internal/engine/fence/names/refusefreshdraw.go:104` `rendersField`: a negative exception that holds only if you know how render draws a fresh read beneath a pick
-- Locality: `internal/engine/load/table.go:227` `routeThrough`: fromRow, drawsRow, past and stepUpRoute interact when a selector is followed by `..`
-- Locality: `internal/engine/entry.go:29` `loadOn`: builds a fresh LoadFinds per lazy load without saying why that is safe
-- Locality: `internal/engine/load/path.go:132` `walkEvery`: a full-slice expression keeps each variant's append from overwriting
-- Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scanner with a special case for `{x as where}`
-- Shape: `internal/engine/tree/name.go:136` `NameScope.Kind`: the same rule as `opensScope` at `internal/engine/load/name.go:54`, in another package with no comment linking them, and its check order is load-bearing
-- Shape: `internal/engine/fence/names/route.go:87` `drawsDownTo`: indexes the levels, though `route`'s doc says no rule does
-- Self-sufficiency: `internal/engine/render/render.go:150` `readSibling`: clearing the pick is what makes every `{…}` draw afresh, and nothing nearby says so
-- Locality: `internal/engine/tree/renderedge.go:9` file header: rendering a child outside the `Rendered*` methods skips the cycle check, the repeat cap and the name fence, and `render/render.go:32` doesn't repeat it (PR #550's run)
-- Shape: `internal/engine/tree/table.go:29` `RowsTable`: the pin set and the table each have two names, `rows.Pins` and `tree.PinSet` (PR #550's second run)
-
-- Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
-- Self-sufficiency: `internal/engine/fence/names/refusekeptandfreshfield.go:72` `readsFieldApart`: a reader can't tell why it is a rule apart from `refuseFreshDraw` (PR #554's second run)
-
-- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
-- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
-- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
-- Locality: `internal/engine/lazy.go:76` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
-
-Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
-
-The release review of 0.9.0 added three places no item covered, each with the fix its architecture pass named. `load.CompileTemplates` at `internal/engine/load/resolve.go:77` runs five stages whose order only runtime panics enforce: give each stage's result its own type that the next stage takes, so the compiler holds the order. `position` at `internal/engine/load/node.go:57` never states in one place where a datatype or a null is allowed: write one table of what each `place` allows, which `position`'s methods read. `proven.Facts` at `internal/proven/proven.go:19` claims the most in its zero value, so a forgotten field proves too much: invert its fields so the zero value claims nothing. The same pass named fixes for three places listed above: one function over a table of cases that says when a path draws a row, in place of the five helpers around `routeThrough`; `cutWord`'s token rules stated as a small grammar in its doc comment, with a test for each; and one of `tree.Table` and `rows.Table` renamed, so the alias at `tree/table.go:31` goes.
-
-Touches:
-
-- `internal/engine/tree/pick.go`
-- `internal/engine/tree/renderedge.go`: `RenderEdges`, `templateEdges`, `choiceEdges`, `cellEdges`
-- `internal/engine/tree/read.go`
-- `internal/engine/fence/names/refusetwicedrawn.go`: `readTwiceApart`
-- `internal/engine/load/read.go`: `compileNamedRead`
-- `internal/engine/load/resolve.go`: `setAddressed` (small)
-- `internal/engine/render/render.go`: `render`
-- `internal/engine/render/pick.go`: `readUnder`, `namedPick.readPath`, `namedPick.framesFrom`
-- `internal/engine/render/path.go`: `drawFresh` (small)
-- `internal/engine/fence/names/pickreads.go`: `keyOf`, `pickReads.keyAt`, `pickReads.addresses`
-- `internal/engine/fence/names/route.go`: `route.placedAt`
-- `internal/engine/fence/names/routewalk.go`: `routesUnder` (small), `walkRoutes` (small)
-- `internal/engine/fence/names/refusefreshdraw.go`: `refuseFreshDraw`, `rendersField`
-- `internal/engine/fence/names/refusedrawnapart.go`: `sharedDraw`
-- `internal/engine/fence/names/refusekeptandfreshfield.go`: `drawnAfresh` (small), `freshFieldReads` (small), `readsFieldApart` (small)
-- `internal/engine/tree/name.go`: `NameScope.Kind`
-- `internal/engine/load/name.go`: `opensScope`
-- `internal/engine/entry.go`: `loadOn` (small)
-- `internal/engine/doc.go`: `lines 10-26` (small)
-
-### 255. Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.
-
-A table and its template, from each network's rules, which are facts.
-
-### 117. List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.
-
-Today the refusal names only the missing field, so a data author fixing a typo opens the category to find the spelling. Item 92 covers the hyphenated `calc` operand only.
-
-### 596. Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.
-
-The maintainer does this item, not a chunk: each step speaks for the project in public. The loop skips it.
-
-- The article: the checks behind the Swedish personnummer, the Norwegian fødselsnummer and the Finnish henkilötunnus, the test series their issuers keep, and why a postal code must match its town.
-- Posts: Go and testing communities and newsletters, and lists of database-seeding and fake-data tools.
-
-Awesome Go is done from our side: the pull request there is approved and waits to be merged. Item 548's monthly table shows whether each step moved what LLMs answer.
-
-### 168. Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.
-
-Against "Most, if not all, code should have automated tests" in `technical-principles.md`: no Python under `data-import/` has a test, and the gate, `docker build .`, runs Go alone. Today `geo.fence` is checked only by regenerating both countries' TSVs from the full downloads and diffing them. Each locale's places item adds a geo script for its country, each calling `fence`.
-
-The tests also cover the rules of `company-no.py`: `shape_of` reads an unlisted word in an ENK name as the owner's last name, `roots` takes a word carried in at least two forms, and `register`, `without_wording`, `kind`, `count_shapes` and `endings` hold the rest. They cover `word_usage` and `trade_words` in `company_names.py`, which `company-se.py` and `company-no.py` share; its `Vocabulary.acronym_max` makes a word in capitals an acronym only up to that many letters or where it has no vowel.
-
-They cover `scb_smaorter`, `inside` and `population_of` in `geo-se.py` too, where no gate test kills a mutant today, such as a swapped latitude and longitude or a dropped kommun filter.
-
-### 457. Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.
-
-A script under `data-import/` is named with a hyphen, as `geo-se.py`, and a module with an underscore, as `company_names.py`. A test reaches a script only through `geo_test.script`, which loads it by file path. `mutate-changes` (mutmut 3) cannot map such a file to its mutants: on the chunk that shipped mypy it stopped with "tests recorded trampoline hits but none match any mutant key", so it tested no mutant in any Python folder. The comprehension panel names the same split as a place: "hyphen against underscore tells script from module, stated nowhere", which `geo.py`'s docstring now states. Rename the scripts, update each command the README lists and the Dockerfile's stages, drop `geo_test.script`, and check that `mutate-changes` then runs over `data-import/` and `release-tooling/`. While renaming, move the six shared modules, `cldr.py`, `company_names.py`, `geo.py`, `source.py`, `tsv.py` and `xlsx.py`, with their tests, into one folder under `data-import/` named for what it holds, and leave the scripts at the top: the 0.6.0 release review found that a reader must open each of the 44 files to tell a module from a script. Related: item 168 adds the tests the mutants need.
-
-### 257. Add `misc.ean`, `upc`, `gtin`, `isbn`, `issn`, `imei`, `asin` and `sku`, with their check digits, under GS1's demo prefix 952 where one applies.
-
-Templates; the check-digit rules are facts.
-
-### 389. Add `misc.rrule`, recurrence rules a test checks against RFC 5545's grammar.
-
-From a real-world use case, a scheduler's fixtures, whose author called it niche, and it would have replaced most of one fixture's template. No register publishes how often each rule is used, so it draws evenly, as the decision "A table whose register publishes no frequency draws evenly" states, rather than the weighted mix the author asked for.
-
-### 530. Draw `en_US.ssn` from the series the SSA never issues, area `000`, `666` or `900` to `999`, and say in the README which checker refuses it.
-
-Found while shipping the project principle for ids with no test series (PR #469): `data/en_US/ssn.json` draws areas 001 to 665 and 667 to 899, so every number it prints may be a living person's. `docs/locales/en_US.md` says so, but it is the one national id left under neither national-id principle in `AGENTS.md`.
-
-The SSA publishes that it assigns no area 000, 666 or 900 to 999, no group 00 and no serial 0000 (the randomization pages that page links). That is a series the issuer never issues, which the principle "A national id draws a series its issuer keeps for tests or never issues, where one is published" asks for, under goal 3.3. Many validators refuse such numbers, so the README says which one does; the draw may then fail a real check, a trade goal 3 weighs, so the first step is to check each of the SSA's published rules against the common checkers.
-
-Recommendation: ship the never-issued series as the default path, and keep today's issued draw as a second path (as `fi_FI.henkilotunnus-issued` does for the Finnish id), so a user chooses. Area 900 to 999 overlaps `en_US.itin`, whose groups differ, so the two stay apart by group. Record the choice in `docs/decisions.md`, and add the category to the principle's "Applied by" list. Its draw changes what exists, so it follows the README's Versioning table.
-
-### 406. Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.
-
-A record's columns are flat, so a parent with an array of children renders as a text template whose format spells JSON, such as `{{"summary":"{s}"}}`. A drawn value holding `"`, `\` or a newline breaks that JSON, as a company name or a sentence may. The transform writes the value with JSON's string escapes, beside `lowercase`, `uppercase`, `ascii` and `slugify`. A writer panel picks its name.
-
-### 570. Ship odd valid emails, and invalid ones under an `invalid` path.
-
-Valid by RFC 5321 and RFC 6531: `+tag`, capitals, apostrophe, quoted local part, 64-character local part, 254 characters in all, an internationalised domain, an IP literal. Invalid: two `@`, a trailing dot, two dots in a row, a 65-character local part. Every domain is a reserved one, and an IP literal is from a documentation range.
-
-### 260. Add `misc.element`, `misc.unit` and `misc.planet`.
-
-Tables, from PubChem, BIPM and NASA, under public domain and CC BY 4.0 terms.
-
-### 261. Add `misc.animal` by class, and `misc.plant`.
-
-Tables, from Wikidata (CC0).
-
-### 164. Let a table's format or a cell bind a name, which lives in that format or cell and keeps one pick through the draw.
-
-The maintainer ruled so on 2026-10-09: a name is a lexical closure, as the decision "A name lives in the category binding it, or in the repeat or choice item binding it, and is drawn on its first read" now states. Today `table.go` refuses `{/sv_SE.person as p}{p.first} {p.last}` in a cell with `a table binds no name`. A cell reads no name its table's format binds. Revise that decision's title and the README's Names list with it.
-
-### 262. Add `misc.bloodtype`, weighted by its global distribution.
-
-A choice, from AABB's figures, which are facts. Item 242 adds a Swedish one.
-
-### 50. Reword `prove`'s refusal of a typed column reading a row, `{/region}`.
-
-Say the format is the table's own (`region's format "{name}"`), name the read to write, `{/region.<column>}` with its columns, and stop calling a one-column format, `{code}`, composed text.
-
-### 52. Name the file a link error comes from beside its category path, `sub.x (/d/a/sub/x.json): …`.
-
-With several `--data-path` layers the author has to work out which directory won, while a parse error on the same file names it.
-
-### 92. Name the hyphenated field in a `calc`'s refusal, and say to rename it: today `{calc(postal-code * 2)}` reports `no field "postal"`.
-
-A hyphen is always subtraction in a calc, and the shipped data has hyphenated fields (`postal-code` and `street-number` in `geo.SE.address`). The refusal names the first fragment, not the field the author meant.
-
-### 228. Offer `{/path as p}` where a token starts with a name nothing binds and no loaded path starts with, in a record's format too: today `{p.first}` with `p` unbound suggests `{/p.first}`.
-
-From the 2026-10-11 audience bench, a Go test author tagging `{p.first}` before binding `p`. The hint is built in `checkFieldRead` before the root is known, and only where the template has no fields; offering the binding there also told `{sv_SE.person.last}` to bind a name `sv_SE`. Decide between the reference and the binding once the root is loaded.
-
-### 602. Render a second template from the npm package in under 10 ms, today about 100 ms, by keeping the loaded data between renders.
-
-The npm package's `render` runs the CLI once per call, so each call builds a generator anew: `fejkdata.New` over every shipped module. Item 549 measured about 0.1 seconds a call in Node 26, Bun and Deno, whatever the template. A test suite that renders a few values in each of several hundred tests pays that each time. The Python package pays a process start per call in the same way.
-
-Keep what a load builds between calls, and give each call its own seed and day, so a render still keeps no state a caller can see: the same seed and day must print the same bytes whatever was rendered before. `npm-package/render.test.js` holds that test, and its comparison with the Go binary must still pass.
-
-Touches:
-
-- `npm-package/wasm/main.go`
-- `cli/cli.go`: `Execute` (small)
-- `npm-package/render.test.js`
-- `npm-package/README.md`: `## Size and speed` (small)
-
-### 38. Compare `calcParser.binary`'s operator as a rune.
-
-`byte(p.rs[p.pos])` reads U+012B `ī` as `+`, so `{calc(a ī b)}` compiles as `a + b`.
-
-### 44. Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.
-
-The decision "`misc.tld` keys carry the leading dot, where other tables key on a bare code" leaves `misc.tld[se]` missing today.
-
-### 45. Name the node a selector follows in `childNamed`'s refusal.
-
-`sv_SE.person[1].first` answers `1 is not a table`.
-
-### 49. Report a CRLF rows file holding only its header as having no rows.
-
-`parseRows` answers "line 2 is empty".
-
-### 110. Refuse an empty segment in a path `Fake` and `FakeRecord` take, as a reference does: `sv_SE.person.` reports `path has an empty segment`.
-
-Today `Fake("sv_SE.person.")` reports `no field ""`, while `{/sv_SE.person.}` reports `path has an empty segment`. `grammar.CheckSegments` is the check a reference, a sibling path and a step up `..` run.
-
-### 355. Run `docker build .` and the Packages dry run on a release commit.
-
-The 0.2.0 commit changed only `CHANGELOG.md`, so the `changes` job skipped the `docker build` jobs and the dry run, and the release job tagged a commit neither had built.
-
-Make the `changes` job count a change to `CHANGELOG.md`'s top heading from `Unreleased` to a version as a code and packaging change, so the release commit builds through `docker build .` and runs the dry run before it is tagged. Adding `CHANGELOG.md` to the `code` and `packaging` lists would do the same, but it would also run the full build on every changelog fix-up and the dry run on every data pull request, which slows every such pull request.
-
-### 181. Fail a load where two sources define one category, unless the library's option or the CLI's flag says the later replaces the earlier, and then make every read reach the replacement.
-
-Carries out the decision "The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0". Proposed spellings: `WithReplace()` and a boolean `--replace` covering every `-d`, so it goes anywhere on the line. Bench the option, the flag and the clash error with the data and hand fixture authors before merging; the error names the option or the flag. A clash is found from the categories each source's index names and the files each source without a manifest holds, without parsing them. Revises the decision "A `--data-path` override rebinds every reference to the category it replaces", ending its conflict with goal 8.3. The changelog names the flag, the option and the new refusal. The same `embed.FS` passed twice, as `svse.Modules()` beside `data.Modules()` passes `geose.FS`, loads once and is no clash. Until then, a `-d` file replacing `sv_SE/first-name.json` breaks `{/sv_SE.person}` with `token {n.name}: no variant of this 2-way choice carries "name"`, naming no replacement; the clash error ends that.
-
-### 81. Refuse at load every `calc` operand not proven numeric and every divisor not proven nonzero, in a string column too.
-
-The decision "A constant zero divisor is a load error; in a string column a divisor that is not constant prints `Inf`" lets `{calc(a/(b*c))}` with `b` fixed at `"0"` write `Inf` into every row. An operand that is sometimes not a number prints `NaN`. Both work against goals 5.1 and 3. `valueproof.go` already proves a typed column's divisor nonzero. Item 414 made calc read text as a number one way, through `proven.Literal`, which refuses `NaN` and `Inf`.
-
-### 265. Add `misc.commit` messages, branch names and `sha`s.
-
-Templates, from lists an LLM writes and `{hex(40)}`.
-
-### 258. Add `misc.product` names, adjectives, materials and departments, and `misc.garmentsize`.
-
-Tables or choices, from lists an LLM writes.
-
-### 266. Add `misc.password`, `hash`, `jwt`, `slug`, `hostname`, `avatar` and `placeholderimage`.
-
-Templates, by each one's shape. A JWT's parts take `{base64url(n)}`, which item 35 adds.
-
-### 605. Run linked templates from the Python and npm packages, with a function that takes each template and its count.
-
-Filed from item 393's product-owner review. The Python package's `render` always passes `--repeat` and a template on stdin, both of which `--emit` refuses, so a Python caller can't write linked templates; the npm package's `render` is shaped the same way. Add a function per package, such as `render_run({"customers": 100, "orders": 500}, format="sql", seed=1, today=...)`, that passes `--emit` and returns each template's output. Bench its spelling with the audience before it ships.
-
-### 196. Name, in the error for a reference nothing loaded provides, the module the reader's manifest reads by default that would provide it, or say none does.
-
-Carries out the decision "The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0", and ends the locale-address decision's conflict with goal 5.2. Carved out of item 182 on 2026-10-11, after six rounds of the comprehension panel ruled each attempt worse. Tried and ruled worse: a module list carried per category from each source's manifest (two routes, `walked` and `indexed`); the union of every manifest's list on the `Generator`, noted at four entry points; and the same noted inside `loadReached`, its list threaded through `loadInline` and `structCompile`. Each named every module read, even loaded ones, until the list held namespaces and the note named only those nothing in the tree provides, which the product-owner and goals reviewers accepted. A shipped locale's `Modules()` already carries its places, so this serves a bare `FS` beside a stand-in, a `--data-path` folder and anyone else's module; the error names the module and points to `Modules()`, as the 2026-10-11 bench asked. Bench the manifest key and the note's wording with the data author, since entries changed from import paths to namespaces after the 2026-10-11 bench.
-
-### 263. Add `misc.color` names with their hex, rgb, hsl and cmyk forms.
-
-A table and its templates, from CSS Color 4 (W3C) and the XKCD colour survey (CC0).
-
-### 405. Let `repeat` take a range, such as 5 to 15, drawing the count on each render.
-
-An epic holds 5 to 15 stories, an order 1 to 8 lines. Today `repeat` is one integer, so a varied count takes a weighted choice of templates that differ only in their `repeat`. The repeat cap counts a range's upper bound. A writer panel picks the spelling, such as `"repeat": [5, 15]`; the README's Repeat section and the decision "The repeat cap bounds renders, not bytes" name it. Pairs with item 404, for a parent with a varying number of children.
-
-### 13. Place xlsx cells by their `r` reference in `data-import/xlsx.py`.
-
-A sheet omitting an empty cell shifts every later column left.
-
-### 165. Let a table carry `name` with neither `key` nor `parent`, and list the rows a name matches by their line where it matches several.
-
-The maintainer ruled so on 2026-10-09. Today `bindOptions` in `internal/rows` refuses such a table, since `ambiguous`, which reports a name matching several rows, lists those rows by key. Afterwards `ambiguous` lists them by line, the header being line 1, and ends with "make the names unique, or add a key column".
-
-### 166. Let a key or name cell hold a bracket, a brace, a double quote or a pipe, so the table loads, its row draws at random, and only a selector cannot reach it.
-
-The maintainer ruled so on 2026-10-09. Today `checkSelectorCells` in `internal/rows` refuses the whole table. Afterwards a path naming such a key fails with an error naming the character a selector cannot spell, and the README says a row whose name holds such a character is still selected by its key.
-
-### 39. Stop the `fence.FieldKinds` suggestion naming a field's own kind or a narrower one.
-
-An `int64` or `float64` field unproven in range is told to become itself, and a `uint64` one to become `int64`.
-
-### 42. Refuse a struct tag's `datatype` other than its Go type's before proving its values, as the README's Library section promises.
-
-`datatype: boolean` over `{int(1,2)}` on an `int` field answers `prints an integer, not a boolean`.
-
-### 46. Report the same error every load for a table with two bad options.
-
-`readTableOptions` in `table.go` returns on the first in Go's map order.
-
-### 51. Spell a table one way across the errors that name it.
-
-In `internal/rows`, `Pins.PinRow` names `t.path` and `Pins.MustRow` panics with `t.segment`, so one table is `territory` and `misc.territory`, and the short spelling names no file where two folders hold that name.
-
-### 115. Spell a rows file's line one way in every error, naming the file.
-
-Today a cell reads `g.t.b, line 3` (`containedNode.labelIn`), a cell check `t.tsv: line 3, b` (`compileCells`) and a link `t.tsv line 3` (`rows.Table.Link`). A reference cycle found from a table's format through a cell names no line at all: `reference cycle: g.t -> format -> b -> b -> /h -> …`, where the column-to-cell step in `renderEdges` repeats the column name.
-
-### 259. Add `misc.airport` with its IATA and ICAO codes, territory and municipality, `misc.airline`, `misc.aircraft`, and `misc.flight`, `seat` and `pnr`.
-
-Tables and templates, from OurAirports (public domain) and Wikidata (CC0).
-
-### 610. Set `@larvit/fejkdata`'s publishing access to "Require two-factor authentication and disallow tokens", and check its live page, once 0.9.0 is published.
-
-Only an owner of the npm organization `larvit` can set the access. Do it after the `npm` job has published 0.9.0, since npmjs.com takes the setting on a package that exists and the job publishes through the trusted publisher, not a token. Then open the package's page and check the README, the provenance badge and the files.
-
-The trusted publisher (repository `larvit/fejkdata`, workflow `test.yml`, environment `npm`, `npm publish` allowed) lapses unless it publishes within two days of being set, and it was set on 2026-11-27. If it has lapsed when 0.9.0 is ready, set it again at most two days before the cut. npm 11.15.0 or later sets it with `npm trust github @larvit/fejkdata --file test.yml --repo larvit/fejkdata --env npm --allow-publish`. The agent that finds the release ready reminds the maintainer.
-
-### 571. Ship odd dates, prices and numbers at their boundaries.
-
-Dates: leap day, years 1 and 9999, ISO week 53, epoch 0 and -1, 2038, a leap second as text. Prices: 0, negative, huge, 3 and 4 decimals, accounting `(12.00)`, `1'234`, and `1 234` with a no-break space. Numbers: int32 and int64 limits, 2^53+1, `-0`, `1e400`, `NaN` as text, `007`, `1E5`.
-
-### 267. Add `misc.book` titles and authors, `misc.genre`, `misc.instrument`, and `misc.dish` and `misc.ingredient`.
-
-Tables, from Project Gutenberg's catalog, MusicBrainz and USDA, each CC0.
-
-### 264. Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.
-
-Tables or choices, from GitHub Linguist (MIT) and curated lists. Item 32 adds `misc.browser`.
-
-### 268. Add `misc.lorem`, `hacker`, `hipster`, `catchphrase`, `buzzword` and `quote`.
-
-Tables or choices, from lorem ipsum and lists an LLM writes.
-
-### 387. Let a template draw a number from a bounded normal distribution, so durations and start times cluster without weighted ranges.
-
-From a real-world use case, a scheduler's fixtures: durations cluster around 2 hours and starts around 08:00. A weighted choice of `{int()}` ranges fills a typed column today, coarsely. Bounds are required, so a typed column's proof and `calc`'s still hold. A writer panel picks the spelling, between a third argument to `{int()}` and a function of its own, and what a draw outside the bounds does.
-
-### 109. Indent every script under `data-import/` with hard tabs, as `AGENTS.md` requires and `release-tooling/` does.
-
-Technical principle: indent with hard tabs. All 19 scripts indent with four spaces, so an edit there either keeps the wrong style or rewrites the whole file.
-
-### 91. Accept a path through a name as a `calc` operand, so `{/misc.coordinate as c}{c}: {calc(c.lat * 60)}` computes from the coordinate `{c}` prints.
-
-A calc operand parses as a bare identifier, so `{calc(c.lat * 60)}` fails with `unexpected ".lat * 60"`, and a second binding of `/misc.coordinate.lat` would draw another coordinate. Resolve the path through `compileRead`'s leaves, as `operandNodes` does for a bare name. A data author who bound a row, `{.product as p}`, then bound its column, `{p.price as pr}`, got `no field "p"; a binding names a field, or a reference…` though `p` is a bound name.
-
-### 23. Give every other shipped category that could reach something real a path that never does.
-
-`phone` draws live PTS, NANP and Nkom ranges — PTS's five fiction series are the Swedish inert set, sourced in [research-sources-se.md](docs/research/research-sources-se.md), and the NANP and Norwegian ones still want a source — and `bankgiro`, `plusgiro` and `routing` draw live prefixes.
-
-### 158. Drop a UTF-8 byte order mark that starts stdin, and say in the README how to stop PowerShell 5.1 sending `Göteborg` as `G?teborg`.
-
-A file a Windows editor saves with a BOM prints an invisible U+FEFF first, and a JSON template with one is read as a format string. PowerShell 5.1 encodes what it pipes to a program by `$OutputEncoding`, ASCII by default. Measured on a GitHub `windows-latest` runner (PowerShell 5.1.26100) while writing the README's PowerShell section: `$OutputEncoding` read US-ASCII, yet a pipe to a program still began with the bytes `EF BB BF`, so a JSON template exited 2 (`'{' inside a token in "\ufeff{…`) and a lone reference under `--format` exited 2 (`an inline record has no fields`). PowerShell 7.6.7 sent no BOM.
-
-### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
-
-The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
-
-### 194. Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.
-
-Goal 5.3 has an author prove their module, and goal 8.1 has fejkdata's data load as anyone's; today only fejkdata's own test, `TestShippedManifestsAreCurrent` over `indexEntry`, writes and checks an index. A category file the index leaves out never loads, silently.
-
-### 573. Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.
-
-The recipe works today: `"last": ["{/sv_SE.last-name}", {"format": "O'Brien", "weight": 0.05}]`. The page is the one agents and searchers land on, so it names each assumption in words. Each later item that ships an odd value adds its row.
-
-### 269. Add `misc.direction`, `misc.continent` and `misc.ulid`.
-
-Choices and a template.
-
-### 361. Test `@larvit/fejkdata` in the gate on Node, Bun, Deno and a headless browser, and pin that its seeded renders match the Go library's byte for byte.
-
-Goal 9.2 holds only while a test checks it: render a fixed set of seeded templates, records included, in Go and through the package on each runtime, and fail on any byte that differs. Each runtime runs in a container pinned to its full patch version, as a target of `docker build .` or a compose service the README's Development section lists.
-
-Item 549 already does this on Node 26.13.1, Node 22.3.0, Bun and Deno, byte for byte against the Go build. What remains:
-
-- A headless browser. The test loads the package as a page would, without a bundler.
-- A bundler. A test builds a small app that imports the package with Vite or webpack, and checks that the WASM file is found and renders.
-- Jest and Vitest. The package is an ES module only, so a test loads it from a Jest test and from a Vitest test, as a user's test suite would.
-
-Item 549's review left the last two open.
 
 ### 161. Let a field whose name starts or ends with whitespace be bound to a name, or refuse such an identifier, so `{ x as p}` means one thing.
 
