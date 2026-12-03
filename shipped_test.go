@@ -26,6 +26,7 @@ import (
 	"github.com/larvit/fejkdata/data/et_EE"
 	"github.com/larvit/fejkdata/data/fi_FI"
 	"github.com/larvit/fejkdata/data/fr_FR"
+	"github.com/larvit/fejkdata/data/fr_LU"
 	"github.com/larvit/fejkdata/data/geo/DE"
 	"github.com/larvit/fejkdata/data/geo/DK"
 	"github.com/larvit/fejkdata/data/geo/EE"
@@ -98,6 +99,7 @@ func shippedModules(t testing.TB) []shippedModule {
 		{fsys: etee.FS, modules: etee.Modules},
 		{fsys: fifi.FS, modules: fifi.Modules},
 		{fsys: frfr.FS, modules: frfr.Modules},
+		{fsys: frlu.FS, modules: frlu.Modules},
 		{fsys: geode.FS, modules: geode.Modules},
 		{fsys: geodk.FS, modules: geodk.Modules},
 		{fsys: geoee.FS, modules: geoee.Modules},

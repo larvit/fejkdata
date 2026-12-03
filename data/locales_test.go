@@ -231,6 +231,12 @@ var shippedLocales = []shippedLocale{
 		phone: &phone{"+33", "0", frenchFixedPhone, trunkAreaTables},
 	},
 	{
+		name:  "fr_LU",
+		names: &names{map[string]string{"Emma": "f", "Mia": "f", "Gabriel": "m", "Liam": "m"}, []string{"Lou"}},
+		// luxembourgish_test.go covers its person, sex and title, since Dr is a title of both sexes.
+		testedElsewhere: []string{"person", "sex", "title"},
+	},
+	{
 		name:   "hr_HR",
 		names:  &names{map[string]string{"Marija": "f", "Ana": "f", "Ivan": "m", "Marko": "m"}, nil},
 		person: &person{map[string]string{"f": "žena", "m": "muškarac"}, []string{"dr. sc.", "dr. art."}},
