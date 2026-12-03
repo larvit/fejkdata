@@ -2,7 +2,7 @@
 
     data-import/names-it.py [--out DIR]
 
-- Every name is a language model's recall of a name common in Italy, written in Italian letters. A last name of two
+- Every name is a language model's recall of a name common in Italy, written in Latin letters. A last name of two
   words, such as `De Luca`, is left out, since a list holds one word to a name.
 - Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
