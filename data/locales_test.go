@@ -248,7 +248,7 @@ var shippedLocales = []shippedLocale{
 	{
 		name:   "it_IT",
 		names:  &names{map[string]string{"Maria": "f", "Giulia": "f", "Giuseppe": "m", "Marco": "m"}, nil},
-		person: &person{map[string]string{"f": "donna", "m": "uomo"}, []string{"Dott.", "Prof."}},
+		person: &person{map[string]string{"f": "donna", "m": "uomo"}, []string{"Dott.", "Dott.ssa", "Prof.", "Prof.ssa", "Avv.", "Arch.", "Ing."}},
 	},
 	{
 		name:   "kl_GL",
