@@ -39,10 +39,14 @@
 - el_GR: Eurostat's table demo_pjan, the population of Greece on 1 January 2025; Eurostat's licence is CC BY 4.0, and
 - en_IE: Eurostat's table demo_pjan, the population of Ireland on 1 January 2025; Eurostat's licence is CC BY 4.0, and
   its credit is "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 - cs_CZ: Eurostat's table demo_pjan, the population of Czechia on 1 January 2025; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
+- hu_HU: Eurostat's table demo_pjan, the population of Hungary on 1 January 2025; Eurostat's licence is CC BY 4.0, and
+  its credit is "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 
-The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`, `γυναίκα` and `άνδρας`, `žena` and `muž`.
+The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`, `γυναίκα` and `άνδρας`, `žena` and `muž`, `nő` and `férfi`.
 """
 import argparse
 import csv
