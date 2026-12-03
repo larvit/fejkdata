@@ -40,6 +40,8 @@ Magdalena Margaret Marianne Marilyn Marion Nadia Nancy Naomi
 Natalie Nina Noelle Nora Paola Patricia Petra Philippa Renee Roberta
 Roseanne Ruth Sabrina Samantha Sharon Sheila Shirley Sonia Susan Suzanne
 Teresa Tiziana Ursula Veronica Viviana Wendy Yasmin Zoe Zara
+Clara Daphne Deborah Diane Dolores Esther Gabriela Kristina Louisa Maureen
+Melanie Mireille Rosanne Rosina Sylvia Tanya Vicky Bridget Christabel Cherise
 """
 
 BOYS_RECALLED = """
@@ -86,6 +88,11 @@ Fleri Fontana Galdies Galizia Gambin Giglio Grixti Inguanez Laferla Licari
 Mangion Meli Mintoff Naudi Parnis Pellegrini Pirotta Polidano Preca Pullicino
 Rizzo Sacco Salerno Sant Sapiano Saydon Seychell Sidoti Stivala Tonna
 Torpiano Wismayer Xerri
+Axiak Bonavia Chircop Coleiro Cortis Cuschieri Deguara Demicoli Fiorini Gafa
+Gerada Giordmaina Gouder Gusman Hyzler Lanfranco Lanzon Lautier Lupi Maempel
+Manduca Montanaro Navarro Pellicano Pizzuto Quintano Sciortino Scerri Sciriha Sladden
+Spagnol Stellini Tedesco Testaferrata Trapani Vincenti Vitale Bianco Apap Aloisio
+Barbaro Bellizzi Gellel
 """
 
 
