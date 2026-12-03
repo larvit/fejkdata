@@ -179,7 +179,7 @@ where it has an address, as one row for each postnummer its addresses there carr
 
 Do not assert that a Swedish street lies in its postort: GeoNames gives a postal code a point and a postort no area, so the import places each road segment by distance, leaning towards the postort a tätort is named after, and a street may sit under a neighbouring one.
 
-Do not assert that a Swedish street runs under the postal code printed beside it either: no open source pairs the two, so the address draws them apart inside one postort.
+Do not assert that a Swedish street runs under the postal code printed beside it either: no open source pairs the two across the country, so the address draws each on its own inside one postort.
 
 ## US places
 
