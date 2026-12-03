@@ -1907,7 +1907,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hu_HU.person.last` | real | `Szarka` | a language model's recall of names common in Hungary, not checked against a register |
 | `hu_HU.person.prefix` | real | `dr. ` | hand-written |
 | `hu_HU.person.sex` | real | `férfi` | Eurostat's table demo_pjan |
-| `hu_HU.personal-identification-number` | valid | `30412131671` | the check digit; no test series is published |
+| `hu_HU.personal-identification-number` | valid | `30412136447` | the check digit; no test series is published |
 | `hu_HU.personal-identification-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `hu_HU.sex` | real | `férfi` | Eurostat's table demo_pjan |
 | `hu_HU.sex-digit` | valid | `2` | the check digit; no test series is published |

@@ -37,6 +37,9 @@ type builtin struct {
 	operands func(args []string) []string
 	// needs is what each operand must print, for an id call; nil for any other builtin.
 	needs []Need
+	// years is the first and last year of the days an id call's date operand may name, where
+	// that is fewer than 1800 to 2099; zero otherwise.
+	years [2]int
 	// completes is the text before it that an id call completes; zero for any other builtin.
 	completes Completed
 	// leastDigits is the fewest digits a call always prints; nil where nothing bounds them.

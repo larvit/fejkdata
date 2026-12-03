@@ -6,6 +6,11 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 )
 
+const (
+	rodneCisloFirstYear = 1880
+	rodneCisloLastYear  = 2053
+)
+
 // rodneCisloPrep draws a Czech rodné číslo for someone born from 1880 to 2053, the years two digits
 // reach: the birth date as YYMMDD, with 50 added to a woman's month, a slash and a three-digit serial
 // it picks. A birth from 1954 on adds a check digit, the first nine digits modulo 11, as
@@ -15,7 +20,7 @@ func rodneCisloPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		sex := provenDigit("rodnecislo", operands[0])
 		d, ok := IDDate(operands[1])
-		if !ok || d.Year() < 1880 || d.Year() > 2053 {
+		if !ok || d.Year() < rodneCisloFirstYear || d.Year() > rodneCisloLastYear {
 			return ""
 		}
 		date := (d.Year()%100*100+int(d.Month())+50*int(sex-'1'))*100 + d.Day()

@@ -85,18 +85,16 @@ func TestBuiltinRodneCisloDrawsItsSerialEvenly(t *testing.T) {
 	}
 }
 
-func TestBuiltinRodneCisloPrintsNoNumberForADayWithNoYearOfItsOwn(t *testing.T) {
-	f := emptyGenerator(44)
-	for _, date := range []string{"18791231", "20540101", "20991231", "18000101"} {
-		if got := rodneCisloOf(t, f, date, "1"); got != "" {
-			t.Errorf("rodnecislo for %s = %q, want nothing, since the number reaches only 1880 to 2053", date, got)
-		}
-	}
-}
-
 func TestBuiltinRodneCisloPrintsNoNumberForABornDayAfter2053(t *testing.T) {
 	f := engineOn(13, time.Date(2150, time.June, 1, 0, 0, 0, 0, time.UTC))
 	if got := mustRender(t, f, `{"format":"{rodnecislo(sex,date)}","date":"{born(0,10,'20060102')}","sex":"1"}`); got != "" {
 		t.Errorf("rodnecislo for someone born after 2053 = %q, want nothing", got)
+	}
+}
+
+func TestBuiltinRodneCisloPrintsNoNumberForABornDayBefore1880(t *testing.T) {
+	f := engineOn(14, time.Date(1885, time.June, 1, 0, 0, 0, 0, time.UTC))
+	if got := mustRender(t, f, `{"format":"{rodnecislo(sex,date)}","date":"{born(10,20,'20060102')}","sex":"1"}`); got != "" {
+		t.Errorf("rodnecislo for someone born before 1880 = %q, want nothing", got)
 	}
 }
