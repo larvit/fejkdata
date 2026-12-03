@@ -3268,3 +3268,20 @@ Ruling: same
 |---|---|---|---|---|---|
 | Mid A | same | same | same | same | same |
 | Inherited architect | same | same | same | same | same |
+
+## 2026-12-03T13:51:16Z, PR #605 at 3e3eb75c, against 9c06f7f1
+
+Ruling: same
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | same | better | same | same | same |
+| Inherited architect | same | better | same | same | same |
+
+Mid A, decided by:
+
+- Locality: `data-import/recalled_names.py:28` `ranked`: the ranking that `names-is.py` and `names-lt.py` each copied now lives once, beside `split` and `weighted`, and `names-hu.py` calls it too
+
+Inherited architect, decided by:
+
+- Locality: `data-import/recalled_names.py:28` `ranked`: the rule that weighs a published top list and then recalled names had two copies and has one, so changing it is one edit
