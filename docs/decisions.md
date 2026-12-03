@@ -1632,7 +1632,7 @@ On 2026-11-25 the maintainer confirmed this for scripts such as Han, Devanagari,
 Bengali: the locale ships a romanized column beside each name, such as pinyin or ISO 15919,
 and its emails read that column.
 
-Revised 2026-12-02: the 193 entries matched ruby-i18n's table only until the Vietnamese rows
+Revised 2026-12-02 and 2026-12-03: the 193 entries matched ruby-i18n's table only until the Vietnamese rows
 came in on 2026-11-25. The table now also holds the Bulgarian and Greek alphabets, as the
 decisions on the Bulgarian law and on ELOT 743 say, and neither `bg_BG` nor `el_CY` ships a
 romanized column. Other scripts keep the rule above.
@@ -1667,8 +1667,9 @@ them, each mapped to the first letter of its full canonical decomposition in Uni
 `UnicodeData.txt`, so `Ấ` gives `A`. `ascii` already folds a decomposed `ễ`, the letter then its
 marks, as it drops the marks; `slugify` turns each mark into `-`.
 
-Revised 2026-12-03: the table also holds the Bulgarian alphabet, as the decision on the
-Bulgarian law says, and the Greek alphabet, as the decision on ELOT 743 says.
+Revised 2026-12-02: the table also holds the Bulgarian alphabet, as the decision on the
+Bulgarian law says. Revised 2026-12-03: it also holds the Greek alphabet, as the decision on
+ELOT 743 says.
 
 Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's
 default table, from Unicode's decomposition of a Vietnamese letter, from the Bulgarian law, or
@@ -2866,7 +2867,7 @@ Valid until an open table of Croatian name counts under a licence the project ta
 
 The project found no open bulk file of name counts from the Statistical Service of Cyprus. Both name tables are a language model's recall of names common among Greek Cypriots, in Greek letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
 
-A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cy.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ιδης` and `-αδης`, with or without an accent, become `-ιδου` and `-αδου`, `-άκης` drops its `ς`, and any other name that doesn't end in `ς`, such as `Γεωργίου`, stays. The import stops at any other name that ends in `ς`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
+A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cy.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ιδης` and `-αδης`, with or without an accent, become `-ιδου` and `-αδου`, `-άκης` drops its `ς`, and any other name that doesn't end in `ς`, or ends in `ους`, such as `Γεωργίου` or `Χαραλάμπους`, stays. The import stops at any other name that ends in `ς` but not in `ους`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
 
 `el_CY.sex` weighs the people of each sex in Cyprus by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `Δρ.` alone. The sites that publish Cyprus's rule on titles before a name refused the project's requests, so the rule wasn't read, and the word and its weight are ours. The locale's page says so.
 
