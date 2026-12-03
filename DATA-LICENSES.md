@@ -198,12 +198,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `el_CY/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common among Greek Cypriots, written in Greek letters.
-  The Statistical Service of Cyprus publishes no open count of names that the project found, so none
+  The project found no open bulk file of name counts from the Statistical Service of Cyprus, so none
   is used. The commoner 80 names of each list are ranked from the most to the least common, each with
   an estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the
-  count of the last rank. A last name carries both sexes: a name that ends in `-όπουλος`, `-ίδης`,
-  `-άδης` or `-άκης` has a feminine form, written by `data-import/names-cy.py`, and a genitive name
-  such as `Γεωργίου` is the same for both
+  count of the last rank. A last name has a row under each sex: a name that ends in `-όπουλος`,
+  `-ιδης`, `-αδης` (with or without an accent) or `-άκης` has a feminine form, written by
+  `data-import/names-cy.py`, and any other name that doesn't end in `ς`, such as `Γεωργίου`, is the
+  same for both
 - Licence: the project's own [LICENSE](LICENSE)
 - Attribution: none required
 - Rebuild: `data-import/names-cy.py`

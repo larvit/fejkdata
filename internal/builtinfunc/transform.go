@@ -82,7 +82,7 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 
 // asciiFolds maps Latin letters with diacritics or ligatures, and the Bulgarian and Greek alphabets, to ASCII. The Vietnamese rows after ẞ hold Ơ, Ư
 // and U+1EA0 to U+1EF9, each folded to the first letter of its full canonical decomposition in Unicode 17.0.
-// The Cyrillic rows are the Streamlined System of the 2009 Law on Transliteration. The Greek rows are ELOT 743, one letter at a time, so υ is always u.
+// The Cyrillic rows are the Streamlined System of the 2009 Law on Transliteration. The Greek rows are ELOT 743's, letter by letter, except that υ is u.
 var asciiFolds = map[rune]string{
 	'À': "A", 'Á': "A", 'Â': "A", 'Ã': "A", 'Ä': "A", 'Å': "A", 'Æ': "AE", 'Ç': "C",
 	'È': "E", 'É': "E", 'Ê': "E", 'Ë': "E", 'Ì': "I", 'Í': "I", 'Î': "I", 'Ï': "I",

@@ -198,7 +198,7 @@ In [docs/decisions.md](docs/decisions.md):
 - `nl_BE`'s names are Statbel's Flemish counts
 - `ascii` folds the Bulgarian alphabet as the 2009 Law on Transliteration writes it
 - `el_CY`'s last names carry a feminine form, and its title is `Δρ.`
-- `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time
+- `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time, with `υ` as `u`
 
 # Scoring run
 
