@@ -293,7 +293,7 @@
 	{"path":"el_CY.first-name.count","kind":["real"],"example":"50000","source":"a language model's recall of names common among Greek Cypriots, not checked against a register"},
 	{"path":"el_CY.first-name.name","kind":["real"],"example":"Χρίστος","source":"a language model's recall of names common among Greek Cypriots, not checked against a register"},
 	{"path":"el_CY.first-name.sex","kind":["real"],"example":"m","source":"a language model's recall of names common among Greek Cypriots, not checked against a register"},
-	{"path":"el_CY.identity-card-number","kind":["valid"],"example":"0619166955","source":"ten digits, the pattern Microsoft Purview states; the card has no check digit and no test series is published"},
+	{"path":"el_CY.identity-card-number","kind":["valid"],"example":"0619166955","source":"ten digits, the format Microsoft Purview states, which has no checksum; no issuer page states the format and no test series is published"},
 	{"path":"el_CY.last-name","kind":["real"],"example":"Χριστοδούλου","source":"a language model's recall of names common among Greek Cypriots, not checked against a register"},
 	{"path":"el_CY.last-name.count","kind":["real"],"example":"44721","source":"a language model's recall of names common among Greek Cypriots, not checked against a register"},
 	{"path":"el_CY.last-name.name","kind":["real"],"example":"Χριστοδούλου","source":"a language model's recall of names common among Greek Cypriots, not checked against a register"},
