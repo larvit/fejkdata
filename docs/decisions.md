@@ -1359,11 +1359,11 @@ template can be written with no escape and no options, as `echo 'name: {/sv_SE.p
 is. A template that prints a literal brace writes `{{` or `}}`, and the goal allows that. Valid
 while `{{` and `}}` are the template syntax's only escape.
 
-## Locales ship by region: the Nordic countries, then the rest of the EU, then the rest of Europe, then the rest of the world
+## Locales start by region: the Nordic countries, then the rest of the EU, then the rest of Europe, then the rest of the world
 
 2026-10-11, Lilleman auf Larv; revised 2026-10-31 to order locales by region, in place of
-Ethnologue's ten most-spoken languages; revised 2026-12-03 so the region sets a locale's
-release, and the scores order the locales inside one. Serves goal 2.1.
+Ethnologue's ten most-spoken languages; revised 2026-12-03 so the region orders only the
+locales no work has started on, and a locale under way stays in its release. Serves goal 2.1.
 
 The Nordic countries are `sv_SE`, `nb_NO` with `nn_NO`, `da_DK`, `fi_FI` and `is_IS`; `kl_GL` joins them as Greenland, a Nordic territory of
 Denmark's realm. The
@@ -1373,8 +1373,9 @@ from the old ranking, [the Ethnologue
 country with the most speakers of it: `en_US`, `zh_CN`, `hi_IN`, `es_MX`, `ar_EG`, `bn_BD`,
 `pt_BR`, `id_ID` and `ur_PK`. Egypt and Pakistan are not yet confirmed: `todo.md` item 209
 and `todo.md` item 214 check each against Ethnologue's country pages before it ships, and
-record the result here. No locale is planned into an earlier release than a locale of an
-earlier region. Within a release, the plan's scores order the locales, whatever their region. Each locale carries goal 2.1's categories, and its `address`
+record the result here. A locale no work has started on is never planned into an earlier
+release than one of an earlier region that no work has started on either. Within a release,
+the plan's scores order the locales, whatever their region. Each locale carries goal 2.1's categories, and its `address`
 reads its country's `geo/` tree by reference.
 
 ## A country with no open address register covering it whole takes OpenStreetMap's streets, and `geo.DE` ships a tenth of each place's, the ones OpenPLZ lists most often first
