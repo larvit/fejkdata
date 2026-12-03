@@ -136,6 +136,39 @@ func TestLoadRefusesAModuleMountedInsideAnother(t *testing.T) {
 	}
 }
 
+func TestListingShipsTheInvalidKindOnlyUnderAPathThatSaysInvalid(t *testing.T) {
+	d := loaded(t, module("ns", map[string]string{
+		"color.json":         `["red"]`,
+		"color-invalid.json": `{"format":"{n}","n":["x"]}`,
+		"size.json":          `["1"]`,
+	}))
+	const file = "data-listing/kinds-and-sources.tsv"
+	got, err := d.Listing([]byte("ns.color\treal\tthe palette\nns.color-invalid\tinvalid\tmade wrong\nns.size\tinvented\tmade up\n"), ListingState)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := (Path{"ns.color-invalid.n", []string{"invalid"}, "x", "made wrong"}); len(got) != 4 || !reflect.DeepEqual(got[2], want) {
+		t.Errorf("Listing = %+v, want its third path %+v", got, want)
+	}
+	if _, err := d.Listing([]byte("ns.color\treal\tthe palette\nns.color-invalid\tvalid, invalid\tmade wrong\nns.size\tinvented\tmade up\n"), ListingState); err != nil {
+		t.Errorf("Listing with invalid beside another kind = %v, want none", err)
+	}
+	for _, c := range []struct{ name, kinds, want string }{
+		{"an invalid kind on a path that doesn't say it", "ns.color\tinvalid\tmade wrong\nns.color-invalid\tinvalid\tmade wrong\nns.size\tinvented\tmade up\n", "ns.color has the kind invalid, and its path doesn't say invalid"},
+		{"a path that says invalid without the kind", "ns.color\treal\tthe palette\nns.color-invalid\tinvented\tmade up\nns.size\tinvented\tmade up\n", "ns.color-invalid says invalid, and its kinds hold no invalid"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			listed, err := d.Listing([]byte(c.kinds), ListingState)
+			if err == nil {
+				t.Fatalf("Listing = %+v, want an error", listed)
+			}
+			if !strings.Contains(err.Error(), file+": "+c.want) {
+				t.Errorf("Listing's error lacks %q:\n%v", file+": "+c.want, err)
+			}
+		})
+	}
+}
+
 func TestListingNamesEveryMistakeInTheKinds(t *testing.T) {
 	const file = "data-listing/kinds-and-sources.tsv"
 	whole := "ns.color\treal\tthe palette\nns.size\tinvented\tmade up\n"
@@ -144,9 +177,9 @@ func TestListingNamesEveryMistakeInTheKinds(t *testing.T) {
 		want        []string
 	}{
 		{"a row listed twice", whole + "ns.color\treal\tthe palette\n", []string{file + ":3: ns.color is listed twice"}},
-		{"kinds out of order", "ns.color\tvalid, real\tthe palette\nns.size\tinvented\tmade up\n", []string{file + ":1: kinds are real, valid, invented, each at most once and in that order"}},
-		{"a kind twice", "ns.color\treal\tthe palette\nns.size\tinvented, invented\tmade up\n", []string{file + ":2: kinds are real, valid, invented, each at most once and in that order"}},
-		{"an unknown kind", "ns.color\tfake\tthe palette\nns.size\tinvented\tmade up\n", []string{file + ":1: kinds are real, valid, invented, each at most once and in that order"}},
+		{"kinds out of order", "ns.color\tvalid, real\tthe palette\nns.size\tinvented\tmade up\n", []string{file + ":1: kinds are real, valid, invented, invalid, each at most once and in that order"}},
+		{"a kind twice", "ns.color\treal\tthe palette\nns.size\tinvented, invented\tmade up\n", []string{file + ":2: kinds are real, valid, invented, invalid, each at most once and in that order"}},
+		{"an unknown kind", "ns.color\tfake\tthe palette\nns.size\tinvented\tmade up\n", []string{file + ":1: kinds are real, valid, invented, invalid, each at most once and in that order"}},
 		{"a path with no row", "ns.color\treal\tthe palette\n", []string{"no row in " + file + " for ns.size", "no row in " + file + " for ns.size.n"}},
 		{"a row with no shipped path", whole + "ns.shade\treal\tthe palette\n", []string{file + ": ns.shade is no shipped path"}},
 		{"a row with no source", "ns.color\treal\nns.size\tinvented\tmade up\n", []string{file + ":1: want path, kinds and source, tab-separated, none empty", "no row in " + file + " for ns.color"}},
@@ -272,7 +305,7 @@ func TestShapeNamesTables(t *testing.T) {
 }
 
 func TestListingShapeNamesEachKeyAndKindWord(t *testing.T) {
-	want := "key path\nkey kind\nkey example\nkey source\nkind real\nkind valid\nkind invented\n"
+	want := "key path\nkey kind\nkey example\nkey source\nkind real\nkind valid\nkind invented\nkind invalid\n"
 	if got := ListingShape(); got.Name != ListingShapeFile || string(got.Body) != want {
 		t.Errorf("ListingShape = %s\n%s\nwant %s\n%s", got.Name, got.Body, ListingShapeFile, want)
 	}
