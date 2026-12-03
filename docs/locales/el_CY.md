@@ -14,6 +14,6 @@ A last name has a feminine form where Greek writes one, and `last-name` holds bo
 
 ## Cypriot identity card number
 
-`el_CY.identity-card-number` is a Cypriot identity card number: 10 digits, such as `0619166955`. The format is the one Microsoft Purview, a data protection product, states for the number: "10 digits without spaces and delimiters", with the checksum "Not applicable". The Ministry of Interior, which issues the card, and the EU's PRADO register state no format for the number, so the length rests on Purview alone. A drawn number holds no date, sex or check digit.
+`el_CY.identity-card-number` is a Cypriot identity card number: 10 digits, such as `0619166955`. The format is the one Microsoft Purview, a data protection product, states for the number: "10 digits without spaces and delimiters", with the checksum "Not applicable". The Ministry of Interior, which issues the card, and the EU's PRADO register state no format for the number on the pages we could read, so the length rests on Purview alone. A drawn number holds no date, sex or check digit.
 
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `el_CY.identity-card-number` draws any ten digits. A checker with a stricter rule than Purview's can refuse one. Ten digits allow about ten billion numbers, so a fixture of 100,000 rows has about a 40% chance of repeating one, and a `UNIQUE` column needs a category of your own.

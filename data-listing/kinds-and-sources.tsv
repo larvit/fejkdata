@@ -114,7 +114,7 @@ de_DE.word-adv	real	Wikidata's German lexemes
 de_DE.word-noun	real	Wikidata's German lexemes
 de_DE.word-verb	real	Wikidata's German lexemes
 el_CY.first-name	real	a language model's recall of names common among Greek Cypriots, not checked against a register
-el_CY.identity-card-number	valid	ten digits, the format Microsoft Purview states, which has no checksum; no issuer page states the format and no test series is published
+el_CY.identity-card-number	valid	ten digits, the format Microsoft Purview states, which has no checksum; the issuer's pages we could read state no format, and no test series was found
 el_CY.last-name	real	a language model's recall of names common among Greek Cypriots, not checked against a register
 el_CY.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 el_CY.person.first	real	a language model's recall of names common among Greek Cypriots, not checked against a register
