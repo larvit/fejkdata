@@ -113,6 +113,15 @@ de_DE.word-adj	real	Wikidata's German lexemes
 de_DE.word-adv	real	Wikidata's German lexemes
 de_DE.word-noun	real	Wikidata's German lexemes
 de_DE.word-verb	real	Wikidata's German lexemes
+el_CY.first-name	real	a language model's recall of names common among Greek Cypriots, not checked against a register
+el_CY.last-name	real	a language model's recall of names common among Greek Cypriots, not checked against a register
+el_CY.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+el_CY.person.first	real	a language model's recall of names common among Greek Cypriots, not checked against a register
+el_CY.person.last	real	a language model's recall of names common among Greek Cypriots, not checked against a register
+el_CY.person.prefix	real	hand-written
+el_CY.person.sex	real	Eurostat's table demo_pjan
+el_CY.sex	real	Eurostat's table demo_pjan
+el_CY.title	real	hand-written
 en_US.address	real, invented	real place, postal code and street from the Census Bureau; the house number is invented
 en_US.address.locality	real	Census Bureau Gazetteer and population estimates
 en_US.address.municipality	real	Census Bureau Gazetteer and population estimates

@@ -325,6 +325,42 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>el_CY</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `el_CY.first-name` | real | `Χρίστος` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.first-name.count` | real | `50000` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.first-name.name` | real | `Χρίστος` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.first-name.sex` | real | `m` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.last-name` | real | `Χριστοδούλου` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.last-name.count` | real | `44721` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.last-name.name` | real | `Χριστοδούλου` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.last-name.sex` | real | `m` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.person` | real, invented | `Ειρήνη Χρυσοστόμου` | real first and last names from the locale's name tables; the pairing is invented |
+| `el_CY.person.first` | real | `Πλάτων` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.person.last` | real | `Μελά` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.person.prefix` | real | `Δρ. ` | hand-written |
+| `el_CY.person.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_CY.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_CY.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `el_CY.sex.count` | real | `484201` | Eurostat's table demo_pjan |
+| `el_CY.sex.first-name` | real | `Πολύβιος` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.first-name.count` | real | `17961` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.first-name.name` | real | `Πολύβιος` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.first-name.sex` | real | `m` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.last-name` | real | `Σοφοκλέους` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.last-name.count` | real | `11785` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.last-name.name` | real | `Σοφοκλέους` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.last-name.sex` | real | `m` | a language model's recall of names common among Greek Cypriots, not checked against a register |
+| `el_CY.sex.name` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_CY.title` | real | `Δρ.` | hand-written |
+| `el_CY.title.name` | real | `Δρ.` | hand-written |
+| `el_CY.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>en_US</code>, 106 paths</summary>
 
 | Path | Kind | Example | Source |
