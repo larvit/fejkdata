@@ -14,6 +14,6 @@ A program showing the names credits "Source: Central Statistics Office, Ireland"
 
 ## Irish PPS number
 
-`en_IE.pps-number` is an Irish Personal Public Service number, such as `9137250CA`: seven digits, a check letter and the letter `A`. The check letter comes from the seven digits and the `A`, as python-stdnum's [`ie.pps`](https://arthurdejong.org/python-stdnum/doc/stdnum.ie.pps) computes it: each digit times a weight from 8 down to 2, the `A` times 9, the sum modulo 23, and a letter of `WABCDEFGHIJKLMNOPQRSTUV`. A number issued before 2013 has no second letter, and the number never holds a date or a sex, so `en_IE.pps-number` has no age bands: it draws the seven digits evenly.
+`en_IE.pps-number` is an Irish Personal Public Service number, such as `9137250CA`: seven digits, a check letter and the letter `A`. The check letter comes from the seven digits and the `A`, as python-stdnum's [`ie.pps`](https://arthurdejong.org/python-stdnum/doc/stdnum.ie.pps) computes it: each digit times a weight from 8 down to 2, the `A`, which counts as 1, times 9, the sum modulo 23, and the letter at that place in `WABCDEFGHIJKLMNOPQRSTUV`, where `W` is 0. A PPS number may have another second letter, or none; `en_IE.pps-number` draws only `A`. The number never holds a date or a sex, so `en_IE.pps-number` has no age bands: it draws the seven digits evenly.
 
-A number drawn here may be a real person's. No issuer was found to publish a series for tests or one it never issues. `{ppsnumber()}` prints one with no operand.
+A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues. `{ppsnumber()}` prints one.

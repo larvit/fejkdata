@@ -11,8 +11,8 @@ const (
 	rodneCisloLastYear  = 2053
 )
 
-// rodneCisloPrep draws a Czech rodné číslo for someone born from 1880 to 2053, the years two digits
-// reach: the birth date as YYMMDD, with 50 added to a woman's month, a slash and a three-digit serial
+// rodneCisloPrep draws a Czech rodné číslo for someone born from 1880 to 2053, the years its length
+// and two digits tell apart: the birth date as YYMMDD, with 50 added to a woman's month, a slash and a three-digit serial
 // it picks. A birth from 1954 on adds a check digit, the first nine digits modulo 11, as
 // python-stdnum's cz.rc reads it. It draws no serial whose remainder is 10, which that checker writes
 // as 0 and a checker that wants the whole number divisible by 11 refuses.
