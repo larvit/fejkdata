@@ -6,9 +6,10 @@
 - Each list holds the commoner names from the most to the least common, then a line `=`, then the rarer ones. A
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
-- A last name has a row under each sex. One in `όπουλος` has `οπούλου` for a woman, one in `ιδης` or `αδης`, with or
-  without an accent, its `ης` replaced by `ου`, and one in `άκης` its `ς` dropped. A name in the genitive, such as
-  `Γεωργίου`, ends in no `ς` but `ους` and is the same under both sexes. A name ending in another `ς` stops the import.
+- A last name has a row under each sex. A woman's form of a name in `όπουλος` ends in `οπούλου`. A name in `ιδης` or
+  `αδης`, with or without an accent, ends in `ου` for a woman, and a name in `άκης` drops its `ς`. Any other name that
+  doesn't end in `ς`, or ends in `ους`, such as `Γεωργίου` or `Χαραλάμπους`, is the same under both sexes. Any other
+  name ending in `ς` stops the import.
 """
 import argparse
 import sys
@@ -38,7 +39,7 @@ GIRLS_RECALLED = """
 Σεβαστή Σταματία Σταυρίνα Σύλβια Σωτηρία Τίνα Τούλα Φανή Φλώρα Φρόσω
 Χαρούλα Χλόη Χριστιάνα Χριστοδούλα
 Έμιλυ Αγλαΐα Αθηνούλα Αλεξία Αλκμήνη Αμάρυλλις Αναστασούλα Ανεζίνα Ανθούλα Αννίτα
-Αννούλα Αντιγονή Αρετούσα Αριστέα Αρτεμισία Αρχοντούλα Ασπασία Αυγή Βέρα Βαρβάρα
+Αννούλα Αρετούσα Αριστέα Αρτεμισία Αρχοντούλα Ασπασία Αυγή Βέρα Βαρβάρα
 Βασιλεία Βενετία Βικτώρια Βιολέτα Γεωργούλα Γιολάντα Γιούλα Δεσποινούλα Δωρίς Ελευθερούλα
 Ελλάδα Εμμανουέλα Ευδοξία Ευφροσύνη Ζαφειρούλα Ζηνοβία Θάλεια Θεοδοσία Θεοχαρούλα Ιουλιανή
 Ιωαννίνα Κίκα Καλλιρρόη Κασσιανή Κλεονίκη Κορίνα Κυριακούλα Λένια Λία Λίζα
@@ -85,7 +86,7 @@ LAST_RECALLED = """
 =
 Αδάμου Αιμιλιανού Αλεξίου Αμβροσίου Αναγνώστου Αντωνιάδης Αργυρού Αριστείδου Αρτέμη Βαρνάβα
 Βασιλειάδης Βενιζέλου Γαβριήλ Δαμασκηνού Δανιήλ Διονυσίου Εμμανουήλ Ηλία Θεμιστοκλέους Θεοχάρους
-Ιερωνύμου Ιορδάνους Καλλένου Κάππα Καρεκλά Κασσιανού Κεττήρου Κληρίδης Κολοκάσιδης Κυριακίδης
+Ιερωνύμου Ιορδάνους Καλλένου Κάππα Καρεκλά Κασσιανού Κεττήρου Κληρίδης Κολοκασίδης Κυριακίδης
 Κυριακού Λαζάρου Λαμπράκη Λεωνίδου Μακρίδης Μαρκίδης Μαυρίδης Μελά Μενελάου Μιλτιάδους
 Μιχαηλίδης Νεοκλέους Νικήτα Παπακυριακού Παπαμιχαήλ Παπανικολάου Παπαπέτρου Παπασάββα Παρασκευά Πατσαλίδης
 Πιερίδης Πιττάκης Ραφαήλ Σαββίδης Σεργίδης Σπανού Σπύρου Σταυρινίδης Σταυρίδης Συμεωνίδης

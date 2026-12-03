@@ -946,10 +946,10 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped modules
 
 The shipped data comes in modules, each a Go package in the folder under [`data/`](data)
-its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/en_US`, `data/el_CY`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/hr_HR`, `data/is_IS`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
+its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/el_CY`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/hr_HR`, `data/is_IS`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
 `data/nl_BE`, `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
-`bgbg`, `dadk`, `deat`, `dede`, `enus`, `elcy`, `etee`, `fifi`, `frfr`, `hrhr`, `isis`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
+`bgbg`, `dadk`, `deat`, `dede`, `elcy`, `enus`, `etee`, `fifi`, `frfr`, `hrhr`, `isis`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
 read from disk. The CLI carries every module, and a library loads those it passes to `WithDataFS`
 ([Library](#library)). A directory is a namespace: each JSON file is a category named
 after the file, each subdirectory a dot-path segment, so `mydata/sv_SE/person.json` is
@@ -1129,7 +1129,7 @@ neighbouring postort, or beside another street's postal code.
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
 | `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
-| `el_CY` | [Greek](docs/locales/el_CY.md) | Cypriot Greek names |
+| `el_CY` | [Cypriot Greek](docs/locales/el_CY.md) | Cypriot Greek names |
 | `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers, ITINs and EINs; ABA routing numbers; US last names; US phone numbers |
 | `et_EE` | [Estonian](docs/locales/et_EE.md) | Estonian companies; Estonian dates and emails; Estonian phone numbers; Estonian words |
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
@@ -1647,7 +1647,7 @@ that is sometimes zero `Inf`: both print rather than fail, except in a
 `{lowercase(x)}`, `{uppercase(x)}`, `{ascii(x)}` and `{slugify(x)}` rewrite the value of `x` — a
 field, a path, a `..path` or a [name](#names) — and nest. `ascii` folds the Latin letters of the default table of
 ruby-i18n, Rails' translation library: Latin-1's and most of Latin Extended-A's (`Åsa Öberg` → `Asa Oberg`, `Wałęsa` → `Walesa`). It
-also folds the Vietnamese letters, which that table lacks (`Nguyễn` → `Nguyen`, `Đặng` → `Dang`), the Bulgarian alphabet, letter by letter, by the table of Bulgaria's 2009 Law on Transliteration (`Желязков` → `Zhelyazkov`), and the Greek alphabet, letter by letter, by ELOT 743 with `υ` always `u` (`Γεωργίου` → `Georgiou`). It drops any other non-ASCII rune, such as the `日` of `日本`. `slugify` folds as `ascii` does, except that it changes a non-ASCII rune `ascii` would drop
+also folds the Vietnamese letters, which that table lacks (`Nguyễn` → `Nguyen`, `Đặng` → `Dang`). It folds the Bulgarian alphabet letter by letter, by Bulgaria's 2009 Law on Transliteration (`Желязков` → `Zhelyazkov`). It folds the Greek alphabet letter by letter, by ELOT 743 but with `υ` always `u` (`Γεωργίου` → `Georgiou`). It drops any other non-ASCII rune, such as the `日` of `日本`. `slugify` folds as `ascii` does, except that it changes a non-ASCII rune `ascii` would drop
 to `-`. It then lowercases, changes each run of characters outside `a` to `z` and `0` to `9`
 to one `-`, and trims `-` from both ends: `Anna Lena` → `anna-lena`, `Åsa Öberg` →
 `asa-oberg`, `O'Brien` → `o-brien`, `日本` → the empty string. Two non-empty slugs joined by

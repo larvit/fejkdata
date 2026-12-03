@@ -1633,8 +1633,9 @@ Bengali: the locale ships a romanized column beside each name, such as pinyin or
 and its emails read that column.
 
 Revised 2026-12-02: the 193 entries matched ruby-i18n's table only until the Vietnamese rows
-came in on 2026-11-25. The table now also holds the Bulgarian alphabet, as the decision on the
-Bulgarian law says, and `bg_BG` ships no romanized column. Other scripts keep the rule above.
+came in on 2026-11-25. The table now also holds the Bulgarian and Greek alphabets, as the
+decisions on the Bulgarian law and on ELOT 743 say, and neither `bg_BG` nor `el_CY` ships a
+romanized column. Other scripts keep the rule above.
 
 Valid while every non-ASCII letter of a shipped first or last name has an entry in `ascii`'s
 table, which `TestAsciiFoldsEveryShippedNameLetter` checks, and RFC 5322 keeps letters, digits and
@@ -1666,11 +1667,12 @@ them, each mapped to the first letter of its full canonical decomposition in Uni
 `UnicodeData.txt`, so `Ấ` gives `A`. `ascii` already folds a decomposed `ễ`, the letter then its
 marks, as it drops the marks; `slugify` turns each mark into `-`.
 
-Revised 2026-12-02: the table also holds the Bulgarian alphabet, as the decision on the
-Bulgarian law says.
+Revised 2026-12-03: the table also holds the Bulgarian alphabet, as the decision on the
+Bulgarian law says, and the Greek alphabet, as the decision on ELOT 743 says.
 
 Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's
-default table, from Unicode's decomposition of a Vietnamese letter, or from the Bulgarian law.
+default table, from Unicode's decomposition of a Vietnamese letter, from the Bulgarian law, or
+from ELOT 743 with `υ` as `u`.
 
 ## A pull request that changes a workflow or what a release packages runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 
@@ -2842,7 +2844,7 @@ The change alters what `ascii` returns for Cyrillic letters, so it changes what 
 
 Rejected: a table for every Cyrillic letter, since no shipped name holds a Russian or Serbian one; and the law's rule for the `ия` ending, since a table maps a letter to letters only.
 
-Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's default table, from Unicode's decomposition of a Vietnamese letter, from the Bulgarian law, or from ELOT 743.
+Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's default table, from Unicode's decomposition of a Vietnamese letter, from the Bulgarian law, or from ELOT 743 with `υ` as `u`.
 
 ## `hr_HR`'s names are a language model's recall
 
@@ -2862,26 +2864,28 @@ Valid until an open table of Croatian name counts under a licence the project ta
 
 2026-12-03, by the chunk of item 640, which added `el_CY`. Goal 3.2. Applies the project principle on name tables.
 
-The Statistical Service of Cyprus publishes no open bulk file of name counts that the project found. Both name tables are a language model's recall of names common among Greek Cypriots, in Greek letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
+The project found no open bulk file of name counts from the Statistical Service of Cyprus. Both name tables are a language model's recall of names common among Greek Cypriots, in Greek letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
 
-A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cy.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ίδης` and `-άδης` become `-ίδου` and `-άδου`, `-άκης` drops its `ς`, and a genitive name such as `Γεωργίου` stays. The import stops at any other name that ends in `ς`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
+A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cy.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ιδης` and `-αδης`, with or without an accent, become `-ιδου` and `-αδου`, `-άκης` drops its `ς`, and any other name that doesn't end in `ς`, such as `Γεωργίου`, stays. The import stops at any other name that ends in `ς`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
 
-`el_CY.sex` weighs the people of each sex in Cyprus by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `Δρ.` alone. The Cypriot rule on titles before a name wasn't found to read, since the sites that hold it refused the project's reader, so the word and its weight are ours, and the locale's page says so.
+`el_CY.sex` weighs the people of each sex in Cyprus by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `Δρ.` alone. The sites that publish Cyprus's rule on titles before a name refused the project's requests, so the rule wasn't read, and the word and its weight are ours. The locale's page says so.
 
 Rejected: one last name for both sexes, since a woman named `Παπαδόπουλος` reads wrong to a Greek reader; and a title of `κ.` or `κα`, since those are forms of address that no rule found here gives for a name's prefix.
 
 Valid until an open table of Cypriot name counts under a licence the project takes exists, or the Cypriot rule on titles is read.
 
-## `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time
+## `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time, with `υ` as `u`
 
 2026-12-03, by the chunk of item 640, which added `el_CY`. Serves goal 3.3.
 
-`ascii` dropped every Greek letter, so `slugify` gave an empty slug for a Greek name and an email built from `el_CY.person` had no local part. The table took the 24 letters of the Greek alphabet and the final sigma, each in both cases, and each accented vowel, as ELOT 743 (the Greek standard, which is ISO 843's type 2) writes them: `β` is `v`, `η` is `i`, `θ` is `th`, `ξ` is `x`, `χ` is `ch`, `ψ` is `ps` and `ω` is `o`. A capital that becomes more than one letter keeps the rest lower case, as `Th`, `Ch` and `Ps`. An accent drops, so `ά` is `a`.
+`ascii` dropped every Greek letter, so `slugify` gave an empty slug for a Greek name and an email built from `el_CY.person` had no local part. The table took the 24 letters of the Greek alphabet and the final sigma, each in both cases, and each accented vowel, as ELOT 743, the Greek standard that ISO 843 matches, writes them: `β` is `v`, `η` is `i`, `θ` is `th`, `ξ` is `x`, `χ` is `ch`, `ψ` is `ps` and `ω` is `o`. A capital that becomes more than one letter keeps the rest lower case, as `Th`, `Ch` and `Ps`. An accent drops, so `ά` is `a`.
 
 `ascii` maps one letter at a time, so it can't write ELOT 743's digraphs. ELOT writes `υ` as `y`, but `ου` as `ou` and `αυ` and `ευ` as `av`, `af`, `ev` or `ef` by the letter after. Here `υ` is always `u`, which writes the common `ου` as `ou` and `Γεωργίου` as `Georgiou`, as Cypriots write it. `Αυγή` becomes `Augi`, not `Avgi`, and `γγ` stays `gg`, where ELOT writes `ng`.
+
+The `slugify` decision has locales romanize in their data. For Greek a column would repeat what a table of the letters gives, so the table holds it and `el_CY` ships no column, as `bg_BG` ships none.
 
 The change alters what `ascii` returns for Greek letters, so it changes what exists, and a minor before `v1.0.0` carries it, as the decision on what a major is says. It is named in the changelog.
 
 Rejected: ELOT 743's digraph rules, since a table maps a letter to letters only; and `υ` as `y`, since it gives `Georgioy` for `Γεωργίου`.
 
-Valid while every entry of `ascii`'s table maps a letter to letters and the decision above holds.
+Valid while every entry of `ascii`'s table maps a letter to letters and the decision that `ascii` folds the Bulgarian alphabet as the 2009 Law on Transliteration writes it holds.
