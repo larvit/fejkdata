@@ -241,10 +241,10 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `en_IE/first-name.tsv`, `last-name.tsv`
 
 - Source: the [Central Statistics Office](https://www.cso.ie/en/)'s open data, through its PxStat
-  tables VSA50 and VSA60, the names of the boys and of the girls whose births were registered, with 3
-  or more occurrences in a year, summed per name and sex over the years 1964 to 2025, and VSA110, the
-  surnames of the babies whose births were registered in 2023, 2024 and 2025, with 10 or more
-  occurrences in a year, summed over the three years
+  tables. First names: VSA50 and VSA60, the names of the boys and of the girls in Ireland, listed in
+  a year where 3 or more babies bore the name, summed per name and sex over the years 1964 to 2025.
+  Last names: VSA110, the surnames of the babies in Ireland, listed in a year where 10 or more bore
+  the surname, summed over 2023, 2024 and 2025
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: "Source: Central Statistics Office, Ireland", the licence's name with a link to its
   text, and that the counts are summed over the years
