@@ -1037,19 +1037,6 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   for the last names
 - Rebuild: `data-import/names-lv.py`
 
-## `mt_MT/first-name.tsv`, `last-name.tsv`
-
-- Source: a language model's recall of names common in Malta. No open table of Maltese name counts was
-  found: Identità, which keeps the Public Registry, names the three commonest boys' and girls' names
-  of a year's births in a statement, as [MaltaToday](https://maltatoday.com.mt/news/national/133235/matteo_valentina_were_maltas_most_popular_baby_names_in_2024)
-  reports it for 2024, and gives no count and no last name. The commoner 80 names of each list are
-  ranked from the most to the least common, each with an estimated count of 100000 over the square
-  root of its rank, then the rarer ones, sharing the count of the last rank. A last name is the same
-  for both sexes
-- Licence: the project's own [LICENSE](LICENSE)
-- Attribution: none required
-- Rebuild: `data-import/names-mt.py`
-
 ## `lt_LT/asmens-kodas.json`
 
 - Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
@@ -1219,6 +1206,20 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Copyright © 2020 Kiko Beats"
 - Rebuild: `data-import/useragent.py`
 
+## `mt_MT/first-name.tsv`, `last-name.tsv`
+
+- Source: a language model's recall of names common in Malta. No open table of Maltese name counts was
+  found. In 2024, Identità, which keeps the Public Registry, named the three commonest girls' and
+  boys' names of that year's births in a statement, which
+  [MaltaToday](https://maltatoday.com.mt/news/national/133235/matteo_valentina_were_maltas_most_popular_baby_names_in_2024)
+  reports. The statement gives no count and no last name. The commoner 80 names of each list are
+  ranked from the most to the least common, each with an estimated count of 100000 over the square
+  root of its rank, then the rarer ones, sharing the count of the last rank. A last name is the same
+  for both sexes
+- Licence: the project's own [LICENSE](LICENSE)
+- Attribution: none required
+- Rebuild: `data-import/names-mt.py`
+
 ## `nb_NO/birth-day.tsv`, `nb_NO/individ.tsv`
 
 - Source: curated from
@@ -1333,7 +1334,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 23 more
+## `sv_SE/birth-number.tsv` and 24 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
