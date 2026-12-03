@@ -2786,7 +2786,7 @@ The tables stay siblings under the locality, so every path that loaded before st
 
 Rejected: the street table under the postal-code table. `locality.street` would stop loading, and a country's tree would differ from Sweden's.
 
-Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` are paired the same way, by item 796: `geo_counted.py`'s `Counts` and the tallies of `geo-dk.py` and `geo-us.py` count a street under each postal code, and `paired_streets` makes a row of each. A US row weighs the street's TIGER edges, its road segments, that have an address range under its ZCTA. Their five street tables grew by 7.3 MB together, 5.4 MB of it the US's. `geo.SE` draws the two apart until item 797 pairs it.
+Valid while a street row needs one postal code. The street tables of `geo.FI`, `geo.FR` and `geo.NO` grew by 4.5 MB together. `geo.DK`, `geo.EE`, `geo.LT`, `geo.LV` and `geo.US` are paired the same way, by item 796: `geo_counted.py`'s `Counts` and the tallies of `geo-dk.py` and `geo-us.py` count a street under each postal code, and `paired_streets` makes a row of each. A US row weighs the street's TIGER edges, its road segments, that have an address range under its ZCTA. Their five street tables grew by 7.3 MB together, 5.4 MB of it the US's. `geo.SE` draws the two apart, and stays so: no open source pairs a Swedish street with its postnummer. On 2026-12-03 the maintainer ruled out applying to Lantmäteriet for its address data, expecting it to point to third-party services whose licences the project can't take.
 
 ## The Icelandic id draws Registers Iceland's synthetic kennitölur, and keeps their check digit
 
