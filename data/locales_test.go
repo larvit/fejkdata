@@ -246,6 +246,11 @@ var shippedLocales = []shippedLocale{
 		person: &person{map[string]string{"f": "kona", "m": "karl"}, []string{"dr.", "prófessor"}},
 	},
 	{
+		name:   "it_IT",
+		names:  &names{map[string]string{"Maria": "f", "Giulia": "f", "Giuseppe": "m", "Marco": "m"}, nil},
+		person: &person{map[string]string{"f": "donna", "m": "uomo"}, []string{"Dott.", "Prof."}},
+	},
+	{
 		name:   "kl_GL",
 		names:  &names{map[string]string{"Ane": "f", "Abigael": "f", "Hans": "m", "Abel": "m"}, []string{"Nuka", "Nuunu"}},
 		person: &person{map[string]string{"f": "arnaq", "m": "angut"}, []string{"dr.", "prof."}},

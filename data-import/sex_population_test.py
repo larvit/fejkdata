@@ -116,6 +116,14 @@ class Czechia(unittest.TestCase):
 		eurostat.assert_called_once_with("cache", "CZ")
 
 
+class Italy(unittest.TestCase):
+	def test_it_reads_the_eurostat_table_of_italy(self) -> None:
+		with mock.patch.object(sex_population, "eurostat", return_value=(30071747, 28871717)) as eurostat:
+			result: tuple[int, int] = sex_population.italy("cache")
+		self.assertEqual(result, (30071747, 28871717))
+		eurostat.assert_called_once_with("cache", "IT")
+
+
 class Greece(unittest.TestCase):
 	def test_it_reads_the_eurostat_table_of_greece_under_its_own_code(self) -> None:
 		with mock.patch.object(sex_population, "eurostat", return_value=(5278241, 5094094)) as eurostat:
