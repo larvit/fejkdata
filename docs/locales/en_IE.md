@@ -4,9 +4,9 @@
 
 ## Irish names
 
-`first-name` holds the first names of the babies whose births were registered in Ireland from 1964 to 2025, with the counts of the [Central Statistics Office](https://www.cso.ie/en/)'s tables VSA50 (boys) and VSA60 (girls) (CC BY 4.0). The CSO lists a name only in a year where 3 or more babies bore it, so a name's count is the sum of those years, and a year with fewer adds nothing. A name that boys and girls both bear, such as `Alex`, has a row under each sex. A name that the import refuses for its shape, such as `A J` or `T.J.`, is left out.
+`first-name` holds the first names of the babies in Ireland from 1964 to 2025, with the counts of the [Central Statistics Office](https://www.cso.ie/en/)'s tables VSA50 (boys) and VSA60 (girls), under CC BY 4.0. The CSO lists a name in a year only where 3 or more babies bore it. A name's count is the sum of the years it is listed in. A name that boys and girls both bear, such as `Alex`, has a row under each sex. A name that the import refuses for its shape, such as `A J` or `T.J.`, is left out.
 
-`last-name` holds the surnames of the babies whose births were registered in 2023, 2024 and 2025, with the counts of the CSO's table VSA110, which lists a surname only in a year where 10 or more babies bore it. A surname weighs the sum of the three years. These are the babies' surnames, not the whole population's.
+`last-name` holds the surnames of the babies in Ireland in 2023, 2024 and 2025, with the counts of the CSO's table VSA110, which lists a surname in a year only where 10 or more babies bore it. A surname weighs the sum of the three years. The import leaves out 4 of the table's 908 names for their shape, such as `O Brien`, so `last-name` has 904. These are the babies' surnames, not the whole population's.
 
 `en_IE.sex` carries Ireland's population on 1 January 2025 from Eurostat's table `demo_pjan`. `en_IE.title` has no source: its shares are ours.
 

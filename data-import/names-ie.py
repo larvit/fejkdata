@@ -5,11 +5,11 @@
 The CSO's statistics are CC BY 4.0 ("Source: Central Statistics Office, Ireland"). Each table is a JSON-stat cube of
 statistics by year by name, and its statistic of counts is the one whose label doesn't end in `Rank`.
 
-- The first names are the tables VSA50 and VSA60, the names of the boys and of the girls whose births were registered,
-  with 3 or more occurrences in a year. A name's count is the sum of its counts over the years 1964 to 2025, and a name
-  that boys and girls both bear has a row under each sex. A year in which fewer than 3 babies bore a name adds nothing.
-- The last names are the table VSA110, the surnames of the babies whose births were registered in 2023, 2024 and 2025,
-  with 10 or more occurrences in a year. A surname's count is the sum of its counts over the three years.
+- The first names are the tables VSA50 and VSA60, the names of the boys and of the girls in Ireland, listed in a year
+  where 3 or more babies bore the name. A name's count is the sum of its counts over the years 1964 to 2025, and a name
+  that boys and girls both bear has a row under each sex.
+- The last names are the table VSA110, the surnames of the babies in Ireland in 2023, 2024 and 2025, listed in a year
+  where 10 or more babies bore the surname. A surname's count is the sum of its counts over the three years.
 - A name that `tsv.NAME` refuses is dropped, such as `A J` or `T.J.`.
 """
 import argparse
@@ -28,7 +28,7 @@ CACHE = Path(__file__).resolve().parent / "cache"
 
 
 def sums(what: str, body: bytes) -> dict[str, int]:
-	"""The name of each row of a CSO cube with the sum of its counts over the cube's years, a year with no count adding nothing."""
+	"""The name of each row of a CSO cube with the sum of its counts over the cube's years, a year with no count counted as 0."""
 	cube = json.loads(body)
 	if cube["id"][:2] != ["STATISTIC", "TLIST(A1)"] or len(cube["id"]) != 3:
 		sys.exit(f"{what}: the dimensions are {cube['id']}, not the statistic, the year and the name")
