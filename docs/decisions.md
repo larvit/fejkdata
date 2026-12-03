@@ -2982,7 +2982,6 @@ Rejected: a last name with a feminine form, since French has none; and the list'
 
 Valid while no open file of Luxembourg's names with counts exists under a licence the project takes.
 
-
 ## `mt_MT`'s names are a language model's recall
 
 2026-12-03, by the chunk of item 682, which added `mt_MT`. Goal 3.2. Applies the project principle on name tables.
