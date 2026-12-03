@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
-| 659 | 0.10.0 |  |  | **Add `hu_HU`'s national personal id, the personal identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 665 | 0.10.0 |  |  | **Add `en_IE`'s national personal id, the PPS number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 671 | 0.10.0 |  |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -397,20 +396,6 @@
 - `DATA-LICENSES.md` 4
 
 Touches: none predicted; the change depends on what the cheapest cut of each file is.
-
-### 659. Add `hu_HU`'s national personal id, the personal identification number, with its check digits.
-
-Format: G YYMMDD XXX C, C a check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/hu_HU/.fejkdata.json`
-- `data/hu_HU/personal-identification-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/personalidentificationnumber.go`
-- `docs/locales/hu_HU.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 665. Add `en_IE`'s national personal id, the PPS number, with its check digits.
 
