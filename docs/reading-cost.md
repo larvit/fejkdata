@@ -3972,3 +3972,20 @@ Read most (opens and searches):
 - `README.md` 1
 - `data-import/geo_dk_test.py` 1
 - `data-import/geo_fi_test.py` 1
+
+## Reading cost, chunk 03a0452bbbd0, finished 2026-12-03T11:39:19Z
+
+165784 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/names-bg.py` 3
+- `data-import/tsv.py` 3
+- `data/locales_test.go` 3
+- `shipped_test.go` 3
+- `data-import/sex-population.py` 2
+- `docs/decisions.md` 2
+- `CHANGELOG.md` 1
+- `data-import/names-hr.py` 1
+- `data-import/names-lv.py` 1
+- `data-import/names_bg_test.py` 1
