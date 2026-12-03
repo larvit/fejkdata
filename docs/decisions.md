@@ -2875,6 +2875,20 @@ Rejected: one last name for both sexes, since a woman named `Παπαδόπου�
 
 Valid until an open table of Cypriot name counts under a licence the project takes exists, or the Cypriot rule on titles is read.
 
+## `cs_CZ`'s last names carry a feminine form, and its titles are those the Act on Higher Education Institutions names
+
+2026-12-03, by the chunk of item 646, which added `cs_CZ`. Goal 3.2. Applies the project principle on name tables.
+
+The project found no open table of Czech name counts under a licence it takes. The Ministry of the Interior's 2017 counts of its population register state no licence, and its page now says the Ministry may not publish statistics. Both name tables are a language model's recall of names common in Czechia, in Czech letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
+
+A Czech family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cz.py` writes the feminine form: `-ý` becomes `-á`, `-ek` becomes `-ková`, `-a` becomes `-ová` in place of the `a`, a name that ends in `-í` stays, `Němec` becomes `Němcová`, and any other name that ends in a consonant takes `-ová`. The import stops at a name that ends in `-ec`, `-el` or a vowel it has no rule for, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
+
+`cs_CZ.sex` weighs the people of each sex in Czechia by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds the abbreviations that §45 and §46 of Act No. 111/1998 Coll. give for the academic titles, with weights of ours, and `person` draws one for one in twenty.
+
+Rejected: one last name for both sexes, since a woman named `Novák` reads wrong to a Czech reader.
+
+Valid until an open table of Czech name counts under a licence the project takes exists.
+
 ## `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time, with `υ` as `u`
 
 2026-12-03, by the chunk of item 640, which added `el_CY`. Serves goal 3.3.

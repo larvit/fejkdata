@@ -47,6 +47,42 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>cs_CZ</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `cs_CZ.first-name` | real | `Zlata` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.first-name.count` | real | `11180` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.first-name.name` | real | `Zlata` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.first-name.sex` | real | `f` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.last-name` | real | `Škodová` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.last-name.count` | real | `11180` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.last-name.name` | real | `Škodová` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.last-name.sex` | real | `f` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.person` | real, invented | `Ivan Žižka` | real first and last names from the locale's name tables; the pairing is invented |
+| `cs_CZ.person.first` | real | `Robert` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.person.last` | real | `Nejedlý` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.person.prefix` | real | `Mgr. ` | hand-written |
+| `cs_CZ.person.sex` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.sex` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `cs_CZ.sex.count` | real | `5354579` | Eurostat's table demo_pjan |
+| `cs_CZ.sex.first-name` | real | `Robert` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.first-name.count` | real | `14744` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.first-name.name` | real | `Robert` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.first-name.sex` | real | `m` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.last-name` | real | `Sýkora` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.last-name.count` | real | `14586` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.last-name.name` | real | `Sýkora` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.last-name.sex` | real | `m` | a language model's recall of names common in Czechia, not checked against a register |
+| `cs_CZ.sex.name` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.title` | real | `RNDr.` | the Act on Higher Education Institutions |
+| `cs_CZ.title.name` | real | `RNDr.` | the Act on Higher Education Institutions |
+| `cs_CZ.title.share` | real | `1` | the Act on Higher Education Institutions |
+
+</details>
+
+<details>
 <summary><code>da_DK</code>, 117 paths</summary>
 
 | Path | Kind | Example | Source |
