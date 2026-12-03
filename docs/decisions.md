@@ -2918,3 +2918,15 @@ A first name is the form a register writes, `Γεώργιος` and not `Γιώρ
 Rejected: a diminutive first name such as `Γιώργος`, which Greeks say and no register writes; and one last name for both sexes, for the reason `el_CY`'s decision gives.
 
 Valid until an open table of Greek name counts under a licence the project takes exists, or the Greek rule on titles is found.
+
+## `en_IE`'s names are the Central Statistics Office's counts of registered births
+
+2026-12-03, by the chunk of item 664, which added `en_IE`. Goal 3.2. The CSO publishes counts of both first names and surnames under CC BY 4.0, so `en_IE` doesn't apply the project principle on name tables with no open bulk file.
+
+The CSO's tables VSA50 and VSA60 list the boys' and the girls' names of births registered in each year from 1964 to 2025, a name only in a year where 3 or more babies bore it. A first name weighs the sum of its years under a sex, and a year with fewer adds nothing, so a name that no year reaches 3 for has no row. Table VSA110 lists the surnames of the babies of 2023, 2024 and 2025 where 10 or more bore one in a year, and `last-name` sums the three years. The CSO publishes no surname count for the whole population, so a surname weighs how common it is among new babies. The import drops a name that `tsv.NAME` refuses, such as `A J` or `T.J.`.
+
+`en_IE.sex` weighs the people of each sex in Ireland from Eurostat's table `demo_pjan` on 1 January 2025. `en_IE.title` holds `Dr`, `Miss`, `Mr`, `Mrs` and `Ms`, written without a period as Irish English does, with `en_US`'s shares. It has no source, and the locale's page says so. It leaves out `Mx` and `Prof`, which `en_US` carries.
+
+Rejected: a language model's recall, since an open table exists.
+
+Valid while the CSO keeps publishing these tables under CC BY 4.0.

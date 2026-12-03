@@ -141,6 +141,15 @@ el_GR.person.prefix	real	hand-written
 el_GR.person.sex	real	Eurostat's table demo_pjan
 el_GR.sex	real	Eurostat's table demo_pjan
 el_GR.title	real	hand-written
+en_IE.first-name	real	the CSO's Irish babies' names, tables VSA50 and VSA60
+en_IE.last-name	real	the CSO's surnames of babies, table VSA110
+en_IE.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+en_IE.person.first	real	the CSO's Irish babies' names, tables VSA50 and VSA60
+en_IE.person.last	real	the CSO's surnames of babies, table VSA110
+en_IE.person.prefix	real	hand-written
+en_IE.person.sex	real	Eurostat's table demo_pjan
+en_IE.sex	real	Eurostat's table demo_pjan
+en_IE.title	real	hand-written
 en_US.address	real, invented	real place, postal code and street from the Census Bureau; the house number is invented
 en_US.address.locality	real	Census Bureau Gazetteer and population estimates
 en_US.address.municipality	real	Census Bureau Gazetteer and population estimates
