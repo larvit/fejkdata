@@ -9,9 +9,8 @@ import (
 )
 
 // Per python-stdnum's gr.amka, 01013099997 is valid and 01013099999 is not: the Luhn sum of the
-// first is 50. The date reads 1900 plus its two-digit year or, where that day does not exist, 2000
-// plus it: 29 February 1924 exists, and so does 29 February 2000 though 29 February 1900 does not,
-// but 29 February 1930 and 2030 do not.
+// first is 50. The year is 19YY, or 20YY where that day doesn't exist in 19YY. So 29 February is
+// valid for 24 (1924) and for 00 (2000, as 1900 has no 29 February), and invalid for 30.
 func TestValidAMKAChecksTheLuhnDigitAndTheDate(t *testing.T) {
 	for number, want := range map[string]bool{
 		"01013099997": true, "29022499999": true, "29020099999": true,
