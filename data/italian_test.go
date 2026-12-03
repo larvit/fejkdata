@@ -14,9 +14,9 @@ func TestItalianNamesWeighByRankAndTheRarerOnesShareTheLast(t *testing.T) {
 		names map[string]int
 		want  map[string]int
 	}{
-		{"girls", first["f"], map[string]int{"Maria": 100000, "Anna": 70711, "Giulia": 57735, "Francesca": 50000}},
-		{"boys", first["m"], map[string]int{"Giuseppe": 100000, "Giovanni": 70711, "Antonio": 57735, "Mario": 50000}},
-		{"last names", last, map[string]int{"Rossi": 100000, "Russo": 70711, "Ferrari": 57735, "Esposito": 50000}},
+		{"girls", first["f"], map[string]int{"Maria": 100000, "Anna": 70711, "Giulia": 57735, "Francesca": 50000, "Adele": 11180, "Zoe": 11180}},
+		{"boys", first["m"], map[string]int{"Giuseppe": 100000, "Giovanni": 70711, "Antonio": 57735, "Mario": 50000, "Achille": 11180, "Oscar": 11180}},
+		{"last names", last, map[string]int{"Rossi": 100000, "Russo": 70711, "Ferrari": 57735, "Esposito": 50000, "Adami": 11180, "Soldati": 11180, "D'Angelo": 11180}},
 	} {
 		t.Run(c.what, func(t *testing.T) {
 			for name, want := range c.want {
