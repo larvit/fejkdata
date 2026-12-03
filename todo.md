@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 797 | 0.10.0 |  | question | **Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.** | 3 | 2 | 2 | 5 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 640 | 0.10.0 |  |  | **Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 641 | 0.10.0 | 640 |  | **Add `el_CY`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 646 | 0.10.0 |  |  | **Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -391,30 +390,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 797. Pair a Swedish street with its exact postnummer, so `geo.SE.address` prints a code its street runs under.
-
-Question: Will you apply to Lantmäteriet for the address data that pairs a Swedish street with its postnummer?
-
-No open source pairs them. Lantmäteriet's address data does, but it needs an application that only the owner can make. Today `data-import/geo-se.py` places each road segment at the nearest postal code centroid. So `geo.SE.address` draws a street and a postal code apart inside one postort, and can print a code its street never runs under.
-
-Once the data is at hand, the change is the one item 63 made for Norway. Count each street by (postort, street, postnummer). Write the streets with `geo.paired_streets` and `geo.COLUMNS["street"]`, and the record with `address_json`. Add `SE` to `pairedCountries` in `data/geo_paired_test.go`.
-
-Readers found `streets` in `data-import/geo-se.py` hard to read: it is the likely home of a wrong postal code, and its reason sits in the decision log. Make it easier to read while changing it.
-
-It rewrites shipped rows, so it is a major once 1.0 is cut and a minor before that.
-
-Touches:
-
-- `data-import/geo-se.py`: `streets`, `main`
-- `data/geo/SE/street.tsv`
-- `data/geo/SE/address.json`
-- `data/geo/SE/.fejkdata.json`
-- `data/geo_paired_test.go`: lines 12-12 (small)
-- `docs/locales/geo.md`: `## Swedish places`
-- `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
-- `testdata/shipped_shape.txt`
-- `CHANGELOG.md`: `### Breaking` (small)
 
 ### 640. Add `el_CY` with its given names by sex, last names and titles, and `el_CY.person`.
 
