@@ -1,4 +1,4 @@
-"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv, en_US/sex.tsv, kl_GL/sex.tsv, is_IS/sex.tsv, de_AT/sex.tsv, nl_BE/sex.tsv, bg_BG/sex.tsv and hr_HR/sex.tsv: the people of each sex.
+"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv, en_US/sex.tsv, kl_GL/sex.tsv, is_IS/sex.tsv, de_AT/sex.tsv, nl_BE/sex.tsv, bg_BG/sex.tsv, hr_HR/sex.tsv and el_CY/sex.tsv: the people of each sex.
 
     data-import/sex-population.py [--cache DIR] [--out-dir DIR]
 
@@ -33,8 +33,11 @@
 - hr_HR: Eurostat's table demo_pjan, the population of Croatia on 1 January 2025, from the Croatian Bureau of
   Statistics; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
+- el_CY: Eurostat's table demo_pjan, the population of Cyprus on 1 January 2025; Eurostat's licence is CC BY 4.0, and
+  its credit is "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 
-The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`.
+The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`, `γυναίκα` and `άνδρας`.
 """
 import argparse
 import csv
@@ -57,7 +60,7 @@ CENSUS = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/nat
 ROOT = Path(__file__).resolve().parent.parent / "data"
 CACHE = Path(__file__).resolve().parent / "cache"
 JSON = {"Content-Type": "application/json"}
-NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male"), "kl_GL": ("arnaq", "angut"), "is_IS": ("kona", "karl"), "de_AT": ("Frau", "Mann"), "nl_BE": ("vrouw", "man"), "bg_BG": ("жена", "мъж"), "hr_HR": ("žena", "muškarac")}
+NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male"), "kl_GL": ("arnaq", "angut"), "is_IS": ("kona", "karl"), "de_AT": ("Frau", "Mann"), "nl_BE": ("vrouw", "man"), "bg_BG": ("жена", "мъж"), "hr_HR": ("žena", "muškarac"), "el_CY": ("γυναίκα", "άνδρας")}
 
 
 def post(url: str, cache: str, name: str, query: object) -> Any:
@@ -149,6 +152,10 @@ def croatia(cache: str) -> tuple[int, int]:
 	return eurostat(cache, "HR")
 
 
+def cyprus(cache: str) -> tuple[int, int]:
+	return eurostat(cache, "CY")
+
+
 def iceland(cache: str) -> tuple[int, int]:
 	return eurostat(cache, "IS")
 
@@ -195,7 +202,7 @@ def main() -> None:
 	p.add_argument("--cache", default=str(CACHE))
 	p.add_argument("--out-dir", default=str(ROOT))
 	a = p.parse_args()
-	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america), ("kl_GL", greenland), ("is_IS", iceland), ("de_AT", austria), ("nl_BE", belgium), ("bg_BG", bulgaria), ("hr_HR", croatia)):
+	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america), ("kl_GL", greenland), ("is_IS", iceland), ("de_AT", austria), ("nl_BE", belgium), ("bg_BG", bulgaria), ("hr_HR", croatia), ("el_CY", cyprus)):
 		(women, men), (woman, man) = read(a.cache), NAMES[locale]
 		tsv.write(Path(a.out_dir) / locale / "sex.tsv", ["code", "name", "count"], [{"code": "f", "name": woman, "count": women}, {"code": "m", "name": man, "count": men}])
 

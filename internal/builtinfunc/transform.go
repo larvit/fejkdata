@@ -80,9 +80,9 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 	}
 }
 
-// asciiFolds maps Latin letters with diacritics or ligatures, and the Bulgarian alphabet, to ASCII. The Vietnamese rows after ẞ hold Ơ, Ư
+// asciiFolds maps Latin letters with diacritics or ligatures, and the Bulgarian and Greek alphabets, to ASCII. The Vietnamese rows after ẞ hold Ơ, Ư
 // and U+1EA0 to U+1EF9, each folded to the first letter of its full canonical decomposition in Unicode 17.0.
-// The Cyrillic rows are the Streamlined System of the 2009 Law on Transliteration.
+// The Cyrillic rows are the Streamlined System of the 2009 Law on Transliteration. The Greek rows are ELOT 743, one letter at a time, so υ is always u.
 var asciiFolds = map[rune]string{
 	'À': "A", 'Á': "A", 'Â': "A", 'Ã': "A", 'Ä': "A", 'Å': "A", 'Æ': "AE", 'Ç': "C",
 	'È': "E", 'É': "E", 'Ê': "E", 'Ë': "E", 'Ì': "I", 'Í': "I", 'Î': "I", 'Ï': "I",
@@ -129,6 +129,15 @@ var asciiFolds = map[rune]string{
 	'и': "i", 'й': "y", 'к': "k", 'л': "l", 'м': "m", 'н': "n", 'о': "o", 'п': "p",
 	'р': "r", 'с': "s", 'т': "t", 'у': "u", 'ф': "f", 'х': "h", 'ц': "ts", 'ч': "ch",
 	'ш': "sh", 'щ': "sht", 'ъ': "a", 'ь': "y", 'ю': "yu", 'я': "ya",
+	'Α': "A", 'Β': "V", 'Γ': "G", 'Δ': "D", 'Ε': "E", 'Ζ': "Z", 'Η': "I", 'Θ': "Th",
+	'Ι': "I", 'Κ': "K", 'Λ': "L", 'Μ': "M", 'Ν': "N", 'Ξ': "X", 'Ο': "O", 'Π': "P",
+	'Ρ': "R", 'Σ': "S", 'Τ': "T", 'Υ': "U", 'Φ': "F", 'Χ': "Ch", 'Ψ': "Ps", 'Ω': "O",
+	'Ά': "A", 'Έ': "E", 'Ή': "I", 'Ί': "I", 'Ό': "O", 'Ύ': "U", 'Ώ': "O", 'Ϊ': "I", 'Ϋ': "U",
+	'α': "a", 'β': "v", 'γ': "g", 'δ': "d", 'ε': "e", 'ζ': "z", 'η': "i", 'θ': "th",
+	'ι': "i", 'κ': "k", 'λ': "l", 'μ': "m", 'ν': "n", 'ξ': "x", 'ο': "o", 'π': "p",
+	'ρ': "r", 'σ': "s", 'ς': "s", 'τ': "t", 'υ': "u", 'φ': "f", 'χ': "ch", 'ψ': "ps", 'ω': "o",
+	'ά': "a", 'έ': "e", 'ή': "i", 'ί': "i", 'ό': "o", 'ύ': "u", 'ώ': "o", 'ϊ': "i", 'ϋ': "u",
+	'ΐ': "i", 'ΰ': "u",
 }
 
 // asciiFold rewrites s to ASCII: a letter in asciiFolds becomes its fold, any other

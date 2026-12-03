@@ -2842,7 +2842,7 @@ The change alters what `ascii` returns for Cyrillic letters, so it changes what 
 
 Rejected: a table for every Cyrillic letter, since no shipped name holds a Russian or Serbian one; and the law's rule for the `ия` ending, since a table maps a letter to letters only.
 
-Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's default table, from Unicode's decomposition of a Vietnamese letter, or from the Bulgarian law.
+Valid while every entry of `ascii`'s table maps a letter to letters and comes from ruby-i18n's default table, from Unicode's decomposition of a Vietnamese letter, from the Bulgarian law, or from ELOT 743.
 
 ## `hr_HR`'s names are a language model's recall
 
@@ -2857,3 +2857,31 @@ A Croatian family name is the same for a woman and a man, so `last-name` has no 
 Rejected: the 2011 files, since they state no licence; and a feminine form of a family name, since Croatian writes the same one for both sexes.
 
 Valid until an open table of Croatian name counts under a licence the project takes exists.
+
+## `el_CY`'s last names carry a feminine form, and its title is `Δρ.`
+
+2026-12-03, by the chunk of item 640, which added `el_CY`. Goal 3.2. Applies the project principle on name tables.
+
+The Statistical Service of Cyprus publishes no open bulk file of name counts that the project found. Both name tables are a language model's recall of names common among Greek Cypriots, in Greek letters. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, and the rarer ones share the 80th's weight, 11180. The weights are estimates, and the names are listed `real`.
+
+A Greek family name differs by sex, so `last-name` is a table under `sex`, as `bg_BG`'s is. `data-import/names-cy.py` writes the feminine form: `-όπουλος` becomes `-οπούλου`, `-ίδης` and `-άδης` become `-ίδου` and `-άδου`, `-άκης` drops its `ς`, and a genitive name such as `Γεωργίου` stays. The import stops at any other name that ends in `ς`, so no wrong form ships unseen. A feminine name weighs what its masculine one does.
+
+`el_CY.sex` weighs the people of each sex in Cyprus by Eurostat's table `demo_pjan` on 1 January 2025. `title` holds `Δρ.` alone. The Cypriot rule on titles before a name wasn't found to read, since the sites that hold it refused the project's reader, so the word and its weight are ours, and the locale's page says so.
+
+Rejected: one last name for both sexes, since a woman named `Παπαδόπουλος` reads wrong to a Greek reader; and a title of `κ.` or `κα`, since those are forms of address that no rule found here gives for a name's prefix.
+
+Valid until an open table of Cypriot name counts under a licence the project takes exists, or the Cypriot rule on titles is read.
+
+## `ascii` folds the Greek alphabet as ELOT 743 writes it, one letter at a time
+
+2026-12-03, by the chunk of item 640, which added `el_CY`. Serves goal 3.3.
+
+`ascii` dropped every Greek letter, so `slugify` gave an empty slug for a Greek name and an email built from `el_CY.person` had no local part. The table took the 24 letters of the Greek alphabet and the final sigma, each in both cases, and each accented vowel, as ELOT 743 (the Greek standard, which is ISO 843's type 2) writes them: `β` is `v`, `η` is `i`, `θ` is `th`, `ξ` is `x`, `χ` is `ch`, `ψ` is `ps` and `ω` is `o`. A capital that becomes more than one letter keeps the rest lower case, as `Th`, `Ch` and `Ps`. An accent drops, so `ά` is `a`.
+
+`ascii` maps one letter at a time, so it can't write ELOT 743's digraphs. ELOT writes `υ` as `y`, but `ου` as `ou` and `αυ` and `ευ` as `av`, `af`, `ev` or `ef` by the letter after. Here `υ` is always `u`, which writes the common `ου` as `ou` and `Γεωργίου` as `Georgiou`, as Cypriots write it. `Αυγή` becomes `Augi`, not `Avgi`, and `γγ` stays `gg`, where ELOT writes `ng`.
+
+The change alters what `ascii` returns for Greek letters, so it changes what exists, and a minor before `v1.0.0` carries it, as the decision on what a major is says. It is named in the changelog.
+
+Rejected: ELOT 743's digraph rules, since a table maps a letter to letters only; and `υ` as `y`, since it gives `Georgioy` for `Γεωργίου`.
+
+Valid while every entry of `ascii`'s table maps a letter to letters and the decision above holds.
