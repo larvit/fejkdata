@@ -1209,8 +1209,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `mt_MT/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Malta. No open table of Maltese name counts was
-  found. In 2024, Identità, which keeps the Public Registry, named the three commonest girls' and
-  boys' names of that year's births in a statement, which
+  found. Identità, which keeps the Public Registry, named the three commonest girls' and boys'
+  names among the births of 2024 in a statement, which
   [MaltaToday](https://maltatoday.com.mt/news/national/133235/matteo_valentina_were_maltas_most_popular_baby_names_in_2024)
   reports. The statement gives no count and no last name. The commoner 80 names of each list are
   ranked from the most to the least common, each with an estimated count of 100000 over the square
