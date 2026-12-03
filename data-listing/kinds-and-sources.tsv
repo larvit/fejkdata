@@ -341,6 +341,15 @@ fr_FR.word-adj	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-adv	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-noun	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-verb	real	the English Wiktionary's French words, through kaikki.org
+fr_LU.first-name	real	the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register
+fr_LU.last-name	real	a language model's recall of names common in Luxembourg, not checked against a register
+fr_LU.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+fr_LU.person.first	real	the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register
+fr_LU.person.last	real	a language model's recall of names common in Luxembourg, not checked against a register
+fr_LU.person.prefix	real	hand-written
+fr_LU.person.sex	real	Eurostat's table demo_pjan
+fr_LU.sex	real	Eurostat's table demo_pjan
+fr_LU.title	real	hand-written
 geo.DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
 geo.DE.address.locality	real	GeoNames' Postleitzahlen of Germany
 geo.DE.address.municipality	real	GeoNames' Postleitzahlen of Germany; Destatis' Gemeindeverzeichnis names the Kreis

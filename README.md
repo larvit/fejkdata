@@ -927,7 +927,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped data
 
 - **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `cs_CZ`'s names and persons, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `el_GR`'s names, persons and AMKAs, `en_IE`'s names and persons, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `hu_HU`'s names and persons, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `nb_NO`'s names, persons,
-  fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `is_IS`'s names, persons and kennitölur, `it_IT`'s names and persons, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
+  fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `fr_LU`'s names and persons, `is_IS`'s names, persons and kennitölur, `it_IT`'s names and persons, `kl_GL`'s names, persons and CPR numbers, and `nl_BE`'s names, persons and national register numbers, with names weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
 - **Valid ids:** personnummer and samordningsnummer from Skatteverket's test series, and
@@ -946,7 +946,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped modules
 
 The shipped data comes in modules, each a Go package in the folder under [`data/`](data)
-its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/cs_CZ`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/el_CY`, `data/el_GR`, `data/en_IE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/hr_HR`, `data/hu_HU`, `data/is_IS`, `data/it_IT`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
+its namespace spells, a dot a slash: one per locale (`data/bg_BG`, `data/cs_CZ`, `data/da_DK`, `data/de_AT`, `data/de_DE`, `data/el_CY`, `data/el_GR`, `data/en_IE`, `data/en_US`, `data/et_EE`, `data/fi_FI`, `data/fr_FR`, `data/fr_LU`, `data/hr_HR`, `data/hu_HU`, `data/is_IS`, `data/it_IT`, `data/kl_GL`, `data/lt_LT`, `data/lv_LV`, `data/nb_NO`,
 `data/nl_BE`, `data/nn_NO`, `data/sv_SE`), one per country's tree of places (`data/geo/DE`, `data/geo/DK`, `data/geo/EE`, `data/geo/FI`, `data/geo/FR`, `data/geo/LT`, `data/geo/LV`, `data/geo/NO`, `data/geo/SE`, `data/geo/US`), and the locale-neutral
 `data/misc`. A package's Go name is its namespace in lower case without separators:
 `bgbg`, `cscz`, `dadk`, `deat`, `dede`, `elcy`, `elgr`, `enie`, `enus`, `etee`, `fifi`, `frfr`, `hrhr`, `huhu`, `isis`, `itit`, `klgl`, `ltlt`, `lvlv`, `nbno`, `nlbe`, `nnno`, `svse`, `geode`, `geodk`, `geoee`, `geofi`, `geofr`, `geolt`, `geolv`, `geono`, `geose`, `geous`, `misc`. Each embeds its files, so nothing is
@@ -1043,8 +1043,8 @@ The dates of `da_DK.date`, `de_DE.date`, `en_US.date`, `et_EE.date`, `fi_FI.date
 `first-name` and `last-name` are tables weighted by bearers, and `sex` by the people of each sex, from
 SCB, Statistics Norway, DVV, Statistics Finland, INSEE, Statbel (Flanders' names on 1 January 2026), the Central Statistics Office (the names of the babies in Ireland from 1964 to 2025 and their surnames from 2023 to 2025), the SSA and the Census Bureau, for Austria's first names from Statistik Austria's newborn names of 2010 to 2025 and its last names from a language model's recall, for Germany from the city of Munich's newborn names and a
 language model's recall, for Denmark from Statistics Denmark's top 20 and a
-language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Iceland's first names from Statistics Iceland's commonest 101 of each sex and a language model's recall, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, for Hungary's first names from the Hungarian Central Statistical Office's top 50 newborn names of 2025 and a language model's recall, and for Bulgaria's, Croatia's, Cyprus's, Czechia's, Estonia's, Greece's and Italy's names and the last names of Hungary, Iceland, Latvia and Lithuania from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
-sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Austria's, Belgium's, Bulgaria's, Croatia's, Cyprus's, Czechia's, Estonia's, Greece's, Hungary's, Iceland's, Ireland's, Italy's, Lithuania's, Latvia's and France's on 1 January 2025 (Eurostat) and
+language model's recall, for Latvia's first names from the Office of Citizenship and Migration Affairs' register statistics, for Iceland's first names from Statistics Iceland's commonest 101 of each sex and a language model's recall, for Lithuania's first names from the Centre of Registers' top 50 and a language model's recall, for Hungary's first names from the Hungarian Central Statistical Office's top 50 newborn names of 2025 and a language model's recall, for Luxembourg's first names from the national register's ranked list of 103 and a language model's recall, and for Bulgaria's, Croatia's, Cyprus's, Czechia's, Estonia's, Greece's and Italy's names and the last names of Hungary, Iceland, Latvia, Lithuania and Luxembourg from a language model's recall alone (the weights of the recalled names are estimates). `sex` counts the people of each
+sex in its `count` column: Sweden's population at the end of 2024, Finland's at the end of 2025, Norway's and Denmark's on 1 January 2026, Germany's, Austria's, Belgium's, Bulgaria's, Croatia's, Cyprus's, Czechia's, Estonia's, Greece's, Hungary's, Iceland's, Ireland's, Italy's, Lithuania's, Luxembourg's, Latvia's and France's on 1 January 2025 (Eurostat) and
 the United States' on 1 July 2024. `first-name` links to `sex`, so `sv_SE.sex[f].first-name`
 draws a woman's name, and a name both sexes carry is a row under each, so
 `en_US.sex[m].first-name[Taylor]` names the one a `first-name[Taylor]` alone cannot.
@@ -1081,7 +1081,7 @@ Where a value mixes kinds, its source says which part is which. An example is a 
 [`data-listing/paths.json`](data-listing/paths.json) is the same list for programs, with `path`, `kind` (an
 array), `example` (not cut) and `source` for each path.
 
-A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
+A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
 places of one country, from region down to street, and `misc` holds what every locale shares.
 
 The main paths of each module:
@@ -1098,6 +1098,7 @@ The main paths of each module:
 - `et_EE`: `et_EE.person`, `et_EE.address`, `et_EE.isikukood`, `et_EE.company`, `et_EE.phone`.
 - `fi_FI`: `fi_FI.person`, `fi_FI.address`, `fi_FI.henkilotunnus`, `fi_FI.company`, `fi_FI.phone`.
 - `fr_FR`: `fr_FR.person`, `fr_FR.address`, `fr_FR.nir`, `fr_FR.company`, `fr_FR.phone`.
+- `fr_LU`: `fr_LU.person`.
 - `geo.DE`: `geo.DE.region`, `geo.DE.locality`, `geo.DE.postal-code`, `geo.DE.street`.
 - `geo.DK`: `geo.DK.region`, `geo.DK.locality`, `geo.DK.postal-code`, `geo.DK.street`.
 - `geo.EE`: `geo.EE.region`, `geo.EE.locality`, `geo.EE.postal-code`, `geo.EE.street`.
@@ -1143,6 +1144,7 @@ neighbouring postort, or beside another street's postal code.
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
 | `fr_FR` | [French](docs/locales/fr_FR.md) | NIR; French companies; French dates and emails; French phone numbers; French words |
 | `geo` | [Places](docs/locales/geo.md) | Across countries; Danish places; Estonian places; Finnish places; French places; German places; Latvian places; Lithuanian places; Norwegian places; Swedish places; US places |
+| `fr_LU` | [Luxembourg French](docs/locales/fr_LU.md) | Luxembourg names |
 | `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names; Croatian OIB |
 | `hu_HU` | [Hungarian](docs/locales/hu_HU.md) | Hungarian names |
 | `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names; Icelandic kennitölur |
