@@ -80,6 +80,18 @@ class Firsts(unittest.TestCase):
 		with self.assertRaises(SystemExit):
 			names_ie.firsts(cache(json.dumps(bad).encode(), table("Girls", {"Mary": [1, 2]})))
 
+	def test_another_order_of_three_dimensions_stops_the_script(self) -> None:
+		bad = json.loads(table("Boys", {"John": [1, 2]}))
+		bad["id"] = ["TLIST(A1)", "STATISTIC", "C0001V0001"]
+		with self.assertRaises(SystemExit):
+			names_ie.firsts(cache(json.dumps(bad).encode(), table("Girls", {"Mary": [1, 2]})))
+
+	def test_no_counting_statistic_stops_the_script(self) -> None:
+		bad = json.loads(table("Boys", {"John": [1, 2]}))
+		bad["dimension"]["STATISTIC"]["category"]["label"] = {"S2": "Boys Rank", "S1": "Boys Rank"}
+		with self.assertRaises(SystemExit):
+			names_ie.firsts(cache(json.dumps(bad).encode(), table("Girls", {"Mary": [1, 2]})))
+
 	def test_two_counting_statistics_stop_the_script(self) -> None:
 		bad = json.loads(table("Boys", {"John": [1, 2]}))
 		bad["dimension"]["STATISTIC"]["category"]["label"] = {"S2": "Boys", "S1": "Boys again"}
