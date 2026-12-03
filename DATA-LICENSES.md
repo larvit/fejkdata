@@ -224,6 +224,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-cy.py`
 
+## `el_GR/amka.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Greece in 2025: 10,367,866 people aged 0 to 99, 1,667,140 of them
+  under 18, 6,244,535 aged 18 to 64 and 2,456,191 aged 65 to 99, read on 3 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
+- Rebuild: —
+
 ## `el_GR/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Greece, written in Greek letters.
