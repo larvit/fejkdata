@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 807`
+`Next ID = 808`
 
 ## Renamed
 
@@ -16,6 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 807 | 0.10.0 |  |  | **Document in the README's Development section the three `task-bench` commands, bug fixing, `--tasks features` and `--tasks data-sources`, each with its image and test command, so larv-review starts them with the comprehension check.** | 1 | 1 | 1 | 1 | 3 | code health by 3 | 5.8 |
 | 646 | 0.10.0 |  |  | **Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 647 | 0.10.0 | 646 |  | **Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 652 | 0.10.0 |  |  | **Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -389,6 +390,17 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
+
+### 807. Document in the README's Development section the three `task-bench` commands, bug fixing, `--tasks features` and `--tasks data-sources`, each with its image and test command, so larv-review starts them with the comprehension check.
+
+larv-review starts `task-bench --record-figures` on the head where the project's README documents a `task-bench` command. fejkdata's README documents none, so no bench has run since 2026-11-26, though `bench-tasks` is set in the config now. `~/.claude-projects/fejkdata/bench-tasks/data-sources.Dockerfile` already holds the data-sources command and its image build.
+
+Document all three, with each one's image and `--test`, and make the bug-fixing and features benches run in an image like the data-sources one: Go, Python, and what Claude Code's installer needs. Plant bugs with Gremlins through `--prefix`, as `task-bench --help` shows. Needs the claude-config item that reads the token from `~/.config/task-bench/oauth-token`.
+
+Touches:
+
+- `README.md`: `## Development` (small)
+- `docs/decisions.md`: `## Bench` (small)
 
 ### 646. Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.
 
