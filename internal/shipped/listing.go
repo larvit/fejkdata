@@ -83,7 +83,7 @@ func readKinds(tsv []byte) (map[string]*kindRow, []string) {
 }
 
 // invalidMistake is what is wrong where a path's kinds hold invalid and its path doesn't say it, or
-// the other way round, else "". A path says it when a dot or a hyphen cuts a word `invalid` from it.
+// the other way round, else "". A path says it when a dot or a hyphen cuts the word `invalid` from the path.
 func invalidMistake(path string, kinds []string) string {
 	says := slices.Contains(strings.FieldsFunc(path, func(r rune) bool { return r == '.' || r == '-' }), invalidWord)
 	has := slices.Contains(kinds, invalidWord)
