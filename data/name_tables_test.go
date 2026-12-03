@@ -1,11 +1,14 @@
 package data_test
 
 import (
+	"regexp"
 	"strconv"
 	"testing"
 
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
+
+var greek = regexp.MustCompile(`^\p{Greek}+$`)
 
 // nameCounts reads a locale's names table as the count of each name, per sex for first names and
 // under "" for last names.

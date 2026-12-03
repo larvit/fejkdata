@@ -154,6 +154,11 @@ var shippedLocales = []shippedLocale{
 		person: &person{map[string]string{"f": "γυναίκα", "m": "άνδρας"}, []string{"Δρ."}},
 	},
 	{
+		name:   "el_GR",
+		names:  &names{map[string]string{"Μαρία": "f", "Ελένη": "f", "Γεώργιος": "m", "Ιωάννης": "m"}, nil},
+		person: &person{map[string]string{"f": "γυναίκα", "m": "άνδρας"}, []string{"Δρ."}},
+	},
+	{
 		name:       "en_US",
 		names:      &names{map[string]string{"Delilah": "f", "Brielle": "f", "Jakob": "m", "Tobias": "m"}, []string{"Taylor"}},
 		words:      map[string]wordTable{"noun": {"", asciiWord}, "verb": {"present", asciiWord}, "adj": {"", asciiWord}, "adv": {"", asciiWord}},

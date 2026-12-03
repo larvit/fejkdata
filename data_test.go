@@ -321,7 +321,7 @@ func femaleFirstNamesDrawnBesidePeopleOfTheirSex(t *testing.T, f *Generator, loc
 // from one pick, and that two names bound to one person category are two people.
 func TestShippedPersonIsOneNamedPick(t *testing.T) {
 	f := shippedGenerator(t, WithSeed(9))
-	for _, locale := range []string{"sv_SE", "en_US", "nb_NO", "da_DK", "de_AT", "de_DE", "et_EE", "lt_LT", "lv_LV", "fr_FR", "kl_GL", "is_IS", "nl_BE", "bg_BG", "hr_HR", "el_CY"} {
+	for _, locale := range []string{"sv_SE", "en_US", "nb_NO", "da_DK", "de_AT", "de_DE", "et_EE", "lt_LT", "lv_LV", "fr_FR", "kl_GL", "is_IS", "nl_BE", "bg_BG", "hr_HR", "el_CY", "el_GR"} {
 		t.Run(locale, func(t *testing.T) {
 			if !twoPeopleOf300RendersDrawApart(t, f, locale) {
 				t.Errorf("%s: two names bound to person drew one first name in 300 renders, want two people", locale)
@@ -435,6 +435,8 @@ func TestShippedSexIsWeightedByPopulation(t *testing.T) {
 		"bg_BG.sex[m].count": "3095140",
 		"el_CY.sex[f].count": "498765",
 		"el_CY.sex[m].count": "484201",
+		"el_GR.sex[f].count": "5278241",
+		"el_GR.sex[m].count": "5094094",
 		"hr_HR.sex[f].count": "1982195",
 		"hr_HR.sex[m].count": "1892155",
 		"nl_BE.sex[f].count": "6012626",
