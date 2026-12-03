@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 805`
+`Next ID = 806`
 
 ## Renamed
 
@@ -158,6 +158,7 @@
 | 785 | 0.10.0 | 782 |  | **Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.10.0 |  | decision | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
+| 805 | 0.10.0 |  |  | **Correct the README comparison table's count of countries with national ids and with a test series.** | 1 | 1 | 1 | 1 | 1 | 3 by 2 | 1.3 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 632 | 0.10.0 |  |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -3047,6 +3048,16 @@ Touches:
 - `docs/decisions.md`
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`
+
+### 805. Correct the README comparison table's count of countries with national ids and with a test series.
+
+**Correct the README comparison table's count of countries with national ids and with a test series.**
+
+The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and the Applied-by list of the test-series principle in AGENTS.md names more than four. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
+
+Touches:
+
+- `README.md`: lines 89-89 (small)
 
 ### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
