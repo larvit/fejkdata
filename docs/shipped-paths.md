@@ -968,6 +968,42 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>fr_LU</code>, 28 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `fr_LU.first-name` | real | `Virginie` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.first-name.count` | real | `8980` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.first-name.name` | real | `Virginie` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.first-name.sex` | real | `f` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.last-name` | real | `Wilmes` | a language model's recall of names common in Luxembourg, not checked against a register |
+| `fr_LU.last-name.count` | real | `9535` | a language model's recall of names common in Luxembourg, not checked against a register |
+| `fr_LU.last-name.name` | real | `Wilmes` | a language model's recall of names common in Luxembourg, not checked against a register |
+| `fr_LU.person` | real, invented | `Eva Zeyen` | real first and last names from the locale's name tables; the pairing is invented |
+| `fr_LU.person.first` | real | `Odile` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.person.last` | real | `Schmit` | a language model's recall of names common in Luxembourg, not checked against a register |
+| `fr_LU.person.prefix` | real | `Mme ` | hand-written |
+| `fr_LU.person.sex` | real | `femme` | Eurostat's table demo_pjan |
+| `fr_LU.sex` | real | `homme` | Eurostat's table demo_pjan |
+| `fr_LU.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `fr_LU.sex.count` | real | `342812` | Eurostat's table demo_pjan |
+| `fr_LU.sex.first-name` | real | `Noël` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.sex.first-name.count` | real | `9167` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.sex.first-name.name` | real | `Noël` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.sex.first-name.sex` | real | `m` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
+| `fr_LU.sex.name` | real | `homme` | Eurostat's table demo_pjan |
+| `fr_LU.sex.title` | real | `M.` | hand-written |
+| `fr_LU.sex.title.name` | real | `M.` | hand-written |
+| `fr_LU.sex.title.sex` | real | `m` | hand-written |
+| `fr_LU.sex.title.share` | real | `60` | hand-written |
+| `fr_LU.title` | real | `Mme` | hand-written |
+| `fr_LU.title.name` | real | `Mme` | hand-written |
+| `fr_LU.title.sex` | real | `f` | hand-written |
+| `fr_LU.title.share` | real | `52` | hand-written |
+
+</details>
+
+<details>
 <summary><code>geo.DE</code>, 71 paths</summary>
 
 | Path | Kind | Example | Source |
