@@ -39,13 +39,13 @@ def cache(boys: bytes, girls: bytes, surnames: bytes = b"{}") -> str:
 	return path
 
 
-def firsts(boys: dict[str, list[int | None]], girls: dict[str, list[int | None]], **kw: str) -> list[tuple[str, str, int]]:
-	where = cache(table("Boys", boys, **kw), table("Girls", girls, **kw))
+def firsts(boys: dict[str, list[int | None]], girls: dict[str, list[int | None]], counted: str = "last") -> list[tuple[str, str, int]]:
+	where = cache(table("Boys", boys, counted), table("Girls", girls, counted))
 	return [(str(r["name"]), str(r["sex"]), int(str(r["count"]))) for r in names_ie.firsts(where)]
 
 
-def lasts(rows: dict[str, list[int | None]], **kw: str) -> list[tuple[str, int]]:
-	where = cache(b"{}", b"{}", table("Surnames", rows, **kw))
+def lasts(rows: dict[str, list[int | None]], counted: str = "last") -> list[tuple[str, int]]:
+	where = cache(b"{}", b"{}", table("Surnames", rows, counted))
 	return [(str(r["name"]), int(str(r["count"]))) for r in names_ie.lasts(where)]
 
 
@@ -65,7 +65,7 @@ class Firsts(unittest.TestCase):
 				self.assertEqual(firsts({"John": [3, 4]}, {"Mary": [5, 6]}, counted=counted), [("John", "m", 7), ("Mary", "f", 11)])
 
 	def test_a_name_the_name_pattern_refuses_is_dropped_and_a_hyphenated_or_spaced_one_stays(self) -> None:
-		boys = {"A J": [3, 3], "T.J.": [3, 3], "Seán": [4, 4], "John Paul": [3, 4], "Anne-Marie": [5, 5], "B3n": [3, 3]}
+		boys: dict[str, list[int | None]] = {"A J": [3, 3], "T.J.": [3, 3], "Seán": [4, 4], "John Paul": [3, 4], "Anne-Marie": [5, 5], "B3n": [3, 3]}
 		self.assertEqual(firsts(boys, {"Mary": [1, 1]}), [("Anne-Marie", "m", 10), ("John Paul", "m", 7), ("Mary", "f", 2), ("Seán", "m", 8)])
 
 	def test_a_name_loses_the_spaces_around_it_and_writes_a_curly_apostrophe_straight(self) -> None:
