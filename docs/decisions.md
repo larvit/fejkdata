@@ -2923,9 +2923,9 @@ Valid until an open table of Greek name counts under a licence the project takes
 
 2026-12-03, by the chunk of item 664, which added `en_IE`. Goal 3.2. The CSO publishes counts of both first names and surnames under CC BY 4.0, so `en_IE` doesn't apply the project principle on name tables with no open bulk file.
 
-The CSO's tables VSA50 and VSA60 list the names of the boys and of the girls in Ireland for each year from 1964 to 2025, a name in a year only where 3 or more babies bore it. A first name weighs the sum of the years it is listed in, under a sex. A name that fewer than 3 babies bore in every year has no row. Table VSA110 lists the babies' surnames of 2023, 2024 and 2025, a surname in a year only where 10 or more bore it, and `last-name` sums the three years. So a surname weighs how common it is among new babies. The import drops a name that `tsv.NAME` refuses, such as `A J` or `T.J.`.
+The CSO's tables VSA50 and VSA60 list the names of the boys and of the girls in Ireland for each year from 1964 to 2025, each name listed in a year where 3 or more babies bore it. A first name weighs the sum of the years it is listed in, under a sex. A name that fewer than 3 babies bore in every year has no row. Table VSA110 lists the babies' surnames of 2023, 2024 and 2025, each surname listed in a year where 10 or more bore it, and `last-name` sums the three years. So a surname weighs how common it is among new babies. The import drops a name that `tsv.NAME` refuses, such as `A J` or `T.J.`.
 
-`en_IE.sex` weighs the people of each sex in Ireland from Eurostat's table `demo_pjan` on 1 January 2025. `en_IE.title` holds `Dr`, `Miss`, `Mr`, `Mrs` and `Ms`, written without a period as Irish English does, with `en_US`'s shares. It has no source, and the locale's page says so. It leaves out `Mx` and `Prof`, which `en_US` carries, since the project read no Irish source for their shares.
+`en_IE.sex` weighs the people of each sex in Ireland from Eurostat's table `demo_pjan` on 1 January 2025. `en_IE.title` holds `Dr`, `Miss`, `Mr`, `Mrs` and `Ms`, written without a period as Irish English does, with `en_US`'s shares. It has no source, and the locale's page says so. It leaves out `Mx` and `Prof`, which `en_US` carries; the page lists the five it holds.
 
 Rejected: a language model's recall, since an open table exists.
 
