@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 641 | 0.10.0 |  |  | **Add `el_CY`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 646 | 0.10.0 |  |  | **Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
 | 647 | 0.10.0 | 646 |  | **Add `cs_CZ`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 652 | 0.10.0 |  |  | **Add `el_GR` with its given names by sex, last names and titles, and `el_GR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -390,20 +389,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 641. Add `el_CY`'s national personal id, the identity card number.
-
-Format: 10 digits with no check digit, by Microsoft Purview's pattern (https://learn.microsoft.com/en-gb/Purview/sit-defn-cyprus-identity-card); confirm with the issuer. No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/el_CY/.fejkdata.json`
-- `data/el_CY/identity-card-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/identitycardnumber.go`
-- `docs/locales/el_CY.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 646. Add `cs_CZ` with its given names by sex, last names and titles, and `cs_CZ.person`.
 
