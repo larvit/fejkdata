@@ -4057,3 +4057,37 @@ Read most (opens and searches):
 - `shipped_test.go` 2
 - `.gitignore` 1
 - `README.md` 1
+
+## Reading cost, chunk 4fc77ce85e3a, finished 2026-12-03T16:14:35Z
+
+141069 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/names-is.py` 5
+- `data-import/names-lt.py` 5
+- `data-import/sex-population.py` 5
+- `docs/decisions.md` 5
+- `data_test.go` 4
+- `shipped_test.go` 4
+- `data-import/names-cy.py` 3
+- `data-import/names_cy_test.py` 3
+- `data-import/names_is_test.py` 3
+- `data/locale_person_test.go` 3
+
+## Reading cost, chunk 1cc3a52efa35, finished 2026-12-03T16:29:22Z
+
+97913 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/fejktest/ids.go` 5
+- `idoperand_test.go` 3
+- `CHANGELOG.md` 2
+- `DATA-LICENSES.md` 2
+- `README.md` 2
+- `egn_test.go` 2
+- `internal/builtinfunc/oib.go` 2
+- `AGENTS.md` 1
+- `data/bg_BG/.fejkdata.json` 1
+- `data/bg_BG/egn.json` 1
