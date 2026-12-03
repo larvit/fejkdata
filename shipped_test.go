@@ -45,6 +45,7 @@ import (
 	"github.com/larvit/fejkdata/data/lt_LT"
 	"github.com/larvit/fejkdata/data/lv_LV"
 	"github.com/larvit/fejkdata/data/misc"
+	"github.com/larvit/fejkdata/data/mt_MT"
 	"github.com/larvit/fejkdata/data/nb_NO"
 	"github.com/larvit/fejkdata/data/nl_BE"
 	"github.com/larvit/fejkdata/data/nn_NO"
@@ -118,6 +119,7 @@ func shippedModules(t testing.TB) []shippedModule {
 		{fsys: ltlt.FS, modules: ltlt.Modules},
 		{fsys: lvlv.FS, modules: lvlv.Modules},
 		{fsys: misc.FS, modules: misc.Modules},
+		{fsys: mtmt.FS, modules: mtmt.Modules},
 		{fsys: nbno.FS, modules: nbno.Modules},
 		{fsys: nlbe.FS, modules: nlbe.Modules},
 		{fsys: nnno.FS, modules: nnno.Modules},
