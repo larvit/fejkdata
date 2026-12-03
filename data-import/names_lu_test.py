@@ -56,6 +56,10 @@ class Main(unittest.TestCase):
 		self.assertIn("Emma\tf\t100000", first)
 		self.assertIn("Gabriel\tm\t100000", first)
 		self.assertEqual((work / "out" / "last-name.tsv").read_text(encoding="utf-8").splitlines()[0], "name\tcount")
+		keys = [tuple(line.split("\t")[:2]) for line in first[1:]]
+		self.assertEqual(keys, sorted(keys))
+		last = [line.split("\t")[0] for line in (work / "out" / "last-name.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+		self.assertEqual(last, sorted(last))
 
 
 if __name__ == "__main__":
