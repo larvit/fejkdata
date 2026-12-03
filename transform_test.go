@@ -21,6 +21,11 @@ func TestTransforms(t *testing.T) {
 		`{"format":"{ascii(x)}","x":"абвгдежзийклмнопрстуфхцчшщъьюя"}`:        "abvgdezhziyklmnoprstufhtschshshtayyuya",
 		`{"format":"{ascii(x)}","x":"АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ"}`:        "ABVGDEZhZIYKLMNOPRSTUFHTsChShShtAYYuYa",
 		`{"format":"{ascii(x)}","x":"Желязков Христо Цонев Щилиянов Йордан"}`: "Zhelyazkov Hristo Tsonev Shtiliyanov Yordan",
+		// Greek: each letter of the alphabet and each accented vowel, one letter at a time, as ELOT 743 writes it but for υ, which is always u.
+		`{"format":"{ascii(x)}","x":"αβγδεζηθικλμνξοπρστυφχψως"}`:         "avgdezithiklmnxoprstufchpsos",
+		`{"format":"{ascii(x)}","x":"ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"}`:          "AVGDEZIThIKLMNXOPRSTUFChPsO",
+		`{"format":"{ascii(x)}","x":"άέήίόύώϊϋΐΰ ΆΈΉΊΌΎΏΪΫ"}`:             "aeiiouoiuiu AEIIOUOIU",
+		`{"format":"{ascii(x)}","x":"Παπαδόπουλος Γεωργίου Χαραλάμπους"}`: "Papadopoulos Georgiou Charalampous",
 	} {
 		t.Run(src, func(t *testing.T) {
 			if got := mustRender(t, f, src); got != want {
@@ -33,25 +38,27 @@ func TestTransforms(t *testing.T) {
 func TestSlugify(t *testing.T) {
 	f := emptyGenerator(1)
 	for name, want := range map[string]string{
-		"Anna Lena":  "anna-lena",
-		"Åsa Öberg":  "asa-oberg",
-		"O'Brien":    "o-brien",
-		"Jean–Luc":   "jean-luc",
-		"von Walden": "von-walden",
-		"Ærø ß":      "aero-ss",
-		"Ørsted":     "orsted",
-		"Wałęsa":     "walesa",
-		"  --Bo--  ": "bo",
-		"Bo1 2":      "bo1-2",
-		"R0 9":       "r0-9",
-		"日本":         "",
-		"Anna日本Lena": "anna-lena",
-		"a\u007fb":   "a-b",
-		"ŉ":          "",
-		"Nguyễn":     "nguyen",
-		"Đặng":       "dang",
-		"Желязков":   "zhelyazkov",
-		"Щилиянов":   "shtiliyanov",
+		"Anna Lena":    "anna-lena",
+		"Åsa Öberg":    "asa-oberg",
+		"O'Brien":      "o-brien",
+		"Jean–Luc":     "jean-luc",
+		"von Walden":   "von-walden",
+		"Ærø ß":        "aero-ss",
+		"Ørsted":       "orsted",
+		"Wałęsa":       "walesa",
+		"  --Bo--  ":   "bo",
+		"Bo1 2":        "bo1-2",
+		"R0 9":         "r0-9",
+		"日本":           "",
+		"Anna日本Lena":   "anna-lena",
+		"a\u007fb":     "a-b",
+		"ŉ":            "",
+		"Nguyễn":       "nguyen",
+		"Đặng":         "dang",
+		"Желязков":     "zhelyazkov",
+		"Щилиянов":     "shtiliyanov",
+		"Παπαδόπουλος": "papadopoulos",
+		"Χριστοδούλου": "christodoulou",
 	} {
 		t.Run(name, func(t *testing.T) {
 			src := `{"format":"{slugify(x)}","x":"` + name + `"}`
