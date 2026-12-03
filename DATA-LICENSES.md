@@ -1267,9 +1267,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_IE/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
-  `el_CY/title.tsv`, `el_GR/title.tsv` and `en_IE/title.tsv` have no source, `cs_CZ/title.tsv` holds eight of the
-  abbreviations that §45 and §46 of Act No. 111/1998 Coll., on Higher Education Institutions, give
-  for the titles, with weights of ours,
+  `el_CY/title.tsv`, `el_GR/title.tsv` and `en_IE/title.tsv` have no source,
+  `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
+  Higher Education Institutions, give for the titles, with weights of ours,
   `bg_BG/title.tsv` holds the abbreviations that the Bulgarian Wikipedia's page "Абревиатура" and the
   Institute for Bulgarian Language's "Езиковите съкращения – значение и означения" list for the academic
   titles, `hr_HR/title.tsv` holds the abbreviations `dr. sc.` and `dr. art.` that Article 5(2) of the
