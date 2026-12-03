@@ -424,3 +424,87 @@ func ValidAMKA(s string) bool {
 	}
 	return false
 }
+
+// ValidRodneCislo is python-stdnum's check of a Czech rodné číslo, its cz.rc, for a number written
+// as the register does, with a slash after the date: nine digits for a birth before 1954, with no
+// check digit, or ten, with a check digit that is the first nine digits modulo 11, 10 written as 0.
+// The year is 1900 plus the two digits, less 100 for a nine-digit number of 1980 or later, and plus
+// 100 for a ten-digit one before 1954. The month is the real one, plus 50 for a woman.
+func ValidRodneCislo(s string) bool {
+	if len(s) < 10 || s[6] != '/' {
+		return false
+	}
+	digits := s[:6] + s[7:]
+	if (len(digits) != 9 && len(digits) != 10) || DigitsOnly(digits) != digits {
+		return false
+	}
+	year := 1900 + atoi(digits[:2])
+	month, day := time.Month(atoi(digits[2:4])%50%20), atoi(digits[4:6])
+	if len(digits) == 9 && year >= 1980 {
+		year -= 100
+	}
+	if len(digits) == 9 && year > 1953 {
+		return false
+	}
+	if len(digits) == 10 {
+		if year < 1954 {
+			year += 100
+		}
+		if strconv.Itoa(atoi(digits[:9])%11%10) != digits[9:] {
+			return false
+		}
+	}
+	d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+	return d.Month() == month && d.Day() == day
+}
+
+// ValidPersonalIdentificationNumber is the check of a Hungarian személyi szám by the Hungarian
+// Wikipedia's page on it: eleven digits, the first 1 or 2 for someone born in 1900 to 1999 and 3 or
+// 4 for 1800 to 1899 or 2000 on, then the birth date as YYMMDD, then three serial digits, and the
+// remainder of the first ten digits, each times its place from 1 to 10, divided by 11, as the
+// last. A remainder of 10 is never issued.
+func ValidPersonalIdentificationNumber(s string) bool {
+	if len(s) != 11 || DigitsOnly(s) != s || s[0] < '1' || s[0] > '4' {
+		return false
+	}
+	sum := 0
+	for i := range 10 {
+		sum += (i + 1) * int(s[i]-'0')
+	}
+	if sum%11 == 10 || strconv.Itoa(sum%11) != s[10:] {
+		return false
+	}
+	month, day := time.Month(atoi(s[3:5])), atoi(s[5:7])
+	for _, century := range map[byte][]int{'1': {1900}, '2': {1900}, '3': {1800, 2000}, '4': {1800, 2000}}[s[0]] {
+		if d := time.Date(century+atoi(s[1:3]), month, day, 0, 0, 0, 0, time.UTC); d.Month() == month && d.Day() == day {
+			return true
+		}
+	}
+	return false
+}
+
+var ppsLetters = "WABCDEFGHIJKLMNOPQRSTUV"
+
+// ValidPPS is python-stdnum's check of an Irish PPS number, its ie.pps: seven digits, a check
+// letter and, optionally, a second letter among ABHWTX. The check letter is the sum of the digits,
+// each times 8 less its place from 0, plus 9 times the place in `ppsLetters` of a second letter A, B
+// or H, modulo 23, as a place in `ppsLetters`.
+func ValidPPS(s string) bool {
+	if len(s) != 8 && len(s) != 9 || DigitsOnly(s[:7]) != s[:7] || !strings.Contains(ppsLetters, s[7:8]) {
+		return false
+	}
+	second := 0
+	if len(s) == 9 {
+		if !strings.Contains("ABHWTX", s[8:]) {
+			return false
+		}
+		if strings.Contains("ABH", s[8:]) {
+			second = strings.Index(ppsLetters, s[8:])
+		}
+	}
+	sum := 9 * second
+	for i := range 7 {
+		sum += (8 - i) * int(s[i]-'0')
+	}
+	return ppsLetters[sum%23] == s[7]
+}
