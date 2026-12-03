@@ -2987,7 +2987,7 @@ Valid while no open file of Luxembourg's names with counts exists under a licenc
 
 2026-12-03, by the chunk of item 682, which added `mt_MT`. Goal 3.2. Applies the project principle on name tables.
 
-No open bulk file of Maltese first-name or last-name counts under a licence the project takes was found. In 2024, Identità, the registry, named the three commonest girls' and boys' names of that year's births in a statement, with no counts, and no last names. So no count is kept. Both name tables are a language model's recall of names common in Malta, in the Latin alphabet with the Maltese letters `ċ`, `ġ`, `ħ` and `ż`. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `hr_HR`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
+No open bulk file of Maltese first-name or last-name counts under a licence the project takes was found. Identità, the registry, named the three commonest girls' and boys' names among the births of 2024 in a statement, with no counts, and no last names. So no count is kept. Both name tables are a language model's recall of names common in Malta, in the Latin alphabet with the Maltese letters `ċ`, `ġ`, `ħ` and `ż`. The commoner 80 names of each list are ranked, each weighing 100000 over the square root of its rank, as `hr_HR`'s do, and the rarer ones share the 80th's weight, 11180. The weights are estimates.
 
 A Maltese family name is the same for a woman and a man, so `last-name` has no sex and `person` draws it whatever the first name's sex.
 
