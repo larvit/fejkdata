@@ -30,9 +30,13 @@ class Feminine(unittest.TestCase):
 			["Nováková", "Svobodová", "Novotná", "Krejčí", "Marková", "Procházková", "Němcová"],
 		)
 
+	def test_a_name_in_nek_softens_its_n_for_a_woman(self) -> None:
+		self.assertEqual([names_cz.feminine(n) for n in ("Vaněk", "Staněk")], ["Vaňková", "Staňková"])
+
 	def test_a_name_whose_feminine_form_is_not_known_stops_the_import(self) -> None:
-		with self.assertRaises(SystemExit):
-			names_cz.feminine("Havel")
+		for name in ("Havel", "Kolec", "Hugo", "Benne", "Měděk", "Janů", "Lány"):
+			with self.subTest(name), self.assertRaises(SystemExit):
+				names_cz.feminine(name)
 
 
 class Firsts(unittest.TestCase):
