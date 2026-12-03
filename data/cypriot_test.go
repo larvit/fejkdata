@@ -75,13 +75,12 @@ var tenDigits = regexp.MustCompile(`^[0-9]{10}$`)
 
 func TestCypriotIdentityCardNumberIsTenDigitsAndVaries(t *testing.T) {
 	f := shipped(t)
-	seen := map[string]int{}
-	fejktest.EachDraw(2000, func() string { return fejktest.Fake(t, f, "el_CY.identity-card-number") }, func(got string) {
+	seen := fejktest.TallyDraws(2000, func() string { return fejktest.Fake(t, f, "el_CY.identity-card-number") })
+	for got := range seen {
 		if !tenDigits.MatchString(got) {
 			t.Fatalf("el_CY.identity-card-number = %q, want ten digits", got)
 		}
-		seen[got]++
-	})
+	}
 	if len(seen) < 1990 {
 		t.Errorf("2000 draws gave %d distinct numbers, want almost all of them", len(seen))
 	}
