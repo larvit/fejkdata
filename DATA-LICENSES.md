@@ -905,10 +905,10 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 ## `it_IT/first-name.tsv`, `last-name.tsv`
 
-- Source: a language model's recall of names common in Italy, written in Italian letters. The Italian
-  National Institute of Statistics (ISTAT) offers a name counter, which answers for one name at a
-  time and states no licence for its data, and it has no table of surnames, so none of its counts is
-  used. The commoner 80 names of each list are ranked from the most to the least common, each with
+- Source: a language model's recall of names common in Italy, written in Latin letters. The Italian
+  National Institute of Statistics (ISTAT) offers a name counter, which answers for one first name
+  at a time, offers no file of counts to download and has no counter for surnames, so none of its
+  counts is used. The commoner 80 names of each list are ranked from the most to the least common, each with
   an estimated count of 100000 over the square root of its rank, then the rarer ones, sharing the
   count of the last rank. A last name is the same for both sexes, and a name written in two words,
   such as `De Luca`, is left out
