@@ -9,7 +9,7 @@
 - A last name has a row under each sex. The recalled name is the man's. A name in `ý` takes `á` for a woman, one in
   `í` is the same under both, one in `něk` takes `ňková`, one in `ek` takes `ková`, one in `a` takes `ová` in place of
   the `a`, and any other consonant takes `ová`; `IRREGULAR` holds the names that differ. The import stops at a name in
-  `ec`, `el` or `ěk` (the forms vary), and at one in a vowel or `y` that `a` and `í` don't cover.
+  `ec`, `el` or `ěk` (the forms vary), and at one in a vowel or `y` that no rule above covers.
 """
 import argparse
 import sys
