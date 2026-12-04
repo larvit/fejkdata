@@ -8,7 +8,7 @@ import (
 
 // SplitPath splits a dotted path into segments. A selector, [key or name] after a table's
 // name, is a segment of its own with its brackets kept, and so is each "..". A dot inside a
-// selector belongs to the key or name.
+// selector belongs to the key or name, as in city[St. Louis].
 func SplitPath(path string) ([]string, error) {
 	segs := make([]string, 0, strings.Count(path, ".")+2*strings.Count(path, "[")+1)
 	start, open := 0, -1

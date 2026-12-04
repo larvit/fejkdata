@@ -7,6 +7,10 @@ continuation line, with a Link resolved to its target. The weight is the populat
 GeoNames records in the zone's cities of 15,000 or more, never below that threshold,
 so a drawn zone is one people live in.
 
+The zones come from tzdb's `zone.tab`, which tzdb calls a backward-compatibility aid, and not from `zone1970.tab`.
+That file merges the countries whose clocks have agreed since 1970 into one row, `DE,DK,NO,SE,SJ Europe/Berlin`, so
+Sweden's only zone would be Berlin's. `zone.tab` holds one country code a row and lists `Europe/Stockholm`.
+
 Over 300 seeded draws of `misc.territory[US].timezone`, the four zones most Americans live in took 278 where an even
 weight gave them 44, and `America/Indiana/Petersburg`, a town of 2,400, fell from 17 to 0 (goal 3.3). Valid while a
 draw weighted this way lands where people live. A zone whose territory `misc.territory` doesn't ship is dropped, 17

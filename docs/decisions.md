@@ -34,16 +34,6 @@ no column ("A `hidden` field writes no column and is left out of the listing").
 `[[…], […]]` picks the same way, but its arms are anonymous; `{female|male}` keeps
 `person.female` addressable.
 
-## Flags follow getopt_long
-
-2026-09-02, Lilleman auf Larv.
-
-`--name value` and `--name=value` both work; a short flag's value attaches or follows
-(`-s42`, `-s 42`) and short flags bundle (`-hn 3`), as every shell user expects. A
-single-dash long flag is rejected naming the double-dash spelling, and `-s=42` is
-rejected naming both short spellings: `=` belongs to the long form, and reading `=42` as
-the value would make `-d=./x` a directory named `=./x`.
-
 ## A struct tag is a template by its shape
 
 2026-09-03, Lilleman auf Larv.
@@ -121,13 +111,6 @@ validation once and renders many times, `FakeTemplate` is the one-shot call, and
 `--repeat` is exactly the case that needs the first. The pair is `regexp.MustCompile`
 and `regexp.Match`, not two spellings of one result.
 
-## The shipped data is embedded, not discovered
-
-2026-09-02, Lilleman auf Larv. Serves goal 2: nothing is fetched at run time.
-
-A directory a machine happens to have would make `--seed 42` machine-dependent;
-`--data-path` layers over the embedded packages.
-
 ## The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 
 2026-10-04, Lilleman auf Larv; revised 2026-10-09 to put the packages in the core's Go module. Serves goals 2.2, 5.2, 6.3, 8 and 9.1. Carried out by `todo.md` items 181, 186 and 196. The CLI binary may grow to hundreds of MB.
@@ -201,28 +184,6 @@ from the one pick a name keeps.
 
 Valid while goal 4.2 has each `{…}` make a new pick.
 
-## Reference sigils follow the filesystem
-
-2026-09-02, Lilleman auf Larv.
-
-`/` is the root, `.` this file's folder, `..` the folder above — what those spellings
-already mean to anyone who has typed a path. A locale's files reach each other without
-naming the locale, so a folder renames and copies without editing its references.
-
-## A change to what exists is a major; a minor only adds
-
-2026-09-16, Lilleman auf Larv.
-
-Data files, the CLI and the Go API are the public API, and a consumer must be able to
-take a minor without an edit — so an added column is a major, since it changes the CSV
-header and the `INSERT` column list, as is a removed value, which changes what a fixture
-holds, and a new option, which reserves a field name. A new refusal tightens what
-loads, so every new fence invalidates some file. Each such release names the rejected
-spelling and its replacement in the changelog and in the load error, and that is the
-whole migration: a fence rejects one spelling with one replacement, so the fix is local
-to each site. A fence that would need a non-local rewrite ships a converter with its
-release instead. Before `v1.0.0` a minor carries what a major would.
-
 ## An error is a contract by what it names, not its bytes
 
 2026-09-16, Lilleman auf Larv.
@@ -251,8 +212,7 @@ its references connected.
 
 2026-09-16, Lilleman auf Larv.
 
-A consumer building on it breaks, which is the one test every rule above applies; Go's
-convention of a minor is not followed. The major that raises it edits each place that
+A consumer building on it breaks; Go's convention of a minor is not followed. The major that raises it edits each place that
 spells it: `go.mod`'s `go` line, the Dockerfile's `LOWEST_GO_VERSION`, the
 `matchCurrentValue` of `renovate.json`'s rule that keeps Renovate off that ARG, and the
 README's `go get` and Development lines. The `lowest` stage fails while its Go's minor is
@@ -470,14 +430,6 @@ the JSON says only how a row is composed. The TSV sits beside its category file,
 by `rows`, so a data directory stays a directory of categories, and one nothing names is
 ignored.
 
-## A selector is bracketed, and a dot inside it is literal
-
-2026-09-17, Lilleman auf Larv.
-
-`municipality[0180]` reads as selection to anyone who has indexed an array, and `[St.
-Louis]` keeps a name whole where a colon or a dot-separated spelling could not; zsh
-needs the brackets quoted, which the README's examples show.
-
 ## `parent` names the link column and the table alike
 
 2026-09-17, Lilleman auf Larv.
@@ -557,17 +509,6 @@ drops the county and counts it, and drops a state with no county and names it.
 Its columns are the CSV header and the `INSERT` column list, fixed by the TSV header, so
 a table is a record by construction; every column is a string until a typed column
 option earns its place.
-
-## The key map is built at load, the rest on first draw
-
-2026-09-28, Lilleman auf Larv.
-
-A link is proved against the parent's keys and a key's uniqueness is a data mistake, so
-both are load-time; the row lookup, by name and by parent, serves only a draw, so it waits
-for the first one, keeping `New` linear in the bytes read. On 2026-10-05, building every
-shipped lookup at load added 13 ms and 3.2 MiB to a 60 ms `New`. That cost grows with every
-locale and every place the geo tables ship, and most tables are never drawn by name or parent. The maintainer
-kept building the lookup on first draw, once per table.
 
 ## Two categories may name one TSV
 
@@ -658,18 +599,6 @@ A reference reaches a table by a path that carries no selector — `sv_SE.addres
 a reader would type a selector. The table's own location can, which is why it keeps its
 path, and why an error names `geo.SE.municipality[1281]` rather than `municipality[1281]`.
 
-## A builtin reads the date the caller gives, never the clock, so `born` bounds a date by an age
-
-2026-09-18, Lilleman auf Larv; revised 2026-11-04.
-
-Goal 9.1 has the caller supply everything that can change the output, so in the library a seeded fixture
-changes with the day only where the caller gives it a new day. The earlier decision bounded a date by days,
-and a fixed earliest day made the oldest `personnummer` wrong as years passed, against goal 3.
-`born` counts an age by the year of the date, whether or not the birthday has passed, since
-folkbokföringslagen 18 § changes the separator "det år en person fyller 100 år". Valid while no
-builtin needs a part of the date finer than the year to count an age. `{date(from,to,…)}` keeps its
-absolute days for what no age bounds.
-
 ## `New` requires `WithToday`, and `--today` defaults to the system's date
 
 2026-11-04, Lilleman auf Larv.
@@ -680,17 +609,6 @@ it in. A panel of five readers seated as the README's audience chose the spellin
 since it collides with `{date()}` and `sv_SE.date`. `born` won three to two over `birthdate`, and `age`
 and `turns` were wanted least. A date is required even where no template reads it, since a load cannot
 promise that the data never will. Valid while goal 9.1 stands.
-
-## A register's canonical spelling loses to the one its domain writes
-
-2026-09-18, Lilleman auf Larv.
-
-Where a source offers several spellings of one fact, the shipped one is what records in
-that domain carry. `misc.timezone` reads `zone.tab` and not the `zone1970.tab` that
-supersedes it, because the latter keeps one zone per set of countries that have agreed
-since 1970: it spells Sweden `Europe/Berlin`, and no Swedish system writes that. For the
-same reason `misc.language` takes the ISO 639-2 register's first synonym over CLDR,
-which says "Chinese, Mandarin" for `zh`.
 
 ## A table whose register publishes no frequency draws evenly
 
