@@ -358,7 +358,7 @@ these paths; a template reads one as `{/path}`.
 | `--version`, `-h`, `--help` | print, then exit |
 
 `--name value` and `--name=value` both work, a short flag's value attaches or
-follows (`-n3`, `-n 3`) and short flags bundle (`-hn 3`), as with `getopt_long`; flags go anywhere, `--` ends them. Exit codes: `0` success, `1` runtime error (data
+follows (`-n3`, `-n 3`) and short flags bundle (`-hn 3`). `-n=3` is refused, since `=` belongs to `--repeat=3`. Flags go anywhere, `--` ends them. Exit codes: `0` success, `1` runtime error (data
 that fails to load, a missing `-d` folder included, a lone reference to nothing under `--format`), `2` misuse — a bad flag, an argument
 other than a flag, an unreadable stdin, nothing piped in, or a
 template that does not compile. From a checkout:
