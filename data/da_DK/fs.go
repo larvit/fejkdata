@@ -1,12 +1,14 @@
 // Package dadk is fejkdata's da_DK locale module, whose categories are da_DK.*; its address reads
 // geo.DK, which package geodk holds.
 //
-// da_DK.company is written by hand; DATA-LICENSES.md holds the counts that weigh its legal forms.
+// da_DK.company is written by hand: its names and name shapes are a language model's recall, and
+// DATA-LICENSES.md holds the counts that weigh its legal forms.
 // Statistics Denmark's table doesn't split the partnerships between I/S and K/S, so the two share
 // their count evenly. Co-operative societies, funds, public authorities and the table's other
 // category are not drawn, nor is P/S, which no category of the table names. A sole proprietorship's
-// name has no abbreviation. An open bulk file of Danish company names replaces the recalled names
-// and shapes, as Enhetsregisteret's names shaped the Norwegian company.
+// name has no abbreviation. Valid while no open bulk file of Danish company names exists: one
+// would replace the recalled names and shapes, as Enhetsregisteret's names shaped the Norwegian
+// company.
 //
 // cpr draws valid CPR numbers, which may be a living person's: the CPR office publishes no test
 // series and no unassigned range, and says it never reuses a number. Digitaliseringsstyrelsen hands

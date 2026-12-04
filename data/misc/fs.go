@@ -2,7 +2,7 @@
 //
 // misc takes only international sources. A category whose facts differ by country belongs in that
 // country's locale, read from the register its own records use: NHTSA vPIC and Mobility Sweden's
-// registrations are national, so they are for en_US.car and sv_SE.car.
+// registrations are national, so they are for a locale's own car category, as sv_SE.car is.
 //
 // misc.territory is the spine. A misc table that names a territory links to it with a parent
 // column where every territory row has a child, and its import drops the child rows whose
