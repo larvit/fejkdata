@@ -9,7 +9,7 @@ dropped. A word on LDNOOBW's German list of rude words, compared in lower case, 
 it. Wikidata gives no frequency, so each word is drawn evenly, and `word` weighs a part of speech by its row count.
 
 A noun carries `plural`, where the nouns of `nb_NO`, `nn_NO`, `da_DK` and `sv_SE` carry `definite`: a German definite form
-needs the noun's gender, and a plural's article is always `die`, so `de_DE.sentence` builds on plurals. LDNOOBW's list
+needs the noun's gender, and a plural's article in the nominative is always `die`, so `de_DE.sentence` builds on plurals. LDNOOBW's list
 writes its nouns in lower case, hence the lower-case comparison. Valid while German has no open word list with a
 frequency for every word.
 """

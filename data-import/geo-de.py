@@ -31,7 +31,7 @@
 - Germany has no open address register covering it whole, so its streets are OpenStreetMap's: a real street comes
   before an invented one, and the project takes the ODbL. The import reads OpenPLZ's extract, one CSV of 55 MB, since
   Germany's OpenStreetMap file is over 4 GB and needs a parser the import doesn't have. Valid while OpenPLZ publishes
-  the extract; without it, the import reads the OpenStreetMap file itself.
+  the extract; without it, the import would have to read the OpenStreetMap file itself, with a parser it lacks.
 - A tenth of each place's names ships, as in geo.FR. The names with most rows come first because the extract counts no
   addresses and a long street is a known one: ranked by the number of places holding a name alone, Hamburg shipped no
   Reeperbahn.

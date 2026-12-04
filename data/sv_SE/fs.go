@@ -1,8 +1,8 @@
 // Package svse is fejkdata's sv_SE locale module, whose categories are sv_SE.*; its address reads
 // geo.SE, which package geose holds.
 //
-// personnummer and samordningsnummer draw the birth numbers 238 and 239, which Skatteverket never
-// assigns, whatever date stands before them, so no drawn number is a person's. The numbers sit in the
+// personnummer and samordningsnummer draw the birth numbers 238 and 239, of Skatteverket's test
+// series, which it never assigns in the years the series covers, so no such number is a person's. The numbers sit in the
 // birth-number table under sex, not in a column of sex, so a pick of a sex reads its number and sex
 // keeps one shape across locales. A samordningsnummer's day is the birthday plus 60:
 // samordningsnummer draws it from 61 to 88, valid in every month, and person computes it from the

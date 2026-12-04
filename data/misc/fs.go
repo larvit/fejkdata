@@ -8,8 +8,8 @@
 // column where every territory row has a child, and its import drops the child rows whose
 // territory isn't shipped, since agreement across a record is worth more than a table's last rows
 // (goal 3.1). Where no such link can hold, the fact stays a column. A caller who layers their own
-// misc.territory over the shipped one must layer misc.timezone too, or the link fails at load
-// naming the row.
+// misc.territory with other keys over the shipped one must layer misc.timezone too, or the link
+// fails at load naming the row.
 //
 // misc.car is one flat table, not a make linked to its models. A row is a make and a model drawn
 // together, so no render pairs a Volvo with a RAV4. Two linked tables would reach the same pairs
