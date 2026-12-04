@@ -21,8 +21,8 @@ var digitNeeds = map[builtinfunc.Need]struct {
 
 // proveIDCalls proves each id call of t: that each operand always prints what the call can use, and
 // that the text before the call is the text it completes.
-// A call that printed no id for an unusable operand let a template that read the wrong field
-// load, write a short id or none into every row, and exit 0.
+// An unproven operand is refused, not rendered as no id: a template that reads the wrong field
+// would otherwise load, write a short id or none into every row, and exit 0.
 func (p *valueProof) proveIDCalls(label string, t *tree.Template) error {
 	ops := t.Compiled().Ops()
 	for i, o := range ops {

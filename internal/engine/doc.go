@@ -26,11 +26,13 @@
 //
 // render reads tree through concrete pointer methods, never an interface, and passes renderEnv
 // by value. That keeps the allocation gate in perf_test.go holding: a change that raises an
-// allocation count is fixed, not re-pinned.
+// allocation count is fixed, not re-pinned. This cut is valid while the root holds no stage.
 //
 // The vocabulary below sits here, not in the root's package doc. It names the engine's units,
 // mostly unexported, and would fill two thirds of the page a developer choosing a library reads
 // first. Go doc comments have no code markup, so its names keep their backticks.
+// Valid while the vocabulary's subject is the engine: one written to teach the exported API
+// belongs in the root's package doc.
 //
 // Vocabulary
 //

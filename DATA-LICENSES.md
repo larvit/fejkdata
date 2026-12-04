@@ -669,7 +669,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   use](https://kataster.ee/sites/default/files/documents/2024-03/MTP_andmeteenuste_kasutustingimused.pdf)
   allow using and publishing them free of charge, commercially or not. The maintainer chose to
   ship them on those terms, as an exception to taking only sources under an open licence, and the
-  board is asked to name a licence only if a user needs one. Only the EHAK codes and the names
+  project asks the board to name a licence only if a user needs one. Only the EHAK codes and the names
   come from the settlement units. The exception holds while the board names no licence and its
   terms of use allow publishing. The census table is
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as Statistics Estonia's
