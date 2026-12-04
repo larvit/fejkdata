@@ -2264,6 +2264,10 @@ release-tooling/ what CI releases with: the release from the changelog heading; 
 testdata/       the pinned shipped shape, the pinned keys and kind words of the data listing (see Versioning), the strings Go's `IsTemplate` and the npm package's `isTemplate` must read alike, and the CLI's lines of shell advice that the Python package cuts from an error
 ```
 
+The root's tests stay beside its library files. The module root is the package a Go program imports, and a test that
+reads an unexported name compiles only in that package's folder. Moving the other tests out would split one concern's
+tests over two folders.
+
 ## Development
 
 Everything runs in Docker — **no local tooling beyond Docker is needed**.
@@ -2587,8 +2591,8 @@ Renovate merges an update itself once `gate` passes. These wait for a human:
 An update to a tool, such as Python or `govulncheck`, isn't released. CI releases an update
 to what a release carries as a patch of the last release. The decision "CI releases each
 update to what a release carries at once, as a fejkdata patch cut from the last release's
-tag", in [docs/decisions.md](docs/decisions.md), says what a release carries, how a patch
-is built, and when one waits for you. Where the release job could not read a Go minor's
+tag", in [docs/decisions.md](docs/decisions.md), says what a release carries and when a patch
+waits for you, and the docstring of `release-tooling/patch_release.py` says how a patch is built. Where the release job could not read a Go minor's
 release notes, write what they require under Breaking yourself before you cut a release.
 
 Renovate leaves the Dockerfile's `LOWEST_GO_VERSION` alone: raising it is a major. It leaves
