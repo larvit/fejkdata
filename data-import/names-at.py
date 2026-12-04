@@ -12,6 +12,10 @@
   `LAST_RECALLED` lists the commoner ones from the most to the least common, then a line `=`, then the rarer ones in
   no order. A commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count
   of the last rank. These counts are estimates, not published figures.
+- The first names are those of 16 years of newborns, not of Austria's adults. Adding 2026, once Statistik Austria
+  publishes it, is a later widening.
+- Valid while this file is the only open source of Austrian first names with counts, and no open register counts
+  Austrian surnames: a register of the whole population replaces the first names, and one of surnames the recall.
 """
 import argparse
 import csv

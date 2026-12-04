@@ -8,6 +8,15 @@ out of date. A verb is an infinitive, ending in `-t` or `-ties`, since Tēzaurs.
 carries its nominative plural, and one without it is dropped. No word is dropped for being rude. Tēzaurs.lv gives no
 frequency, so each word is drawn evenly, and `word` weighs a part of speech by its row count. The wordforms file is 14 GB
 unzipped, so it is read as a stream.
+
+- The labels that drop a lemma call it regional, a dialectism, obsolete, historical, outdated or an old rarely used
+  word: Tēzaurs.lv holds many such words, and a fake sentence should read as today's Latvian. A word labelled colloquial,
+  slang or rude stays.
+- `lv_LV.sentence` builds on plural nouns, infinitives and adverbs, which need no gender. It puts an adjective after `viss
+  ir`: the lemma is masculine singular, which `viss` takes whatever the noun beside it.
+- Wikidata's Latvian lexemes (CC0) hold 300 nouns, and the English Wiktionary's Latvian entries, as kaikki.org extracts
+  them (CC BY-SA 4.0), hold 5,200 nouns with a plural, against 51,000 here.
+- Valid while no open source of Latvian words holds as many nouns with a plural as Tēzaurs.lv.
 """
 import io
 import zipfile

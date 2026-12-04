@@ -1,6 +1,33 @@
 """Rebuild data/geo/SE/*.tsv from SCB (CC0), GeoNames (CC BY 4.0) and Trafikverket NVDB (CC0).
 
     TRAFIKVERKET_API_KEY=… data-import/geo-se.py [--key-file FILE] [--cache DIR] [--min-streets N] [--street-share F] [--out DIR]
+
+- Every postort the import can place ships, with all its streets: 174,000 rows. A tenth of the streets gave Göteborg 163
+  and Stockholm 37, and ten a place put 500 Stockholm customers on ten streets. --street-share and --min-streets build
+  another set.
+- A postort's kommun comes from its name, its tätort, the SCB småort whose polygon holds its centre, or its codes, in
+  that order, and never from distance. GeoNames leaves a fifth of Sweden's codes without a kommun and carries stale
+  spellings, and the nearest code across a border named the wrong kommun half the time it was tried. The småort comes
+  ahead of the codes, since SCB is the source of truth for which kommun a place lies in. A postort none of the four
+  places is dropped, as is one not cased like a place name. Valid while SCB publishes its småorter with their polygons.
+- A postort with no published population of its own weighs UNMATCHED_POPULATION. SCB publishes the people of a tätort,
+  a kommun and an unnamed småort, and none for a part of a tätort, so 373 postorter such as Bromma and Farsta stay at
+  the tätort floor. A suburb's people are counted in the tätort that the postort of the same name weighs by, so
+  Stockholm's share of draws stays near its real one and a suburb is drawn too rarely. The one table by postal area,
+  `Totalbef_postnr.xls`, holds figures for 2012 and survives only in the Web Archive with no licence stated, so it is
+  not read. Valid until SCB publishes a current table by postal area under a stated licence.
+- A street's postal codes keep delivery digit 9. sv.wikipedia reads xx9 xx in a two-position place as temporary codes
+  for a large expected volume of mail, but directories list residents at 169 41 and 169 34 Solna and companies at
+  589 41 Linköping, and dropping them would leave Solna 3 codes. GeoNames doesn't mark a temporary code and PostNord
+  publishes no open list, so the digit can't tell the two apart, and a rare temporary code on a fake address is the
+  smaller error. Valid until an open register marks temporary codes.
+- A road segment inside a tätort leans towards the postort the tätort is named after: the import divides each postort's
+  distance by the fourth root of its number of codes, and the shorter result wins. Plain nearest left Stockholm 363
+  street names, since GeoNames puts most of its codes on a few points close to its suburbs' points. Of 46 well-known
+  streets of the Stockholm area, picked by hand, plain nearest placed 21 right, the fourth root 30, an exponent of 0.35
+  placed 32 and a square root 25. The fourth root won because 0.35 left Solna 61 names and a square root 12, against
+  234 before; it leaves Solna 210 and gives Stockholm 1580. Valid while no open source maps a street to its postort:
+  Lantmäteriet's address product needs personal-data terms, and OpenStreetMap's addresses wait for item 806.
 """
 import collections
 import csv
@@ -39,7 +66,7 @@ TIMEZONE = "Europe/Stockholm"
 # This script's reading of the "exceptions in big cities" in docs/research/research-geo-se.md, Postal codes → Structure.
 ONE_POSITION = {"Stockholm", "Göteborg", "Malmö"}
 # A tätort's floor: "minst 200 invånare", docs/research/research-geo-se.md, Lantmäteriet → Ortnamn. The weight of
-# a postort that is no tätort, is not named as its kommun and lies in no småort; docs/decisions.md says why it stays.
+# a postort that is no tätort, is not named as its kommun and lies in no småort; the docstring above says why it stays.
 UNMATCHED_POPULATION = 200
 # Not a street: a road number, a ferry route, a cycle path's or road association's label, a placeholder, or two names
 # or a description of streets in one.
@@ -168,7 +195,7 @@ def street_delivery(name: str, codes: list[str]) -> list[str]:
 	"""The codes delivered to a street. A postort's own prefix is three digits where one three-digit prefix starts at
 	least half its codes, else two. Outside ONE_POSITION's cities, the digit after that prefix is 0 or 1 for boxes and 8
 	for reply mail; inside them, a second digit 0 marks boxes. The box and reply-mail digits are per
-	docs/research/research-geo-se.md, Postal codes → Structure, and docs/decisions.md says why digit 9 stays."""
+	docs/research/research-geo-se.md, Postal codes → Structure, and the module's docstring says why digit 9 stays."""
 	if name in ONE_POSITION:
 		return [c for c in codes if c[1] != "0"]
 	largest = collections.Counter(c[:3] for c in codes).most_common(1)[0][1]
@@ -245,8 +272,8 @@ def street_name(name: str) -> bool:
 
 
 def reach_distance(locality: geo.Row, lat: float, lon: float) -> float:
-	"""The distance to a postort's centre over its reach, the fourth root of its codes. docs/decisions.md says why
-	the fourth root."""
+	"""The distance to a postort's centre over its reach, the fourth root of its codes. The module's docstring says
+	why the fourth root."""
 	scale = math.cos(math.radians(lat))
 	return math.hypot(float(locality["lat"]) - lat, (float(locality["lon"]) - lon) * scale) / math.pow(len(locality["codes"]), 0.25)
 

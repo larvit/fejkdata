@@ -6,6 +6,11 @@ The offset is the zone's standard offset, the first field of its Zone rule's las
 continuation line, with a Link resolved to its target. The weight is the population
 GeoNames records in the zone's cities of 15,000 or more, never below that threshold,
 so a drawn zone is one people live in.
+
+Over 300 seeded draws of `misc.territory[US].timezone`, the four zones most Americans live in took 278 where an even
+weight gave them 44, and `America/Indiana/Petersburg`, a town of 2,400, fell from 17 to 0 (goal 3.3). Valid while a
+draw weighted this way lands where people live. A zone whose territory `misc.territory` doesn't ship is dropped, 17
+of them, Antarctica's ten included, so that `timezone` can be the territory's child.
 """
 import argparse
 import csv

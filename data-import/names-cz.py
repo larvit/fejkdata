@@ -10,6 +10,11 @@
   `í` is the same under both, one in `něk` takes `ňková`, one in `ek` takes `ková`, one in `a` takes `ová` in place of
   the `a`, and any other consonant takes `ová`; `IRREGULAR` holds the names that differ. The import stops at a name in
   `ec`, `el` or `ěk` (the forms vary), and at one in a vowel or `y` that no rule above covers.
+- No open table of Czech name counts was found under a licence the project takes: the Ministry of the Interior's 2017
+  counts of its population register state no licence, and its page now says the Ministry may not publish statistics.
+  Valid until such a table exists.
+- A feminine name has its masculine one's count. One last name for both sexes was rejected: a woman named `Novák` reads
+  wrong to a Czech reader.
 """
 import argparse
 import sys

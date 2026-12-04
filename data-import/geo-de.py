@@ -28,6 +28,20 @@
   names, at least --min-streets or all it has, each with all its postal codes: first the names with the most rows in the
   place, since a long street has many, then the names held by the largest number of places in Germany, then by name. A
   place with no street ships no place, and no postal code.
+- Germany has no open address register covering it whole, so its streets are OpenStreetMap's: a real street comes
+  before an invented one, and the project takes the ODbL. The import reads OpenPLZ's extract, one CSV of 55 MB, since
+  Germany's OpenStreetMap file is over 4 GB and needs a parser the import doesn't have. Valid while OpenPLZ publishes
+  the extract; without it, the import reads the OpenStreetMap file itself.
+- A tenth of each place's names ships, as in geo.FR. The names with most rows come first because the extract counts no
+  addresses and a long street is a known one: ranked by the number of places holding a name alone, Hamburg shipped no
+  Reeperbahn.
+- Each street row weighs the same (item 798), which needs no weight column. Giving each row one over the number of its
+  name's codes would keep every name as likely as before the rows were paired, but a place's short streets would then
+  weigh as much as its long ones.
+- A place takes its Gemeinde's people because GeoNames' places are names within a Kreis and GeoNames counts no place.
+  A place without a Gemeinde of its name, such as an Ortsteil, shares by its postal codes, since GeoNames has no
+  addresses. A Kreis with no such place leaves its remaining people out of the localities, 0.4% of all. Valid while
+  Destatis publishes the Gemeindeverzeichnis under an open licence and GeoNames counts no population.
 """
 import collections
 import csv

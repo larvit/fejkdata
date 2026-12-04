@@ -1,5 +1,12 @@
 // Package frfr is fejkdata's fr_FR locale module, whose categories are fr_FR.*; its address reads
 // geo.FR, which package geofr holds.
+//
+// nir draws valid NIRs, which may be a living person's: INSEE publishes no test series and no
+// unassigned range, and the Sécurité sociale doesn't publish its test data. The "fictif" NIRs in
+// the SNDS documentation are a pattern seen in its data, not a series INSEE keeps. It departs from
+// goal 3.3 until todo.md's item 23 ships. The place of birth is a department of INSEE's 101, drawn
+// evenly, and a commune code in its range that need not exist; Corsica is always 2A or 2B. Valid
+// while INSEE publishes no test series or unassigned range.
 package frfr
 
 import (

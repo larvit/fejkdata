@@ -8,6 +8,13 @@ lemma, so the spelling comes from the data files. A verb carries its third-perso
 one of IRREGULAR. A word is dropped when every one of its senses is in WordNet's usage domain of disparagement,
 ethnic slurs or obscenity, or when it is on LDNOOBW's English list of rude words. WordNet's sense counts cover a quarter of
 its words, so each word is drawn evenly, and `word` weighs a part of speech by its row count.
+
+- WordNet lists lemmas only, so a verb is always its base form. Moby Part-of-Speech II, the public-domain alternative,
+  tags a verb only as "usually a participle" and mixes `stirred` and `hiving` with base forms.
+- The usage domains tag slurs that LDNOOBW's list lacks, such as `dago`. A word with one tagged sense among others, such
+  as `boy`, `queen` or `tool`, stays, so `gook` stays for its other sense. Item 497 ends both filters.
+- An even draw keeps the spread this data exists to widen. Valid while no open English source gives a frequency for
+  every word.
 """
 import io
 import re

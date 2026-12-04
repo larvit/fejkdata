@@ -25,7 +25,9 @@
   "Source: Eurostat")
 - de_AT: Eurostat's table demo_pjan, the population of Austria on 1 January 2025, from Statistics Austria (CC BY 4.0,
   "Source: Eurostat")
-- nl_BE: Eurostat's table demo_pjan, the population of Belgium on 1 January 2025, from Statbel (CC BY 4.0,
+- nl_BE: the people of Belgium as a whole, not of Flanders: Statbel's population structure table has the Flemish
+  Region's, but would add a second import for weights that no draw of `nl_BE.person` reads. Eurostat's table
+  demo_pjan, the population of Belgium on 1 January 2025, from Statbel (CC BY 4.0,
   "Source: Eurostat")
 - bg_BG: Eurostat's table demo_pjan, the population of Bulgaria on 1 January 2025, from the National Statistical
   Institute; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,

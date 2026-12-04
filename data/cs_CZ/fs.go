@@ -1,4 +1,8 @@
 // Package cscz is fejkdata's cs_CZ locale module, whose categories are cs_CZ.*.
+//
+// title holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on Higher
+// Education Institutions, give for the academic titles. Their weights are ours, and person draws a
+// title for one person in twenty.
 package cscz
 
 import (

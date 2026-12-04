@@ -115,7 +115,15 @@ def top_streets[K](count: Mapping[tuple[K, str], int], share: float, minimum: in
 def paired_streets[K](count: Mapping[tuple[K, str, str], int], share: float, minimum: int, column: str) -> dict[K, list[Row]]:
 	"""count maps (locality, street name, postal code) to a count. Returns, per locality, the names top_streets keeps by
 	their counts summed over postal codes, as one row per postal code of each name, sorted by code; each row holds the
-	code under "postal-code" and the pair's count under column."""
+	code under "postal-code" and the pair's count under column.
+
+	A source that files a street's addresses under postal codes gives one row per code, so an address record that binds
+	a locality as `l` prints `{l.street.name}` and `{l.street.postal-code}` from one street row, and the two agree. The
+	street table stays a sibling of the postal-code table under the locality: under the postal-code table,
+	`locality.street` would stop loading and a country's tree would differ from Sweden's, which no source pairs. The
+	share of names is picked by a name's count over all its codes, so pairing doesn't change which names ship. A country
+	that ships only some of its codes loses the rows under the others, as Finland does under a postinumero without
+	residents. Valid while a street row needs one postal code."""
 	total: collections.Counter[tuple[K, str]] = collections.Counter()
 	codes: dict[tuple[K, str], list[tuple[str, int]]] = collections.defaultdict(list)
 	for (locality, name, code), n in count.items():

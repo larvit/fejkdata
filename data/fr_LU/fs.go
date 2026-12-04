@@ -1,4 +1,6 @@
 // Package frlu is fejkdata's fr_LU locale module, whose categories are fr_LU.*.
+//
+// title holds `Dr`, `M.` and `Mme`: French writes a period only on `M.`.
 package frlu
 
 import (

@@ -7,6 +7,14 @@ delegation the root zone no longer holds, and the zone file is fetched to prove 
 agree. The key is the A-label the root zone holds; `unicode` is the form the database
 displays, less the bidi marks it wraps a right-to-left label in, and proved to punycode
 back to the key.
+
+- The key carries the leading dot, where other tables key on a bare code. The register spells a TLD `.se`, and
+  `misc.territory.tld` ships it so: a bare key would make two spellings of one fact. `{/misc.tld}` also composes onto a
+  host with no separator. `misc.tld[se]` misses for it, which item 44 ends.
+- `misc.tld` is a table of its own, not a child of `misc.territory`, whose `tld` stays a column. A `parent` demands a
+  child for every parent row, so the link would drop every root zone row that names no territory, which is most of them,
+  and goal 2 wants them shipped. The loader refuses the link anyway: a table may not be named like a column of its
+  ancestor.
 """
 import argparse
 import html

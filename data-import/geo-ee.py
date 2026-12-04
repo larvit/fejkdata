@@ -17,6 +17,20 @@ settlement formed since the census takes its ESTIMATES guess. A locality's point
 is a near address that ends in a house number after one of STREET_KINDS, and a farm's name, such as `Antsu`, is none, so
 a locality with no street is dropped. address.json weighs each length of house number, with a letter or without, by the
 addresses that carry one.
+
+The file of postal codes names a place without its code, and külad share names, as three named Uusküla do, so the
+settlement units give each place the EHAK code that selects it. A letter to a linnaosa names its linn, which is why its
+addresses are the linn's. An address in most külad is a farm's name with no street and no house number, and
+`geo.EE.address` keeps the one layout of a street and a number that every other country prints. That leaves 1,131
+localities, holding 78% of the addresses; the municipalities Kihnu, Muhu, Ruhnu and Vormsi hold none of them and are
+dropped too. Valid while the address data is CC0 1.0 and a locale's `address` prints one layout.
+
+The census keys a settlement by its EHAK code; one whose code changed since is found by its name within its maakond.
+The municipalities' codes changed with the reform of 2017 and later mergers, so a municipality and a region sum the
+counts of their settlements, those with no street included. The census counts the people of a settlement formed since
+in the settlements it was cut from, so no area's count is left to share out, and each of the four weighs a guess. A
+locality with a street and no count stops the import. Valid while Statistics Estonia publishes the table under an open
+licence.
 """
 import collections
 import csv

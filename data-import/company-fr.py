@@ -29,6 +29,16 @@ letters that begin ROOT_MIN or more names and end at least ROOT_ENDS_MIN but und
 in, so `Chez`, which only opens a name, stays out. None is a name, a trade word or a legal form's abbreviation, and
 each is carried by FORM_MIN or more names in at least two of the forms, so a word one form uses stays out. A root
 is a word of the register's names, so a name drawn with it may be a real company's.
+
+- Sirene is an open bulk file of company names, under the Licence Ouverte 2.0, so the names are not a language model's
+  recall. The five forms are those a French company name usually ends in. The SCI holds 1.9 million units but names the
+  property it owns, and an association is no company.
+- An EI's name carries no `EI` after it, although a sole proprietor must add it on documents since 2022: the register's
+  names carry none, and the shared company test refuses a name of a bare form that ends in its code.
+- No unit holds category 5498 or 5720: Sirene files an `EURL` under 5499 and a `SASU` under 5710, so they count as
+  `SARL` and `SAS`.
+- SPELLINGS stays short, since a longer list would need a source of French spelling that the project doesn't take yet. A
+  root it lacks keeps Sirene's spelling. Valid while Sirene holds no accents and no French word list is shipped.
 """
 import argparse
 import csv

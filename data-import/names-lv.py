@@ -10,6 +10,11 @@
   name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last rank.
   These counts are estimates, not published figures.
 - A last name has a row under each sex: the masculine form under `m` and its feminine form under `f`, by the endings of `feminine`.
+- Counting a person under the first given name follows `fi_FI`'s table. The --first commonest names of each sex are
+  kept. The table is the register's, with the foreigners' names weighing as published, not a list of Latvian names.
+- The endings are a rule, so a last name that Latvian spells as an exception takes the rule's form, and a name that
+  doesn't end as a masculine form does, such as `Liepa`, is the same under both sexes.
+- Valid while no open register of Latvian last names exists; one replaces the recall.
 """
 import argparse
 import csv

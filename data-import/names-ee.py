@@ -8,6 +8,11 @@
   rank. These counts are estimates, not published figures.
 - A last name has a row under each sex. A Russian one ending in `ov` or `ev` has the same name with an `a` added under
   `f`, as Estonia's Russian-speaking women bear it; the others are the same under both.
+- The lists include the Russian-language names many Estonians bear.
+- Statistics Estonia publishes name counts by sex and year under CC BY-SA 4.0 (stat.ee, "Principles of dissemination of
+  official statistics"). The project took no share-alike data when these tables were built, so they hold none of the
+  office's counts or ranks. It takes share-alike data now: `todo.md` item 522 replaces the recall with the office's
+  counts, and until it ships both tables apply the project principle on name tables without open bulk counts.
 """
 import argparse
 from pathlib import Path

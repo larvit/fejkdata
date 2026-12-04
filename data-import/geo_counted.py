@@ -1,4 +1,11 @@
-"""The tally of a country's addresses per locality, postal code and street, and the tables and address.json written from it."""
+"""The tally of a country's addresses per locality, postal code and street, and the tables and address.json written from it.
+
+A region, a municipality and a locality weigh their people, as in every other geo module, and not their addresses,
+which count a summer house as much as a home. A postal code and a street weigh their addresses: no statistics office
+counts people by postal code or street, and a draw then lands where the letters go. Where the office counts no people
+for a locality, the locality shares, by its addresses, the people of its municipality that the office counts under no
+locality, before any guess is made.
+"""
 import argparse
 import collections
 import sys

@@ -11,6 +11,14 @@
   most to the least common, then a line `=`, then the rarer ones. A published name ranks first, in the register's order;
   the commoner recalled names rank on after them, and the rarer ones share the last rank. A name of rank `r` has the count
   100000 over the square root of `r`. These counts are estimates.
+- The list is one year's names, so it leans young. The portal holds no other year. STATEC and the register publish no
+  other first name and no last name as open data; STATEC's press releases list a handful of newborns' names a year, and
+  no file.
+- The project principle on name tables applies with ranks where it says counts: a recalled name never outweighs a
+  published one.
+- The recalled names are those of the people living in Luxembourg: Luxembourgish, German, Portuguese, French and Italian
+  ones. A last name has no feminine form, since French has none.
+- Valid while no open file of Luxembourg's names with counts exists under a licence the project takes.
 """
 import argparse
 import csv

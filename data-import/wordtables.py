@@ -1,4 +1,9 @@
-"""A locale's word tables: a TSV and the JSON category reading it per part of speech, and word.json, which draws from them."""
+"""A locale's word tables: a TSV and the JSON category reading it per part of speech, and word.json, which draws from them.
+
+An import that names a language drops each word and form on LDNOOBW's list for it (CC BY 4.0), by exact match, so a
+compound and a rude word the list lacks stay. The project principle on a locale's `word` keeps rude words: item 497
+ends this filter.
+"""
 import argparse
 import json
 import unicodedata

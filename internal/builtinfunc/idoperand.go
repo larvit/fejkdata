@@ -25,6 +25,8 @@ const IDShortDateLayout = "020106"
 // Completed is the text an id call completes, which its template printed before the call: text
 // whose digits end in a day written in DateLayout, text holding at least Digits digits, or, for
 // NIR, text of a shape for which NIRUnproven finds no fault. The load refuses text it cannot prove is that.
+// fnr asks for Digits and no DateLayout: nb_NO.fodselsnummer draws Skatteetaten's test series,
+// whose months are 81 to 92, so the text before it is no date.
 type Completed struct {
 	DateLayout string
 	Digits     int

@@ -15,6 +15,12 @@
   two share one count: 100000 over the square root of the name's rank, and the rarer names share the count of the last
   rank. These counts are
   estimates too.
+- A second spelling, such as the `Olav` of `Ólafur/Olav`, is no row. A name a table lists on two rows with one count,
+  such as `Pawel`, is kept once, and one listed with two counts stops the import.
+- One last name doesn't follow the rule, and the script spells it: `Sigurðsson` and `Sigurðardóttir`. A family's name,
+  such as `Blöndal`, and a name taken from the mother aren't drawn.
+- Valid while no open file of Icelandic first names below the commonest, or of last names, exists; one replaces the
+  recall.
 """
 import argparse
 import json

@@ -7,6 +7,15 @@ whose head template calls it a noun, verb, adjective or adverb, not a form or a 
 not a form or variant of another entry. A noun carries its plural, spelled without stress marks: the nominative plural of
 its declension table, or the plural of its head template where it has no such one; a noun whose two differ, or which has
 neither linked, is dropped. No word is dropped for being rude.
+
+- The declension table and the head template are each wrong for some nouns, such as `lankytoja` for `lankytojas` in the
+  head template. That is why a noun takes the plural that links to a page, and is dropped where both link and differ.
+- `lt_LT.sentence` builds on nominative nouns, infinitives and adverbs, which need no gender. It quotes an adjective as a
+  word, since Lithuanian puts a neuter adjective after `viskas` and the table holds no neuter form.
+- No open source reaches the tens of thousands of nouns the other locales hold: the tables hold about 3,200. Wikidata's
+  Lithuanian lexemes (CC0) held 14 nouns on 20 November 2026. CLARIN-LT's Lithuanian Hunspell dictionary lists no part
+  of speech and is under an end-user licence.
+- Valid while no open source of Lithuanian words holds more nouns with a plural than the English Wiktionary.
 """
 from collections.abc import Callable, Mapping
 from functools import partial

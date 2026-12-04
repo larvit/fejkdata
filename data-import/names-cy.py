@@ -8,6 +8,10 @@
   rank. These counts are estimates.
 - A last name has a row under each sex: under a woman the form `greek_last_names.feminine` gives, under a man
   the name itself.
+- No open bulk file of name counts from the Statistical Service of Cyprus was found. Valid until one exists under a
+  licence the project takes.
+- A feminine name has its masculine one's count. One last name for both sexes was rejected: a woman named `Παπαδόπουλος`
+  reads wrong to a Greek reader.
 """
 import argparse
 from pathlib import Path

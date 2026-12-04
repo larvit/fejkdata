@@ -10,6 +10,11 @@
   ones that follow, in no order, share the count of the last rank. These counts are estimates, no published figure.
 
 A name that girls and boys both bear has a row under each sex.
+
+Statistics Denmark offers no bulk table: it publishes the top 20 of each list, and a count for one name at a time.
+Wikidata's Danish names miss most of the common ones, such as Peter and Jensen, so the maintainer chose the model's
+recall over Wikidata. A recalled name never outweighs the twentieth published one. Valid while no bulk file of Danish
+name counts exists under a licence the project takes; one replaces the recall.
 """
 import argparse
 from collections.abc import Mapping

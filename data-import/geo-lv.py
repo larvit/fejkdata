@@ -18,6 +18,21 @@ addresses, the people of its pagasts that the table counts under no ciems, with 
 point is the mean of its buildings' points. An address on an iela is a house number, and one straight under a pilsēta,
 a ciems or a pagasts is a house's name, such as `Riņņi`, so a locality with no address on an iela is dropped.
 address.json weighs each length of house number, with a letter or without, by the buildings that carry one.
+
+- The planning regions are no part of an address, which is why a novads or a state city is the region. A pilsēta being
+  a municipality and a locality of one name, and a state city a region too, keeps every table's parent link whole.
+- Each apartment counts because a building alone would weigh a block of flats as one farmhouse. Rīga then holds 30% of
+  the addresses. House numbers are counted per building, since an apartment's number is no part of the record.
+- `geo.LV.address` keeps the one layout of a street and a number, which is why a locality with no numbered address on
+  an iela is dropped. 819 localities remain, holding 83% of the addresses; 141 pagasti hold none of them and are
+  dropped too.
+- The Universal Postal Union's guide to Latvian addresses, of September 2023, puts the postal code to the right of the
+  locality's name, after a comma, preceded by `LV` and a dash. So LAYOUT writes it there, and a postal code keeps its
+  prefix, `LV-1050`, as the register writes it.
+- RIG010 is experimental, and writes a count of one to ten as 5. The bureau's table IRD081 counts the same places by
+  another method, and the two are never mixed. A locality weighs at least one.
+
+Valid while the register's open data and table RIG010 are CC BY 4.0 and a locale's `address` prints one layout.
 """
 import collections
 import csv

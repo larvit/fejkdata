@@ -11,6 +11,8 @@ statistics by year by name, and its statistic of counts is the one whose label d
 - The last names are the table VSA110, the surnames of the babies in Ireland in 2023, 2024 and 2025, listed in a year
   where 10 or more babies bore the surname. A surname's count is the sum of its counts over the three years.
 - A name that `tsv.NAME` refuses is dropped, such as `A J` or `T.J.`.
+- The surnames are babies', so a surname weighs how common it is among new babies. The CSO counts both first names and
+  surnames, so no name is a language model's recall. Valid while the CSO keeps publishing these tables under CC BY 4.0.
 """
 import argparse
 import json
