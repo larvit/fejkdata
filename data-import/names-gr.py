@@ -14,8 +14,8 @@
   (https://www.aftodioikisi.gr/koinonia/elstat-ta-dimofilestera-ellinika-onomata-ta-teleytaia-80-chronia/ reports it) by
   their share of that year's births, which is no table of counts, and no table of last names was found. Valid until an
   open table of Greek name counts exists under a licence the project takes.
-- A diminutive such as `Γιώργος` is left out: Greeks say it and no register writes it, and a draw should match the names
-  on a Greek document.
+- A diminutive such as `Γιώργος` is left out: Greeks say it, an identity document writes the full form, `Γεώργιος`, and a
+  draw should match the names on a Greek document.
 """
 import argparse
 from pathlib import Path

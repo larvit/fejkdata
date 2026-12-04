@@ -10,7 +10,6 @@
 // of German company names exists: one would replace the recalled names and shapes.
 //
 // de_DE.email writes Müller as muller, not mueller, since slugify folds ü to u for every locale.
-// The locale's own words hold no ae, oe or ue spelling, so a local part never mixes the two.
 //
 // steuer-id draws a leading zero, so no drawn number is a person's: the Federal Central Tax
 // Office's (BZSt) "Erzeugung von Identifikationsnummern" says an Identifikationsnummer has none,
