@@ -4091,3 +4091,20 @@ Read most (opens and searches):
 - `AGENTS.md` 1
 - `data/bg_BG/.fejkdata.json` 1
 - `data/bg_BG/egn.json` 1
+
+## Reading cost, chunk 512ccbfb75d3, finished 2026-12-03T17:38:55Z
+
+135417 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/sex-population.py` 7
+- `data/locales_test.go` 7
+- `DATA-LICENSES.md` 6
+- `shipped_test.go` 5
+- `data-import/names-cz.py` 3
+- `data-import/names-hr.py` 3
+- `data-listing/kinds-and-sources.tsv` 3
+- `data/croatian_test.go` 3
+- `data_test.go` 3
+- `CHANGELOG.md` 2
