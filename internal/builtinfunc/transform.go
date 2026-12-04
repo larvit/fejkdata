@@ -93,11 +93,11 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 //     since no shipped name holds a Russian or Serbian one. The law writes ия at the end of a word as ia, which a table of
 //     letters can't, so Мария is Mariya.
 //   - ELOT 743, the Greek standard that ISO 843 matches. Its digraph rules need the next letter, so they are left out: γγ
-//     stays gg, and Αυγή is Augi, not Avgi. υ is u, not ELOT's y, which writes the common ου as ou and Γεωργίου as
+//     stays gg, and Αυγή is Augi, not Avgi. υ is u where ELOT writes y, so the common ου is ou and Γεωργίου is
 //     Georgiou, as Cypriots write it.
 //
 // A capital that becomes more than one letter keeps the rest lower case, as Zh, Sht, Th and Ps, so ascii(uppercase(x))
-// over Желязков gives ZhELYaZKOV. The table holds the Bulgarian and Greek letters so that bg_BG and el_CY need no
+// over Желязков gives ZhELYaZKOV. The table holds the Bulgarian and Greek letters so that bg_BG, el_CY and el_GR need no
 // romanized column, which would repeat it; item 569 plans a column for the edge-case names it ships in Cyrillic.
 var asciiFolds = map[rune]string{
 	'À': "A", 'Á': "A", 'Â': "A", 'Ã': "A", 'Ä': "A", 'Å': "A", 'Æ': "AE", 'Ç': "C",

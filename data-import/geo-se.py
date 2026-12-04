@@ -3,13 +3,13 @@
     TRAFIKVERKET_API_KEY=… data-import/geo-se.py [--key-file FILE] [--cache DIR] [--min-streets N] [--street-share F] [--out DIR]
 
 - Every postort the import can place ships, with all its streets: 174,000 rows. A tenth of the streets gave Göteborg 163
-  and Stockholm 37, and ten a place put 500 Stockholm customers on ten streets. --street-share and --min-streets build
+  and Stockholm 37, and ten streets per place put 500 Stockholm customers on ten streets. --street-share and --min-streets build
   another set.
 - A postort's kommun comes from its name, its tätort, the SCB småort whose polygon holds its centre, or its codes, in
   that order, and never from distance. GeoNames leaves a fifth of Sweden's codes without a kommun and carries stale
   spellings, and the nearest code across a border named the wrong kommun half the time it was tried. The småort comes
-  ahead of the codes, since SCB is the source of truth for which kommun a place lies in. A postort none of the four
-  places is dropped, as is one not cased like a place name. Valid while SCB publishes its småorter with their polygons.
+  ahead of the codes, since SCB is the source of truth for which kommun a place lies in. A postort that none of the four
+  rules can place is dropped, as is one not cased like a place name. Valid while SCB publishes its småorter with their polygons.
 - A postort with no published population of its own weighs UNMATCHED_POPULATION. SCB publishes the people of a tätort,
   a kommun and an unnamed småort, and none for a part of a tätort, so 373 postorter such as Bromma and Farsta stay at
   the tätort floor. A suburb's people are counted in the tätort that the postort of the same name weighs by, so

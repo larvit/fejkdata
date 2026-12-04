@@ -13,7 +13,7 @@
   `CodeRabbit` check and its walkthrough comment, and any finding as a review comment.
 - A locale with names or a `sex` table adds its source to the README's "Names and sex" passage, which names every source and date.
 - Hard tabs. No comment by default; delete a restatement, history, a file preamble, or a rationale other than a choice the next rule puts there.
-- A choice about one import, one locale, one `geo` or `misc` package, one builtin or one internal package is recorded at that place, never in `docs/decisions.md`, which holds only a choice made in more than one place. The text states the choice, its reason and what it is valid while, and names any `todo.md` item that ends it. Where it goes:
+- A choice about one import, one locale, one `geo` or `misc` package, one builtin or one internal package is recorded at that place, never in `docs/decisions.md`, which holds only a choice made in more than one place. The text states the choice, its reason and its "valid while" premise, and names any `todo.md` item that ends it. Where it goes:
   - How an import builds a table, and why from that source: the docstring at the top of its script in `data-import/`, or of the shared module where one governs several scripts.
   - A category written by hand, such as an id's template, a title table or a company with no import: the package doc in the package's `fs.go`.
   - A builtin's own rules, such as a check digit's source: its doc comment in `internal/builtinfunc/`.
