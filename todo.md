@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 808`
+`Next ID = 828`
 
 ## Renamed
 
@@ -16,12 +16,22 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 822 | 0.10.0 |  |  | **Refuse, under `--emit`, a plain reference to a template the run emits, such as `{.company}`, and name `{/run.<path>}` as the fix.** | 2 | 1 | 2 | 3 | 2 | 5 by 5, 3.1 by 3 | 14.8 |
+| 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
+| 808 | 0.10.0 |  |  | **Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2 by 5 | 4.0 |
+| 810 | 0.10.0 |  |  | **Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2.1 by 4 | 3.5 |
+| 812 | 0.10.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
 | 671 | 0.10.0 |  |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 811 | 0.10.0 | 810 |  | **Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
+| 823 | 0.10.0 |  |  | **Show in the README's "Load into a database" how to move an id sequence past written ids, start ids at an offset, and load into a schema.** | 1 | 2 | 1 | 2 | 2 | 11 by 4, 1 by 2 | 3.1 |
+| 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 3.2 by 3, 1 by 2 | 2.8 |
+| 244 | 0.10.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 2.1 by 4, 3.2 by 3 | 2.5 |
+| 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 326 | 0.10.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 618 | 0.10.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 624 | 0.10.0 |  |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
@@ -35,7 +45,9 @@
 | 672 | 0.10.0 |  |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 678 | 0.10.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 790 | 0.10.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
+| 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 328 | 0.10.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 619 | 0.10.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 625 | 0.10.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
@@ -49,7 +61,11 @@
 | 673 | 0.10.0 |  |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 679 | 0.10.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 813 | 0.10.0 | 810 |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.10.0 |  | decision | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
+| 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
+| 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
+| 163 | 0.10.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
 | 805 | 0.10.0 |  |  | **Correct the README comparison table's count of countries with national ids and with a test series.** | 1 | 1 | 1 | 1 | 1 | 3 by 2 | 1.3 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -64,6 +80,7 @@
 | 674 | 0.10.0 |  |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 680 | 0.10.0 |  |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 792 | 0.10.0 |  |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 814 | 0.10.0 | 810 |  | **Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 325 | 0.10.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 621 | 0.10.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 627 | 0.10.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
@@ -77,7 +94,13 @@
 | 675 | 0.10.0 | 674 |  | **Give `geo/IT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 681 | 0.10.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 815 | 0.10.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
+| 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
+| 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
+| 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
+| 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
+| 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
 | 806 | 0.11.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 683 | 0.11.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 688 | 0.11.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -233,7 +256,6 @@
 | 91 | 0.11.0 |  |  | **Accept a path through a name as a `calc` operand, so `{/misc.coordinate as c}{c}: {calc(c.lat * 60)}` computes from the coordinate `{c}` prints.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 4 | 1.3 |
 | 23 | 0.11.0 |  |  | **Give every other shipped category that could reach something real a path that never does.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 3.3 by 6 | 1.3 |
 | 158 | 0.11.0 |  |  | **Drop a UTF-8 byte order mark that starts stdin, and say in the README how to stop PowerShell 5.1 sending `Göteborg` as `G?teborg`.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
-| 163 | 0.11.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
 | 194 | 0.11.0 |  | decision | **Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.** | 2 | 1 | 2 | 3 | 4 | 1 by 1, 5 by 4 | 1.2 |
 | 573 | 0.11.0 | 568, 569, 570, 571, 572 |  | **Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 2 | 1.2 |
 | 698 | 0.11.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -266,6 +288,7 @@
 | 55 | 0.11.0 |  |  | **Document `ErrNoColumns` and `MaxRepeat` in the README's Library section.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
 | 75 | 0.11.0 |  |  | **Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.** | 2 | 1 | 1 | 2 | 5 | 1 by 1, 4 by 3 | 0.6 |
 | 17 | 0.11.0 |  |  | **Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.** | 3 | 1 | 3 | 5 | 6 | 1 by 1, 4 by 3, 2 by 2 | 0.5 |
+| 816 | 0.11.0 |  |  | **Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.** | 3 | 2 | 2 | 5 | 7 | 1 by 3, 2.1 by 4, 3 by 3 | 0.5 |
 | 14 | 0.11.0 |  |  | **Spell `misc.creditcard`'s digit runs `{digits(n)}`.** | 1 | 1 | 1 | 1 | 2 | 4 by 1 | 0.5 |
 | 33 | 0.11.0 |  |  | **Group `data/misc` into folders where a group name makes a path easier to guess.** | 3 | 1 | 3 | 5 | 5 | 1 by 1, 4 by 2 | 0.5 |
 | 193 | 0.11.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 2 by 3 | 0.4 |
@@ -299,8 +322,6 @@
 | 586 | 0.13.0 |  |  | **Add transforms that make a value messy: stray spaces, doubled spaces, a case flip, a typo and broken encoding.** | 2 | 1 | 2 | 3 | 5 | 1 by 4 | 0.8 |
 | 472 | 0.14.0 |  | question | **Decide how the shipped data is split into files and modules before it reaches the first size wall.** | 1 | 2 | 1 | 2 | 1 | 2 by 3 | 2.0 |
 | 471 | 0.14.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 2.9 |
-| 467 | 0.14.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
-| 469 | 0.14.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 473 | 0.14.0 | 469 | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 12.3 by 3 | 1.6 |
 | 468 | 0.14.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 12.3 by 3 | 1.5 |
 | 465 | 0.14.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 12.2 by 8 | 0.2 |
@@ -326,7 +347,6 @@
 | 396 | 1.1.0 |  | question | **Decide whether `fejkdata` writes Go struct types, and TypeScript types for the npm package, from a record's columns.** | 1 | 1 | 1 | 1 | 1 | 1 by 2 | 1.5 |
 | 190 | 1.1.0 |  | question | **Decide whether fejkdata pseudonymises real datasets, and if so add the goal, the audience persona and the items below to the README and the plan.** | 4 | 2 | 3 | 7 | 9 | 1 by 4, 3 by 3 | 0.1 |
 | 250 | 1.3.0 |  |  | **Add `en_US.holiday`, the federal holidays.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 4, 3.2 by 2 | 2.9 |
-| 244 | 1.3.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 2.1 by 4, 3.2 by 3 | 2.5 |
 | 198 | 1.3.0 |  |  | **Fetch the TIGER files of every county a drawn US place spans, so a place's streets and postal codes cover all of it.** | 2 | 2 | 2 | 4 | 3 | 1 by 1, 2.1 by 2, 3.3 by 3 | 2.4 |
 | 276 | 1.3.0 | 206 |  | **Add `zh_CN.phone`, drawn from China's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 281 | 1.3.0 | 208 |  | **Add `es_MX.phone`, drawn from Mexico's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
@@ -379,6 +399,38 @@
 
 ## Details
 
+### 822. Refuse, under `--emit`, a plain reference to a template the run emits, such as `{.company}`, and name `{/run.<path>}` as the fix.
+
+In Twenty's study, `{.company as c}` in the person template loaded and drew a fresh company the run never wrote, so `{c.id}` was a UUID with no row behind it. Twenty's foreign key refused it; a schema without one would have loaded dangling ids without notice. Refuse it at load (goal 5.4), naming the `/run` form.
+
+Touches:
+
+- `internal/runplan/runplan.go`: `Plan` (small), `Plan.referenced`, `Plan.refusal`
+- `internal/runplan/runplan_test.go`
+- `run.go`: `FakeRun` (small)
+- `run_test.go`: `TestFakeRunRefusesARun` (small)
+- `cli/emit_test.go`: `TestRunEmitRefusedAtLoad` (small)
+- `README.md`: `### Linked templates` (small)
+
+### 824. Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.
+
+Supabase's study: every Supabase project with sign-in writes `auth.users`, beside a `public.users` or `public.profiles`. `--table auth.users` writes `INSERT INTO "auth.users"`, which PostgreSQL reads as one table name with a dot in it: `relation "auth.users" does not exist`. Under `--emit`, templates `auth/users.json` and `public/users.json` both write `INSERT INTO "users"`, so the two tables can't be told apart; `--out-dir` already names the files `auth.users.csv` and `public.users.csv`. Twenty's study hit the same with a schema per workspace. The workaround, `set local search_path`, breaks where two schemas share a table name.
+
+It changes what `--table` writes for a dotted name, so it goes in the changelog. A bench of users picks how an `--emit` template names its schema.
+
+Touches:
+
+- `record.go`: `Record.PGCopyHeader` (small), `Record.SQLInsert` (small), `Record.SQLInsertHeader` (small), `quoteIdent`
+- `record_test.go`
+- `recordwriter.go`: `SQL` (small), `PGCopy` (small)
+- `recordwriter_test.go`
+- `cli/emit.go`: `invocation.writeTemplate`
+- `cli/emit_test.go`
+- `cli/records_test.go`
+- `cli/cli.go`: `usage` (small)
+- `README.md`: `## CLI` (small), `### Records` (small), `### Linked templates` (small)
+- `python-package/README.md`: `## Arguments` (small)
+
 ### 807. Lower the reading cost of the files a chunk reads most before its first commit.
 
 `reading-cost` reports the last 5 chunks' median at 141069 new input tokens before their first commit, the 5 before them at 95939. The files read most over the last 5 chunks, by opens and searches:
@@ -395,6 +447,73 @@
 - `DATA-LICENSES.md` 4
 
 Touches: none predicted; the change depends on what the cheapest cut of each file is.
+
+### 808. Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.
+
+A million draws of `{/en_US.email}` held only 600,591 distinct values (measured 2026-12-03), and nearly every users table has a unique email. The decision "No column is declared unique; `{seq()}` makes a column unique" stands: this item ships that construction, so no author has to build it. A value stays shaped like the locale's own, such as `anna.larsson.4127@example.se`, and the README's Records section shows it beside a unique index.
+
+Found while checking 39 open-source projects' seed data: every one with users has a unique email or username.
+
+Touches:
+
+- `data/da_DK/email.json`: `unique` (small)
+- `data/da_DK/username.json`: `unique` (small)
+- `data/de_DE/email.json`: `unique` (small)
+- `data/de_DE/username.json`: `unique` (small)
+- `data/en_US/email.json`: `unique` (small)
+- `data/en_US/username.json`: `unique` (small)
+- `data/et_EE/email.json`: `unique` (small)
+- `data/et_EE/username.json`: `unique` (small)
+- `data/fi_FI/email.json`: `unique` (small)
+- `data/fi_FI/username.json`: `unique` (small)
+- `data/fr_FR/email.json`: `unique` (small)
+- `data/fr_FR/username.json`: `unique` (small)
+- `data/lt_LT/email.json`: `unique` (small)
+- `data/lt_LT/username.json`: `unique` (small)
+- `data/lv_LV/email.json`: `unique` (small)
+- `data/lv_LV/username.json`: `unique` (small)
+- `data/nb_NO/email.json`: `unique` (small)
+- `data/nb_NO/username.json`: `unique` (small)
+- `data/nn_NO/email.json`: `unique` (small)
+- `data/nn_NO/username.json`: `unique` (small)
+- `data/sv_SE/email.json`: `unique` (small)
+- `data/sv_SE/username.json`: `unique` (small)
+- `README.md`: `### Records` (small)
+
+### 810. Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.
+
+The United Kingdom is outside the EU, but its shops and apps are the ones the checked projects' demos most often name after the US: Vendure seeds `en_GB` customers, and Medusa's demo store sells to `gb`. The ONS publishes baby names by sex for England and Wales under the Open Government Licence. No open bulk file of surname counts was found yet, so look first, and else follow the project principle for name tables without one.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/fs.go`
+- `data/en_GB/first-name.json`
+- `data/en_GB/last-name.json`
+- `data/en_GB/person.json`
+- `data/en_GB/sex.json`
+- `data/en_GB/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-gb.py`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 812. Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.
+
+Ofcom reserves ranges such as 07700 900000 to 900999 for mobiles and 020 7946 0000 to 0999 for London, so no real line rings. Read Ofcom's list of drama numbers for every range before writing the tables.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/phone.json`
+- `data/en_GB/phone-mobile.json`
+- `data/en_GB/phone-fixed.json`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
 
 ### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
 
@@ -421,6 +540,18 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/nationalidentificationnumber.go`
 - `docs/locales/fr_LU.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 811. Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.
+
+Format: two letters, six digits and a suffix letter A to D, with no check digit. HMRC's National Insurance Manual (NIM39110) lists the prefixes it doesn't allocate, such as `BG`, `GB`, `KN`, `NK`, `NT`, `TN` and `ZZ`. Draw those, as the project principle for ids with a series their issuer never issues says, and say on the locale's page which checkers refuse them. Read the manual itself before writing the list.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/national-insurance-number.json`
+- `docs/locales/en_GB.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
@@ -465,6 +596,73 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 823. Show in the README's "Load into a database" how to move an id sequence past written ids, start ids at an offset, and load into a schema.
+
+Three studies hit these after a load:
+
+- Supabase and Chatwoot: written ids leave the identity sequence behind, so the next app insert fails with `duplicate key value violates unique constraint`. The fix is `select setval(pg_get_serial_sequence('public.channels', 'id'), (select max(id) from public.channels));`.
+- Chatwoot: a second run into a loaded database needs ids from an offset, as `{calc(s + 2000000)}` over a hidden `{seq()}`.
+- Twenty keeps a schema per workspace; `PGOPTIONS="-c search_path=$SCHEMA"` on `psql` loads into it.
+
+Docs only.
+
+Touches:
+
+- `README.md`: `### Load into a database`
+
+### 826. Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.
+
+Twenty's study: a country column reads `name`, and the two commonest countries come out as codes: `{/misc.territory[US].name}|{/misc.territory[SE].name}` prints `US|Sweden`. Take CLDR's English display names, which the sourcing rule needs cited, and check which source `territory.tsv`'s names follow today. A selector matches a row by key or name, so `[UK]` may stop selecting the row: keep the short form in a column of its own if a test or a shipped template reads it. It changes shipped data, so it goes in the changelog. Item 594 covers currencies and calling codes, not names.
+
+Touches:
+
+- `data/misc/territory.tsv`: lines 75-75, lines 226-226
+- `data-import/territory.py`: `rows` (small)
+- `data-import/territory_test.py`
+- `data_test.go`: `new test at the end` (small)
+- `DATA-LICENSES.md`: `` ## `misc/territory.tsv` `` (small)
+- `docs/locales/misc.md`: `## Territories` (small)
+
+### 244. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
+
+NAICS 2022 is public domain; SEC's `company_tickers.json` is free to reuse. [Source research](docs/research/research-sources-world.md).
+
+Which files hold the suffixes and name patterns is not predictable before the SEC names are read: the list names `data/en_US/company.json` whole, and a new table of words beside it.
+
+Touches:
+
+- `data/en_US/.fejkdata.json`: `index` (small)
+- `data/en_US/company.json`
+- `data/en_US/company-word.json`
+- `data/en_US/company-word.tsv`
+- `data/en_US/naics.json`
+- `data/en_US/naics.tsv`
+- `data-import/company-us.py`
+- `data-import/company_us_test.py`
+- `data-import/naics-us.py`
+- `data/english_test.go`
+- `docs/locales/en_US.md`
+- `DATA-LICENSES.md`: `new sections` (small)
+- `data-listing/kinds-and-sources.tsv`: lines 168-168, `new rows` (small)
+- `README.md`: `### Locale categories` (small), `### Locale pages` (small), `## Development` (small)
+
+### 818. Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.
+
+Chatwoot's study ran 19 linked templates and 1,058,620 rows in 27.5 s, of which about 18 s did not depend on rows. One template reading `en_US.address` for one row took 0.64 s; six took 2.41 s. One such parent and six children that read only `/run.<parent>` took 2.90 s, so each child cost about 0.4 s though it reads no shipped data. Rendering 500,000 messages took 4.7 s. A run seems to load and prove, per template, every category the template or its parents reach.
+
+Load one generator for the run and compile every template against it, as `--repeat` does. Profile the child case first. Item 602 keeps loaded data between renders in the npm package, a different path; items 465 and 470 make a large table cheaper to load but don't remove the repeat.
+
+Which part of the engine changes is not predictable before the profile: the list names `internal/engine/sources.go` whole, for a load that takes a run's tables after the caller's sources are compiled.
+
+Touches:
+
+- `run.go`: `FakeRun` (small), `runOf`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`
+- `run_test.go`
+- `internal/runplan/runplan.go`: `Plan.Files`, `Plan.readsBeyond`
+- `internal/runplan/runplan_test.go`
+- `internal/engine/sources.go`
+- `bench_test.go`: `new benchmark at the end` (small)
 
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
@@ -637,6 +835,76 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
+### 820. Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.
+
+Chatwoot stores phones as E.164 and checks `\A\+[1-9]\d{1,14}\z`; CRMs such as Twenty store the calling code and the national number apart. `international` holds spaces (`+46 72 973 71 05`), and the French and Swedish parts hold spaces too, so both studies built the number by hand, the French and Swedish ones away from the shipped numbering plans. The calling code is in `misc.territory[<code>].calling-code`. Data only, no language change. Item 583 adds odd phone numbers, not this form.
+
+Eleven locales hold `phone-mobile` and `phone-fixed`. How a number loses its spaces is not predictable, since no transform strips them: the list names whole each file that writes a spaced part of a number, and the importers that write the Danish, Norwegian and Lithuanian prefix tables.
+
+Touches:
+
+- `data/da_DK/.fejkdata.json`: `index` (small)
+- `data/da_DK/phone-fixed.json`
+- `data/da_DK/phone-mobile.json`
+- `data/da_DK/phone.json`
+- `data/da_DK/phone-fixed-prefix.tsv`
+- `data/da_DK/phone-mobile-prefix.tsv`
+- `data/de_DE/.fejkdata.json`: `index` (small)
+- `data/de_DE/phone-fixed.json`
+- `data/de_DE/phone-mobile.json`
+- `data/en_US/.fejkdata.json`: `index` (small)
+- `data/en_US/phone-fixed.json`
+- `data/en_US/phone-mobile.json`
+- `data/et_EE/.fejkdata.json`: `index` (small)
+- `data/et_EE/phone-fixed.json`
+- `data/et_EE/phone-mobile.json`
+- `data/fi_FI/.fejkdata.json`: `index` (small)
+- `data/fi_FI/phone-fixed.json`
+- `data/fi_FI/phone-mobile.json`
+- `data/fi_FI/phone-subscriber.json`
+- `data/fr_FR/.fejkdata.json`: `index` (small)
+- `data/fr_FR/phone-fixed.json`
+- `data/fr_FR/phone-mobile.json`
+- `data/fr_FR/phone-fixed-prefix.tsv`
+- `data/fr_FR/phone-mobile-prefix.tsv`
+- `data/lt_LT/.fejkdata.json`: `index` (small)
+- `data/lt_LT/phone-fixed.json`
+- `data/lt_LT/phone-mobile.json`
+- `data/lt_LT/phone-fixed-prefix.tsv`
+- `data/lt_LT/phone-mobile-prefix.tsv`
+- `data/lv_LV/.fejkdata.json`: `index` (small)
+- `data/lv_LV/phone-fixed.json`
+- `data/lv_LV/phone-mobile.json`
+- `data/nb_NO/.fejkdata.json`: `index` (small)
+- `data/nb_NO/phone-fixed.json`
+- `data/nb_NO/phone-mobile.json`
+- `data/nb_NO/phone.json`
+- `data/nb_NO/phone-fixed-prefix.tsv`
+- `data/nb_NO/phone-mobile-prefix.tsv`
+- `data/nn_NO/.fejkdata.json`: `index` (small)
+- `data/nn_NO/phone-fixed.json`
+- `data/nn_NO/phone-mobile.json`
+- `data/sv_SE/.fejkdata.json`: `index` (small)
+- `data/sv_SE/phone-fixed.json`
+- `data/sv_SE/phone-mobile.json`
+- `data/sv_SE/phone-subscriber.json`
+- `data-import/phone-dk.py`
+- `data-import/phone-lt.py`
+- `data-import/phone-no.py`
+- `data/locale_phone_test.go`
+- `data/locales_test.go`: `phone` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/da_DK.md`: `## Danish phone numbers` (small)
+- `docs/locales/de_DE.md`: `## German phone numbers` (small)
+- `docs/locales/en_US.md`: `## US phone numbers` (small)
+- `docs/locales/et_EE.md`: `## Estonian phone numbers` (small)
+- `docs/locales/fi_FI.md`: `## Finnish phone numbers` (small)
+- `docs/locales/fr_FR.md`: `## French phone numbers` (small)
+- `docs/locales/lt_LT.md`: `## Lithuanian phone numbers` (small)
+- `docs/locales/lv_LV.md`: `## Latvian phone numbers` (small)
+- `docs/locales/nb_NO.md`: `## Norwegian phone numbers` (small)
+- `docs/locales/sv_SE.md`: `## Swedish phone numbers` (small)
+
 ### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
 
 Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
@@ -655,6 +923,23 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `docs/locales/fr_FR.md`: `## NIR`
 - `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
+
+### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
+
+Today `{/run.conv as c}{adddays(c.created,3)}` fails to load: `c.created is not proven a date: it renders a table cell or a null`. A child reads its parent's columns as text from a TSV, so the load can't prove the layout the parent's template wrote. The parent's template is in the same run, though, and its column's format proves the layout or the number. Carry that proof to the `/run` table's column, so `adddays` and `calc` read it as they read a field of their own template. A null in the parent column still fails the proof, as the decision on linked templates says.
+
+This blocks child rows that follow their parent in time: a message after its conversation, an invoice due after its issue date, `last_seen` after `created`. About 15 of the 39 projects checked on 2026-12-03 need one.
+
+Revise the decision "One run writes several linked templates…" where it says a child reads each column as text.
+
+Touches:
+
+- `run.go`: `runOf.generator`, `keepInto`
+- `internal/runplan/runplan.go`
+- `internal/engine/load/adddays.go`
+- `internal/engine/fence/valueproof.go`
+- `README.md`: `### Linked templates`
+- `docs/decisions.md`: `One run writes several linked templates through a repeated --emit <template>=<count>, and a template reads another's rows with {/run.<template>}` (small)
 
 ### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
@@ -851,6 +1136,23 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
+### 813. Add `en_GB.company`, `en_GB.email` and `en_GB.date`.
+
+Companies House publishes its register of live companies as a free bulk file under the Open Government Licence; read its legal forms and name words from it.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/company.json`
+- `data/en_GB/company-word.json`
+- `data/en_GB/date.json`
+- `data/en_GB/email.json`
+- `data-import/company-gb.py`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
 ### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
 
 Ends the decision "`et_EE`'s names are a language model's recall".
@@ -869,6 +1171,53 @@ Touches:
 - `docs/decisions.md`
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+
+### 825. Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.
+
+Chatwoot's study had to pass an inbox id from a contact to its contact_inboxes, but `contacts` has no `inbox_id` column, and a hidden field isn't in `/run.contacts`. So each child recomputed link values from the parent's written columns, with id arithmetic that tied every template to one layout. A hidden field is drawn anyway. It would also carry the weight item 817 may read from a parent. Item 604 carries a parent's nulls and tabs whole, a different gap. Revise the decision "A `hidden` field writes no column and is left out of the listing" where this changes what it says.
+
+Touches:
+
+- `run.go`: `FakeRun` (small), `keepInto`
+- `run_test.go`
+- `record.go`: `Record`, `renderRecord`
+- `internal/engine/record.go`: `Record`, `Record.Draw`
+- `internal/engine/render/record.go`: `Record`
+- `internal/engine/load/record.go`: `SettleRecords` (small), `recordColumns`
+- `internal/engine/tree/node.go`: `Template` (small)
+- `internal/runplan/runplan.go`: `Plan.Files` (small)
+- `cli/emit_test.go`
+- `README.md`: `### Hidden` (small), `### Linked templates` (small)
+
+### 819. Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.
+
+Lemmy's study peaked at 2.5 GB resident: the run held every column of every parent, one million post bodies included, though children read only `id`, `community_id`, `published_at` and `path`. Twenty's study saw the same. Every `/run` read is a path, so the load knows which columns a child reads. The README's estimate, 50 MB for a million two-column orders, says the memory is per row; say it is per column a child reads, once this ships.
+
+Touches:
+
+- `run.go`: `FakeRun` (small), `runOf.dryLoad` (small), `keepInto`
+- `run_test.go`
+- `internal/runplan/runplan.go`: `Category`, `Plan`, `Plan.readNeeds`, `Plan.readRows`, `Plan.Files`
+- `internal/runplan/runplan_test.go`
+- `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
+- `README.md`: `### Linked templates` (small)
+
+### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
+
+The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
+
+Lift `--emit`'s count cap too. Chatwoot's study needed 3 million messages and got `--emit us.messages needs an integer in 0..1048576, got "3000000"`; Chatwoot's own generator aims at 20 to 200 million. A run holds every row a child may read, so `--emit` needs item 544's answer on memory more than `--repeat` does; until it lands, the error says how to go past the cap.
+
+Touches:
+
+- `cli/flags.go`: `ParseRepeat`
+- `cli/emit.go`: `parseEmit` (small)
+- `cli/cli.go`: `usage` (small)
+- `cli/outcome_test.go`
+- `cli/emit_test.go`: `TestParseEmitTakesACountUpToTheRepeatCap`, `TestParseEmitReadsItsCountAsRepeatDoes`
+- `cli/flags_test.go`
+- `README.md`: `## Why fejkdata` (small), `## CLI` (small), `### Linked templates` (small), `### Functions` (small)
+- `AGENTS.md`: `# Rules` (small)
 
 ### 805. Correct the README comparison table's count of countries with national ids and with a test series.
 
@@ -1190,6 +1539,30 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
+### 814. Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.
+
+The ONS Postcode Directory and OS Code-Point Open are under the Open Government Licence; check which holds the place a postcode belongs to.
+
+Touches:
+
+- `data/geo/GB/.fejkdata.json`
+- `data/geo/GB/fs.go`
+- `data/geo/GB/address.json`
+- `data/geo/GB/locality.json`
+- `data/geo/GB/municipality.json`
+- `data/geo/GB/postal-code.json`
+- `data/geo/GB/region.json`
+- `data/en_GB/address.json`
+- `data/en_GB/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-gb.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
 ### 325. Give `geo/IS`'s places their streets.
 
 Staðfangaskrá, Iceland's address register, holds every street with its póstnúmer.
@@ -1346,6 +1719,18 @@ Touches:
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 
+### 815. Give `geo/GB`'s places their streets.
+
+OS Open Names and OS Open USRN are under the Open Government Licence; check which gives a street its postcode.
+
+Touches:
+
+- `data/geo/GB/street.json`
+- `data/geo/GB/.fejkdata.json`
+- `data-import/geo-gb.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
 ### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
 
 The human chose this when asked whether a locale's `word` should be a project principle: "Why without rude words? Skip that rule, just random instead and then make it a principle."
@@ -1383,6 +1768,122 @@ Touches:
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `AGENTS.md`: `## Project principles` (small)
 - `docs/decisions.md`
+
+### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
+
+- `strings.Builder` growth makes 31% of a row's allocations, and `CSVLine` takes 5.5% of its time. Rendering a record into a reused buffer may save a further 15 to 25%, an estimate no spike measured.
+- The bytes stay the same.
+- Not blocked by 466: this changes the builders in `internal/engine/render/render.go` and the root's `record.go`, and 466 the memo in `internal/engine/render/pick.go` and `internal/rows`. Should the two meet in one function, land 466 first.
+
+Touches:
+
+- `internal/engine/render/render.go`: `render`, `renderTemplate`, `renderRepeat`, `expand`, `renderLeaf`
+- `internal/engine/render/record.go`: `Record`
+- `internal/engine/render/env.go`: `renderEnv` (small)
+- `internal/engine/record.go`: `Record.Draw` (small)
+- `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
+- `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
+- `perf_test.go`: `TestNoRecordAllocRegression`
+
+### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
+
+Found by three real-world studies (Supabase, Chatwoot, Lemmy). `{/run.<parent> as p}` picks a parent row evenly, so:
+
+- Chatwoot needed exactly 5 inboxes per account and got them only by id arithmetic, `{calc(s / 5 + 0.4, 0)}`. With 12,000 contact_inboxes over 10,000 contacts, 3,004 contacts got none.
+- Lemmy's speed test needs skew: a real instance has many silent posts and a few with thousands of comments. Even picks gave every post about the same count. The workaround was copies of the post template per tier, with id ranges that every other template must match.
+- Supabase needed exactly one `auth.identities` row per user. It used `INSERT … SELECT` after the load, which suits a row derived whole from its parent.
+
+Keep it out of the template language, as the maintainer decided for sums and counts across rows (2026-12-03). The studies suggested two forms, both outside the grammar: a count per parent on `--emit`, such as `--emit inboxes=5/accounts`, and a parent column named as the weight its children pick by, as a table's `weight` option does, such as `"run-weight": "activity"`. A bench of users picks the spelling. Seeded output must stay the same for a given seed (goal 9). The README's "Linked templates" says how children spread today, and shows `INSERT … SELECT` for a row per parent.
+
+What the item touches is not predictable until the bench picks the spelling: the list covers both forms the studies suggested, a count per parent on `--emit` and a parent column as the weight, and names `cli/emit.go` and `internal/runplan/runplan.go` whole.
+
+Touches:
+
+- `cli/emit.go`
+- `cli/cli.go`: `usage` (small)
+- `cli/emit_test.go`
+- `run.go`: `Emit`, `FakeRun`, `runOf.generator` (small), `keepInto`
+- `run_test.go`
+- `internal/runplan/runplan.go`
+- `internal/runplan/runplan_test.go`
+- `README.md`: `## CLI` (small), `### Linked templates`, `### Linked templates in Go` (small)
+
+### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
+
+Chatwoot's contacts come from many countries, and Twenty's people follow their company's country. Both studies wrote one template per locale: 16 locale templates instead of 4 for Chatwoot, and 21 `--emit` flags and a `sed` script for Twenty. `{seq()}` counts per template, so each copy took its own id offset, and each copy multiplies the load cost item 818 removes.
+
+Two forms the studies tried fail:
+
+- A name bound to a choice of references, `{w as L}` with `"w": ["{/who.de}", "{/who.us}"]`, then `{L.country}`: `no variant of this 2-way choice carries "country"`. That error is wrong, since both categories carry `country`: reword it whatever this item decides.
+- Choice items that bind the person themselves are refused, with a good error that names the fix.
+
+The studies proposed, without new grammar: let such a name read each referenced category's fields as one pick (Chatwoot), or let `/run` take a path relative to the reader's folder, so one child file serves every locale folder (Twenty). The decision against `if` stands, and the template language stays small (maintainer, 2026-12-03). Item 404 is near: it binds through an enclosing name in a choice item. A bench of users picks the spelling.
+
+What the item touches is not predictable until the bench picks the spelling: beyond the reworded error in `unreachableInChoice`, the list covers both forms the studies proposed, a name that reads through a choice of references and a `/run` path relative to the reader's folder, and names `internal/engine/load/path.go` whole.
+
+Touches:
+
+- `internal/engine/load/path.go`
+- `internal/engine/load/reference.go`: `RefSegments`
+- `internal/runplan/runplan.go`: `Plan.referenced`, `Plan.readRows`, `Plan.Files`
+- `internal/runplan/runplan_test.go`
+- `run.go`: `FakeRun` (small)
+- `run_test.go`
+- `name_test.go`
+- `reference_test.go`
+- `cli/emit_test.go`
+- `README.md`: `### Names` (small), `### Linked templates`
+
+### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
+
+- A spike on 16 CPUs with the README's record ran at 68 to 82 thousand rows a second on 1 worker, 137 thousand on 2, 296 to 303 thousand on 4, 572 to 648 thousand on 8 and 677 to 853 thousand on 16. With items 466 to 468 that may reach about 0.9 million rows a second on 8 workers, an estimate never measured with all of them together.
+- It changes seeded output once, which the README's Versioning section allows in any release, a patch too. `{seq()}` and `--emit` keep one serial path, which seeds each row from the run's seed and its row number as the parallel path does, so adding `{seq()}` changes no other column's values.
+- It needs a public bulk API in the library, lazy loading that is safe across goroutines, and a test that the bytes are equal at 1, 2 and 8 workers.
+- It ships alone: its R is above 5.
+
+Two parts are not predictable. The bulk API's place in the library is open, so the list names `record.go` and `internal/engine/lazy.go` whole. Which pinned outputs a new seed per row changes is open too, so it names whole the three READMEs and the tests that pin seeded rows.
+
+Touches:
+
+- `fejkdata.go`: `Generator`
+- `record.go`
+- `inline.go`: `Template`, `Template.Fake`
+- `recordwriter.go`: `RecordWriter`
+- `run.go`: `runOf.generator`, `keepInto`
+- `run_test.go`
+- `cli/cli.go`: `invocation.write`
+- `cli/records.go`: `recordSource`, `invocation.recordStream`, `invocation.writeRecords`, `writeRecords`
+- `cli/cli_test.go`
+- `cli/records_test.go`
+- `cli/emit_test.go`
+- `internal/drawstate/drawstate.go`: `State`, `New`
+- `internal/drawstate/drawstate_test.go`
+- `internal/engine/lazy.go`
+- `internal/engine/entry.go`: `loadOn` (small), `loadCallerPath` (small)
+- `internal/rows/rows.go`: `Table` (small), `Table.builtLookup`
+- `format_stability_test.go`
+- `record_test.go`
+- `readme_go_test.go`: `readmeGoBlocks` (small)
+- `README.md`
+- `python-package/README.md`
+- `npm-package/README.md`
+
+### 827. Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.
+
+Lemmy's study ran 2 min 13 s at 97% CPU on a 16-CPU machine, 40,000 rows a second; `--repeat` and `--emit` ran alike. Supabase's saw one CPU of sixteen busy. Item 469 makes `--repeat` parallel but keeps `{seq()}` and `--emit` serial, and every table with an id takes it from `{seq()}`, so 469 alone speeds none of them. Since 469 seeds each row from its row number, `{seq()}` is the row number plus one, known before the row renders. Templates that read nothing from each other may render side by side, each into its own file. The bytes must not depend on the number of CPUs (goal 9).
+
+Touches:
+
+- `run.go`: `FakeRun`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`, `keepInto`
+- `run_test.go`
+- `cli/emit.go`: `invocation.emit`, `invocation.writeTemplate`
+- `cli/emit_test.go`
+- `cli/records.go`: `writeRecords`
+- `internal/drawstate/drawstate.go`: `State`, `New` (small), `State.Seq`
+- `internal/drawstate/drawstate_test.go`
+- `internal/builtinfunc/builtins.go`: `seq` (small)
+- `builtins_test.go`
+- `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
 
 ### 806. Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.
 
@@ -3017,10 +3518,6 @@ A calc operand parses as a bare identifier, so `{calc(c.lat * 60)}` fails with `
 
 A file a Windows editor saves with a BOM prints an invisible U+FEFF first, and a JSON template with one is read as a format string. PowerShell 5.1 encodes what it pipes to a program by `$OutputEncoding`, ASCII by default. Measured on a GitHub `windows-latest` runner (PowerShell 5.1.26100) while writing the README's PowerShell section: `$OutputEncoding` read US-ASCII, yet a pipe to a program still began with the bytes `EF BB BF`, so a JSON template exited 2 (`'{' inside a token in "\ufeff{…`) and a lone reference under `--format` exited 2 (`an inline record has no fields`). PowerShell 7.6.7 sent no BOM.
 
-### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
-
-The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
-
 ### 194. Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.
 
 Goal 5.3 has an author prove their module, and goal 8.1 has fejkdata's data load as anyone's; today only fejkdata's own test, `TestShippedManifestsAreCurrent` over `indexEntry`, writes and checks an index. A category file the index leaves out never loads, silently.
@@ -3382,6 +3879,14 @@ A parent with its children, a locality and its streets or an epic and its storie
 
 `misc.uuid` gains `variant`, for one.
 
+### 816. Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.
+
+Only Sweden has them today. Shops, invoicing and ERP apps need them for every country they sell to: of the 39 projects checked on 2026-12-03, Odoo, Dolibarr, Invoice Ninja, Akaunting, ERPNext, pretix, Bagisto and Saleor store a VAT id or a company number. Their seeds use a fixed one (Odoo's demo XML), Faker's Italian VAT for every country (Bagisto), or random digits (Akaunting, Invoice Ninja).
+
+Examples of what to ship: Denmark's CVR, Finland's Y-tunnus, France's SIREN and SIRET (Luhn) with the TVA key, Norway's organisasjonsnummer with `MVA`, Germany's USt-IdNr, Austria's UID, Belgium's enterprise number (mod 97), Estonia's registrikood, Croatia's OIB with `HR`, Czechia's IČO, and the US EIN. Where a register publishes numbers kept for tests, draw those. Else a drawn number may be a real company's, which is a public record, and the locale's page says so. Each VAT id must pass the check that the EU's VIES applies to its country's format.
+
+This is a milestone: split it into one item per country, beside each locale's company item, before starting it.
+
 ### 14. Spell `misc.creditcard`'s digit runs `{digits(n)}`.
 
 A `"repeat": 14` over `{digits(1)}` draws every 14-digit run with the odds `{digits(14)}` does. Both load; make the shipped data write the shorter one. Re-pin seeded output in its own commit.
@@ -3544,19 +4049,6 @@ The options, for the maintainer to choose:
 - `go test ./data/...` takes 57 to 61 s and 1.0 GB without `-race` today, and would take about 10 minutes at 10 times the data, an estimate.
 - Item 465's index moves the whole-table proofs to generate and test time (goal 5.3), so each module's own package must run them as a test.
 
-### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
-
-- `strings.Builder` growth makes 31% of a row's allocations, and `CSVLine` takes 5.5% of its time. Rendering a record into a reused buffer may save a further 15 to 25%, an estimate no spike measured.
-- The bytes stay the same.
-- Not blocked by 466: this changes the builders in `internal/engine/render/render.go` and the root's `record.go`, and 466 the memo in `internal/engine/render/pick.go` and `internal/rows`. Should the two meet in one function, land 466 first.
-
-### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
-
-- A spike on 16 CPUs with the README's record ran at 68 to 82 thousand rows a second on 1 worker, 137 thousand on 2, 296 to 303 thousand on 4, 572 to 648 thousand on 8 and 677 to 853 thousand on 16. With items 466 to 468 that may reach about 0.9 million rows a second on 8 workers, an estimate never measured with all of them together.
-- It changes seeded output once, which the README's Versioning section allows in any release, a patch too. `{seq()}` and `--emit` keep one serial path, which seeds each row from the run's seed and its row number as the parallel path does, so adding `{seq()}` changes no other column's values.
-- It needs a public bulk API in the library, lazy loading that is safe across goroutines, and a test that the bytes are equal at 1, 2 and 8 workers.
-- It ships alone: its R is above 5.
-
 ### 473. Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.
 
 - Measured on 16 CPUs with Go 1.27.4, for a comparable ten-column US CSV row: gofakeit v7.18.4 ran at 426 to 465 thousand rows a second (6 allocations a row), fejkdata at 79 to 85 thousand, faker-js 10.6.0 at 75 to 81 thousand, Mimesis 22.2.0 at 72 to 75 thousand and Faker 40.54.0 at 3.1 thousand. gofakeit's own `BENCHMARKS.md` gives 1,084 ns for an address and 3,466 ns for a person, on an Apple M1 Max.
@@ -3690,10 +4182,6 @@ Items to file once the goal is in:
 ### 250. Add `en_US.holiday`, the federal holidays.
 
 [Source research](docs/research/research-sources-world.md). The federal holidays are listed in 5 U.S.C. 6103, which no research file covers yet.
-
-### 244. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
-
-NAICS 2022 is public domain; SEC's `company_tickers.json` is free to reuse. [Source research](docs/research/research-sources-world.md).
 
 ### 198. Fetch the TIGER files of every county a drawn US place spans, so a place's streets and postal codes cover all of it.
 
