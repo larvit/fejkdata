@@ -3,7 +3,7 @@
 - Go runs only through `docker compose run --rm <service>`; the merge gate is what the README's Development section lists. The Go services are `test` (`go test -race ./...`), `bench`, `build`, `cyclo`, `dev`, `fmt`, `generate`, `mutate`, `repin`, `tidy`, `vet` and `vulncheck`. Arguments after a service replace its command, so one package's tests run as `docker compose run --rm test go test -race ./data`. Read the README's Development section before running `fmt`, `generate`, `tidy` or `mutate`.
 - One `data-import` test file runs as `docker compose run --rm --user "$(id -u):$(id -g)" data-import -m unittest discover -s data-import -p 'geo_test.py'`. The release-tooling tests need `git`, the Python package's tests need a built binary, and the npm package's tests need that binary and a built WebAssembly, so no compose service but `npm-mutate`, which mutates the npm package's code, runs them: `docker build .` does, and `docker build --target npm-package .` runs the npm package's alone, in Node.
 - Tests first, in their own commit; the implementation follows in the next. A re-pin of seeded output or of `testdata/shipped_shape.txt` is its own commit.
-- A change to the shipped data under `data/`, its tests aside, to the shape pin, or to the pin of the listing's keys and kind words (`testdata/listing_shape.txt`), adds its `CHANGELOG.md` entry under `Unreleased` in the same PR, and so does a change to a flag, an exit code, an exported name, a fence, a builtin or the lowest Go; what is major is the README's Versioning table.
+- A change to the shipped data under `data/`, its tests aside, to the shape pin, or to the pin of the listing's keys and kind words (`testdata/listing_shape.txt`), adds its `CHANGELOG.md` entry under `Unreleased` in the same PR, and so does a change to a flag, an exit code, an exported name, a fence, a builtin or the lowest Go; what is major is the README's Versioning table. A fence's entry names the rejected spelling and its replacement, and so does its load error; a fence that needs a rewrite wider than one site ships a converter with its release.
 - `CHANGELOG.md`'s `Unreleased` holds `###` subsections, so a chunk writes its bullet in the branch, under the right one, before its first review round, and finishes its item with `--no-changelog`.
 - One-line commit messages: no ticket prefix, no repo name, no authorship trailers.
 - Use `gh` for pull requests. Merges are fast-forward only: rebase the branch onto main, push it with `git push --force-with-lease origin <branch>`, then `gh pr merge --rebase`.
@@ -44,6 +44,8 @@
 - A geo module weighs each locality by a language model's guess of its population where no open source publishes one under a licence the project takes, not even a larger area's to share out among its localities. `docs/locales/geo.md` and `DATA-LICENSES.md` call the guess an estimate. Goal 3.2.
 - A geo module that takes its localities from an address register leaves out a locality with no street. Goal 3.2.
 - A template fails to load where a typed column's calc, `adddays` or an id call reads an operand that the load can't prove always prints what the call needs, even where every render would in fact print it. Goal 5.1, which outranks goal 4.7 here. The load doesn't see the date `--today` or `WithToday` gives, so a day that `born` or `date` draws counted from that date loads unproven, and the call prints no number for such a day outside the years it needs. The year that `cpr` and `hetu` count back to loads unproven too. The load also proves the digits that the template of a `cpr`, `fnr` or `hetu` call writes before it. It also proves that the text before a `nir()` call in its template ends in the thirteen characters the call completes.
+- A spelling follows the convention its writer already knows, such as a shell's, a filesystem's, an array index's or a domain's own writing, over one invented here. Goals 3, 4 and 6.1.
+- A load does only what proves the data; what serves only a draw is built on the first draw that reaches it. Goals 5.4 and 12.1.
 
 # Decisions
 
@@ -53,20 +55,16 @@ In [docs/decisions.md](docs/decisions.md):
 - The Gitea copy stays, as a pull mirror of GitHub
 - Options and fields share one namespace
 - `{a|b}` stays beside nested choices
-- Flags follow getopt_long
 - A struct tag is a template by its shape
 - The CLI renders exactly the template on its stdin, and adds nothing
 - The CLI reads only the library's public API
 - A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 129
 - Whitespace around a JSON object, array, string or null is dropped, and a bare number or boolean is a format string
 - `FakeTemplate` and `NewTemplate` both stay
-- The shipped data is embedded, not discovered
 - The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 - A shipped package's folder spells its namespace, its Go name is that namespace in lower case without separators, and its manifest mounts it with `namespace`
 - A source whose manifest carries an index loads each category on first reach; any other loads in `New`, with what it reads
 - Every `{…}` draws afresh, and only a name keeps a pick
-- Reference sigils follow the filesystem
-- A change to what exists is a major; a minor only adds
 - An error is a contract by what it names, not its bytes
 - A load reports every mistake at once
 - Formats are checked after all data is loaded, so their errors name the category
@@ -90,7 +88,6 @@ In [docs/decisions.md](docs/decisions.md):
 - One name, one meaning
 - The performance gate asserts allocations, not wall-clock time
 - Rows live in a TSV, the shape in JSON
-- A selector is bracketed, and a dot inside it is literal
 - `parent` names the link column and the table alike
 - After a row, a path names a column or a linked table
 - A selected row is fixed, not drawn
@@ -98,7 +95,6 @@ In [docs/decisions.md](docs/decisions.md):
 - A table selects by one key column, a code, never a free-form name
 - A parent row with no child row is a load error
 - A table is a record of string columns
-- The key map is built at load, the rest on first draw
 - Two categories may name one TSV
 - A cell may read a reference, and each row its own
 - A path is walked once without drawing before it is walked for real
@@ -108,9 +104,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A layout is always quoted
 - A title is a table under `sex`
 - A table owns the spelling of a selector on it
-- A builtin reads the date the caller gives, never the clock, so `born` bounds a date by an age
 - `New` requires `WithToday`, and `--today` defaults to the system's date
-- A register's canonical spelling loses to the one its domain writes
 - A table whose register publishes no frequency draws evenly
 - A path holds the `invalid` kind only where `invalid` is a whole word of its name, and `misc.edge-name` holds the odd names, `misc.edge-name-invalid` the ones a validator should refuse
 - `List` advertises direct descents only

@@ -138,7 +138,9 @@ func datePrep(a []string, _ parsed) Call {
 }
 
 // bornPrep draws a second in the calendar years in which someone turns min to max, counted from the
-// year of today, and no later than today.
+// year of today, and no later than today. It counts by the year, whether or not the birthday has
+// passed, since folkbokföringslagen 18 § changes a personnummer's separator the year a person turns
+// 100. Valid while no builtin needs a part of the date finer than the year to count an age.
 func bornPrep(a []string, p parsed) Call {
 	lo, hi, layout := p.ints[0], p.ints[1], layoutOf(a[2])
 	return func(s *drawstate.State, _ string, _ []string) string {
