@@ -49,7 +49,7 @@
 | 673 | 0.10.0 |  |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 679 | 0.10.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 522 | 0.10.0 |  | decision | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
+| 522 | 0.10.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 805 | 0.10.0 |  |  | **Correct the README comparison table's count of countries with national ids and with a test series.** | 1 | 1 | 1 | 1 | 1 | 3 by 2 | 1.3 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -152,7 +152,7 @@
 | 229 | 0.11.0 |  |  | **Name the line and column where JSON parsing stopped, when a template that opens like a JSON object then fails as a format string.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
 | 602 | 0.11.0 |  |  | **Render a second template from the npm package in under 10 ms, today about 100 ms, by keeping the loaded data between renders.** | 2 | 1 | 2 | 3 | 3 | 1.2 by 3, 12 by 2 | 2.0 |
 | 38 | 0.11.0 |  | defect | **Compare `calcParser.binary`'s operator as a rune.** | 1 | 1 | 2 | 2 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 44 | 0.11.0 |  | decision | **Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 44 | 0.11.0 |  |  | **Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
 | 45 | 0.11.0 |  |  | **Name the node a selector follows in `childNamed`'s refusal.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
 | 49 | 0.11.0 |  |  | **Report a CRLF rows file holding only its header as having no rows.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
 | 110 | 0.11.0 |  |  | **Refuse an empty segment in a path `Fake` and `FakeRecord` take, as a reference does: `sv_SE.person.` reports `path has an empty segment`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
@@ -853,9 +853,9 @@ Touches:
 
 ### 522. Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.
 
-Ends the decision "`et_EE`'s names are a language model's recall".
+Ends the recall of `et_EE`'s names, which the docstring of `data-import/names-ee.py` says stands until this item ships.
 
-Change `data-import/names-ee.py` to read the office's published counts by sex and year, as `names-de.py` reads Munich's, and keep the feminine form of a Russian surname under `f`. Name the licence, its share-alike terms and the attribution in `DATA-LICENSES.md`, and say in the README's License section what share-alike data asks of a user: the table needs its attribution, and a changed copy stays CC BY-SA 4.0. Remove `et_EE.first-name` and `et_EE.last-name` from the name-table principle's list in `AGENTS.md`.
+Change `data-import/names-ee.py` to read the office's published counts by sex and year, as `names-de.py` reads Munich's, and keep the feminine form of a Russian surname under `f`. Name the licence, its share-alike terms and the attribution in `DATA-LICENSES.md`, and say in the README's License section what share-alike data asks of a user: the table needs its attribution, and a changed copy stays CC BY-SA 4.0.
 
 Touches:
 
@@ -865,8 +865,6 @@ Touches:
 - `data/estonian_test.go`: `TestEstonianNamesWeighByRankAndTheRarerOnesShareTheLast`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `README.md`: `## License`
-- `AGENTS.md`: `## Project principles` (small), `# Decisions` (small)
-- `docs/decisions.md`
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 
@@ -1388,12 +1386,12 @@ Touches:
 
 `geo.SE.address` draws a street and a postal code each on its own inside one postort, so it can print a code its street never runs under. The maintainer ruled out Lantmäteriet's address data on 2026-12-03. The project takes ODbL, and OpenStreetMap tags an address with `addr:street` and `addr:postcode`.
 
-Count, per postort, the Swedish objects that carry both tags, against the streets `data/geo/SE/street.tsv` ships. Record the coverage in `docs/research/research-geo-se.md`. Where the tags cover the country well enough to pair every shipped street, file the item that pairs `geo.SE` as item 63 paired Norway. Otherwise say so in the decision on paired streets, and name the coverage found.
+Count, per postort, the Swedish objects that carry both tags, against the streets `data/geo/SE/street.tsv` ships. Record the coverage in `docs/research/research-geo-se.md`. Where the tags cover the country well enough to pair every shipped street, file the item that pairs `geo.SE` as item 63 paired Norway. Otherwise say so in the package doc of `data/geo/SE/fs.go`, which says why `geo.SE` stays unpaired, and name the coverage found.
 
 Touches:
 
 - `docs/research/research-geo-se.md`
-- `docs/decisions.md`: `## Where a source files a street's addresses under postal codes, the street is one row per code, and an address prints the code of the street row it drew` (small)
+- `data/geo/SE/fs.go`: `package doc` (small)
 
 ### 683. Add `mt_MT`'s national personal id, the identity card number.
 
@@ -2277,7 +2275,7 @@ Touches:
 
 ### 44. Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.
 
-The decision "`misc.tld` keys carry the leading dot, where other tables key on a bare code" leaves `misc.tld[se]` missing today.
+`misc.tld` keys carry the leading dot, as the docstring of `data-import/tld.py` says, which leaves `misc.tld[se]` missing today.
 
 ### 45. Name the node a selector follows in `childNamed`'s refusal.
 
@@ -3733,7 +3731,7 @@ Find the numbering plan and its licence first.
 
 ### 248. Add `en_US.car`, a make and model from NHTSA vPIC.
 
-NHTSA vPIC is public domain. The decision "`misc` is what every locale shares" puts a national register's cars in its locale. [Source research](docs/research/part2-internet-vehicle-airline.md).
+NHTSA vPIC is public domain. The package doc of `data/misc/fs.go` puts a national register's cars in its locale. [Source research](docs/research/part2-internet-vehicle-airline.md).
 
 ### 246. Add `en_US.bankaccount`, an account number of at most 17 characters, the width of a Nacha ACH entry's account field.
 
