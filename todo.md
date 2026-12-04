@@ -1699,7 +1699,7 @@ Touches:
 
 ### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
-The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what that chunk dropped: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 285ed85:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in both workflows, and the README's Install line and secret bullet.
+The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what commit `717f9f2a` dropped, as `git show 717f9f2a` lists it: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 717f9f2a^:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in `packages.yml` and `test.yml`, and the README's Install line and secret bullet. The two `--skip` lists are the one `packages.yml` sets for a tag older than the latest release, and the snapshot build's in `release-tooling/package-repos.Dockerfile`; neither applies to the latest release, so it still publishes to the AUR.
 
 ### 568. Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.
 
