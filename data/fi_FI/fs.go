@@ -1,11 +1,12 @@
 // Package fifi is fejkdata's fi_FI locale module, whose categories are fi_FI.*; its address reads
 // geo.FI, which package geofi holds.
 //
-// fi_FI.company is written by hand; DATA-LICENSES.md holds the counts that weigh its legal forms.
+// fi_FI.company is written by hand: its names and name shapes are a language model's recall, and
+// DATA-LICENSES.md holds the counts that weigh its legal forms.
 // Statistics Finland's table doesn't split its 51,401 units of other forms, so none of them is
 // drawn. A sole trader's name (tmi) has no abbreviation. The names don't read a place; a place from
-// geo.FI and a trade word may become a name's shape, as da_DK.company has. An open bulk file of
-// Finnish company names replaces the recalled names and shapes.
+// geo.FI and a trade word may become a name's shape, as da_DK.company has. Valid while no open bulk
+// file of Finnish company names exists: one would replace the recalled names and shapes.
 //
 // henkilotunnus draws the individual numbers 900 to 999, 50 of each parity, so no drawn code is a
 // living person's: DVV's page "Personal identity code" says it issues 002 to 899, and the test
