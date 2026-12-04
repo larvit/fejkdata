@@ -796,6 +796,14 @@ release than one of an earlier region that no work has started on either. Within
 the plan's scores order the locales, whatever their region. Each locale carries goal 2.1's categories, and its `address`
 reads its country's `geo/` tree by reference.
 
+## A country with no open address register covering it whole takes OpenStreetMap's streets, and `geo.DE` ships a tenth of each place's, the ones OpenPLZ lists most often first
+
+2026-12-01, by the chunk that gave Germany real streets, a plan the maintainer approved. Goals 3 and 3.2: a real
+street comes before an invented one, and the decision "The project takes open licences, share-alike ones included"
+accepts the ODbL. It replaces the decision of 2026-11-14 under which such a country drew invented streets. `geo.DE` is
+the first such country, and the docstring of `data-import/geo-de.py` says how it reads OpenPLZ's extract of
+OpenStreetMap and which streets it ships. Valid while the project takes the ODbL.
+
 ## The apt, dnf and apk repositories are static files on GitHub Pages, holding the latest release only
 
 2026-10-13, decided by the maintainer. Serves goal 1.1; technical principle: prefer the

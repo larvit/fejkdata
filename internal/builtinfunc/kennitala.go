@@ -17,7 +17,8 @@ var kennitalaWeights = [8]int{3, 2, 7, 6, 5, 4, 3, 2}
 var kennitalaSyntheticDigits = [2]string{"14", "15"}
 
 // kennitalaPrep takes the date as an operand and prints the whole number, since the last digit
-// names the century. It prints no number for a day outside 1800 to 2099.
+// names the century. It prints no number for a day outside 1800 to 2099, which the load can't refuse
+// where the day counts from today, a date it doesn't see.
 func kennitalaPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		d, ok := IDDate(operands[0])
