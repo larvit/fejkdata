@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 808`
+`Next ID = 817`
 
 ## Renamed
 
@@ -17,8 +17,12 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
+| 808 | 0.10.0 |  |  | **Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2 by 5 | 4.0 |
+| 810 | 0.10.0 |  |  | **Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2.1 by 4 | 3.5 |
+| 812 | 0.10.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
 | 671 | 0.10.0 |  |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 811 | 0.10.0 | 810 |  | **Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
@@ -36,6 +40,7 @@
 | 678 | 0.10.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 790 | 0.10.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
+| 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 328 | 0.10.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 619 | 0.10.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 625 | 0.10.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
@@ -49,6 +54,7 @@
 | 673 | 0.10.0 |  |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 679 | 0.10.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 813 | 0.10.0 | 810 |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.10.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 805 | 0.10.0 |  |  | **Correct the README comparison table's count of countries with national ids and with a test series.** | 1 | 1 | 1 | 1 | 1 | 3 by 2 | 1.3 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -64,6 +70,7 @@
 | 674 | 0.10.0 |  |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 680 | 0.10.0 |  |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 792 | 0.10.0 |  |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 814 | 0.10.0 | 810 |  | **Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 325 | 0.10.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 621 | 0.10.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 627 | 0.10.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
@@ -77,6 +84,7 @@
 | 675 | 0.10.0 | 674 |  | **Give `geo/IT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 681 | 0.10.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 815 | 0.10.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 806 | 0.11.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 683 | 0.11.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -266,6 +274,7 @@
 | 55 | 0.11.0 |  |  | **Document `ErrNoColumns` and `MaxRepeat` in the README's Library section.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
 | 75 | 0.11.0 |  |  | **Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.** | 2 | 1 | 1 | 2 | 5 | 1 by 1, 4 by 3 | 0.6 |
 | 17 | 0.11.0 |  |  | **Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.** | 3 | 1 | 3 | 5 | 6 | 1 by 1, 4 by 3, 2 by 2 | 0.5 |
+| 816 | 0.11.0 |  |  | **Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.** | 3 | 2 | 2 | 5 | 7 | 1 by 3, 2.1 by 4, 3 by 3 | 0.5 |
 | 14 | 0.11.0 |  |  | **Spell `misc.creditcard`'s digit runs `{digits(n)}`.** | 1 | 1 | 1 | 1 | 2 | 4 by 1 | 0.5 |
 | 33 | 0.11.0 |  |  | **Group `data/misc` into folders where a group name makes a path easier to guess.** | 3 | 1 | 3 | 5 | 5 | 1 by 1, 4 by 2 | 0.5 |
 | 193 | 0.11.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 2 by 3 | 0.4 |
@@ -396,6 +405,73 @@
 
 Touches: none predicted; the change depends on what the cheapest cut of each file is.
 
+### 808. Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.
+
+A million draws of `{/en_US.email}` held only 600,591 distinct values (measured 2026-12-03), and nearly every users table has a unique email. The decision "No column is declared unique; `{seq()}` makes a column unique" stands: this item ships that construction, so no author has to build it. A value stays shaped like the locale's own, such as `anna.larsson.4127@example.se`, and the README's Records section shows it beside a unique index.
+
+Found while checking 39 open-source projects' seed data: every one with users has a unique email or username.
+
+Touches:
+
+- `data/da_DK/email.json`: `unique` (small)
+- `data/da_DK/username.json`: `unique` (small)
+- `data/de_DE/email.json`: `unique` (small)
+- `data/de_DE/username.json`: `unique` (small)
+- `data/en_US/email.json`: `unique` (small)
+- `data/en_US/username.json`: `unique` (small)
+- `data/et_EE/email.json`: `unique` (small)
+- `data/et_EE/username.json`: `unique` (small)
+- `data/fi_FI/email.json`: `unique` (small)
+- `data/fi_FI/username.json`: `unique` (small)
+- `data/fr_FR/email.json`: `unique` (small)
+- `data/fr_FR/username.json`: `unique` (small)
+- `data/lt_LT/email.json`: `unique` (small)
+- `data/lt_LT/username.json`: `unique` (small)
+- `data/lv_LV/email.json`: `unique` (small)
+- `data/lv_LV/username.json`: `unique` (small)
+- `data/nb_NO/email.json`: `unique` (small)
+- `data/nb_NO/username.json`: `unique` (small)
+- `data/nn_NO/email.json`: `unique` (small)
+- `data/nn_NO/username.json`: `unique` (small)
+- `data/sv_SE/email.json`: `unique` (small)
+- `data/sv_SE/username.json`: `unique` (small)
+- `README.md`: `### Records` (small)
+
+### 810. Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.
+
+The United Kingdom is outside the EU, but its shops and apps are the ones the checked projects' demos most often name after the US: Vendure seeds `en_GB` customers, and Medusa's demo store sells to `gb`. The ONS publishes baby names by sex for England and Wales under the Open Government Licence. No open bulk file of surname counts was found yet, so look first, and else follow the project principle for name tables without one.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/fs.go`
+- `data/en_GB/first-name.json`
+- `data/en_GB/last-name.json`
+- `data/en_GB/person.json`
+- `data/en_GB/sex.json`
+- `data/en_GB/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-gb.py`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 812. Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.
+
+Ofcom reserves ranges such as 07700 900000 to 900999 for mobiles and 020 7946 0000 to 0999 for London, so no real line rings. Read Ofcom's list of drama numbers for every range before writing the tables.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/phone.json`
+- `data/en_GB/phone-mobile.json`
+- `data/en_GB/phone-fixed.json`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
 ### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
 
 Format: 16 characters, the last a check letter over the first 15 (https://en.wikipedia.org/wiki/Italian_fiscal_code_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
@@ -421,6 +497,18 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/nationalidentificationnumber.go`
 - `docs/locales/fr_LU.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 811. Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.
+
+Format: two letters, six digits and a suffix letter A to D, with no check digit. HMRC's National Insurance Manual (NIM39110) lists the prefixes it doesn't allocate, such as `BG`, `GB`, `KN`, `NK`, `NT`, `TN` and `ZZ`. Draw those, as the project principle for ids with a series their issuer never issues says, and say on the locale's page which checkers refuse them. Read the manual itself before writing the list.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/national-insurance-number.json`
+- `docs/locales/en_GB.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
@@ -656,6 +744,23 @@ Touches:
 - `docs/locales/fr_FR.md`: `## NIR`
 - `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
 
+### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
+
+Today `{/run.conv as c}{adddays(c.created,3)}` fails to load: `c.created is not proven a date: it renders a table cell or a null`. A child reads its parent's columns as text from a TSV, so the load can't prove the layout the parent's template wrote. The parent's template is in the same run, though, and its column's format proves the layout or the number. Carry that proof to the `/run` table's column, so `adddays` and `calc` read it as they read a field of their own template. A null in the parent column still fails the proof, as the decision on linked templates says.
+
+This blocks child rows that follow their parent in time: a message after its conversation, an invoice due after its issue date, `last_seen` after `created`. About 15 of the 39 projects checked on 2026-12-03 need one.
+
+Revise the decision "One run writes several linked templates…" where it says a child reads each column as text.
+
+Touches:
+
+- `run.go`: `runOf.generator`, `keepInto`
+- `internal/runplan/runplan.go`
+- `internal/engine/load/adddays.go`
+- `internal/engine/fence/valueproof.go`
+- `README.md`: `### Linked templates`
+- `docs/decisions.md`: `One run writes several linked templates through a repeated --emit <template>=<count>, and a template reads another's rows with {/run.<template>}` (small)
+
 ### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
 Touches:
@@ -847,6 +952,23 @@ Touches:
 - `data/kl_GL/email.json`
 - `data-import/company-gl.py`
 - `docs/locales/kl_GL.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 813. Add `en_GB.company`, `en_GB.email` and `en_GB.date`.
+
+Companies House publishes its register of live companies as a free bulk file under the Open Government Licence; read its legal forms and name words from it.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/company.json`
+- `data/en_GB/company-word.json`
+- `data/en_GB/date.json`
+- `data/en_GB/email.json`
+- `data-import/company-gb.py`
+- `docs/locales/en_GB.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
@@ -1188,6 +1310,30 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
+### 814. Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.
+
+The ONS Postcode Directory and OS Code-Point Open are under the Open Government Licence; check which holds the place a postcode belongs to.
+
+Touches:
+
+- `data/geo/GB/.fejkdata.json`
+- `data/geo/GB/fs.go`
+- `data/geo/GB/address.json`
+- `data/geo/GB/locality.json`
+- `data/geo/GB/municipality.json`
+- `data/geo/GB/postal-code.json`
+- `data/geo/GB/region.json`
+- `data/en_GB/address.json`
+- `data/en_GB/.fejkdata.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/geo-gb.py`
+- `data-import/geo.py`
+- `docs/locales/geo.md`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
 ### 325. Give `geo/IS`'s places their streets.
 
 Staðfangaskrá, Iceland's address register, holds every street with its póstnúmer.
@@ -1341,6 +1487,18 @@ Touches:
 - `data/geo/GL/street.json`
 - `data/geo/GL/.fejkdata.json`
 - `data-import/geo-gl.py`
+- `docs/locales/geo.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 815. Give `geo/GB`'s places their streets.
+
+OS Open Names and OS Open USRN are under the Open Government Licence; check which gives a street its postcode.
+
+Touches:
+
+- `data/geo/GB/street.json`
+- `data/geo/GB/.fejkdata.json`
+- `data-import/geo-gb.py`
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 
@@ -3378,6 +3536,14 @@ A parent with its children, a locality and its streets or an epic and its storie
 ### 17. Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.
 
 `misc.uuid` gains `variant`, for one.
+
+### 816. Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.
+
+Only Sweden has them today. Shops, invoicing and ERP apps need them for every country they sell to: of the 39 projects checked on 2026-12-03, Odoo, Dolibarr, Invoice Ninja, Akaunting, ERPNext, pretix, Bagisto and Saleor store a VAT id or a company number. Their seeds use a fixed one (Odoo's demo XML), Faker's Italian VAT for every country (Bagisto), or random digits (Akaunting, Invoice Ninja).
+
+Examples of what to ship: Denmark's CVR, Finland's Y-tunnus, France's SIREN and SIRET (Luhn) with the TVA key, Norway's organisasjonsnummer with `MVA`, Germany's USt-IdNr, Austria's UID, Belgium's enterprise number (mod 97), Estonia's registrikood, Croatia's OIB with `HR`, Czechia's IČO, and the US EIN. Where a register publishes numbers kept for tests, draw those. Else a drawn number may be a real company's, which is a public record, and the locale's page says so. Each VAT id must pass the check that the EU's VIES applies to its country's format.
+
+This is a milestone: split it into one item per country, beside each locale's company item, before starting it.
 
 ### 14. Spell `misc.creditcard`'s digit runs `{digits(n)}`.
 
