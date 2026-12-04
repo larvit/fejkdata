@@ -141,7 +141,7 @@ func splitShort(letters string) ([]flagArg, error) {
 			continue
 		}
 		rest := letters[i+len(letter):]
-		// = belongs to the long form: reading "=./x" as -d's value would name a folder "=./x".
+		// Reading "=./x" as -d's value would name a folder "=./x".
 		if strings.HasPrefix(rest, "=") {
 			return nil, fmt.Errorf("-%s takes its value attached (-%s%s) or next (-%s %s); = belongs to --%s=%s",
 				letter, letter, rest[1:], letter, rest[1:], def.long, rest[1:])

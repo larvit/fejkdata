@@ -212,7 +212,8 @@ its references connected.
 
 2026-09-16, Lilleman auf Larv.
 
-A consumer building on it breaks; Go's convention of a minor is not followed. The major that raises it edits each place that
+A consumer building with the old lowest Go breaks, so this is a major,
+though Go's own convention is a minor. The major that raises it edits each place that
 spells it: `go.mod`'s `go` line, the Dockerfile's `LOWEST_GO_VERSION`, the
 `matchCurrentValue` of `renovate.json`'s rule that keeps Renovate off that ARG, and the
 README's `go get` and Development lines. The `lowest` stage fails while its Go's minor is
