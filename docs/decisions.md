@@ -796,7 +796,7 @@ release than one of an earlier region that no work has started on either. Within
 the plan's scores order the locales, whatever their region. Each locale carries goal 2.1's categories, and its `address`
 reads its country's `geo/` tree by reference.
 
-## A country with no open address register covering it whole takes OpenStreetMap's streets, and `geo.DE` ships a tenth of each place's, the ones OpenPLZ lists most often first
+## A country with no open address register covering it whole takes OpenStreetMap's streets
 
 2026-12-01, by the chunk that gave Germany real streets, a plan the maintainer approved. Goals 3 and 3.2: a real
 street comes before an invented one, and the decision "The project takes open licences, share-alike ones included"

@@ -20,9 +20,9 @@
   file leaves out: those of Mayotte, and those outside the régions, such as Saint-Pierre-et-Miquelon's.
 - STREET_SHARE is a tenth because all the street names are 2.18 million rows in 59 MB, and a tenth of each commune's, at
   least ten, is 403,000 rows in 13.4 MB, fewer than the 475,000 of geo.US's streets. A commune ships the names with most
-  addresses, so the streets a test author finds are the ones people live on. With them the CLI's first `fr_FR.address`
-  took 180 to 240 ms on 2026-11-30, over goal 12.2's 100 ms, until item 465 loads a table by block. Valid while the first reach of a
-  country stays unnoticed beside a test run.
+  addresses, so the streets a test author finds are the ones people live on. On 2026-11-30 the CLI's first
+  `fr_FR.address` took 180 to 240 ms with them, over goal 12.2's 100 ms. Item 465 ends that by loading a table by block.
+  Valid while the first reach of a country stays unnoticed beside a test run.
 """
 import collections
 import csv

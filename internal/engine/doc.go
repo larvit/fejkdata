@@ -10,7 +10,7 @@
 // built, read its names and compile a path as it does. fence/names holds the rules that refuse a
 // read of a name, since no other fence reads the walk they share. engine imports them all, and
 // the root imports engine and tree, never a stage. imports_test.go lists what each package may
-// import.
+// import. This cut is valid while the root holds no stage.
 //
 // A node is one struct, not a load-time type beside a render-time one. The tree is cyclic, since
 // a category may reference itself, so a node exists before its references resolve; and tree
@@ -26,7 +26,7 @@
 //
 // render reads tree through concrete pointer methods, never an interface, and passes renderEnv
 // by value. That keeps the allocation gate in perf_test.go holding: a change that raises an
-// allocation count is fixed, not re-pinned. This cut is valid while the root holds no stage.
+// allocation count is fixed, not re-pinned.
 //
 // The vocabulary below sits here, not in the root's package doc. It names the engine's units,
 // mostly unexported, and would fill two thirds of the page a developer choosing a library reads
