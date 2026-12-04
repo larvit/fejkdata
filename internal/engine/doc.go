@@ -2,7 +2,7 @@
 // pipeline, the stages of internal/engine/load and internal/engine/fence in order, draws
 // through internal/engine/render, and loads an indexed category on the first call reaching it.
 //
-// Packages
+// # Packages
 //
 // The engine is cut into packages by the stage that writes or reads a node, and imports run one
 // way. tree holds the node types and imports only leaf libraries. load and render each import
