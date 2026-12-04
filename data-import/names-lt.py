@@ -13,6 +13,15 @@
   the count of the last rank. These counts are estimates, not published figures.
 - A last name has a row under `m`. Under `f` it has a row for each feminine form of it, the unmarried and the married,
   and the forms share its count.
+- The Centre also publishes the top 20 names of each quarter's newborns. Those count births and not the living, so they
+  are left out. A recalled first name never outranks a published one: the first of them weighs a little less than the
+  fiftieth published name.
+- A feminine form follows from the masculine name's last letters (`-ius`, `-us`, `-ys`, `-is`, `-as`, `-a`), so a name
+  that Lithuanian spells as an exception takes the form the rule gives. A Russian or Polish name ending in `ov` or `ski`
+  takes `a`, as `Ivanova` and `Kowalska`, and any other name is the same under both sexes. The two feminine forms share
+  the masculine name's count, so a woman's last names weigh as a man's.
+- Valid while no open register of Lithuanian last names, or of first names below the top 50, exists; one replaces the
+  recall.
 """
 import argparse
 import json

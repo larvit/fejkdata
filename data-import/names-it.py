@@ -8,6 +8,11 @@
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
 - A last name is the same under both sexes, so its table has no sex column.
+- No open file of Italian name counts was found. The Italian National Institute of Statistics (ISTAT) offers a counter
+  that answers for one first name at a time, with no file to download and no surnames. Scraping it was rejected: a name
+  table rebuilds from a published file or a recall. Valid until a file of Italian name counts exists under a licence the
+  project takes.
+- A last name with an apostrophe, such as `D'Angelo`, is kept.
 """
 import argparse
 from pathlib import Path

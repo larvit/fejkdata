@@ -8,6 +8,9 @@
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
 - A last name is the same under both sexes, so its table has no sex column.
+- No open bulk file of Maltese name counts was found under a licence the project takes. Identità, the registry, named
+  the three commonest girls' and boys' names among the births of 2024 in a statement, with no counts and no last names,
+  so no count is kept. Valid until such a file exists.
 """
 import argparse
 from pathlib import Path

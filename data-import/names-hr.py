@@ -7,6 +7,10 @@
   commoner name has the count 100000 over the square root of its rank, and the rarer ones share the count of the last
   rank. These counts are estimates.
 - A last name is the same under both sexes, so its table has no sex column.
+- No open bulk file of Croatian name counts exists under a licence the project takes, so no count is kept. The Croatian
+  Bureau of Statistics publishes the 2021 Census counts only through a lookup that answers for one name at a time, shows
+  no count under 10 and states no licence. Its 2011 files on data.gov.hr, the commonest surnames by municipality and
+  first names by county, state "Licence not specified". Valid until such a file exists.
 """
 import argparse
 from pathlib import Path

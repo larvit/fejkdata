@@ -7,6 +7,14 @@ forms. A row is a headword in lower-case letters alone, whose head template call
 a form or a participle, so a verb is an infinitive and never a conjugated form, and which has a sense that is not a form or
 variant of another entry.
 A noun carries its first plural, or its own spelling where Wiktionary marks it invariable; a noun with neither is dropped.
+
+- kaikki.org gives a conjugated form the generic head template alone, which is how the French head template keeps a
+  verb an infinitive.
+- A noun carries `plural`, as `de_DE`'s does: a French article needs the noun's gender and its elision, and `des` before a
+  plural needs neither. `fr_FR.sentence` builds on plural nouns, infinitives and adverbs, which take no agreement.
+- Wikidata's French lexemes (CC0) hold 12,800 nouns, and Lexique 3.83 (CC BY-SA 4.0) lists a plural for 16,000 of its
+  28,000, only where its corpus held one. Neither reaches the tens of thousands of nouns the other locales hold. Valid
+  while neither reaches 20,000 nouns with a plural.
 """
 from collections.abc import Mapping
 from functools import partial

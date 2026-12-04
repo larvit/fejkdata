@@ -1,4 +1,19 @@
-"""Wikidata's family names (CC0): the written forms of a name that a register spells in letters alone, and how many people of a country bear each."""
+"""Wikidata's family names (CC0): the written forms of a name that a register spells in letters alone, and how many people of a country bear each.
+
+names-us.py and names-fr.py replace a register's spelling through this module: the Census writes surnames in letters alone
+and INSEE without accents, so `Obrien` and `Lefevre` would ship though most of their bearers write `O'Brien` and
+`Lefèvre`. An import gives each name's candidate spellings, and `bearers` counts the distinct people of the country's
+citizenship whose family-name item carries each as its label, in the language or `mul`, under any kind of family name.
+
+- A spelling replaces the name where at least `MIN_BEARERS` people have it and they are more than half of the people
+  counted under all the forms tried. Otherwise the name stays as its register writes it. A floor of 3 lets two or three
+  people decide a spelling, so it is 5, and both imports share it.
+- Wikidata counts people with an article or an item, not bearers. Only the order between the spellings of one name is
+  used, so a table's weights stay the register's counts.
+- A name with a period, such as `St. John`, ships, since the rule asks how bearers write the name. `tsv.NAME`, which
+  filters a register's own names before this choice, still refuses a period.
+- Valid while Wikidata's family-name items carry the spellings and the registers keep writing names without them.
+"""
 import hashlib
 import json
 import urllib.parse

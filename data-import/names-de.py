@@ -12,6 +12,15 @@
   `LAST_RECALLED` lists the commoner ones from the most to the least common, then a line `=`, then the rarer
   ones in no order. A commoner name has the count 700000 over the square root of its rank, and the rarer ones
   share the count of the last rank. These counts are estimates, not published figures.
+- Germany's statistics office publishes no name counts, and no city's file covers Germany. Munich's thirteen files share
+  one layout and one licence, so they alone are pooled; adding another city's files, such as Bonn's or Moers's, is a
+  later widening. The first names are those of children born since 2013 to people living in Munich, not of Germany's
+  whole population.
+- A last name's count falls with the rank, as surname counts do, but slowly enough that the 220th name still draws, at a
+  fifteenth of the first's weight. The surname lists on the web are Wikipedia's and a genealogy wiki's, and neither is a
+  register.
+- Valid while no open register of German names with counts for the whole population exists; one replaces Munich's files
+  or the recall.
 """
 import argparse
 import csv

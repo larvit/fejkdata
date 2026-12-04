@@ -7,6 +7,14 @@ features. A row is a noun, a verb, an adjective or an adverb whose lemma is lowe
 verb as its `-ma` infinitive. A noun carries its first nominative plural, and one without a plural in lower-case letters alone is
 dropped. No word is dropped for being rude. Wikidata gives no frequency, so each word is drawn evenly, and `word` weighs a
 part of speech by its row count.
+
+- `et_EE.sentence` builds on plural nouns, singular nouns and adjectives beside `on`, `-ma` infinitives after `hakkama`,
+  and adverbs. None of them takes a case ending the tables lack.
+- The other sources fall short. The English Wiktionary's Estonian entries, as kaikki.org extracts them (CC BY-SA 4.0),
+  hold 3,900 nouns with a plural, against Wikidata's 59,000. The EKI Combined Dictionary and Estonian WordNet can be had
+  only by asking their maintainers. Ekilex (CC BY 4.0) needs an account's API key. Eesthetic (CC BY 4.0) holds 5,000
+  nouns and 5,000 verbs, and neither adjectives nor adverbs.
+- Valid while no open source of Estonian words holds as many nouns with a plural as Wikidata's lexemes.
 """
 from functools import partial
 from pathlib import Path

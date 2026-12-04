@@ -1,4 +1,8 @@
-"""A Greek last name's feminine form."""
+"""A Greek last name's feminine form.
+
+names-cy.py and names-gr.py both write their feminine names through `feminine`, so one rule gives the forms of `el_CY` and
+`el_GR`. It stops the import at an ending in `ς` it has no rule for, so no wrong form ships unseen.
+"""
 import sys
 
 BOTH = "ους"

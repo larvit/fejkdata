@@ -18,6 +18,15 @@ var personasKodsUndatedFrom = time.Date(2017, 7, 1, 0, 0, 0, 0, time.UTC)
 
 const personasKodsUndated = "32"
 
+// personasKodsPrep takes the date as an operand and prints the whole code, since the century digit
+// and the undated form depend on it. The Act gives an undated code to everyone registered from 1
+// July 2017, an immigrant born earlier included; the builtin holds no registration date, so it
+// decides by the birth date alone. The Office states no check digit: python-stdnum says no
+// independent source confirms its own, and the State Revenue Service's formula as Wikipedia gives
+// it, which the tests' checker applies, yields the same digit. An undated code takes that digit
+// too, since the Act says only that its digits are random. No source states which serial numbers
+// the register gives, so the serial number is drawn evenly from 000 to 999. The code holds no sex
+// digit.
 func personasKodsPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		date := operands[0]

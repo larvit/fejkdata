@@ -18,6 +18,14 @@ func cprArg(a []string) error {
 	return nil
 }
 
+// cprPrep picks the seventh digit, an eighth and a ninth, and the check digit, and its operand
+// gives only the sex's parity: the parity falls on the check digit, and a template can't redraw a
+// check digit of 10. Whatever the first eight digits, at least four of the ten ninth digits pass.
+// The century can't be written in data, since the seventh digit depends on the full year and a
+// template prints only the year digits. So the year is the latest not after today that bears them,
+// and the seventh digit is drawn evenly among those the office's table gives that year, since the
+// office publishes no frequency. A year outside 1858 to 2057, which the table can't write, renders
+// nothing; the load can't refuse it, since the year depends on today, which the load doesn't see.
 func cprPrep([]string, parsed) Call {
 	return func(s *drawstate.State, emitted string, operands []string) string {
 		date, yy := lastSixDigits(emitted)

@@ -38,6 +38,11 @@ func hetuArgs(a []string) error {
 	return fmt.Errorf("hetu's range %s is not 'issued', the one range it takes beside its default of 900 to 999", a[1])
 }
 
+// hetuPrep draws the unissued individual numbers, or the issued ones for {hetu(x,'issued')}. The
+// issued range is an operand and not a second builtin, since the sign and the control character are
+// the same; a panel of readers picked 'issued' over a number range, a bare word and
+// {hetu-issued(x)}. A year outside 1800 to 2099 renders nothing; the load can't refuse it, since
+// the year depends on today, which the load doesn't see.
 func hetuPrep(a []string, _ parsed) Call {
 	individuals := hetuUnissued
 	if len(a) == 2 {

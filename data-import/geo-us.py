@@ -1,6 +1,25 @@
 """Rebuild data/geo/US/*.tsv from the Census Bureau's Gazetteer, population estimates, ZCTA relationships and TIGER/Line files (public domain), and Wikidata's state capitals (CC0).
 
     data-import/geo-us.py [--cache DIR] [--min-streets N] [--place-share F] [--street-share F] [--out DIR]
+
+- A postal code, a ZCTA, belongs to the place its largest in-place part lies in, and ships only when that place does.
+  Census-designated places are left out, since none ships, so Honolulu is the one state capital missing. Counting the
+  land outside every place too would drop a quarter of the places, whose codes straddle unincorporated land, for a
+  postal city the USPS mostly names the same way. A place whose every code lies mostly in a bigger neighbour is never
+  drawn.
+- Of the places that hold most of some ZCTA's land, every state capital and every place of 100,000 people or more
+  ships, with --place-share of the rest, drawn by Efraimidis and Spirakis's weighted sampling with the people as
+  weights. Places of 25,000 or more alone left out every town and village. The draw alone kept 310 of the 343 places of
+  100,000 or more and left out 13 capitals, so a test author pinning a city they know hit `no row of … has key or
+  name`. A capital is its state's `capital` (P36) in Wikidata, matched to a Census place by its GNIS id, or else by a
+  name no other place in its state carries.
+- A place ships --street-share of its streets, at least --min-streets: a quarter is 475,000 rows, and ten a place put
+  every customer of a big city on ten streets. The embed's size is weighed against the time a first `en_US.address`
+  takes, which is over goal 12.2's 100 ms until item 465 loads a table by block. Valid while the first reach of a
+  country stays unnoticed beside a test run.
+- A street is one row per postal code, weighing its TIGER edges, its road segments, that have an address range under
+  that ZCTA. A name spelled as a route, such as `I- 55 Bus` or `US Hwy 1`, is no street: those carry the most address
+  ranges in many places and would head every address.
 """
 import collections
 import concurrent.futures

@@ -6,6 +6,10 @@ A row is a noun, verb, adjective or adverb that SALDO spells in lower-case lette
 carries: a noun's definite singular, a verb's present and an adjective's definite plural. An entry lacking that form, such as
 a noun with no singular or a verb only in its s-form, is dropped, and so is one whose word or form is on LDNOOBW's Swedish
 list of rude words. SALDO gives no frequency, so each word is drawn evenly, and `word` weighs a part of speech by its row count.
+
+A part of speech sits under a short path, `noun`, `verb`, `adj` and `adv`, as `en_US.sentence.adj` already shortened it,
+and a word's form below that path, read from one bound pick as a company's `legal` is. SALDO marks no word as rude,
+which is why the import filters by LDNOOBW's list. Valid while no open Swedish source tags register.
 """
 import io
 from collections.abc import Iterator

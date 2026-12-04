@@ -1,4 +1,6 @@
 // Package mtmt is fejkdata's mt_MT locale module, whose categories are mt_MT.*.
+//
+// title holds `Dr`, the abbreviation Maltese writes before a doctor's name. It has no source.
 package mtmt
 
 import (

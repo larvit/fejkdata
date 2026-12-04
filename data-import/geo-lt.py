@@ -17,6 +17,28 @@ M3010202, and a region its municipalities'. A locality weighs its share, by its 
 residents. An address with no street is a number in its village, so a locality with no address on a
 street is dropped. The files hold no point, so a locality has none. address.json weighs each length of house number,
 with a letter or without, by the addresses that carry one.
+
+- The files are read from the Centre of Registers' own site: the national open data portal serves the same tables and
+  refuses requests under load.
+- A seniūnija is no part of an address and is left out. A genitive alone, `Vilniaus`, doesn't name a place, which is
+  why an apskritis and a savivaldybė carry their kind. Kaimai share names, so a locality is selected by its code.
+- Each of the premises counts because an address alone would weigh a block of flats as one house: Vilnius holds 7% of
+  the addresses, and 18% once the premises count. House numbers are counted per address, and a korpusas, no part of
+  the record's number, is dropped.
+- An address in a small kaimas is a number with no street, and `geo.LT.address` keeps the one layout of a street and a
+  number. 7,066 localities remain, holding 97% of the addresses, and every municipality keeps one.
+- The Universal Postal Union's guide to Lithuanian addresses, of June 2018, puts five digits left of the locality's
+  name, preceded by `LT-`. So the layout is `{street} {street-number}\\n{postal-code} {locality}`, and a postal code
+  keeps its prefix, `LT-04339`, as the register writes it. The guide writes a locality that is not its municipality's
+  seat on a line of its own, with the municipality after the postal code; the address prints the one layout and holds
+  the municipality in a column.
+- The register's boundary files hold points, as polygons. Reading them is left until a point is asked for.
+- Table M3010202 counts no locality, so every locality shares its municipality's residents by its addresses. The
+  agency's table M3010320 counts each locality, but nothing names a licence for it: the agency's page on its web
+  service gives no terms, its footer reserves all rights, and the open data portal's dataset leaves the table out. So
+  the import doesn't read it. Revisit once the agency publishes M3010320 under an open licence.
+
+Valid while the register's open data and table M3010202 are CC BY 4.0 and a locale's `address` prints one layout.
 """
 import collections
 import csv

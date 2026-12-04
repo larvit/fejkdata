@@ -3,6 +3,10 @@
     data-import/mimetype.py [--source URL_OR_FILE] [--cache DIR] [--out FILE]
 
 Only types mime-db records as IANA-registered, with a filename extension, ship.
+
+An extension may name two rows: `.xml`, `.rtf`, `.sub`, `.mpp` and `.ac` each do. Separating them would drop a
+registered type, or name one by an extension that is not its own: `.mpt` is Project's template, not its document.
+Selecting by such an extension is an error that lists both keys, so a caller selects by type.
 """
 import argparse
 import json

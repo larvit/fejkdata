@@ -2,6 +2,36 @@
 // pipeline, the stages of internal/engine/load and internal/engine/fence in order, draws
 // through internal/engine/render, and loads an indexed category on the first call reaching it.
 //
+// Packages
+//
+// The engine is cut into packages by the stage that writes or reads a node, and imports run one
+// way. tree holds the node types and imports only leaf libraries. load and render each import
+// tree, and neither imports the other. fence imports load, since its fences walk the graph load
+// built, read its names and compile a path as it does. fence/names holds the rules that refuse a
+// read of a name, since no other fence reads the walk they share. engine imports them all, and
+// the root imports engine and tree, never a stage. imports_test.go lists what each package may
+// import.
+//
+// A node is one struct, not a load-time type beside a render-time one. The tree is cyclic, since
+// a category may reference itself, so a node exists before its references resolve; and tree
+// alone writes a node's fields, which already gives what two types would. A read of a load's
+// finds before LoadFinds.Finish is therefore an invariant panic, not a compile error. A load
+// reads the categories finished before it and doesn't write them, so a lazy load that fails
+// leaves every finished table as it was.
+//
+// Names and paths get no package across the stages: each stage keeps its part of them. What
+// reads no engine type, such as a table's rows, is a leaf library under internal/. internal/
+// therefore holds more directories than the technical principles' seven per level, and a reader
+// finds a leaf library by its name.
+//
+// render reads tree through concrete pointer methods, never an interface, and passes renderEnv
+// by value. That keeps the allocation gate in perf_test.go holding: a change that raises an
+// allocation count is fixed, not re-pinned.
+//
+// The vocabulary below sits here, not in the root's package doc. It names the engine's units,
+// mostly unexported, and would fill two thirds of the page a developer choosing a library reads
+// first. Go doc comments have no code markup, so its names keep their backticks.
+//
 // Vocabulary
 //
 //   - draw — one item taken from a choice, or one row from a table: `render.drawItem`,

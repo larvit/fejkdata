@@ -1,4 +1,12 @@
 // Package geose is fejkdata's Swedish places module, whose categories are geo.SE.*.
+//
+// Its street rows carry no postal code, unlike every other country's: address draws a street and a
+// postal code apart inside one postort, so it can print a code the street never runs under. No
+// open source pairs a Swedish street with its postnummer across the country.
+// docs/research/research-geo-se.md lists files that do for single cities. Lantmäteriet's address
+// data covers the country under personal-data terms, and the maintainer ruled out applying for it,
+// expecting to be referred to third-party services whose licences the project can't take. Item 806
+// measures whether OpenStreetMap's addresses can pair the two.
 package geose
 
 import (

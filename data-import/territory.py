@@ -1,6 +1,17 @@
 """Rebuild data/misc/territory.tsv from datasets/country-codes (PDDL).
 
     data-import/territory.py [--source URL_OR_FILE] [--cache DIR] [--out FILE]
+
+- ISO 3166-1 codes territories, so the table is `misc.territory`, and there is no `misc.country` table. A second table of
+  the 195 sovereigns would hold a `DK` row beside the territory's `DK` row, both with Denmark's capital, currency, flag and
+  TLD: two owners for one fact. Splitting the columns is worse: with `capital` on the territory alone, a country row
+  could no longer name Copenhagen.
+- A territory names its sovereign in a column, from the register's `is_independent`. The column can't be a `parent`,
+  since a table is never its own parent, so a test proves that every value names a row. `EH`, the one territory the
+  register records no state for, stands alone: naming a sovereign for it would be a claim of fejkdata's own.
+- `currency` is a column, not a link to `misc.currency`. A `parent` demands a child for every parent row, and ISO 4217
+  registers codes no territory's row can name: the funds codes, and VED beside VES, of which Venezuela's row names one.
+- `tld` is a column too, and `misc.tld` a table of its own, as tld.py says.
 """
 import argparse
 import csv

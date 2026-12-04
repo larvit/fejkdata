@@ -7,6 +7,11 @@ name both sexes carry has two rows. --names takes SSA's names.zip or a merged na
 --surnames takes the Census names.zip or its Names_2010Census.csv.
 A first name borne by fewer than --first-min people goes, and a last name borne by fewer than --last-min.
 The Census writes a surname in letters alone, so a last name takes the form with an apostrophe, space, full stop or capital after a particle, `O'Brien` for `Obrien`, where at least 5 of the people of United States citizenship that Wikidata lists with a family name so labelled, and more than half of those counted for the name, have that form.
+
+- ssa.gov refuses a client outside the US, so --names defaults to a copy of SSA's file on GitHub. The copy ends at 2020,
+  which a count over the births since 1930 barely feels; give --names the official zip to count the later years.
+- SSA's placeholder rows, such as `Baby` and `Unknown`, are top-1000 entries that name nobody. `PLACEHOLDERS` drops them
+  by name, since a rank moves when the table is rebuilt.
 """
 import argparse
 import collections

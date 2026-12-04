@@ -5,7 +5,8 @@
 Nykysuomen sanalista (Kotus, CC BY 4.0) lists the headwords of Kielitoimiston sanakirja with their word classes and
 no inflected forms. A row is a noun, a verb, an adjective or an adverb that the list spells in lower-case letters alone,
 under each class the list gives it, unless the word is on LDNOOBW's Finnish list of rude words. The list gives no
-frequency, so each word is drawn evenly, and `word` weighs a part of speech by its row count.
+frequency, so each word is drawn evenly, and `word` weighs a part of speech by its row count. With no inflected forms
+to carry, `fi_FI.sentence` uses base forms alone.
 """
 from collections.abc import Iterator
 from pathlib import Path

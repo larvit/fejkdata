@@ -1,4 +1,9 @@
 // Package itit is fejkdata's it_IT locale module, whose categories are it_IT.*.
+//
+// title is a table under sex: Italian writes a doctor and a professor in the feminine, `Dott.ssa`
+// and `Prof.ssa`, and `Avv.`, `Arch.` and `Ing.` for both sexes. One `Dott.` for both was rejected,
+// since `Dott. Maria Rossi` reads wrong to an Italian reader. The words and weights are ours, and
+// person draws a title for about one person in 21.
 package itit
 
 import (

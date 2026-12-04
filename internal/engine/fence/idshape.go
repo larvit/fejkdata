@@ -17,6 +17,9 @@ var unproven = []string{builtinfunc.ShapeAny}
 
 // shapeProof finds every shape, as builtinfunc defines one, that text may take. What it cannot
 // follow is of the shape builtinfunc.ShapeAny, so the text never takes a shape it leaves out.
+// It follows a table column cell by cell, and doesn't follow a name from one read to the next,
+// which would repeat what a render does with a pick. So fr_FR.department holds a commune's whole
+// code in one column, commune-code, for fr_FR.nir to read.
 type shapeProof struct {
 	seen map[any]bool // the nodes and name bindings being followed, so a cycle ends
 	done map[tree.Node][]string

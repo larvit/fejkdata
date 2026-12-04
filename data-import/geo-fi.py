@@ -17,6 +17,16 @@ table 11ra gives both their populations. A kunta's Swedish name is its Finnish o
 Posti's files hold no street on Åland, so its maakunta ships no place. Posti writes a postitoimipaikka, in either
 language, in capitals, and `recased` writes it as a place name. address.json weighs each length of house number, with a
 delivery letter or without, by how many ends of BAF's ranges carry one.
+
+The streets are Posti's and not Digiroad's: Digiroad names them as road links without a postinumero, so each link would
+have to be placed in one. Both of Posti's files come under one set of terms, which let anyone download the files and
+pass them on, provided the recipient knows the terms and the download date, so DATA-LICENSES.md links the terms and
+names both days. A postinumero weighs its residents and a street its ranges, since neither source counts addresses.
+Valid while Posti's files are free to download and hold no street on Åland.
+
+A `swedish-name` holds the Finnish name where its source gives no Swedish one, since a TSV cell can't be empty and a
+Swedish address writes the Finnish name of a street that has none. Where Posti gives a street several Swedish names in
+its locality, the first in the alphabet wins a tie. Valid while a geo.FI table names one language per column.
 """
 import collections
 import io

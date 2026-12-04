@@ -14,6 +14,8 @@ Halle-Vilvoorde and Leuven in Flemish Brabant. The NIS codes of its municipaliti
   region. The script reads the Flemish Region column, which holds the names that 105 or more persons of the Region
   bear, with their counts.
 - A name that `tsv.NAME` refuses is dropped, such as `Op 't Eynde`, whose `'t` has one letter after its apostrophe.
+- `nl_BE` is Flemish Dutch, so the names of Brussels and of Wallonia are left out. Statbel counts both first and last
+  names, so no name is a language model's recall. Valid while Statbel keeps publishing both tables under CC BY 4.0.
 """
 import argparse
 import sys

@@ -8,6 +8,11 @@
   rank. These counts are estimates.
 - A last name has a row under each sex. One in `ов` or `ев` has the same name with an `а` added under `f`, and one in
   `ски` has its `и` replaced by `а`; the others are the same under both.
+- No open bulk file of Bulgarian name counts exists under a licence the project takes. The National Statistical
+  Institute publishes only the commonest names, in PDF reports, and its terms of use forbid derivative works; its top 10
+  is too few to make a table. The civil registration office (GRAO) and data.egov.bg hold no open dataset of name counts.
+  Valid until such a file exists.
+- A feminine form that adds `а` to every family name is wrong: `Орешарски` becomes `Орешарска`.
 """
 import argparse
 from pathlib import Path

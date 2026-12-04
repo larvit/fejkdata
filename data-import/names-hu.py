@@ -13,6 +13,10 @@
   of the last rank. A commoner last name has the count 100000 over the square root of its rank, and the rarer ones share
   the count of the last rank. These counts are estimates.
 - A last name is the same under both sexes, so its table has no sex column.
+- The infographic lists each year from 2015 to 2025, and the script keeps 2025. Its counts are the newborns' of one
+  year, not the living's. A name the PDF writes with a ligature, such as the `ﬁ` of `Szoﬁa`, is stored as its letters.
+- Valid while no open register of Hungarian last names, or of first names below the top 50, exists; one replaces the
+  recall.
 """
 import argparse
 import itertools
