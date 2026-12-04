@@ -17,7 +17,7 @@ var isikukoodWeights = [2][10]int{{1, 2, 3, 4, 5, 6, 7, 8, 9, 1}, {3, 4, 5, 6, 7
 // standards of the two codes, is public, so python-stdnum stands in for both. The first digit names
 // the century of the date after it, so the builtin takes the date as an operand and prints the
 // whole code, where hetu and cpr complete one after its date; it prints no code for a year outside
-// 1800 to 2099. No source states which serial numbers either register gives, so the serial number is drawn
+// 1800 to 2099, which the load can't refuse where the day counts from today, a date it doesn't see. No source states which serial numbers either register gives, so the serial number is drawn
 // evenly from 001 to 999. Two forms of an asmens kodas are not drawn, since no source says what a
 // valid one is: a 0 for an unknown birth month or day, and a code starting with 9, which the
 // Lithuanian Wikipedia says has no check digit and python-stdnum checks all the same.

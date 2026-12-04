@@ -870,7 +870,7 @@ Touches:
 
 ### 805. Correct the README comparison table's count of countries with national ids and with a test series.
 
-The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and the Applied-by list of the test-series principle in AGENTS.md names more than four. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
+The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and more than four draw an issuer's test series. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
 
 Touches:
 
@@ -1348,7 +1348,7 @@ Touches:
 
 The human chose this when asked whether a locale's `word` should be a project principle: "Why without rude words? Skip that rule, just random instead and then make it a principle."
 
-Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete `TestLocaleWordTablesDropTheRudeWordsListed` from `data/locale_word_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Revise the three decisions that cite this item, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
+Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete `TestLocaleWordTablesDropTheRudeWordsListed` from `data/locale_word_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Remove the sentences that name this item from the docstrings of `data-import/wordtables.py` and `data-import/word-us.py`, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
 
 Touches:
 
@@ -1380,7 +1380,6 @@ Touches:
 - `docs/locales/de_DE.md`: `## German words` (small)
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `AGENTS.md`: `## Project principles` (small)
-- `docs/decisions.md`
 
 ### 806. Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.
 
@@ -2214,7 +2213,7 @@ Found while shipping the project principle for ids with no test series (PR #469)
 
 The SSA publishes that it assigns no area 000, 666 or 900 to 999, no group 00 and no serial 0000 (the randomization pages that page links). That is a series the issuer never issues, which the principle "A national id draws a series its issuer keeps for tests or never issues, where one is published" asks for, under goal 3.3. Many validators refuse such numbers, so the README says which one does; the draw may then fail a real check, a trade goal 3 weighs, so the first step is to check each of the SSA's published rules against the common checkers.
 
-Recommendation: ship the never-issued series as the default path, and keep today's issued draw as a second path (as `fi_FI.henkilotunnus-issued` does for the Finnish id), so a user chooses. Area 900 to 999 overlaps `en_US.itin`, whose groups differ, so the two stay apart by group. Record the choice in `docs/decisions.md`, and add the category to the principle's "Applied by" list. Its draw changes what exists, so it follows the README's Versioning table.
+Recommendation: ship the never-issued series as the default path, and keep today's issued draw as a second path (as `fi_FI.henkilotunnus-issued` does for the Finnish id), so a user chooses. Area 900 to 999 overlaps `en_US.itin`, whose groups differ, so the two stay apart by group. Record the choice in the package doc of `data/en_US/fs.go`. Its draw changes what exists, so it follows the README's Versioning table.
 
 ### 406. Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.
 
