@@ -55,6 +55,12 @@ with its replacement, and each removed path, column or flag.
 - `en_IE.pps-number` draws an Irish Personal Public Service number: seven digits, a check letter and the letter `A`. No test series was found, so such a number may be a living person's. `{ppsnumber()}` prints one.
 - The Go package docs of 22 shipped data packages say why a hand-written category draws what it does, such as which numbers `da_DK.cpr` draws and where `cs_CZ.title`'s words come from. `go doc github.com/larvit/fejkdata/data/da_DK` prints one. A package's doc covers only the choices the project recorded, so not every id or title has a paragraph.
 
+## 0.9.2 - 2026-12-06
+
+### Changed
+
+- The binaries, packages and image are built with GoReleaser v2.20.5.
+
 ## 0.9.1 - 2026-12-04
 
 ### Changed
