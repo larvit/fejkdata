@@ -119,7 +119,9 @@ func tsvCell(s string) string { return tsvCellEscapes.Replace(s) }
 var tsvCellEscapes = strings.NewReplacer("{", "{{", "}", "}}", "\t", " ", "\r", " ", "\n", " ")
 
 // PGCopyHeader renders the statement that starts a COPY of the records' rows into table, with the
-// columns in double quotes. A dot in table separates a schema from the table, as in auth.users. Follow it with each record's PGCopyLine on a line of its own, then a line of \.
+// columns in double quotes. Each dot in table splits it into names quoted one by one, so
+// auth.users is "auth"."users". Follow it with each record's PGCopyLine on a line of its own,
+// then a line of \.
 func (r *Record) PGCopyHeader(table string) string {
 	cols := make([]string, len(r.columns))
 	for i, c := range r.columns {
@@ -144,13 +146,14 @@ var pgCopyEscapes = strings.NewReplacer(`\`, `\\`, "\t", `\t`, "\r", `\r`, "\n",
 func pgCopyCell(s string) string { return pgCopyEscapes.Replace(s) }
 
 // SQLInsert renders the record as one INSERT statement into table, identifiers in ANSI
-// double quotes. A dot in table separates a schema from the table, as in auth.users.
+// double quotes, as SQLInsertHeader writes them.
 func (r *Record) SQLInsert(table string) string {
 	return r.SQLInsertHeader(table) + " " + r.SQLValues() + ";"
 }
 
-// SQLInsertHeader renders the start of an INSERT into table, up to and including VALUES. Follow
-// it with records' SQLValues, a comma between each, and a semicolon.
+// SQLInsertHeader renders the start of an INSERT into table, up to and including VALUES. Each dot
+// in table splits it into names quoted one by one, so auth.users is "auth"."users". Follow it
+// with records' SQLValues, a comma between each, and a semicolon.
 func (r *Record) SQLInsertHeader(table string) string {
 	cols := make([]string, len(r.columns))
 	for i, c := range r.columns {
