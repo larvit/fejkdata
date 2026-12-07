@@ -424,3 +424,9 @@ func TestRunRecordWritesColumnsInTheOrderTheTemplateListsItsFields(t *testing.T)
 		}
 	}
 }
+
+func TestRunListIgnoresTable(t *testing.T) {
+	if code, _, errb := runOut("", "--list", "--format", "sql", "--table", "auth.", "-d", recordDir(t)); code != 0 {
+		t.Errorf("run(--list --format sql --table auth.) = %d, %q, want it ignored, as --format is", code, errb)
+	}
+}
