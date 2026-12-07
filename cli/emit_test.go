@@ -94,6 +94,7 @@ func TestRunEmitRefusedAtLoad(t *testing.T) {
 		"b.json": `{ "format": "", "id": "{seq()}", "a": "{/run.a.id}" }`,
 	})
 	reserved := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "run.json": emitProducts})
+	fresh := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "people.json": `{ "format": "", "customer_id": "{.customers as c}{c.id}" }`})
 	dir := emitDir(t)
 	for _, c := range []struct {
 		name string
@@ -104,6 +105,7 @@ func TestRunEmitRefusedAtLoad(t *testing.T) {
 		{"a template another reads is not named", dir, []string{"--emit", "orders=3"}, []string{"orders", "customers", "--emit"}},
 		{"a parent of count 0 under a child above 0", dir, []string{"--emit", "customers=0", "--emit", "orders=3"}, []string{"orders", "customers", "0"}},
 		{"a cycle", cycle, []string{"--emit", "a=1", "--emit", "b=1"}, []string{"a", "b", "cycle"}},
+		{"a fresh draw of a template the run writes", fresh, []string{"--emit", "customers=2", "--emit", "people=1"}, []string{"people", "/customers", "/run.customers"}},
 		{"a category named run", reserved, []string{"--emit", "customers=1"}, []string{"run"}},
 		{"a template named twice", dir, []string{"--emit", "customers=1", "--emit", "customers=2"}, []string{"customers", "twice"}},
 	} {
