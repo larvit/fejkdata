@@ -501,9 +501,10 @@ A statement fails whole: one row a constraint refuses loses its whole statement,
 A shipped category may repeat a value. `{seq()}` counts 1, 2, 3 through a run. The locales with
 an `email`, such as `sv_SE`, also ship `email.unique` and `username.unique`. Each adds such a count
 to the locale's email or username: before the `@`, as in `anna.larsson.4127@example.se`, or at the
-end. They never repeat in a run, so they load into a column with a unique index, such as
-`email text unique`. They count with their own counters, `seq(email.unique)` and
-`seq(username.unique)`, so a `seq()` in your template keeps its own count. A column of your own
+end. They never repeat within one template's rows, so they load into a column with a unique
+index, such as `email text unique`. They count with the counters `seq(email.unique)` and
+`seq(username.unique)`, so a `seq()` in your template keeps its own count unless it names one of
+those two. A column of your own
 never repeats when the count is all it draws, as in `T-{seq(callsign)}`, or when it ends in a `.`
 and the count, as in `{/sv_SE.username}.{seq(user)}`. Each counter name counts from 1 on its own.
 Save `ids.json`:
@@ -632,14 +633,15 @@ doesn't move that sequence, so the app's next insert fails with
 psql -c "select setval(pg_get_serial_sequence('users', 'id'), (select max(id) from users))" mydb
 ```
 
-An identity column `generated always` takes written ids from `pgcopy` alone, since PostgreSQL
-refuses them in an `insert`.
+An identity column `generated always` takes written ids from `pgcopy` alone. PostgreSQL refuses
+them in an `insert` without `OVERRIDING SYSTEM VALUE`, which `sql` doesn't write.
 
 A second run into a loaded table needs ids past the first run's. Start them at an offset with a
 calc over the count. `email.unique` and `username.unique` count from 1 in each run, so a second run
-may repeat a value of the first. Build a unique email or username with the offset too, from a counter of its own.
-Here `id` counts from 2000001, and `email` puts the same number before the `@`. `id` is a `number`,
-since an `integer` column refuses the sum as not proven within int64:
+may repeat a value of the first. Build a unique email or username with the offset too, from a
+counter of its own. Here `id` counts from 2000001, and `email` puts the same number before the `@`.
+`id` is a `number`, since an `integer` column refuses the sum as not proven within int64. Save it
+in place of `mydata/users.json`, and give `users` an `email text unique` column:
 
 ```json
 {
