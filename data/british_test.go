@@ -28,7 +28,7 @@ var (
 	britishDramaMobileRoots = []string{"07700 900"}
 )
 
-// The prefixes HMRC's National Insurance Manual, NIM39110, says are not to be used, but TN, which employers and DWP used for temporary numbers.
+// The prefixes HMRC's National Insurance Manual, NIM39110, says are not to be used, except TN, which employers and the DWP used for temporary numbers.
 var neverUsedNINOPrefixes = []string{"BG", "GB", "KN", "NK", "NT", "ZZ"}
 
 func britishFixedPhone(*testing.T) func(n string) bool {

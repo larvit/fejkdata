@@ -9,7 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// The locales whose title holds Dr under both sexes beside Mr, Mrs, Ms and Miss.
+// The locales whose title holds only Dr, under both sexes, and Mr, Mrs, Ms and Miss; en_US also holds Mx and Prof.
 var englishTitleLocales = []string{"en_GB", "en_IE"}
 
 // TestEnglishTitleAgreesWithSex pins that one person's title and sex agree, and that the everyday titles are reachable.

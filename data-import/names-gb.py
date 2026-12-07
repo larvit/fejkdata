@@ -2,13 +2,10 @@
 
     data-import/names-gb.py [--cache DIR] [--out DIR]
 
-Both sources are under the Open Government Licence v3.0. The credits are "Source: Office for National Statistics" and
-"Source: National Records of Scotland, © Crown copyright".
-
 - The first names are the ONS's "Baby names in England and Wales: from 1996", whose sheet Table_1 lists the girls and
   Table_2 the boys, with a rank and a count for each year from 1996 to 2025. A name's count is the sum of its counts
-  over those years. The ONS writes `[x]` for a year where 2 or fewer babies bore the name, which adds nothing. A name
-  that boys and girls both bear has a row under each sex.
+  over those years. The ONS writes `[x]` for a year where 2 or fewer babies bore the name, and the import counts
+  that year as 0. A name that boys and girls both bear has a row under each sex.
 - The last names are the NRS's "Most common surnames 2025", whose sheet "All Surnames for 2025" lists each surname with
   10 or more entries in Scotland's 2025 registers of births, marriages and deaths, and its number of entries. The NRS
   folds case, counting Macdonald and MacDonald as one, and writes `Mcdonald` and `O'brien`. The import writes a capital
@@ -41,7 +38,7 @@ CACHE = Path(__file__).resolve().parent / "cache"
 
 
 def after_header(data: bytes, sheet: str, first: str) -> tuple[list[str], Iterator[list[str]]]:
-	"""The header of a sheet, the first row whose first cell is first, and the rows after it."""
+	"""A sheet's header, the first row whose first cell is first, and an iterator over the rows below it."""
 	rows = xlsx.rows(data, sheet, aligned=True)
 	for row in rows:
 		if row and row[0] == first:
@@ -56,7 +53,7 @@ def name(row: list[str]) -> str | None:
 
 
 def count(row: list[str], i: int) -> int:
-	"""The count in a row's column i, 0 where the ONS redacted it or the row ends before it."""
+	"""The count in a row's column i, 0 where the cell is blank, where the ONS redacted it, or where the row ends before it."""
 	cell = row[i] if i < len(row) else ""
 	return 0 if cell in ("", REDACTED) else int(cell)
 
