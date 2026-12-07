@@ -198,7 +198,9 @@ func TestRunEmitRefusedBesideOtherFlagsAndStdin(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "t"}, "--table customers=t"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "t"}, "--table customers=<target>"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "=t"}, "--table =t names no template"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers=a."}, "--table customers=a. leaves a name beside a dot empty"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "orders=t"}, "orders"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers=a", "--table", "customers=b"}, "twice"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers="}, "empty"},
