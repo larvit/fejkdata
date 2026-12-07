@@ -21,7 +21,6 @@
 | 808 | 0.10.0 |  |  | **Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2 by 5 | 4.0 |
 | 810 | 0.10.0 |  |  | **Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2.1 by 4 | 3.5 |
 | 812 | 0.10.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
-| 671 | 0.10.0 |  |  | **Add `it_IT`'s national personal id, the codice fiscale, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 811 | 0.10.0 | 810 |  | **Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
@@ -514,20 +513,6 @@ Touches:
 - `data/en_GB/phone-fixed.json`
 - `docs/locales/en_GB.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 671. Add `it_IT`'s national personal id, the codice fiscale, with its check digits.
-
-Format: 16 characters, the last a check letter over the first 15 (https://en.wikipedia.org/wiki/Italian_fiscal_code_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/it_IT/.fejkdata.json`
-- `data/it_IT/codice-fiscale.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/codicefiscale.go`
-- `docs/locales/it_IT.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
