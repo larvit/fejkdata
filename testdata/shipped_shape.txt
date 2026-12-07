@@ -97,11 +97,12 @@ da_DK.company.registered.legal
 da_DK.cpr	format "{/da_DK.sex as s}{birth}-{cpr(s.individ.digit)}"	reads da_DK.sex	columns birth
 da_DK.cpr.birth	string
 da_DK.date	format "{date(1970-01-01,2029-12-31,'2.1.2006')}"
-da_DK.email	format "{local}@{domain}"	reads da_DK.email da_DK.first-name da_DK.last-name	columns local domain reserved
+da_DK.email	format "{local}@{domain}"	reads da_DK.email da_DK.first-name da_DK.last-name	columns local domain reserved unique
 da_DK.email.domain	string
 da_DK.email.local	string
 da_DK.email.local.n
 da_DK.email.reserved	string
+da_DK.email.unique	string
 da_DK.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 da_DK.first-name.count	string
 da_DK.first-name.name	string
@@ -162,8 +163,9 @@ da_DK.url	format "https://{host}{path}"	reads da_DK.url	columns reserved host pa
 da_DK.url.host	string
 da_DK.url.path	string
 da_DK.url.reserved	string
-da_DK.username
+da_DK.username	reads da_DK.username
 da_DK.username.n
+da_DK.username.unique
 da_DK.weekday	format "{name}"	key code	name name	columns code name
 da_DK.weekday.code	string
 da_DK.weekday.name	string
@@ -239,11 +241,12 @@ de_DE.company.registered.legal
 de_DE.company.ug	string
 de_DE.company.ug.name
 de_DE.date	format "{date(1970-01-01,2029-12-31,'02.01.2006')}"
-de_DE.email	format "{local}@{domain}"	reads de_DE.email de_DE.first-name de_DE.last-name	columns local domain reserved
+de_DE.email	format "{local}@{domain}"	reads de_DE.email de_DE.first-name de_DE.last-name	columns local domain reserved unique
 de_DE.email.domain	string
 de_DE.email.local	string
 de_DE.email.local.n
 de_DE.email.reserved	string
+de_DE.email.unique	string
 de_DE.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 de_DE.first-name.count	string
 de_DE.first-name.name	string
@@ -303,8 +306,9 @@ de_DE.url	format "https://{host}{path}"	reads de_DE.url	columns reserved host pa
 de_DE.url.host	string
 de_DE.url.path	string
 de_DE.url.reserved	string
-de_DE.username
+de_DE.username	reads de_DE.username
 de_DE.username.n
+de_DE.username.unique
 de_DE.weekday	format "{name}"	key code	name name	columns code name
 de_DE.weekday.code	string
 de_DE.weekday.name	string
@@ -432,11 +436,12 @@ en_US.company.suffix	string
 en_US.date	format "{date(1970-01-01,2029-12-31,'01/02/2006')}"
 en_US.ein	format "{prefix}-{digits(7)}"	columns prefix
 en_US.ein.prefix	string
-en_US.email	format "{local}@{domain}"	reads en_US.email	columns local domain reserved
+en_US.email	format "{local}@{domain}"	reads en_US.email	columns local domain reserved unique
 en_US.email.domain	string
 en_US.email.local	string
 en_US.email.local.n
 en_US.email.reserved	string
+en_US.email.unique	string
 en_US.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 en_US.first-name.count	string
 en_US.first-name.name	string
@@ -503,8 +508,9 @@ en_US.url	format "https://{host}{path}"	reads en_US.url	columns reserved host pa
 en_US.url.host	string
 en_US.url.path	string
 en_US.url.reserved	string
-en_US.username
+en_US.username	reads en_US.username
 en_US.username.n
+en_US.username.unique
 en_US.weekday	format "{name}"	key code	name name	columns code name
 en_US.weekday.code	string
 en_US.weekday.name	string
@@ -553,11 +559,12 @@ et_EE.company.tu.name
 et_EE.company.uu	string
 et_EE.company.uu.name
 et_EE.date	format "{date(1970-01-01,2029-12-31,'02.01.2006')}"
-et_EE.email	format "{local}@{domain}"	reads et_EE.email et_EE.person	columns local domain reserved
+et_EE.email	format "{local}@{domain}"	reads et_EE.email et_EE.person	columns local domain reserved unique
 et_EE.email.domain	string
 et_EE.email.local	string
 et_EE.email.local.n
 et_EE.email.reserved	string
+et_EE.email.unique	string
 et_EE.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 et_EE.first-name.count	string
 et_EE.first-name.name	string
@@ -614,8 +621,9 @@ et_EE.url	format "https://{host}{path}"	reads et_EE.url	columns reserved host pa
 et_EE.url.host	string
 et_EE.url.path	string
 et_EE.url.reserved	string
-et_EE.username
+et_EE.username	reads et_EE.username
 et_EE.username.n
+et_EE.username.unique
 et_EE.weekday	format "{name}"	key code	name name	columns code name
 et_EE.weekday.code	string
 et_EE.weekday.name	string
@@ -660,11 +668,12 @@ fi_FI.company.registered.legal
 fi_FI.company.tmi	string
 fi_FI.company.tmi.name
 fi_FI.date	format "{date(1970-01-01,2029-12-31,'2.1.2006')}"
-fi_FI.email	format "{local}@{domain}"	reads fi_FI.email fi_FI.first-name fi_FI.last-name	columns local domain reserved
+fi_FI.email	format "{local}@{domain}"	reads fi_FI.email fi_FI.first-name fi_FI.last-name	columns local domain reserved unique
 fi_FI.email.domain	string
 fi_FI.email.local	string
 fi_FI.email.local.n
 fi_FI.email.reserved	string
+fi_FI.email.unique	string
 fi_FI.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 fi_FI.first-name.count	string
 fi_FI.first-name.name	string
@@ -734,8 +743,9 @@ fi_FI.url	format "https://{host}{path}"	reads fi_FI.url	columns reserved host pa
 fi_FI.url.host	string
 fi_FI.url.path	string
 fi_FI.url.reserved	string
-fi_FI.username
+fi_FI.username	reads fi_FI.username
 fi_FI.username.n
+fi_FI.username.unique
 fi_FI.weekday	format "{name}"	key code	name name	columns code name
 fi_FI.weekday.code	string
 fi_FI.weekday.name	string
@@ -786,11 +796,12 @@ fr_FR.department	format "{code}"	key code	reads fr_FR.nonzero-number	columns cod
 fr_FR.department.code	string
 fr_FR.department.commune	string
 fr_FR.department.commune-code	string
-fr_FR.email	format "{local}@{domain}"	reads fr_FR.email fr_FR.first-name fr_FR.last-name	columns local domain reserved
+fr_FR.email	format "{local}@{domain}"	reads fr_FR.email fr_FR.first-name fr_FR.last-name	columns local domain reserved unique
 fr_FR.email.domain	string
 fr_FR.email.local	string
 fr_FR.email.local.n
 fr_FR.email.reserved	string
+fr_FR.email.unique	string
 fr_FR.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 fr_FR.first-name.count	string
 fr_FR.first-name.name	string
@@ -855,8 +866,9 @@ fr_FR.url	format "https://{host}{path}"	reads fr_FR.url	columns reserved host pa
 fr_FR.url.host	string
 fr_FR.url.path	string
 fr_FR.url.reserved	string
-fr_FR.username
+fr_FR.username	reads fr_FR.username
 fr_FR.username.n
+fr_FR.username.unique
 fr_FR.weekday	format "{name}"	key code	name name	columns code name
 fr_FR.weekday.code	string
 fr_FR.weekday.name	string
@@ -1851,11 +1863,12 @@ lt_LT.company.uab.name
 lt_LT.company.zub	string
 lt_LT.company.zub.name
 lt_LT.date	format "{date(1970-01-01,2029-12-31,'2006-01-02')}"
-lt_LT.email	format "{local}@{domain}"	reads lt_LT.email lt_LT.person	columns local domain reserved
+lt_LT.email	format "{local}@{domain}"	reads lt_LT.email lt_LT.person	columns local domain reserved unique
 lt_LT.email.domain	string
 lt_LT.email.local	string
 lt_LT.email.local.n
 lt_LT.email.reserved	string
+lt_LT.email.unique	string
 lt_LT.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 lt_LT.first-name.count	string
 lt_LT.first-name.name	string
@@ -1919,8 +1932,9 @@ lt_LT.url	format "https://{host}{path}"	reads lt_LT.url	columns reserved host pa
 lt_LT.url.host	string
 lt_LT.url.path	string
 lt_LT.url.reserved	string
-lt_LT.username
+lt_LT.username	reads lt_LT.username
 lt_LT.username.n
+lt_LT.username.unique
 lt_LT.weekday	format "{name}"	key code	name name	columns code name
 lt_LT.weekday.code	string
 lt_LT.weekday.name	string
@@ -1969,11 +1983,12 @@ lv_LV.company.registered.legal
 lv_LV.company.sia	string
 lv_LV.company.sia.name
 lv_LV.date	format "{date(1970-01-01,2029-12-31,'02.01.2006')}"
-lv_LV.email	format "{local}@{domain}"	reads lv_LV.email lv_LV.person	columns local domain reserved
+lv_LV.email	format "{local}@{domain}"	reads lv_LV.email lv_LV.person	columns local domain reserved unique
 lv_LV.email.domain	string
 lv_LV.email.local	string
 lv_LV.email.local.n
 lv_LV.email.reserved	string
+lv_LV.email.unique	string
 lv_LV.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 lv_LV.first-name.count	string
 lv_LV.first-name.name	string
@@ -2024,8 +2039,9 @@ lv_LV.url	format "https://{host}{path}"	reads lv_LV.url	columns reserved host pa
 lv_LV.url.host	string
 lv_LV.url.path	string
 lv_LV.url.reserved	string
-lv_LV.username
+lv_LV.username	reads lv_LV.username
 lv_LV.username.n
+lv_LV.username.unique
 lv_LV.weekday	format "{name}"	key code	name name	columns code name
 lv_LV.weekday.code	string
 lv_LV.weekday.name	string
@@ -2201,11 +2217,12 @@ nb_NO.company.registered.legal
 nb_NO.company.sa	string
 nb_NO.company.sa.name
 nb_NO.date	format "{date(1970-01-01,2029-12-31,'02.01.2006')}"
-nb_NO.email	format "{local}@{domain}"	reads nb_NO.email nb_NO.first-name nb_NO.last-name	columns local domain reserved
+nb_NO.email	format "{local}@{domain}"	reads nb_NO.email nb_NO.first-name nb_NO.last-name	columns local domain reserved unique
 nb_NO.email.domain	string
 nb_NO.email.local	string
 nb_NO.email.local.n
 nb_NO.email.reserved	string
+nb_NO.email.unique	string
 nb_NO.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 nb_NO.first-name.count	string
 nb_NO.first-name.name	string
@@ -2268,8 +2285,9 @@ nb_NO.url	format "https://{host}{path}"	reads nb_NO.url	columns reserved host pa
 nb_NO.url.host	string
 nb_NO.url.path	string
 nb_NO.url.reserved	string
-nb_NO.username
+nb_NO.username	reads nb_NO.username
 nb_NO.username.n
+nb_NO.username.unique
 nb_NO.weekday	format "{name}"	key code	name name	columns code name
 nb_NO.weekday.code	string
 nb_NO.weekday.name	string
@@ -2335,10 +2353,11 @@ nn_NO.color
 nn_NO.company	format "{/nb_NO.company as c}{c}"	reads nb_NO.company	columns legal
 nn_NO.company.legal	string
 nn_NO.date	format "{date(1970-01-01,2029-12-31,'02.01.2006')}"
-nn_NO.email	format "{/nb_NO.email as e}{e}"	reads nb_NO.email	columns local domain reserved
+nn_NO.email	format "{/nb_NO.email as e}{e}"	reads nb_NO.email	columns local domain reserved unique
 nn_NO.email.domain	string
 nn_NO.email.local	string
 nn_NO.email.reserved	string
+nn_NO.email.unique	string
 nn_NO.fodselsnummer	format "{/nb_NO.fodselsnummer as f}{f}"	reads nb_NO.fodselsnummer
 nn_NO.month	format "{name}"	key code	name name	columns code name
 nn_NO.month.code	string
@@ -2373,8 +2392,9 @@ nn_NO.url	format "https://{host}{path}"	reads nn_NO.url	columns reserved host pa
 nn_NO.url.host	string
 nn_NO.url.path	string
 nn_NO.url.reserved	string
-nn_NO.username
+nn_NO.username	reads nn_NO.username
 nn_NO.username.n
+nn_NO.username.unique
 nn_NO.weekday	format "{name}"	key code	name name	columns code name
 nn_NO.weekday.code	string
 nn_NO.weekday.name	string
@@ -2447,11 +2467,12 @@ sv_SE.company.legal	string
 sv_SE.company.registered	string
 sv_SE.company.registered.legal
 sv_SE.date	format "{date(1970-01-01,2029-12-31,'2006-01-02')}"
-sv_SE.email	format "{local}@{domain}"	reads sv_SE.email	columns local domain reserved
+sv_SE.email	format "{local}@{domain}"	reads sv_SE.email	columns local domain reserved unique
 sv_SE.email.domain	string
 sv_SE.email.local	string
 sv_SE.email.local.n
 sv_SE.email.reserved	string
+sv_SE.email.unique	string
 sv_SE.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 sv_SE.first-name.count	string
 sv_SE.first-name.name	string
@@ -2558,8 +2579,9 @@ sv_SE.url	format "https://{host}{path}"	reads sv_SE.url	columns reserved host pa
 sv_SE.url.host	string
 sv_SE.url.path	string
 sv_SE.url.reserved	string
-sv_SE.username
+sv_SE.username	reads sv_SE.username
 sv_SE.username.n
+sv_SE.username.unique
 sv_SE.vat	format "{.organisationsnummer.vat}"	reads sv_SE.organisationsnummer
 sv_SE.weekday	format "{name}"	key code	name name	columns code name
 sv_SE.weekday.code	string
