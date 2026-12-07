@@ -859,7 +859,8 @@ Its values can run out, and in the library no run length is known at load, so ru
 be an error mid-render, which goal 5.4 rules out. Remembering every value drawn makes a render's
 cost grow with the run, not with the data it reaches, against goal 12.1. Printing a repeat would
 break the promise. Faker's `unique` raises after 1000 tries, which is the error mid-render ruled out
-here. A column carrying `{seq()}`, such as `T-{seq(c)}`, is unique by construction.
+here. A column is unique by construction when the count is all it draws, such as `T-{seq(c)}`,
+or when it ends in a `.` and the count, such as `{/sv_SE.username}.{seq(c)}`.
 Valid while goals 5.4 and 12.1 hold.
 
 ## The project takes open licences, share-alike ones included
