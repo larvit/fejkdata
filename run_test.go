@@ -82,6 +82,10 @@ func TestFakeRunRefusesARun(t *testing.T) {
 		{"a read template is not named, through another category", runData, []Emit{{"line", 1}, {"orders", 1}, {"customers", 1}}, "part reads /run.products.sku"},
 		{"a parent has count 0", runData, []Emit{{"customers", 0}, {"orders", 1}}, "orders reads the rows of customers, whose count is 0"},
 		{"a cycle", cycle, []Emit{{"a", 1}, {"b", 1}}, "a reads the rows of b, which reads the rows of a"},
+		{"a template draws afresh from another the run writes", map[string]string{
+			"customers": runData["customers"],
+			"people":    `{ "format": "", "customer_id": "{.customers as c}{c.id}" }`,
+		}, []Emit{{"customers", 1}, {"people", 1}}, "people reads /customers afresh, though the run writes customers; read its written rows with /run.customers"},
 		{"a template reads itself", map[string]string{"a": `{ "format": "", "id": "{seq()}", "prev": "{/run.a.id}" }`}, []Emit{{"a", 1}}, "a reads the rows of a"},
 		{"a template is named twice", runData, []Emit{{"customers", 1}, {"customers", 1}}, "customers is named twice"},
 		{"a category is named run", map[string]string{"run": `{ "format": "x" }`, "a": `{ "format": "", "id": "1" }`}, []Emit{{"a", 1}}, `"run"`},

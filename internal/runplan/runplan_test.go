@@ -42,6 +42,28 @@ func TestNewRefusesARun(t *testing.T) {
 	}
 }
 
+func TestNewRefusesAFreshDrawOfATemplateTheRunWrites(t *testing.T) {
+	data := append(shop[:len(shop):len(shop)], Category{Path: "receipts", Reads: [][]string{{"lines"}}})
+	want := "lines reads /orders.total afresh, though the run writes orders; read its written rows with /run.orders.total"
+	for _, emits := range [][]Emit{
+		{{"customers", 1}, {"orders", 1}, {"lines", 1}},
+		{{"customers", 1}, {"orders", 1}, {"receipts", 1}},
+	} {
+		if _, err := New(emits, data, nil); err == nil || err.Error() != want {
+			t.Errorf("New(%v) = %v, want %q", emits, err, want)
+		}
+	}
+}
+
+func TestNewTakesAFreshDrawOfACategoryTheRunDoesntWriteOrOfItself(t *testing.T) {
+	data := append(shop[:len(shop):len(shop)], Category{Path: "threads", Reads: [][]string{{"threads", "id"}}})
+	for _, emits := range [][]Emit{{{"customers", 1}, {"lines", 1}}, {{"threads", 1}}} {
+		if _, err := New(emits, data, nil); err != nil {
+			t.Errorf("New(%v) = %v, want no error", emits, err)
+		}
+	}
+}
+
 func TestFilesHoldTheRowsATemplateReadsAndStubWhatReadsOthers(t *testing.T) {
 	p, err := New([]Emit{{"customers", 2}, {"orders", 4}}, shop, nil)
 	if err != nil {
