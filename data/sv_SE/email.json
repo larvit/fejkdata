@@ -25,5 +25,5 @@
   "domain": [{ "format": "{/sv_SE.email.reserved-domain}", "weight": 4 }, "example.se", "example.nu", "example.io", "mail.example.se", "webmail.example.se", "inkorg.example.se", "post.example.se", "demo.example.se", "dev.example.se"],
   "hidden": { "reserved-domain": ["example.com", "example.org", "example.net", "test.example.org"] },
   "reserved": "{/sv_SE.email.local}@{/sv_SE.email.reserved-domain}",
-  "unique": "{/sv_SE.email.local}.{seq(email)}@{/sv_SE.email.domain}"
+  "unique": "{/sv_SE.email.local}.{seq(email.unique)}@{/sv_SE.email.domain}"
 }

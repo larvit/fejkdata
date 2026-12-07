@@ -25,5 +25,5 @@
   "domain": [{ "format": "{/en_US.email.reserved-domain}", "weight": 10 }, "example.io", "example.co", "example.dev", "example.app", "dev.example.io"],
   "hidden": { "reserved-domain": ["example.com", "example.org", "example.net", "mail.example.com", "mail.example.org", "webmail.example.net", "inbox.example.com", "post.example.org", "demo.example.net", "test.example.org"] },
   "reserved": "{/en_US.email.local}@{/en_US.email.reserved-domain}",
-  "unique": "{/en_US.email.local}.{seq(email)}@{/en_US.email.domain}"
+  "unique": "{/en_US.email.local}.{seq(email.unique)}@{/en_US.email.domain}"
 }
