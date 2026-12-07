@@ -76,7 +76,11 @@ func (in invocation) emitted(template string) bool {
 }
 
 // emitTarget is template's INSERT or COPY target: the one its --table names, else the last
-// segment of its path.
+// segment of its path. A panel of four readers, seated as two bulk fixture authors, a coding
+// agent and a data author, chose this 3 to 1 on 2026-12-07 over taking the whole path as the
+// target, which would send --emit sv_SE.person to a schema sv_SE and differ from the default
+// outside --emit; the fourth chose a target after the count, --emit auth.users=3:auth.users.
+// Valid while --table's default outside --emit is the last segment.
 func (in invocation) emitTarget(template string) string {
 	for _, v := range in.tables {
 		if t, target, _ := strings.Cut(v, "="); t == template {
