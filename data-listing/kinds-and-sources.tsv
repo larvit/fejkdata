@@ -539,6 +539,8 @@ is_IS.person.prefix	real	hand-written
 is_IS.person.sex	real	Eurostat's table demo_pjan
 is_IS.sex	real	Eurostat's table demo_pjan
 is_IS.title	real	hand-written
+it_IT.codice-fiscale	valid	the check letter; no test series is published
+it_IT.codice-fiscale.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 it_IT.first-name	real	a language model's recall of names common in Italy, not checked against a register
 it_IT.last-name	real	a language model's recall of names common in Italy, not checked against a register
 it_IT.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
@@ -547,6 +549,7 @@ it_IT.person.last	real	a language model's recall of names common in Italy, not c
 it_IT.person.prefix	real	hand-written
 it_IT.person.sex	real	Eurostat's table demo_pjan
 it_IT.sex	real	Eurostat's table demo_pjan
+it_IT.sex-digit	valid	the codice fiscale's day, 40 more for a woman; no test series is published
 it_IT.title	real	hand-written
 kl_GL.cpr	valid	the CPR office's modulus 11 check; no test series is published
 kl_GL.first-name	real	Statistics Greenland's table NAXT5
