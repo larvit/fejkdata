@@ -498,26 +498,29 @@ file and names the line, but `psql` cuts a raw NUL off, so a `sql` file fails on
 into PostgreSQL ([Decisions](docs/decisions.md#pgcopy-escapes-a-nul-and-csv-sql-and-tsv-write-it-as-it-is)).
 
 A statement fails whole: one row a constraint refuses loses its whole statement, up to 1000 rows.
-A shipped category may repeat a value. `{seq()}` counts 1, 2, 3 through a run. A column that ends
-in a `.`, the count and fixed text, as the email below ends in `.{seq(email)}@example.com`, never
-repeats, whatever is drawn before the `.`, so a `UNIQUE` column loads. A named counter, `seq(email)`,
-counts its column from 1. Save `ids.json`:
+A shipped category may repeat a value. `{seq()}` counts 1, 2, 3 through a run. Each locale's
+`email.unique` and `username.unique` end their name in such a count, as in
+`anna.larsson.4127@example.se`. They never repeat in a run, so they load into a column with a
+unique index, such as `email text unique`. A column of your own never repeats when the count is
+all it draws, as in `T-{seq(callsign)}`. A named counter, `seq(callsign)`, counts its column from 1.
+Save `ids.json`:
 
 ```json
 {
   "format": "",
   "callsign": "T-{seq(callsign)}",
-  "email": "{/sv_SE.username}.{seq(email)}@example.com"
+  "email": "{/sv_SE.email.unique}",
+  "username": "{/sv_SE.username.unique}"
 }
 ```
 
 `fejkdata --seed 1 --format csv --repeat 3 < ids.json` prints:
 
 ```text
-callsign,email
-T-1,fizz14.1@example.com
-T-2,modig.drake2024.2@example.com
-T-3,majahed7.3@example.com
+callsign,email,username
+T-1,doot14.1@mail.example.se,frisk_nalle.1
+T-2,ingrid_lindgren99.2@example.nu,hugoohman.2
+T-3,gustav.lindqvist.3@inkorg.example.se,glad.abborre7.3
 ```
 
 The SQL is ANSI — identifiers in double quotes, a literal quote doubled (`''`),
