@@ -2,6 +2,7 @@ package data_test
 
 import (
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -11,9 +12,16 @@ import (
 )
 
 var (
-	emailLocal  = regexp.MustCompile(`^[a-z0-9]+([._-][a-z0-9]+)*$`)
-	emailDomain = regexp.MustCompile(`^([a-z0-9-]+\.)+[a-z]+$`)
+	emailLocal    = regexp.MustCompile(`^[a-z0-9]+([._-][a-z0-9]+)*$`)
+	emailDomain   = regexp.MustCompile(`^([a-z0-9-]+\.)+[a-z]+$`)
+	usernameShape = `^[a-z0-9._]{3,}$`
 )
+
+func ships(t *testing.T, category string) func(l shippedLocale) bool {
+	t.Helper()
+	categories := shippedLocaleCategories(t)
+	return func(l shippedLocale) bool { return slices.Contains(categories[l.name], category) }
+}
 
 // uniqueDraws draws path 500 times from one generator, and checks that the i-th draw is a stem, then `.i`, then the rest.
 // Between draws it counts on the default counter and on the names `email` and `username`, which a template may use for
@@ -40,7 +48,7 @@ func uniqueDraws(t *testing.T, path string, check func(stem, rest string)) {
 }
 
 func TestLocaleUniqueEmailIsTheLocalesEmailWithACount(t *testing.T) {
-	eachLocale(t, hasEmail, func(t *testing.T, l shippedLocale) {
+	eachLocale(t, ships(t, "email"), func(t *testing.T, l shippedLocale) {
 		path := l.name + ".email.unique"
 		uniqueDraws(t, path, func(stem, rest string) {
 			domain, ok := strings.CutPrefix(rest, "@")
@@ -52,11 +60,15 @@ func TestLocaleUniqueEmailIsTheLocalesEmailWithACount(t *testing.T) {
 }
 
 func TestLocaleUniqueUsernameIsTheLocalesUsernameWithACount(t *testing.T) {
-	eachLocale(t, hasEveryday, func(t *testing.T, l shippedLocale) {
-		path, re := l.name+".username.unique", regexp.MustCompile(l.everyday.username)
+	eachLocale(t, ships(t, "username"), func(t *testing.T, l shippedLocale) {
+		pattern := usernameShape
+		if l.everyday != nil {
+			pattern = l.everyday.username
+		}
+		path, re := l.name+".username.unique", regexp.MustCompile(pattern)
 		uniqueDraws(t, path, func(stem, rest string) {
 			if !re.MatchString(stem) || rest != "" {
-				t.Fatalf("%s drew %q before its count and %q after, want a match for %s and nothing after", path, stem, rest, l.everyday.username)
+				t.Fatalf("%s drew %q before its count and %q after, want a match for %s and nothing after", path, stem, rest, pattern)
 			}
 		})
 	})
