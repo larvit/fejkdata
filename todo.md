@@ -19,7 +19,6 @@
 | 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 811 | 0.10.0 |  |  | **Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
@@ -456,18 +455,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/nationalidentificationnumber.go`
 - `docs/locales/fr_LU.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 811. Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.
-
-Format: two letters, six digits and a suffix letter A to D, with no check digit. HMRC's National Insurance Manual (NIM39110) lists the prefixes it doesn't allocate, such as `BG`, `GB`, `KN`, `NK`, `NT`, `TN` and `ZZ`. Draw those, as the project principle for ids with a series their issuer never issues says, and say on the locale's page which checkers refuse them. Read the manual itself before writing the list.
-
-Touches:
-
-- `data/en_GB/.fejkdata.json`
-- `data/en_GB/national-insurance-number.json`
-- `docs/locales/en_GB.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
