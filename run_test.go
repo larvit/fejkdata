@@ -2,9 +2,12 @@ package fejkdata
 
 import (
 	"errors"
+	"io/fs"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 var runData = map[string]string{
@@ -249,5 +252,51 @@ func TestFakeRunRefusesAOneColumnParentThatDrawsAnEmptyRow(t *testing.T) {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("FakeRun = %v, want it to name %s", err, want)
 		}
+	}
+}
+
+// countedFS counts the opens of each file of the file system it wraps.
+type countedFS struct {
+	fs.FS
+	opens map[string]int
+}
+
+func (c countedFS) Open(name string) (fs.File, error) {
+	c.opens[name]++
+	return c.FS.Open(name)
+}
+
+func TestFakeRunReadsACategoryThatReadsNoRowsOnceHoweverManyTemplatesTheRunNames(t *testing.T) {
+	data := countedFS{fstest.MapFS{
+		"town.json":      {Data: []byte(`{ "format": "Lund" }`)},
+		"customers.json": {Data: []byte(`{ "format": "", "id": "{seq()}", "town": "{/town}" }`)},
+		"orders.json":    {Data: []byte(`{ "format": "", "customer": "{/run.customers.id}" }`)},
+		"visits.json":    {Data: []byte(`{ "format": "", "customer": "{/run.customers.town}" }`)},
+	}, map[string]int{}}
+	var lines []string
+	err := FakeRun([]Emit{{"customers", 1}, {"orders", 1}, {"visits", 1}}, func(e Emit, fake func() (*Record, error)) error {
+		r, err := fake()
+		if err != nil {
+			return err
+		}
+		lines = append(lines, r.CSVLine())
+		return nil
+	}, WithDataFS(data), WithSeed(1), onTestDay)
+	if want := []string{"1,Lund", "1", "Lund"}; err != nil || !reflect.DeepEqual(lines, want) {
+		t.Fatalf("FakeRun wrote %q, %v, want %q", lines, err, want)
+	}
+	if data.opens["town.json"] != 1 || data.opens["customers.json"] != 1 {
+		t.Errorf("FakeRun opened town.json %d times and customers.json %d times, want once each", data.opens["town.json"], data.opens["customers.json"])
+	}
+}
+
+func TestFakeRunLeavesUnloadedACategoryNoTemplateReachesThatReadsRows(t *testing.T) {
+	files := map[string]string{
+		"customers": runData["customers"],
+		"orders":    `{ "format": "", "c": "{/run.customers.id}" }`,
+		"report":    `{ "format": "{/run.customers.nope}" }`,
+	}
+	if _, _, err := fakeRun(t, files, Emit{"customers", 1}, Emit{"orders", 1}); err != nil {
+		t.Errorf("FakeRun = %v, want no error for a category that reads rows and that no template reaches", err)
 	}
 }
