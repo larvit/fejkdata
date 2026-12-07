@@ -33,7 +33,12 @@ type Plan struct {
 	// unnamed is, by category, each /run path it reads, itself or through what it references, that
 	// names no template of the run.
 	unnamed map[string]map[string]bool
-	// spelledBy is, by /run path naming no template, the first category spelling it.
+	// fresh is, by category, each path outside /run it reads, itself or through what it
+	// references, that draws afresh from a template of the run, such as /orders.total.
+	fresh map[string]map[string]bool
+	// drawnFrom is, by path in fresh, the template it draws from.
+	drawnFrom map[string]string
+	// spelledBy is, by path in unnamed or fresh, the first category spelling it.
 	spelledBy map[string]string
 }
 
@@ -43,7 +48,7 @@ func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
 	if err := checkEmits(emits, compiled, unloaded); err != nil {
 		return Plan{}, err
 	}
-	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, spelledBy: map[string]string{}}
+	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}}
 	p.readNeeds(emits, compiled)
 	for _, e := range emits {
 		if err := p.refusal(e, emits); err != nil {
@@ -103,19 +108,24 @@ func checkEmit(e Emit, categories, named map[string]bool) error {
 	return nil
 }
 
-// readNeeds fills rows, unnamed and spelledBy from what each category spells. A category's needs
-// are its entries in rows and unnamed. Each category then gets the needs of every category it
-// references and of every template it reads.
+// readNeeds fills rows, unnamed, fresh, drawnFrom and spelledBy from what each category spells. A category's
+// needs are its entries in rows, unnamed and fresh. Each category then gets the needs of every
+// category it references and of every template it reads.
 func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	isCategory := map[string]bool{}
 	for _, c := range compiled {
 		isCategory[c.Path] = true
 		p.rows[c.Path] = map[string]bool{}
 		p.unnamed[c.Path] = map[string]bool{}
+		p.fresh[c.Path] = map[string]bool{}
+	}
+	named := map[string]bool{}
+	for _, e := range emits {
+		named[e.Template] = true
 	}
 	references := map[string][]string{}
 	for _, c := range compiled {
-		references[c.Path] = p.referenced(c, emits, isCategory)
+		references[c.Path] = p.referenced(c, named, isCategory)
 	}
 	for spread := true; spread; {
 		spread = false
@@ -126,12 +136,20 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 }
 
 // referenced is each category c references and each template whose rows it reads, as c spells them.
-func (p *Plan) referenced(c Category, emits []Emit, isCategory map[string]bool) []string {
+// named holds the templates the run writes.
+func (p *Plan) referenced(c Category, named, isCategory map[string]bool) []string {
 	var read []string
 	for _, segs := range c.Reads {
 		if len(segs) > 0 && segs[0] == "run" {
-			read = append(read, p.readRows(c.Path, emits, segs[1:])...)
-		} else if category := longestPath(segs, isCategory); category != "" {
+			read = append(read, p.readRows(c.Path, named, segs[1:])...)
+			continue
+		}
+		if template := longestPath(segs, named); template != "" {
+			path := "/" + strings.Join(segs, ".")
+			p.spell(p.fresh, c.Path, path)
+			p.drawnFrom[path] = template
+		}
+		if category := longestPath(segs, isCategory); category != "" {
 			read = append(read, category)
 		}
 	}
@@ -140,21 +158,21 @@ func (p *Plan) referenced(c Category, emits []Emit, isCategory map[string]bool) 
 
 // readRows records that category reads /run.<rest>, and returns the template whose rows that reads,
 // if the run names it.
-func (p *Plan) readRows(category string, emits []Emit, rest []string) []string {
-	named := map[string]bool{}
-	for _, e := range emits {
-		named[e.Template] = true
-	}
+func (p *Plan) readRows(category string, named map[string]bool, rest []string) []string {
 	if template := longestPath(rest, named); template != "" {
 		p.rows[category][template] = true
 		return []string{template}
 	}
-	read := "/run." + strings.Join(rest, ".")
-	p.unnamed[category][read] = true
-	if _, spelled := p.spelledBy[read]; !spelled {
-		p.spelledBy[read] = category
-	}
+	p.spell(p.unnamed, category, "/run."+strings.Join(rest, "."))
 	return nil
+}
+
+// spell records in needs that category reads path, and in spelledBy who spelled path first.
+func (p *Plan) spell(needs map[string]map[string]bool, category, path string) {
+	needs[category][path] = true
+	if _, spelled := p.spelledBy[path]; !spelled {
+		p.spelledBy[path] = category
+	}
 }
 
 // inherit adds to category's needs those of each category in read, and reports whether it added any.
@@ -163,6 +181,7 @@ func (p *Plan) inherit(category string, read []string) bool {
 	for _, from := range read {
 		added = addAll(p.rows[category], p.rows[from]) || added
 		added = addAll(p.unnamed[category], p.unnamed[from]) || added
+		added = addAll(p.fresh[category], p.fresh[from]) || added
 	}
 	return added
 }
@@ -189,13 +208,11 @@ func longestPath(segs []string, paths map[string]bool) string {
 
 // refusal is why the run can't write e, nil where it can.
 func (p Plan) refusal(e Emit, emits []Emit) error {
-	if len(p.unnamed[e.Template]) > 0 {
-		var unnamed []string
-		for read := range p.unnamed[e.Template] {
-			unnamed = append(unnamed, read)
-		}
-		sort.Strings(unnamed)
+	if unnamed := sorted(p.unnamed[e.Template]); len(unnamed) > 0 {
 		return fmt.Errorf("%s reads %s, and the run doesn't name the template those rows belong to", p.spelledBy[unnamed[0]], unnamed[0])
+	}
+	if err := p.freshRefusal(e); err != nil {
+		return err
 	}
 	for _, parent := range emits {
 		if err := p.parentRefusal(e, parent); err != nil {
@@ -206,6 +223,27 @@ func (p Plan) refusal(e Emit, emits []Emit) error {
 		return fmt.Errorf("%s reads the rows of %s, its own; a template reads only another's rows", e.Template, e.Template)
 	}
 	return nil
+}
+
+// freshRefusal is why the run can't write e, which draws afresh from a template the run writes, nil
+// where e draws from none but itself. Such a draw is a row the run never writes, so an id it prints
+// matches no written row. A template that draws from itself would only be refused again under /run.
+func (p Plan) freshRefusal(e Emit) error {
+	for _, read := range sorted(p.fresh[e.Template]) {
+		if from := p.drawnFrom[read]; from != e.Template {
+			return fmt.Errorf("%s reads %s afresh, though the run writes %s; read its written rows with /run.%s", p.spelledBy[read], read, from, read[1:])
+		}
+	}
+	return nil
+}
+
+func sorted(set map[string]bool) []string {
+	var out []string
+	for key := range set {
+		out = append(out, key)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // parentRefusal is why the run can't write e after parent, nil where it can or where e reads no row of it.
