@@ -350,10 +350,10 @@ these paths; a template reads one as `{/path}`.
 | `-n`, `--repeat N` | render the template N times (0 to 1048576), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv` |
 | `--separator S` | between repeated renders (default empty); refused with a record `--format`, which has its own separators |
 | `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array) |
-| `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--table`, `--repeat` and a template on stdin |
+| `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--repeat` and a template on stdin |
 | `--out-dir D` | the folder `--emit` writes to, one file per template, named by the template and the `--format`, such as `customers.csv` (created where missing) |
 | `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format |
-| `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`) |
+| `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`. Under `--emit`, `--table T=X` names the target of template `T` (repeatable) |
 | `--list` | print every path, then exit; `--emit`, `--format`, `--null-text`, `--out-dir`, `--repeat`, `--separator` and `--table` have no effect here |
 | `--version`, `-h`, `--help` | print, then exit |
 
@@ -462,11 +462,12 @@ the whole. `--format json|ndjson|csv|tsv|pgcopy|sql` writes the records; the lib
 ```
 
 ```sh
-echo '{/users}' | fejkdata --seed 1 -d ./mydata --format json               # [{"first":"Bo","last":"Lovelace"}]
-echo '{/users}' | fejkdata --seed 1 -d ./mydata --format ndjson             # {"first":"Bo","last":"Lovelace"}
-echo '{/users}' | fejkdata --seed 1 -d ./mydata --format csv                # first,last  →  Bo,Lovelace
-echo '{/users}' | fejkdata --seed 1 -d ./mydata --format sql                # INSERT INTO "users" ("first", "last") VALUES ('Bo', 'Lovelace');
-echo '{/users}' | fejkdata --seed 1 -d ./mydata --format sql --table people # INSERT into another table
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format json                   # [{"first":"Bo","last":"Lovelace"}]
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format ndjson                 # {"first":"Bo","last":"Lovelace"}
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format csv                    # first,last  →  Bo,Lovelace
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format sql                    # INSERT INTO "users" ("first", "last") VALUES ('Bo', 'Lovelace');
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format sql --table people     # INSERT into another table
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format sql --table auth.users # INSERT INTO "auth"."users" …
 ```
 
 `--repeat` streams that many records — `json` frames them as one array document,
@@ -652,12 +653,10 @@ in place of `mydata/users.json`, and give `users` an `email text unique` column:
 }
 ```
 
-`psql` loads into another schema when `PGOPTIONS` sets its search path. Run the `setval` above with
-the same `PGOPTIONS`, so it moves that schema's sequence:
-
-```sh
-echo '{/users}' | fejkdata --seed 1 -d ./mydata --format pgcopy --repeat 1000 | PGOPTIONS='-c search_path=workspace_1' psql -v ON_ERROR_STOP=1 mydb
-```
+`--table app.users` loads into the table `users` in the schema `app`. Name the schema in the
+`setval` too, as in `pg_get_serial_sequence('app.users', 'id')` and `from app.users`. Under
+`--emit`, `--table <template>=<target>` names the table of one template
+([Linked templates](#linked-templates)).
 
 #### CSV into MySQL
 
@@ -739,7 +738,9 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   or null value, so give such a parent a second column.
 - **Output.** Under `--format sql` or `pgcopy` everything goes to stdout, and the last
   segment of a template's path is its INSERT or COPY target, so `eu.users` and `us.users`
-  both write to `users`. With more than one template, `csv`, `tsv`, `ndjson` and `json`
+  both write to `users`. `--table auth.users=auth.users` writes the template `auth.users`
+  to the table `users` in the schema `auth` instead, so it and `public.users` stay apart.
+  With more than one template, `csv`, `tsv`, `ndjson` and `json`
   need `--out-dir <folder>`, which gets one file per template: `customers.csv` and
   `orders.csv`. `--out-dir` works under `sql` and `pgcopy` too.
 - **Seed.** A template draws from the seed and its own name, so adding a template to the
@@ -760,7 +761,9 @@ A run that can't work is refused with exit code 2 before any row is written:
 - a template reads its own rows, or two templates read each other's;
 - an `--emit` names no category, names one twice, or gives a count outside `0` to `1048576`;
 - the data holds a root category or folder named `run`;
-- `--emit` stands beside `--table`, `--repeat` or a template on stdin, or under `--format text`.
+- a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, or names
+  one template's target twice;
+- `--emit` stands beside `--repeat` or a template on stdin, or under `--format text`.
 
 Data that fails to load stops the run with exit code 1, also before any row is written. A
 child that reads a column its parent doesn't have is one such failure.

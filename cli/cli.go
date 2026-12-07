@@ -87,7 +87,7 @@ directory of their own: a template that reads /run loads only under --emit.
 
   -d, --data-path D      a data directory to layer over the shipped data (repeatable; last wins on a clash)
       --emit T=N         write N records of the category T, a template of the run (repeatable); needs a
-                         record --format, and is refused beside --table, --repeat and a template on stdin
+                         record --format, and is refused beside --repeat and a template on stdin
       --format F         output form: text (default), json, ndjson, csv, tsv, pgcopy or sql
   -h, --help             print this help, then exit
       --list             list the paths the data offers, each written after {/ in a template, then exit;
@@ -103,7 +103,9 @@ directory of their own: a template that reads /run loads only under --emit.
       --separator S      string between repeated renders (default empty); refused with a record
                          --format, which has its own separators
       --table T          the INSERT or COPY target for --format sql or pgcopy, ignored under any other
-                         (default: a lone reference's last segment, else records)
+                         (default: a lone reference's last segment, else records); a dot separates
+                         a schema, as in auth.users. Under --emit, --table T=X names template T's target
+                         (repeatable; default: T's last segment)
       --today DAY        the date to treat as today, as YYYY-MM-DD (default: the system's date);
                          give it beside --seed to repeat a run's output on a later day
       --version          print the version, then exit
@@ -134,6 +136,7 @@ type invocation struct {
 	separatorSet bool
 	table        string
 	tableSet     bool
+	tables       []string
 	today        time.Time
 	version      bool
 }

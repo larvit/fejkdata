@@ -25,8 +25,9 @@ func parseEmit(v string) (fejkdata.Emit, error) {
 	return fejkdata.Emit{Template: template, Count: n}, nil
 }
 
-// checkEmitFlags rejects --out-dir without --emit, and --emit beside a flag that sets what each
-// template sets for itself, or under a format that can't hold its templates.
+// checkEmitFlags rejects --out-dir without --emit, --emit beside a flag that sets what each
+// template sets for itself, or under a format that can't hold its templates, and a --table
+// that names no template's target.
 func (in invocation) checkEmitFlags() error {
 	switch {
 	case in.list:
@@ -35,12 +36,54 @@ func (in invocation) checkEmitFlags() error {
 		return errors.New("--out-dir names the folder --emit writes to, and no --emit is given")
 	case len(in.emits) == 0:
 		return nil
-	case in.tableSet:
-		return errors.New("--table names one target, and under --emit each template names its own; drop --table")
 	case in.repeatSet:
 		return fmt.Errorf("--repeat counts one template's records, and under --emit each template has its own count, as in --emit %s=%d; drop --repeat", in.emits[0].Template, in.emits[0].Count)
 	}
+	if err := in.checkEmitTables(); err != nil {
+		return err
+	}
 	return in.checkEmitFormat()
+}
+
+// checkEmitTables rejects a --table under --emit that isn't <template>=<target> for a template
+// the run names, or that names one template's target twice.
+func (in invocation) checkEmitTables() error {
+	named := map[string]bool{}
+	for _, v := range in.tables {
+		template, target, paired := strings.Cut(v, "=")
+		switch {
+		case !paired:
+			return fmt.Errorf("under --emit, --table names one template's target, as in --table %s=%s", in.emits[0].Template, v)
+		case target == "":
+			return fmt.Errorf("--table %s gives an empty target; write --table %s=<target>", v, template)
+		case !in.emitted(template):
+			return fmt.Errorf("--table %s names %s, which no --emit names", v, template)
+		case named[template]:
+			return fmt.Errorf("--table names the target of %s twice", template)
+		}
+		named[template] = true
+	}
+	return nil
+}
+
+func (in invocation) emitted(template string) bool {
+	for _, e := range in.emits {
+		if e.Template == template {
+			return true
+		}
+	}
+	return false
+}
+
+// emitTarget is template's INSERT or COPY target: the one its --table names, else the last
+// segment of its path.
+func (in invocation) emitTarget(template string) string {
+	for _, v := range in.tables {
+		if t, target, _ := strings.Cut(v, "="); t == template {
+			return target
+		}
+	}
+	return fejkdata.PathName(template)
 }
 
 func (in invocation) checkEmitFormat() error {
@@ -87,5 +130,5 @@ func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, create fu
 		defer func() { err = errors.Join(err, file.Close()) }()
 		w = file
 	}
-	return writeRecords(fake, e.Count, in.recordFormat(fejkdata.PathName(e.Template)), w)
+	return writeRecords(fake, e.Count, in.recordFormat(in.emitTarget(e.Template)), w)
 }
