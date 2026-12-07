@@ -353,7 +353,7 @@ these paths; a template reads one as `{/path}`.
 | `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--repeat` and a template on stdin |
 | `--out-dir D` | the folder `--emit` writes to, one file per template, named by the template and the `--format`, such as `customers.csv` (created where missing) |
 | `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format |
-| `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`. Under `--emit`, `--table T=X` names the target of template `T` (repeatable) |
+| `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`, and `auth.` is refused. Under `--emit`, `--table <template>=<target>` names one template's target (repeatable) |
 | `--list` | print every path, then exit; `--emit`, `--format`, `--null-text`, `--out-dir`, `--repeat`, `--separator` and `--table` have no effect here |
 | `--version`, `-h`, `--help` | print, then exit |
 
@@ -738,8 +738,8 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   or null value, so give such a parent a second column.
 - **Output.** Under `--format sql` or `pgcopy` everything goes to stdout, and the last
   segment of a template's path is its INSERT or COPY target, so `eu.users` and `us.users`
-  both write to `users`. `--table auth.users=auth.users` writes the template `auth.users`
-  to the table `users` in the schema `auth` instead, so it and `public.users` stay apart.
+  both write to `users`. To keep them apart, put each in a schema of its own:
+  `--table eu.users=eu.users --table us.users=us.users`.
   With more than one template, `csv`, `tsv`, `ndjson` and `json`
   need `--out-dir <folder>`, which gets one file per template: `customers.csv` and
   `orders.csv`. `--out-dir` works under `sql` and `pgcopy` too.
@@ -761,8 +761,8 @@ A run that can't work is refused with exit code 2 before any row is written:
 - a template reads its own rows, or two templates read each other's;
 - an `--emit` names no category, names one twice, or gives a count outside `0` to `1048576`;
 - the data holds a root category or folder named `run`;
-- a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, or names
-  one template's target twice;
+- a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, names
+  one template's target twice, or leaves a name beside a dot empty, as in `auth.`;
 - `--emit` stands beside `--repeat` or a template on stdin, or under `--format text`.
 
 Data that fails to load stops the run with exit code 1, also before any row is written. A
