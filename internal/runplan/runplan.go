@@ -109,9 +109,9 @@ func checkEmit(e Emit, categories, named map[string]bool) error {
 	return nil
 }
 
-// readNeeds fills rows, unnamed, fresh, drawnFrom and spelledBy from what each category spells. A category's
-// needs are its entries in rows, unnamed and fresh. Each category then gets the needs of what it
-// reads, as inherit says.
+// readNeeds fills rows, unnamed, fresh, drawnFrom and spelledBy from what each category spells.
+// A category's needs are its entries in rows, unnamed and fresh. Each category then gets the needs
+// of what it reads, as inherit says.
 func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	isCategory := map[string]bool{}
 	for _, c := range compiled {
@@ -143,7 +143,8 @@ type links struct {
 	rowsOf     []string
 }
 
-// referenced is what c reads, as c spells it. named holds the templates the run writes.
+// referenced is what c reads, as c spells it, and records c's own needs. named holds the templates
+// the run writes.
 func (p *Plan) referenced(c Category, named, isCategory map[string]bool) links {
 	var read links
 	for _, segs := range c.Reads {
@@ -236,9 +237,11 @@ func (p Plan) refusal(e Emit, emits []Emit) error {
 	return nil
 }
 
-// freshRefusal is why the run can't write e, which draws afresh from a template the run writes, nil
-// where e draws from none but itself. Such a draw is a row the run never writes, so an id it prints
-// matches no written row. A template that draws from itself would only be refused again under /run.
+// freshRefusal is why the run can't write e where e draws afresh from another template the run
+// writes, nil where it doesn't. Such a draw is a row the run never writes, so an id it prints may
+// match no written row, or the wrong one. A draw from e itself is allowed: a category may reference
+// itself, and the /run form would read e's own rows, which refusal refuses. The fix names the read's
+// whole path under /run, which a hidden field isn't written to until item 825 ships.
 func (p Plan) freshRefusal(e Emit) error {
 	for _, read := range sorted(p.fresh[e.Template]) {
 		if from := p.drawnFrom[read]; from != e.Template {
