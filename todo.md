@@ -19,326 +19,326 @@
 | 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
 | 810 | 0.10.0 |  |  | **Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2.1 by 4 | 3.5 |
-| 812 | 0.10.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 811 | 0.10.0 | 810 |  | **Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
-| 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
-| 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
-| 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 3.2 by 3, 1 by 2 | 2.8 |
-| 244 | 0.10.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 2.1 by 4, 3.2 by 3 | 2.5 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
-| 326 | 0.10.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 618 | 0.10.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 624 | 0.10.0 |  |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 630 | 0.10.0 |  |  | **Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 636 | 0.10.0 |  |  | **Add `hr_HR.phone`, drawn from Croatia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 642 | 0.10.0 |  |  | **Add `el_CY.phone`, drawn from Cyprus's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 648 | 0.10.0 |  |  | **Add `cs_CZ.phone`, drawn from Czechia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 654 | 0.10.0 |  |  | **Add `el_GR.phone`, drawn from Greece's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 660 | 0.10.0 |  |  | **Add `hu_HU.phone`, drawn from Hungary's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 666 | 0.10.0 |  |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 672 | 0.10.0 |  |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 678 | 0.10.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 790 | 0.10.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
 | 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
-| 328 | 0.10.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 619 | 0.10.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 625 | 0.10.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 631 | 0.10.0 |  |  | **Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 637 | 0.10.0 |  |  | **Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 643 | 0.10.0 |  |  | **Add `el_CY.company`, `el_CY.email` and `el_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 649 | 0.10.0 |  |  | **Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 655 | 0.10.0 |  |  | **Add `el_GR.company`, `el_GR.email` and `el_GR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 661 | 0.10.0 |  |  | **Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 667 | 0.10.0 |  |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 673 | 0.10.0 |  |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 679 | 0.10.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 791 | 0.10.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 813 | 0.10.0 | 810 |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 522 | 0.10.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 163 | 0.10.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
-| 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 626 | 0.10.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 632 | 0.10.0 |  |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 638 | 0.10.0 |  |  | **Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 644 | 0.10.0 |  |  | **Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 650 | 0.10.0 |  |  | **Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 656 | 0.10.0 |  |  | **Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 662 | 0.10.0 |  |  | **Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 668 | 0.10.0 |  |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 674 | 0.10.0 |  |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 680 | 0.10.0 |  |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 792 | 0.10.0 |  |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 814 | 0.10.0 | 810 |  | **Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 325 | 0.10.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 621 | 0.10.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 627 | 0.10.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 633 | 0.10.0 | 632 |  | **Give `geo/BG`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 639 | 0.10.0 | 638 |  | **Give `geo/HR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 645 | 0.10.0 | 644 |  | **Give `geo/CY`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 651 | 0.10.0 | 650 |  | **Give `geo/CZ`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 657 | 0.10.0 | 656 |  | **Give `geo/GR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 663 | 0.10.0 | 662 |  | **Give `geo/HU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 669 | 0.10.0 | 668 |  | **Give `geo/IE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 675 | 0.10.0 | 674 |  | **Give `geo/IT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 681 | 0.10.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 815 | 0.10.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 828 | 0.10.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 3 by 4 | 1.0 |
-| 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
 | 829 | 0.10.0 |  |  | **Order the README's builtins table so a reader finds a builtin by its name.** | 1 | 1 | 1 | 1 | 2 | 11 by 2 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 806 | 0.11.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
-| 683 | 0.11.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 688 | 0.11.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 689 | 0.11.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 694 | 0.11.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 695 | 0.11.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 700 | 0.11.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 701 | 0.11.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 706 | 0.11.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 707 | 0.11.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 712 | 0.11.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 713 | 0.11.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 718 | 0.11.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 719 | 0.11.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 724 | 0.11.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 725 | 0.11.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 782 | 0.11.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 783 | 0.11.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 778 | 0.11.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 780 | 0.11.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 2 | 3.3 |
-| 252 | 0.11.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
-| 568 | 0.11.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 2 | 2.7 |
-| 220 | 0.11.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 5 by 5 | 2.7 |
-| 30 | 0.11.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 2.6 |
-| 534 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 2.6 |
-| 730 | 0.11.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 733 | 0.11.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 736 | 0.11.0 |  |  | **Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 739 | 0.11.0 |  |  | **Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 742 | 0.11.0 |  |  | **Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 745 | 0.11.0 |  |  | **Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 748 | 0.11.0 |  |  | **Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 751 | 0.11.0 |  |  | **Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 754 | 0.11.0 |  |  | **Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 757 | 0.11.0 |  |  | **Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 760 | 0.11.0 |  |  | **Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 763 | 0.11.0 |  |  | **Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 766 | 0.11.0 |  |  | **Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 769 | 0.11.0 |  |  | **Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 772 | 0.11.0 |  |  | **Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 775 | 0.11.0 |  |  | **Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 255 | 0.11.0 |  |  | **Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 1, 3 by 3, 2 by 2 | 2.5 |
-| 117 | 0.11.0 |  |  | **List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 4 | 2.5 |
-| 596 | 0.11.0 |  | owner | **Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 4 | 2.4 |
-| 168 | 0.11.0 |  | principle | **Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
-| 457 | 0.11.0 |  |  | **Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
-| 257 | 0.11.0 |  |  | **Add `misc.ean`, `upc`, `gtin`, `isbn`, `issn`, `imei`, `asin` and `sku`, with their check digits, under GS1's demo prefix 952 where one applies.** | 2 | 1 | 2 | 3 | 4 | 1 by 2, 2 by 3, 3 by 3 | 2.2 |
-| 684 | 0.11.0 |  |  | **Add `mt_MT.phone`, drawn from Malta's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 690 | 0.11.0 | 688 |  | **Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 696 | 0.11.0 | 694 |  | **Add `pl_PL.phone`, drawn from Poland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 702 | 0.11.0 | 700 |  | **Add `pt_PT.phone`, drawn from Portugal's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 708 | 0.11.0 | 706 |  | **Add `ro_RO.phone`, drawn from Romania's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 714 | 0.11.0 | 712 |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 720 | 0.11.0 | 718 |  | **Add `sl_SI.phone`, drawn from Slovenia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 726 | 0.11.0 | 724 |  | **Add `es_ES.phone`, drawn from Spain's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 784 | 0.11.0 | 782 |  | **Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
-| 389 | 0.11.0 |  |  | **Add `misc.rrule`, recurrence rules a test checks against RFC 5545's grammar.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2 by 1, 3 by 2 | 2.2 |
-| 530 | 0.11.0 |  |  | **Draw `en_US.ssn` from the series the SSA never issues, area `000`, `666` or `900` to `999`, and say in the README which checker refuses it.** | 2 | 2 | 2 | 4 | 3 | 3.3 by 6 | 2.2 |
-| 406 | 0.11.0 |  |  | **Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.** | 2 | 1 | 1 | 2 | 2 | 1 by 2, 4 by 2 | 2.2 |
-| 570 | 0.11.0 |  |  | **Ship odd valid emails, and invalid ones under an `invalid` path.** | 1 | 1 | 1 | 1 | 3 | 1 by 3, 3 by 2 | 2.2 |
-| 260 | 0.11.0 |  |  | **Add `misc.element`, `misc.unit` and `misc.planet`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 2 | 2.1 |
-| 261 | 0.11.0 |  |  | **Add `misc.animal` by class, and `misc.plant`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 2 | 2.1 |
-| 164 | 0.11.0 |  |  | **Let a table's format or a cell bind a name, which lives in that format or cell and keeps one pick through the draw.** | 2 | 1 | 2 | 3 | 2 | 1 by 1, 4 by 3 | 2.1 |
-| 262 | 0.11.0 |  |  | **Add `misc.bloodtype`, weighted by its global distribution.** | 1 | 2 | 1 | 2 | 1 | 1 by 1, 2 by 1, 3.2 by 1 | 2.0 |
-| 50 | 0.11.0 |  |  | **Reword `prove`'s refusal of a typed column reading a row, `{/region}`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 52 | 0.11.0 |  |  | **Name the file a link error comes from beside its category path, `sub.x (/d/a/sub/x.json): …`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 92 | 0.11.0 |  |  | **Name the hyphenated field in a `calc`'s refusal, and say to rename it: today `{calc(postal-code * 2)}` reports `no field "postal"`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 219 | 0.11.0 |  |  | **Name the path and the Go type where a struct field's type cannot hold what its tag renders: `sv_SE.person renders text, which int cannot hold`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 221 | 0.11.0 |  |  | **Refuse two references under a record `--format` by saying a run renders one record: today `{/users}{/orders}` reports that an inline record has no fields.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 224 | 0.11.0 |  |  | **Name the module in every error about its manifest or its files: today an `fs.FS` module's errors name only the file inside it.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 228 | 0.11.0 |  |  | **Offer `{/path as p}` where a token starts with a name nothing binds and no loaded path starts with, in a record's format too: today `{p.first}` with `p` unbound suggests `{/p.first}`.** | 2 | 1 | 1 | 2 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 229 | 0.11.0 |  |  | **Name the line and column where JSON parsing stopped, when a template that opens like a JSON object then fails as a format string.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
-| 602 | 0.11.0 |  |  | **Render a second template from the npm package in under 10 ms, today about 100 ms, by keeping the loaded data between renders.** | 2 | 1 | 2 | 3 | 3 | 1.2 by 3, 12 by 2 | 2.0 |
-| 38 | 0.11.0 |  | defect | **Compare `calcParser.binary`'s operator as a rune.** | 1 | 1 | 2 | 2 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 44 | 0.11.0 |  |  | **Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 45 | 0.11.0 |  |  | **Name the node a selector follows in `childNamed`'s refusal.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 49 | 0.11.0 |  |  | **Report a CRLF rows file holding only its header as having no rows.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 110 | 0.11.0 |  |  | **Refuse an empty segment in a path `Fake` and `FakeRecord` take, as a reference does: `sv_SE.person.` reports `path has an empty segment`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 225 | 0.11.0 |  |  | **Drop "a field cannot be named weight" from the refusal of a `weight` that is no number, and name the column a table's `weight` reads.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
-| 355 | 0.11.0 |  |  | **Run `docker build .` and the Packages dry run on a release commit.** | 2 | 2 | 2 | 4 | 2 | 1.1 by 3 | 1.8 |
-| 181 | 0.11.0 |  | decision | **Fail a load where two sources define one category, unless the library's option or the CLI's flag says the later replaces the earlier, and then make every read reach the replacement.** | 4 | 1 | 3 | 6 | 4 | 1 by 2, 5 by 5 | 1.8 |
-| 81 | 0.11.0 |  | decision | **Refuse at load every `calc` operand not proven numeric and every divisor not proven nonzero, in a string column too.** | 3 | 1 | 3 | 5 | 4 | 1 by 1, 5 by 4, 3 by 2 | 1.8 |
-| 35 | 0.11.0 |  |  | **Add `{base64url(n)}` for JWT shapes.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 2 | 1.7 |
-| 265 | 0.11.0 |  |  | **Add `misc.commit` messages, branch names and `sha`s.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 2 | 1.7 |
-| 258 | 0.11.0 |  |  | **Add `misc.product` names, adjectives, materials and departments, and `misc.garmentsize`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 3 | 1.7 |
-| 266 | 0.11.0 |  |  | **Add `misc.password`, `hash`, `jwt`, `slug`, `hostname`, `avatar` and `placeholderimage`.** | 1 | 1 | 1 | 1 | 3 | 1 by 1, 2 by 3 | 1.7 |
-| 605 | 0.11.0 |  |  | **Run linked templates from the Python and npm packages, with a function that takes each template and its count.** | 2 | 2 | 3 | 5 | 3 | 1.3 by 4 | 1.7 |
-| 196 | 0.11.0 |  | decision | **Name, in the error for a reference nothing loaded provides, the module the reader's manifest reads by default that would provide it, or say none does.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 5 by 6 | 1.7 |
-| 263 | 0.11.0 |  |  | **Add `misc.color` names with their hex, rgb, hsl and cmyk forms.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 1 | 1.7 |
-| 685 | 0.11.0 |  |  | **Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 691 | 0.11.0 | 688 |  | **Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 697 | 0.11.0 | 694 |  | **Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 703 | 0.11.0 | 700 |  | **Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 709 | 0.11.0 | 706 |  | **Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 715 | 0.11.0 | 712 |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 721 | 0.11.0 | 718 |  | **Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 727 | 0.11.0 | 724 |  | **Add `es_ES.company`, `es_ES.email` and `es_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 731 | 0.11.0 | 730 |  | **Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 732 | 0.11.0 | 626, 730 |  | **Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 734 | 0.11.0 | 733 |  | **Add `de_BE.company`, `de_BE.email` and `de_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 735 | 0.11.0 | 626, 733 |  | **Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 737 | 0.11.0 | 736 |  | **Add `lb_LU.company`, `lb_LU.email` and `lb_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 738 | 0.11.0 | 680, 736 |  | **Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 740 | 0.11.0 | 739 |  | **Add `de_LU.company`, `de_LU.email` and `de_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 741 | 0.11.0 | 680, 739 |  | **Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 743 | 0.11.0 | 742 |  | **Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 744 | 0.11.0 | 742 |  | **Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 746 | 0.11.0 | 745 |  | **Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 747 | 0.11.0 | 668, 745 |  | **Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 749 | 0.11.0 | 748 |  | **Add `en_MT.company`, `en_MT.email` and `en_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 686 | 0.11.0 |  |  | **Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 750 | 0.11.0 | 686, 748 |  | **Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 752 | 0.11.0 | 751 |  | **Add `tr_CY.company`, `tr_CY.email` and `tr_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 753 | 0.11.0 | 644, 751 |  | **Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 755 | 0.11.0 | 754 |  | **Add `ca_ES.company`, `ca_ES.email` and `ca_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 728 | 0.11.0 | 724 |  | **Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 756 | 0.11.0 | 728, 754 |  | **Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 758 | 0.11.0 | 757 |  | **Add `eu_ES.company`, `eu_ES.email` and `eu_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 759 | 0.11.0 | 728, 757 |  | **Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 761 | 0.11.0 | 760 |  | **Add `gl_ES.company`, `gl_ES.email` and `gl_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 762 | 0.11.0 | 728, 760 |  | **Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 764 | 0.11.0 | 763 |  | **Add `fy_NL.company`, `fy_NL.email` and `fy_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 692 | 0.11.0 | 688 |  | **Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 765 | 0.11.0 | 692, 763 |  | **Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 767 | 0.11.0 | 766 |  | **Add `de_IT.company`, `de_IT.email` and `de_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 768 | 0.11.0 | 674, 766 |  | **Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 770 | 0.11.0 | 769 |  | **Add `se_NO.company`, `se_NO.email` and `se_NO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 771 | 0.11.0 | 769 |  | **Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 773 | 0.11.0 | 772 |  | **Add `se_SE.company`, `se_SE.email` and `se_SE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 774 | 0.11.0 | 772 |  | **Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 776 | 0.11.0 | 775 |  | **Add `se_FI.company`, `se_FI.email` and `se_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 777 | 0.11.0 | 775 |  | **Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 779 | 0.11.0 | 778 |  | **Add `sv_AX.company`, `sv_AX.email` and `sv_AX.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 785 | 0.11.0 | 782 |  | **Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 405 | 0.11.0 |  |  | **Let `repeat` take a range, such as 5 to 15, drawing the count on each render.** | 2 | 1 | 1 | 2 | 3 | 1 by 2, 4 by 2 | 1.7 |
-| 13 | 0.11.0 |  | defect | **Place xlsx cells by their `r` reference in `data-import/xlsx.py`.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.2 by 2 | 1.6 |
-| 165 | 0.11.0 |  |  | **Let a table carry `name` with neither `key` nor `parent`, and list the rows a name matches by their line where it matches several.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 2 | 1.6 |
-| 166 | 0.11.0 |  |  | **Let a key or name cell hold a bracket, a brace, a double quote or a pipe, so the table loads, its row draws at random, and only a selector cannot reach it.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 2 | 1.6 |
-| 39 | 0.11.0 |  |  | **Stop the `fence.FieldKinds` suggestion naming a field's own kind or a narrower one.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
-| 42 | 0.11.0 |  |  | **Refuse a struct tag's `datatype` other than its Go type's before proving its values, as the README's Library section promises.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
-| 46 | 0.11.0 |  |  | **Report the same error every load for a table with two bad options.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
-| 51 | 0.11.0 |  |  | **Spell a table one way across the errors that name it.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
-| 115 | 0.11.0 |  |  | **Spell a rows file's line one way in every error, naming the file.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
-| 259 | 0.11.0 |  |  | **Add `misc.airport` with its IATA and ICAO codes, territory and municipality, `misc.airline`, `misc.aircraft`, and `misc.flight`, `seat` and `pnr`.** | 2 | 2 | 1 | 3 | 5 | 1 by 2, 2 by 4, 3.2 by 3 | 1.5 |
-| 610 | 0.11.0 |  | owner | **Set `@larvit/fejkdata`'s publishing access to "Require two-factor authentication and disallow tokens", and check its live page, once 0.9.0 is published.** | 1 | 1 | 2 | 2 | 1 | 1.1 by 2 | 1.5 |
-| 571 | 0.11.0 |  |  | **Ship odd dates, prices and numbers at their boundaries.** | 1 | 1 | 1 | 1 | 3 | 1 by 3 | 1.4 |
-| 267 | 0.11.0 |  |  | **Add `misc.book` titles and authors, `misc.genre`, `misc.instrument`, and `misc.dish` and `misc.ingredient`.** | 1 | 2 | 1 | 2 | 4 | 1 by 1, 2 by 2, 3.2 by 2 | 1.4 |
-| 32 | 0.11.0 |  |  | **Add `misc.browser` as the parent of `misc.useragent`, so `misc.browser[Chrome].useragent` resolves.** | 2 | 1 | 1 | 2 | 3 | 1 by 1, 2 by 2 | 1.3 |
-| 264 | 0.11.0 |  |  | **Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2 | 1.3 |
-| 268 | 0.11.0 |  |  | **Add `misc.lorem`, `hacker`, `hipster`, `catchphrase`, `buzzword` and `quote`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2 | 1.3 |
-| 387 | 0.11.0 |  |  | **Let a template draw a number from a bounded normal distribution, so durations and start times cluster without weighted ranges.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 4 by 1 | 1.3 |
-| 109 | 0.11.0 |  | principle | **Indent every script under `data-import/` with hard tabs, as `AGENTS.md` requires and `release-tooling/` does.** | 1 | 2 | 1 | 2 | 4 | code health by 1 | 1.3 |
-| 91 | 0.11.0 |  |  | **Accept a path through a name as a `calc` operand, so `{/misc.coordinate as c}{c}: {calc(c.lat * 60)}` computes from the coordinate `{c}` prints.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 4 | 1.3 |
-| 23 | 0.11.0 |  |  | **Give every other shipped category that could reach something real a path that never does.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 3.3 by 6 | 1.3 |
-| 158 | 0.11.0 |  |  | **Drop a UTF-8 byte order mark that starts stdin, and say in the README how to stop PowerShell 5.1 sending `Göteborg` as `G?teborg`.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
-| 194 | 0.11.0 |  | decision | **Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.** | 2 | 1 | 2 | 3 | 4 | 1 by 1, 5 by 4 | 1.2 |
-| 573 | 0.11.0 | 568, 569, 570, 571, 572 |  | **Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 2 | 1.2 |
-| 698 | 0.11.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 704 | 0.11.0 | 700 |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 710 | 0.11.0 | 706 |  | **Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 716 | 0.11.0 | 712 |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 722 | 0.11.0 | 718 |  | **Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 781 | 0.11.0 | 778 |  | **Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 786 | 0.11.0 | 782 |  | **Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 269 | 0.11.0 |  |  | **Add `misc.direction`, `misc.continent` and `misc.ulid`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 1 | 1.2 |
-| 361 | 0.11.0 |  |  | **Test `@larvit/fejkdata` in the gate on Node, Bun, Deno and a headless browser, and pin that its seeded renders match the Go library's byte for byte.** | 3 | 1 | 2 | 4 | 4 | 1.2 by 4 | 1.2 |
-| 687 | 0.11.0 | 686 |  | **Give `geo/MT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 693 | 0.11.0 | 692 |  | **Give `geo/NL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 699 | 0.11.0 | 698 |  | **Give `geo/PL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 705 | 0.11.0 | 704 |  | **Give `geo/PT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 711 | 0.11.0 | 710 |  | **Give `geo/RO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 717 | 0.11.0 | 716 |  | **Give `geo/SK`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 723 | 0.11.0 | 722 |  | **Give `geo/SI`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 729 | 0.11.0 | 728 |  | **Give `geo/ES`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 787 | 0.11.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
-| 161 | 0.11.0 |  |  | **Let a field whose name starts or ends with whitespace be bound to a name, or refuse such an identifier, so `{ x as p}` means one thing.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 1 | 1.1 |
-| 29 | 0.11.0 |  |  | **Let a path go from a selected row into the template beside its family: `geo.US.locality[1714000].address`.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 3 | 1.0 |
-| 604 | 0.11.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 5 | 1 by 3, 5 by 3 | 1.0 |
-| 544 | 0.11.0 |  |  | **Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.** | 3 | 3 | 2 | 6 | 3 | 12 by 3 | 1.0 |
-| 36 | 0.11.0 |  |  | **Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.** | 3 | 1 | 2 | 4 | 6 | 1 by 3, 5 by 7 | 0.9 |
-| 802 | 0.11.0 |  |  | **Cite Eurostat's reuse policy, not CC BY 4.0, as the licence of the statistical data in `DATA-LICENSES.md`.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
-| 56 | 0.11.0 |  | defect | **Build on a manual run of `test.yml` on `main`.** | 1 | 2 | 1 | 2 | 1 | 1.1 by 1 | 0.7 |
-| 53 | 0.11.0 |  |  | **Let a table column carry a `datatype`, so `--format json` writes `"safe": true` and `--format sql` a boolean.** | 3 | 1 | 2 | 4 | 5 | 1 by 2, 4 by 2 | 0.7 |
-| 404 | 0.11.0 |  |  | **Let a template in a `repeat` or a choice item bind a name to a path through an enclosing name, `{l.street as s}`, so each render draws a fresh row inside the enclosing pick.** | 3 | 2 | 2 | 5 | 6 | 1 by 3, 4 by 4 | 0.6 |
-| 55 | 0.11.0 |  |  | **Document `ErrNoColumns` and `MaxRepeat` in the README's Library section.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
-| 75 | 0.11.0 |  |  | **Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.** | 2 | 1 | 1 | 2 | 5 | 1 by 1, 4 by 3 | 0.6 |
-| 17 | 0.11.0 |  |  | **Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.** | 3 | 1 | 3 | 5 | 6 | 1 by 1, 4 by 3, 2 by 2 | 0.5 |
-| 816 | 0.11.0 |  |  | **Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.** | 3 | 2 | 2 | 5 | 7 | 1 by 3, 2.1 by 4, 3 by 3 | 0.5 |
-| 14 | 0.11.0 |  |  | **Spell `misc.creditcard`'s digit runs `{digits(n)}`.** | 1 | 1 | 1 | 1 | 2 | 4 by 1 | 0.5 |
-| 33 | 0.11.0 |  |  | **Group `data/misc` into folders where a group name makes a path easier to guess.** | 3 | 1 | 3 | 5 | 5 | 1 by 1, 4 by 2 | 0.5 |
-| 193 | 0.11.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 2 by 3 | 0.4 |
-| 407 | 0.11.0 |  |  | **Let a choice deal its items in exact counts across a run's renders, so 200 issues hold exactly 4 in progress, where weights only approach it.** | 3 | 2 | 2 | 5 | 6 | 1 by 3 | 0.3 |
-| 129 | 0.11.0 |  | decision | **Take a template wherever the library renders, so `fake:"{/sv_SE.person.first}"` and `Fake("{/sv_SE.person}")` render, and text with no `{…}` prints as written, as the CLI already does.** | 4 | 1 | 3 | 6 | 8 | 1 by 3, 4 by 7 | 0.2 |
-| 41 | 0.11.0 |  | decision | **Key every table by one key column, as the decision "A table selects by one key column, a code, never a free-form name" states.** | 4 | 1 | 3 | 6 | 7 | 1 by 1, 4 by 4 | 0.2 |
-| 186 | 0.11.0 |  | decision | **Load a module carrying functions through an option of its own, its functions reaching the generator's randomness and date through an interface the root declares.** | 4 | 1 | 3 | 6 | 7 | 1 by 3 | 0.2 |
-| 64 | 0.12.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 2.6 |
-| 578 | 0.12.0 |  |  | **Draw number ranges, fractions, `bis`, `ter` and `quater`, and house names as odd house numbers.** | 2 | 1 | 2 | 3 | 3 | 2.1 by 2, 1 by 3 | 2.2 |
-| 576 | 0.12.0 |  |  | **Offer a gender value that can be nonbinary, undisclosed or unknown, beside the two-valued `sex` that names and ids read.** | 2 | 1 | 2 | 3 | 3 | 1 by 3, 2.1 by 1 | 1.8 |
-| 577 | 0.12.0 |  |  | **Draw apartments, floors, staircases, c/o and company lines, PO boxes and poste restante as optional address parts in each country.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 5, 1 by 4 | 0.9 |
-| 580 | 0.12.0 | 577 |  | **Offer addresses of one, three, four and five lines, with and without a country line.** | 2 | 1 | 2 | 3 | 3 | 2.1 by 2, 1 by 2 | 1.8 |
-| 583 | 0.12.0 |  |  | **Draw `en_US.phone.international`, and ship odd phone numbers: extensions, vanity letters, `00` prefixes, odd spacing, non-ASCII digits, and invalid ones.** | 2 | 2 | 2 | 4 | 4 | 2.1 by 2, 1 by 3 | 1.5 |
-| 581 | 0.12.0 |  |  | **Ship odd addresses from countries outside the shipped ones.** | 1 | 2 | 1 | 2 | 3 | 1 by 3 | 1.4 |
-| 584 | 0.12.0 |  |  | **Draw a datetime in any zone with its true offset that day, and the local times that a clock change skips or repeats.** | 3 | 1 | 2 | 4 | 5 | 1 by 5, 3 by 3 | 1.4 |
-| 62 | 0.12.0 |  |  | **Add `{btc()}` and `{eth()}`.** | 2 | 1 | 2 | 3 | 4 | 1 by 1, 2 by 2, 3 by 2 | 1.4 |
-| 582 | 0.12.0 |  |  | **Draw the longest, the shortest and the non-ASCII places, and the postal codes that many places share, by path.** | 2 | 1 | 1 | 2 | 3 | 1 by 2, 3 by 1 | 1.3 |
-| 574 | 0.12.0 |  |  | **Draw a middle name, an initial, a suffix and a title after the name in each locale's `person` where people there use them.** | 3 | 1 | 2 | 4 | 5 | 2.1 by 4, 1 by 3 | 1.2 |
-| 575 | 0.12.0 |  |  | **Offer a person's previous, preferred and legal name as values that agree with the person.** | 2 | 1 | 2 | 3 | 4 | 2.1 by 2, 1 by 2 | 1.2 |
-| 579 | 0.12.0 |  |  | **Ship localities with no street, with an address that names the locality and a number.** | 3 | 2 | 2 | 5 | 5 | 2.1 by 3, 3.2 by 2 | 0.8 |
-| 59 | 0.12.0 |  |  | **Promise in `Generator`'s godoc that its renders run one at a time.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
-| 65 | 0.12.0 |  |  | **Hold every change `AGENTS.md` says owes a `CHANGELOG.md` entry to one in CI.** | 2 | 2 | 1 | 3 | 3 | 1 by 1 | 0.5 |
-| 587 | 0.13.0 |  | question | **Decide whether an `--edge 5%` flag mixes odd values into any template, once the odd-value tables have been in use.** | 1 | 2 | 1 | 2 | 1 | 1 by 3 | 2.3 |
-| 585 | 0.13.0 |  |  | **Add `nfc` and `nfd` transforms.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 4 by 1 | 1.3 |
-| 591 | 0.13.0 |  |  | **Ship skipped days and ambiguous date spellings.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
-| 592 | 0.13.0 |  |  | **Ship odd company names, such as `! LTD`, script-like names, emoji, digits only and very long ones.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
-| 590 | 0.13.0 |  |  | **Ship odd URLs, file names, version numbers and IP spellings.** | 1 | 1 | 1 | 1 | 3 | 1 by 2 | 0.9 |
-| 595 | 0.13.0 |  |  | **Let a CLI flag make CSV cells that start a spreadsheet formula harmless.** | 2 | 1 | 2 | 3 | 3 | 1 by 2 | 0.9 |
-| 588 | 0.13.0 |  |  | **Draw each row of a table exactly once, so a test run covers every odd value rather than some by chance.** | 3 | 1 | 2 | 4 | 5 | 1 by 4, 4 by 1 | 0.9 |
-| 594 | 0.13.0 |  |  | **Give `misc.territory` every currency and calling code a territory uses, and add Kosovo and Antarctica.** | 3 | 2 | 2 | 5 | 5 | 3.2 by 3, 1 by 2 | 0.8 |
-| 586 | 0.13.0 |  |  | **Add transforms that make a value messy: stray spaces, doubled spaces, a case flip, a typo and broken encoding.** | 2 | 1 | 2 | 3 | 5 | 1 by 4 | 0.8 |
-| 472 | 0.14.0 |  | question | **Decide how the shipped data is split into files and modules before it reaches the first size wall.** | 1 | 2 | 1 | 2 | 1 | 2 by 3 | 2.0 |
-| 471 | 0.14.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 2.9 |
-| 473 | 0.14.0 | 469 | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 12.3 by 3 | 1.6 |
-| 468 | 0.14.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 12.3 by 3 | 1.5 |
-| 465 | 0.14.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 12.2 by 8 | 0.2 |
-| 470 | 0.14.0 | 465 | decision | **Hold a parsed block of a table as its text and its row offsets, not one string per cell.** | 3 | 1 | 3 | 5 | 6 | 1 by 2 | 0.2 |
-| 206 | 0.15.0 |  |  | **Add `zh_CN` with its given names by sex, last names and titles, and `zh_CN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 277 | 0.15.0 | 206 |  | **Add `zh_CN`'s national personal id, the 18-digit resident identity card number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 208 | 0.15.0 |  |  | **Add `es_MX` with its given names by sex, last names and titles, and `es_MX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 282 | 0.15.0 | 208 |  | **Add `es_MX`'s national personal id, the CURP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 212 | 0.15.0 |  |  | **Add `pt_BR` with its given names by sex, last names and titles, and `pt_BR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 287 | 0.15.0 | 212 |  | **Add `pt_BR`'s national personal id, the CPF, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 207 | 0.15.0 |  |  | **Add `hi_IN` with its given names by sex, last names and titles, and `hi_IN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 306 | 0.15.0 | 207 |  | **Add `hi_IN`'s national personal id, the Aadhaar number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 209 | 0.15.0 |  | decision | **Add `ar_EG` with its given names by sex, last names and titles, and `ar_EG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 310 | 0.15.0 | 209 |  | **Add `ar_EG`'s national personal id, the national ID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 211 | 0.15.0 |  |  | **Add `bn_BD` with its given names by sex, last names and titles, and `bn_BD.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 314 | 0.15.0 | 211 |  | **Add `bn_BD`'s national personal id, the NID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 213 | 0.15.0 |  |  | **Add `id_ID` with its given names by sex, last names and titles, and `id_ID.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 318 | 0.15.0 | 213 |  | **Add `id_ID`'s national personal id, the NIK, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 214 | 0.15.0 |  | decision | **Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
-| 322 | 0.15.0 | 214 |  | **Add `ur_PK`'s national personal id, the CNIC number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 812 | 0.11.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
+| 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
+| 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
+| 569 | 0.11.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
+| 826 | 0.11.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 3.2 by 3, 1 by 2 | 2.8 |
+| 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 2.1 by 4, 3.2 by 3 | 2.5 |
+| 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 618 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 624 | 0.11.0 |  |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 630 | 0.11.0 |  |  | **Add `bg_BG.phone`, drawn from Bulgaria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 636 | 0.11.0 |  |  | **Add `hr_HR.phone`, drawn from Croatia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 642 | 0.11.0 |  |  | **Add `el_CY.phone`, drawn from Cyprus's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 648 | 0.11.0 |  |  | **Add `cs_CZ.phone`, drawn from Czechia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 654 | 0.11.0 |  |  | **Add `el_GR.phone`, drawn from Greece's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 660 | 0.11.0 |  |  | **Add `hu_HU.phone`, drawn from Hungary's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 666 | 0.11.0 |  |  | **Add `en_IE.phone`, drawn from Ireland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 672 | 0.11.0 |  |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 678 | 0.11.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 790 | 0.11.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 328 | 0.11.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 619 | 0.11.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 625 | 0.11.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 631 | 0.11.0 |  |  | **Add `bg_BG.company`, `bg_BG.email` and `bg_BG.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 637 | 0.11.0 |  |  | **Add `hr_HR.company`, `hr_HR.email` and `hr_HR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 643 | 0.11.0 |  |  | **Add `el_CY.company`, `el_CY.email` and `el_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 649 | 0.11.0 |  |  | **Add `cs_CZ.company`, `cs_CZ.email` and `cs_CZ.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 655 | 0.11.0 |  |  | **Add `el_GR.company`, `el_GR.email` and `el_GR.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 661 | 0.11.0 |  |  | **Add `hu_HU.company`, `hu_HU.email` and `hu_HU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 667 | 0.11.0 |  |  | **Add `en_IE.company`, `en_IE.email` and `en_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 673 | 0.11.0 |  |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 679 | 0.11.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 791 | 0.11.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 813 | 0.11.0 | 810 |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 522 | 0.11.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
+| 324 | 0.11.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 620 | 0.11.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 626 | 0.11.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 632 | 0.11.0 |  |  | **Add `geo/BG` with Bulgaria's places and postal codes, and `bg_BG.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 638 | 0.11.0 |  |  | **Add `geo/HR` with Croatia's places and postal codes, and `hr_HR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 644 | 0.11.0 |  |  | **Add `geo/CY` with Cyprus's places and postal codes, and `el_CY.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 650 | 0.11.0 |  |  | **Add `geo/CZ` with Czechia's places and postal codes, and `cs_CZ.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 656 | 0.11.0 |  |  | **Add `geo/GR` with Greece's places and postal codes, and `el_GR.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 662 | 0.11.0 |  |  | **Add `geo/HU` with Hungary's places and postal codes, and `hu_HU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 668 | 0.11.0 |  |  | **Add `geo/IE` with Ireland's places and postal codes, and `en_IE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 674 | 0.11.0 |  |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 680 | 0.11.0 |  |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 792 | 0.11.0 |  |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 814 | 0.11.0 | 810 |  | **Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 325 | 0.11.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 621 | 0.11.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 627 | 0.11.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 633 | 0.11.0 | 632 |  | **Give `geo/BG`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 639 | 0.11.0 | 638 |  | **Give `geo/HR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 645 | 0.11.0 | 644 |  | **Give `geo/CY`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 651 | 0.11.0 | 650 |  | **Give `geo/CZ`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 657 | 0.11.0 | 656 |  | **Give `geo/GR`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 663 | 0.11.0 | 662 |  | **Give `geo/HU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 669 | 0.11.0 | 668 |  | **Give `geo/IE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 675 | 0.11.0 | 674 |  | **Give `geo/IT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 681 | 0.11.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 793 | 0.11.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 815 | 0.11.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 3 by 4 | 1.0 |
+| 497 | 0.11.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
+| 806 | 0.12.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
+| 683 | 0.12.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 688 | 0.12.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 689 | 0.12.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 694 | 0.12.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 695 | 0.12.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 700 | 0.12.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 701 | 0.12.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 706 | 0.12.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 707 | 0.12.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 712 | 0.12.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 713 | 0.12.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 718 | 0.12.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 719 | 0.12.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 724 | 0.12.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 725 | 0.12.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 782 | 0.12.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 783 | 0.12.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 778 | 0.12.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 780 | 0.12.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 2.1 by 3, 3 by 2 | 3.3 |
+| 252 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 2.9 |
+| 568 | 0.12.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 2 | 2.7 |
+| 220 | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 5 by 5 | 2.7 |
+| 30 | 0.12.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 2.6 |
+| 534 | 0.12.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 2.6 |
+| 730 | 0.12.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 733 | 0.12.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 736 | 0.12.0 |  |  | **Add `lb_LU` with its given names by sex, last names and titles, and `lb_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 739 | 0.12.0 |  |  | **Add `de_LU` with its given names by sex, last names and titles, and `de_LU.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 742 | 0.12.0 |  |  | **Add `sv_FI` with its given names by sex, last names and titles, and `sv_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 745 | 0.12.0 |  |  | **Add `ga_IE` with its given names by sex, last names and titles, and `ga_IE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 748 | 0.12.0 |  |  | **Add `en_MT` with its given names by sex, last names and titles, and `en_MT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 751 | 0.12.0 |  |  | **Add `tr_CY` with its given names by sex, last names and titles, and `tr_CY.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 754 | 0.12.0 |  |  | **Add `ca_ES` with its given names by sex, last names and titles, and `ca_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 757 | 0.12.0 |  |  | **Add `eu_ES` with its given names by sex, last names and titles, and `eu_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 760 | 0.12.0 |  |  | **Add `gl_ES` with its given names by sex, last names and titles, and `gl_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 763 | 0.12.0 |  |  | **Add `fy_NL` with its given names by sex, last names and titles, and `fy_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 766 | 0.12.0 |  |  | **Add `de_IT` with its given names by sex, last names and titles, and `de_IT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 769 | 0.12.0 |  |  | **Add `se_NO` with its given names by sex, last names and titles, and `se_NO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 772 | 0.12.0 |  |  | **Add `se_SE` with its given names by sex, last names and titles, and `se_SE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 775 | 0.12.0 |  |  | **Add `se_FI` with its given names by sex, last names and titles, and `se_FI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 255 | 0.12.0 |  |  | **Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 1, 3 by 3, 2 by 2 | 2.5 |
+| 117 | 0.12.0 |  |  | **List the fields of what a path has reached when its next segment names one that is not there: `{/word as a}{a.zz}` reports `no field "zz"; word has w`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 4 | 2.5 |
+| 596 | 0.12.0 |  | owner | **Publish an article on why Nordic test data needs national ids and addresses that match, and post fejkdata where Go and testing developers ask for tools.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 4 | 2.4 |
+| 168 | 0.12.0 |  | principle | **Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
+| 457 | 0.12.0 |  |  | **Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 2.3 |
+| 257 | 0.12.0 |  |  | **Add `misc.ean`, `upc`, `gtin`, `isbn`, `issn`, `imei`, `asin` and `sku`, with their check digits, under GS1's demo prefix 952 where one applies.** | 2 | 1 | 2 | 3 | 4 | 1 by 2, 2 by 3, 3 by 3 | 2.2 |
+| 684 | 0.12.0 |  |  | **Add `mt_MT.phone`, drawn from Malta's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 690 | 0.12.0 | 688 |  | **Add `nl_NL.phone`, drawn from the Netherlands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 696 | 0.12.0 | 694 |  | **Add `pl_PL.phone`, drawn from Poland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 702 | 0.12.0 | 700 |  | **Add `pt_PT.phone`, drawn from Portugal's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 708 | 0.12.0 | 706 |  | **Add `ro_RO.phone`, drawn from Romania's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 714 | 0.12.0 | 712 |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 720 | 0.12.0 | 718 |  | **Add `sl_SI.phone`, drawn from Slovenia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 726 | 0.12.0 | 724 |  | **Add `es_ES.phone`, drawn from Spain's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 784 | 0.12.0 | 782 |  | **Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2.1 by 3 | 2.2 |
+| 389 | 0.12.0 |  |  | **Add `misc.rrule`, recurrence rules a test checks against RFC 5545's grammar.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 2 by 1, 3 by 2 | 2.2 |
+| 530 | 0.12.0 |  |  | **Draw `en_US.ssn` from the series the SSA never issues, area `000`, `666` or `900` to `999`, and say in the README which checker refuses it.** | 2 | 2 | 2 | 4 | 3 | 3.3 by 6 | 2.2 |
+| 406 | 0.12.0 |  |  | **Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.** | 2 | 1 | 1 | 2 | 2 | 1 by 2, 4 by 2 | 2.2 |
+| 570 | 0.12.0 |  |  | **Ship odd valid emails, and invalid ones under an `invalid` path.** | 1 | 1 | 1 | 1 | 3 | 1 by 3, 3 by 2 | 2.2 |
+| 260 | 0.12.0 |  |  | **Add `misc.element`, `misc.unit` and `misc.planet`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 2 | 2.1 |
+| 261 | 0.12.0 |  |  | **Add `misc.animal` by class, and `misc.plant`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 2 | 2.1 |
+| 164 | 0.12.0 |  |  | **Let a table's format or a cell bind a name, which lives in that format or cell and keeps one pick through the draw.** | 2 | 1 | 2 | 3 | 2 | 1 by 1, 4 by 3 | 2.1 |
+| 262 | 0.12.0 |  |  | **Add `misc.bloodtype`, weighted by its global distribution.** | 1 | 2 | 1 | 2 | 1 | 1 by 1, 2 by 1, 3.2 by 1 | 2.0 |
+| 50 | 0.12.0 |  |  | **Reword `prove`'s refusal of a typed column reading a row, `{/region}`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 52 | 0.12.0 |  |  | **Name the file a link error comes from beside its category path, `sub.x (/d/a/sub/x.json): …`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 92 | 0.12.0 |  |  | **Name the hyphenated field in a `calc`'s refusal, and say to rename it: today `{calc(postal-code * 2)}` reports `no field "postal"`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 219 | 0.12.0 |  |  | **Name the path and the Go type where a struct field's type cannot hold what its tag renders: `sv_SE.person renders text, which int cannot hold`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 221 | 0.12.0 |  |  | **Refuse two references under a record `--format` by saying a run renders one record: today `{/users}{/orders}` reports that an inline record has no fields.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 224 | 0.12.0 |  |  | **Name the module in every error about its manifest or its files: today an `fs.FS` module's errors name only the file inside it.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 228 | 0.12.0 |  |  | **Offer `{/path as p}` where a token starts with a name nothing binds and no loaded path starts with, in a record's format too: today `{p.first}` with `p` unbound suggests `{/p.first}`.** | 2 | 1 | 1 | 2 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 229 | 0.12.0 |  |  | **Name the line and column where JSON parsing stopped, when a template that opens like a JSON object then fails as a format string.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 3 | 2.0 |
+| 602 | 0.12.0 |  |  | **Render a second template from the npm package in under 10 ms, today about 100 ms, by keeping the loaded data between renders.** | 2 | 1 | 2 | 3 | 3 | 1.2 by 3, 12 by 2 | 2.0 |
+| 38 | 0.12.0 |  | defect | **Compare `calcParser.binary`'s operator as a rune.** | 1 | 1 | 2 | 2 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 44 | 0.12.0 |  |  | **Have `misc.tld[se]` select the row keyed `.se`, or have its miss name `[.se]`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 45 | 0.12.0 |  |  | **Name the node a selector follows in `childNamed`'s refusal.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 49 | 0.12.0 |  |  | **Report a CRLF rows file holding only its header as having no rows.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 110 | 0.12.0 |  |  | **Refuse an empty segment in a path `Fake` and `FakeRecord` take, as a reference does: `sv_SE.person.` reports `path has an empty segment`.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 225 | 0.12.0 |  |  | **Drop "a field cannot be named weight" from the refusal of a `weight` that is no number, and name the column a table's `weight` reads.** | 1 | 1 | 1 | 1 | 1 | 1 by 1, 5 by 2 | 1.9 |
+| 355 | 0.12.0 |  |  | **Run `docker build .` and the Packages dry run on a release commit.** | 2 | 2 | 2 | 4 | 2 | 1.1 by 3 | 1.8 |
+| 181 | 0.12.0 |  | decision | **Fail a load where two sources define one category, unless the library's option or the CLI's flag says the later replaces the earlier, and then make every read reach the replacement.** | 4 | 1 | 3 | 6 | 4 | 1 by 2, 5 by 5 | 1.8 |
+| 81 | 0.12.0 |  | decision | **Refuse at load every `calc` operand not proven numeric and every divisor not proven nonzero, in a string column too.** | 3 | 1 | 3 | 5 | 4 | 1 by 1, 5 by 4, 3 by 2 | 1.8 |
+| 35 | 0.12.0 |  |  | **Add `{base64url(n)}` for JWT shapes.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 2 | 1.7 |
+| 265 | 0.12.0 |  |  | **Add `misc.commit` messages, branch names and `sha`s.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 2 | 1.7 |
+| 258 | 0.12.0 |  |  | **Add `misc.product` names, adjectives, materials and departments, and `misc.garmentsize`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 3 | 1.7 |
+| 266 | 0.12.0 |  |  | **Add `misc.password`, `hash`, `jwt`, `slug`, `hostname`, `avatar` and `placeholderimage`.** | 1 | 1 | 1 | 1 | 3 | 1 by 1, 2 by 3 | 1.7 |
+| 605 | 0.12.0 |  |  | **Run linked templates from the Python and npm packages, with a function that takes each template and its count.** | 2 | 2 | 3 | 5 | 3 | 1.3 by 4 | 1.7 |
+| 196 | 0.12.0 |  | decision | **Name, in the error for a reference nothing loaded provides, the module the reader's manifest reads by default that would provide it, or say none does.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 5 by 6 | 1.7 |
+| 263 | 0.12.0 |  |  | **Add `misc.color` names with their hex, rgb, hsl and cmyk forms.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2, 3.2 by 1 | 1.7 |
+| 685 | 0.12.0 |  |  | **Add `mt_MT.company`, `mt_MT.email` and `mt_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 691 | 0.12.0 | 688 |  | **Add `nl_NL.company`, `nl_NL.email` and `nl_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 697 | 0.12.0 | 694 |  | **Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 703 | 0.12.0 | 700 |  | **Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 709 | 0.12.0 | 706 |  | **Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 715 | 0.12.0 | 712 |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 721 | 0.12.0 | 718 |  | **Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 727 | 0.12.0 | 724 |  | **Add `es_ES.company`, `es_ES.email` and `es_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 731 | 0.12.0 | 730 |  | **Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 732 | 0.12.0 | 626, 730 |  | **Add `fr_BE.address`, printing `geo/BE`'s places and streets by their French names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 734 | 0.12.0 | 733 |  | **Add `de_BE.company`, `de_BE.email` and `de_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 735 | 0.12.0 | 626, 733 |  | **Add `de_BE.address`, printing `geo/BE`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 737 | 0.12.0 | 736 |  | **Add `lb_LU.company`, `lb_LU.email` and `lb_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 738 | 0.12.0 | 680, 736 |  | **Add `lb_LU.address`, printing `geo/LU`'s places and streets by their Luxembourgish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 740 | 0.12.0 | 739 |  | **Add `de_LU.company`, `de_LU.email` and `de_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 741 | 0.12.0 | 680, 739 |  | **Add `de_LU.address`, printing `geo/LU`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 743 | 0.12.0 | 742 |  | **Add `sv_FI.company`, `sv_FI.email` and `sv_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 744 | 0.12.0 | 742 |  | **Add `sv_FI.address`, printing `geo.FI`'s places and streets by their Swedish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 746 | 0.12.0 | 745 |  | **Add `ga_IE.company`, `ga_IE.email` and `ga_IE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 747 | 0.12.0 | 668, 745 |  | **Add `ga_IE.address`, printing `geo/IE`'s places and streets by their Irish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 749 | 0.12.0 | 748 |  | **Add `en_MT.company`, `en_MT.email` and `en_MT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 686 | 0.12.0 |  |  | **Add `geo/MT` with Malta's places and postal codes, and `mt_MT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 750 | 0.12.0 | 686, 748 |  | **Add `en_MT.address`, printing `geo/MT`'s places and streets by their English names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 752 | 0.12.0 | 751 |  | **Add `tr_CY.company`, `tr_CY.email` and `tr_CY.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 753 | 0.12.0 | 644, 751 |  | **Add `tr_CY.address`, printing `geo/CY`'s places and streets by their Turkish names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 755 | 0.12.0 | 754 |  | **Add `ca_ES.company`, `ca_ES.email` and `ca_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 728 | 0.12.0 | 724 |  | **Add `geo/ES` with Spain's places and postal codes, and `es_ES.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 756 | 0.12.0 | 728, 754 |  | **Add `ca_ES.address`, printing `geo/ES`'s places and streets by their Catalan names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 758 | 0.12.0 | 757 |  | **Add `eu_ES.company`, `eu_ES.email` and `eu_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 759 | 0.12.0 | 728, 757 |  | **Add `eu_ES.address`, printing `geo/ES`'s places and streets by their Basque names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 761 | 0.12.0 | 760 |  | **Add `gl_ES.company`, `gl_ES.email` and `gl_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 762 | 0.12.0 | 728, 760 |  | **Add `gl_ES.address`, printing `geo/ES`'s places and streets by their Galician names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 764 | 0.12.0 | 763 |  | **Add `fy_NL.company`, `fy_NL.email` and `fy_NL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 692 | 0.12.0 | 688 |  | **Add `geo/NL` with the Netherlands's places and postal codes, and `nl_NL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 765 | 0.12.0 | 692, 763 |  | **Add `fy_NL.address`, printing `geo/NL`'s places and streets by their West Frisian names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 767 | 0.12.0 | 766 |  | **Add `de_IT.company`, `de_IT.email` and `de_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 768 | 0.12.0 | 674, 766 |  | **Add `de_IT.address`, printing `geo/IT`'s places and streets by their German names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 770 | 0.12.0 | 769 |  | **Add `se_NO.company`, `se_NO.email` and `se_NO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 771 | 0.12.0 | 769 |  | **Add `se_NO.address`, printing `geo.NO`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 773 | 0.12.0 | 772 |  | **Add `se_SE.company`, `se_SE.email` and `se_SE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 774 | 0.12.0 | 772 |  | **Add `se_SE.address`, printing `geo.SE`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 776 | 0.12.0 | 775 |  | **Add `se_FI.company`, `se_FI.email` and `se_FI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 777 | 0.12.0 | 775 |  | **Add `se_FI.address`, printing `geo.FI`'s places and streets by their Northern Sami names where the source gives one.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 779 | 0.12.0 | 778 |  | **Add `sv_AX.company`, `sv_AX.email` and `sv_AX.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 785 | 0.12.0 | 782 |  | **Add `fo_FO.company`, `fo_FO.email` and `fo_FO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 405 | 0.12.0 |  |  | **Let `repeat` take a range, such as 5 to 15, drawing the count on each render.** | 2 | 1 | 1 | 2 | 3 | 1 by 2, 4 by 2 | 1.7 |
+| 13 | 0.12.0 |  | defect | **Place xlsx cells by their `r` reference in `data-import/xlsx.py`.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.2 by 2 | 1.6 |
+| 165 | 0.12.0 |  |  | **Let a table carry `name` with neither `key` nor `parent`, and list the rows a name matches by their line where it matches several.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 2 | 1.6 |
+| 166 | 0.12.0 |  |  | **Let a key or name cell hold a bracket, a brace, a double quote or a pipe, so the table loads, its row draws at random, and only a selector cannot reach it.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 2 | 1.6 |
+| 39 | 0.12.0 |  |  | **Stop the `fence.FieldKinds` suggestion naming a field's own kind or a narrower one.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
+| 42 | 0.12.0 |  |  | **Refuse a struct tag's `datatype` other than its Go type's before proving its values, as the README's Library section promises.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
+| 46 | 0.12.0 |  |  | **Report the same error every load for a table with two bad options.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
+| 51 | 0.12.0 |  |  | **Spell a table one way across the errors that name it.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
+| 115 | 0.12.0 |  |  | **Spell a rows file's line one way in every error, naming the file.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 5 by 2 | 1.6 |
+| 259 | 0.12.0 |  |  | **Add `misc.airport` with its IATA and ICAO codes, territory and municipality, `misc.airline`, `misc.aircraft`, and `misc.flight`, `seat` and `pnr`.** | 2 | 2 | 1 | 3 | 5 | 1 by 2, 2 by 4, 3.2 by 3 | 1.5 |
+| 610 | 0.12.0 |  | owner | **Set `@larvit/fejkdata`'s publishing access to "Require two-factor authentication and disallow tokens", and check its live page, once 0.9.0 is published.** | 1 | 1 | 2 | 2 | 1 | 1.1 by 2 | 1.5 |
+| 571 | 0.12.0 |  |  | **Ship odd dates, prices and numbers at their boundaries.** | 1 | 1 | 1 | 1 | 3 | 1 by 3 | 1.4 |
+| 267 | 0.12.0 |  |  | **Add `misc.book` titles and authors, `misc.genre`, `misc.instrument`, and `misc.dish` and `misc.ingredient`.** | 1 | 2 | 1 | 2 | 4 | 1 by 1, 2 by 2, 3.2 by 2 | 1.4 |
+| 32 | 0.12.0 |  |  | **Add `misc.browser` as the parent of `misc.useragent`, so `misc.browser[Chrome].useragent` resolves.** | 2 | 1 | 1 | 2 | 3 | 1 by 1, 2 by 2 | 1.3 |
+| 264 | 0.12.0 |  |  | **Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2 | 1.3 |
+| 268 | 0.12.0 |  |  | **Add `misc.lorem`, `hacker`, `hipster`, `catchphrase`, `buzzword` and `quote`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2 by 2 | 1.3 |
+| 387 | 0.12.0 |  |  | **Let a template draw a number from a bounded normal distribution, so durations and start times cluster without weighted ranges.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 4 by 1 | 1.3 |
+| 109 | 0.12.0 |  | principle | **Indent every script under `data-import/` with hard tabs, as `AGENTS.md` requires and `release-tooling/` does.** | 1 | 2 | 1 | 2 | 4 | code health by 1 | 1.3 |
+| 91 | 0.12.0 |  |  | **Accept a path through a name as a `calc` operand, so `{/misc.coordinate as c}{c}: {calc(c.lat * 60)}` computes from the coordinate `{c}` prints.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 4 | 1.3 |
+| 23 | 0.12.0 |  |  | **Give every other shipped category that could reach something real a path that never does.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 3.3 by 6 | 1.3 |
+| 158 | 0.12.0 |  |  | **Drop a UTF-8 byte order mark that starts stdin, and say in the README how to stop PowerShell 5.1 sending `Göteborg` as `G?teborg`.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
+| 194 | 0.12.0 |  | decision | **Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.** | 2 | 1 | 2 | 3 | 4 | 1 by 1, 5 by 4 | 1.2 |
+| 573 | 0.12.0 | 568, 569, 570, 571, 572 |  | **Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 2 | 1.2 |
+| 698 | 0.12.0 | 694 |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 704 | 0.12.0 | 700 |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 710 | 0.12.0 | 706 |  | **Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 716 | 0.12.0 | 712 |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 722 | 0.12.0 | 718 |  | **Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 781 | 0.12.0 | 778 |  | **Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 786 | 0.12.0 | 782 |  | **Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 269 | 0.12.0 |  |  | **Add `misc.direction`, `misc.continent` and `misc.ulid`.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 2 by 1 | 1.2 |
+| 361 | 0.12.0 |  |  | **Test `@larvit/fejkdata` in the gate on Node, Bun, Deno and a headless browser, and pin that its seeded renders match the Go library's byte for byte.** | 3 | 1 | 2 | 4 | 4 | 1.2 by 4 | 1.2 |
+| 687 | 0.12.0 | 686 |  | **Give `geo/MT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 693 | 0.12.0 | 692 |  | **Give `geo/NL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 699 | 0.12.0 | 698 |  | **Give `geo/PL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 705 | 0.12.0 | 704 |  | **Give `geo/PT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 711 | 0.12.0 | 710 |  | **Give `geo/RO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 717 | 0.12.0 | 716 |  | **Give `geo/SK`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 723 | 0.12.0 | 722 |  | **Give `geo/SI`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 729 | 0.12.0 | 728 |  | **Give `geo/ES`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 787 | 0.12.0 | 786 |  | **Give `geo/FO`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 161 | 0.12.0 |  |  | **Let a field whose name starts or ends with whitespace be bound to a name, or refuse such an identifier, so `{ x as p}` means one thing.** | 1 | 1 | 1 | 1 | 2 | 1 by 1, 4 by 1 | 1.1 |
+| 29 | 0.12.0 |  |  | **Let a path go from a selected row into the template beside its family: `geo.US.locality[1714000].address`.** | 3 | 1 | 2 | 4 | 4 | 1 by 1, 4 by 3 | 1.0 |
+| 604 | 0.12.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 5 | 1 by 3, 5 by 3 | 1.0 |
+| 544 | 0.12.0 |  |  | **Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.** | 3 | 3 | 2 | 6 | 3 | 12 by 3 | 1.0 |
+| 36 | 0.12.0 |  |  | **Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.** | 3 | 1 | 2 | 4 | 6 | 1 by 3, 5 by 7 | 0.9 |
+| 802 | 0.12.0 |  |  | **Cite Eurostat's reuse policy, not CC BY 4.0, as the licence of the statistical data in `DATA-LICENSES.md`.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
+| 56 | 0.12.0 |  | defect | **Build on a manual run of `test.yml` on `main`.** | 1 | 2 | 1 | 2 | 1 | 1.1 by 1 | 0.7 |
+| 53 | 0.12.0 |  |  | **Let a table column carry a `datatype`, so `--format json` writes `"safe": true` and `--format sql` a boolean.** | 3 | 1 | 2 | 4 | 5 | 1 by 2, 4 by 2 | 0.7 |
+| 404 | 0.12.0 |  |  | **Let a template in a `repeat` or a choice item bind a name to a path through an enclosing name, `{l.street as s}`, so each render draws a fresh row inside the enclosing pick.** | 3 | 2 | 2 | 5 | 6 | 1 by 3, 4 by 4 | 0.6 |
+| 55 | 0.12.0 |  |  | **Document `ErrNoColumns` and `MaxRepeat` in the README's Library section.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
+| 75 | 0.12.0 |  |  | **Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.** | 2 | 1 | 1 | 2 | 5 | 1 by 1, 4 by 3 | 0.6 |
+| 17 | 0.12.0 |  |  | **Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.** | 3 | 1 | 3 | 5 | 6 | 1 by 1, 4 by 3, 2 by 2 | 0.5 |
+| 816 | 0.12.0 |  |  | **Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.** | 3 | 2 | 2 | 5 | 7 | 1 by 3, 2.1 by 4, 3 by 3 | 0.5 |
+| 14 | 0.12.0 |  |  | **Spell `misc.creditcard`'s digit runs `{digits(n)}`.** | 1 | 1 | 1 | 1 | 2 | 4 by 1 | 0.5 |
+| 33 | 0.12.0 |  |  | **Group `data/misc` into folders where a group name makes a path easier to guess.** | 3 | 1 | 3 | 5 | 5 | 1 by 1, 4 by 2 | 0.5 |
+| 193 | 0.12.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 2 by 3 | 0.4 |
+| 407 | 0.12.0 |  |  | **Let a choice deal its items in exact counts across a run's renders, so 200 issues hold exactly 4 in progress, where weights only approach it.** | 3 | 2 | 2 | 5 | 6 | 1 by 3 | 0.3 |
+| 129 | 0.12.0 |  | decision | **Take a template wherever the library renders, so `fake:"{/sv_SE.person.first}"` and `Fake("{/sv_SE.person}")` render, and text with no `{…}` prints as written, as the CLI already does.** | 4 | 1 | 3 | 6 | 8 | 1 by 3, 4 by 7 | 0.2 |
+| 41 | 0.12.0 |  | decision | **Key every table by one key column, as the decision "A table selects by one key column, a code, never a free-form name" states.** | 4 | 1 | 3 | 6 | 7 | 1 by 1, 4 by 4 | 0.2 |
+| 186 | 0.12.0 |  | decision | **Load a module carrying functions through an option of its own, its functions reaching the generator's randomness and date through an interface the root declares.** | 4 | 1 | 3 | 6 | 7 | 1 by 3 | 0.2 |
+| 64 | 0.13.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 2.6 |
+| 578 | 0.13.0 |  |  | **Draw number ranges, fractions, `bis`, `ter` and `quater`, and house names as odd house numbers.** | 2 | 1 | 2 | 3 | 3 | 2.1 by 2, 1 by 3 | 2.2 |
+| 576 | 0.13.0 |  |  | **Offer a gender value that can be nonbinary, undisclosed or unknown, beside the two-valued `sex` that names and ids read.** | 2 | 1 | 2 | 3 | 3 | 1 by 3, 2.1 by 1 | 1.8 |
+| 577 | 0.13.0 |  |  | **Draw apartments, floors, staircases, c/o and company lines, PO boxes and poste restante as optional address parts in each country.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 5, 1 by 4 | 0.9 |
+| 580 | 0.13.0 | 577 |  | **Offer addresses of one, three, four and five lines, with and without a country line.** | 2 | 1 | 2 | 3 | 3 | 2.1 by 2, 1 by 2 | 1.8 |
+| 583 | 0.13.0 |  |  | **Draw `en_US.phone.international`, and ship odd phone numbers: extensions, vanity letters, `00` prefixes, odd spacing, non-ASCII digits, and invalid ones.** | 2 | 2 | 2 | 4 | 4 | 2.1 by 2, 1 by 3 | 1.5 |
+| 581 | 0.13.0 |  |  | **Ship odd addresses from countries outside the shipped ones.** | 1 | 2 | 1 | 2 | 3 | 1 by 3 | 1.4 |
+| 584 | 0.13.0 |  |  | **Draw a datetime in any zone with its true offset that day, and the local times that a clock change skips or repeats.** | 3 | 1 | 2 | 4 | 5 | 1 by 5, 3 by 3 | 1.4 |
+| 62 | 0.13.0 |  |  | **Add `{btc()}` and `{eth()}`.** | 2 | 1 | 2 | 3 | 4 | 1 by 1, 2 by 2, 3 by 2 | 1.4 |
+| 582 | 0.13.0 |  |  | **Draw the longest, the shortest and the non-ASCII places, and the postal codes that many places share, by path.** | 2 | 1 | 1 | 2 | 3 | 1 by 2, 3 by 1 | 1.3 |
+| 574 | 0.13.0 |  |  | **Draw a middle name, an initial, a suffix and a title after the name in each locale's `person` where people there use them.** | 3 | 1 | 2 | 4 | 5 | 2.1 by 4, 1 by 3 | 1.2 |
+| 575 | 0.13.0 |  |  | **Offer a person's previous, preferred and legal name as values that agree with the person.** | 2 | 1 | 2 | 3 | 4 | 2.1 by 2, 1 by 2 | 1.2 |
+| 579 | 0.13.0 |  |  | **Ship localities with no street, with an address that names the locality and a number.** | 3 | 2 | 2 | 5 | 5 | 2.1 by 3, 3.2 by 2 | 0.8 |
+| 59 | 0.13.0 |  |  | **Promise in `Generator`'s godoc that its renders run one at a time.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
+| 65 | 0.13.0 |  |  | **Hold every change `AGENTS.md` says owes a `CHANGELOG.md` entry to one in CI.** | 2 | 2 | 1 | 3 | 3 | 1 by 1 | 0.5 |
+| 587 | 0.14.0 |  | question | **Decide whether an `--edge 5%` flag mixes odd values into any template, once the odd-value tables have been in use.** | 1 | 2 | 1 | 2 | 1 | 1 by 3 | 2.3 |
+| 585 | 0.14.0 |  |  | **Add `nfc` and `nfd` transforms.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 4 by 1 | 1.3 |
+| 591 | 0.14.0 |  |  | **Ship skipped days and ambiguous date spellings.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
+| 592 | 0.14.0 |  |  | **Ship odd company names, such as `! LTD`, script-like names, emoji, digits only and very long ones.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 1.3 |
+| 590 | 0.14.0 |  |  | **Ship odd URLs, file names, version numbers and IP spellings.** | 1 | 1 | 1 | 1 | 3 | 1 by 2 | 0.9 |
+| 595 | 0.14.0 |  |  | **Let a CLI flag make CSV cells that start a spreadsheet formula harmless.** | 2 | 1 | 2 | 3 | 3 | 1 by 2 | 0.9 |
+| 588 | 0.14.0 |  |  | **Draw each row of a table exactly once, so a test run covers every odd value rather than some by chance.** | 3 | 1 | 2 | 4 | 5 | 1 by 4, 4 by 1 | 0.9 |
+| 594 | 0.14.0 |  |  | **Give `misc.territory` every currency and calling code a territory uses, and add Kosovo and Antarctica.** | 3 | 2 | 2 | 5 | 5 | 3.2 by 3, 1 by 2 | 0.8 |
+| 586 | 0.14.0 |  |  | **Add transforms that make a value messy: stray spaces, doubled spaces, a case flip, a typo and broken encoding.** | 2 | 1 | 2 | 3 | 5 | 1 by 4 | 0.8 |
+| 472 | 0.15.0 |  | question | **Decide how the shipped data is split into files and modules before it reaches the first size wall.** | 1 | 2 | 1 | 2 | 1 | 2 by 3 | 2.0 |
+| 471 | 0.15.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 2.9 |
+| 473 | 0.15.0 | 469 | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 12.3 by 3 | 1.6 |
+| 468 | 0.15.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 12.3 by 3 | 1.5 |
+| 465 | 0.15.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 12.2 by 8 | 0.2 |
+| 470 | 0.15.0 | 465 | decision | **Hold a parsed block of a table as its text and its row offsets, not one string per cell.** | 3 | 1 | 3 | 5 | 6 | 1 by 2 | 0.2 |
+| 206 | 0.16.0 |  |  | **Add `zh_CN` with its given names by sex, last names and titles, and `zh_CN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 277 | 0.16.0 | 206 |  | **Add `zh_CN`'s national personal id, the 18-digit resident identity card number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 208 | 0.16.0 |  |  | **Add `es_MX` with its given names by sex, last names and titles, and `es_MX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 282 | 0.16.0 | 208 |  | **Add `es_MX`'s national personal id, the CURP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 212 | 0.16.0 |  |  | **Add `pt_BR` with its given names by sex, last names and titles, and `pt_BR.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 287 | 0.16.0 | 212 |  | **Add `pt_BR`'s national personal id, the CPF, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 207 | 0.16.0 |  |  | **Add `hi_IN` with its given names by sex, last names and titles, and `hi_IN.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 306 | 0.16.0 | 207 |  | **Add `hi_IN`'s national personal id, the Aadhaar number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 209 | 0.16.0 |  | decision | **Add `ar_EG` with its given names by sex, last names and titles, and `ar_EG.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 310 | 0.16.0 | 209 |  | **Add `ar_EG`'s national personal id, the national ID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 211 | 0.16.0 |  |  | **Add `bn_BD` with its given names by sex, last names and titles, and `bn_BD.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 314 | 0.16.0 | 211 |  | **Add `bn_BD`'s national personal id, the NID number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 213 | 0.16.0 |  |  | **Add `id_ID` with its given names by sex, last names and titles, and `id_ID.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 318 | 0.16.0 | 213 |  | **Add `id_ID`'s national personal id, the NIK, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
+| 214 | 0.16.0 |  | decision | **Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
+| 322 | 0.16.0 | 214 |  | **Add `ur_PK`'s national personal id, the CNIC number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 348 | 1.0.0 |  | question | **Decide how a Go minor that drops a system the binaries run on, such as an older macOS, ships from 1.0.0 on, where dropping a system is a major, and record it in the decision "CI releases each update to what a release carries at once, as a fejkdata patch cut from the last release's tag".** | 1 | 2 | 1 | 2 | 1 | 1.1 by 3 | 2.2 |
 | 69 | 1.0.0 |  |  | **Announce v1.0.0 where a developer choosing a fake-data tool already reads, with a README first screen for someone deciding in a minute.** | 1 | 2 | 1 | 2 | 3 | 1 by 8 | 3.8 |
 | 396 | 1.1.0 |  | question | **Decide whether `fejkdata` writes Go struct types, and TypeScript types for the npm package, from a record's columns.** | 1 | 1 | 1 | 1 | 1 | 1 by 2 | 1.5 |
@@ -466,21 +466,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
-### 812. Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.
-
-Ofcom reserves ranges such as 07700 900000 to 900999 for mobiles and 020 7946 0000 to 0999 for London, so no real line rings. Read Ofcom's list of drama numbers for every range before writing the tables.
-
-Touches:
-
-- `data/en_GB/.fejkdata.json`
-- `data/en_GB/phone.json`
-- `data/en_GB/phone-mobile.json`
-- `data/en_GB/phone-fixed.json`
-- `docs/locales/en_GB.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
 ### 677. Add `fr_LU`'s national personal id, the national identification number, with its check digits.
 
 Format: 13 digits, YYYYMMDD and a three-digit serial with a Luhn and a Verhoeff check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
@@ -504,6 +489,318 @@ Touches:
 - `data/en_GB/.fejkdata.json`
 - `data/en_GB/national-insurance-number.json`
 - `docs/locales/en_GB.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 818. Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.
+
+Chatwoot's study ran 19 linked templates and 1,058,620 rows in 27.5 s, of which about 18 s did not depend on rows. One template reading `en_US.address` for one row took 0.64 s; six took 2.41 s. One such parent and six children that read only `/run.<parent>` took 2.90 s, so each child cost about 0.4 s though it reads no shipped data. Rendering 500,000 messages took 4.7 s. A run seems to load and prove, per template, every category the template or its parents reach.
+
+Load one generator for the run and compile every template against it, as `--repeat` does. Profile the child case first. Item 602 keeps loaded data between renders in the npm package, a different path; items 465 and 470 make a large table cheaper to load but don't remove the repeat.
+
+Which part of the engine changes is not predictable before the profile: the list names `internal/engine/sources.go` whole, for a load that takes a run's tables after the caller's sources are compiled.
+
+Touches:
+
+- `run.go`: `FakeRun` (small), `runOf`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`
+- `run_test.go`
+- `internal/runplan/runplan.go`: `Plan.Files`, `Plan.readsBeyond`
+- `internal/runplan/runplan_test.go`
+- `internal/engine/sources.go`
+- `bench_test.go`: `new benchmark at the end` (small)
+
+### 820. Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.
+
+Chatwoot stores phones as E.164 and checks `\A\+[1-9]\d{1,14}\z`; CRMs such as Twenty store the calling code and the national number apart. `international` holds spaces (`+46 72 973 71 05`), and the French and Swedish parts hold spaces too, so both studies built the number by hand, the French and Swedish ones away from the shipped numbering plans. The calling code is in `misc.territory[<code>].calling-code`. Data only, no language change. Item 583 adds odd phone numbers, not this form.
+
+Eleven locales hold `phone-mobile` and `phone-fixed`. How a number loses its spaces is not predictable, since no transform strips them: the list names whole each file that writes a spaced part of a number, and the importers that write the Danish, Norwegian and Lithuanian prefix tables.
+
+Touches:
+
+- `data/da_DK/.fejkdata.json`: `index` (small)
+- `data/da_DK/phone-fixed.json`
+- `data/da_DK/phone-mobile.json`
+- `data/da_DK/phone.json`
+- `data/da_DK/phone-fixed-prefix.tsv`
+- `data/da_DK/phone-mobile-prefix.tsv`
+- `data/de_DE/.fejkdata.json`: `index` (small)
+- `data/de_DE/phone-fixed.json`
+- `data/de_DE/phone-mobile.json`
+- `data/en_US/.fejkdata.json`: `index` (small)
+- `data/en_US/phone-fixed.json`
+- `data/en_US/phone-mobile.json`
+- `data/et_EE/.fejkdata.json`: `index` (small)
+- `data/et_EE/phone-fixed.json`
+- `data/et_EE/phone-mobile.json`
+- `data/fi_FI/.fejkdata.json`: `index` (small)
+- `data/fi_FI/phone-fixed.json`
+- `data/fi_FI/phone-mobile.json`
+- `data/fi_FI/phone-subscriber.json`
+- `data/fr_FR/.fejkdata.json`: `index` (small)
+- `data/fr_FR/phone-fixed.json`
+- `data/fr_FR/phone-mobile.json`
+- `data/fr_FR/phone-fixed-prefix.tsv`
+- `data/fr_FR/phone-mobile-prefix.tsv`
+- `data/lt_LT/.fejkdata.json`: `index` (small)
+- `data/lt_LT/phone-fixed.json`
+- `data/lt_LT/phone-mobile.json`
+- `data/lt_LT/phone-fixed-prefix.tsv`
+- `data/lt_LT/phone-mobile-prefix.tsv`
+- `data/lv_LV/.fejkdata.json`: `index` (small)
+- `data/lv_LV/phone-fixed.json`
+- `data/lv_LV/phone-mobile.json`
+- `data/nb_NO/.fejkdata.json`: `index` (small)
+- `data/nb_NO/phone-fixed.json`
+- `data/nb_NO/phone-mobile.json`
+- `data/nb_NO/phone.json`
+- `data/nb_NO/phone-fixed-prefix.tsv`
+- `data/nb_NO/phone-mobile-prefix.tsv`
+- `data/nn_NO/.fejkdata.json`: `index` (small)
+- `data/nn_NO/phone-fixed.json`
+- `data/nn_NO/phone-mobile.json`
+- `data/sv_SE/.fejkdata.json`: `index` (small)
+- `data/sv_SE/phone-fixed.json`
+- `data/sv_SE/phone-mobile.json`
+- `data/sv_SE/phone-subscriber.json`
+- `data-import/phone-dk.py`
+- `data-import/phone-lt.py`
+- `data-import/phone-no.py`
+- `data/locale_phone_test.go`
+- `data/locales_test.go`: `phone` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/da_DK.md`: `## Danish phone numbers` (small)
+- `docs/locales/de_DE.md`: `## German phone numbers` (small)
+- `docs/locales/en_US.md`: `## US phone numbers` (small)
+- `docs/locales/et_EE.md`: `## Estonian phone numbers` (small)
+- `docs/locales/fi_FI.md`: `## Finnish phone numbers` (small)
+- `docs/locales/fr_FR.md`: `## French phone numbers` (small)
+- `docs/locales/lt_LT.md`: `## Lithuanian phone numbers` (small)
+- `docs/locales/lv_LV.md`: `## Latvian phone numbers` (small)
+- `docs/locales/nb_NO.md`: `## Norwegian phone numbers` (small)
+- `docs/locales/sv_SE.md`: `## Swedish phone numbers` (small)
+
+### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
+
+Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
+
+Touches:
+
+- `data/misc/invalid-iban.json`
+- `data/misc/invalid-creditcard.json`
+- `data/misc/invalid-id.json`
+- `data/misc/invalid-id.tsv`
+- `data/misc/.fejkdata.json`
+- `data/fr_FR/nir.json`
+- `data/fr_FR/department.tsv`
+- `nir_test.go`
+- `iban_test.go`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/fr_FR.md`: `## NIR`
+- `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
+
+### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
+
+Today `{/run.conv as c}{adddays(c.created,3)}` fails to load: `c.created is not proven a date: it renders a table cell or a null`. A child reads its parent's columns as text from a TSV, so the load can't prove the layout the parent's template wrote. The parent's template is in the same run, though, and its column's format proves the layout or the number. Carry that proof to the `/run` table's column, so `adddays` and `calc` read it as they read a field of their own template. A null in the parent column still fails the proof, as the decision on linked templates says.
+
+This blocks child rows that follow their parent in time: a message after its conversation, an invoice due after its issue date, `last_seen` after `created`. About 15 of the 39 projects checked on 2026-12-03 need one.
+
+Revise the decision "One run writes several linked templates…" where it says a child reads each column as text.
+
+Touches:
+
+- `run.go`: `runOf.generator`, `keepInto`
+- `internal/runplan/runplan.go`
+- `internal/engine/load/adddays.go`
+- `internal/engine/fence/valueproof.go`
+- `README.md`: `### Linked templates`
+- `docs/decisions.md`: `One run writes several linked templates through a repeated --emit <template>=<count>, and a template reads another's rows with {/run.<template>}` (small)
+
+### 825. Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.
+
+Chatwoot's study had to pass an inbox id from a contact to its contact_inboxes, but `contacts` has no `inbox_id` column, and a hidden field isn't in `/run.contacts`. So each child recomputed link values from the parent's written columns, with id arithmetic that tied every template to one layout. A hidden field is drawn anyway. It would also carry the weight item 817 may read from a parent. Item 604 carries a parent's nulls and tabs whole, a different gap. Revise the decision "A `hidden` field writes no column and is left out of the listing" where this changes what it says.
+
+Touches:
+
+- `run.go`: `FakeRun` (small), `keepInto`
+- `run_test.go`
+- `record.go`: `Record`, `renderRecord`
+- `internal/engine/record.go`: `Record`, `Record.Draw`
+- `internal/engine/render/record.go`: `Record`
+- `internal/engine/load/record.go`: `SettleRecords` (small), `recordColumns`
+- `internal/engine/tree/node.go`: `Template` (small)
+- `internal/runplan/runplan.go`: `Plan.Files` (small)
+- `cli/emit_test.go`
+- `README.md`: `### Hidden` (small), `### Linked templates` (small)
+
+### 819. Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.
+
+Lemmy's study peaked at 2.5 GB resident: the run held every column of every parent, one million post bodies included, though children read only `id`, `community_id`, `published_at` and `path`. Twenty's study saw the same. Every `/run` read is a path, so the load knows which columns a child reads. The README's estimate, 50 MB for a million two-column orders, says the memory is per row; say it is per column a child reads, once this ships.
+
+Touches:
+
+- `run.go`: `FakeRun` (small), `runOf.dryLoad` (small), `keepInto`
+- `run_test.go`
+- `internal/runplan/runplan.go`: `Category`, `Plan`, `Plan.readNeeds`, `Plan.readRows`, `Plan.Files`
+- `internal/runplan/runplan_test.go`
+- `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
+- `README.md`: `### Linked templates` (small)
+
+### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
+
+The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
+
+Lift `--emit`'s count cap too. Chatwoot's study needed 3 million messages and got `--emit us.messages needs an integer in 0..1048576, got "3000000"`; Chatwoot's own generator aims at 20 to 200 million. A run holds every row a child may read, so `--emit` needs item 544's answer on memory more than `--repeat` does; until it lands, the error says how to go past the cap.
+
+Touches:
+
+- `cli/flags.go`: `ParseRepeat`
+- `cli/emit.go`: `parseEmit` (small)
+- `cli/cli.go`: `usage` (small)
+- `cli/outcome_test.go`
+- `cli/emit_test.go`: `TestParseEmitTakesACountUpToTheRepeatCap`, `TestParseEmitReadsItsCountAsRepeatDoes`
+- `cli/flags_test.go`
+- `README.md`: `## Why fejkdata` (small), `## CLI` (small), `### Linked templates` (small), `### Functions` (small)
+- `AGENTS.md`: `# Rules` (small)
+
+### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
+
+- `strings.Builder` growth makes 31% of a row's allocations, and `CSVLine` takes 5.5% of its time. Rendering a record into a reused buffer may save a further 15 to 25%, an estimate no spike measured.
+- The bytes stay the same.
+- Not blocked by 466: this changes the builders in `internal/engine/render/render.go` and the root's `record.go`, and 466 the memo in `internal/engine/render/pick.go` and `internal/rows`. Should the two meet in one function, land 466 first.
+
+Touches:
+
+- `internal/engine/render/render.go`: `render`, `renderTemplate`, `renderRepeat`, `expand`, `renderLeaf`
+- `internal/engine/render/record.go`: `Record`
+- `internal/engine/render/env.go`: `renderEnv` (small)
+- `internal/engine/record.go`: `Record.Draw` (small)
+- `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
+- `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
+- `perf_test.go`: `TestNoRecordAllocRegression`
+
+### 829. Order the README's builtins table so a reader finds a builtin by its name.
+
+`README.md`'s builtins table, under `### Functions`, groups the rows by kind (sample, transform, derivation), loosely: `{ppsnumber()}`, a sample, sits among the derivations. Within a kind the rows follow no order, so a reader looking for one builtin scans the whole table. Found by the prose pass on item 671, as a nit on text that chunk didn't change.
+
+Sort the rows by the builtin's name, across the whole table: a reader looking a builtin up knows its name, not always its kind, and the Kind column still says the kind. Add a test in `readme_test.go` that fails where a row is out of order, so the next builtin's row lands in place.
+
+Touches:
+
+- `README.md`: `### Functions`
+- `readme_test.go`
+
+### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
+
+Found by three real-world studies (Supabase, Chatwoot, Lemmy). `{/run.<parent> as p}` picks a parent row evenly, so:
+
+- Chatwoot needed exactly 5 inboxes per account and got them only by id arithmetic, `{calc(s / 5 + 0.4, 0)}`. With 12,000 contact_inboxes over 10,000 contacts, 3,004 contacts got none.
+- Lemmy's speed test needs skew: a real instance has many silent posts and a few with thousands of comments. Even picks gave every post about the same count. The workaround was copies of the post template per tier, with id ranges that every other template must match.
+- Supabase needed exactly one `auth.identities` row per user. It used `INSERT … SELECT` after the load, which suits a row derived whole from its parent.
+
+Keep it out of the template language, as the maintainer decided for sums and counts across rows (2026-12-03). The studies suggested two forms, both outside the grammar: a count per parent on `--emit`, such as `--emit inboxes=5/accounts`, and a parent column named as the weight its children pick by, as a table's `weight` option does, such as `"run-weight": "activity"`. A bench of users picks the spelling. Seeded output must stay the same for a given seed (goal 9). The README's "Linked templates" says how children spread today, and shows `INSERT … SELECT` for a row per parent.
+
+What the item touches is not predictable until the bench picks the spelling: the list covers both forms the studies suggested, a count per parent on `--emit` and a parent column as the weight, and names `cli/emit.go` and `internal/runplan/runplan.go` whole.
+
+Touches:
+
+- `cli/emit.go`
+- `cli/cli.go`: `usage` (small)
+- `cli/emit_test.go`
+- `run.go`: `Emit`, `FakeRun`, `runOf.generator` (small), `keepInto`
+- `run_test.go`
+- `internal/runplan/runplan.go`
+- `internal/runplan/runplan_test.go`
+- `README.md`: `## CLI` (small), `### Linked templates`, `### Linked templates in Go` (small)
+
+### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
+
+Chatwoot's contacts come from many countries, and Twenty's people follow their company's country. Both studies wrote one template per locale: 16 locale templates instead of 4 for Chatwoot, and 21 `--emit` flags and a `sed` script for Twenty. `{seq()}` counts per template, so each copy took its own id offset, and each copy multiplies the load cost item 818 removes.
+
+Two forms the studies tried fail:
+
+- A name bound to a choice of references, `{w as L}` with `"w": ["{/who.de}", "{/who.us}"]`, then `{L.country}`: `no variant of this 2-way choice carries "country"`. That error is wrong, since both categories carry `country`: reword it whatever this item decides.
+- Choice items that bind the person themselves are refused, with a good error that names the fix.
+
+The studies proposed, without new grammar: let such a name read each referenced category's fields as one pick (Chatwoot), or let `/run` take a path relative to the reader's folder, so one child file serves every locale folder (Twenty). The decision against `if` stands, and the template language stays small (maintainer, 2026-12-03). Item 404 is near: it binds through an enclosing name in a choice item. A bench of users picks the spelling.
+
+What the item touches is not predictable until the bench picks the spelling: beyond the reworded error in `unreachableInChoice`, the list covers both forms the studies proposed, a name that reads through a choice of references and a `/run` path relative to the reader's folder, and names `internal/engine/load/path.go` whole.
+
+Touches:
+
+- `internal/engine/load/path.go`
+- `internal/engine/load/reference.go`: `RefSegments`
+- `internal/runplan/runplan.go`: `Plan.referenced`, `Plan.readRows`, `Plan.Files`
+- `internal/runplan/runplan_test.go`
+- `run.go`: `FakeRun` (small)
+- `run_test.go`
+- `name_test.go`
+- `reference_test.go`
+- `cli/emit_test.go`
+- `README.md`: `### Names` (small), `### Linked templates`
+
+### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
+
+- A spike on 16 CPUs with the README's record ran at 68 to 82 thousand rows a second on 1 worker, 137 thousand on 2, 296 to 303 thousand on 4, 572 to 648 thousand on 8 and 677 to 853 thousand on 16. With items 466 to 468 that may reach about 0.9 million rows a second on 8 workers, an estimate never measured with all of them together.
+- It changes seeded output once, which the README's Versioning section allows in any release, a patch too. `{seq()}` and `--emit` keep one serial path, which seeds each row from the run's seed and its row number as the parallel path does, so adding `{seq()}` changes no other column's values.
+- It needs a public bulk API in the library, lazy loading that is safe across goroutines, and a test that the bytes are equal at 1, 2 and 8 workers.
+- It ships alone: its R is above 5.
+
+Two parts are not predictable. The bulk API's place in the library is open, so the list names `record.go` and `internal/engine/lazy.go` whole. Which pinned outputs a new seed per row changes is open too, so it names whole the three READMEs and the tests that pin seeded rows.
+
+Touches:
+
+- `fejkdata.go`: `Generator`
+- `record.go`
+- `inline.go`: `Template`, `Template.Fake`
+- `recordwriter.go`: `RecordWriter`
+- `run.go`: `runOf.generator`, `keepInto`
+- `run_test.go`
+- `cli/cli.go`: `invocation.write`
+- `cli/records.go`: `recordSource`, `invocation.recordStream`, `invocation.writeRecords`, `writeRecords`
+- `cli/cli_test.go`
+- `cli/records_test.go`
+- `cli/emit_test.go`
+- `internal/drawstate/drawstate.go`: `State`, `New`
+- `internal/drawstate/drawstate_test.go`
+- `internal/engine/lazy.go`
+- `internal/engine/entry.go`: `loadOn` (small), `loadCallerPath` (small)
+- `internal/rows/rows.go`: `Table` (small), `Table.builtLookup`
+- `format_stability_test.go`
+- `record_test.go`
+- `readme_go_test.go`: `readmeGoBlocks` (small)
+- `README.md`
+- `python-package/README.md`
+- `npm-package/README.md`
+
+### 827. Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.
+
+Lemmy's study ran 2 min 13 s at 97% CPU on a 16-CPU machine, 40,000 rows a second; `--repeat` and `--emit` ran alike. Supabase's saw one CPU of sixteen busy. Item 469 makes `--repeat` parallel but keeps `{seq()}` and `--emit` serial, and every table with an id takes it from `{seq()}`, so 469 alone speeds none of them. Since 469 seeds each row from its row number, `{seq()}` is the row number plus one, known before the row renders. Templates that read nothing from each other may render side by side, each into its own file. The bytes must not depend on the number of CPUs (goal 9).
+
+Touches:
+
+- `run.go`: `FakeRun`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`, `keepInto`
+- `run_test.go`
+- `cli/emit.go`: `invocation.emit`, `invocation.writeTemplate`
+- `cli/emit_test.go`
+- `cli/records.go`: `writeRecords`
+- `internal/drawstate/drawstate.go`: `State`, `New` (small), `State.Seq`
+- `internal/drawstate/drawstate_test.go`
+- `internal/builtinfunc/builtins.go`: `seq` (small)
+- `builtins_test.go`
+- `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
+
+### 812. Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.
+
+Ofcom reserves ranges such as 07700 900000 to 900999 for mobiles and 020 7946 0000 to 0999 for London, so no real line rings. Read Ofcom's list of drama numbers for every range before writing the tables.
+
+Touches:
+
+- `data/en_GB/.fejkdata.json`
+- `data/en_GB/phone.json`
+- `data/en_GB/phone-mobile.json`
+- `data/en_GB/phone-fixed.json`
+- `docs/locales/en_GB.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
@@ -584,23 +881,6 @@ Touches:
 - `DATA-LICENSES.md`: `new sections` (small)
 - `data-listing/kinds-and-sources.tsv`: lines 168-168, `new rows` (small)
 - `README.md`: `### Locale categories` (small), `### Locale pages` (small), `## Development` (small)
-
-### 818. Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.
-
-Chatwoot's study ran 19 linked templates and 1,058,620 rows in 27.5 s, of which about 18 s did not depend on rows. One template reading `en_US.address` for one row took 0.64 s; six took 2.41 s. One such parent and six children that read only `/run.<parent>` took 2.90 s, so each child cost about 0.4 s though it reads no shipped data. Rendering 500,000 messages took 4.7 s. A run seems to load and prove, per template, every category the template or its parents reach.
-
-Load one generator for the run and compile every template against it, as `--repeat` does. Profile the child case first. Item 602 keeps loaded data between renders in the npm package, a different path; items 465 and 470 make a large table cheaper to load but don't remove the repeat.
-
-Which part of the engine changes is not predictable before the profile: the list names `internal/engine/sources.go` whole, for a load that takes a run's tables after the caller's sources are compiled.
-
-Touches:
-
-- `run.go`: `FakeRun` (small), `runOf`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`
-- `run_test.go`
-- `internal/runplan/runplan.go`: `Plan.Files`, `Plan.readsBeyond`
-- `internal/runplan/runplan_test.go`
-- `internal/engine/sources.go`
-- `bench_test.go`: `new benchmark at the end` (small)
 
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
@@ -772,112 +1052,6 @@ Touches:
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
-
-### 820. Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.
-
-Chatwoot stores phones as E.164 and checks `\A\+[1-9]\d{1,14}\z`; CRMs such as Twenty store the calling code and the national number apart. `international` holds spaces (`+46 72 973 71 05`), and the French and Swedish parts hold spaces too, so both studies built the number by hand, the French and Swedish ones away from the shipped numbering plans. The calling code is in `misc.territory[<code>].calling-code`. Data only, no language change. Item 583 adds odd phone numbers, not this form.
-
-Eleven locales hold `phone-mobile` and `phone-fixed`. How a number loses its spaces is not predictable, since no transform strips them: the list names whole each file that writes a spaced part of a number, and the importers that write the Danish, Norwegian and Lithuanian prefix tables.
-
-Touches:
-
-- `data/da_DK/.fejkdata.json`: `index` (small)
-- `data/da_DK/phone-fixed.json`
-- `data/da_DK/phone-mobile.json`
-- `data/da_DK/phone.json`
-- `data/da_DK/phone-fixed-prefix.tsv`
-- `data/da_DK/phone-mobile-prefix.tsv`
-- `data/de_DE/.fejkdata.json`: `index` (small)
-- `data/de_DE/phone-fixed.json`
-- `data/de_DE/phone-mobile.json`
-- `data/en_US/.fejkdata.json`: `index` (small)
-- `data/en_US/phone-fixed.json`
-- `data/en_US/phone-mobile.json`
-- `data/et_EE/.fejkdata.json`: `index` (small)
-- `data/et_EE/phone-fixed.json`
-- `data/et_EE/phone-mobile.json`
-- `data/fi_FI/.fejkdata.json`: `index` (small)
-- `data/fi_FI/phone-fixed.json`
-- `data/fi_FI/phone-mobile.json`
-- `data/fi_FI/phone-subscriber.json`
-- `data/fr_FR/.fejkdata.json`: `index` (small)
-- `data/fr_FR/phone-fixed.json`
-- `data/fr_FR/phone-mobile.json`
-- `data/fr_FR/phone-fixed-prefix.tsv`
-- `data/fr_FR/phone-mobile-prefix.tsv`
-- `data/lt_LT/.fejkdata.json`: `index` (small)
-- `data/lt_LT/phone-fixed.json`
-- `data/lt_LT/phone-mobile.json`
-- `data/lt_LT/phone-fixed-prefix.tsv`
-- `data/lt_LT/phone-mobile-prefix.tsv`
-- `data/lv_LV/.fejkdata.json`: `index` (small)
-- `data/lv_LV/phone-fixed.json`
-- `data/lv_LV/phone-mobile.json`
-- `data/nb_NO/.fejkdata.json`: `index` (small)
-- `data/nb_NO/phone-fixed.json`
-- `data/nb_NO/phone-mobile.json`
-- `data/nb_NO/phone.json`
-- `data/nb_NO/phone-fixed-prefix.tsv`
-- `data/nb_NO/phone-mobile-prefix.tsv`
-- `data/nn_NO/.fejkdata.json`: `index` (small)
-- `data/nn_NO/phone-fixed.json`
-- `data/nn_NO/phone-mobile.json`
-- `data/sv_SE/.fejkdata.json`: `index` (small)
-- `data/sv_SE/phone-fixed.json`
-- `data/sv_SE/phone-mobile.json`
-- `data/sv_SE/phone-subscriber.json`
-- `data-import/phone-dk.py`
-- `data-import/phone-lt.py`
-- `data-import/phone-no.py`
-- `data/locale_phone_test.go`
-- `data/locales_test.go`: `phone` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/da_DK.md`: `## Danish phone numbers` (small)
-- `docs/locales/de_DE.md`: `## German phone numbers` (small)
-- `docs/locales/en_US.md`: `## US phone numbers` (small)
-- `docs/locales/et_EE.md`: `## Estonian phone numbers` (small)
-- `docs/locales/fi_FI.md`: `## Finnish phone numbers` (small)
-- `docs/locales/fr_FR.md`: `## French phone numbers` (small)
-- `docs/locales/lt_LT.md`: `## Lithuanian phone numbers` (small)
-- `docs/locales/lv_LV.md`: `## Latvian phone numbers` (small)
-- `docs/locales/nb_NO.md`: `## Norwegian phone numbers` (small)
-- `docs/locales/sv_SE.md`: `## Swedish phone numbers` (small)
-
-### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
-
-Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
-
-Touches:
-
-- `data/misc/invalid-iban.json`
-- `data/misc/invalid-creditcard.json`
-- `data/misc/invalid-id.json`
-- `data/misc/invalid-id.tsv`
-- `data/misc/.fejkdata.json`
-- `data/fr_FR/nir.json`
-- `data/fr_FR/department.tsv`
-- `nir_test.go`
-- `iban_test.go`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/fr_FR.md`: `## NIR`
-- `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
-
-### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
-
-Today `{/run.conv as c}{adddays(c.created,3)}` fails to load: `c.created is not proven a date: it renders a table cell or a null`. A child reads its parent's columns as text from a TSV, so the load can't prove the layout the parent's template wrote. The parent's template is in the same run, though, and its column's format proves the layout or the number. Carry that proof to the `/run` table's column, so `adddays` and `calc` read it as they read a field of their own template. A null in the parent column still fails the proof, as the decision on linked templates says.
-
-This blocks child rows that follow their parent in time: a message after its conversation, an invoice due after its issue date, `last_seen` after `created`. About 15 of the 39 projects checked on 2026-12-03 need one.
-
-Revise the decision "One run writes several linked templates…" where it says a child reads each column as text.
-
-Touches:
-
-- `run.go`: `runOf.generator`, `keepInto`
-- `internal/runplan/runplan.go`
-- `internal/engine/load/adddays.go`
-- `internal/engine/fence/valueproof.go`
-- `README.md`: `### Linked templates`
-- `docs/decisions.md`: `One run writes several linked templates through a repeated --emit <template>=<count>, and a template reads another's rows with {/run.<template>}` (small)
 
 ### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
@@ -1107,53 +1281,6 @@ Touches:
 - `README.md`: `## License`
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-
-### 825. Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.
-
-Chatwoot's study had to pass an inbox id from a contact to its contact_inboxes, but `contacts` has no `inbox_id` column, and a hidden field isn't in `/run.contacts`. So each child recomputed link values from the parent's written columns, with id arithmetic that tied every template to one layout. A hidden field is drawn anyway. It would also carry the weight item 817 may read from a parent. Item 604 carries a parent's nulls and tabs whole, a different gap. Revise the decision "A `hidden` field writes no column and is left out of the listing" where this changes what it says.
-
-Touches:
-
-- `run.go`: `FakeRun` (small), `keepInto`
-- `run_test.go`
-- `record.go`: `Record`, `renderRecord`
-- `internal/engine/record.go`: `Record`, `Record.Draw`
-- `internal/engine/render/record.go`: `Record`
-- `internal/engine/load/record.go`: `SettleRecords` (small), `recordColumns`
-- `internal/engine/tree/node.go`: `Template` (small)
-- `internal/runplan/runplan.go`: `Plan.Files` (small)
-- `cli/emit_test.go`
-- `README.md`: `### Hidden` (small), `### Linked templates` (small)
-
-### 819. Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.
-
-Lemmy's study peaked at 2.5 GB resident: the run held every column of every parent, one million post bodies included, though children read only `id`, `community_id`, `published_at` and `path`. Twenty's study saw the same. Every `/run` read is a path, so the load knows which columns a child reads. The README's estimate, 50 MB for a million two-column orders, says the memory is per row; say it is per column a child reads, once this ships.
-
-Touches:
-
-- `run.go`: `FakeRun` (small), `runOf.dryLoad` (small), `keepInto`
-- `run_test.go`
-- `internal/runplan/runplan.go`: `Category`, `Plan`, `Plan.readNeeds`, `Plan.readRows`, `Plan.Files`
-- `internal/runplan/runplan_test.go`
-- `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
-- `README.md`: `### Linked templates` (small)
-
-### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
-
-The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
-
-Lift `--emit`'s count cap too. Chatwoot's study needed 3 million messages and got `--emit us.messages needs an integer in 0..1048576, got "3000000"`; Chatwoot's own generator aims at 20 to 200 million. A run holds every row a child may read, so `--emit` needs item 544's answer on memory more than `--repeat` does; until it lands, the error says how to go past the cap.
-
-Touches:
-
-- `cli/flags.go`: `ParseRepeat`
-- `cli/emit.go`: `parseEmit` (small)
-- `cli/cli.go`: `usage` (small)
-- `cli/outcome_test.go`
-- `cli/emit_test.go`: `TestParseEmitTakesACountUpToTheRepeatCap`, `TestParseEmitReadsItsCountAsRepeatDoes`
-- `cli/flags_test.go`
-- `README.md`: `## Why fejkdata` (small), `## CLI` (small), `### Linked templates` (small), `### Functions` (small)
-- `AGENTS.md`: `# Rules` (small)
 
 ### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
@@ -1724,133 +1851,6 @@ Touches:
 - `docs/locales/de_DE.md`: `## German words` (small)
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `AGENTS.md`: `## Project principles` (small)
-
-### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
-
-- `strings.Builder` growth makes 31% of a row's allocations, and `CSVLine` takes 5.5% of its time. Rendering a record into a reused buffer may save a further 15 to 25%, an estimate no spike measured.
-- The bytes stay the same.
-- Not blocked by 466: this changes the builders in `internal/engine/render/render.go` and the root's `record.go`, and 466 the memo in `internal/engine/render/pick.go` and `internal/rows`. Should the two meet in one function, land 466 first.
-
-Touches:
-
-- `internal/engine/render/render.go`: `render`, `renderTemplate`, `renderRepeat`, `expand`, `renderLeaf`
-- `internal/engine/render/record.go`: `Record`
-- `internal/engine/render/env.go`: `renderEnv` (small)
-- `internal/engine/record.go`: `Record.Draw` (small)
-- `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
-- `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
-- `perf_test.go`: `TestNoRecordAllocRegression`
-
-### 829. Order the README's builtins table so a reader finds a builtin by its name.
-
-`README.md`'s builtins table, under `### Functions`, groups the rows by kind (sample, transform, derivation), loosely: `{ppsnumber()}`, a sample, sits among the derivations. Within a kind the rows follow no order, so a reader looking for one builtin scans the whole table. Found by the prose pass on item 671, as a nit on text that chunk didn't change.
-
-Sort the rows by the builtin's name, across the whole table: a reader looking a builtin up knows its name, not always its kind, and the Kind column still says the kind. Add a test in `readme_test.go` that fails where a row is out of order, so the next builtin's row lands in place.
-
-Touches:
-
-- `README.md`: `### Functions`
-- `readme_test.go`
-
-### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
-
-Found by three real-world studies (Supabase, Chatwoot, Lemmy). `{/run.<parent> as p}` picks a parent row evenly, so:
-
-- Chatwoot needed exactly 5 inboxes per account and got them only by id arithmetic, `{calc(s / 5 + 0.4, 0)}`. With 12,000 contact_inboxes over 10,000 contacts, 3,004 contacts got none.
-- Lemmy's speed test needs skew: a real instance has many silent posts and a few with thousands of comments. Even picks gave every post about the same count. The workaround was copies of the post template per tier, with id ranges that every other template must match.
-- Supabase needed exactly one `auth.identities` row per user. It used `INSERT … SELECT` after the load, which suits a row derived whole from its parent.
-
-Keep it out of the template language, as the maintainer decided for sums and counts across rows (2026-12-03). The studies suggested two forms, both outside the grammar: a count per parent on `--emit`, such as `--emit inboxes=5/accounts`, and a parent column named as the weight its children pick by, as a table's `weight` option does, such as `"run-weight": "activity"`. A bench of users picks the spelling. Seeded output must stay the same for a given seed (goal 9). The README's "Linked templates" says how children spread today, and shows `INSERT … SELECT` for a row per parent.
-
-What the item touches is not predictable until the bench picks the spelling: the list covers both forms the studies suggested, a count per parent on `--emit` and a parent column as the weight, and names `cli/emit.go` and `internal/runplan/runplan.go` whole.
-
-Touches:
-
-- `cli/emit.go`
-- `cli/cli.go`: `usage` (small)
-- `cli/emit_test.go`
-- `run.go`: `Emit`, `FakeRun`, `runOf.generator` (small), `keepInto`
-- `run_test.go`
-- `internal/runplan/runplan.go`
-- `internal/runplan/runplan_test.go`
-- `README.md`: `## CLI` (small), `### Linked templates`, `### Linked templates in Go` (small)
-
-### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
-
-Chatwoot's contacts come from many countries, and Twenty's people follow their company's country. Both studies wrote one template per locale: 16 locale templates instead of 4 for Chatwoot, and 21 `--emit` flags and a `sed` script for Twenty. `{seq()}` counts per template, so each copy took its own id offset, and each copy multiplies the load cost item 818 removes.
-
-Two forms the studies tried fail:
-
-- A name bound to a choice of references, `{w as L}` with `"w": ["{/who.de}", "{/who.us}"]`, then `{L.country}`: `no variant of this 2-way choice carries "country"`. That error is wrong, since both categories carry `country`: reword it whatever this item decides.
-- Choice items that bind the person themselves are refused, with a good error that names the fix.
-
-The studies proposed, without new grammar: let such a name read each referenced category's fields as one pick (Chatwoot), or let `/run` take a path relative to the reader's folder, so one child file serves every locale folder (Twenty). The decision against `if` stands, and the template language stays small (maintainer, 2026-12-03). Item 404 is near: it binds through an enclosing name in a choice item. A bench of users picks the spelling.
-
-What the item touches is not predictable until the bench picks the spelling: beyond the reworded error in `unreachableInChoice`, the list covers both forms the studies proposed, a name that reads through a choice of references and a `/run` path relative to the reader's folder, and names `internal/engine/load/path.go` whole.
-
-Touches:
-
-- `internal/engine/load/path.go`
-- `internal/engine/load/reference.go`: `RefSegments`
-- `internal/runplan/runplan.go`: `Plan.referenced`, `Plan.readRows`, `Plan.Files`
-- `internal/runplan/runplan_test.go`
-- `run.go`: `FakeRun` (small)
-- `run_test.go`
-- `name_test.go`
-- `reference_test.go`
-- `cli/emit_test.go`
-- `README.md`: `### Names` (small), `### Linked templates`
-
-### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
-
-- A spike on 16 CPUs with the README's record ran at 68 to 82 thousand rows a second on 1 worker, 137 thousand on 2, 296 to 303 thousand on 4, 572 to 648 thousand on 8 and 677 to 853 thousand on 16. With items 466 to 468 that may reach about 0.9 million rows a second on 8 workers, an estimate never measured with all of them together.
-- It changes seeded output once, which the README's Versioning section allows in any release, a patch too. `{seq()}` and `--emit` keep one serial path, which seeds each row from the run's seed and its row number as the parallel path does, so adding `{seq()}` changes no other column's values.
-- It needs a public bulk API in the library, lazy loading that is safe across goroutines, and a test that the bytes are equal at 1, 2 and 8 workers.
-- It ships alone: its R is above 5.
-
-Two parts are not predictable. The bulk API's place in the library is open, so the list names `record.go` and `internal/engine/lazy.go` whole. Which pinned outputs a new seed per row changes is open too, so it names whole the three READMEs and the tests that pin seeded rows.
-
-Touches:
-
-- `fejkdata.go`: `Generator`
-- `record.go`
-- `inline.go`: `Template`, `Template.Fake`
-- `recordwriter.go`: `RecordWriter`
-- `run.go`: `runOf.generator`, `keepInto`
-- `run_test.go`
-- `cli/cli.go`: `invocation.write`
-- `cli/records.go`: `recordSource`, `invocation.recordStream`, `invocation.writeRecords`, `writeRecords`
-- `cli/cli_test.go`
-- `cli/records_test.go`
-- `cli/emit_test.go`
-- `internal/drawstate/drawstate.go`: `State`, `New`
-- `internal/drawstate/drawstate_test.go`
-- `internal/engine/lazy.go`
-- `internal/engine/entry.go`: `loadOn` (small), `loadCallerPath` (small)
-- `internal/rows/rows.go`: `Table` (small), `Table.builtLookup`
-- `format_stability_test.go`
-- `record_test.go`
-- `readme_go_test.go`: `readmeGoBlocks` (small)
-- `README.md`
-- `python-package/README.md`
-- `npm-package/README.md`
-
-### 827. Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.
-
-Lemmy's study ran 2 min 13 s at 97% CPU on a 16-CPU machine, 40,000 rows a second; `--repeat` and `--emit` ran alike. Supabase's saw one CPU of sixteen busy. Item 469 makes `--repeat` parallel but keeps `{seq()}` and `--emit` serial, and every table with an id takes it from `{seq()}`, so 469 alone speeds none of them. Since 469 seeds each row from its row number, `{seq()}` is the row number plus one, known before the row renders. Templates that read nothing from each other may render side by side, each into its own file. The bytes must not depend on the number of CPUs (goal 9).
-
-Touches:
-
-- `run.go`: `FakeRun`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`, `keepInto`
-- `run_test.go`
-- `cli/emit.go`: `invocation.emit`, `invocation.writeTemplate`
-- `cli/emit_test.go`
-- `cli/records.go`: `writeRecords`
-- `internal/drawstate/drawstate.go`: `State`, `New` (small), `State.Seq`
-- `internal/drawstate/drawstate_test.go`
-- `internal/builtinfunc/builtins.go`: `seq` (small)
-- `builtins_test.go`
-- `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
 
 ### 806. Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.
 
