@@ -41,6 +41,8 @@ func TestBuiltinCodiceFiscaleWritesTheDateAndTheSexAfterSixLetters(t *testing.T)
 	for _, c := range []struct{ date, man, woman string }{
 		{"19330924", "33P24", "33P64"}, {"19680528", "68E28", "68E68"}, {"19850101", "85A01", "85A41"},
 		{"19991231", "99T31", "99T71"}, {"20000229", "00B29", "00B69"}, {"20240715", "24L15", "24L55"},
+		{"19510312", "51C12", "51C52"}, {"19620430", "62D30", "62D70"}, {"19730603", "73H03", "73H43"},
+		{"19840819", "84M19", "84M59"}, {"19951009", "95R09", "95R49"}, {"20061130", "06S30", "06S70"},
 	} {
 		for sex, want := range map[string]string{"1": c.man, "2": c.woman} {
 			t.Run(c.date+" "+sex, func(t *testing.T) {
