@@ -947,6 +947,8 @@ export type ShippedPath =
 	| "fr_LU.last-name"
 	| "fr_LU.last-name.count"
 	| "fr_LU.last-name.name"
+	| "fr_LU.national-identification-number"
+	| "fr_LU.national-identification-number.birth"
 	| "fr_LU.person"
 	| "fr_LU.person.first"
 	| "fr_LU.person.last"

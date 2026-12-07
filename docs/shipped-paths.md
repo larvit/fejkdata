@@ -1045,7 +1045,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fr_LU</code>, 28 paths</summary>
+<summary><code>fr_LU</code>, 30 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1056,6 +1056,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_LU.last-name` | real | `Wilmes` | a language model's recall of names common in Luxembourg, not checked against a register |
 | `fr_LU.last-name.count` | real | `9535` | a language model's recall of names common in Luxembourg, not checked against a register |
 | `fr_LU.last-name.name` | real | `Wilmes` | a language model's recall of names common in Luxembourg, not checked against a register |
+| `fr_LU.national-identification-number` | valid | `1950120315124` | the Luhn and Verhoeff check digits; no test series is published |
+| `fr_LU.national-identification-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `fr_LU.person` | real, invented | `Eva Zeyen` | real first and last names from the locale's name tables; the pairing is invented |
 | `fr_LU.person.first` | real | `Odile` | the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register |
 | `fr_LU.person.last` | real | `Schmit` | a language model's recall of names common in Luxembourg, not checked against a register |

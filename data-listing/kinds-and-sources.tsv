@@ -366,6 +366,8 @@ fr_FR.word-noun	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-verb	real	the English Wiktionary's French words, through kaikki.org
 fr_LU.first-name	real	the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register
 fr_LU.last-name	real	a language model's recall of names common in Luxembourg, not checked against a register
+fr_LU.national-identification-number	valid	the Luhn and Verhoeff check digits; no test series is published
+fr_LU.national-identification-number.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 fr_LU.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
 fr_LU.person.first	real	the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register
 fr_LU.person.last	real	a language model's recall of names common in Luxembourg, not checked against a register
