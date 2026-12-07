@@ -10,9 +10,9 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// The codes and their check letters follow python-stdnum's it.codicefiscale: its own examples
-// RCCMNL83S18D969H and CNTCHR83T41D969D, and 29 February, which exists in 1924 and 2000 but not
-// in 1923.
+// The codes in upper case and their check letters follow python-stdnum's it.codicefiscale: its own
+// examples RCCMNL83S18D969H and CNTCHR83T41D969D, and 29 February, which exists in 1924 and 2000
+// but not in 1923.
 func TestValidCodiceFiscaleChecksTheLetterAndTheDate(t *testing.T) {
 	for code, want := range map[string]bool{
 		"RCCMNL83S18D969H": true, "CNTCHR83T41D969D": true, "RSSMRA24B29H501G": true, "RSSMRA00B29H501Y": true,
