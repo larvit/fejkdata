@@ -81,7 +81,7 @@ reads the rows another one wrote through {/run.<template>}, so in orders,
 {/run.customers as c}{c.id} is the id of a customer the run wrote. A template that
 another one reads is written first, and each template's rows stay together. Under
 --format sql or pgcopy the last segment of a template's path is its INSERT or COPY
-target. Under json, ndjson, csv or tsv, more than one --emit needs --out-dir. --emit
+target, unless --table <template>=<target> names another. Under json, ndjson, csv or tsv, more than one --emit needs --out-dir. --emit
 reads stdin to its end and refuses a template there. Keep a run's templates in a data
 directory of their own: a template that reads /run loads only under --emit.
 
