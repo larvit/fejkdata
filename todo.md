@@ -64,7 +64,6 @@
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 163 | 0.10.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
-| 805 | 0.10.0 |  |  | **Correct the README comparison table's count of countries with national ids and with a test series.** | 1 | 1 | 1 | 1 | 1 | 3 by 2 | 1.3 |
 | 324 | 0.10.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.10.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 626 | 0.10.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -1203,14 +1202,6 @@ Touches:
 - `cli/flags_test.go`
 - `README.md`: `## Why fejkdata` (small), `## CLI` (small), `### Linked templates` (small), `### Functions` (small)
 - `AGENTS.md`: `# Rules` (small)
-
-### 805. Correct the README comparison table's count of countries with national ids and with a test series.
-
-The row "Valid national ids where possible" says "Ids for ten countries, four from the issuer's test series". The stability review of item 804 counted 15 countries with a national id, and more than four draw an issuer's test series. Count both from `data-listing/kinds-and-sources.tsv` and fix the cell.
-
-Touches:
-
-- `README.md`: lines 89-89 (small)
 
 ### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
