@@ -549,7 +549,7 @@ it_IT.person.last	real	a language model's recall of names common in Italy, not c
 it_IT.person.prefix	real	hand-written
 it_IT.person.sex	real	Eurostat's table demo_pjan
 it_IT.sex	real	Eurostat's table demo_pjan
-it_IT.sex-digit	valid	the codice fiscale's day, 40 more for a woman; no test series is published
+it_IT.sex-digit	valid	the check letter; no test series is published
 it_IT.title	real	hand-written
 kl_GL.cpr	valid	the CPR office's modulus 11 check; no test series is published
 kl_GL.first-name	real	Statistics Greenland's table NAXT5
