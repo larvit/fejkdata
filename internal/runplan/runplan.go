@@ -240,8 +240,9 @@ func (p Plan) refusal(e Emit, emits []Emit) error {
 // freshRefusal is why the run can't write e where e draws afresh from another template the run
 // writes, nil where it doesn't. Such a draw is a row the run never writes, so an id it prints may
 // match no written row, or the wrong one. A draw from e itself is allowed: a category may reference
-// itself, and the /run form would read e's own rows, which refusal refuses. The fix names the read's
-// whole path under /run, which a hidden field isn't written to until item 825 ships.
+// itself, and the /run form would read e's own rows, which refusal refuses. The error names the
+// read's path under /run as the fix. That fix doesn't work for a read that ends at a hidden field,
+// since /run holds no hidden field until item 825 ships.
 func (p Plan) freshRefusal(e Emit) error {
 	for _, read := range sorted(p.fresh[e.Template]) {
 		if from := p.drawnFrom[read]; from != e.Template {
