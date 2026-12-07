@@ -6,9 +6,10 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 )
 
-// nationalIdentificationNumberPrep draws a Luxembourg national identification number: the birth date
-// as YYYYMMDD, three digits it picks, the Luhn digit over those 11 digits and their Verhoeff digit,
-// as OECD's sheet on Luxembourg's tax identification numbers states.
+// nationalIdentificationNumberPrep draws a Luxembourg national identification number. Luxembourg's tax
+// administration lays it out as the birth date, YYYYMMDD, three digits, which it picks, and two check
+// digits. OECD's sheet on Luxembourg's tax identification numbers makes those the Luhn digit and the
+// Verhoeff digit, each over the first 11.
 func nationalIdentificationNumberPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		d, ok := IDDate(operands[0])
@@ -37,11 +38,11 @@ var (
 	verhoeffInverse = [10]int{0, 4, 3, 2, 1, 5, 6, 7, 8, 9}
 )
 
-// verhoeffCheck is the Verhoeff check digit over digits, which holds digits alone.
-func verhoeffCheck(digits string) int {
+// verhoeffCheck is the Verhoeff check digit of s, which holds only the digits 0 to 9.
+func verhoeffCheck(s string) int {
 	c := 0
-	for i := range len(digits) {
-		c = verhoeffD[c][verhoeffP[(i+1)%8][digits[len(digits)-1-i]-'0']]
+	for i := range len(s) {
+		c = verhoeffD[c][verhoeffP[(i+1)%8][s[len(s)-1-i]-'0']]
 	}
 	return verhoeffInverse[c]
 }

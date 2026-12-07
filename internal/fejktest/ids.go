@@ -585,10 +585,10 @@ func codiceFiscaleCheck(s string) byte {
 	return byte('A' + sum%26)
 }
 
-// ValidNationalIdentificationNumber is the check of a Luxembourg national identification number that
-// OECD's sheet on Luxembourg's tax identification numbers states: 13 digits, the first eight a date
-// written YYYYMMDD, the 12th the Luhn digit over the first 11, and the 13th the Verhoeff digit over
-// the first 11.
+// ValidNationalIdentificationNumber is the check of a Luxembourg national identification number: 13
+// digits, the first eight a date written YYYYMMDD, as Luxembourg's tax administration lays it out,
+// and, as OECD's sheet on Luxembourg's tax identification numbers states, the 12th the Luhn digit over
+// the first 11 and the 13th the Verhoeff digit over the first 11.
 func ValidNationalIdentificationNumber(s string) bool {
 	if len(s) != 13 || DigitsOnly(s) != s || !LuhnValid(s[:12]) || verhoeffDigit(s[:11]) != int(s[12]-'0') {
 		return false

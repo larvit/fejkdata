@@ -7,10 +7,11 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// 1893120105732 holds 3, the Luhn digit of 18931201057, and 2, its Verhoeff digit, both worked out
-// with Wikipedia's tables apart from this code, and so does 2000022900011 for 29 February 2000. Each
-// false number breaks one rule: a Luhn or Verhoeff digit, the length, a letter, or a day that doesn't
-// exist, 31 November 1893 or 29 February 1900.
+// The two valid numbers were worked out by hand, apart from this code. 1893120105732 ends in 3, the
+// Luhn digit of 18931201057, and 2, the Verhoeff digit of 18931201057 from Wikipedia's Verhoeff
+// tables. 2000022900011 is the same for 29 February 2000. Each false number breaks one rule: a Luhn
+// or Verhoeff digit, the length, a letter, or a day that doesn't exist, 31 November 1893 or 29
+// February 1900.
 func TestValidNationalIdentificationNumberChecksTheDateTheLuhnAndTheVerhoeffDigit(t *testing.T) {
 	for number, want := range map[string]bool{
 		"1893120105732": true,
