@@ -621,6 +621,28 @@ Loading a million rows from a file into a table of `id bigint primary key, name 
 17 through `psql` took 1.4 s from `pgcopy` and 6.9 s from `sql`. Generating either file takes about 1.3 s.
 `-v ON_ERROR_STOP=1` makes `psql` stop at a missing table or column, rather than read every row as SQL.
 
+On PostgreSQL, an `id` that is `serial` or an identity column counts from its own sequence, which the
+written ids leave behind. The app's next insert then fails with `duplicate key value violates unique
+constraint`. Move the sequence past them after the load:
+
+```sh
+psql -c "select setval(pg_get_serial_sequence('users', 'id'), (select max(id) from users))" mydb
+```
+
+A second run into a loaded table needs ids past the first run's. Start them at an offset with a
+calc over the count. This `id` counts from 2000001. It is a `number`, since an `integer` column
+refuses the sum as not proven within int64:
+
+```json
+{ "format": "", "id": { "format": "{calc(n + 2000000, 0)}", "n": "{seq()}", "datatype": "number" }, "name": ["Ada", "Bo", "Cy"] }
+```
+
+`psql` loads into another schema, such as one per workspace, when `PGOPTIONS` sets its search path:
+
+```sh
+echo '{/users}' | fejkdata --seed 1 -d ./mydata --format pgcopy --repeat 1000 | PGOPTIONS='-c search_path=workspace_1' psql -v ON_ERROR_STOP=1 mydb
+```
+
 #### CSV into MySQL
 
 `LOAD DATA` reads a backslash as an escape, so `C:\temp` loads with a tab in it. Load with
