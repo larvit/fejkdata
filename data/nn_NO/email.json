@@ -2,5 +2,6 @@
   "format": "{/nb_NO.email as e}{e}",
   "local": "{e.local}",
   "domain": "{e.domain}",
-  "reserved": "{/nb_NO.email.reserved}"
+  "reserved": "{/nb_NO.email.reserved}",
+  "unique": "{/nb_NO.email.unique}"
 }
