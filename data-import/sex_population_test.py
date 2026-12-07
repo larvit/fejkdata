@@ -163,8 +163,8 @@ class Malta(unittest.TestCase):
 		eurostat.assert_called_once_with("cache", "MT")
 
 
-def mye1(women: str, men: str, persons: str, code: str = "K02000001") -> str:
-	"""A cache holding the ONS's table MYE1, the UK's population by sex, in its columns for the UK and Great Britain."""
+def mye1(women: str, men: str, persons: str, code: str = "K02000001", great_britain: bool = True) -> str:
+	"""A cache holding the ONS's table MYE1, the UK's population by sex, in its column for the UK and, where great_britain, Great Britain's."""
 	rows = [
 		{"A": "MYE1: Population estimates: Summary for United Kingdom, mid-2025"},
 		{"A": "Groups/Codes", "B": "United Kingdom ", "C": "Great Britain "},
@@ -173,6 +173,8 @@ def mye1(women: str, men: str, persons: str, code: str = "K02000001") -> str:
 		{"A": "Females", "B": women, "C": "1"},
 		{"A": "Males", "B": men, "C": "1"},
 	]
+	if not great_britain:
+		rows = [{k: v for k, v in row.items() if k != "C"} for row in rows]
 	path = tempfile.mkdtemp()
 	Path(path, "ons-mye25tablesuk.xlsx").write_bytes(sheets({"Notes": [{"A": "Notes"}], "MYE1": rows}))
 	return path
@@ -181,6 +183,9 @@ def mye1(women: str, men: str, persons: str, code: str = "K02000001") -> str:
 class Britain(unittest.TestCase):
 	def test_it_reads_the_females_and_males_of_the_united_kingdom(self) -> None:
 		self.assertEqual(sex_population.britain(mye1("35446062", "34037877", "69483939")), (35446062, 34037877))
+
+	def test_a_table_with_only_the_united_kingdom_column_reads_it(self) -> None:
+		self.assertEqual(sex_population.britain(mye1("35446062", "34037877", "69483939", great_britain=False)), (35446062, 34037877))
 
 	def test_a_total_that_is_not_women_and_men_stops_the_script(self) -> None:
 		with self.assertRaises(SystemExit):
