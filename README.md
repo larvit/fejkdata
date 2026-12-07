@@ -624,17 +624,20 @@ Loading a million rows from a file into a table of `id bigint primary key, name 
 17 through `psql` took 1.4 s from `pgcopy` and 6.9 s from `sql`. Generating either file takes about 1.3 s.
 `-v ON_ERROR_STOP=1` makes `psql` stop at a missing table or column, rather than read every row as SQL.
 
-On PostgreSQL, an `id` that is `serial` or an identity column counts from its own sequence, which
-stays at 1 while the load writes the ids. The app's next insert then fails with
+On PostgreSQL, a `serial` or identity `id` takes its next value from a sequence. Loading ids
+doesn't move that sequence, so the app's next insert fails with
 `duplicate key value violates unique constraint`. Move the sequence past them after the load:
 
 ```sh
 psql -c "select setval(pg_get_serial_sequence('users', 'id'), (select max(id) from users))" mydb
 ```
 
+An identity column `generated always` takes written ids from `pgcopy` alone, since PostgreSQL
+refuses them in an `insert`.
+
 A second run into a loaded table needs ids past the first run's. Start them at an offset with a
 calc over the count. `email.unique` and `username.unique` count from 1 in each run, so a second run
-may repeat a value of the first. Build such a column with the offset too, from a counter of its own.
+may repeat a value of the first. Build a unique email or username with the offset too, from a counter of its own.
 Here `id` counts from 2000001, and `email` puts the same number before the `@`. `id` is a `number`,
 since an `integer` column refuses the sum as not proven within int64:
 
