@@ -228,6 +228,15 @@ func TestRunRecordPGCopyDefaultsItsTableToTheReferencesLastSegment(t *testing.T)
 	}
 }
 
+func TestRunRecordTableNamesASchema(t *testing.T) {
+	for format, want := range map[string]string{"sql": `INSERT INTO "auth"."users" (`, "pgcopy": `COPY "auth"."users" (`} {
+		code, out, errb := runOut("{/users}", "--seed", "1", "--format", format, "--table", "auth.users", "--data-path", recordDir(t))
+		if code != 0 || !strings.HasPrefix(out, want) {
+			t.Errorf("--format %s --table auth.users = %d, %q, %q; want %s", format, code, out, errb, want)
+		}
+	}
+}
+
 func TestRunRecordDefaultTable(t *testing.T) {
 	code, out, errb := runOut("{/users}", "--seed", "1", "--format", "sql", "--data-path", recordDir(t))
 	if code != 0 || !strings.HasPrefix(out, `INSERT INTO "users" (`) {
