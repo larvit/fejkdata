@@ -465,9 +465,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_GB.last-name` | real | `Williamson` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
 | `en_GB.last-name.count` | real | `252` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
 | `en_GB.last-name.name` | real | `Williamson` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
-| `en_GB.national-insurance-number` | valid | `NT 19 16 69 C` | HMRC's manual NIM39110: prefixes it doesn't use |
-| `en_GB.national-insurance-number.prefix` | valid | `BG` | HMRC's manual NIM39110: prefixes it doesn't use |
-| `en_GB.national-insurance-number.suffix` | valid | `A` | HMRC's manual NIM39110: prefixes it doesn't use |
+| `en_GB.national-insurance-number` | valid | `NT 19 16 69 C` | HMRC's manual NIM39110: prefixes it says are not to be used |
+| `en_GB.national-insurance-number.prefix` | valid | `BG` | HMRC's manual NIM39110: prefixes it says are not to be used |
+| `en_GB.national-insurance-number.suffix` | valid | `A` | HMRC's manual NIM39110: prefixes it says are not to be used |
 | `en_GB.person` | real, invented | `Esther Young` | real first and last names from the locale's name tables; the pairing is invented |
 | `en_GB.person.first` | real | `Orla` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
 | `en_GB.person.last` | real | `Ritchie` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
