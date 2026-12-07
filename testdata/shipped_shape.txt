@@ -1755,6 +1755,8 @@ is_IS.sex.name	string
 is_IS.title	format "{name}"	key name	weight share	columns name share
 is_IS.title.name	string
 is_IS.title.share	string
+it_IT.codice-fiscale	format "{/it_IT.sex as s}{codicefiscale(s.sex-digit.digit,birth)}"	reads it_IT.sex	columns birth
+it_IT.codice-fiscale.birth	string
 it_IT.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 it_IT.first-name.count	string
 it_IT.first-name.name	string
@@ -1768,6 +1770,9 @@ it_IT.person.last	string
 it_IT.person.prefix	string null
 it_IT.person.sex	string
 it_IT.sex	format "{name}"	key code	name name	weight count	columns code name count
+it_IT.sex-digit	format "{digit}"	parent sex	columns sex digit
+it_IT.sex-digit.digit	string
+it_IT.sex-digit.sex	string
 it_IT.sex.code	string
 it_IT.sex.count	string
 it_IT.sex.first-name
@@ -1775,6 +1780,9 @@ it_IT.sex.first-name.count
 it_IT.sex.first-name.name
 it_IT.sex.first-name.sex
 it_IT.sex.name	string
+it_IT.sex.sex-digit
+it_IT.sex.sex-digit.digit
+it_IT.sex.sex-digit.sex
 it_IT.sex.title
 it_IT.sex.title.name
 it_IT.sex.title.sex
