@@ -448,7 +448,21 @@ Touches:
 - `internal/fejktest/ids.go` 5
 - `DATA-LICENSES.md` 4
 
-Touches: none predicted; the change depends on what the cheapest cut of each file is.
+Touches:
+
+- `data-import/sex-population.py`
+- `shipped_test.go`
+- `data-import/names-cy.py`
+- `data/locales_test.go`
+- `data_test.go`
+- `docs/decisions.md`
+- `data-import/names-is.py`
+- `data-import/names-lt.py`
+- `internal/fejktest/ids.go`
+- `DATA-LICENSES.md`
+- `data-import/names-hr.py`
+
+The change is not predictable within each file: it depends on what the cheapest cut of each file is, so every file is listed whole, and any file a cut moves text into is not named.
 
 ### 808. Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.
 
