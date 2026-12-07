@@ -1,0 +1,8 @@
+{
+  "format": "{/it_IT.sex as s}{codicefiscale(s.sex-digit.digit,birth)}",
+  "birth": [
+    { "format": "{born(0,17,'20060102')}", "weight": 8766002 },
+    { "format": "{born(18,64,'20060102')}", "weight": 35597595 },
+    { "format": "{born(65,99,'20060102')}", "weight": 14557215 }
+  ]
+}

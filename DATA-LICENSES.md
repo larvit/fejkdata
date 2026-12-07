@@ -948,6 +948,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
 - Rebuild: —
 
+## `it_IT/codice-fiscale.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Italy in 2025: 58,920,812 people aged 0 to 99, 8,766,002 of them
+  under 18, 35,597,595 aged 18 to 64 and 14,557,215 aged 65 to 99, read on 7 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 7 December 2026"
+- Rebuild: —
+
 ## `it_IT/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Italy, written in Latin letters. The Italian
