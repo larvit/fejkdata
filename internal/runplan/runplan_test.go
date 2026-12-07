@@ -56,8 +56,11 @@ func TestNewRefusesAFreshDrawOfATemplateTheRunWrites(t *testing.T) {
 }
 
 func TestNewTakesAFreshDrawOfACategoryTheRunDoesntWriteOrOfItself(t *testing.T) {
-	data := append(shop[:len(shop):len(shop)], Category{Path: "threads", Reads: [][]string{{"threads", "id"}}})
-	for _, emits := range [][]Emit{{{"customers", 1}, {"lines", 1}}, {{"threads", 1}}} {
+	data := append(shop[:len(shop):len(shop)],
+		Category{Path: "threads", Reads: [][]string{{"threads", "id"}}},
+		Category{Path: "posts", Reads: [][]string{{"run", "threads", "id"}}},
+	)
+	for _, emits := range [][]Emit{{{"customers", 1}, {"lines", 1}}, {{"threads", 1}}, {{"threads", 1}, {"posts", 1}}} {
 		if _, err := New(emits, data, nil); err != nil {
 			t.Errorf("New(%v) = %v, want no error", emits, err)
 		}
