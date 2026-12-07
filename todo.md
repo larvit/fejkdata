@@ -25,7 +25,6 @@
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
-| 823 | 0.10.0 |  |  | **Show in the README's "Load into a database" how to move an id sequence past written ids, start ids at an offset, and load into a schema.** | 1 | 2 | 1 | 2 | 2 | 11 by 4, 1 by 2 | 3.1 |
 | 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 3.2 by 3, 1 by 2 | 2.8 |
 | 244 | 0.10.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 2.1 by 4, 3.2 by 3 | 2.5 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
@@ -549,20 +548,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 823. Show in the README's "Load into a database" how to move an id sequence past written ids, start ids at an offset, and load into a schema.
-
-Three studies hit these after a load:
-
-- Supabase and Chatwoot: written ids leave the identity sequence behind, so the next app insert fails with `duplicate key value violates unique constraint`. The fix is `select setval(pg_get_serial_sequence('public.channels', 'id'), (select max(id) from public.channels));`.
-- Chatwoot: a second run into a loaded database needs ids from an offset, as `{calc(s + 2000000)}` over a hidden `{seq()}`.
-- Twenty keeps a schema per workspace; `PGOPTIONS="-c search_path=$SCHEMA"` on `psql` loads into it.
-
-Docs only.
-
-Touches:
-
-- `README.md`: `### Load into a database`
 
 ### 826. Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.
 
