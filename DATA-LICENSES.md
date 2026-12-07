@@ -273,9 +273,10 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   births, marriages and deaths, with a capital written after a leading `Mc` or `O'`
 - Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 - Attribution: "Source: Office for National Statistics licensed under the Open Government Licence
-  v3.0" for the first names and "Source: National Records of Scotland, © Crown copyright 2026,
-  licensed under the Open Government Licence v3.0" for the last names, each with a link to the
-  licence's text
+  v3.0" for the first names. For the last names it is "Source: National Records of Scotland, ©
+  Crown copyright 2026." and then "Contains public sector information licensed under the Open
+  Government Licence v3.0.", the sentence the licence asks for where NRS states no credit of its
+  own. Each credit links the licence's text
 - Rebuild: `data-import/names-gb.py`
 
 ## `en_GB/national-insurance-number.json`
