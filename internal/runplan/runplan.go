@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"hash/fnv"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 
@@ -109,8 +110,8 @@ func checkEmit(e Emit, categories, named map[string]bool) error {
 }
 
 // readNeeds fills rows, unnamed, fresh, drawnFrom and spelledBy from what each category spells. A category's
-// needs are its entries in rows, unnamed and fresh. Each category then gets the needs of every
-// category it references and of every template it reads.
+// needs are its entries in rows, unnamed and fresh. Each category then gets the needs of what it
+// reads, as inherit says.
 func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	isCategory := map[string]bool{}
 	for _, c := range compiled {
@@ -123,7 +124,7 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	for _, e := range emits {
 		named[e.Template] = true
 	}
-	references := map[string][]string{}
+	references := map[string]links{}
 	for _, c := range compiled {
 		references[c.Path] = p.referenced(c, named, isCategory)
 	}
@@ -135,13 +136,19 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	}
 }
 
-// referenced is each category c references and each template whose rows it reads, as c spells them.
-// named holds the templates the run writes.
-func (p *Plan) referenced(c Category, named, isCategory map[string]bool) []string {
-	var read []string
+// links is what a category reads: the categories it references, which render with it, and the
+// templates whose written rows it reads under /run, which don't.
+type links struct {
+	categories []string
+	rowsOf     []string
+}
+
+// referenced is what c reads, as c spells it. named holds the templates the run writes.
+func (p *Plan) referenced(c Category, named, isCategory map[string]bool) links {
+	var read links
 	for _, segs := range c.Reads {
 		if len(segs) > 0 && segs[0] == "run" {
-			read = append(read, p.readRows(c.Path, named, segs[1:])...)
+			read.rowsOf = append(read.rowsOf, p.readRows(c.Path, named, segs[1:])...)
 			continue
 		}
 		if template := longestPath(segs, named); template != "" {
@@ -150,7 +157,7 @@ func (p *Plan) referenced(c Category, named, isCategory map[string]bool) []strin
 			p.drawnFrom[path] = template
 		}
 		if category := longestPath(segs, isCategory); category != "" {
-			read = append(read, category)
+			read.categories = append(read.categories, category)
 		}
 	}
 	return read
@@ -175,12 +182,16 @@ func (p *Plan) spell(needs map[string]map[string]bool, category, path string) {
 	}
 }
 
-// inherit adds to category's needs those of each category in read, and reports whether it added any.
-func (p *Plan) inherit(category string, read []string) bool {
+// inherit adds to category's needs those of what it reads, and reports whether it added any. rows
+// and unnamed follow both kinds of link. fresh follows only a referenced category: a template read
+// under /run isn't rendered, so its fresh draws aren't made.
+func (p *Plan) inherit(category string, read links) bool {
 	added := false
-	for _, from := range read {
+	for _, from := range slices.Concat(read.categories, read.rowsOf) {
 		added = addAll(p.rows[category], p.rows[from]) || added
 		added = addAll(p.unnamed[category], p.unnamed[from]) || added
+	}
+	for _, from := range read.categories {
 		added = addAll(p.fresh[category], p.fresh[from]) || added
 	}
 	return added
