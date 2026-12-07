@@ -57,6 +57,19 @@ func TestRunEmitWritesParentsFirstWithEachTemplateTheInsertTarget(t *testing.T) 
 	}
 }
 
+func TestRunEmitTableNamesOneTemplatesTarget(t *testing.T) {
+	dir := writeDataFiles(t, map[string]string{"auth/users.json": emitProducts, "public/users.json": emitProducts})
+	code, out, errb := runEmit(dir, "--format", "sql", "--emit", "auth.users=1", "--emit", "public.users=1", "--table", "auth.users=auth.users")
+	if code != 0 {
+		t.Fatalf("run = %d, %q", code, errb)
+	}
+	lines := strings.Split(strings.TrimSuffix(out, "\n"), "\n")
+	if len(lines) != 2 || !strings.HasPrefix(lines[0], `INSERT INTO "auth"."users" ("sku") VALUES `) ||
+		!strings.HasPrefix(lines[1], `INSERT INTO "users" ("sku") VALUES `) {
+		t.Fatalf("out = %q, want auth.users into \"auth\".\"users\", and public.users into its last segment", out)
+	}
+}
+
 func TestRunEmitChildReadsARowItsParentWrote(t *testing.T) {
 	dir, out := emitDir(t), t.TempDir()
 	code, stdout, errb := runEmit(dir, "--format", "csv", "--out-dir", out, "--emit", "customers=4", "--emit", "orders=40")
@@ -185,7 +198,10 @@ func TestRunEmitRefusedBesideOtherFlagsAndStdin(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "t"}, "--table"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "t"}, "--table customers=t"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "orders=t"}, "orders"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers=a", "--table", "customers=b"}, "twice"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers="}, "empty"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "-n", "3"}, "--repeat"},
 		{[]string{"--emit", "customers=1"}, "--format"},
 		{[]string{"--format", "sql", "--emit", "customers"}, "customers=<count>"},

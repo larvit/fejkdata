@@ -748,6 +748,29 @@ func TestRecordSQLHeaderAndValuesJoinIntoAMultiRowInsert(t *testing.T) {
 	}
 }
 
+func TestRecordTargetSplitsAtEachDot(t *testing.T) {
+	t.Parallel()
+	dir := writeData(t, map[string]string{"t": `{"format":"","age":{"format":"42","datatype":"integer"}}`})
+	f, err := New(WithDataPath(dir), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := f.FakeRecord("t")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ got, want string }{
+		{r.SQLInsert("auth.users"), `INSERT INTO "auth"."users" ("age") VALUES (42);`},
+		{r.SQLInsertHeader("auth.users"), `INSERT INTO "auth"."users" ("age") VALUES`},
+		{r.PGCopyHeader("auth.users"), `COPY "auth"."users" ("age") FROM STDIN;`},
+		{r.SQLInsertHeader(`my "db".auth.users`), `INSERT INTO "my ""db"""."auth"."users" ("age") VALUES`},
+	} {
+		if c.got != c.want {
+			t.Errorf("got %q, want %q", c.got, c.want)
+		}
+	}
+}
+
 func recordsWithHiddenFields(t *testing.T) *Generator {
 	t.Helper()
 	dir := writeData(t, map[string]string{
