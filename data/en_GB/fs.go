@@ -9,10 +9,11 @@
 // fr_FR's does.
 //
 // national-insurance-number draws the prefixes HMRC's manual NIM39110 says are not to be used, so
-// none is a real person's. It leaves out TN, which employers and the DWP once wrote as a temporary
-// number. The listing marks the numbers `valid`, as it marks the other ids drawn from a series
-// their issuer never issues, such as fi_FI's henkilötunnus 900 to 999, though the npm package
-// stdnum, which applies HMRC's prefix rules, refuses them.
+// none is a real person's. It leaves out TN, which employers and the DWP once used for temporary
+// numbers. The npm package stdnum applies HMRC's prefix rules and refuses these numbers. The listing
+// still marks them `valid`, as it marks the other ids drawn from a series their issuer never
+// issues, such as fi_FI's henkilötunnus 900 to 999. Valid while the listing's `valid` covers an id
+// from such a series.
 package engb
 
 import (

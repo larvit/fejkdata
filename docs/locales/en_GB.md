@@ -10,11 +10,11 @@
 
 `en_GB.sex` carries the United Kingdom's population on 30 June 2025 from the ONS's mid-2025 population estimates, sheet MYE1. `en_GB.title` has no source: its shares are ours.
 
-A program showing the first names or the sex counts credits "Source: Office for National Statistics licensed under the Open Government Licence v3.0", and one showing the last names credits "Source: National Records of Scotland, © Crown copyright 2026, licensed under the Open Government Licence v3.0". Each links the licence's [text](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+A program showing the first names or the sex counts credits "Source: Office for National Statistics licensed under the Open Government Licence v3.0", and one showing the last names credits "Source: National Records of Scotland, © Crown copyright 2026. Contains public sector information licensed under the Open Government Licence v3.0.". Each links the licence's [text](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 ## British national insurance number
 
-`en_GB.national-insurance-number` is a national insurance number, such as `NK 61 68 05 B`: two prefix letters, six digits and a suffix letter from `A` to `D`, spaced as HMRC writes it. The prefix is one of `BG`, `GB`, `KN`, `NK`, `NT` and `ZZ`, which HMRC's [National Insurance Manual, NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110), says are not to be used, so none is a person's. The manual lists `TN` too, but employers and the DWP once wrote it as a temporary number, so `en_GB.national-insurance-number` leaves it out. The six digits and the suffix are drawn evenly.
+`en_GB.national-insurance-number` is a national insurance number, such as `NK 61 68 05 B`: two prefix letters, six digits and a suffix letter from `A` to `D`, spaced as HMRC writes it. The prefix is one of `BG`, `GB`, `KN`, `NK`, `NT` and `ZZ`, which HMRC's [National Insurance Manual, NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110), says are not to be used, so none is a person's. The manual lists `TN` too, but employers and the DWP once used it for temporary numbers, so `en_GB.national-insurance-number` leaves it out. The six digits and the suffix are drawn evenly.
 
 The npm package [`stdnum`](https://github.com/koblas/stdnum-js) applies HMRC's prefix rules, so it refuses every one of these numbers. A checker of the shape alone accepts them. python-stdnum has no check for national insurance numbers.
 

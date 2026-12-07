@@ -38,7 +38,7 @@ CACHE = Path(__file__).resolve().parent / "cache"
 
 
 def after_header(data: bytes, sheet: str, first: str) -> tuple[list[str], Iterator[list[str]]]:
-	"""A sheet's header, the first row whose first cell is first, and an iterator over the rows below it."""
+	"""A sheet's header, the first row whose first cell equals `first`, and an iterator over the rows below it."""
 	rows = xlsx.rows(data, sheet, aligned=True)
 	for row in rows:
 		if row and row[0] == first:
