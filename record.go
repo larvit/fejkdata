@@ -119,13 +119,13 @@ func tsvCell(s string) string { return tsvCellEscapes.Replace(s) }
 var tsvCellEscapes = strings.NewReplacer("{", "{{", "}", "}}", "\t", " ", "\r", " ", "\n", " ")
 
 // PGCopyHeader renders the statement that starts a COPY of the records' rows into table, with the
-// columns in double quotes. Follow it with each record's PGCopyLine on a line of its own, then a line of \.
+// columns in double quotes. A dot in table separates a schema from the table, as in auth.users. Follow it with each record's PGCopyLine on a line of its own, then a line of \.
 func (r *Record) PGCopyHeader(table string) string {
 	cols := make([]string, len(r.columns))
 	for i, c := range r.columns {
 		cols[i] = quoteIdent(c.Name)
 	}
-	return fmt.Sprintf("COPY %s (%s) FROM STDIN;", quoteIdent(table), strings.Join(cols, ", "))
+	return fmt.Sprintf("COPY %s (%s) FROM STDIN;", quoteTable(table), strings.Join(cols, ", "))
 }
 
 // PGCopyLine renders the column values as one row of PostgreSQL's COPY text: tab-separated, a null
@@ -144,7 +144,7 @@ var pgCopyEscapes = strings.NewReplacer(`\`, `\\`, "\t", `\t`, "\r", `\r`, "\n",
 func pgCopyCell(s string) string { return pgCopyEscapes.Replace(s) }
 
 // SQLInsert renders the record as one INSERT statement into table, identifiers in ANSI
-// double quotes.
+// double quotes. A dot in table separates a schema from the table, as in auth.users.
 func (r *Record) SQLInsert(table string) string {
 	return r.SQLInsertHeader(table) + " " + r.SQLValues() + ";"
 }
@@ -156,7 +156,7 @@ func (r *Record) SQLInsertHeader(table string) string {
 	for i, c := range r.columns {
 		cols[i] = quoteIdent(c.Name)
 	}
-	return fmt.Sprintf("INSERT INTO %s (%s) VALUES", quoteIdent(table), strings.Join(cols, ", "))
+	return fmt.Sprintf("INSERT INTO %s (%s) VALUES", quoteTable(table), strings.Join(cols, ", "))
 }
 
 // SQLValues renders the record as one row of a VALUES list.
@@ -174,6 +174,14 @@ func sqlString(s string) string {
 
 func quoteIdent(s string) string {
 	return `"` + strings.ReplaceAll(s, `"`, `""`) + `"`
+}
+
+func quoteTable(table string) string {
+	parts := strings.Split(table, ".")
+	for i, p := range parts {
+		parts[i] = quoteIdent(p)
+	}
+	return strings.Join(parts, ".")
 }
 
 // literal writes a string column quoted, a proven typed one bare, and a null as nullText.

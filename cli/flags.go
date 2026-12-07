@@ -41,7 +41,10 @@ var flagDefs = []flagDef{
 		return named("--seed", err)
 	}},
 	{"separator", "", true, func(in *invocation, v string) error { in.separator, in.separatorSet = v, true; return nil }},
-	{"table", "", true, func(in *invocation, v string) error { in.table, in.tableSet = v, true; return nil }},
+	{"table", "", true, func(in *invocation, v string) error {
+		in.table, in.tableSet, in.tables = v, true, append(in.tables, v)
+		return nil
+	}},
 	{"today", "", true, func(in *invocation, v string) (err error) {
 		in.today, err = ParseToday(v)
 		return named("--today", err)

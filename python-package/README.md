@@ -39,7 +39,8 @@ no_shipped_data=False, separator=None, null_text=None)` returns a `str`.
 - `repeat` is how many times to render the template. It defaults to 1.
 - `format` is `"text"` unless you ask for records. Records come as `"csv"`, `"json"`,
   `"ndjson"`, `"pgcopy"`, `"sql"` or `"tsv"`.
-- `table` is the table `"sql"` and `"pgcopy"` write to. Without it, `{/sv_SE.person}` writes
+- `table` is the table `"sql"` and `"pgcopy"` write to. A dot puts it in a schema, so
+  `"auth.users"` writes `"auth"."users"`. Without `table`, `{/sv_SE.person}` writes
   to the table `person`, its last segment without any `[…]` selector, and any other record
   to `records`. Any other format ignores `table`.
 - `data_path` is a folder of your own categories, as a string or a `pathlib.Path`, or a list
