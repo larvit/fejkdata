@@ -293,9 +293,10 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Source: [Ofcom](https://www.ofcom.org.uk/)'s page [Numbers for drama](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama),
   last updated 11 May 2023: the geographic ranges of Leeds, Sheffield, Nottingham, Leicester,
-  Bristol, Reading, Birmingham, Edinburgh, Glasgow, Liverpool, Manchester, London, Tyneside/Durham/Sunderland, Northern
-  Ireland and Cardiff, the range `01632 960000` to `960999` with no area, which are the fixed table,
-  and the mobile range `07700 900000` to `900999`, which is the mobile one
+  Bristol, Reading, Birmingham, Edinburgh, Glasgow, Liverpool, Manchester, London,
+  Tyneside/Durham/Sunderland, Northern Ireland and Cardiff, the range `01632 960000` to `960999`
+  with no area, which are the fixed table, and the mobile range `07700 900000` to `900999`, which
+  is the mobile one
 - Licence: none stated on the page. The ranges are facts that Ofcom offers anyone for use in drama,
   and this project reads that offer as covering them; that reading is ours, not Ofcom's
 - Attribution: none required
@@ -1555,7 +1556,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
-  the population on 1 January 2026; the [Office for National Statistics](https://www.ons.gov.uk/)'
+  the population on 1 January 2026; the [Office for National Statistics](https://www.ons.gov.uk/) (ONS)'s
   mid-2025 population estimates for the UK, sheet MYE1, the population of the United Kingdom on
   30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
