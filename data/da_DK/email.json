@@ -21,5 +21,6 @@
     }
   ],
   "domain": ["demo.example.net", "dev.example.com", "example.com", "example.net", "example.org", "mail.example.com", "mail.example.org", "post.example.com", "test.example.org", "webmail.example.net"],
-  "reserved": "{/da_DK.email.local}@{/da_DK.email.domain}"
+  "reserved": "{/da_DK.email.local}@{/da_DK.email.domain}",
+  "unique": "{/da_DK.email.local}.{seq(email)}@{/da_DK.email.domain}"
 }
