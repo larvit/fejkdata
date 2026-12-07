@@ -104,9 +104,9 @@ that reads /run loads only under --emit.
       --separator S      string between repeated renders (default empty); refused with a record
                          --format, which has its own separators
       --table T          the INSERT or COPY target for --format sql or pgcopy, ignored under any other
-                         (default: a lone reference's last segment, else records); a dot separates
-                         a schema, as in auth.users. Under --emit, --table T=X names template T's target
-                         (repeatable; default: T's last segment)
+                         (default: a lone reference's last segment, else records); auth.users is the
+                         table users in the schema auth. Under --emit, --table <template>=<target>
+                         names one template's target (repeatable; default: the template's last segment)
       --today DAY        the date to treat as today, as YYYY-MM-DD (default: the system's date);
                          give it beside --seed to repeat a run's output on a later day
       --version          print the version, then exit
