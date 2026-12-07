@@ -8,23 +8,32 @@ import xlsx
 
 def book(rows: list[dict[str, str]], sheet: str = "Sheet1") -> bytes:
 	"""A workbook of one sheet; each row maps a column letter to the cell's text, and a column it leaves out is no cell."""
+	return sheets({sheet: rows})
+
+
+def sheets(by_name: dict[str, list[dict[str, str]]]) -> bytes:
+	"""A workbook of a sheet for each name, in order, each holding its rows as book takes them."""
 	strings: list[str] = []
-	xml_rows = []
-	for n, row in enumerate(rows, 1):
-		cells = ""
-		for col, text in row.items():
-			if text not in strings:
-				strings.append(text)
-			cells += f'<c r="{col}{n}" t="s"><v>{strings.index(text)}</v></c>'
-		xml_rows.append(f'<row r="{n}">{cells}</row>')
 	main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 	rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 	out = io.BytesIO()
 	with zipfile.ZipFile(out, "w") as z:
-		z.writestr("xl/workbook.xml", f'<workbook xmlns="{main}" xmlns:r="{rel}"><sheets><sheet name="{sheet}" sheetId="1" r:id="rId1"/></sheets></workbook>')
-		z.writestr("xl/_rels/workbook.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>')
+		listed, targets = "", ""
+		for i, (sheet, rows) in enumerate(by_name.items(), 1):
+			xml_rows = []
+			for n, row in enumerate(rows, 1):
+				cells = ""
+				for col, text in row.items():
+					if text not in strings:
+						strings.append(text)
+					cells += f'<c r="{col}{n}" t="s"><v>{strings.index(text)}</v></c>'
+				xml_rows.append(f'<row r="{n}">{cells}</row>')
+			z.writestr(f"xl/worksheets/sheet{i}.xml", f'<worksheet xmlns="{main}"><sheetData>' + "".join(xml_rows) + "</sheetData></worksheet>")
+			listed += f'<sheet name="{escape(sheet)}" sheetId="{i}" r:id="rId{i}"/>'
+			targets += f'<Relationship Id="rId{i}" Target="worksheets/sheet{i}.xml"/>'
+		z.writestr("xl/workbook.xml", f'<workbook xmlns="{main}" xmlns:r="{rel}"><sheets>{listed}</sheets></workbook>')
+		z.writestr("xl/_rels/workbook.xml.rels", f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{targets}</Relationships>')
 		z.writestr("xl/sharedStrings.xml", f'<sst xmlns="{main}">' + "".join(f"<si><t>{escape(s)}</t></si>" for s in strings) + "</sst>")
-		z.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{main}"><sheetData>' + "".join(xml_rows) + "</sheetData></worksheet>")
 	return out.getvalue()
 
 

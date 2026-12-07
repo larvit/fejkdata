@@ -164,9 +164,16 @@ var shippedLocales = []shippedLocale{
 		person: &person{map[string]string{"f": "γυναίκα", "m": "άνδρας"}, []string{"Δρ."}},
 	},
 	{
+		name:  "en_GB",
+		names: &names{map[string]string{"Amelia": "f", "Emily": "f", "Oliver": "m", "Jack": "m"}, []string{"Alex"}},
+		phone: &phone{"+44", "0", britishFixedPhone, trunkAreaTables},
+		// english_title_test.go covers its person, sex and title, since Dr is a title of both sexes.
+		testedElsewhere: []string{"person", "sex", "title"},
+	},
+	{
 		name:  "en_IE",
 		names: &names{map[string]string{"Aoife": "f", "Saoirse": "f", "Cian": "m", "Oisín": "m"}, []string{"Alex"}},
-		// irish_test.go covers its person, sex and title, since Dr is a title of both sexes.
+		// english_title_test.go covers its person, sex and title, since Dr is a title of both sexes.
 		testedElsewhere: []string{"person", "sex", "title"},
 	},
 	{

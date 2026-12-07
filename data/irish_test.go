@@ -1,7 +1,6 @@
 package data_test
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/larvit/fejkdata"
@@ -73,43 +72,5 @@ func TestIrishLastNameUnderItsKeyReadsItsCount(t *testing.T) {
 	f := shipped(t)
 	if got := fejktest.FakeTemplate(t, f, "{/en_IE.last-name[Murphy].count}"); got != "1717" {
 		t.Errorf("Murphy has the count %q, want the CSO's 1717", got)
-	}
-}
-
-// TestIrishTitleAgreesWithSex pins that one person's title and sex agree, and that the everyday titles are reachable.
-func TestIrishTitleAgreesWithSex(t *testing.T) {
-	f := shipped(t, fejkdata.WithSeed(4))
-	drawn := fejktest.DrawsInTurn(4000, func() string { return fejktest.FakeTemplate(t, f, `{/en_IE.person as p}{p.prefix}|{p.sex}`) })
-	seen := map[string]map[string]bool{}
-	for _, got := range drawn {
-		title, sex, _ := strings.Cut(got, "|")
-		title = strings.TrimSpace(title)
-		if sex != "female" && sex != "male" {
-			t.Fatalf("%q: the sex is not female or male", got)
-		}
-		if title == "Mr" && sex != "male" || (title == "Miss" || title == "Mrs" || title == "Ms") && sex != "female" {
-			t.Fatalf("%q: the title contradicts the sex", got)
-		}
-		if seen[title] == nil {
-			seen[title] = map[string]bool{}
-		}
-		seen[title][sex] = true
-	}
-	for _, want := range []string{"", "Mr", "Mrs", "Ms", "Miss"} {
-		if seen[want] == nil {
-			t.Errorf("en_IE.person.prefix never drew %q in 4000 draws", want)
-		}
-	}
-	if !seen["Dr"]["female"] || !seen["Dr"]["male"] {
-		t.Errorf("Dr was drawn for the sexes %v, want both", seen["Dr"])
-	}
-}
-
-func TestIrishSexIsSelectable(t *testing.T) {
-	f := shipped(t)
-	for tmpl, want := range map[string]string{"{/en_IE.sex[f]}": "female", "{/en_IE.sex[m]}": "male", "{/en_IE.sex[f].title[Mrs]}": "Mrs", "{/en_IE.sex[m].title[Mr]}": "Mr"} {
-		if got := fejktest.FakeTemplate(t, f, tmpl); got != want {
-			t.Errorf("FakeTemplate(%q) = %q, want %q", tmpl, got, want)
-		}
 	}
 }

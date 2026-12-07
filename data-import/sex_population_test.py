@@ -6,6 +6,7 @@ from typing import Any
 from unittest import mock
 
 from geo_test import script
+from xlsx_test import sheets
 
 sex_population = script("sex-population")
 
@@ -160,6 +161,34 @@ class Malta(unittest.TestCase):
 			result: tuple[int, int] = sex_population.malta("cache")
 		self.assertEqual(result, (269303, 304947))
 		eurostat.assert_called_once_with("cache", "MT")
+
+
+def mye1(women: str, men: str, persons: str, code: str = "K02000001") -> str:
+	"""A cache holding the ONS's table MYE1, the UK's population by sex, in its columns for the UK and Great Britain."""
+	rows = [
+		{"A": "MYE1: Population estimates: Summary for United Kingdom, mid-2025"},
+		{"A": "Groups/Codes", "B": "United Kingdom ", "C": "Great Britain "},
+		{"A": "Country Code", "B": code, "C": "K03000001"},
+		{"A": "All Persons", "B": persons, "C": "1"},
+		{"A": "Females", "B": women, "C": "1"},
+		{"A": "Males", "B": men, "C": "1"},
+	]
+	path = tempfile.mkdtemp()
+	Path(path, "ons-mye25tablesuk.xlsx").write_bytes(sheets({"Notes": [{"A": "Notes"}], "MYE1": rows}))
+	return path
+
+
+class Britain(unittest.TestCase):
+	def test_it_reads_the_females_and_males_of_the_united_kingdom(self) -> None:
+		self.assertEqual(sex_population.britain(mye1("35446062", "34037877", "69483939")), (35446062, 34037877))
+
+	def test_a_total_that_is_not_women_and_men_stops_the_script(self) -> None:
+		with self.assertRaises(SystemExit):
+			sex_population.britain(mye1("35446062", "34037877", "69483940"))
+
+	def test_a_first_column_that_is_not_the_united_kingdom_stops_the_script(self) -> None:
+		with self.assertRaises(SystemExit):
+			sex_population.britain(mye1("35446062", "34037877", "69483939", code="K03000001"))
 
 
 if __name__ == "__main__":
