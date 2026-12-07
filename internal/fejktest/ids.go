@@ -531,3 +531,56 @@ func ppsShapeHolds(s string) bool {
 	}
 	return DigitsOnly(s[:7]) == s[:7] && strings.Contains(ppsLetters, s[7:8]) && (len(s) == 8 || strings.Contains("ABHWTX", s[8:]))
 }
+
+// codiceFiscaleShape is python-stdnum's it.codicefiscale pattern of a person's codice fiscale. A
+// digit of the year, the day or the place may be written as one of the letters LMNPQRSTUV, which
+// stand for 0 to 9, where two people would otherwise share a code.
+var codiceFiscaleShape = regexp.MustCompile(`^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$`)
+
+// codiceFiscaleOdd is what python-stdnum's it.codicefiscale counts for each digit, 0 to 9, and each
+// letter, A to Z, at an odd position of the code, the first being 1.
+var codiceFiscaleOdd = [36]int{1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12, 14, 16, 10, 22, 25, 24, 23}
+
+// ValidCodiceFiscale is python-stdnum's check of an Italian person's codice fiscale, its
+// it.codicefiscale: the shape, the check letter, and the birth day. The day is the two digits
+// after the month letter, less 40 for a woman. It must exist in 19YY for a year YY of 20 or
+// more, and in 20YY for one below.
+func ValidCodiceFiscale(s string) bool {
+	if !codiceFiscaleShape.MatchString(s) || codiceFiscaleCheck(s[:15]) != s[15] {
+		return false
+	}
+	day := (codiceFiscaleDigit(s[9])*10 + codiceFiscaleDigit(s[10])) % 40
+	month := time.Month(strings.IndexByte("ABCDEHLMPRST", s[8]) + 1)
+	year := 1900 + codiceFiscaleDigit(s[6])*10 + codiceFiscaleDigit(s[7])
+	if year < 1920 {
+		year += 100
+	}
+	d := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+	return d.Day() == day && d.Month() == month
+}
+
+func codiceFiscaleDigit(c byte) int {
+	if c >= '0' && c <= '9' {
+		return int(c - '0')
+	}
+	return strings.IndexByte("LMNPQRSTUV", c)
+}
+
+// codiceFiscaleCheck is the check letter of the first 15 characters of a codice fiscale: the sum
+// of codiceFiscaleOdd at odd positions and, at even ones, 0 to 9 for a digit and 0 to 25 for a
+// letter, modulo 26, as a letter from A.
+func codiceFiscaleCheck(s string) byte {
+	sum := 0
+	for i := range len(s) {
+		even, odd := int(s[i]-'0'), int(s[i]-'0')
+		if s[i] >= 'A' {
+			even, odd = int(s[i]-'A'), int(s[i]-'A')+10
+		}
+		if i%2 == 0 {
+			sum += codiceFiscaleOdd[odd]
+		} else {
+			sum += even
+		}
+	}
+	return byte('A' + sum%26)
+}

@@ -15,12 +15,12 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 			refused[`{"format":"`+call+`","pre":"`+pre+`","x":`+x+`}`] = "is not always one digit"
 		}
 	}
-	for _, call := range []string{"isikukood", "asmenskodas", "nationalregisternumber", "egn", "amka", "rodnecislo", "personalidentificationnumber"} {
+	for _, call := range []string{"isikukood", "asmenskodas", "nationalregisternumber", "egn", "amka", "rodnecislo", "personalidentificationnumber", "codicefiscale"} {
 		for _, x := range []string{`""`, `"0"`, `"3"`, `"12"`, `"m"`, `"01"`, `"{int(1,3)}"`, `["1","x"]`, `"-0"`, `"+1"`} {
 			refused[`{"format":"{`+call+`(x,d)}","d":"19680528","x":`+x+`}`] = "is not always 1 or 2"
 		}
 	}
-	for _, call := range []string{"{isikukood(x,d)}", "{asmenskodas(x,d)}", "{nationalregisternumber(x,d)}", "{egn(x,d)}", "{amka(x,d)}", "{rodnecislo(x,d)}", "{personalidentificationnumber(x,d)}", "{personaskods(d)}", "{kennitala(d)}", "{socialinsurancenumber(d)}"} {
+	for _, call := range []string{"{isikukood(x,d)}", "{asmenskodas(x,d)}", "{nationalregisternumber(x,d)}", "{egn(x,d)}", "{amka(x,d)}", "{rodnecislo(x,d)}", "{personalidentificationnumber(x,d)}", "{codicefiscale(x,d)}", "{personaskods(d)}", "{kennitala(d)}", "{socialinsurancenumber(d)}"} {
 		for _, d := range []string{
 			`""`, `"1968052a"`, `"1968052"`, `"680528"`, `"196805280"`, `"1968-05-28"`, `"17991231"`, `"21000101"`,
 			`"19681328"`, `"19680532"`, `"20230229"`, `"{born(0,99,'2006-01-02')}"`, `"{born(0,99,'060102')}"`,
@@ -74,6 +74,7 @@ func TestAnIdCallLoadsAnOperandProvenUsable(t *testing.T) {
 		`{"format":"{rodnecislo(x,d)}","x":"{int(1,2)}","d":["18800101","20531231"]}`,
 		`{"format":"{rodnecislo(x,d)}","x":"1","d":"{date(1880-01-01,2053-12-31,'20060102')}"}`,
 		`{"format":"{personalidentificationnumber(x,d)}","x":"{int(1,2)}","d":["18000101","20991231"]}`,
+		`{"format":"{codicefiscale(x,d)}","x":"{int(1,2)}","d":["18000101","20991231"]}`,
 		`{"format":"{asmenskodas(x,d)}","x":"2","d":["{born(0,99,'20060102')}","{date(1990-01-01,1999-12-31,'20060102')}"]}`,
 		`{"format":"{b as d}{personaskods(d)}","b":"{born(18,64,'20060102')}"}`,
 		`{"format":"{personaskods(d)}","d":["19680528","{born(0,99,'20060102')}"]}`,
