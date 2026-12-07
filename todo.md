@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 828`
+`Next ID = 830`
 
 ## Renamed
 
@@ -95,8 +95,10 @@
 | 681 | 0.10.0 | 680 |  | **Give `geo/LU`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 793 | 0.10.0 | 792 |  | **Give `geo/GL`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 815 | 0.10.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
+| 828 | 0.10.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 3 by 4 | 1.0 |
 | 497 | 0.10.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
+| 829 | 0.10.0 |  |  | **Order the README's builtins table so a reader finds a builtin by its name.** | 1 | 1 | 1 | 1 | 2 | 11 by 2 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
@@ -1729,6 +1731,35 @@ Touches:
 - `docs/locales/geo.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 
+### 828. Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.
+
+Today `{codicefiscale(x,d)}` draws the place code evenly from `A001` to `I999`, `L001` to `L999` and `M001` to `M438`: 10,428 codes in all. ISTAT's list of comuni, read on 7 December 2026, holds 7,896 comuni, so about one drawn code in four names no current comune. A checker that reads the list of comuni refuses such a code. That is goal 3's counter-signal, "a value the docs call real or valid fails its real check": the listing calls `it_IT.codice-fiscale` `valid`. Found by the product-owner pass on item 671, whose chunk kept the even draw, as `fr_FR.nir` draws commune codes that don't exist, and recorded the choice and its "valid while" in the doc comment in `internal/builtinfunc/codicefiscale.go`. Rewrite that comment, and the passage of `docs/locales/it_IT.md` that says one code in four belongs to no comune, when this ships.
+
+Blocked by item 674 (`geo/IT`), whose comune table should carry each comune's code, the codice catastale or Belfiore code, as ISTAT publishes it. Make 674 keep that column.
+
+A builtin can't read a module's data (goal 8.4), so the likely shape is a third operand: `{codicefiscale(x,d,c)}`, where `c` reads a comune's code, and `it_IT.codice-fiscale` reads it from `geo/IT`'s comune table. The load then proves that `c` always prints a letter and three digits, as a new `Need` beside `NeedsSex` and `NeedsDate`. The builtin is new in 0.10.0, so changing its arity breaks no release while 0.10.0 is uncut; once 0.10.0 is cut, this is a change to a builtin, and its changelog entry says so.
+
+A fuller fix also draws only a comune that existed on the birth day. ISTAT publishes the suppressed comuni with their dates. Leave that out unless the import gets it for free.
+
+Test first: every code `it_IT.codice-fiscale` draws names a comune in `geo/IT`'s table, over the draws `data/italian_codice_fiscale_test.go` already makes.
+
+Touches:
+
+- `internal/builtinfunc/codicefiscale.go`: lines 17-58
+- `internal/builtinfunc/builtins.go`: lines 48-48 (small)
+- `internal/builtinfunc/idoperand.go`: lines 14-18 (small)
+- `internal/engine/fence/idoperand.go`
+- `codicefiscale_test.go`: lines 29-85
+- `data/italian_codice_fiscale_test.go`
+- `data/it_IT/codice-fiscale.json`
+- `data/it_IT/.fejkdata.json`
+- `docs/locales/it_IT.md`: `## Italian codice fiscale`
+- `README.md`: `### Functions` (small)
+- `CHANGELOG.md`: `### Added` (small)
+- `testdata/shipped_shape.txt`: lines 1758-1759 (small)
+
+Where the load proves the new operand is not predictable: `internal/engine/fence/idoperand.go` is listed whole for that reason.
+
 ### 497. Draw every word of each locale's `word` tables from its dictionary, rude words included.
 
 The human chose this when asked whether a locale's `word` should be a project principle: "Why without rude words? Skip that rule, just random instead and then make it a principle."
@@ -1781,6 +1812,17 @@ Touches:
 - `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
 - `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
 - `perf_test.go`: `TestNoRecordAllocRegression`
+
+### 829. Order the README's builtins table so a reader finds a builtin by its name.
+
+`README.md`'s builtins table, under `### Functions`, groups the rows by kind (sample, transform, derivation), loosely: `{ppsnumber()}`, a sample, sits among the derivations. Within a kind the rows follow no order, so a reader looking for one builtin scans the whole table. Found by the prose pass on item 671, as a nit on text that chunk didn't change.
+
+Sort the rows by the builtin's name, across the whole table: a reader looking a builtin up knows its name, not always its kind, and the Kind column still says the kind. Add a test in `readme_test.go` that fails where a row is out of order, so the next builtin's row lands in place.
+
+Touches:
+
+- `README.md`: `### Functions`
+- `readme_test.go`
 
 ### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
 
