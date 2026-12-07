@@ -67,37 +67,36 @@ func TestNewTakesAFreshDrawOfACategoryTheRunDoesntWriteOrOfItself(t *testing.T) 
 	}
 }
 
-func TestFilesHoldTheRowsATemplateReadsAndStubWhatReadsOthers(t *testing.T) {
-	p, err := New([]Emit{{"customers", 2}, {"orders", 4}}, shop, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	tables := map[string]string{"customers": "id\tname\n1\tAda\n"}
+func TestTableIsTheRowsOfATemplateAsTheCategoryItsChildrenRead(t *testing.T) {
+	tsv := "id\tname\n1\tAda\n"
 	want := map[string]string{
-		"run/customers.json": `{"format":"{id}","rows":"customers.tsv"}`,
-		"run/customers.tsv":  tables["customers"],
-		"audits.json":        `{"format":""}`,
+		"run/shop/customers.json": `{"format":"{id}","rows":"customers.tsv"}`,
+		"run/shop/customers.tsv":  tsv,
 	}
-	if got := p.Files("orders", tables); !reflect.DeepEqual(got, want) {
-		t.Errorf("Files(orders) = %v, want %v", got, want)
-	}
-	want = map[string]string{"orders.json": `{"format":""}`, "lines.json": `{"format":""}`, "audits.json": `{"format":""}`}
-	if got := p.Files("customers", tables); !reflect.DeepEqual(got, want) {
-		t.Errorf("Files(customers) = %v, want %v", got, want)
+	if got := Table("shop.customers", tsv); !reflect.DeepEqual(got, want) {
+		t.Errorf("Table(shop.customers) = %v, want %v", got, want)
 	}
 }
 
-func TestFilesPanicOnRowsWithNoHeaderLine(t *testing.T) {
+func TestTablePanicsOnRowsWithNoHeaderLine(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Error("Table read rows with no header line, and did not panic")
+		}
+	}()
+	Table("customers", "")
+}
+
+func TestReadsRowsHoldsForACategoryThatReadsARunsRowsItselfOrThroughAReference(t *testing.T) {
 	p, err := New([]Emit{{"customers", 2}, {"orders", 4}}, shop, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer func() {
-		if recover() == nil {
-			t.Error("Files read rows with no header line, and did not panic")
+	for category, want := range map[string]bool{"customers": false, "orders": true, "lines": true, "audits": true} {
+		if got := p.ReadsRows(category); got != want {
+			t.Errorf("ReadsRows(%s) = %v, want %v", category, got, want)
 		}
-	}()
-	p.Files("orders", map[string]string{})
+	}
 }
 
 func TestSeedMixesInTheTemplateName(t *testing.T) {
