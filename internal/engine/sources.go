@@ -24,43 +24,97 @@ func (loadError) Is(target error) bool { return target == ErrLoad }
 // the unloaded categories it needs. Its error matches ErrLoad.
 // docs/decisions.md#a-source-whose-manifest-carries-an-index-loads-each-category-on-first-reach-any-other-loads-in-new-with-what-it-reads
 func Load(sources []datafiles.Source) (tree.Folder, error) {
-	root, l, err := compile(sources)
+	c, err := Compile(sources)
 	if err != nil {
-		return tree.Folder{}, loadError{err}
+		return tree.Folder{}, err
 	}
-	if err := loadReached(root, categorySites(root), l, nil); err != nil {
-		return *root, loadError{err}
-	}
-	return *root, nil
+	return c.LoadHolding(func(string) bool { return false })
 }
 
-// compile merges sources in order into one root, each category compiled and none resolved.
-func compile(sources []datafiles.Source) (*tree.Folder, *tree.LoadFinds, error) {
-	root := tree.NewFolder()
-	l := tree.NewLoadFinds()
+// Compiled is sources merged in order into one root, each category compiled and none resolved.
+// A run reads what each category references from it, then finishes the load with LoadHolding.
+type Compiled struct {
+	root  *tree.Folder
+	finds *tree.LoadFinds
+	// from is the source each compiled category came from.
+	from map[tree.Node]datafiles.Source
+}
+
+// Compile reads sources as Load does and stops before resolving a reference, so it takes data Load
+// would refuse for a reference to nothing. Its error matches ErrLoad.
+func Compile(sources []datafiles.Source) (Compiled, error) {
+	c := Compiled{root: tree.NewFolder(), finds: tree.NewLoadFinds(), from: map[tree.Node]datafiles.Source{}}
 	for _, src := range sources {
 		m, err := src.Manifest()
 		if err != nil {
-			return nil, nil, err
+			return Compiled{}, loadError{err}
 		}
-		if err := addSource(root, src, m, l); err != nil {
-			return nil, nil, err
+		if err := c.addSource(src.Mounted(m.Namespace), m); err != nil {
+			return Compiled{}, loadError{err}
 		}
 	}
-	return root, l, nil
+	return c, nil
 }
 
-func addSource(root *tree.Folder, src datafiles.Source, m datafiles.Manifest, l *tree.LoadFinds) error {
-	src = src.Mounted(m.Namespace)
+func (c Compiled) addSource(src datafiles.Source, m datafiles.Manifest) error {
 	if m.Index != nil {
-		placeIndex(root, src, m.Index)
+		placeIndex(c.root, src, m.Index)
 		return nil
 	}
 	g := tree.NewFolder()
-	if err := src.Walk(compileInto(func(dir []string) *tree.Folder { return madeFolder(g, dir) }, l)); err != nil {
+	compile := compileInto(func(dir []string) *tree.Folder { return madeFolder(g, dir) }, c.finds)
+	err := src.Walk(func(category datafiles.Category) error {
+		if err := compile(category); err != nil {
+			return err
+		}
+		c.from[madeFolder(g, category.Folders).Children()[category.Name]] = src
+		return nil
+	})
+	if err != nil {
 		return err
 	}
-	mergeFolder(root, g)
+	mergeFolder(c.root, g)
+	return nil
+}
+
+// LoadHolding finishes the load Compile began, as Load does, save for each category whose path
+// held reports: that one stays unloaded, and loads on the first call reaching it, as a category of
+// an indexed source does. So a held category may reference what Add puts into the data after this
+// load. No category outside held may reference a held one. Its error matches ErrLoad.
+func (c Compiled) LoadHolding(held func(path string) bool) (tree.Folder, error) {
+	var sites []categorySite
+	for _, s := range categorySites(c.root) {
+		if !held(s.path) {
+			sites = append(sites, s)
+			continue
+		}
+		s.in.PutUnloaded(s.name, tree.NewIndexed(datafiles.IndexEntry{Parent: parentOf(s.n)}, c.from[s.n]))
+	}
+	if err := loadReached(c.root, sites, c.finds, nil); err != nil {
+		return *c.root, loadError{err}
+	}
+	return *c.root, nil
+}
+
+// Add loads the categories of src into root, over what root holds at their paths. Its error
+// matches ErrLoad.
+func Add(root *tree.Folder, src datafiles.Source) error {
+	l := tree.NewLoadFinds()
+	var sites []categorySite
+	err := src.Walk(func(category datafiles.Category) error {
+		in := madeFolder(root, category.Folders)
+		if err := compileInto(func([]string) *tree.Folder { return in }, l)(category); err != nil {
+			return err
+		}
+		sites = append(sites, siteIn(category.Folders, in, category.Name))
+		return nil
+	})
+	if err == nil {
+		err = loadReached(root, sites, l, nil)
+	}
+	if err != nil {
+		return loadError{err}
+	}
 	return nil
 }
 

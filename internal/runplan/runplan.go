@@ -1,5 +1,5 @@
-// Package runplan plans a run of linked templates: which template is written before which, and the
-// data files that give each one the rows it reads. It doesn't render anything.
+// Package runplan plans a run of linked templates: which template is written before which, which
+// categories wait for a template's rows, and the data files that hold those rows. It doesn't render anything.
 package runplan
 
 import (
@@ -298,41 +298,25 @@ func (p Plan) IsRead(template string) bool {
 	return false
 }
 
-// Files is the data files added over the caller's sources to load the template named template.
-// tables holds, by template, the rows written so far, as a TSV with its header. Each table that
-// template reads becomes the category /run.<its template>, whose format is its first column.
-// Another category may read rows that template doesn't read. Such a read would fail the load, since
-// no file provides those rows. template never reaches that category, so an empty category stands in
-// for it.
-func (p Plan) Files(template string, tables map[string]string) map[string]string {
-	files := map[string]string{}
-	for parent := range p.rows[template] {
-		tsv := tables[parent]
-		header, _, found := strings.Cut(tsv, "\n")
-		if !found {
-			panic(invariant.Broken("the rows of %s, which %s reads, hold no header line", parent, template))
-		}
-		file := "run/" + strings.ReplaceAll(parent, ".", "/")
-		firstColumn, _, _ := strings.Cut(header, "\t")
-		files[file+".json"] = fmt.Sprintf(`{"format":"{%s}","rows":"%s.tsv"}`, firstColumn, path.Base(file))
-		files[file+".tsv"] = tsv
-	}
-	for category := range p.rows {
-		if p.readsBeyond(category, template) {
-			files[strings.ReplaceAll(category, ".", "/")+".json"] = `{"format":""}`
-		}
-	}
-	return files
+// ReadsRows reports whether category reads the rows of a run, itself or through what it references.
+// Such a category can load only once those rows are written.
+func (p Plan) ReadsRows(category string) bool {
+	return len(p.rows[category]) > 0 || len(p.unnamed[category]) > 0
 }
 
-// readsBeyond reports whether category reads rows that template doesn't.
-func (p Plan) readsBeyond(category, template string) bool {
-	for parent := range p.rows[category] {
-		if !p.rows[template][parent] {
-			return true
-		}
+// Table is the data files that give a run the rows template wrote: the category /run.<template>,
+// whose format is its first column. tsv holds those rows, under their header.
+func Table(template, tsv string) map[string]string {
+	header, _, found := strings.Cut(tsv, "\n")
+	if !found {
+		panic(invariant.Broken("the rows of %s hold no header line", template))
 	}
-	return len(p.unnamed[category]) > 0
+	file := "run/" + strings.ReplaceAll(template, ".", "/")
+	firstColumn, _, _ := strings.Cut(header, "\t")
+	return map[string]string{
+		file + ".json": fmt.Sprintf(`{"format":"{%s}","rows":"%s.tsv"}`, firstColumn, path.Base(file)),
+		file + ".tsv":  tsv,
+	}
 }
 
 // Seed is the seed template draws from in a run seeded with seed. Mixing in the template's name
