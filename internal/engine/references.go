@@ -1,31 +1,25 @@
 package engine
 
 import (
-	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-// CategoryReads is a category Load compiles, and the path from the root of each reference its
+// CategoryReads is a category Compile compiles, and the path from the root of each reference its
 // templates spell.
 type CategoryReads struct {
 	Path  string
 	Reads [][]string
 }
 
-// References compiles sources as Load does, without resolving a reference, so it reads data Load
-// would refuse for a reference to nothing. It returns what each category references, and the path of each
-// category an index leaves unloaded.
-func References(sources []datafiles.Source) (compiled []CategoryReads, unloaded []string, err error) {
-	root, _, err := compile(sources)
-	if err != nil {
-		return nil, nil, loadError{err}
-	}
-	for _, s := range categorySites(root) {
+// References is what each compiled category of c references, and the path of each category an
+// index leaves unloaded.
+func (c Compiled) References() (compiled []CategoryReads, unloaded []string) {
+	for _, s := range categorySites(c.root) {
 		compiled = append(compiled, CategoryReads{Path: s.path, Reads: spelledReads(s.dir, siteNodes([]categorySite{s}))})
 	}
-	return compiled, unloadedPaths(nil, root), nil
+	return compiled, unloadedPaths(nil, c.root)
 }
 
 // spelledReads is the path of each reference the templates of nodes spell, each read from the

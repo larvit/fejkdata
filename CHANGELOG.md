@@ -64,6 +64,10 @@ with its replacement, and each removed path, column or flag.
 - The Go package docs of 22 shipped data packages say why a hand-written category draws what it does, such as which numbers `da_DK.cpr` draws and where `cs_CZ.title`'s words come from. `go doc github.com/larvit/fejkdata/data/da_DK` prints one. A package's doc covers only the choices the project recorded, so not every id or title has a paragraph.
 - `email.unique` and `username.unique` in `da_DK`, `de_DE`, `en_US`, `et_EE`, `fi_FI`, `fr_FR`, `lt_LT`, `lv_LV`, `nb_NO`, `nn_NO` and `sv_SE`. Each is the locale's email or username with a count before the `@` or at the end, such as `anna.larsson.4127@example.se`. Neither path repeats a value within one template's rows, so each loads into a column with a unique index.
 
+### Changed
+
+- `--emit` and `FakeRun` load the data once for a run, where each template loaded it twice. A run of one template that reads `en_US.address` and six that read only its rows took 1.6 s and now takes 0.23 s. A category that reads `/run.<template>` now loads when a template of the run first reaches it. One that no template reaches is no longer checked, so a mistake in it doesn't fail the run.
+
 ## 0.9.2 - 2026-12-06
 
 ### Changed

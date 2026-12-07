@@ -40,6 +40,9 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // of its first child. opts are those of [New]. A template draws from the seed and its own name, so
 // its records stay the same whatever else the run names, and a {seq()} counts within one template.
 //
+// FakeRun loads the data once. A category that reads a template's rows loads when a template first
+// reaches it, so FakeRun doesn't check one that no template of the run reaches.
+//
 // FakeRun returns an error before the first write in each of these cases. The error matches [ErrRun]
 // where:
 //   - emits is empty, or an emit names no category, a category twice or a count below 0;
@@ -58,15 +61,20 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	if err != nil {
 		return err
 	}
-	compiled, unloaded, err := engine.References(c.sources)
+	data, err := engine.Compile(c.sources)
 	if err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
+	compiled, unloaded := data.References()
 	plan, err := runplan.New(planned(emits), categories(compiled), unloaded)
 	if err != nil {
 		return runError{fmt.Errorf("fejkdata: %w", err)}
 	}
-	return runOf{plan, c}.fake(write)
+	root, err := data.LoadHolding(plan.ReadsRows)
+	if err != nil {
+		return fmt.Errorf("fejkdata: %w", err)
+	}
+	return (&runOf{plan: plan, c: c, g: Generator{root: root}}).fake(write)
 }
 
 func planned(emits []Emit) []runplan.Emit {
@@ -85,84 +93,78 @@ func categories(compiled []engine.CategoryReads) []runplan.Category {
 	return out
 }
 
-// runOf is a planned run and the config it loads and draws with.
+// runOf is a planned run, the config it draws with, and the one generator that holds its data.
+// The data is loaded once, save each category that reads a template's rows: that one loads on the
+// first render reaching it, by when dryLoad has added the rows it reads. A category that reads rows
+// and that no template reaches never loads.
 type runOf struct {
 	plan runplan.Plan
 	c    config
+	g    Generator
 }
 
-// fake writes each template in turn, loading the data for it over the tables dryLoad returns.
-func (r runOf) fake(write func(e Emit, fake func() (*Record, error)) error) error {
-	tables, err := r.dryLoad()
-	if err != nil {
+// fake writes each template in turn, after dryLoad.
+func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) error {
+	if err := r.dryLoad(); err != nil {
 		return err
 	}
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		g, err := r.generator(e.Template, tables)
-		if err != nil {
-			return err
-		}
-		if err := write(e, func() (*Record, error) { return g.FakeRecord(e.Template) }); err != nil {
+		r.start(e.Template)
+		if err := write(e, func() (*Record, error) { return r.g.FakeRecord(e.Template) }); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// dryLoad loads each template in turn and renders the rows of each one a child reads, and one record
-// of any other, so data that fails to load fails before the first record is written. It returns those rows as tables, by template.
-func (r runOf) dryLoad() (map[string]string, error) {
-	tables := map[string]string{}
+// start makes the generator draw template's records from their first. A template draws from the
+// seed and its own name, so dryLoad's records of it are the ones write gets.
+func (r *runOf) start(template string) {
+	r.g.drawState = drawstate.New(runplan.Seed(r.c.seed, template), r.c.today)
+}
+
+// dryLoad renders the rows of each template a child reads, and one record of any other, so data
+// that fails to load fails before the first record is written. It adds those rows to the data, as
+// the table their children read.
+func (r *runOf) dryLoad() error {
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		g, err := r.generator(e.Template, tables)
-		if err != nil {
-			return nil, err
-		}
+		r.start(e.Template)
 		if !r.plan.IsRead(e.Template) {
-			if _, err := g.FakeRecord(e.Template); err != nil {
-				return nil, err
+			if _, err := r.g.FakeRecord(e.Template); err != nil {
+				return err
 			}
 			continue
 		}
-		if err := keepInto(tables, g, e); err != nil {
-			return nil, err
+		tsv, err := rowsOf(&r.g, e)
+		if err != nil {
+			return err
+		}
+		if err := engine.Add(&r.g.root, datafiles.Files(runplan.Table(e.Template, tsv))); err != nil {
+			return fmt.Errorf("fejkdata: %w", err)
 		}
 	}
-	return tables, nil
+	return nil
 }
 
-// generator loads the data for rendering template: the caller's sources, then the files the plan
-// adds for it.
-func (r runOf) generator(template string, tables map[string]string) (*Generator, error) {
-	sources := r.c.sources[:len(r.c.sources):len(r.c.sources)]
-	root, err := engine.Load(append(sources, datafiles.Files(r.plan.Files(template, tables))))
-	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
-	}
-	return &Generator{drawState: drawstate.New(runplan.Seed(r.c.seed, template), r.c.today), root: root}, nil
-}
-
-// keepInto renders e's Count records from g and puts them into tables as the rows a child reads. A
-// template draws from the seed and its own name, so they are the records write gets. A table can't
-// be empty, so at count 0 keepInto renders one record.
-func keepInto(tables map[string]string, g *Generator, e Emit) error {
+// rowsOf renders e's Count records from g, as the TSV of the rows a child reads, under their
+// header. A table can't be empty, so at count 0 rowsOf renders one record.
+func rowsOf(g *Generator, e Emit) (string, error) {
 	var tsv strings.Builder
 	for i := 0; i < max(e.Count, 1); i++ {
 		record, err := g.FakeRecord(e.Template)
 		if err != nil {
-			return err
+			return "", err
 		}
 		if i == 0 {
 			tsv.WriteString(record.TSVHeader() + "\n")
 		}
 		line := record.TSVLine()
 		if line == "" {
-			return fmt.Errorf("fejkdata: %s: record %d holds one column, empty or null, which no child can read as a row; give %s a second column", e.Template, i+1, e.Template)
+			return "", fmt.Errorf("fejkdata: %s: record %d holds one column, empty or null, which no child can read as a row; give %s a second column", e.Template, i+1, e.Template)
 		}
 		tsv.WriteString(line + "\n")
 	}
-	tables[e.Template] = tsv.String()
-	return nil
+	return tsv.String(), nil
 }
