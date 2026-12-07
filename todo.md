@@ -32,7 +32,6 @@
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 812 | 0.11.0 |  |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.11.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
@@ -754,21 +753,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`: `seq` (small)
 - `builtins_test.go`
 - `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
-
-### 812. Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.
-
-Ofcom reserves ranges such as 07700 900000 to 900999 for mobiles and 020 7946 0000 to 0999 for London, so no real line rings. Read Ofcom's list of drama numbers for every range before writing the tables.
-
-Touches:
-
-- `data/en_GB/.fejkdata.json`
-- `data/en_GB/phone.json`
-- `data/en_GB/phone-mobile.json`
-- `data/en_GB/phone-fixed.json`
-- `docs/locales/en_GB.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
 
