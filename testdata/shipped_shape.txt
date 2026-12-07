@@ -943,6 +943,8 @@ fr_LU.first-name.sex	string
 fr_LU.last-name	format "{name}"	key name	weight count	columns name count
 fr_LU.last-name.count	string
 fr_LU.last-name.name	string
+fr_LU.national-identification-number	format "{nationalidentificationnumber(birth)}"	columns birth
+fr_LU.national-identification-number.birth	string
 fr_LU.person	format "{prefix}{first} {last}"	reads fr_LU.first-name fr_LU.last-name	columns first last prefix sex
 fr_LU.person.first	string
 fr_LU.person.last	string
