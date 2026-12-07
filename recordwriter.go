@@ -31,8 +31,8 @@ type JSON struct{}
 type NDJSON struct{}
 
 // SQL writes INSERT statements into Table, one per line, each holding up to 1000 records: SQL
-// Server refuses a VALUES list above 1000 rows (error 10738). A dot in Table separates a schema
-// from the table, as in auth.users.
+// Server refuses a VALUES list above 1000 rows (error 10738). Each dot in Table splits it into
+// names quoted one by one, so auth.users is "auth"."users".
 type SQL struct {
 	Table string
 }
@@ -40,7 +40,8 @@ type SQL struct {
 const sqlStatementRows = 1000
 
 // PGCopy writes one PostgreSQL COPY block into Table: its statement, a line per record and the
-// \. that ends it. A dot in Table separates a schema from the table, as in auth.users.
+// \. that ends it. Each dot in Table splits it into names quoted one by one, so auth.users is
+// "auth"."users".
 type PGCopy struct {
 	Table string
 }
