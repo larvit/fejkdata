@@ -454,6 +454,62 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>en_GB</code>, 48 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `en_GB.first-name` | real | `William` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.first-name.count` | real | `119438` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.first-name.name` | real | `William` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.first-name.sex` | real | `m` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.last-name` | real | `Williamson` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
+| `en_GB.last-name.count` | real | `252` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
+| `en_GB.last-name.name` | real | `Williamson` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
+| `en_GB.national-insurance-number` | valid | `NT 19 16 69 C` | HMRC's manual NIM39110: prefixes it doesn't use |
+| `en_GB.national-insurance-number.prefix` | valid | `BG` | HMRC's manual NIM39110: prefixes it doesn't use |
+| `en_GB.national-insurance-number.suffix` | valid | `A` | HMRC's manual NIM39110: prefixes it doesn't use |
+| `en_GB.person` | real, invented | `Esther Young` | real first and last names from the locale's name tables; the pairing is invented |
+| `en_GB.person.first` | real | `Orla` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.person.last` | real | `Ritchie` | National Records of Scotland's counts of surnames in Scotland's 2025 registers |
+| `en_GB.person.prefix` | real | `Mr ` | hand-written |
+| `en_GB.person.sex` | real | `female` | the ONS's mid-2025 population estimates |
+| `en_GB.phone` | valid | `0121 496 0695` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed` | valid | `028 9649 6166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed-prefix` | valid | `0117 496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed-prefix.area` | valid | `0117 496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed-prefix.ndc` | valid | `117 496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed-prefix.subscriber` | valid | `0619` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed.international` | valid | `+44 115 496 0916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed.national` | valid | `0115 496 0916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile` | valid | `07700 900166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile-prefix` | valid | `07700` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile-prefix.area` | valid | `07700` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile-prefix.ndc` | valid | `7700` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile-prefix.subscriber` | valid | `900619` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile.international` | valid | `+44 7700 900916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile.national` | valid | `07700 900916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone.international` | valid | `+44 28 9649 6166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone.national` | valid | `028 9649 6166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.sex` | real | `male` | the ONS's mid-2025 population estimates |
+| `en_GB.sex.code` | real | `m` | the ONS's mid-2025 population estimates |
+| `en_GB.sex.count` | real | `34037877` | the ONS's mid-2025 population estimates |
+| `en_GB.sex.first-name` | real | `Owen` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.sex.first-name.count` | real | `33815` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.sex.first-name.name` | real | `Owen` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.sex.first-name.sex` | real | `m` | the ONS's counts of babies' first names in England and Wales, 1996 to 2025 |
+| `en_GB.sex.name` | real | `male` | the ONS's mid-2025 population estimates |
+| `en_GB.sex.title` | real | `Mr` | hand-written |
+| `en_GB.sex.title.name` | real | `Mr` | hand-written |
+| `en_GB.sex.title.sex` | real | `m` | hand-written |
+| `en_GB.sex.title.share` | real | `60` | hand-written |
+| `en_GB.title` | real | `Ms` | hand-written |
+| `en_GB.title.name` | real | `Ms` | hand-written |
+| `en_GB.title.sex` | real | `f` | hand-written |
+| `en_GB.title.share` | real | `30` | hand-written |
+
+</details>
+
+<details>
 <summary><code>en_IE</code>, 29 paths</summary>
 
 | Path | Kind | Example | Source |

@@ -1,4 +1,4 @@
-"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv, en_US/sex.tsv, kl_GL/sex.tsv, is_IS/sex.tsv, de_AT/sex.tsv, nl_BE/sex.tsv, bg_BG/sex.tsv, hr_HR/sex.tsv, el_CY/sex.tsv, el_GR/sex.tsv, cs_CZ/sex.tsv, en_IE/sex.tsv, hu_HU/sex.tsv, it_IT/sex.tsv, fr_LU/sex.tsv and mt_MT/sex.tsv: the people of each sex.
+"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv, en_US/sex.tsv, kl_GL/sex.tsv, is_IS/sex.tsv, de_AT/sex.tsv, nl_BE/sex.tsv, bg_BG/sex.tsv, hr_HR/sex.tsv, el_CY/sex.tsv, el_GR/sex.tsv, cs_CZ/sex.tsv, en_IE/sex.tsv, hu_HU/sex.tsv, it_IT/sex.tsv, fr_LU/sex.tsv, mt_MT/sex.tsv and en_GB/sex.tsv: the people of each sex.
 
     data-import/sex-population.py [--cache DIR] [--out-dir DIR]
 
@@ -50,12 +50,16 @@
   its credit is "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 - it_IT: Eurostat's table demo_pjan, the population of Italy on 1 January 2025; Eurostat's licence is CC BY 4.0, and
+  its credit is "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 - fr_LU: Eurostat's table demo_pjan, the population of Luxembourg on 1 January 2025; Eurostat's licence is CC BY 4.0, and
   its credit is "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 - mt_MT: Eurostat's table demo_pjan, the population of Malta on 1 January 2025; Eurostat's licence is CC BY 4.0, and
   its credit is "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
+- en_GB: the ONS's mid-2025 population estimates for the UK, the column of the United Kingdom (K02000001) in sheet
+  MYE1, the population on 30 June 2025 (Open Government Licence v3.0, "Source: Office for National Statistics")
 
 The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`, `γυναίκα` and `άνδρας`, `žena` and `muž`, `nő` and `férfi`, `donna` and `uomo`, `mara` and `raġel`.
 """
@@ -69,6 +73,7 @@ from typing import Any
 
 import source
 import tsv
+import xlsx
 
 SCB = "https://api.scb.se/OV0104/v1/doris/en/ssd/BE/BE0101/BE0101A/BefolkningR1860N"
 SSB = "https://data.ssb.no/api/v0/en/table/07459"
@@ -76,11 +81,12 @@ DST = "https://api.statbank.dk/v1/data"
 EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?format=JSON&lang=EN&geo={geo}&age=TOTAL&sex=M&sex=F&time=2025"
 STATFIN = "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/vaerak/11rb.px"
 GREENLAND = "https://bank.stat.gl/api/v1/en/Greenland/BE/BE01/BE0120/BEXSTA.px"
+ONS = "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland/mid2025/mye25tablesuk.xlsx"
 CENSUS = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-agesex-res.csv"
 ROOT = Path(__file__).resolve().parent.parent / "data"
 CACHE = Path(__file__).resolve().parent / "cache"
 JSON = {"Content-Type": "application/json"}
-NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male"), "kl_GL": ("arnaq", "angut"), "is_IS": ("kona", "karl"), "de_AT": ("Frau", "Mann"), "nl_BE": ("vrouw", "man"), "bg_BG": ("жена", "мъж"), "hr_HR": ("žena", "muškarac"), "el_CY": ("γυναίκα", "άνδρας"), "el_GR": ("γυναίκα", "άνδρας"), "cs_CZ": ("žena", "muž"), "en_IE": ("female", "male"), "hu_HU": ("nő", "férfi"), "it_IT": ("donna", "uomo"), "fr_LU": ("femme", "homme"), "mt_MT": ("mara", "raġel")}
+NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male"), "kl_GL": ("arnaq", "angut"), "is_IS": ("kona", "karl"), "de_AT": ("Frau", "Mann"), "nl_BE": ("vrouw", "man"), "bg_BG": ("жена", "мъж"), "hr_HR": ("žena", "muškarac"), "el_CY": ("γυναίκα", "άνδρας"), "el_GR": ("γυναίκα", "άνδρας"), "cs_CZ": ("žena", "muž"), "en_IE": ("female", "male"), "hu_HU": ("nő", "férfi"), "it_IT": ("donna", "uomo"), "fr_LU": ("femme", "homme"), "mt_MT": ("mara", "raġel"), "en_GB": ("female", "male")}
 
 
 def post(url: str, cache: str, name: str, query: object) -> Any:
@@ -245,12 +251,24 @@ def america(cache: str) -> tuple[int, int]:
 	return counts["2"], counts["1"]
 
 
+def britain(cache: str) -> tuple[int, int]:
+	"""(women, men) of the United Kingdom on 30 June 2025."""
+	data = source.fetch(ONS, cache, "ons-mye25tablesuk.xlsx", magic=b"PK")
+	uk = {row[0]: row[1] for row in xlsx.rows(data, "MYE1", aligned=True) if len(row) > 1}
+	if uk.get("Country Code") != "K02000001":
+		sys.exit(f"MYE1's first column is {uk.get('Country Code')}, not the United Kingdom's K02000001")
+	persons, women, men = (int(uk[label]) for label in ("All Persons", "Females", "Males"))
+	if persons != women + men:
+		sys.exit(f"the ONS's {persons} persons are not its {women} females and {men} males")
+	return women, men
+
+
 def main() -> None:
 	p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	p.add_argument("--cache", default=str(CACHE))
 	p.add_argument("--out-dir", default=str(ROOT))
 	a = p.parse_args()
-	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america), ("kl_GL", greenland), ("is_IS", iceland), ("de_AT", austria), ("nl_BE", belgium), ("bg_BG", bulgaria), ("hr_HR", croatia), ("el_CY", cyprus), ("el_GR", greece), ("cs_CZ", czechia), ("en_IE", ireland), ("hu_HU", hungary), ("it_IT", italy), ("fr_LU", luxembourg), ("mt_MT", malta)):
+	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america), ("kl_GL", greenland), ("is_IS", iceland), ("de_AT", austria), ("nl_BE", belgium), ("bg_BG", bulgaria), ("hr_HR", croatia), ("el_CY", cyprus), ("el_GR", greece), ("cs_CZ", czechia), ("en_IE", ireland), ("hu_HU", hungary), ("it_IT", italy), ("fr_LU", luxembourg), ("mt_MT", malta), ("en_GB", britain)):
 		(women, men), (woman, man) = read(a.cache), NAMES[locale]
 		tsv.write(Path(a.out_dir) / locale / "sex.tsv", ["code", "name", "count"], [{"code": "f", "name": woman, "count": women}, {"code": "m", "name": man, "count": men}])
 

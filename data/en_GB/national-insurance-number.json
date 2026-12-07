@@ -1,0 +1,5 @@
+{
+	"format": "{prefix} {digits(2)} {digits(2)} {digits(2)} {suffix}",
+	"prefix": ["BG", "GB", "KN", "NK", "NT", "ZZ"],
+	"suffix": ["A", "B", "C", "D"]
+}
