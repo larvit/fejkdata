@@ -29,8 +29,9 @@ func nationalIdentificationNumberOf(t *testing.T, f *Generator, date string) str
 	return mustRender(t, f, fmt.Sprintf(`{"format":"{nationalidentificationnumber(d)}","d":"%s"}`, date))
 }
 
-// The number is the date as YYYYMMDD, a serial of three digits, the Luhn digit and the Verhoeff
-// digit, each over the first 11 digits, as OECD's sheet on Luxembourg's tax identification numbers states.
+// The number is the date as YYYYMMDD and a serial of three digits, as Luxembourg's tax
+// administration lays it out, then the Luhn digit and the Verhoeff digit, each over the first 11
+// digits, as OECD's sheet on Luxembourg's tax identification numbers states.
 func TestBuiltinNationalIdentificationNumberStartsWithTheDateAndIsValid(t *testing.T) {
 	f := emptyGenerator(31)
 	for _, date := range []string{"18000101", "18931201", "19000228", "19680528", "20000229", "20991231"} {
