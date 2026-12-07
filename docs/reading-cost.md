@@ -4108,3 +4108,37 @@ Read most (opens and searches):
 - `data/croatian_test.go` 3
 - `data_test.go` 3
 - `CHANGELOG.md` 2
+
+## Reading cost, chunk 94ec4151a628, finished 2026-12-07T22:51:34Z
+
+137245 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 3
+- `internal/runplan/runplan.go` 3
+- `cli/emit_test.go` 2
+- `data-import/names-cy.py` 2
+- `run.go` 2
+- `run_test.go` 2
+- `data-import/names-hr.py` 1
+- `data-import/names-is.py` 1
+- `data-import/names-lt.py` 1
+- `data-import/sex-population.py` 1
+
+## Reading cost, chunk 2c71988edb66, finished 2026-12-07T23:11:43Z
+
+118077 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `DATA-LICENSES.md` 5
+- `idoperand_test.go` 5
+- `data-listing/kinds-and-sources.tsv` 4
+- `internal/fejktest/ids.go` 4
+- `CHANGELOG.md` 3
+- `internal/builtinfunc/builtins.go` 3
+- `data/greek_amka_test.go` 2
+- `internal/engine/fence/idshape.go` 2
+- `amka_test.go` 1
+- `codicefiscale_test.go` 1
