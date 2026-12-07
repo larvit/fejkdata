@@ -7,7 +7,7 @@ from xlsx_test import sheets
 
 names_gb = script("names-gb")
 
-PREAMBLE = [{"A": "Table 2: Names for baby boys England and Wales, 1996 to 2025"}, {"A": "[note1][note2]"}]
+PREAMBLE = [{"A": "Table 2: Names for baby boys England and Wales, 1996 to 2025"}, {}, {"A": "[note1][note2]"}]
 BABY_HEADER = {"A": "Name", "B": "2025 Rank", "C": "2025 Count", "D": "2024 Rank", "E": "2024 Count"}
 SURNAME_HEADER = {"A": "Year", "B": "Rank", "C": "Surname", "D": "Number"}
 
@@ -48,6 +48,12 @@ class Firsts(unittest.TestCase):
 
 	def test_a_year_the_ons_redacts_adds_nothing(self) -> None:
 		self.assertEqual(firsts([baby("Aaban", "[x]", "3")], [baby("Aabidah", "4", "[x]")]), [("Aaban", "m", 3), ("Aabidah", "f", 4)])
+
+	def test_a_blank_year_or_one_after_the_row_ends_adds_nothing(self) -> None:
+		self.assertEqual(firsts([{"A": "Ivy", "D": "17", "E": "3"}, {"A": "Ava", "B": "17", "C": "5", "D": "[x]"}], [baby("Mary", "1", "1")]), [("Ava", "m", 5), ("Ivy", "m", 3), ("Mary", "f", 2)])
+
+	def test_a_name_written_twice_weighs_the_sum_of_both_rows(self) -> None:
+		self.assertEqual(firsts([baby("D’Arcy", "1", "2"), baby("D'Arcy", "3", "4")], [baby("Mary", "1", "1")]), [("D'Arcy", "m", 10), ("Mary", "f", 2)])
 
 	def test_a_name_the_name_pattern_refuses_is_dropped_and_a_hyphenated_or_spaced_one_stays(self) -> None:
 		boys = [baby("A.J.", "3", "3"), baby("J.", "3", "3"), baby("John-Paul", "4", "4"), baby("Mohammed Ali", "3", "4"), baby("A", "5", "5")]
