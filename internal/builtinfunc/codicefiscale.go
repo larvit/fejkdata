@@ -7,19 +7,21 @@ import (
 )
 
 // codiceFiscaleConsonants are the letters drawn for the surname's and the name's part of a code.
-// Each part writes its name's consonants first, and vowels only after fewer than three, so three
-// consonants is the commonest shape.
+// Each part writes its name's consonants first, and its vowels only where it has fewer than three
+// consonants, so three consonants is the commonest shape.
 const codiceFiscaleConsonants = "BCDFGHJKLMNPQRSTVWXYZ"
 
 // codiceFiscaleMonths are the letters of January to December.
 const codiceFiscaleMonths = "ABCDEHLMPRST"
 
-// The place is a comune's code from the Agenzia delle Entrate: a letter and three digits. It gave
-// the comuni the codes A001 to M206 in alphabetical order, those since suppressed included, and
-// gives each new comune the next code. ISTAT's list of comuni, read on 7 December 2026, holds the
-// letters A to I, L and M, each code running from 001 to 999 and to M438 under M. So the code of
-// a comune that no longer exists may be drawn, and a checker reading today's list refuses it.
-// Valid while the Agenzia gives no code past M438.
+// The place is a comune's code, its codice catastale: a letter and three digits. Wikipedia's article
+// on the codice catastale states that the comuni took the codes A001 to M206 in alphabetical order,
+// those since suppressed included, and that each new comune takes the next code. In ISTAT's list
+// of comuni, read on 7 December 2026, the codes under each of the letters A to I and L run from 001
+// to 999, and those under M from M001 to M438. The code is drawn evenly from those 10,428 codes.
+// The list holds 7,896 comuni, so about one drawn code in four names no current comune, and a
+// checker that reads the list refuses such a code. Valid while no comune has a code past M438, and
+// until item 828 draws only the codes of current comuni.
 const (
 	codiceFiscalePlaceLetters = "ABCDEFGHIL"
 	codiceFiscaleLastM        = 438
