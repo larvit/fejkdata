@@ -44,6 +44,8 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // where:
 //   - emits is empty, or an emit names no category, a category twice or a count below 0;
 //   - a template reads the rows of a template the run doesn't name;
+//   - a template draws afresh from another template the run writes, as {/customers} does;
+//     {/run.customers} reads the rows written instead;
 //   - a template with a count above 0 reads the rows of one with count 0;
 //   - a template reads its own rows, or two templates read each other's;
 //   - the data holds a root entry named run.

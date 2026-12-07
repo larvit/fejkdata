@@ -712,6 +712,9 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
 A run that can't work is refused with exit code 2 before any row is written:
 
 - a template reads the rows of one that the run doesn't name;
+- a template reads another template of the run by a path outside `/run`, such as
+  `{.customers}`. That draws a new customer, not one the run wrote, so its id may point at
+  no written row or at the wrong one. The error names `/run.customers` as the fix;
 - a child with a count above `0` has a parent with count `0`;
 - a template reads its own rows, or two templates read each other's;
 - an `--emit` names no category, names one twice, or gives a count outside `0` to `1048576`;

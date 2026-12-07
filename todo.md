@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 822 | 0.10.0 |  |  | **Refuse, under `--emit`, a plain reference to a template the run emits, such as `{.company}`, and name `{/run.<path>}` as the fix.** | 2 | 1 | 2 | 3 | 2 | 5 by 5, 3.1 by 3 | 14.8 |
 | 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
 | 808 | 0.10.0 |  |  | **Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2 by 5 | 4.0 |
@@ -400,19 +399,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 822. Refuse, under `--emit`, a plain reference to a template the run emits, such as `{.company}`, and name `{/run.<path>}` as the fix.
-
-In Twenty's study, `{.company as c}` in the person template loaded and drew a fresh company the run never wrote, so `{c.id}` was a UUID with no row behind it. Twenty's foreign key refused it; a schema without one would have loaded dangling ids without notice. Refuse it at load (goal 5.4), naming the `/run` form.
-
-Touches:
-
-- `internal/runplan/runplan.go`: `Plan` (small), `Plan.referenced`, `Plan.refusal`
-- `internal/runplan/runplan_test.go`
-- `run.go`: `FakeRun` (small)
-- `run_test.go`: `TestFakeRunRefusesARun` (small)
-- `cli/emit_test.go`: `TestRunEmitRefusedAtLoad` (small)
-- `README.md`: `### Linked templates` (small)
 
 ### 824. Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.
 
