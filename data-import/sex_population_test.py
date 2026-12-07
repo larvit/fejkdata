@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -176,6 +177,7 @@ def mye1(women: str, men: str, persons: str, code: str = "K02000001", great_brit
 	if not great_britain:
 		rows = [{k: v for k, v in row.items() if k != "C"} for row in rows]
 	path = tempfile.mkdtemp()
+	unittest.addModuleCleanup(shutil.rmtree, path)
 	Path(path, "ons-mye25tablesuk.xlsx").write_bytes(sheets({"Notes": [{"A": "Notes"}], "MYE1": rows}))
 	return path
 
