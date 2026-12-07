@@ -18,7 +18,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
-| 808 | 0.10.0 |  |  | **Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2 by 5 | 4.0 |
 | 810 | 0.10.0 |  |  | **Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2.1 by 4 | 3.5 |
 | 812 | 0.10.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -447,38 +446,6 @@ Touches:
 - `data-import/names-hr.py`
 
 The change is not predictable within each file: it depends on what the cheapest cut of each file is, so every file is listed whole, and any file a cut moves text into is not named.
-
-### 808. Ship `email.unique` and `username.unique` under each locale, each carrying a `{seq()}`, so a million rows load into a column with a unique index.
-
-A million draws of `{/en_US.email}` held only 600,591 distinct values (measured 2026-12-03), and nearly every users table has a unique email. The decision "No column is declared unique; `{seq()}` makes a column unique" stands: this item ships that construction, so no author has to build it. A value stays shaped like the locale's own, such as `anna.larsson.4127@example.se`, and the README's Records section shows it beside a unique index.
-
-Found while checking 39 open-source projects' seed data: every one with users has a unique email or username.
-
-Touches:
-
-- `data/da_DK/email.json`: `unique` (small)
-- `data/da_DK/username.json`: `unique` (small)
-- `data/de_DE/email.json`: `unique` (small)
-- `data/de_DE/username.json`: `unique` (small)
-- `data/en_US/email.json`: `unique` (small)
-- `data/en_US/username.json`: `unique` (small)
-- `data/et_EE/email.json`: `unique` (small)
-- `data/et_EE/username.json`: `unique` (small)
-- `data/fi_FI/email.json`: `unique` (small)
-- `data/fi_FI/username.json`: `unique` (small)
-- `data/fr_FR/email.json`: `unique` (small)
-- `data/fr_FR/username.json`: `unique` (small)
-- `data/lt_LT/email.json`: `unique` (small)
-- `data/lt_LT/username.json`: `unique` (small)
-- `data/lv_LV/email.json`: `unique` (small)
-- `data/lv_LV/username.json`: `unique` (small)
-- `data/nb_NO/email.json`: `unique` (small)
-- `data/nb_NO/username.json`: `unique` (small)
-- `data/nn_NO/email.json`: `unique` (small)
-- `data/nn_NO/username.json`: `unique` (small)
-- `data/sv_SE/email.json`: `unique` (small)
-- `data/sv_SE/username.json`: `unique` (small)
-- `README.md`: `### Records` (small)
 
 ### 810. Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.
 
