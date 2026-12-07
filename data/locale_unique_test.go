@@ -16,6 +16,8 @@ var (
 )
 
 // uniqueDraws draws path 500 times from one generator, and checks that the i-th draw is a stem, then `.i`, then the rest.
+// Between draws it counts on the default counter and on the names `email` and `username`, which a template may use for
+// a column of its own, and checks that path leaves them counting 1, 2, 3. check judges the stem and the rest.
 func uniqueDraws(t *testing.T, path string, check func(stem, rest string)) {
 	t.Helper()
 	f := shipped(t, fejkdata.WithSeed(4))
@@ -30,6 +32,10 @@ func uniqueDraws(t *testing.T, path string, check func(stem, rest string)) {
 			t.Fatalf("draw %d of %s is %q, want its name to end in .%d", i, path, got, i)
 		}
 		check(stem, got[at:])
+		counts := fejktest.FakeTemplate(t, f, "{seq()} {seq(email)} {seq(username)}")
+		if n := strconv.Itoa(i); counts != n+" "+n+" "+n {
+			t.Fatalf("after draw %d of %s, {seq()} {seq(email)} {seq(username)} printed %q, want %d each", i, path, counts, i)
+		}
 	}
 }
 
