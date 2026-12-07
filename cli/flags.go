@@ -220,17 +220,29 @@ func (in invocation) checkFlags() error {
 	return in.checkRecordFlags()
 }
 
-// checkRecordFlags rejects an empty --table under a format that writes to a table, --separator
-// under a record format and --null-text under a format other than csv.
+// checkRecordFlags rejects a --table that checkTable refuses, --separator under a record format
+// and --null-text under a format other than csv.
 func (in invocation) checkRecordFlags() error {
 	f, records := recordFormats[in.format]
-	if in.tableSet && in.table == "" && f.target != "" {
-		return fmt.Errorf("--table names the %s target, so it cannot be empty", f.target)
+	if err := in.checkTable(f); err != nil {
+		return err
 	}
 	if records && in.separatorSet && !in.list {
 		return fmt.Errorf("--separator joins text renders; --format %s %s", in.format, f.writes)
 	}
 	return in.checkNullText(f, records)
+}
+
+// checkTable rejects a --table outside --emit that is empty or leaves a name beside a dot empty,
+// under a format that writes to a table. checkEmitFlags checks a --table under --emit.
+func (in invocation) checkTable(f recordFormat) error {
+	switch {
+	case !in.tableSet || f.target == "" || len(in.emits) > 0:
+		return nil
+	case in.table == "":
+		return fmt.Errorf("--table names the %s target, so it cannot be empty", f.target)
+	}
+	return emptyNameError(in.table, in.table)
 }
 
 // checkNullText rejects --null-text under a format other than csv, and a text csv would quote, which a

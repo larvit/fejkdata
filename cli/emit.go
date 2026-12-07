@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"slices"
 	"strings"
 
 	"github.com/larvit/fejkdata"
@@ -25,9 +26,8 @@ func parseEmit(v string) (fejkdata.Emit, error) {
 	return fejkdata.Emit{Template: template, Count: n}, nil
 }
 
-// checkEmitFlags rejects --out-dir without --emit, --emit beside a flag that sets what each
-// template sets for itself, or under a format that can't hold its templates, and a --table
-// that names no template's target.
+// checkEmitFlags rejects --out-dir without --emit, and under --emit: --repeat, a --table that
+// emitTargets refuses, and a format that can't hold the run's templates.
 func (in invocation) checkEmitFlags() error {
 	switch {
 	case in.list:
@@ -39,29 +39,58 @@ func (in invocation) checkEmitFlags() error {
 	case in.repeatSet:
 		return fmt.Errorf("--repeat counts one template's records, and under --emit each template has its own count, as in --emit %s=%d; drop --repeat", in.emits[0].Template, in.emits[0].Count)
 	}
-	if err := in.checkEmitTables(); err != nil {
+	if _, err := in.emitTargets(); err != nil {
 		return err
 	}
 	return in.checkEmitFormat()
 }
 
-// checkEmitTables rejects a --table under --emit that isn't <template>=<target> for a template
-// the run names, or that names one template's target twice.
-func (in invocation) checkEmitTables() error {
-	named := map[string]bool{}
+// emitTargets maps each --emit template to its INSERT or COPY target: the one a --table
+// <template>=<target> names, else the last segment of the template's path, as outside --emit.
+// A bench of readers chose this over taking the whole path as the target, which would put
+// --emit sv_SE.person in a schema sv_SE. Valid while --table's default outside --emit is the
+// last segment.
+func (in invocation) emitTargets() (map[string]string, error) {
+	targets := map[string]string{}
 	for _, v := range in.tables {
-		template, target, paired := strings.Cut(v, "=")
-		switch {
-		case !paired:
-			return fmt.Errorf("under --emit, --table names one template's target, as in --table %s=%s", in.emits[0].Template, v)
-		case target == "":
-			return fmt.Errorf("--table %s gives an empty target; write --table %s=<target>", v, template)
-		case !in.emitted(template):
-			return fmt.Errorf("--table %s names %s, which no --emit names", v, template)
-		case named[template]:
-			return fmt.Errorf("--table names the target of %s twice", template)
+		template, target, err := in.emitTable(v)
+		if err != nil {
+			return nil, err
 		}
-		named[template] = true
+		if _, named := targets[template]; named {
+			return nil, fmt.Errorf("--table names the target of %s twice", template)
+		}
+		targets[template] = target
+	}
+	for _, e := range in.emits {
+		if _, named := targets[e.Template]; !named {
+			targets[e.Template] = fejkdata.PathName(e.Template)
+		}
+	}
+	return targets, nil
+}
+
+// emitTable splits v, a --table under --emit, into a template the run names and its target.
+func (in invocation) emitTable(v string) (template, target string, err error) {
+	template, target, paired := strings.Cut(v, "=")
+	switch {
+	case !paired:
+		return "", "", fmt.Errorf("under --emit, --table names one template's target, as in --table %s=<target>", in.emits[0].Template)
+	case template == "":
+		return "", "", fmt.Errorf("--table %s names no template; write --table <template>=%s", v, target)
+	case target == "":
+		return "", "", fmt.Errorf("--table %s gives an empty target; write --table %s=<target>", v, template)
+	case !in.emitted(template):
+		return "", "", fmt.Errorf("--table %s names %s, which no --emit names", v, template)
+	}
+	return template, target, emptyNameError(v, target)
+}
+
+// emptyNameError rejects a target with no name on one side of a dot, such as auth. or .users,
+// which would write the empty identifier "".
+func emptyNameError(v, target string) error {
+	if slices.Contains(strings.Split(target, "."), "") {
+		return fmt.Errorf("--table %s leaves a name beside a dot empty; write <schema>.<table>, as in auth.users", v)
 	}
 	return nil
 }
@@ -73,21 +102,6 @@ func (in invocation) emitted(template string) bool {
 		}
 	}
 	return false
-}
-
-// emitTarget is template's INSERT or COPY target: the one its --table names, else the last
-// segment of its path. A panel of four readers, seated as two bulk fixture authors, a coding
-// agent and a data author, chose this 3 to 1 on 2026-12-07 over taking the whole path as the
-// target, which would send --emit sv_SE.person to a schema sv_SE and differ from the default
-// outside --emit; the fourth chose a target after the count, --emit auth.users=3:auth.users.
-// Valid while --table's default outside --emit is the last segment.
-func (in invocation) emitTarget(template string) string {
-	for _, v := range in.tables {
-		if t, target, _ := strings.Cut(v, "="); t == template {
-			return target
-		}
-	}
-	return fejkdata.PathName(template)
 }
 
 func (in invocation) checkEmitFormat() error {
@@ -114,8 +128,12 @@ func (in invocation) emit(modules []fs.FS, sys system, stdin io.Reader, stdout i
 			return inputError{errors.New("--emit names its templates, and stdin holds one too; send nothing on stdin, or drop --emit")}
 		}
 	}
-	err := fejkdata.FakeRun(in.emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
-		return in.writeTemplate(e, fake, sys.create, stdout)
+	targets, err := in.emitTargets()
+	if err != nil {
+		return inputError{err}
+	}
+	err = fejkdata.FakeRun(in.emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
+		return in.writeTemplate(e, targets[e.Template], fake, sys.create, stdout)
 	}, in.options(modules, sys)...)
 	if errors.Is(err, fejkdata.ErrRun) {
 		return inputError{fmt.Errorf("--emit: %s", strings.TrimPrefix(err.Error(), "fejkdata: "))}
@@ -123,8 +141,8 @@ func (in invocation) emit(modules []fs.FS, sys system, stdin io.Reader, stdout i
 	return err
 }
 
-// writeTemplate writes e's records to stdout, or under --out-dir to the file named by e's template and the format.
-func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, create func(folder, name string) (io.WriteCloser, error), stdout io.Writer) (err error) {
+// writeTemplate writes e's records into target, to stdout, or under --out-dir to the file named by e's template and the format.
+func (in invocation) writeTemplate(e fejkdata.Emit, target string, fake recordSource, create func(folder, name string) (io.WriteCloser, error), stdout io.Writer) (err error) {
 	w := stdout
 	if in.outDirSet {
 		file, err := create(in.outDir, e.Template+"."+in.format)
@@ -134,5 +152,5 @@ func (in invocation) writeTemplate(e fejkdata.Emit, fake recordSource, create fu
 		defer func() { err = errors.Join(err, file.Close()) }()
 		w = file
 	}
-	return writeRecords(fake, e.Count, in.recordFormat(in.emitTarget(e.Template)), w)
+	return writeRecords(fake, e.Count, in.recordFormat(target), w)
 }
