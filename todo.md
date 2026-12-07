@@ -279,12 +279,12 @@
 | 53 | 0.12.0 |  |  | **Let a table column carry a `datatype`, so `--format json` writes `"safe": true` and `--format sql` a boolean.** | 3 | 1 | 2 | 4 | 5 | 1 by 2, 4 by 2 | 0.7 |
 | 404 | 0.12.0 |  |  | **Let a template in a `repeat` or a choice item bind a name to a path through an enclosing name, `{l.street as s}`, so each render draws a fresh row inside the enclosing pick.** | 3 | 2 | 2 | 5 | 6 | 1 by 3, 4 by 4 | 0.6 |
 | 55 | 0.12.0 |  |  | **Document `ErrNoColumns` and `MaxRepeat` in the README's Library section.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
-| 802 | 0.12.0 |  |  | **Word every Eurostat licence line as the copyright notice does: reuse with the source acknowledged, not CC BY 4.0.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
 | 75 | 0.12.0 |  |  | **Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.** | 2 | 1 | 1 | 2 | 5 | 1 by 1, 4 by 3 | 0.6 |
 | 17 | 0.12.0 |  |  | **Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.** | 3 | 1 | 3 | 5 | 6 | 1 by 1, 4 by 3, 2 by 2 | 0.5 |
 | 816 | 0.12.0 |  |  | **Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.** | 3 | 2 | 2 | 5 | 7 | 1 by 3, 2.1 by 4, 3 by 3 | 0.5 |
 | 14 | 0.12.0 |  |  | **Spell `misc.creditcard`'s digit runs `{digits(n)}`.** | 1 | 1 | 1 | 1 | 2 | 4 by 1 | 0.5 |
 | 33 | 0.12.0 |  |  | **Group `data/misc` into folders where a group name makes a path easier to guess.** | 3 | 1 | 3 | 5 | 5 | 1 by 1, 4 by 2 | 0.5 |
+| 802 | 0.12.0 |  |  | **Word every Eurostat licence line as the copyright notice does: reuse with the source acknowledged, not CC BY 4.0.** | 2 | 2 | 1 | 3 | 3 | 1 by 1 | 0.5 |
 | 193 | 0.12.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 2 by 3 | 0.4 |
 | 407 | 0.12.0 |  |  | **Let a choice deal its items in exact counts across a run's renders, so 200 issues hold exactly 4 in progress, where weights only approach it.** | 3 | 2 | 2 | 5 | 6 | 1 by 3 | 0.3 |
 | 129 | 0.12.0 |  | decision | **Take a template wherever the library renders, so `fake:"{/sv_SE.person.first}"` and `Fake("{/sv_SE.person}")` render, and text with no `{…}` prints as written, as the CLI already does.** | 4 | 1 | 3 | 6 | 8 | 1 by 3, 4 by 7 | 0.2 |
@@ -3784,34 +3784,6 @@ Today only a JSON field takes one, so `misc.httpmethod`'s booleans are typed in 
 
 A parent with its children, a locality and its streets or an epic and its stories, binds the parent once and wants each child to name a different row under it. With `{/geo.DK.locality as l}` in the format and `{l.street.name}` in a field repeating 3 times, the CLI prints `Vissenbjerg: Søndergade, Søndergade, Søndergade`, since a name keeps every level its reads pass; `{l.street.name as s}` in the field is refused with `no field "l"; … a binding names a field, or a reference`. Today the only way round is one run per parent. Revise the decision "Every `{…}` draws afresh, and only a name keeps a pick", whose list of bindings leaves out a path through a name, and state how the new pick sits beside the enclosing name's. A writer panel picks the spelling. `readName` is a place the comprehension seats found hard; leave it easier to read.
 
-### 802. Word every Eurostat licence line as the copyright notice does: reuse with the source acknowledged, not CC BY 4.0.
-
-Eurostat's [copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice) puts CC BY 4.0 on the website's editorial content only. For statistical data it says: "Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged. The reuse policy of the European Commission is implemented by the Decision of 12 December 2011." Yet several texts still give CC BY 4.0 as the licence of the counts from Eurostat's table `demo_pjan`.
-
-Done when every entry in `DATA-LICENSES.md` for Eurostat's counts, and every credit for them on a locale page, words the licence as the `de_AT`, `is_IS` and `nl_BE` entries of `DATA-LICENSES.md` already do: "reuse with acknowledgement of the source, as Eurostat's copyright notice allows for statistical data, under the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)". No credit for Eurostat's counts links CC BY 4.0. Grep for `CC BY 4.0` beside `Eurostat` before finishing, since a new locale may have copied the old wording.
-
-Today the wrong wording sits in:
-
-- `DATA-LICENSES.md`: the Licence line of the entries for `bg_BG/egn.json`, `cs_CZ/rodne-cislo.json`, `el_GR/amka.json`, `hu_HU/personal-identification-number.json`, `it_IT/codice-fiscale.json`, `lt_LT/asmens-kodas.json` and `lv_LV/personas-kods.json`; and the entry for `sv_SE/sex.tsv` and 23 more, whose Licence line lists the countries read from Eurostat under CC BY 4.0, beside Norway, Denmark and Finland, whose offices do publish under it.
-- `data-import/sex-population.py`: its docstring gives each Eurostat country's licence as CC BY 4.0.
-- The locale pages whose credit "links the licence CC BY 4.0" after "Source: Eurostat, …": `bg_BG`, `cs_CZ`, `el_CY`, `el_GR`, `fr_LU`, `hr_HR`, `hu_HU`, `it_IT` and `mt_MT`. Pages with no licence in their Eurostat credit, such as `lt_LT`'s, stay as they are.
-
-The rows and weights don't change, so no re-pin and no changelog entry. Found by CodeRabbit in PR #587, which reworded `is_IS/kennitala.json`'s entry.
-
-Touches:
-
-- `DATA-LICENSES.md`: `` ## `bg_BG/egn.json` ``, `` ## `cs_CZ/rodne-cislo.json` ``, `` ## `el_GR/amka.json` ``, `` ## `hu_HU/personal-identification-number.json` ``, `` ## `it_IT/codice-fiscale.json` ``, `` ## `lt_LT/asmens-kodas.json` ``, `` ## `lv_LV/personas-kods.json` ``, `` ## `sv_SE/sex.tsv` and 23 more ``
-- `data-import/sex-population.py`: `(module)`
-- `docs/locales/bg_BG.md`: `## Bulgarian names` (small), `## Bulgarian EGN` (small)
-- `docs/locales/cs_CZ.md`: `## Czech names` (small), `## Czech rodné číslo` (small)
-- `docs/locales/el_CY.md`: `## Cypriot Greek names` (small)
-- `docs/locales/el_GR.md`: `## Greek names` (small), `## Greek AMKA` (small)
-- `docs/locales/fr_LU.md`: `## Luxembourg names` (small)
-- `docs/locales/hr_HR.md`: `## Croatian names` (small)
-- `docs/locales/hu_HU.md`: `## Hungarian names` (small), `## Hungarian personal identification number` (small)
-- `docs/locales/it_IT.md`: `## Italian names` (small), `## Italian codice fiscale` (small)
-- `docs/locales/mt_MT.md`: `## Maltese names` (small)
-
 ### 75. Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.
 
 `readme_test.go` loads and renders each `json` block, and `readme_go_test.go` builds each `go` block. No test runs an `sh` example (CLI, Records, Table, Linked tables) or a `text` block of error text, and none compares a "Renders e.g." output, so goal 11.2 is not met.
@@ -3831,6 +3803,45 @@ This is a milestone: split it into one item per country, beside each locale's co
 ### 14. Spell `misc.creditcard`'s digit runs `{digits(n)}`.
 
 A `"repeat": 14` over `{digits(1)}` draws every 14-digit run with the odds `{digits(14)}` does. Both load; make the shipped data write the shorter one. Re-pin seeded output in its own commit.
+
+### 802. Word every Eurostat licence line as the copyright notice does: reuse with the source acknowledged, not CC BY 4.0.
+
+Eurostat's [copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice) puts CC BY 4.0 on the website's editorial content only. For statistical data it says: "Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged. The reuse policy of the European Commission is implemented by the Decision of 12 December 2011." Yet several texts still give CC BY 4.0 as the licence of the counts from Eurostat's table `demo_pjan`.
+
+Done when every entry in `DATA-LICENSES.md` for Eurostat's counts, and every credit for them on a locale page, words the licence as the `de_AT`, `is_IS` and `nl_BE` entries of `DATA-LICENSES.md` already do: "reuse with acknowledgement of the source, as Eurostat's copyright notice allows for statistical data, under the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)". No credit for Eurostat's counts links CC BY 4.0. Grep for `CC BY 4.0` beside `Eurostat` before finishing, since a new locale may have copied the old wording.
+
+Today the wrong wording sits in:
+
+- `DATA-LICENSES.md`: the Licence line of the entries for `bg_BG/egn.json`, `cs_CZ/rodne-cislo.json`, `el_GR/amka.json`, `hu_HU/personal-identification-number.json`, `it_IT/codice-fiscale.json`, `lt_LT/asmens-kodas.json` and `lv_LV/personas-kods.json`; and the entry for `sv_SE/sex.tsv` and 23 more, whose Licence line lists the countries read from Eurostat under CC BY 4.0, beside Norway, Denmark and Finland, whose offices do publish under it.
+- `data-import/sex-population.py`: its docstring gives each Eurostat country's licence as CC BY 4.0.
+- The locale pages whose credit "links the licence CC BY 4.0" after "Source: Eurostat, …": `bg_BG`, `cs_CZ`, `el_CY`, `el_GR`, `fr_LU`, `hr_HR`, `hu_HU`, `it_IT` and `mt_MT`. Pages with no licence in their Eurostat credit, such as `lt_LT`'s, stay as they are.
+
+Settle in the same change whether summing `demo_pjan`'s single-year counts counts as a modification. The notice also says: "When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included." The id entries sum the counts into three age bands, and the `sex` entry sums them into one total per sex. If summing is a modification, each such credit in `DATA-LICENSES.md` and on the locale pages says the data was changed and how, such as "summed into age bands" or "summed over ages", and carries the disclaimer, in every Eurostat entry and credit, including the entries for `de_AT/social-insurance-number.json`, `is_IS/kennitala.json` and `nl_BE/national-register-number.json` and the pages of `de_AT`, `de_DE`, `en_IE`, `et_EE`, `fr_FR`, `is_IS`, `lt_LT`, `lv_LV` and `nl_BE`, whose licence wording is already right. Where summing is not a modification, the touches below past the licence lines fall away. Record the answer, with the notice's words it rests on, in `DATA-LICENSES.md`'s text before the entries, since it governs every Eurostat entry.
+
+The rows and weights don't change, so no re-pin and no changelog entry. Found by CodeRabbit in PR #587, which reworded `is_IS/kennitala.json`'s entry.
+
+Touches:
+
+- `DATA-LICENSES.md`: `# Data licenses` (small), `` ## `de_AT/social-insurance-number.json` ``, `` ## `is_IS/kennitala.json` ``, `` ## `nl_BE/national-register-number.json` ``, `` ## `bg_BG/egn.json` ``, `` ## `cs_CZ/rodne-cislo.json` ``, `` ## `el_GR/amka.json` ``, `` ## `hu_HU/personal-identification-number.json` ``, `` ## `it_IT/codice-fiscale.json` ``, `` ## `lt_LT/asmens-kodas.json` ``, `` ## `lv_LV/personas-kods.json` ``, `` ## `sv_SE/sex.tsv` and 23 more ``
+- `data-import/sex-population.py`: `(module)`
+- `docs/locales/bg_BG.md`: `## Bulgarian names` (small), `## Bulgarian EGN` (small)
+- `docs/locales/cs_CZ.md`: `## Czech names` (small), `## Czech rodné číslo` (small)
+- `docs/locales/el_CY.md`: `## Cypriot Greek names` (small)
+- `docs/locales/el_GR.md`: `## Greek names` (small), `## Greek AMKA` (small)
+- `docs/locales/fr_LU.md`: `## Luxembourg names` (small)
+- `docs/locales/hr_HR.md`: `## Croatian names` (small)
+- `docs/locales/hu_HU.md`: `## Hungarian names` (small), `## Hungarian personal identification number` (small)
+- `docs/locales/it_IT.md`: `## Italian names` (small), `## Italian codice fiscale` (small)
+- `docs/locales/mt_MT.md`: `## Maltese names` (small)
+- `docs/locales/de_AT.md`: `## Austrian names` (small), `## Austrian social insurance numbers` (small)
+- `docs/locales/de_DE.md`: `` # `de_DE` `` (small)
+- `docs/locales/en_IE.md`: `## Irish names` (small)
+- `docs/locales/et_EE.md`: `` # `et_EE` `` (small)
+- `docs/locales/fr_FR.md`: `` # `fr_FR` `` (small)
+- `docs/locales/is_IS.md`: `` # `is_IS` `` (small), `## Icelandic kennitölur` (small)
+- `docs/locales/lt_LT.md`: `` # `lt_LT` `` (small)
+- `docs/locales/lv_LV.md`: `` # `lv_LV` `` (small)
+- `docs/locales/nl_BE.md`: `## Belgian national register numbers` (small), `## Flemish names` (small)
 
 ### 193. Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.
 
