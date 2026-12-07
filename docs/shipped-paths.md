@@ -1987,9 +1987,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `it_IT.person.prefix` | real | `Dott. ` | hand-written |
 | `it_IT.person.sex` | real | `uomo` | Eurostat's table demo_pjan |
 | `it_IT.sex` | real | `uomo` | Eurostat's table demo_pjan |
-| `it_IT.sex-digit` | valid | `2` | the codice fiscale's day, 40 more for a woman; no test series is published |
-| `it_IT.sex-digit.digit` | valid | `2` | the codice fiscale's day, 40 more for a woman; no test series is published |
-| `it_IT.sex-digit.sex` | valid | `f` | the codice fiscale's day, 40 more for a woman; no test series is published |
+| `it_IT.sex-digit` | valid | `2` | the check letter; no test series is published |
+| `it_IT.sex-digit.digit` | valid | `2` | the check letter; no test series is published |
+| `it_IT.sex-digit.sex` | valid | `f` | the check letter; no test series is published |
 | `it_IT.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `it_IT.sex.count` | real | `28871717` | Eurostat's table demo_pjan |
 | `it_IT.sex.first-name` | real | `Osvaldo` | a language model's recall of names common in Italy, not checked against a register |
@@ -1997,9 +1997,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `it_IT.sex.first-name.name` | real | `Osvaldo` | a language model's recall of names common in Italy, not checked against a register |
 | `it_IT.sex.first-name.sex` | real | `m` | a language model's recall of names common in Italy, not checked against a register |
 | `it_IT.sex.name` | real | `uomo` | Eurostat's table demo_pjan |
-| `it_IT.sex.sex-digit` | valid | `1` | the codice fiscale's day, 40 more for a woman; no test series is published |
-| `it_IT.sex.sex-digit.digit` | valid | `1` | the codice fiscale's day, 40 more for a woman; no test series is published |
-| `it_IT.sex.sex-digit.sex` | valid | `m` | the codice fiscale's day, 40 more for a woman; no test series is published |
+| `it_IT.sex.sex-digit` | valid | `1` | the check letter; no test series is published |
+| `it_IT.sex.sex-digit.digit` | valid | `1` | the check letter; no test series is published |
+| `it_IT.sex.sex-digit.sex` | valid | `m` | the check letter; no test series is published |
 | `it_IT.sex.title` | real | `Ing.` | hand-written |
 | `it_IT.sex.title.name` | real | `Ing.` | hand-written |
 | `it_IT.sex.title.sex` | real | `m` | hand-written |

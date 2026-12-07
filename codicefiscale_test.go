@@ -33,9 +33,9 @@ func codiceFiscaleOf(t *testing.T, f *Generator, date, sex string) string {
 	return mustRender(t, f, fmt.Sprintf(codiceFiscaleTemplate, date, sex))
 }
 
-// After six letters, the code writes the year as two digits, the month as a letter, A for January
-// to T for December, and the day, plus 40 for a woman, as python-stdnum's get_birth_date and
-// get_gender read them.
+// After six letters, the code writes the year as two digits, the month as one of the letters
+// ABCDEHLMPRST, January to December, and the day, plus 40 for a woman, as python-stdnum's
+// get_birth_date and get_gender read them.
 func TestBuiltinCodiceFiscaleWritesTheDateAndTheSexAfterSixLetters(t *testing.T) {
 	f := emptyGenerator(41)
 	for _, c := range []struct{ date, man, woman string }{
@@ -54,8 +54,7 @@ func TestBuiltinCodiceFiscaleWritesTheDateAndTheSexAfterSixLetters(t *testing.T)
 	}
 }
 
-// The name letters are consonants, the commonest shape of the part a surname or a name writes.
-// The place is a code the Agenzia delle Entrate gives a comune: a letter, A to I, L or M, and
+// The name letters are consonants. The place is a comune's code: a letter, A to I, L or M, and
 // three digits from 001, up to 999, or up to 438 under M.
 func TestBuiltinCodiceFiscaleDrawsConsonantsAndAComunesCodeEvenly(t *testing.T) {
 	f := emptyGenerator(42)
@@ -71,7 +70,7 @@ func TestBuiltinCodiceFiscaleDrawsConsonantsAndAComunesCodeEvenly(t *testing.T) 
 		}
 		place := got[11:15]
 		if n, err := strconv.Atoi(place[1:]); err != nil || !strings.ContainsRune("ABCDEFGHILM", rune(place[0])) || n < 1 || (place[0] == 'M' && n > 438) {
-			t.Fatalf("%q: place %s is no comune's code", got, place)
+			t.Fatalf("%q: place %s is not a comune's code", got, place)
 		}
 		letters[place[0]]++
 	}

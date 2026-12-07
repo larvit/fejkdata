@@ -40,7 +40,7 @@ func italianCodiceFiscaleBirth(t *testing.T, got string) time.Time {
 	}
 	born := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
 	if born.Day() != day || born.Month() != month || born.After(fejktest.TestDay) || born.Before(fejktest.TestDay.AddDate(-100, 0, 0)) {
-		t.Fatalf("%q holds a date of nobody born in the 100 years up to %s", got, fejktest.TestDay.Format("2006-01-02"))
+		t.Fatalf("%q holds a birth day outside the 100 years up to %s", got, fejktest.TestDay.Format("2006-01-02"))
 	}
 	return born
 }

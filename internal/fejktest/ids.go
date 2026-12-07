@@ -541,8 +541,8 @@ var codiceFiscaleShape = regexp.MustCompile(`^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHL
 // letter, A to Z, at an odd position of the code, the first being 1.
 var codiceFiscaleOdd = [36]int{1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12, 14, 16, 10, 22, 25, 24, 23}
 
-// ValidCodiceFiscale is python-stdnum's check of an Italian person's codice fiscale, its
-// it.codicefiscale: the shape, the check letter, and the birth day. The day is the two digits
+// ValidCodiceFiscale is python-stdnum's check of an Italian person's codice fiscale in upper case,
+// its it.codicefiscale: the shape, the check letter, and the birth day. The day is the two digits
 // after the month letter, less 40 for a woman. It must exist in 19YY for a year YY of 20 or
 // more, and in 20YY for one below.
 func ValidCodiceFiscale(s string) bool {
