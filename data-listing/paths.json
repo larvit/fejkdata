@@ -944,6 +944,8 @@
 	{"path":"fr_LU.last-name","kind":["real"],"example":"Wilmes","source":"a language model's recall of names common in Luxembourg, not checked against a register"},
 	{"path":"fr_LU.last-name.count","kind":["real"],"example":"9535","source":"a language model's recall of names common in Luxembourg, not checked against a register"},
 	{"path":"fr_LU.last-name.name","kind":["real"],"example":"Wilmes","source":"a language model's recall of names common in Luxembourg, not checked against a register"},
+	{"path":"fr_LU.national-identification-number","kind":["valid"],"example":"1950120315124","source":"the Luhn and Verhoeff check digits; no test series is published"},
+	{"path":"fr_LU.national-identification-number.birth","kind":["invented"],"example":"19501203","source":"the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly"},
 	{"path":"fr_LU.person","kind":["real","invented"],"example":"Eva Zeyen","source":"real first and last names from the locale's name tables; the pairing is invented"},
 	{"path":"fr_LU.person.first","kind":["real"],"example":"Odile","source":"the national register's ranked list of the most given first names; for the rest a language model's recall, not checked against a register"},
 	{"path":"fr_LU.person.last","kind":["real"],"example":"Schmit","source":"a language model's recall of names common in Luxembourg, not checked against a register"},

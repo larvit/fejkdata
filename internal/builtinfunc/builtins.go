@@ -50,6 +50,7 @@ var builtins = withTransforms(map[string]builtin{
 	"personaskods":                 {calls: []string{"personaskods(d)"}, arity: 1, checkArgs: plain(fieldArgs("personaskods")), prep: personasKodsPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
 	"kennitala":                    {calls: []string{"kennitala(d)"}, arity: 1, checkArgs: plain(fieldArgs("kennitala")), prep: kennitalaPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
 	"socialinsurancenumber":        {calls: []string{"socialinsurancenumber(d)"}, arity: 1, checkArgs: plain(fieldArgs("socialinsurancenumber")), prep: socialInsuranceNumberPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
+	"nationalidentificationnumber": {calls: []string{"nationalidentificationnumber(d)"}, arity: 1, checkArgs: plain(fieldArgs("nationalidentificationnumber")), prep: nationalIdentificationNumberPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsDate}},
 	"nir":                          {calls: []string{"nir()"}, arity: 0, prep: derive(nirKey), completes: Completed{NIR: true}},
 	"steuerid":                     {calls: []string{"steuerid()"}, arity: 0, prep: sample(steuerID)},
 	"oib":                          {calls: []string{"oib()"}, arity: 0, prep: sample(oib)},

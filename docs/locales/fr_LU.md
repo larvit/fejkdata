@@ -1,6 +1,6 @@
 # `fr_LU`
 
-`fr_LU`, French as written in Luxembourg, carries `first-name`, `last-name`, `person`, `sex` and `title`. `fr_LU.sex` is `femme` and `homme`, and `fr_LU.title` is `Dr`, `M.` and `Mme` under the sex that bears it, with `Dr` under both. `{/fr_LU.person}` renders e.g. `Mme Ella Mangen`.
+`fr_LU`, French as written in Luxembourg, carries `first-name`, `last-name`, `national-identification-number`, `person`, `sex` and `title`. `fr_LU.sex` is `femme` and `homme`, and `fr_LU.title` is `Dr`, `M.` and `Mme` under the sex that bears it, with `Dr` under both. `{/fr_LU.person}` renders e.g. `Mme Ella Mangen`.
 
 ## Luxembourg names
 
@@ -13,3 +13,11 @@ The register's names come first, in its order, each sex's among that sex's, and 
 `fr_LU.sex` carries Luxembourg's population on 1 January 2025 from Eurostat's table `demo_pjan`. `fr_LU.title` has no source: its shares are ours.
 
 A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The register's list needs no credit.
+
+## Luxembourg national identification numbers
+
+`fr_LU.national-identification-number` is the 13-digit identification number that Luxembourg gives each person in its registers, such as `1976031328160`. The first eight digits are the date of birth as `YYYYMMDD`. The next three tell apart the people born that day. The 12th is the Luhn check digit and the 13th the Verhoeff check digit, each over the first 11. The rules are those of [OECD's sheet on Luxembourg's tax identification numbers](https://web.archive.org/web/20211117125131/https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Luxembourg-TIN.pdf).
+
+A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `fr_LU.national-identification-number` draws valid numbers for people born in the last hundred years. The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Luxembourg on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. fejkdata draws the three digits after the date evenly, from 000 to 999. A fixture of a few thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 8 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+`{nationalidentificationnumber(d)}` prints a complete number from the day of birth that `d` reads, written `YYYYMMDD`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`. A `born` day outside those years prints no number. `{/fr_LU.national-identification-number.birth as b}{b} {nationalidentificationnumber(b)}` prints the birth date beside its number, such as `19501203 1950120315124`.
