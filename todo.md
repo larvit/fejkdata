@@ -275,11 +275,11 @@
 | 604 | 0.12.0 |  | decision | **Carry a parent's null, tab and line break whole to the children of a run, and accept a one-column parent that draws an empty or null value.** | 3 | 2 | 3 | 6 | 5 | 1 by 3, 5 by 3 | 1.0 |
 | 544 | 0.12.0 |  |  | **Find out whether a very high repeat limit, nested repeats included, can render in bounded memory, and write down what it takes.** | 3 | 3 | 2 | 6 | 3 | 12 by 3 | 1.0 |
 | 36 | 0.12.0 |  |  | **Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.** | 3 | 1 | 2 | 4 | 6 | 1 by 3, 5 by 7 | 0.9 |
-| 802 | 0.12.0 |  |  | **Cite Eurostat's reuse policy, not CC BY 4.0, as the licence of the statistical data in `DATA-LICENSES.md`.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
 | 56 | 0.12.0 |  | defect | **Build on a manual run of `test.yml` on `main`.** | 1 | 2 | 1 | 2 | 1 | 1.1 by 1 | 0.7 |
 | 53 | 0.12.0 |  |  | **Let a table column carry a `datatype`, so `--format json` writes `"safe": true` and `--format sql` a boolean.** | 3 | 1 | 2 | 4 | 5 | 1 by 2, 4 by 2 | 0.7 |
 | 404 | 0.12.0 |  |  | **Let a template in a `repeat` or a choice item bind a name to a path through an enclosing name, `{l.street as s}`, so each render draws a fresh row inside the enclosing pick.** | 3 | 2 | 2 | 5 | 6 | 1 by 3, 4 by 4 | 0.6 |
 | 55 | 0.12.0 |  |  | **Document `ErrNoColumns` and `MaxRepeat` in the README's Library section.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
+| 802 | 0.12.0 |  |  | **Word every Eurostat licence line as the copyright notice does: reuse with the source acknowledged, not CC BY 4.0.** | 1 | 2 | 1 | 2 | 2 | 1 by 1 | 0.6 |
 | 75 | 0.12.0 |  |  | **Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.** | 2 | 1 | 1 | 2 | 5 | 1 by 1, 4 by 3 | 0.6 |
 | 17 | 0.12.0 |  |  | **Give every shipped category a column for each part its format composes, and one record shape across the national ids; re-pin the shape.** | 3 | 1 | 3 | 5 | 6 | 1 by 1, 4 by 3, 2 by 2 | 0.5 |
 | 816 | 0.12.0 |  |  | **Give each shipped country a company registration number and a VAT id, with their check digits, as `sv_SE.organisationsnummer` and its `vat` do.** | 3 | 2 | 2 | 5 | 7 | 1 by 3, 2.1 by 4, 3 by 3 | 0.5 |
@@ -3772,10 +3772,6 @@ If the cap changes, change AGENTS.md's rule that calls it "a million rows", and 
 
 `New` and `NewTemplate` stop at the first, so data holding two mistakes takes two runs to fix. Split it into items before starting, one of them the shape a Go caller iterates and the CLI prints, and the order of an inline template's mistakes, which name no path; reword the README's "`New` refuses a mistake in the data" to every mistake.
 
-### 802. Cite Eurostat's reuse policy, not CC BY 4.0, as the licence of the statistical data in `DATA-LICENSES.md`.
-
-Eurostat's copyright notice puts CC BY 4.0 on the editorial content of its website only; for statistical data it authorises reuse with acknowledgement of the source, under the Commission's reuse policy (https://eur-lex.europa.eu/eli/dec/2011/833/oj). `DATA-LICENSES.md` still gives CC BY 4.0 as the licence of the two entries that read Eurostat's `demo_pjan`, under the headings of the two paths whose weights are age bands. `is_IS/kennitala.json`'s entry was reworded in PR #587; give these the same wording. Found by CodeRabbit in that PR.
-
 ### 56. Build on a manual run of `test.yml` on `main`.
 
 A manual run diffs against `origin/main`, so on `main` itself it compares `HEAD` with itself and skips `docker build`.
@@ -3787,6 +3783,34 @@ Today only a JSON field takes one, so `misc.httpmethod`'s booleans are typed in 
 ### 404. Let a template in a `repeat` or a choice item bind a name to a path through an enclosing name, `{l.street as s}`, so each render draws a fresh row inside the enclosing pick.
 
 A parent with its children, a locality and its streets or an epic and its stories, binds the parent once and wants each child to name a different row under it. With `{/geo.DK.locality as l}` in the format and `{l.street.name}` in a field repeating 3 times, the CLI prints `Vissenbjerg: Søndergade, Søndergade, Søndergade`, since a name keeps every level its reads pass; `{l.street.name as s}` in the field is refused with `no field "l"; … a binding names a field, or a reference`. Today the only way round is one run per parent. Revise the decision "Every `{…}` draws afresh, and only a name keeps a pick", whose list of bindings leaves out a path through a name, and state how the new pick sits beside the enclosing name's. A writer panel picks the spelling. `readName` is a place the comprehension seats found hard; leave it easier to read.
+
+### 802. Word every Eurostat licence line as the copyright notice does: reuse with the source acknowledged, not CC BY 4.0.
+
+Eurostat's [copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice) puts CC BY 4.0 on the website's editorial content only. For statistical data it says: "Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged. The reuse policy of the European Commission is implemented by the Decision of 12 December 2011." Yet several texts still give CC BY 4.0 as the licence of the counts from Eurostat's table `demo_pjan`.
+
+Done when every entry in `DATA-LICENSES.md` for Eurostat's counts, and every credit for them on a locale page, words the licence as the `de_AT`, `is_IS` and `nl_BE` entries of `DATA-LICENSES.md` already do: "reuse with acknowledgement of the source, as Eurostat's copyright notice allows for statistical data, under the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)". No credit for Eurostat's counts links CC BY 4.0. Grep for `CC BY 4.0` beside `Eurostat` before finishing, since a new locale may have copied the old wording.
+
+Today the wrong wording sits in:
+
+- `DATA-LICENSES.md`: the Licence line of the entries for `bg_BG/egn.json`, `cs_CZ/rodne-cislo.json`, `el_GR/amka.json`, `hu_HU/personal-identification-number.json`, `it_IT/codice-fiscale.json`, `lt_LT/asmens-kodas.json` and `lv_LV/personas-kods.json`; and the entry for `sv_SE/sex.tsv` and 23 more, whose Licence line lists the countries read from Eurostat under CC BY 4.0, beside Norway, Denmark and Finland, whose offices do publish under it.
+- `data-import/sex-population.py`: its docstring gives each Eurostat country's licence as CC BY 4.0.
+- The locale pages whose credit "links the licence CC BY 4.0" after "Source: Eurostat, …": `bg_BG`, `cs_CZ`, `el_CY`, `el_GR`, `fr_LU`, `hr_HR`, `hu_HU`, `it_IT` and `mt_MT`. Pages with no licence in their Eurostat credit, such as `lt_LT`'s, stay as they are.
+
+The rows and weights don't change, so no re-pin and no changelog entry. Found by CodeRabbit in PR #587, which reworded `is_IS/kennitala.json`'s entry.
+
+Touches:
+
+- `DATA-LICENSES.md`: `` ## `bg_BG/egn.json` ``, `` ## `cs_CZ/rodne-cislo.json` ``, `` ## `el_GR/amka.json` ``, `` ## `hu_HU/personal-identification-number.json` ``, `` ## `it_IT/codice-fiscale.json` ``, `` ## `lt_LT/asmens-kodas.json` ``, `` ## `lv_LV/personas-kods.json` ``, `` ## `sv_SE/sex.tsv` and 23 more ``
+- `data-import/sex-population.py`: `(module)`
+- `docs/locales/bg_BG.md`: `## Bulgarian names` (small), `## Bulgarian EGN` (small)
+- `docs/locales/cs_CZ.md`: `## Czech names` (small), `## Czech rodné číslo` (small)
+- `docs/locales/el_CY.md`: `## Cypriot Greek names` (small)
+- `docs/locales/el_GR.md`: `## Greek names` (small), `## Greek AMKA` (small)
+- `docs/locales/fr_LU.md`: `## Luxembourg names` (small)
+- `docs/locales/hr_HR.md`: `## Croatian names` (small)
+- `docs/locales/hu_HU.md`: `## Hungarian names` (small), `## Hungarian personal identification number` (small)
+- `docs/locales/it_IT.md`: `## Italian names` (small), `## Italian codice fiscale` (small)
+- `docs/locales/mt_MT.md`: `## Maltese names` (small)
 
 ### 75. Run every README `sh` and `text` example as a test, and compare each "Renders" line to a seeded render.
 
