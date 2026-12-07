@@ -498,11 +498,14 @@ file and names the line, but `psql` cuts a raw NUL off, so a `sql` file fails on
 into PostgreSQL ([Decisions](docs/decisions.md#pgcopy-escapes-a-nul-and-csv-sql-and-tsv-write-it-as-it-is)).
 
 A statement fails whole: one row a constraint refuses loses its whole statement, up to 1000 rows.
-A shipped category may repeat a value. `{seq()}` counts 1, 2, 3 through a run. Each locale's
-`email.unique` and `username.unique` end their name in such a count, as in
-`anna.larsson.4127@example.se`. They never repeat in a run, so they load into a column with a
-unique index, such as `email text unique`. A column of your own never repeats when the count is
-all it draws, as in `T-{seq(callsign)}`. A named counter, `seq(callsign)`, counts its column from 1.
+A shipped category may repeat a value. `{seq()}` counts 1, 2, 3 through a run. The locales with
+an `email`, such as `sv_SE`, also ship `email.unique` and `username.unique`. Each adds such a count
+to the locale's email or username: before the `@`, as in `anna.larsson.4127@example.se`, or at the
+end. They never repeat in a run, so they load into a column with a unique index, such as
+`email text unique`. They count with their own counters, `seq(email.unique)` and
+`seq(username.unique)`, so a `seq()` in your template keeps its own count. A column of your own
+never repeats when the count is all it draws, as in `T-{seq(callsign)}`, or when it ends in a `.`
+and the count, as in `{/sv_SE.username}.{seq(user)}`. Each counter name counts from 1 on its own.
 Save `ids.json`:
 
 ```json
@@ -621,23 +624,31 @@ Loading a million rows from a file into a table of `id bigint primary key, name 
 17 through `psql` took 1.4 s from `pgcopy` and 6.9 s from `sql`. Generating either file takes about 1.3 s.
 `-v ON_ERROR_STOP=1` makes `psql` stop at a missing table or column, rather than read every row as SQL.
 
-On PostgreSQL, an `id` that is `serial` or an identity column counts from its own sequence, which the
-written ids leave behind. The app's next insert then fails with `duplicate key value violates unique
-constraint`. Move the sequence past them after the load:
+On PostgreSQL, an `id` that is `serial` or an identity column counts from its own sequence, which
+stays at 1 while the load writes the ids. The app's next insert then fails with
+`duplicate key value violates unique constraint`. Move the sequence past them after the load:
 
 ```sh
 psql -c "select setval(pg_get_serial_sequence('users', 'id'), (select max(id) from users))" mydb
 ```
 
 A second run into a loaded table needs ids past the first run's. Start them at an offset with a
-calc over the count. This `id` counts from 2000001. It is a `number`, since an `integer` column
-refuses the sum as not proven within int64:
+calc over the count. `email.unique` and `username.unique` count from 1 in each run, so a second run
+may repeat a value of the first. Build such a column with the offset too, from a counter of its own.
+Here `id` counts from 2000001, and `email` puts the same number before the `@`. `id` is a `number`,
+since an `integer` column refuses the sum as not proven within int64:
 
 ```json
-{ "format": "", "id": { "format": "{calc(n + 2000000, 0)}", "n": "{seq()}", "datatype": "number" }, "name": ["Ada", "Bo", "Cy"] }
+{
+  "format": "",
+  "id": { "format": "{calc(n + 2000000, 0)}", "n": "{seq(id)}", "datatype": "number" },
+  "email": { "format": "{/sv_SE.email.local}.{calc(n + 2000000, 0)}@{/sv_SE.email.domain}", "n": "{seq(email)}" },
+  "name": ["Ada", "Bo", "Cy"]
+}
 ```
 
-`psql` loads into another schema, such as one per workspace, when `PGOPTIONS` sets its search path:
+`psql` loads into another schema when `PGOPTIONS` sets its search path. Run the `setval` above with
+the same `PGOPTIONS`, so it moves that schema's sequence:
 
 ```sh
 echo '{/users}' | fejkdata --seed 1 -d ./mydata --format pgcopy --repeat 1000 | PGOPTIONS='-c search_path=workspace_1' psql -v ON_ERROR_STOP=1 mydb
@@ -1061,7 +1072,8 @@ The `url` of every locale that has one carries a path `reserved`, and so does th
 `example.com`, `example.org` and `example.net`, or a subdomain of one, which [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)
 reserves, so `{/sv_SE.url.reserved}` never reaches a real site and `{/sv_SE.email.reserved}` never a real mailbox.
 The default of each of those `url`s also draws domains anyone may register, such as `example.se` and `example.io`, and so
-do the default `sv_SE.email` and `en_US.email`; the other locales' default `email` draws only reserved domains.
+do `sv_SE.email`, `en_US.email` and their `email.unique`. The other locales' default `email` and
+`email.unique` draw only reserved domains.
 
 The dates of `da_DK.date`, `de_DE.date`, `en_US.date`, `et_EE.date`, `fi_FI.date`, `fr_FR.date`, `lt_LT.date`, `lv_LV.date`, `nb_NO.date`, `nn_NO.date` and `sv_SE.date` are uniform over 1970-01-01 to 2029-12-31, `misc.datetime` over 2000-01-01 to 2029-12-31.
 
