@@ -7,9 +7,9 @@ import (
 )
 
 // nationalIdentificationNumberPrep draws a Luxembourg national identification number. Luxembourg's tax
-// administration lays it out as the birth date, YYYYMMDD, three digits, which it picks, and two check
-// digits. OECD's sheet on Luxembourg's tax identification numbers makes those the Luhn digit and the
-// Verhoeff digit, each over the first 11.
+// administration lays it out as the birth date, YYYYMMDD, three digits and two check digits. This call
+// draws the three digits evenly. OECD's sheet on Luxembourg's tax identification numbers makes the
+// check digits the Luhn digit and the Verhoeff digit, each over the first 11.
 func nationalIdentificationNumberPrep([]string, parsed) Call {
 	return func(s *drawstate.State, _ string, operands []string) string {
 		d, ok := IDDate(operands[0])
