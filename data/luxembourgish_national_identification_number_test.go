@@ -25,14 +25,17 @@ func TestLuxembourgishNationalIdentificationNumberIsValid(t *testing.T) {
 	})
 }
 
-func luxembourgishNationalIdentificationNumberBirth(got string) time.Time {
-	born, _ := time.Parse("20060102", got[:8])
+func luxembourgishNationalIdentificationNumberBirth(t *testing.T, got string) time.Time {
+	born, err := time.Parse("20060102", got[:8])
+	if err != nil {
+		t.Fatalf("%q starts with no date: %v", got, err)
+	}
 	return born
 }
 
 func TestLuxembourgishNationalIdentificationNumberIsOfSomeoneBornInTheLastHundredYearsNotAfterToday(t *testing.T) {
 	eachLuxembourgishNationalIdentificationNumber(t, func(got string) {
-		born := luxembourgishNationalIdentificationNumberBirth(got)
+		born := luxembourgishNationalIdentificationNumberBirth(t, got)
 		if born.After(fejktest.TestDay) || born.Before(fejktest.TestDay.AddDate(-100, 0, 0)) {
 			t.Fatalf("%q is of someone born %s, want a day in the 100 years up to %s", got, born.Format("2006-01-02"), fejktest.TestDay.Format("2006-01-02"))
 		}
@@ -45,7 +48,7 @@ func TestLuxembourgishNationalIdentificationNumberIsOfSomeoneBornInTheLastHundre
 func TestLuxembourgishNationalIdentificationNumberFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 	bands := map[string]int{}
 	eachLuxembourgishNationalIdentificationNumber(t, func(got string) {
-		age := fejktest.TestDay.Year() - luxembourgishNationalIdentificationNumberBirth(got).Year()
+		age := fejktest.TestDay.Year() - luxembourgishNationalIdentificationNumberBirth(t, got).Year()
 		switch {
 		case age < 18:
 			bands["under 18"]++
