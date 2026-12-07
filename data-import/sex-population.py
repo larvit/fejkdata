@@ -59,7 +59,8 @@
   its credit is "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
 - en_GB: the ONS's mid-2025 population estimates for the UK, the column of the United Kingdom (K02000001) in sheet
-  MYE1, the population on 30 June 2025 (Open Government Licence v3.0, "Source: Office for National Statistics")
+  MYE1, the population on 30 June 2025. Its licence is the Open Government Licence v3.0, and its credit is
+  "Source: Office for National Statistics licensed under the Open Government Licence v3.0"
 
 The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`, `γυναίκα` and `άνδρας`, `žena` and `muž`, `nő` and `férfi`, `donna` and `uomo`, `mara` and `raġel`.
 """

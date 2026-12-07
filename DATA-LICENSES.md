@@ -266,8 +266,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 
 - Source: first names: the [Office for National Statistics](https://www.ons.gov.uk/)' dataset
   [Baby names in England and Wales: from 1996](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996),
-  its Table_1 (girls) and Table_2 (boys), summed per name and sex over the years 1996 to 2025, where a
-  year the ONS hides adds nothing. Last names: [National Records of Scotland](https://www.nrscotland.gov.uk/)'
+  its Table_1 (girls) and Table_2 (boys), summed per name and sex over the years 1996 to 2025. A
+  year the ONS writes as `[x]` counts as 0. Last names: [National Records of Scotland](https://www.nrscotland.gov.uk/)'
   [Most common surnames 2025](https://nrscotland.gov.uk/publications/most-common-surnames-2025/), its
   sheet "All Surnames for 2025": the surnames with 10 or more entries in Scotland's 2025 registers of
   births, marriages and deaths, with a capital written after a leading `Mc` or `O'`
@@ -275,8 +275,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Source: Office for National Statistics licensed under the Open Government Licence
   v3.0" for the first names and "Source: National Records of Scotland, © Crown copyright 2026,
   licensed under the Open Government Licence v3.0" for the last names, each with a link to the
-  licence's text, and that the data was changed: the first names' counts are summed over the years,
-  and the surnames are recapitalised
+  licence's text
 - Rebuild: `data-import/names-gb.py`
 
 ## `en_GB/national-insurance-number.json`
@@ -298,7 +297,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   with no area, which are the fixed table, and the mobile range `07700 900000` to `900999`, which
   is the mobile one
 - Licence: none stated on the page. The ranges are facts that Ofcom offers anyone for use in drama,
-  and this project reads that offer as covering them; that reading is ours, not Ofcom's
+  and this project reads that offer as also letting it ship them as test data; that reading is
+  ours, not Ofcom's
 - Attribution: none required
 - Rebuild: hand-written, 17 rows
 
