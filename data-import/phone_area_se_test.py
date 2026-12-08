@@ -2,9 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from geo_test import script
-
 import tsv
+from geo_test import script
 
 phone_area_se = script("phone-area-se")
 
