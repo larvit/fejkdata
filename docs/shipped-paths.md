@@ -807,7 +807,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fi_FI</code>, 143 paths</summary>
+<summary><code>fi_FI</code>, 146 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -847,6 +847,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.first-name.name` | real | `Vesa` | DVV's name statistics |
 | `fi_FI.first-name.sex` | real | `m` | DVV's name statistics |
 | `fi_FI.henkilotunnus` | valid | `160432-965X` | DVV's unissued individual numbers 900 to 999 |
+| `fi_FI.henkilotunnus-invalid` | invalid | `250887-9922` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
+| `fi_FI.henkilotunnus-invalid.breaks` | invalid | `a henkilötunnus ends in the check character of i…` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
+| `fi_FI.henkilotunnus-invalid.id` | invalid | `250887-9922` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
 | `fi_FI.henkilotunnus-issued` | valid | `160432-581J` | DVV's issued individual numbers 002 to 899 |
 | `fi_FI.henkilotunnus-issued.birth` | valid | `031250` | DVV's issued individual numbers 002 to 899 |
 | `fi_FI.henkilotunnus.birth` | valid | `031250` | DVV's unissued individual numbers 900 to 999 |
@@ -958,7 +961,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fr_FR</code>, 131 paths</summary>
+<summary><code>fr_FR</code>, 137 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -969,6 +972,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.address.region` | real | `Nouvelle-Aquitaine` | INSEE's populations file and the Base Adresse Nationale |
 | `fr_FR.address.street` | real | `Boulevard du Marechal Foch` | the Base Adresse Nationale |
 | `fr_FR.address.street-number` | invented | `7 bis` | invented house numbers |
+| `fr_FR.birth-country` | real | `108` | INSEE's Code officiel géographique of countries and territories |
+| `fr_FR.birth-country.code` | real | `108` | INSEE's Code officiel géographique of countries and territories |
+| `fr_FR.birth-country.name` | real | `Lituanie` | INSEE's Code officiel géographique of countries and territories |
 | `fr_FR.color` | real, valid | `Orange` | hand-written colour names, or a random hex code in two draws of three |
 | `fr_FR.company` | invented | `Easy World SAS` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.company-coined` | invented | `Visual` | words from INSEE's Sirene company names |
@@ -991,10 +997,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.company.snc` | invented | `Groupe Groupe SNC` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.company.snc.name` | invented | `Kurz` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.date` | invented | `05/11/1971` | hand-written |
-| `fr_FR.department` | real | `04` | INSEE's department codes in a NIR |
-| `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR |
-| `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR |
-| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR |
+| `fr_FR.department` | real | `04` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR, and 99 for a birth abroad |
 | `fr_FR.email` | invented | `zenpanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.domain` | invented | `demo.example.net` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.local` | invented | `chatcool14` | the locale's names and hand-written words, at example domains |
@@ -1011,7 +1017,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.month` | real | `janvier` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.code` | real | `1` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.name` | real | `janvier` | Unicode CLDR's stand-alone month names |
-| `fr_FR.nir` | valid | `149125502665757` | INSEE's key check; no test series is published |
+| `fr_FR.nir` | valid | `149125602665730` | INSEE's key check; no test series is published |
+| `fr_FR.nir-invalid` | invalid | `121127713123251` | INSEE's example NIR, with a wrong key or one character short |
+| `fr_FR.nir-invalid.breaks` | invalid | `a NIR ends in its key, 97 less its first 13 digi…` | INSEE's example NIR, with a wrong key or one character short |
+| `fr_FR.nir-invalid.id` | invalid | `121127713123251` | INSEE's example NIR, with a wrong key or one character short |
 | `fr_FR.nir.body` | valid | `320465555780` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.birth` | valid | `5012` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.place` | valid | `69266` | INSEE's key check; no test series is published |
@@ -2435,7 +2444,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>misc</code>, 100 paths</summary>
+<summary><code>misc</code>, 108 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2447,6 +2456,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.coordinate.lat` | valid | `84.986513` | hand-written |
 | `misc.coordinate.lon` | valid | `169.973026` | hand-written |
 | `misc.creditcard` | valid | `341669555616804` | hand-written, with a Luhn check |
+| `misc.creditcard-invalid` | invalid | `378282246310006` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.creditcard-invalid.brand` | invalid | `amex` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.creditcard-invalid.breaks` | invalid | `a card number passes the Luhn check` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.creditcard-invalid.number` | invalid | `378282246310006` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
 | `misc.creditcard-test` | valid | `378282246310005` | Stripe's published test cards |
 | `misc.creditcard-test.brand` | valid | `amex` | Stripe's published test cards |
 | `misc.creditcard-test.number` | valid | `378282246310005` | Stripe's published test cards |
@@ -2473,6 +2486,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.httpstatus` | real | `101 Switching Protocols` | IANA's HTTP Status Code Registry |
 | `misc.httpstatus.code` | real | `101` | IANA's HTTP Status Code Registry |
 | `misc.httpstatus.reason` | real | `Switching Protocols` | IANA's HTTP Status Code Registry |
+| `misc.iban-invalid` | invalid | `BE63510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.iban-invalid.breaks` | invalid | `an IBAN passes the mod-97 check` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.iban-invalid.country` | invalid | `BE` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.iban-invalid.iban` | invalid | `BE63510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
 | `misc.iban-test` | valid | `BE62510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
 | `misc.iban-test.country` | valid | `BE` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
 | `misc.iban-test.iban` | valid | `BE62510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
@@ -2574,7 +2591,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nb_NO</code>, 133 paths</summary>
+<summary><code>nb_NO</code>, 136 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2622,6 +2639,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.first-name.name` | real | `Vilde` | Statistics Norway's StatBank table 10501 |
 | `nb_NO.first-name.sex` | real | `f` | Statistics Norway's StatBank table 10501 |
 | `nb_NO.fodselsnummer` | valid | `30910685526` | Skatteetaten's synthetic series |
+| `nb_NO.fodselsnummer-invalid` | invalid | `15915925738` | an id of Skatteetaten's synthetic series, with wrong check digits or one character short |
+| `nb_NO.fodselsnummer-invalid.breaks` | invalid | `a fødselsnummer ends in its two modulus 11 check…` | an id of Skatteetaten's synthetic series, with wrong check digits or one character short |
+| `nb_NO.fodselsnummer-invalid.id` | invalid | `15915925738` | an id of Skatteetaten's synthetic series, with wrong check digits or one character short |
 | `nb_NO.fodselsnummer.birth` | valid | `2582255` | Skatteetaten's synthetic series |
 | `nb_NO.individ` | valid | `0` | Skatteetaten's synthetic series |
 | `nb_NO.individ.digit` | valid | `0` | Skatteetaten's synthetic series |
@@ -2842,7 +2862,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>sv_SE</code>, 205 paths</summary>
+<summary><code>sv_SE</code>, 208 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2937,6 +2957,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sv_SE.personnummer` | valid | `691109-2382` | Skatteverket's test series |
 | `sv_SE.personnummer-12` | valid | `195012032388` | Skatteverket's test series |
 | `sv_SE.personnummer-date` | valid | `501203-` | Skatteverket's test series |
+| `sv_SE.personnummer-invalid` | invalid | `120419-2396` | an id of Skatteverket's test series, with a wrong check digit or one character short |
+| `sv_SE.personnummer-invalid.breaks` | invalid | `a personnummer ends in its Luhn check digit` | an id of Skatteverket's test series, with a wrong check digit or one character short |
+| `sv_SE.personnummer-invalid.id` | invalid | `120419-2396` | an id of Skatteverket's test series, with a wrong check digit or one character short |
 | `sv_SE.personnummer.adult` | valid | `940215-2384` | Skatteverket's test series |
 | `sv_SE.personnummer.centenarian` | valid | `220727+2382` | Skatteverket's test series |
 | `sv_SE.personnummer.child` | valid | `200825-2385` | Skatteverket's test series |

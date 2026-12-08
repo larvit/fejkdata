@@ -389,7 +389,6 @@
 
 ## Details
 
-
 ### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
 
 Today `{/run.conv as c}{adddays(c.created,3)}` fails to load: `c.created is not proven a date: it renders a table cell or a null`. A child reads its parent's columns as text from a TSV, so the load can't prove the layout the parent's template wrote. The parent's template is in the same run, though, and its column's format proves the layout or the number. Carry that proof to the `/run` table's column, so `adddays` and `calc` read it as they read a field of their own template. A null in the parent column still fails the proof, as the decision on linked templates says.
