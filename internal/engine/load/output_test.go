@@ -70,10 +70,11 @@ func TestSplitRunNamesALoneReference(t *testing.T) {
 func TestOutputErrorsNameTheFix(t *testing.T) {
 	for template, want := range map[string]string{
 		`{"format":"a","output":7}`:                                 `output is an option and takes a formatter's name, such as "csv", or an object holding one with its settings, such as {"sql":{"table":"app.users"}}, not a number; a field cannot be named "output"`,
-		`{"format":"a","output":"xml"}`:                             `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
-		`{"format":"a","output":{"xml":{}}}`:                        `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
-		`{"format":"a","output":{}}`:                                `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 0`,
-		`{"format":"a","output":{"csv":{},"sql":{}}}`:               `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 2`,
+		`{"format":"a","output":"xml"}`:                             `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"; output is an option, so a field cannot be named "output"`,
+		`{"format":"a","output":{"xml":{}}}`:                        `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"; output is an option, so a field cannot be named "output"`,
+		`{"format":"a","output":{"format":"{b}"}}`:                  `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "format"; output is an option, so a field cannot be named "output"`,
+		`{"format":"a","output":{}}`:                                `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 0; output is an option, so a field cannot be named "output"`,
+		`{"format":"a","output":{"csv":{},"sql":{}}}`:               `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 2; output is an option, so a field cannot be named "output"`,
 		`{"format":"a","output":{"sql":"app.users"}}`:               `output's "sql" takes an object of its settings, as in {"sql":{"table":"app.users"}}, not a string`,
 		`{"format":"a","output":{"csv":{"table":"t"}}}`:             `output's "csv" takes the setting "null-text", not "table"`,
 		`{"format":"a","output":{"json":{"table":"t"}}}`:            `output's "json" takes no settings, so not "table"`,
@@ -98,14 +99,10 @@ func TestOutputErrorsNameTheFix(t *testing.T) {
 	}
 }
 
-func TestSplitRunRefusesASeparatorUnderARecordOutput(t *testing.T) {
-	want := `separator joins text renders, and output "csv" writes its own between records; remove one`
-	if _, err := splitRun(t, `{"columns":{"id":"1"},"separator":",","output":"csv"}`); err == nil || err.Error() != want {
-		t.Errorf("got %v\nwant %s", err, want)
-	}
-	run, err := splitRun(t, `{"format":"a","separator":",","output":"text"}`)
-	if err != nil || run.Separator != "," {
-		t.Errorf("a separator under text = %q, %v; want it kept", run.Separator, err)
+func TestSplitRunKeepsASeparatorBesideARecordOutput(t *testing.T) {
+	run, err := splitRun(t, `{"columns":{"id":"1"},"separator":",","output":"csv"}`)
+	if err != nil || run.Separator != "," || run.Output.Formatter != "csv" {
+		t.Errorf("run = %+v, %v; want the separator loaded beside csv, which a record format ignores", run, err)
 	}
 }
 

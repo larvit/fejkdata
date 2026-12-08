@@ -4,6 +4,8 @@ import (
 	"errors"
 	"strings"
 	"testing"
+
+	"github.com/larvit/fejkdata/internal/engine"
 )
 
 func written(t *testing.T, f *Generator, template string) string {
@@ -119,10 +121,11 @@ func TestWriteIgnoresTheOutputOfACategoryReadByReference(t *testing.T) {
 func TestWriteRefusesWhatItCannotWriteBeforeWritingAnything(t *testing.T) {
 	f := writeGenerator(t)
 	for template, want := range map[string]string{
-		`{"format":"a","output":"csv"}`:              "no columns",
-		`{"format":"a","output":"xml"}`:              `"xml"`,
-		`{"format":"{/nothing}"}`:                    "nothing",
-		`{"format":"{output}","output":"some text"}`: `"some text"`,
+		`{"format":"a","output":"csv"}`:                                "no columns",
+		`{"format":"a","output":"xml"}`:                                `"xml"`,
+		`{"format":"{/nothing}"}`:                                      "nothing",
+		`{"format":"{output}","output":"some text"}`:                   `"some text"`,
+		`{"columns":{"id":null},"output":{"csv":{"null-text":"a,b"}}}`: `output's "null-text" is "a,b", which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space`,
 	} {
 		var out strings.Builder
 		err := f.Write(&out, template)
@@ -168,7 +171,27 @@ func TestOutputIsAReservedFieldNameInEveryTemplate(t *testing.T) {
 
 func TestARecordsRepeatIsRefusedWhereNoRunWritesIt(t *testing.T) {
 	_, err := writeGenerator(t).NewRecordTemplate(`{"columns":{"id":"1"},"repeat":3}`)
-	if err == nil || !strings.Contains(err.Error(), "repeat 3") || !strings.Contains(err.Error(), "Write") {
-		t.Errorf("NewRecordTemplate = %v, want the repeat refused, naming Write", err)
+	if err == nil || !strings.Contains(err.Error(), "repeat 3") || !strings.HasSuffix(err.Error(), "a repeat counts rows only at the top of the template being run") {
+		t.Errorf("NewRecordTemplate = %v, want the repeat refused, saying where a repeat counts rows", err)
+	}
+}
+
+func TestWriteIgnoresASeparatorUnderARecordOutput(t *testing.T) {
+	var out strings.Builder
+	err := writeGenerator(t).Write(&out, `{"columns":{"id":"{seq()}"},"repeat":2,"separator":"|","output":"csv"}`)
+	if want := "id\n1\n2\n"; err != nil || out.String() != want {
+		t.Errorf("Write = %q, %v; want %q", out.String(), err, want)
+	}
+}
+
+func TestRecordFormatOfRefusesANameThatWritesNoRecord(t *testing.T) {
+	for _, name := range []string{"xml", "text", ""} {
+		if format, err := recordFormatOf(engine.Output{Formatter: name}, ""); err == nil {
+			t.Errorf("recordFormatOf(%q) = %#v, want an error", name, format)
+		}
+	}
+	format, err := recordFormatOf(engine.Output{Formatter: "pgcopy"}, "")
+	if want := (PGCopy{Table: "records"}); err != nil || format != want {
+		t.Errorf("recordFormatOf(pgcopy) = %#v, %v; want %#v", format, err, want)
 	}
 }
