@@ -134,7 +134,7 @@ func TestKeepsTheColumnsATemplateOfTheRunReadsThroughAPathOrAName(t *testing.T) 
 		{Path: "posts"},
 		{Path: "shop.users"},
 		{Path: "comments", Reads: [][]string{{"run", "posts"}, {"run", "posts", "[3]", "path"}}, Named: [][]string{{"run", "posts", "community_id"}, {"run", "posts", "[1]", "published_at"}}},
-		{Path: "votes", Reads: [][]string{{"run", "shop", "users", "name"}, {"run", "posts", "id"}}},
+		{Path: "votes", Reads: [][]string{{"run", "shop", "users", "name"}, {"run", "posts", "id"}, {}}},
 	}
 	p, err := New([]Emit{{"posts", 2}, {"shop.users", 2}, {"comments", 2}, {"votes", 2}}, data, nil)
 	if err != nil {
