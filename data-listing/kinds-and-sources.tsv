@@ -283,7 +283,7 @@ fi_FI.date	invented	hand-written
 fi_FI.email	invented	the locale's names and hand-written words, at example domains
 fi_FI.first-name	real	DVV's name statistics
 fi_FI.henkilotunnus	valid	DVV's unissued individual numbers 900 to 999
-fi_FI.henkilotunnus-invalid	invalid	an id of DVV's unissued individual numbers, with a wrong check character or one character short
+fi_FI.henkilotunnus-invalid	invalid	an id with one of DVV's unissued individual numbers, with a wrong check character or one character short
 fi_FI.henkilotunnus-issued	valid	DVV's issued individual numbers 002 to 899
 fi_FI.individ	valid	DVV's individual numbers
 fi_FI.last-name	real	DVV's name statistics

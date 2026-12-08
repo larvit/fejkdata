@@ -29,9 +29,7 @@
 // invalid kind, and each row's breaks column states the one rule it breaks. A bad check keeps the
 // length right. A wrong length keeps the check right: an IBAN one character short gets fresh check
 // digits, and a card number 20 digits long a fresh Luhn digit, since ISO/IEC 7812-1 allows at most
-// 19 digits for every brand. Both start from the -test numbers above. A panel of readers picked
-// the spelling: an invalid path beside its valid one. A national id's invalid path sits beside
-// the id in its locale.
+// 19 digits for every brand. Both start from the -test numbers above.
 package misc
 
 import (

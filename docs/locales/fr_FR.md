@@ -36,14 +36,13 @@ divided by 97, with Corsica's `2A` and `2B` counted as 19 and 18.
 
 fejkdata draws the year of birth by INSEE's counts of people under 18, 18 to 64 and 65 to 99 on 1 January 2026
 ("Population au 1er janvier par sexe et âge détaillé", Bilan démographique 2025). The department is drawn evenly from
-102 codes: INSEE's 101, which are 01 to 19, 2A, 2B, 21 to 95, and the overseas 971 to 974 and 976, and `99` for a person
-born abroad. After `99` comes the country of birth instead of a commune: the last three digits of INSEE's
+102 codes. 101 are INSEE's departments: 01 to 19, 2A, 2B, 21 to 95, and the overseas 971 to 974 and 976. The 102nd is
+`99`, for a person born abroad. After `99` comes the country of birth instead of a commune: the last three digits of INSEE's
 code for it, drawn evenly from the 228 countries and territories abroad in `fr_FR.birth-country`, such as `104` for
 Sweden. Such a NIR is valid: INSEE writes `99` and the country of birth in the NIR of a person born abroad. The
 commune and the order number are drawn evenly, from 001 to 999 (01 to 99 for an overseas commune). The
 commune is a code in its department's range, not one that exists. Corsica is always `2A` or `2B`, though a birth there
-before 1976 is under `20`. The first
-digits 3, 4, 7 and 8 are not drawn. A fixture of a few hundred thousand rows starts
+before 1976 is under `20`. No drawn NIR starts with 3, 4, 7 or 8. A fixture of a few hundred thousand rows starts
 to repeat a number, so a `UNIQUE` column needs a category of your own.
 
 `{nir()}` completes a NIR: it reads the last 13 letters and digits emitted and prints the key. A template loads only
@@ -62,7 +61,7 @@ Renders e.g. `Cassie Duflot, 253059724702338`.
 
 `fr_FR.nir-invalid` draws a NIR a validator should refuse: `121127713123251`, whose key is wrong, or
 `12112771312325`, a character short. Its `breaks` column names the rule the number breaks. Both start
-from INSEE's worked example of a NIR.
+from the example NIR in INSEE's Courrier des statistiques, `121127713123250`.
 
 ## French companies
 

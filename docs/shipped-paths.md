@@ -824,9 +824,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.first-name.name` | real | `Vesa` | DVV's name statistics |
 | `fi_FI.first-name.sex` | real | `m` | DVV's name statistics |
 | `fi_FI.henkilotunnus` | valid | `160432-965X` | DVV's unissued individual numbers 900 to 999 |
-| `fi_FI.henkilotunnus-invalid` | invalid | `250887-9922` | an id of DVV's unissued individual numbers, with a wrong check character or one character short |
-| `fi_FI.henkilotunnus-invalid.breaks` | invalid | `a henkilötunnus ends in the check character of i…` | an id of DVV's unissued individual numbers, with a wrong check character or one character short |
-| `fi_FI.henkilotunnus-invalid.id` | invalid | `250887-9922` | an id of DVV's unissued individual numbers, with a wrong check character or one character short |
+| `fi_FI.henkilotunnus-invalid` | invalid | `250887-9922` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
+| `fi_FI.henkilotunnus-invalid.breaks` | invalid | `a henkilötunnus ends in the check character of i…` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
+| `fi_FI.henkilotunnus-invalid.id` | invalid | `250887-9922` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
 | `fi_FI.henkilotunnus-issued` | valid | `160432-581J` | DVV's issued individual numbers 002 to 899 |
 | `fi_FI.henkilotunnus-issued.birth` | valid | `031250` | DVV's issued individual numbers 002 to 899 |
 | `fi_FI.henkilotunnus.birth` | valid | `031250` | DVV's unissued individual numbers 900 to 999 |

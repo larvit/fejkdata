@@ -24,8 +24,7 @@
 //
 // henkilotunnus-invalid holds two codes broken by hand, each with a breaks column naming the
 // fault: one with a wrong check character, one a character short. Each keeps the unissued
-// individual number 992, so neither is a person's. A panel of readers picked the spelling: an
-// invalid path beside its valid one.
+// individual number 992, so neither is a person's.
 package fifi
 
 import (
