@@ -39,6 +39,19 @@ class Rows(unittest.TestCase):
 		for row in phone_lt.rows():
 			self.assertEqual(digits_of(row["ndc"] + row["subscriber"]), 8, row["area"])
 
+	def test_a_row_links_to_the_length_of_its_subscriber_numbers(self) -> None:
+		for row in phone_lt.rows():
+			self.assertEqual(int(row["phone-subscriber-length"]), digits_of(row["subscriber"]), row["area"])
+
+	def test_a_row_starts_its_subscriber_numbers_with_the_digits_the_plan_fixes_or_any_digit(self) -> None:
+		starts = {row["area"]: row["subscriber-start"] for row in phone_lt.rows()}
+		self.assertEqual(starts["05"], "2{int(0,7)}")
+		self.assertEqual(starts["045"], "{int(4,5)}")
+		self.assertEqual(starts["037"], "{digits(1)}")
+		self.assertEqual(starts["0310"], "{digits(1)}")
+		for row in phone_lt.rows():
+			self.assertTrue(row["subscriber"].startswith(row["subscriber-start"].replace("{digits(1)}", "{digits(")), row["area"])
+
 
 if __name__ == "__main__":
 	unittest.main()
