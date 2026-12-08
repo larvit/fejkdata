@@ -818,6 +818,9 @@ fr_FR.address.postal-code	string
 fr_FR.address.region	string
 fr_FR.address.street	string
 fr_FR.address.street-number	string
+fr_FR.birth-country	format "{code}"	key code	columns code name
+fr_FR.birth-country.code	string
+fr_FR.birth-country.name	string
 fr_FR.color
 fr_FR.company	format "{registered as r}{r}"	reads fr_FR.company fr_FR.company-coined fr_FR.company-word fr_FR.first-name fr_FR.last-name	columns legal registered ei sarl sas snc sa
 fr_FR.company-coined	format "{word}"	weight count	columns word count
@@ -840,7 +843,7 @@ fr_FR.company.sas.name
 fr_FR.company.snc	string
 fr_FR.company.snc.name
 fr_FR.date	format "{date(1970-01-01,2029-12-31,'02/01/2006')}"
-fr_FR.department	format "{code}"	key code	reads fr_FR.nonzero-number	columns code commune commune-code
+fr_FR.department	format "{code}"	key code	reads fr_FR.birth-country fr_FR.nonzero-number	columns code commune commune-code
 fr_FR.department.code	string
 fr_FR.department.commune	string
 fr_FR.department.commune-code	string
@@ -2148,6 +2151,18 @@ misc.httpstatus.reason	string
 misc.iban-test	format "{iban}"	key country	columns country iban
 misc.iban-test.country	string
 misc.iban-test.iban	string
+misc.invalid-creditcard	format "{number}"	columns brand number breaks
+misc.invalid-creditcard.brand	string
+misc.invalid-creditcard.breaks	string
+misc.invalid-creditcard.number	string
+misc.invalid-iban	format "{iban}"	columns country iban breaks
+misc.invalid-iban.breaks	string
+misc.invalid-iban.country	string
+misc.invalid-iban.iban	string
+misc.invalid-id	format "{id}"	columns path id breaks
+misc.invalid-id.breaks	string
+misc.invalid-id.id	string
+misc.invalid-id.path	string
 misc.ip	format "{wide4|wide4|wide4|wide4|wide4|wide4|wide4|wide4|wide6}"	columns wide4 wide6 documentation private cidr
 misc.ip.cidr	string
 misc.ip.documentation	string
