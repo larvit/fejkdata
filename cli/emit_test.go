@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/larvit/fejkdata"
 )
 
 const (
@@ -273,7 +275,7 @@ func TestRunEmitUnrelatedTemplatesComeInFlagOrder(t *testing.T) {
 
 func TestHelpDescribesEmit(t *testing.T) {
 	_, out, _ := runTerminal("--help")
-	for _, want := range []string{"--emit T=N", "--out-dir D", "{/run."} {
+	for _, want := range []string{"--emit T=N", "--emit T=N/P", "--out-dir D", "{/run."} {
 		if !strings.Contains(out, want) {
 			t.Errorf("--help should mention %s", want)
 		}
@@ -320,5 +322,37 @@ func TestRunEmitChildReadsAHiddenFieldItsParentWritesNoColumnFor(t *testing.T) {
 		if tag, exists := tagOf[row[0]]; !exists || row[1] != tag {
 			t.Fatalf("link %v, want the inbox its contact drew, of %v", row, tagOf)
 		}
+	}
+}
+
+func TestRunEmitGivesEachParentRowTheCountBeforeItsSlash(t *testing.T) {
+	out := t.TempDir()
+	if code, _, errb := runEmit(emitDir(t), "--seed", "1", "--format", "csv", "--out-dir", out, "--emit", "customers=3", "--emit", "orders=2/customers"); code != 0 {
+		t.Fatalf("run = %d, %q", code, errb)
+	}
+	var got []string
+	for _, row := range csvFile(t, filepath.Join(out, "orders.csv"))[1:] {
+		got = append(got, row[1])
+	}
+	if want := "1 1 2 2 3 3"; strings.Join(got, " ") != want {
+		t.Errorf("customer_id of each order = %v, want %s", got, want)
+	}
+}
+
+func TestParseEmitReadsATemplateAfterASlashAsTheParentItsCountIsPer(t *testing.T) {
+	e, err := parseEmit("inboxes=5/shop.accounts")
+	if want := (fejkdata.Emit{Template: "inboxes", Count: 5, Per: "shop.accounts"}); err != nil || e != want {
+		t.Errorf("parseEmit = %v, %v, want %v", e, err, want)
+	}
+	_, err = parseEmit("inboxes=5/")
+	if want := "--emit inboxes=5/ names no template after the slash; write --emit inboxes=5/<template> for 5 records per row of that template, or --emit inboxes=5"; err == nil || err.Error() != want {
+		t.Errorf("parseEmit(inboxes=5/) = %v, want %q", err, want)
+	}
+}
+
+func TestRunEmitRefusesAPerOfATemplateTheRunDoesNotName(t *testing.T) {
+	code, out, errb := runEmit(emitDir(t), "--format", "sql", "--emit", "orders=2/customers")
+	if code != 2 || out != "" || !strings.Contains(errb, "orders is given 2 records per row of customers, and the run doesn't name customers") {
+		t.Fatalf("run = %d, stdout %q, stderr %q, want 2 and the template that is missing", code, out, errb)
 	}
 }
