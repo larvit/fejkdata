@@ -1024,8 +1024,8 @@ after the file, each subdirectory a dot-path segment, so `mydata/sv_SE/person.js
 Sources merge in order; matching folders combine, any other clash is won by the
 last loaded. Names may not use `.`, `|`, `(`, `{`, `}`, `[`, `]`, `"` or `/`, nor be `-`, which a
 struct tag reserves. Nor may a name contain ` as `, which binds a [name](#names), ` where `, which
-opens a [filter](#filters), or ` distinct `, which opens a [distinct draw](#distinct-draws), or end in
-` where` or ` distinct`. A dot-prefixed
+opens a [filter](#filters), or ` unique `, which opens a [unique draw](#unique-draws), or end in
+` where` or ` unique`. A dot-prefixed
 entry is never a category or a folder, so a data directory can also be a checkout, though
 a category may name a hidden rows file beside it.
 
@@ -1905,7 +1905,7 @@ render:
 ```
 
 Renders e.g. `7958 → 3fa0`: the hex never holds the code printed before it. To leave out each
-member of a name bound by `distinct`, list the members: `not containing m[1], m[2]`. `not
+member of a name bound by `unique`, list the members: `not containing m[1], m[2]`. `not
 containing` skips an empty string, which every value holds.
 
 Quoted strings are known at load, so only a string read from a name can leave no value to draw.
@@ -1923,7 +1923,7 @@ its default, a value of its own shape:
 | `{uuid()}` | the Nil UUID, `00000000-0000-0000-0000-000000000000` |
 
 The fallback and the default print unchecked, so a render never fails: the Nil UUID holds `0000`.
-In a distinct draw, the fallback prints in place of each member left without a value. A fallback,
+In a unique draw, the fallback prints in place of each member left without a value. A fallback,
 or a path's empty string, is text, even where `else` names a number. So a [typed](#datatype)
 column refuses a clause that may print one, whether the column reads the clause directly or
 through `calc`, and so does a `length` reading a name that binds the clause, or a field holding it.
@@ -1936,35 +1936,35 @@ Refused at `New`:
   columns, as `misc.car`'s does;
 - a path through a selector, a linked table or `..`;
 - a clause on any other call, on `{a|b}`, or in a table's format or cell;
-- `distinct` on a call;
+- `unique` on a call;
 - `as` after a call's clause: put the call and its clause in a field, and bind the field;
 - a clause on a name, which is drawn already: write it on the draw the name binds;
 - a path after the name a clause binds, such as `{w.x}`: read `{w}` whole;
-- a name bound by `distinct`, read whole in `not` or `not containing`: list its members, as
+- a name bound by `unique`, read whole in `not` or `not containing`: list its members, as
   `not containing m[1], m[2]`;
 - a field read unquoted in a clause: for one of its values, bind it first, as `{t as n}`, and
   read `n`; for every value, quote each, as `not containing '7958', 'beef'`;
 - a clause reading the name its own token binds, directly or through the clauses of the names it
   reads, as `{w where not u as u}`: drawing the name would read itself.
 
-### Distinct draws
+### Unique draws
 
-`distinct N` after a path draws N different values in one pick. `joined ','` prints them as one
+`unique N` after a path draws N different values in one pick. `joined ','` prints them as one
 value, with `,` between each two:
 
 ```json
-{ "format": "BYDAY={day distinct 2 joined ','}", "day": ["MO", "TU", "WE", "TH", "FR"] }
+{ "format": "BYDAY={day unique 2 joined ','}", "day": ["MO", "TU", "WE", "TH", "FR"] }
 ```
 
 Renders e.g. `BYDAY=TU,MO`, never `MO,MO`. `as` binds the pick to a name, and `{n[1]}` to `{n[N]}`
 read its members, each as often as you like:
 
 ```json
-"{/en_US.word where length 5 distinct 3 as w}{w[1]}, {w[2]} and {w[3]}"
+"{/en_US.word where length 5 unique 3 as w}{w[1]}, {w[2]} and {w[3]}"
 ```
 
 Renders e.g. `crane, shore and plume`. With `joined` before `as`, `{n}` reads the members joined.
-`distinct` comes after a [`where`](#filters) clause and before `as`, and draws among the values that
+`unique` comes after a [`where`](#filters) clause and before `as`, and draws among the values that
 pass it.
 
 Different means different values, whatever they print: two rows that both print `cat` may both be
@@ -1980,10 +1980,10 @@ Refused at `New`:
 
 - more members than the path renders values of weight above `0`, or than pass its `where` clause,
   even at one length a name it reads may print;
-- `distinct N` with neither `joined` nor `as`;
+- `unique N` with neither `joined` nor `as`;
 - `{n}` on a name bound without `joined`, a member outside `[1]` to `[N]`, and a path after the
   name, such as `{n[1].x}`;
-- `distinct` on a name, which is drawn already: write it on the draw the name binds;
+- `unique` on a name, which is drawn already: write it on the draw the name binds;
 - everything a [filter](#filters) refuses.
 
 ### Correlated fields
@@ -2060,9 +2060,11 @@ proportion to the output.
 Semver tags, `v0.1.0` first, on `main` save a patch CI cuts for an update to Go, a module
 or GoReleaser, which sits on a branch cut from the release before it; one version covers
 the shipped data, the library, the CLI, the Python package and the npm package.
-[`CHANGELOG.md`](CHANGELOG.md) names what each release changed. A consumer's data, code and scripts keep working across a minor or a
-patch. A minor only adds, and a major is the only release that changes what exists. Two
-exceptions: any release, a patch too, may change what a seed draws; and before 1.0.0 a
+[`CHANGELOG.md`](CHANGELOG.md) names what each release changed. A consumer's data, code and scripts keep working across a
+patch, and from 1.0.0 across a minor too: a minor then only adds, and a major is the only
+release that changes what exists. Before 1.0.0 a minor may also make a change the table below
+calls major, as semver allows for `0.y.z`, and its changelog section lists each one under
+Breaking. Two exceptions: any release, a patch too, may change what a seed draws; and before 1.0.0 a
 patch built with a new Go minor may drop a system the binaries, packages and image run on,
 such as an older macOS, and its changelog section names each one under Breaking. Where you
 compare seeded output, install one exact version
@@ -2089,8 +2091,7 @@ that adds or removes no value and changes no path, format or spelling.
 An error's wording may improve in a minor; the path, rejected spelling and replacement
 it names may not.
 
-Before `v1.0.0` a minor is the breaking unit: `0.(x+1).0` may carry a major's
-changes, each named in the changelog, and a `0.x.y` patch may not. `v1.0.0` is
+`v1.0.0` is
 cut once the shipped data is in its record shape and one full minor has shipped
 with no breaking change. From `v2` the module path carries `/vN`, so fences ship
 batched into as few majors as possible.
@@ -2325,7 +2326,7 @@ internal/engine/load/ compiling JSON into nodes, its formats into ops, binding n
 internal/engine/render/ drawing a compiled tree: choices, format strings, expansions, paths and table steps, named picks and the frames they render in, where and reword draws, and a record's columns
 internal/engine/tree/ the node types of the template tree, what a load found for them, and the methods every other package reads or sets a node through
 internal/fejktest/ what the root's tests and data/'s tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables
-internal/grammar/ how the template language is written: format tokens, where and distinct clauses, paths and selectors, reference sigils, identifiers, calc syntax, and whether a string is a template or a path
+internal/grammar/ how the template language is written: format tokens, where and unique clauses, paths and selectors, reference sigils, identifiers, calc syntax, and whether a string is a template or a path
 internal/invariant/ the one phrase every package panics with when an invariant breaks
 internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one input a template compiles from, and the kind an error names it by
 internal/proven/ what a proof knows of a value, and the bounds a calc takes from its operands
