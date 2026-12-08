@@ -8,17 +8,17 @@ import (
 	"github.com/larvit/fejkdata/internal/jsonvalue"
 )
 
-// besideOptions is o as the compile reads every template: a "format" with its fields beside the
+// besideOptions is o in the one shape the compile reads: a "format" with its fields beside the
 // options. A record declares its fields in "columns" and no format, so it gets the empty format
 // and its columns as those fields, in the order written. The form a record had before "columns",
-// an empty format with fields beside it, fails with the template rewritten.
+// an empty format with fields beside it, fails with the record rewritten.
 func besideOptions(o jsonvalue.Object) (jsonvalue.Object, error) {
 	columns, isRecord := o.Fields["columns"]
 	if !isRecord {
 		return o, refuseEmptyFormatWithFields(o)
 	}
 	if _, both := o.Fields["format"]; both {
-		return o, errors.New(`holds "format" and "columns"; text takes "format" and a record takes "columns", so drop one`)
+		return o, errors.New(`a template holds "format" or "columns", not both: text takes "format" and a record takes "columns", so drop one, or rename the field where "columns" is a field, since "columns" is an option`)
 	}
 	held, isObject := columns.(jsonvalue.Object)
 	if !isObject {

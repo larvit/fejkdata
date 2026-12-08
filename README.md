@@ -582,9 +582,9 @@ empty writes a blank line, which a table refuses, so give such a record a second
 
 A record that is only columns declares them under `columns` and takes no `format`: `Fake`
 renders it as nothing. A template takes `format` or `columns`, never both, and beside `columns`
-it holds only options, so a field that writes no column goes under [`hidden`](#hidden). Through
-0.9.0 such a record was an empty `format` with its fields beside it. That now fails to load, and
-the error prints the record rewritten with `columns`.
+it holds only options, so a field that writes no column goes under [`hidden`](#hidden). An
+empty `format` with fields beside it fails to load, and the error prints the record rewritten
+with `columns`.
 
 A record is one render, so its columns read one pick of each [name](#names) its category
 binds: `"code": "{/currency as c}{c.code}"` beside `"symbol": "{c.symbol}"` is one
@@ -1239,7 +1239,7 @@ Every value is a **node**, nestable without limit:
 | string | `"Malmö"` | its text, with any `{…}` tokens expanded |
 | choice | `["a", "b", …]` | one item, picked at random |
 | template | `{"format": "…", …}` | its format, with `{name}` tokens rendering the named fields |
-| record | `{"columns": {…}, …}` | nothing as text; each column as a [record](#records)'s |
+| record | `{"columns": {…}, …}` | nothing as text, and its columns as a [record](#records) |
 | table | `{"format": "…", "rows": "x.tsv", …}` | its format over one row of the TSV beside it ([Table](#table)) |
 | number | `5`, `1.50` | its text as written |
 | boolean | `true` | its text as written |
@@ -1325,8 +1325,8 @@ writes `42` rather than `"42"` and `sql` a bare literal; a column without one, o
   "total": { "format": "{calc(net * qty, 2)}", "net": ["19.99", "5.00"], "qty": ["3", "7"], "datatype": "number" } } }
 ```
 
-Writes e.g. `{"id":1,"paid":true,"total":59.97}`. A column is a field of the top-level
-template, or an item of a choice standing in for one. A field of a template that stands as a
+Writes e.g. `{"id":1,"paid":true,"total":59.97}`. A column is a key of the top-level
+template's `columns` or a field beside its `format`, or an item of a choice standing in for one. A field of a template that stands as a
 column counts too, for a name that reads it, as below. `datatype` anywhere else does
 nothing. A typed column holds one value, alone in its format: a
 literal, one `{int()}`, `{float()}`, `{seq()}` or `{calc()}` call, or a read that lands only on such
@@ -1423,7 +1423,7 @@ run Mon,every Mon
 run Tue,every Tue
 ```
 
-A field is in `hidden` or beside it, never both, and an option name can't be a field in
+A field is in `hidden` or outside it, never both, and an option name can't be a field in
 `hidden`. In a run of [linked templates](#linked-templates), a child reads its parent's hidden
 fields too. A record holding every field in `hidden` has no column and fails with `ErrNoColumns`.
 
