@@ -214,7 +214,7 @@ func TestFakeRunFailsBeforeTheFirstRecordWhereALaterParentRowDoesNotLoadInAChild
 		"orders":    `{ "format": "", "ref": { "format": "{/run.customers.ref}", "datatype": "integer" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{"customers", 3}, Emit{"orders", 3})
-	if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "is not an integer") || len(lines) != 0 {
+	if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "orders.ref: datatype integer") || len(lines) != 0 {
 		t.Errorf("FakeRun = %v, after %v, want an ErrLoad on ref before any record", err, lines)
 	}
 }
@@ -448,6 +448,25 @@ func TestFakeRunAChildsAddDaysFailsToLoadOverAParentColumnNotProvenADate(t *test
 			lines, _, err := fakeRun(t, files, Emit{"conv", 5}, Emit{"msg", 20})
 			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "c.created is not proven a date") || len(lines) != 0 {
 				t.Errorf("FakeRun = %v, after %v, want an ErrLoad saying c.created is not proven a date, before any record", err, lines)
+			}
+		})
+	}
+}
+
+func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentColumnNotProvenANumber(t *testing.T) {
+	for name, n := range map[string]string{
+		"that may be null":                   `["{int(1,9)}", null]`,
+		"that reads a list holding one text": `"{/zip}"`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			files := map[string]string{
+				"zip":    `["11111", "22222", "33333", "44444", "55555", "abcde"]`,
+				"orders": `{ "format": "", "id": "{seq()}", "n": ` + n + ` }`,
+				"lines":  `{ "format": "", "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } }`,
+			}
+			lines, _, err := fakeRun(t, files, Emit{"orders", 1}, Emit{"lines", 3})
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), `operand "q"`) || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming the operand \"q\" before any record, though no order drew the value that is not a number", err, lines)
 			}
 		})
 	}
