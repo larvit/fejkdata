@@ -180,6 +180,8 @@ func TestParseFormatNamesUniqueForTheClauseSpelledDistinct(t *testing.T) {
 		"{day distinct 2 joined ','}":        "{day unique 2 joined ','}",
 		"{w where length 5 distinct 3 as e}": "{w where length 5 unique 3 as e}",
 		"{w distinct 2}":                     "{w unique 2}",
+		"{w distinct 0 joined ','}":          "{w unique 0 joined ','}",
+		"{w distinct 9 as e}":                "{w unique 9 as e}",
 	} {
 		t.Run(format, func(t *testing.T) {
 			if toks, err := ParseFormat(format); err == nil || !strings.Contains(err.Error(), want) {
