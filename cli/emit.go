@@ -47,9 +47,8 @@ func (in invocation) checkEmitFlags() error {
 
 // emitTargets maps each --emit template to its INSERT or COPY target: the one a --table
 // <template>=<target> names, else the last segment of the template's path, as outside --emit.
-// A bench of readers chose this over taking the whole path as the target, which would put
-// --emit sv_SE.person in a schema sv_SE. Valid while --table's default outside --emit is the
-// last segment.
+// The default isn't the whole path, which would put --emit sv_SE.person in a schema sv_SE.
+// Valid while --table's default outside --emit is the last segment.
 func (in invocation) emitTargets() (map[string]string, error) {
 	targets := map[string]string{}
 	for _, v := range in.tables {
@@ -90,7 +89,7 @@ func (in invocation) emitTable(v string) (template, target string, err error) {
 // which would write the empty identifier "".
 func emptyNameError(v, target string) error {
 	if slices.Contains(strings.Split(target, "."), "") {
-		return fmt.Errorf("--table %s leaves a name beside a dot empty; write <schema>.<table>, as in auth.users", v)
+		return fmt.Errorf("--table %s leaves a name beside a dot empty; a target needs a name on each side of a dot, as in auth.users", v)
 	}
 	return nil
 }

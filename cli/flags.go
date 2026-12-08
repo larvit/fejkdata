@@ -237,7 +237,7 @@ func (in invocation) checkRecordFlags() error {
 // under a format that writes to a table. checkEmitFlags checks a --table under --emit.
 func (in invocation) checkTable(f recordFormat) error {
 	switch {
-	case !in.tableSet || f.target == "" || len(in.emits) > 0:
+	case in.list || !in.tableSet || f.target == "" || len(in.emits) > 0:
 		return nil
 	case in.table == "":
 		return fmt.Errorf("--table names the %s target, so it cannot be empty", f.target)
