@@ -13,7 +13,8 @@ import (
 
 // Column is one rendered column of a record: its Name, its DataType and its Value, the
 // rendered text, which a serializer quotes for DataTypeString and writes bare for any other
-// datatype. A Null column has no Value.
+// datatype. A Null column has no Value. A record's Values share the memory of its row, so to
+// keep one Value without the rest, keep strings.Clone(Value).
 type Column = engine.Column
 
 // Record is one record rendered from a template: every direct field is a column. A template's
