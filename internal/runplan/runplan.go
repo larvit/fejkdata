@@ -20,11 +20,13 @@ type Emit struct {
 	Count    int
 }
 
-// Category is a category of the data, and the path from the root of each reference its templates
-// spell and of each linked table their paths step into.
+// Category is a category of the data, the path from the root of each reference its templates spell
+// and of each linked table their paths step into, and of each read through a name bound to a
+// reference.
 type Category struct {
 	Path  string
 	Reads [][]string
+	Named [][]string
 }
 
 // Plan is a run that can be written.
@@ -42,6 +44,8 @@ type Plan struct {
 	drawnFrom map[string]string
 	// spelledBy is, by path in unnamed or fresh, the first category spelling it.
 	spelledBy map[string]string
+	// columns is, by template, each column of its rows that a path under /run names.
+	columns map[string]map[string]bool
 }
 
 // New plans the run of emits over the data's categories: compiled, with what each reads, and
@@ -50,8 +54,9 @@ func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
 	if err := checkEmits(emits, compiled, unloaded); err != nil {
 		return Plan{}, err
 	}
-	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}}
+	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}, columns: map[string]map[string]bool{}}
 	p.readNeeds(emits, compiled)
+	p.readColumns(emits, compiled)
 	for _, e := range emits {
 		if err := p.refusal(e, emits); err != nil {
 			return Plan{}, err
@@ -121,10 +126,7 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 		p.unnamed[c.Path] = map[string]bool{}
 		p.fresh[c.Path] = map[string]bool{}
 	}
-	named := map[string]bool{}
-	for _, e := range emits {
-		named[e.Template] = true
-	}
+	named := templates(emits)
 	references := map[string]links{}
 	for _, c := range compiled {
 		references[c.Path] = p.referenced(c, named, isCategory)
@@ -134,6 +136,48 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 		for category, read := range references {
 			spread = p.inherit(category, read) || spread
 		}
+	}
+}
+
+func templates(emits []Emit) map[string]bool {
+	named := map[string]bool{}
+	for _, e := range emits {
+		named[e.Template] = true
+	}
+	return named
+}
+
+// readColumns fills columns from each path under /run that a category reads, itself or through a
+// name. A name reads a row's columns only where it binds a reference, so these paths name every
+// column a template reads, valid while no name bound to a field reads past it: item 821 may let
+// one do so through a choice of references.
+func (p *Plan) readColumns(emits []Emit, compiled []Category) {
+	named := templates(emits)
+	for _, c := range compiled {
+		for _, segs := range slices.Concat(c.Reads, c.Named) {
+			if len(segs) > 0 && segs[0] == "run" {
+				p.readColumn(segs[1:], named)
+			}
+		}
+	}
+}
+
+// readColumn records the column that /run.<rest> names of a template's rows: the first segment after
+// the template's path that is no selector.
+func (p *Plan) readColumn(rest []string, named map[string]bool) {
+	template := longestPath(rest, named)
+	if template == "" {
+		return
+	}
+	for _, seg := range rest[strings.Count(template, ".")+1:] {
+		if strings.HasPrefix(seg, "[") {
+			continue
+		}
+		if p.columns[template] == nil {
+			p.columns[template] = map[string]bool{}
+		}
+		p.columns[template][seg] = true
+		return
 	}
 }
 
@@ -296,6 +340,12 @@ func (p Plan) IsRead(template string) bool {
 		}
 	}
 	return false
+}
+
+// Keeps reports whether a path under /run names column of the rows template writes, so the run
+// holds that column. The run holds the rows' first column as well, as it is their table's format.
+func (p Plan) Keeps(template, column string) bool {
+	return p.columns[template][column]
 }
 
 // ReadsRows reports whether category reads a path under /run, itself or through what it reads: a

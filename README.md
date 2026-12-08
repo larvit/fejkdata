@@ -787,8 +787,9 @@ A run that can't work is refused with exit code 2 before any row is written:
 Data that fails to load stops the run with exit code 1, also before any row is written. A
 child that reads a column its parent doesn't have is one such failure.
 
-The run holds in memory every row that a child may read. A million orders over 120,000
-customers of two columns take about 50 MB.
+The run holds in memory every row that a child may read. Of each row it keeps only the first
+column and the columns a child reads. A million orders kept with two columns take about 50 MB,
+however many other columns they write.
 
 ## Library
 

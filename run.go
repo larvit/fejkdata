@@ -40,7 +40,8 @@ func (runError) Is(target error) bool { return target == ErrRun }
 //
 // FakeRun calls write once per emit, and each call of fake renders that template's next record.
 // A child reads its parent's first Count records, the ones fake returns. FakeRun renders them once
-// before the first write as well. The emits come in the order given, save that a parent moves ahead
+// before the first write as well, and holds of each only the first column and the columns a child
+// reads. The emits come in the order given, save that a parent moves ahead
 // of its first child. opts are those of [New]. A template draws from the seed and its own name, so
 // its records stay the same whatever else the run names, and a {seq()} counts within one template.
 //
@@ -63,24 +64,34 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // its parent lacks, and it is the error of [New] where opts are refused. After that, FakeRun returns
 // the first error write returns, as it is.
 func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) error, opts ...Option) error {
-	c, err := configOf(opts)
+	r, err := newRun(emits, opts...)
 	if err != nil {
 		return err
 	}
+	return r.fake(write)
+}
+
+// newRun plans the run of emits and loads its data, returning FakeRun's errors before the first
+// record.
+func newRun(emits []Emit, opts ...Option) (*runOf, error) {
+	c, err := configOf(opts)
+	if err != nil {
+		return nil, err
+	}
 	data, err := engine.Compile(c.sources)
 	if err != nil {
-		return fmt.Errorf("fejkdata: %w", err)
+		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
 	compiled, unloaded := data.References()
 	plan, err := runplan.New(planned(emits), categories(compiled), unloaded)
 	if err != nil {
-		return runError{fmt.Errorf("fejkdata: %w", err)}
+		return nil, runError{fmt.Errorf("fejkdata: %w", err)}
 	}
 	root, err := data.LoadHolding(plan.ReadsRows)
 	if err != nil {
-		return fmt.Errorf("fejkdata: %w", err)
+		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	return (&runOf{plan: plan, c: c, root: root}).fake(write)
+	return &runOf{plan: plan, c: c, root: root}, nil
 }
 
 func planned(emits []Emit) []runplan.Emit {
@@ -162,7 +173,7 @@ func (r *runOf) dryLoad() error {
 			}
 			continue
 		}
-		tsv, err := rowsOf(e, fake)
+		tsv, err := r.rowsOf(e, fake)
 		if err != nil {
 			return err
 		}
@@ -184,22 +195,55 @@ func (r *runOf) addRows(template, tsv string) error {
 }
 
 // rowsOf renders e's Count records with fake, as the TSV of the rows a child reads, under their
-// header. A table can't be empty, so at count 0 rowsOf renders one record.
-func rowsOf(e Emit, fake func() (*Record, error)) (string, error) {
+// header. It holds the first column and each one the plan keeps. A row of one empty cell is no row,
+// so where a record leaves only that, rowsOf renders the records again with every column.
+func (r *runOf) rowsOf(e Emit, fake func() (*Record, error)) (string, error) {
+	tsv, err := rowsKeeping(e, fake, func(i int, name string) bool { return i == 0 || r.plan.Keeps(e.Template, name) })
+	if errors.As(err, &emptyRowError{}) {
+		return rowsKeeping(e, r.records(e.Template, true), func(int, string) bool { return true })
+	}
+	return tsv, err
+}
+
+// emptyRowError is a record whose kept columns are one empty cell, which no child can read as a row.
+type emptyRowError struct {
+	template string
+	record   int
+}
+
+func (e emptyRowError) Error() string {
+	return fmt.Sprintf("fejkdata: %s: record %d holds one column, empty or null, which no child can read as a row; give %s a second column", e.template, e.record, e.template)
+}
+
+// rowsKeeping is rowsOf's TSV of the columns keep names by their place and name. A table can't be
+// empty, so at count 0 it renders one record.
+func rowsKeeping(e Emit, fake func() (*Record, error), keep func(i int, name string) bool) (string, error) {
 	var tsv strings.Builder
 	for i := 0; i < max(e.Count, 1); i++ {
 		record, err := fake()
 		if err != nil {
 			return "", err
 		}
+		record = keeping(record, keep)
 		if i == 0 {
 			tsv.WriteString(record.TSVHeader() + "\n")
 		}
 		line := record.TSVLine()
 		if line == "" {
-			return "", fmt.Errorf("fejkdata: %s: record %d holds one column, empty or null, which no child can read as a row; give %s a second column", e.Template, i+1, e.Template)
+			return "", emptyRowError{e.Template, i + 1}
 		}
 		tsv.WriteString(line + "\n")
 	}
 	return tsv.String(), nil
+}
+
+// keeping is record with only the columns keep names by their place and name.
+func keeping(record *Record, keep func(i int, name string) bool) *Record {
+	kept := &Record{}
+	for i, c := range record.columns {
+		if keep(i, c.Name) {
+			kept.columns = append(kept.columns, c)
+		}
+	}
+	return kept
 }
