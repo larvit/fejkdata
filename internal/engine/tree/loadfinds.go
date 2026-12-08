@@ -45,7 +45,7 @@ type BindingFinds struct {
 	// first read reaching that key. A pick keeps the draws at these keys only.
 	addressed map[PickKey]string
 	slots     *PickSlots
-	values    *ValueDraw // what a {ref where … as name} or {ref distinct N as name} draws from; nil without either clause
+	values    *ValueDraw // what a {ref where … as name} or {ref unique N as name} draws from; nil without either clause
 }
 
 func (b *BindingFinds) Addressed() map[PickKey]string { return b.addressed }
@@ -131,7 +131,7 @@ func (l *LoadFinds) EachBinding(visit func(*NameBinding, *BindingFinds)) {
 	}
 }
 
-// SetValues records what b's where or distinct clause draws from.
+// SetValues records what b's where or unique clause draws from.
 func (l *LoadFinds) SetValues(b *NameBinding, v *ValueDraw) { l.bindings[b].values = v }
 
 // Finish writes what l holds into its templates, choices and bindings. Each is written

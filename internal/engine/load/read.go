@@ -71,14 +71,14 @@ func withCall(o tree.Op, l *tree.LoadFinds) (tree.Op, error) {
 	return o.WithCall(call), nil
 }
 
-// drawOf makes o's draw from its reword call or from its where or distinct clause; a token with
+// drawOf makes o's draw from its reword call or from its where or unique clause; a token with
 // neither has none.
 func drawOf(t *tree.Template, o *tree.Op, l *tree.LoadFinds, words map[tree.WordsAt]*tree.WordList) (draw tree.TokenDraw, err error) {
 	tok := o.Token()
 	switch {
 	case tok.Kind == grammar.BuiltinCall && tok.Fn == builtinfunc.RewordName:
 		return rewordDrawOf(t, o, l, words)
-	case tok.Where == nil && tok.Distinct == nil:
+	case tok.Where == nil && tok.Unique == nil:
 		return draw, nil
 	case tok.Kind == grammar.BuiltinCall:
 		return newAlphabetDraw(o)
@@ -121,7 +121,7 @@ func compileRead(t *tree.Template, spelling string, l *tree.LoadFinds) (tree.Rea
 func compileNamedRead(t *tree.Template, r readSpelling, l *tree.LoadFinds) (tree.Read, error) {
 	b := l.Of(t).NameScope().Lookup(r.head)
 	tail, member := r.tail, 0
-	if b.Distinct() != nil {
+	if b.Unique() != nil {
 		var err error
 		if member, err = memberRead(b, r); err != nil {
 			return tree.Read{}, err
@@ -146,15 +146,15 @@ func compileNamedRead(t *tree.Template, r readSpelling, l *tree.LoadFinds) (tree
 	return tree.NewRead(r.text, r.head, tail, levels, w.steps, w.Leaves).ThroughName(b, member, slots), nil
 }
 
-// memberRead is the member of b's distinct draw that a reads, counted from 1, or 0 where a reads them
+// memberRead is the member of b's unique draw that a reads, counted from 1, or 0 where a reads them
 // joined.
 func memberRead(b *tree.NameBinding, a readSpelling) (int, error) {
-	n := b.Distinct().N
+	n := b.Unique().N
 	if len(a.tail) == 0 {
 		return 0, readsAllMembers(b)
 	}
 	if len(a.tail) > 1 || !grammar.IsSelector(a.tail[0]) {
-		return 0, fmt.Errorf("name %q holds distinct members, each read whole, as {%s[1]}", b.Name(), b.Name())
+		return 0, fmt.Errorf("name %q holds unique members, each read whole, as {%s[1]}", b.Name(), b.Name())
 	}
 	k, err := strconv.Atoi(grammar.SelectorOf(a.tail[0]))
 	if err != nil || k < 1 || k > n {
@@ -163,11 +163,11 @@ func memberRead(b *tree.NameBinding, a readSpelling) (int, error) {
 	return k, nil
 }
 
-// readsAllMembers refuses a read of all of b's distinct members unless they are joined.
+// readsAllMembers refuses a read of all of b's unique members unless they are joined.
 func readsAllMembers(b *tree.NameBinding) error {
-	if b.Distinct().Joins {
+	if b.Unique().Joins {
 		return nil
 	}
-	n := b.Distinct().N
-	return fmt.Errorf("name %q holds %d distinct members: read one, as {%s[1]}, or add joined ',' after distinct %d to read them as one", b.Name(), n, b.Name(), n)
+	n := b.Unique().N
+	return fmt.Errorf("name %q holds %d unique members: read one, as {%s[1]}, or add joined ',' after unique %d to read them as one", b.Name(), n, b.Name(), n)
 }

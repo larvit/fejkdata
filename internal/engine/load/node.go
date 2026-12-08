@@ -165,7 +165,7 @@ func compileString(s string) (*tree.Template, error) {
 	return tree.NewTemplate(tree.TemplateSyntax{Format: s, Tokens: toks, Repeat: 1, FromString: true, Unbound: unbound}), nil
 }
 
-// PrintedOp is the one op of ops that prints, past the binds a where or distinct clause compiles to,
+// PrintedOp is the one op of ops that prints, past the binds a where or unique clause compiles to,
 // which print nothing; ok is false where more than one op prints, or none does.
 func PrintedOp(ops []tree.Op) (printed tree.Op, ok bool) {
 	n := 0

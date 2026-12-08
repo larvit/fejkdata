@@ -124,12 +124,12 @@ func oneOp(t *tree.Template, l *tree.LoadFinds) (before string, op *tree.Op, aft
 }
 
 // refuseOwnDraw refuses tok where it makes a draw of its own: a builtin call, or a read with a where
-// or distinct clause.
+// or unique clause.
 func refuseOwnDraw(t *tree.Template, tok grammar.Token) error {
 	if tok.Kind == grammar.BuiltinCall {
 		return fmt.Errorf("%q renders {%s}, which draws anew each time", t.Format(), tok.Body)
 	}
-	if tok.Where != nil || tok.Distinct != nil {
+	if tok.Where != nil || tok.Unique != nil {
 		return fmt.Errorf("%q renders {%s}, which draws through a clause of its own", t.Format(), tok.Body)
 	}
 	return nil
@@ -188,7 +188,7 @@ func ownColumnReads(t *tree.Table, l *tree.LoadFinds) (parts []rowPart, own bool
 // ownColumn is the column of t that o reads, where o reads only that column, fresh and unfiltered.
 func ownColumn(t *tree.Table, o tree.Op) (*tree.TableColumn, bool) {
 	tok := o.Token()
-	if tok.Kind != grammar.PathRead || tok.Where != nil || tok.Distinct != nil || len(o.Alternatives()) != 1 {
+	if tok.Kind != grammar.PathRead || tok.Where != nil || tok.Unique != nil || len(o.Alternatives()) != 1 {
 		return nil, false
 	}
 	a := o.Alternatives()[0]

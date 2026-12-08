@@ -22,7 +22,7 @@ func drawValue(v *tree.ValueDraw, s *drawstate.State, env renderEnv) string {
 	return strings.Join(drawValues(v, s, env), v.Sep())
 }
 
-// drawValues draws count distinct passing values, reading the clause's names in env. Where the
+// drawValues draws count unique passing values, reading the clause's names in env. Where the
 // strings it reads leave fewer values than count, the fallback prints in place of each value missing.
 func drawValues(v *tree.ValueDraw, s *drawstate.State, env renderEnv) []string {
 	from, to := v.Index().Span(lengthEndAt(v.Lo(), s, env), lengthEndAt(v.Hi(), s, env))

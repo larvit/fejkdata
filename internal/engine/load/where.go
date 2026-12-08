@@ -84,7 +84,7 @@ func (c clauseSpelling) fieldRead() error {
 	return fmt.Errorf("%s %s reads a name, and %q is a field; %s", c.word, c.spelling, c.spelling, bind)
 }
 
-// membersRead is the refusal of c reading whole a name holding n distinct members, which a list of
+// membersRead is the refusal of c reading whole a name holding n unique members, which a list of
 // strings names one by one.
 func (c clauseSpelling) membersRead(n int) error {
 	var members []string
@@ -96,7 +96,7 @@ func (c clauseSpelling) membersRead(n int) error {
 			members = append(members, "…")
 		}
 	}
-	return fmt.Errorf("%s %s reads name %q, which holds %d distinct members; list them, as %s %s", c.word, c.spelling, c.spelling, n, c.word, strings.Join(members, ", "))
+	return fmt.Errorf("%s %s reads name %q, which holds %d unique members; list them, as %s %s", c.word, c.spelling, c.spelling, n, c.word, strings.Join(members, ", "))
 }
 
 // compileClauseNames compiles the names w reads, each bound in a template enclosing t.
@@ -107,8 +107,8 @@ func compileClauseNames(t *tree.Template, w *grammar.Where, l *tree.LoadFinds) (
 		if !isName(t, read.head, l) {
 			return nil, c.fieldRead()
 		}
-		if b := l.Of(t).NameScope().Lookup(read.head); b.Distinct() != nil && len(read.tail) == 0 && c.listsStrings() {
-			return nil, c.membersRead(b.Distinct().N)
+		if b := l.Of(t).NameScope().Lookup(read.head); b.Unique() != nil && len(read.tail) == 0 && c.listsStrings() {
+			return nil, c.membersRead(b.Unique().N)
 		}
 		a, err := compileRead(t, c.spelling, l)
 		if err != nil {
@@ -123,7 +123,7 @@ func compileClauseNames(t *tree.Template, w *grammar.Where, l *tree.LoadFinds) (
 func valueDrawOf(t *tree.Template, o *tree.Op, l *tree.LoadFinds) (*tree.ValueDraw, error) {
 	clause := "a where clause filters"
 	if o.Token().Where == nil {
-		clause = "a distinct clause draws"
+		clause = "a unique clause draws"
 	}
 	var start tree.Node
 	var tail []string
@@ -141,16 +141,16 @@ func valueDrawOf(t *tree.Template, o *tree.Op, l *tree.LoadFinds) (*tree.ValueDr
 	if err := w.walk(start, tail, 1, "", ""); err != nil {
 		return nil, fmt.Errorf("%s values fixed at load, and %w", clause, err)
 	}
-	return newValueDraw(w.out, o.Token().Where, o.Token().Distinct, o.Clause()), nil
+	return newValueDraw(w.out, o.Token().Where, o.Token().Unique, o.Clause()), nil
 }
 
 // newValueDraw keeps the values that pass where's fixed conditions, shortest first, for draws of
-// distinct's count, or of one value where distinct is nil.
-func newValueDraw(values []weightedText, where *grammar.Where, distinct *grammar.Distinct, clause []tree.Read) *tree.ValueDraw {
+// unique's count, or of one value where unique is nil.
+func newValueDraw(values []weightedText, where *grammar.Where, unique *grammar.Unique, clause []tree.Read) *tree.ValueDraw {
 	lo, hi := LengthEnds(where, clause)
 	spec := tree.ValueDrawSpec{Lo: lo, Hi: hi, Clause: clause, Count: 1, Fallback: fallbackOf(where, clause, "")}
-	if distinct != nil {
-		spec.Count, spec.Sep = distinct.N, distinct.Sep
+	if unique != nil {
+		spec.Count, spec.Sep = unique.N, unique.Sep
 	}
 	if where == nil {
 		spec.Index = newLengthIndex(values)

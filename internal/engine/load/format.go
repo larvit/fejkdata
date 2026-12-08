@@ -212,13 +212,13 @@ func tokenReads(t grammar.Token) (own []string, clause []clauseSpelling) {
 }
 
 // compileFormat compiles t's parsed format against its resolved references and its names'
-// targets; a {ref as n} token compiles to no op, and a bind with a where or distinct clause to an
+// targets; a {ref as n} token compiles to no op, and a bind with a where or unique clause to an
 // op that expand skips, holding the reads of its where clause. It leaves each op's call and draw to
 // newOp. checkTokens proved every token valid.
 func compileFormat(t *tree.Template, l *tree.LoadFinds) (tree.FormatOps, error) {
 	var ops []tree.Op
 	for _, tok := range t.Tokens() {
-		if tok.Kind == grammar.NameBind && tok.Where == nil && tok.Distinct == nil {
+		if tok.Kind == grammar.NameBind && tok.Where == nil && tok.Unique == nil {
 			continue
 		}
 		op, err := compileOp(t, tok, l)

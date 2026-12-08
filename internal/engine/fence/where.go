@@ -123,7 +123,7 @@ func proveDrawLengths(ts []load.TemplateSite) error {
 }
 
 // drawLengthProof is what proves the length of o's draw, where o draws through a where or a
-// distinct clause.
+// unique clause.
 func drawLengthProof(o tree.Op) (lengthProof, bool) {
 	switch d := o.Draw().(type) {
 	case *tree.ValueDraw:
@@ -224,15 +224,15 @@ func (v lengthProof) shortfall(passing int) string {
 	n := v.count
 	switch {
 	case !v.filters:
-		return fmt.Sprintf("distinct %d draws %d values, and the path renders %d of weight above 0", n, n, passing)
+		return fmt.Sprintf("unique %d draws %d values, and the path renders %d of weight above 0", n, n, passing)
 	case n == 1:
 		return "no value passes the where clause"
 	case passing == 0:
-		return fmt.Sprintf("distinct %d draws %d values, and none pass the where clause", n, n)
+		return fmt.Sprintf("unique %d draws %d values, and none pass the where clause", n, n)
 	case passing == 1:
-		return fmt.Sprintf("distinct %d draws %d values, and only 1 passes the where clause", n, n)
+		return fmt.Sprintf("unique %d draws %d values, and only 1 passes the where clause", n, n)
 	}
-	return fmt.Sprintf("distinct %d draws %d values, and only %d pass the where clause", n, n, passing)
+	return fmt.Sprintf("unique %d draws %d values, and only %d pass the where clause", n, n, passing)
 }
 
 // passing is how many values are lo to hi long. A name's bounds may lie beyond any int, so lo and

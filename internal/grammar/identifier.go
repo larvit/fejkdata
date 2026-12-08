@@ -36,9 +36,9 @@ func CheckIdentifier(name string) error {
 	return nil
 }
 
-// checkClauseWords rejects a name that a token would read as opening a where or distinct clause.
+// checkClauseWords rejects a name that a token would read as opening a where or unique clause.
 func checkClauseWords(name string) error {
-	for _, w := range [...]struct{ word, opens string }{{whereWord, "a filter"}, {distinctWord, "a draw of distinct values"}} {
+	for _, w := range [...]struct{ word, opens string }{{whereWord, "a filter"}, {uniqueWord, "a draw of unique values"}} {
 		switch {
 		case strings.Contains(name, " "+w.word+" "):
 			return fmt.Errorf("%q contains %q, which a token reads as opening %s; rename it", name, " "+w.word+" ", w.opens)

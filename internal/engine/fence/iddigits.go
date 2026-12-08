@@ -36,7 +36,7 @@ func (p digitProof) op(o tree.Op) int {
 	return 0
 }
 
-// read bounds a, which prints one value or its where clause's fallback. A distinct draw's members
+// read bounds a, which prints one value or its where clause's fallback. A unique draw's members
 // joined count 0.
 func (p digitProof) read(a tree.Read) int {
 	if a.ReadsJoined() {

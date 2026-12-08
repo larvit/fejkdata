@@ -165,9 +165,9 @@ func (p *valueProof) proveOp(o tree.Op) proven.Facts {
 	return p.proveCall(o)
 }
 
-// joinsMembers says whether the path read o prints a distinct draw's members joined.
+// joinsMembers says whether the path read o prints a unique draw's members joined.
 func joinsMembers(o tree.Op) bool {
-	return o.Token().Distinct != nil || slices.ContainsFunc(o.Alternatives(), tree.Read.ReadsJoined)
+	return o.Token().Unique != nil || slices.ContainsFunc(o.Alternatives(), tree.Read.ReadsJoined)
 }
 
 // proveCall proves what the builtin call o prints.
@@ -262,7 +262,7 @@ func foldsToZero(r grammar.CalcNode, operand func(name string) proven.Facts) boo
 	return doubt == "" && !varies && v.Lo == 0 && v.Hi == 0
 }
 
-// proveRead proves what a prints: one of its leaves, or text where it reads a distinct draw's members
+// proveRead proves what a prints: one of its leaves, or text where it reads a unique draw's members
 // joined.
 func (p *valueProof) proveRead(a tree.Read) proven.Facts {
 	switch {
