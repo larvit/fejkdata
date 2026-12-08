@@ -199,7 +199,7 @@ func (r *runOf) addRows(template, tsv string) error {
 // format. A TSV holds no row whose only cell is empty. Where the kept columns leave a record as one
 // empty cell, rowsOf renders the records again with every column.
 func (r *runOf) rowsOf(e Emit, fake func() (*Record, error)) (string, error) {
-	tsv, err := rowsKeeping(e, fake, func(i int, name string) bool { return i == 0 || r.plan.Keeps(e.Template, name) })
+	tsv, err := rowsKeeping(e, fake, func(i int, name string) bool { return i == 0 || r.plan.Keeps(e.Template, tsvCell(name)) })
 	if errors.As(err, &emptyRowError{}) {
 		return rowsKeeping(e, r.records(e.Template, true), func(int, string) bool { return true })
 	}
