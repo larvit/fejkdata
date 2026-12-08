@@ -4,10 +4,12 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
+	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/runplan"
 )
 
@@ -40,8 +42,10 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // of its first child. opts are those of [New]. A template draws from the seed and its own name, so
 // its records stay the same whatever else the run names, and a {seq()} counts within one template.
 //
-// FakeRun loads the data once. A category that reads a template's rows loads when a template first
-// reaches it, so FakeRun doesn't check one that no template of the run reaches.
+// FakeRun reads the data once. A category that reads a template's rows loads when a template first
+// reaches it. Of one that no template of the run reaches, FakeRun checks only that it compiles: a
+// reference to nothing in it doesn't fail the run. A fake renders its own template's records, also
+// after its write returned.
 //
 // FakeRun returns an error before the first write in each of these cases. The error matches [ErrRun]
 // where:
@@ -74,7 +78,7 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	if err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
-	return (&runOf{plan: plan, c: c, g: Generator{root: root}}).fake(write)
+	return (&runOf{plan: plan, c: c, root: root}).fake(write)
 }
 
 func planned(emits []Emit) []runplan.Emit {
@@ -93,35 +97,45 @@ func categories(compiled []engine.CategoryReads) []runplan.Category {
 	return out
 }
 
-// runOf is a planned run, the config it draws with, and the one generator that holds its data.
-// The data is loaded once, save each category that reads a template's rows: that one loads on the
-// first render reaching it, by when dryLoad has added the rows it reads. A category that reads rows
-// and that no template reaches never loads.
+// runOf is a planned run, the config it draws with, and the data, loaded once for every template.
+// A category that reads a template's rows loads on the first render reaching it, after dryLoad has
+// added those rows.
 type runOf struct {
 	plan runplan.Plan
 	c    config
-	g    Generator
+	// mu guards root, which gains a category on the first render reaching it.
+	mu   sync.Mutex
+	root tree.Folder
 }
 
-// fake writes each template in turn, after dryLoad.
 func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) error {
 	if err := r.dryLoad(); err != nil {
 		return err
 	}
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		r.start(e.Template)
-		if err := write(e, func() (*Record, error) { return r.g.FakeRecord(e.Template) }); err != nil {
+		if err := write(e, r.records(e.Template)); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// start makes the generator draw template's records from their first. A template draws from the
-// seed and its own name, so dryLoad's records of it are the ones write gets.
-func (r *runOf) start(template string) {
-	r.g.drawState = drawstate.New(runplan.Seed(r.c.seed, template), r.c.today)
+// records returns a function that renders template's next record on each call, from its first.
+// Each such function holds a draw state of its own, made from the seed and the template's name: so
+// dryLoad's records of a template are the ones write gets, and a function called after its write
+// returned still draws its own template's records.
+func (r *runOf) records(template string) func() (*Record, error) {
+	state := drawstate.New(runplan.Seed(r.c.seed, template), r.c.today)
+	return func() (*Record, error) {
+		r.mu.Lock()
+		defer r.mu.Unlock()
+		record, err := engine.RecordAt(state, &r.root, template)
+		if err != nil {
+			return nil, fmt.Errorf("fejkdata: %w", err)
+		}
+		return renderRecord(state, record), nil
+	}
 }
 
 // dryLoad renders the rows of each template a child reads, and one record of any other, so data
@@ -130,30 +144,30 @@ func (r *runOf) start(template string) {
 func (r *runOf) dryLoad() error {
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		r.start(e.Template)
+		fake := r.records(e.Template)
 		if !r.plan.IsRead(e.Template) {
-			if _, err := r.g.FakeRecord(e.Template); err != nil {
+			if _, err := fake(); err != nil {
 				return err
 			}
 			continue
 		}
-		tsv, err := rowsOf(&r.g, e)
+		tsv, err := rowsOf(e, fake)
 		if err != nil {
 			return err
 		}
-		if err := engine.Add(&r.g.root, datafiles.Files(runplan.Table(e.Template, tsv))); err != nil {
+		if err := engine.Add(&r.root, datafiles.Files(runplan.Table(e.Template, tsv))); err != nil {
 			return fmt.Errorf("fejkdata: %w", err)
 		}
 	}
 	return nil
 }
 
-// rowsOf renders e's Count records from g, as the TSV of the rows a child reads, under their
+// rowsOf renders e's Count records with fake, as the TSV of the rows a child reads, under their
 // header. A table can't be empty, so at count 0 rowsOf renders one record.
-func rowsOf(g *Generator, e Emit) (string, error) {
+func rowsOf(e Emit, fake func() (*Record, error)) (string, error) {
 	var tsv strings.Builder
 	for i := 0; i < max(e.Count, 1); i++ {
-		record, err := g.FakeRecord(e.Template)
+		record, err := fake()
 		if err != nil {
 			return "", err
 		}

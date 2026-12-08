@@ -55,14 +55,14 @@ func referenced(root *tree.Folder, dir []string, nodes fence.NodeSet) []category
 }
 
 // needs is every category, loaded or not, that s references, the table beside s that its
-// parent column names, and every unloaded table beside s whose parent s is.
+// parent column names, and every unloaded table beside s whose parent s is and that no load held back.
 func needs(root *tree.Folder, s categorySite) []categoryAt {
 	out := referenced(root, s.dir, siteNodes([]categorySite{s}))
 	if parent := parentOf(s.n); parent != "" {
 		out = append(out, categoryAt{dir: s.dir, in: s.in, name: parent})
 	}
 	for _, name := range tree.SortedNames(s.in.Unloaded()) {
-		if s.in.Unloaded()[name].Entry().Parent == s.name {
+		if x := s.in.Unloaded()[name]; x.Entry().Parent == s.name && !x.Held() {
 			out = append(out, categoryAt{dir: s.dir, in: s.in, name: name})
 		}
 	}

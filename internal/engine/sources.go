@@ -32,7 +32,7 @@ func Load(sources []datafiles.Source) (tree.Folder, error) {
 }
 
 // Compiled is sources merged in order into one root, each category compiled and none resolved.
-// A run reads what each category references from it, then finishes the load with LoadHolding.
+// A run asks it what each category references, then finishes the load with LoadHolding.
 type Compiled struct {
 	root  *tree.Folder
 	finds *tree.LoadFinds
@@ -77,10 +77,11 @@ func (c Compiled) addSource(src datafiles.Source, m datafiles.Manifest) error {
 	return nil
 }
 
-// LoadHolding finishes the load Compile began, as Load does, save for each category whose path
-// held reports: that one stays unloaded, and loads on the first call reaching it, as a category of
-// an indexed source does. So a held category may reference what Add puts into the data after this
-// load. No category outside held may reference a held one. Its error matches ErrLoad.
+// LoadHolding finishes the load Compile began, as Load does, but holds back each category for
+// whose path held returns true. A held category stays unloaded, and loads on the first call that
+// reaches it, as a category of an indexed source does, so it may reference what Add puts into the
+// data after this load. The caller holds every category that references a held one: this load
+// would load a held category that another it loads references. Its error matches ErrLoad.
 func (c Compiled) LoadHolding(held func(path string) bool) (tree.Folder, error) {
 	var sites []categorySite
 	for _, s := range categorySites(c.root) {
@@ -88,7 +89,7 @@ func (c Compiled) LoadHolding(held func(path string) bool) (tree.Folder, error) 
 			sites = append(sites, s)
 			continue
 		}
-		s.in.PutUnloaded(s.name, tree.NewIndexed(datafiles.IndexEntry{Parent: parentOf(s.n)}, c.from[s.n]))
+		s.in.PutUnloaded(s.name, tree.NewHeld(parentOf(s.n), c.from[s.n]))
 	}
 	if err := loadReached(c.root, sites, c.finds, nil); err != nil {
 		return *c.root, loadError{err}
