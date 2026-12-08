@@ -83,7 +83,7 @@ with its replacement, and each removed path, column or flag.
 
 ### Changed
 
-- `--emit` and `FakeRun` hold in memory, of each row a child may read, only the first column and the columns a child reads, where they held every column. Where that leaves a row as one empty cell, they still hold every column of that template. A run of 100,000 posts with 500-letter bodies, whose child reads each post's `id` and `community_id`, held 54 MB and now holds 4 MB.
+- `--emit` and `FakeRun` hold in memory, of each row a child may read, only the first column and the columns a child reads, where they held every column. Where that leaves any row of a template as one empty cell, they still hold every column of that template's rows. A run of 100,000 posts with 500-letter bodies, whose child reads each post's `id` and `community_id`, held 54 MB and now holds 4 MB.
 - `--emit` and `FakeRun` load the data once for a run, where they loaded it again twice for each template. In the library's benchmark, `FakeRun` with one template that reads `en_US.address` and six that read only its rows, one record each and none written out, took 1.6 s and now takes 0.23 s. A category that reads `/run.<template>` now loads when a template of the run first reaches it. One that no template reaches must still compile, but a reference in it to a column its parent lacks no longer fails the run.
 
 ## 0.9.2 - 2026-12-06

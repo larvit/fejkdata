@@ -41,8 +41,9 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // FakeRun calls write once per emit, and each call of fake renders that template's next record.
 // A child reads its parent's first Count records, the ones fake returns. FakeRun renders them once
 // before the first write as well, and holds of each only the first column and the columns a child
-// reads, or every column where that leaves a record as one empty cell. The emits come in the order given, save that a parent moves ahead
-// of its first child. opts are those of [New]. A template draws from the seed and its own name, so
+// reads. Where that leaves any record as one empty cell, it holds every column of that template's
+// records. The emits come in the order given, save that a parent moves ahead of its first child.
+// opts are those of [New]. A template draws from the seed and its own name, so
 // its records stay the same whatever else the run names, and a {seq()} counts within one template.
 //
 // FakeRun loads the data once. A category that reads a template's rows loads when a template first
@@ -71,7 +72,7 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	return r.fake(write)
 }
 
-// newRun plans the run of emits and loads its data, returning the errors a plan or load raises.
+// newRun plans the run of emits and loads its data, returning any error of its options, plan or data.
 func newRun(emits []Emit, opts ...Option) (*runOf, error) {
 	c, err := configOf(opts)
 	if err != nil {
@@ -195,8 +196,8 @@ func (r *runOf) addRows(template, tsv string) error {
 
 // rowsOf renders e's Count records with fake, as the TSV of the rows a child reads, under their
 // header. It keeps the columns the plan keeps, and the first column too, since that is the table's
-// format. A TSV holds no row whose only cell is empty. Where the kept columns leave a record so,
-// rowsOf renders the records again with every column.
+// format. A TSV holds no row whose only cell is empty. Where the kept columns leave a record as one
+// empty cell, rowsOf renders the records again with every column.
 func (r *runOf) rowsOf(e Emit, fake func() (*Record, error)) (string, error) {
 	tsv, err := rowsKeeping(e, fake, func(i int, name string) bool { return i == 0 || r.plan.Keeps(e.Template, name) })
 	if errors.As(err, &emptyRowError{}) {
