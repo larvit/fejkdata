@@ -584,7 +584,7 @@ A record that is only columns declares them under `columns` and takes no `format
 renders it as nothing. A template takes `format` or `columns`, never both, and beside `columns`
 it holds only options, so a field that writes no column goes under [`hidden`](#hidden). Through
 0.9.0 such a record was an empty `format` with its fields beside it. That now fails to load, and
-the error prints the template rewritten with `columns`.
+the error prints the record rewritten with `columns`.
 
 A record is one render, so its columns read one pick of each [name](#names) its category
 binds: `"code": "{/currency as c}{c.code}"` beside `"symbol": "{c.symbol}"` is one
