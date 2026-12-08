@@ -175,9 +175,18 @@ func (up besideField) refusal(where string, u tree.UnboundRead) error {
 	}
 	fix := fmt.Sprintf("give %s a format and a %q of its own", holder, u.Head())
 	if up.scope.Kind() != tree.ScopeChoiceItem {
-		fix += fmt.Sprintf(", or bind {%s as n} in the format beside field %q and read n in place of %s", u.Head(), up.field, u.Head())
+		fix += fmt.Sprintf(", or %s and read n in place of %s", up.bindingFix(u.Head()), u.Head())
 	}
 	return fmt.Errorf("%stoken {%s}: %q is a field beside field %q, and a token reads only the fields of the template whose format holds it: %s", where, u.Body(), u.Head(), up.field, fix)
+}
+
+// bindingFix is where to bind head to the name n. A record of columns has no format to bind it in,
+// so the fix is the record written as a format, which writes the fields beside it as columns too.
+func (up besideField) bindingFix(head string) string {
+	if up.t.Format() == "" && len(up.t.Written()) > 0 {
+		return fmt.Sprintf(`write the record as a format with its fields beside it, {"format":"{%s as n}", …},`, head)
+	}
+	return fmt.Sprintf("bind {%s as n} in the format beside field %q", head, up.field)
 }
 
 // unanswered is the refusal of u, a read no field or name answers: naming the repeat binding the

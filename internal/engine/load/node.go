@@ -357,7 +357,7 @@ func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos posi
 			return fmt.Errorf("field %w", err)
 		}
 		if _, twice := fields[k]; twice {
-			return fmt.Errorf("field %q is in hidden and beside it; write it once", k)
+			return fmt.Errorf("field %q is in hidden and outside it; write it once", k)
 		}
 		n, err := compileItem(raw[k], pos)
 		if err != nil {
