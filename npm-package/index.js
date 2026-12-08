@@ -115,12 +115,14 @@ function drawOptions(options) {
 	return options;
 }
 
+const given = (option) => (option === undefined ? undefined : String(option));
+
 function render(run, template, options) {
-	const { seed, today, repeat = 1, format = "text" } = drawOptions(options);
+	const { seed, today, repeat, format } = drawOptions(options);
 	if (typeof template !== "string") {
 		throw new TypeError("fejkdata: a template is a string; pass an object through JSON.stringify first");
 	}
-	return answer(run(...drawArguments(seed, today), String(repeat), String(format), template)).stdout;
+	return answer(run(...drawArguments(seed, today), given(repeat), given(format), template)).stdout;
 }
 
 function fake(run, path, options) {

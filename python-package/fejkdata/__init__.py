@@ -31,26 +31,27 @@ def render(
 	*,
 	seed: int,
 	today: datetime.date | str,
-	repeat: int = 1,
-	format: str = "text",
+	repeat: int | None = None,
+	format: str | None = None,
 	table: str | None = None,
 	data_path: _Folders = None,
 	no_shipped_data: bool = False,
 	separator: str | None = None,
 	null_text: str | None = None,
 ) -> str:
-	"""Renders template as `fejkdata --seed … --today … --repeat … --format …` does, and returns what it prints.
+	"""Renders template as `fejkdata --seed … --today …` does, and returns what it prints.
 
-	today is a date, or a string such as 2026-01-15. table, data_path, separator and null_text pass the CLI flag of their name
-	unless they are None, and no_shipped_data passes its flag when True. data_path takes a folder or several, the last winning
+	today is a date, or a string such as 2026-01-15. repeat, format, table, data_path, separator and null_text pass the CLI flag
+	of their name unless they are None, and no_shipped_data passes its flag when True. Without repeat or format, JSON text that
+	is an object keeps its own "repeat" and "output", and any other template renders once as text. data_path takes a folder or several, the last winning
 	on a clash. A render the CLI refuses raises FejkdataError.
 	"""
 	day = today if isinstance(today, str) else today.strftime("%Y-%m-%d")
 	flags = _data_flags(data_path, no_shipped_data)
-	for flag, value in (("table", table), ("separator", separator), ("null-text", null_text)):
+	for flag, value in (("repeat", repeat), ("format", format), ("table", table), ("separator", separator), ("null-text", null_text)):
 		if value is not None:
 			flags.append(f"--{flag}={value}")
-	return _run(["--seed", str(seed), "--today", day, "--repeat", str(repeat), "--format", format, *flags], template)
+	return _run(["--seed", str(seed), "--today", day, *flags], template)
 
 
 def paths(

@@ -18,7 +18,7 @@ func (b bridge) records(args []js.Value) any {
 	seed, today, repeat, template := args[0].String(), args[1].String(), args[2].String(), args[3].String()
 	rows, err := drawRecords(b.modules(), seed, today, repeat, template)
 	if err != nil {
-		return b.failure(err, compiles("json", template))
+		return b.failure(err, compiles([]string{"--format", "json"}, template))
 	}
 	return rows.js()
 }

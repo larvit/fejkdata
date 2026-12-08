@@ -27,7 +27,7 @@ doesn't fetch anything when it runs, and it doesn't depend on any other package.
 
 ## Arguments
 
-`render(template, *, seed, today, repeat=1, format="text", table=None, data_path=None,
+`render(template, *, seed, today, repeat=None, format=None, table=None, data_path=None,
 no_shipped_data=False, separator=None, null_text=None)` returns a `str`.
 
 - `template` is a string. It holds a format string or JSON text. Pass a dict through
@@ -36,9 +36,11 @@ no_shipped_data=False, separator=None, null_text=None)` returns a `str`.
   the same text.
 - `today` is a `datetime.date` or a string like `"2026-01-15"`. You must pass it by name
   too. Ages and dates count from this day.
-- `repeat` is how many times to render the template. It defaults to 1.
-- `format` is `"text"` unless you ask for records. Records come as `"csv"`, `"json"`,
-  `"ndjson"`, `"pgcopy"`, `"sql"` or `"tsv"`.
+- `repeat` is how many times to render the template. Without it, a JSON object keeps the
+  `repeat` at its top, and any other template renders once.
+- `format` is `"text"` or a record format: `"csv"`, `"json"`, `"ndjson"`, `"pgcopy"`, `"sql"`
+  or `"tsv"`. Without it, a JSON object keeps the `output` at its top, and any other
+  template renders as text.
 - `table` is the table `"sql"` and `"pgcopy"` write to. A dot puts it in a schema, so
   `"auth.users"` writes `"auth"."users"`. Without `table`, `{/sv_SE.person}` writes
   to the table `person`, its last segment without any `[…]` selector, and any other record

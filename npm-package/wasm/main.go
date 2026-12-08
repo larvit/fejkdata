@@ -66,11 +66,13 @@ func (b bridge) modules() []fs.FS {
 	return append(append([]fs.FS{}, b.chosen...), b.files...)
 }
 
-// render(seed, today, repeat, format, template) runs the CLI. It returns {stdout}, or {error,
-// kind, exitCode} where the CLI fails.
+// render(seed, today, repeat, format, template) runs the CLI, with --repeat and --format where
+// the caller gave the option: without them an object template's own "repeat" and "output" hold.
+// It returns {stdout}, or {error, kind, exitCode} where the CLI fails.
 func (b bridge) render(args []js.Value) any {
-	format, template := args[3].String(), args[4].String()
-	flags := []string{"--seed", args[0].String(), "--today", args[1].String(), "--repeat", args[2].String(), "--format", format}
+	format, template := given("--format", args[3]), args[4].String()
+	flags := []string{"--seed", args[0].String(), "--today", args[1].String()}
+	flags = append(append(flags, given("--repeat", args[2])...), format...)
 	var stdout capped
 	run := cli.Execute(flags, strings.NewReader(template), &stdout, b.modules()...)
 	if run.Err == nil {
@@ -101,10 +103,18 @@ func (b bridge) renderKind(run cli.Outcome, full bool, retry func([]fs.FS) error
 	return stageKinds[run.Stage], ""
 }
 
-// compiles returns a check that the CLI takes template under format over the modules it is
-// given: a run of no render.
-func compiles(format, template string) func([]fs.FS) error {
-	flags := []string{"--seed", "0", "--today", anyDay.Format(time.DateOnly), "--repeat", "0", "--format", format}
+// given is the CLI flag with option's value, or no argument where the caller left the option out.
+func given(flag string, option js.Value) []string {
+	if option.IsUndefined() {
+		return nil
+	}
+	return []string{flag, option.String()}
+}
+
+// compiles returns a check that the CLI takes template under the --format flag given, if any,
+// over the modules it is given: a run of no render.
+func compiles(format []string, template string) func([]fs.FS) error {
+	flags := append([]string{"--seed", "0", "--today", anyDay.Format(time.DateOnly), "--repeat", "0"}, format...)
 	return func(modules []fs.FS) error {
 		return cli.Execute(flags, strings.NewReader(template), io.Discard, modules...).Err
 	}

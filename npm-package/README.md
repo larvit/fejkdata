@@ -60,10 +60,12 @@ of them keeps any state between calls.
   seed above 2^53 - 1 as a bigint, such as `9007199254740993n`.
 - `today` is a string like `"2026-01-15"`, or a `Date`, whose UTC day is read. Ages and
   dates count from this day.
-- `repeat` is how many times to render the template. It defaults to 1.
-- `format` is `"text"` unless you ask for records. A record is one render of a JSON
+- `repeat` is how many times to render the template. Without it, a JSON object keeps the
+  `repeat` at its top, and any other template renders once.
+- `format` is `"text"` or a record format. A record is one render of a JSON
   template, with a column for each of its fields. Records come as `"csv"`, `"json"`,
-  `"ndjson"`, `"pgcopy"`, `"sql"` or `"tsv"`.
+  `"ndjson"`, `"pgcopy"`, `"sql"` or `"tsv"`. Without `format`, a JSON object keeps the
+  `output` at its top, and any other template renders as text.
 
 You must pass `seed` and `today`. A render never reads the clock or the system's randomness.
 
