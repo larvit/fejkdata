@@ -6,9 +6,9 @@ export interface RenderOptions {
 	seed: number | bigint;
 	/** The day ages and dates count from: a string such as "2026-01-15", or a Date, whose UTC day is read. */
 	today: string | Date;
-	/** How many times to render the template. It defaults to 1. */
+	/** How many times to render the template. Without it, a JSON object keeps the "repeat" at its top, and any other template renders once. */
 	repeat?: number;
-	/** "text" unless you ask for records: one per render of a JSON template, with a column for each field. */
+	/** "text", or a record format: one record per render of a JSON template, with a column for each field. Without it, a JSON object keeps the "output" at its top, and any other template renders as text. */
 	format?: "text" | "csv" | "json" | "ndjson" | "pgcopy" | "sql" | "tsv";
 }
 
@@ -66,7 +66,7 @@ export type RecordRow<T> = T extends { columns: infer C }
 
 export interface Fejkdata {
 	/**
-	 * Renders template as `fejkdata --seed … --today … --repeat … --format …` does, and returns what it prints.
+	 * Renders template as `fejkdata --seed … --today …` does, with `--repeat` and `--format` where the options give them, and returns what it prints.
 	 * Throws a FejkdataError when fejkdata refuses the template or an argument.
 	 */
 	render(template: string, options: RenderOptions): string;
