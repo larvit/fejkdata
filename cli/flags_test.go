@@ -83,7 +83,7 @@ func TestRunMalformedFlagValueIsMisuse(t *testing.T) {
 		{[]string{"-s=42", "-d", svSE}, "-s42"},
 		{[]string{"-s=42", "-d", svSE}, "--seed=42"},
 		{[]string{"-d=" + svSE}, "--data-path="},
-		{[]string{"-nd", "3", "-d", svSE}, `--repeat needs an integer of 0 or more, got "d"`},
+		{[]string{"-nd", "3", "-d", svSE}, `--repeat needs an integer from 0 to 9223372036854775807, got "d"`},
 		{[]string{"--seed=", "-d", svSE}, `--seed needs an unsigned integer, got ""`},
 	} {
 		t.Run(argsName(c.args)+": "+c.want, func(t *testing.T) {
