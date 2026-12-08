@@ -35,9 +35,9 @@ func TestNoRenderAllocRegression(t *testing.T) {
 		json string
 		base float64
 	}{
-		{"nested depth 25", nestedJSON(25), 26},
-		{"nested depth 100", nestedJSON(100), 101},
-		{"wide 500 tokens", wideTokenJSON(500), 8},
+		{"nested depth 25", nestedJSON(25), 2},
+		{"nested depth 100", nestedJSON(100), 2},
+		{"wide 500 tokens", wideTokenJSON(500), 2},
 		{"two paths into one field", `{"format":"{p.a} {p.b}","p":[{"format":"x","a":"1","b":"2"},{"format":"y","a":"A","b":"B"}]}`, 3},
 		{"ten paths into one field", `{"format":"{r.a}{r.b}{r.c}{r.d}{r.e}{r.f}{r.g}{r.h}{r.i}{r.j}","r":[
 			{"format":"x","a":"1","b":"2","c":"3","d":"4","e":"5","f":"6","g":"7","h":"8","i":"9","j":"0"},
@@ -64,9 +64,9 @@ func TestNoReferenceAllocRegression(t *testing.T) {
 		name, json  string
 		base, slack float64
 	}{
-		{"a repeat of a reference path", `{"format":"{r}","r":{"format":"{/word.w}","repeat":20,"separator":", "}}`, 25, 1.10},
-		{"a repeat of a name", `{"format":"{r}","r":{"format":"{/word as n}{n.w}{n.w}","repeat":20,"separator":", "}}`, 162, 1.10},
-		{"a read two levels under a pick", `{"format":"{place.geo as g}{g} {g.town.zip}","place":{"format":"{geo}","geo":{"format":"{town.zip}","town":{"format":"{zip}","zip":"1"}}}}`, 12, 1},
+		{"a repeat of a reference path", `{"format":"{r}","r":{"format":"{/word.w}","repeat":20,"separator":", "}}`, 2, 1.10},
+		{"a repeat of a name", `{"format":"{r}","r":{"format":"{/word as n}{n.w}{n.w}","repeat":20,"separator":", "}}`, 62, 1.10},
+		{"a read two levels under a pick", `{"format":"{place.geo as g}{g} {g.town.zip}","place":{"format":"{geo}","geo":{"format":"{town.zip}","town":{"format":"{zip}","zip":"1"}}}}`, 5, 1},
 	} {
 		t.Run(s.name, func(t *testing.T) {
 			f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{
@@ -100,7 +100,7 @@ func TestNoTableAllocRegression(t *testing.T) {
 		{"a table drawn", "region", 2},
 		{"a column of a drawn row", "region.name", 1},
 		{"a row selected", "region[12]", 2},
-		{"two columns, each drawn", "x", 3},
+		{"two columns, each drawn", "x", 2},
 	} {
 		t.Run(s.name, func(t *testing.T) {
 			if allocs := testing.AllocsPerRun(10000, func() { f.Fake(s.path) }); allocs > s.base*1.10 {
@@ -130,7 +130,7 @@ func TestNoAllocRegressionAcrossFiveLinkedTables(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const base = 4.0
+	const base = 2.0
 	if allocs := testing.AllocsPerRun(10000, func() { f.Fake("addr") }); allocs > base*1.10 {
 		t.Errorf("five linked tables: %.1f allocs/op regressed past %.1f (baseline %.1f + 10%%); a pin spilling past the inline set is the usual cause", allocs, base*1.10, base)
 	}
@@ -138,9 +138,13 @@ func TestNoAllocRegressionAcrossFiveLinkedTables(t *testing.T) {
 
 // A record's fences read the compiled tree, so they belong to New, not to a draw.
 func TestNoRecordAllocRegression(t *testing.T) {
-	for _, s := range []struct{ name, json string }{
-		{"record 3 columns", `{"format":"","a":"x","b":"y","c":"z"}`},
-		{"record 50 columns", wideTokenJSON(50)},
+	for _, s := range []struct {
+		name, json string
+		base       float64
+	}{
+		{"record 3 columns", `{"format":"","a":"x","b":"y","c":"z"}`, 3},
+		{"record 50 columns", wideTokenJSON(50), 3},
+		{"record of nested columns", `{"format":"","a":{"format":"{n}-{n}","n":["1","2"]},"b":` + nestedJSON(10) + `,"c":` + wideTokenJSON(20) + `}`, 4},
 	} {
 		t.Run(s.name, func(t *testing.T) {
 			f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{"x.json": {Data: []byte(s.json)}}))
@@ -150,13 +154,12 @@ func TestNoRecordAllocRegression(t *testing.T) {
 			if _, err := f.FakeRecord("x"); err != nil {
 				t.Fatalf("FakeRecord(%s): %v", s.name, err) // else the gate would measure the error path
 			}
-			const base = 3.0
-			if allocs := testing.AllocsPerRun(10000, func() { f.FakeRecord("x") }); allocs > base*1.10 {
-				t.Errorf("%s: %.1f allocs/op regressed past %.1f (baseline %.1f + 10%%); a record fence running per draw is the usual cause", s.name, allocs, base*1.10, base)
+			if allocs := testing.AllocsPerRun(10000, func() { f.FakeRecord("x") }); allocs > s.base*1.10 {
+				t.Errorf("%s: %.1f allocs/op regressed past %.1f (baseline %.1f + 10%%); a record fence running per draw is the usual cause", s.name, allocs, s.base*1.10, s.base)
 			}
 			r, _ := f.FakeRecord("x")
-			if allocs := testing.AllocsPerRun(10000, func() { _ = r.CSVLine() }); allocs > 2 {
-				t.Errorf("%s: CSVLine() makes %.1f allocs/op, want 2: the fields slice and the joined line", s.name, allocs)
+			if allocs := testing.AllocsPerRun(10000, func() { _ = r.CSVLine() }); allocs > 1 {
+				t.Errorf("%s: CSVLine() makes %.1f allocs/op, want 1: the line", s.name, allocs)
 			}
 		})
 	}
@@ -166,7 +169,7 @@ func TestNoRecordAllocRegression(t *testing.T) {
 // The column home prints p's home, whose format reads city, and the column city reads that city
 // through the name, so the pick keeps one draw for both.
 func namedPickFS() fstest.MapFS {
-	p := `{"format":"","home":{"format":"{city}","city":["E","F"]}`
+	p := `{"format":"","home":{"format":"{city}","city":["EE","FF"]}`
 	x := `{"format":"","home":"{/p as q}{q.home}","city":"{q.home.city}"`
 	for i := 0; i < 12; i++ {
 		p += fmt.Sprintf(`,"f%d":["A","B"]`, i)
@@ -176,8 +179,8 @@ func namedPickFS() fstest.MapFS {
 }
 
 // A named pick keeps its draws in slots the load numbered, so a row allocates the record's three,
-// the frame of the name's scope, the frame's picks, the pick's slots and the text of home, the one
-// column with two tokens: no map that grows with the fields read, and no key joined per read.
+// the frame of the name's scope, the frame's picks, the pick's slots and the text of the one
+// column with two tokens, home: no map that grows with the fields read, and no key joined per read.
 func TestNoNamedPickAllocRegression(t *testing.T) {
 	f, err := New(WithSeed(1), onTestDay, WithDataFS(namedPickFS()))
 	if err != nil {
@@ -205,7 +208,7 @@ func TestNoStructAllocRegression(t *testing.T) {
 	if err := f.FakeStruct(&v); err != nil {
 		t.Fatal(err)
 	}
-	const base = 5.0
+	const base = 2.0
 	if allocs := testing.AllocsPerRun(10000, func() { f.FakeStruct(&v) }); allocs > base*1.10 {
 		t.Errorf("FakeStruct: %.1f allocs/op regressed past %.1f (baseline %.1f + 10%%); compiling the type per call is the usual cause", allocs, base*1.10, base)
 	}
