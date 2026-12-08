@@ -14,10 +14,11 @@ import (
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
-// maxLen caps sample output lengths (hex, nanoid, base64, digits, upper, lower)
-// and maxDecimals float/calc decimal places, so a fat-fingered or overflowing
-// argument fails at New instead of trying to allocate gigabytes — or panicking —
-// at render.
+// maxLen caps n in hex, nanoid, base64, digits, upper, lower and luhn, and maxDecimals the
+// decimal places of float and calc. A render is built whole in memory, so New refuses an
+// argument that would make one call allocate gigabytes, or overflow, at render. luhn's n
+// allocates nothing, as it only counts back over digits already written; it shares maxLen
+// only so every count has one bound.
 const (
 	maxLen      = 1 << 20
 	maxDecimals = 1024

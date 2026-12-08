@@ -15,8 +15,8 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-// MaxRepeat caps a repeat, and caps the renders nested repeats multiply to along
-// any one path; the CLI's --repeat shares it.
+// MaxRepeat caps a template's repeat, and caps the renders nested repeats multiply to
+// along any one path. The CLI's --repeat and --emit counts take any int from 0 up.
 const MaxRepeat = engine.MaxRepeat
 
 // Fails to compile where uint is narrower than 64 bits: docs/decisions.md#64-bit-targets-only

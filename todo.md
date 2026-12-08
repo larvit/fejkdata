@@ -22,9 +22,7 @@
 | 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
-| 163 | 0.10.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
-| 829 | 0.10.0 |  |  | **Order the README's builtins table so a reader finds a builtin by its name.** | 1 | 1 | 1 | 1 | 2 | 11 by 2 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
@@ -543,23 +541,6 @@ Touches:
 - `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
 - `README.md`: `### Linked templates` (small)
 
-### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
-
-The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
-
-Lift `--emit`'s count cap too. Chatwoot's study needed 3 million messages and got `--emit us.messages needs an integer in 0..1048576, got "3000000"`; Chatwoot's own generator aims at 20 to 200 million. A run holds every row a child may read, so `--emit` needs item 544's answer on memory more than `--repeat` does; until it lands, the error says how to go past the cap.
-
-Touches:
-
-- `cli/flags.go`: `ParseRepeat`
-- `cli/emit.go`: `parseEmit` (small)
-- `cli/cli.go`: `usage` (small)
-- `cli/outcome_test.go`
-- `cli/emit_test.go`: `TestParseEmitTakesACountUpToTheRepeatCap`, `TestParseEmitReadsItsCountAsRepeatDoes`
-- `cli/flags_test.go`
-- `README.md`: `## Why fejkdata` (small), `## CLI` (small), `### Linked templates` (small), `### Functions` (small)
-- `AGENTS.md`: `# Rules` (small)
-
 ### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
 
 - `strings.Builder` growth makes 31% of a row's allocations, and `CSVLine` takes 5.5% of its time. Rendering a record into a reused buffer may save a further 15 to 25%, an estimate no spike measured.
@@ -575,17 +556,6 @@ Touches:
 - `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
 - `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
 - `perf_test.go`: `TestNoRecordAllocRegression`
-
-### 829. Order the README's builtins table so a reader finds a builtin by its name.
-
-`README.md`'s builtins table, under `### Functions`, groups the rows by kind (sample, transform, derivation), loosely: `{ppsnumber()}`, a sample, sits among the derivations. Within a kind the rows follow no order, so a reader looking for one builtin scans the whole table. Found by the prose pass on item 671, as a nit on text that chunk didn't change.
-
-Sort the rows by the builtin's name, across the whole table: a reader looking a builtin up knows its name, not always its kind, and the Kind column still says the kind. Add a test in `readme_test.go` that fails where a row is out of order, so the next builtin's row lands in place.
-
-Touches:
-
-- `README.md`: `### Functions`
-- `readme_test.go`
 
 ### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
 
@@ -3690,16 +3660,18 @@ The release review of 0.9.0 found that the run planner works by inventing data f
 
 The maintainer, 2026-11-21: the CLI streams a top-level `--repeat`, yet it stops at 1,048,576, and a repeat inside a template builds its whole result in memory. Find out whether streaming can reach deep, nested structures, so the limit can be very high without memory trouble.
 
+Item 163 has since lifted the `--repeat` and `--emit` count caps, so what remains is a repeat inside a template, nested ones, and the parent rows an `--emit` run holds.
+
 Questions to answer with a measurement, not a guess:
 
-- Does a 100-million-row `--repeat` stream in flat memory today if the CLI's own limit is lifted, and does seeded output stay the same?
+- Does a 100-million-row `--repeat` stream in flat memory on today's CLI, and does seeded output stay the same?
 - Can a repeat inside a template, and nested ones, write to the output as they go, so the library and the CLI need no whole result string?
 - What would the load check in `internal/engine/fence/graph.go` bound instead of a count, given goal 5.4's rule that errors surface at load?
 - Once item 393 builds `--emit`: how does `{/run.<template>}` hold a parent's rows while its children render, and what bounds that? The other questions don't wait for it.
 
 The answer is a decision in `docs/decisions.md`, replacing "The repeat cap bounds renders, not bytes" where it changes, and a plan item for the change. Goal 12 may need new wording, which is the maintainer's.
 
-If the cap changes, change AGENTS.md's rule that calls it "a million rows", and the public texts that say so, in the same chunk.
+If `MaxRepeat` changes, change the public texts that state it in the same chunk.
 
 ### 36. Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.
 

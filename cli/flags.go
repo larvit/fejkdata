@@ -3,11 +3,10 @@ package cli
 import (
 	"encoding/csv"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/larvit/fejkdata"
 )
 
 type flagDef struct {
@@ -79,11 +78,12 @@ func ParseToday(text string) (time.Time, error) {
 	return day, nil
 }
 
-// ParseRepeat reads a count of renders as --repeat does.
+// ParseRepeat reads a count of renders as --repeat and --emit do: any int from 0 up. --repeat
+// streams each render, so its count costs time, not memory.
 func ParseRepeat(text string) (int, error) {
 	n, err := strconv.Atoi(text)
-	if err != nil || n < 0 || n > fejkdata.MaxRepeat {
-		return 0, fmt.Errorf("needs an integer in 0..%d, got %q", fejkdata.MaxRepeat, text)
+	if err != nil || n < 0 {
+		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", math.MaxInt, text)
 	}
 	return n, nil
 }

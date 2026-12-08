@@ -27,6 +27,7 @@ with its replacement, and each removed path, column or flag.
 
 ### Added
 
+- `--repeat` and each `--emit` count take any whole number from 0 up, where 1048576 was the most. `--repeat` streams each row. A linked run holds in memory every row a child may read, as before. The npm and Python packages take any `repeat` too, and npm still refuses output past 512 MB.
 - Under `--emit`, `--table <template>=<target>` names one template's INSERT or COPY target, so `--table auth.users=auth.users` writes the template `auth.users` to `"auth"."users"` beside a template `public.users`, which writes to `"users"`. `--emit` refused any `--table` before.
 - `invalid` is a fourth kind in `data-listing/paths.json`: values that are wrong on purpose. A path holds it only where `invalid` is a whole word of its name. `misc.edge-name` draws made-up names that break an assumption about names, such as `Ng` or `J`, and `misc.edge-name-invalid` draws names a validator should refuse, such as an empty name or one with markup. Each row's `breaks` column says which belief it breaks, or in the invalid table which rule, and `{/misc.edge-name as n}{n} {n.breaks}` prints both.
 - `fr_FR.department.commune-code` prints a department's code and a commune number in it as five characters, such as `75056`, `2A004` or `97105`: the place of birth in a NIR.

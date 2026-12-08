@@ -98,7 +98,7 @@ that reads /run loads only under --emit.
                          (default: an empty field); refused under any other format
       --out-dir D        the folder --emit writes to, one file per template, named T.F for its --format
                          (created where missing); without it every template goes to stdout
-  -n, --repeat N         render the template N times, 0..1048576 (default 1); 0 prints nothing,
+  -n, --repeat N         render the template N times, 0 or more (default 1); 0 prints nothing,
                          [] under --format json, or the header under --format csv or tsv
   -s, --seed N           same seed, date, data and versions: identical output (default: a random seed)
       --separator S      string between repeated renders (default empty); refused with a record
@@ -186,8 +186,8 @@ func (in invocation) options(modules []fs.FS, sys system) []fejkdata.Option {
 	return append(opts, fejkdata.WithSeed(seed), fejkdata.WithToday(today))
 }
 
-// write streams the input's renders to w, repeat of them joined by the separator; a write
-// failure surfaces from Flush, bufio keeping the first one.
+// write streams the input's renders to w, repeat of them joined by the separator, and stops at
+// the first write w refuses: bufio keeps that error and returns it from every later write.
 func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error {
 	if in.format != "text" {
 		return in.writeRecords(f, src, w)
@@ -201,7 +201,9 @@ func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error 
 		if i > 0 {
 			out.WriteString(in.separator)
 		}
-		out.WriteString(t.Fake())
+		if _, err := out.WriteString(t.Fake()); err != nil {
+			return err
+		}
 	}
 	return out.Flush()
 }
