@@ -195,7 +195,7 @@ func TestEachRunsHoldsWhatItsBuiltinPrintsAndNoMore(t *testing.T) {
 			}
 			want := alphabetOfEachCharacter(runs)
 			draw := Prep(c.name, c.args)
-			printedAtEachCharacter(t, call, 5000, len(want), func() string { return draw(s, "", nil) }, func(i int, got string) {
+			printedAtEachCharacter(t, call, 5000, len(want), func() string { return draw(s, nil, nil) }, func(i int, got string) {
 				if got != want[i] {
 					t.Errorf("%s at %d printed %q, where its runs hold %q", call, i, got, want[i])
 				}

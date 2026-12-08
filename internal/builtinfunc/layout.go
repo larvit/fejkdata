@@ -130,7 +130,7 @@ func datePrep(a []string, _ parsed) Call {
 		panic(invariant.Broken("builtin args %q reached prep unvalidated: %v", a[:2], err))
 	}
 	layout := layoutOf(a[2])
-	return func(s *drawstate.State, _ string, _ []string) string {
+	return func(s *drawstate.State, _ []byte, _ []string) string {
 		start := from.on(s.Today()).Unix()
 		span := int(to.on(s.Today()).Unix()-start) + 86400
 		return time.Unix(start+int64(s.IntN(span)), 0).UTC().Format(layout)
@@ -143,7 +143,7 @@ func datePrep(a []string, _ parsed) Call {
 // year a person turns 100. Valid while no builtin needs a part of the date finer than the year to count an age.
 func bornPrep(a []string, p parsed) Call {
 	lo, hi, layout := p.ints[0], p.ints[1], layoutOf(a[2])
-	return func(s *drawstate.State, _ string, _ []string) string {
+	return func(s *drawstate.State, _ []byte, _ []string) string {
 		today := s.Today()
 		start := time.Date(today.Year()-hi, 1, 1, 0, 0, 0, 0, time.UTC).Unix()
 		end := min(time.Date(today.Year()-lo, 12, 31, 0, 0, 0, 0, time.UTC).Unix(), today.Unix())
@@ -152,7 +152,7 @@ func bornPrep(a []string, p parsed) Call {
 }
 func timePrep(a []string, _ parsed) Call {
 	layout := layoutOf(a[0])
-	return func(s *drawstate.State, _ string, _ []string) string {
+	return func(s *drawstate.State, _ []byte, _ []string) string {
 		return time.Unix(int64(s.IntN(86400)), 0).UTC().Format(layout)
 	}
 }

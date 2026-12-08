@@ -27,8 +27,8 @@ func cprArg(a []string) error {
 // office publishes no frequency. A year outside 1858 to 2057, which the table can't write, renders
 // nothing; the load can't refuse it, since the year depends on today, which the load doesn't see.
 func cprPrep([]string, parsed) Call {
-	return func(s *drawstate.State, emitted string, operands []string) string {
-		date, yy := lastSixDigits(emitted)
+	return func(s *drawstate.State, emitted []byte, operands []string) string {
+		date, yy := lastSixDigits(string(emitted))
 		sevenths := cprSeventhDigits(latestYear(s.Today().Year(), yy))
 		if sevenths == "" {
 			return ""

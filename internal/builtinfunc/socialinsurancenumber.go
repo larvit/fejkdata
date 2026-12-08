@@ -11,7 +11,7 @@ import (
 var socialInsuranceNumberWeights = [10]int{3, 7, 9, 0, 5, 8, 4, 2, 1, 6}
 
 func socialInsuranceNumberPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		d, ok := IDDate(operands[0])
 		if !ok {
 			return ""

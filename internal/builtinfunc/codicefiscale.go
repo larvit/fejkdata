@@ -35,7 +35,7 @@ var codiceFiscaleOdd = [36]int{1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 1, 0, 5, 7, 9,
 // it.codicefiscale: six consonants, the year as two digits, the month's letter, the day, plus 40
 // for a woman, a comune's code and a check letter.
 func codiceFiscalePrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex := provenDigit("codicefiscale", operands[0])
 		d, ok := IDDate(operands[1])
 		if !ok {

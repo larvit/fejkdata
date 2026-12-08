@@ -18,7 +18,7 @@ const (
 // remainder is 10, which that checker writes as 0 and a checker that wants the whole number
 // divisible by 11 refuses.
 func rodneCisloPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex := provenDigit("rodnecislo", operands[0])
 		d, ok := IDDate(operands[1])
 		if !ok || d.Year() < rodneCisloFirstYear || d.Year() > rodneCisloLastYear {

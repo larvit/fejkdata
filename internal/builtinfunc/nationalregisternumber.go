@@ -13,7 +13,7 @@ import (
 // publishes 000 or 999 as unassigned, so the draw stays within those ranges. The number holds no
 // century, so a day in the 1800s prints the digits of the 1900s.
 func nationalRegisterNumberPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex := provenDigit("nationalregisternumber", operands[0])
 		d, ok := IDDate(operands[1])
 		if !ok {

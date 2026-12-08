@@ -30,8 +30,8 @@ func luhnPrep(_ []string, p parsed) Call {
 	if len(p.ints) == 1 {
 		n = p.ints[0]
 	}
-	return func(_ *drawstate.State, emitted string, _ []string) string {
-		return string(rune('0' + luhnCheck(lastDigits(emitted, n))))
+	return func(_ *drawstate.State, emitted []byte, _ []string) string {
+		return string(rune('0' + luhnCheck(lastDigits(string(emitted), n))))
 	}
 }
 

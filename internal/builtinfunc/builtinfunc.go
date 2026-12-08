@@ -17,8 +17,9 @@ import (
 
 // Call is a builtin prepared for one call site: its args already parsed. It reads the
 // output emitted so far in the current expansion (a derivation's payload) and the
-// values of the operands it named, which the caller read for it.
-type Call func(s *drawstate.State, emitted string, operands []string) string
+// values of the operands it named, which the caller read for it. emitted is the render's
+// own buffer, so a call reads it only while it runs and never keeps it.
+type Call func(s *drawstate.State, emitted []byte, operands []string) string
 
 // builtin is a format-string function invoked as {name(args)}. Its Call stays pure over its
 // inputs, so seeded output is reproducible. arity is the exact arg count, or -1 for variadic,

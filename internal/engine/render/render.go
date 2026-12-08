@@ -1,8 +1,6 @@
 package render
 
 import (
-	"strings"
-
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
@@ -18,23 +16,30 @@ func Walk(s *drawstate.State, root tree.Node, steps []tree.PathStep, pins *tree.
 // Pinned renders n once, in the rows pins holds.
 func Pinned(s *drawstate.State, n tree.Node, pins *tree.PinSet) string {
 	var fakes rewordFakes
-	return render(s, n, renderEnv{frames: freshFrames(scopeAround(n)), fakes: &fakes}.at(n, pins))
+	return rendered(s, n, renderEnv{frames: freshFrames(scopeAround(n)), fakes: &fakes}.at(n, pins))
 }
 
 // Once renders n once, outside any row.
 func Once(s *drawstate.State, n tree.Node) string {
 	var fakes rewordFakes
-	return render(s, n, renderEnv{fakes: &fakes})
+	return rendered(s, n, renderEnv{fakes: &fakes})
 }
 
-// Take a child this switch renders from a Rendered method of tree/renderedge.go, or
+// rendered renders n into a string of its own.
+func rendered(s *drawstate.State, n tree.Node, env renderEnv) string {
+	start := len(s.Text)
+	return render(s, n, env).owned(s, start).text
+}
+
+// render renders n: a string it holds already, such as a table's cell, or text it writes to
+// s.Text. Take a child this switch renders from a Rendered method of tree/renderedge.go, or
 // tree.RenderEdges doesn't list it and the fences miss it.
-func render(s *drawstate.State, n tree.Node, env renderEnv) string {
+func render(s *drawstate.State, n tree.Node, env renderEnv) readValue {
 	switch n := n.(type) {
 	case *tree.Choice:
 		return render(s, drawItem(s, n), env)
 	case *tree.NullItem:
-		return ""
+		return readValue{}
 	case *tree.Table:
 		env.row = Row{Table: n, Index: env.drawRowOf(s, n)}
 		return expand(s, n.RenderedFormat(), env)
@@ -50,44 +55,40 @@ func render(s *drawstate.State, n tree.Node, env renderEnv) string {
 }
 
 // renderColumn renders column c of the row env holds for c's table.
-func renderColumn(s *drawstate.State, c *tree.TableColumn, env renderEnv) string {
+func renderColumn(s *drawstate.State, c *tree.TableColumn, env renderEnv) readValue {
 	row := env.rowOf(c.Table())
 	if cell := c.RenderedCell(row); cell != nil {
 		return render(s, cell, env)
 	}
-	return c.Table().Rows().Cell(row, c.Index())
+	return readValue{text: c.Table().Rows().Cell(row, c.Index())}
 }
 
 // renderTemplate renders t, inside the name scope t opens where it binds names of its own.
-func renderTemplate(s *drawstate.State, t *tree.Template, env renderEnv) string {
+func renderTemplate(s *drawstate.State, t *tree.Template, env renderEnv) readValue {
 	if t.Repeat() != 1 {
 		return renderRepeat(s, t, env)
 	}
 	if lit, fixed := t.FixedText(); fixed {
-		return lit
+		return readValue{text: lit}
 	}
 	return expand(s, t, env.inScopeOf(t))
 }
 
 // renderRepeat renders each iteration of t inside the name scopes rendering t, where a name bound
 // outside t keeps its pick, and a name t binds takes a fresh pick.
-func renderRepeat(s *drawstate.State, t *tree.Template, env renderEnv) string {
-	var b strings.Builder
-	b.Grow(t.Repeat() * (t.Compiled().Grow() + len(t.Separator())))
+func renderRepeat(s *drawstate.State, t *tree.Template, env renderEnv) readValue {
 	own := t.OwnScope()
 	for i := 0; i < t.Repeat(); i++ {
 		if i > 0 {
-			b.WriteString(t.Separator())
-		}
-		if own == nil {
-			b.WriteString(expand(s, t, env))
-			continue
+			s.Text = append(s.Text, t.Separator()...)
 		}
 		iteration := env
-		iteration.frames = env.frames.with(own)
-		b.WriteString(expand(s, t, iteration))
+		if own != nil {
+			iteration.frames = env.frames.with(own)
+		}
+		expand(s, t, iteration)
 	}
-	return b.String()
+	return readValue{written: true}
 }
 
 func drawItem(s *drawstate.State, c *tree.Choice) tree.Node {
@@ -97,25 +98,28 @@ func drawItem(s *drawstate.State, c *tree.Choice) tree.Node {
 	return c.RenderedItem(s.Weighted(c.Cum()))
 }
 
-func expand(s *drawstate.State, t *tree.Template, env renderEnv) string {
-	var b strings.Builder
-	b.Grow(t.Compiled().Grow())
+// expand writes t's text to s.Text.
+func expand(s *drawstate.State, t *tree.Template, env renderEnv) readValue {
+	start := len(s.Text)
 	ops := t.Compiled().Ops()
 	for i := range ops {
 		o := &ops[i]
 		switch tok := o.Token(); {
 		case tok.Kind == grammar.LiteralRun:
-			b.WriteString(tok.Lit)
+			s.Text = append(s.Text, tok.Lit...)
 		case tok.Kind == grammar.NameBind: // its draw prints where the name is read
 		case o.Draw() != nil:
-			b.WriteString(drawToken(s, t, env, o.Draw(), b.String()))
+			text := drawToken(s, t, env, o.Draw(), start)
+			s.Text = append(s.Text, text...)
 		case tok.Kind == grammar.PathRead:
-			b.WriteString(readField(s, t, env, o.Alternatives()[s.IntN(len(o.Alternatives()))]).text)
+			readField(s, t, env, o.Alternatives()[s.IntN(len(o.Alternatives()))]).appendTo(s)
 		case tok.Kind == grammar.BuiltinCall:
-			b.WriteString(o.Call()(s, b.String(), readOperands(s, t, env, o))) // b.String() is the output so far
+			operands := readOperands(s, t, env, o)
+			text := o.Call()(s, s.Text[start:], operands) // s.Text[start:] is the output so far
+			s.Text = append(s.Text, text...)
 		}
 	}
-	return b.String()
+	return readValue{written: true}
 }
 
 // readOperands renders each operand of o's call.
@@ -125,7 +129,8 @@ func readOperands(s *drawstate.State, t *tree.Template, env renderEnv, o *tree.O
 	}
 	operands := make([]string, len(o.Operands()))
 	for j, a := range o.Operands() {
-		operands[j] = readField(s, t, env, a).text
+		start := len(s.Text)
+		operands[j] = readField(s, t, env, a).owned(s, start).text
 	}
 	return operands
 }
@@ -175,7 +180,7 @@ func renderLeaf(s *drawstate.State, n tree.Node, env renderEnv) readValue {
 			return r
 		}
 	}
-	return readValue{text: render(s, n, env)}
+	return render(s, n, env)
 }
 
 // drawThroughChoices draws a choice's variant. Nested choices unwrap too: a draw is one value,

@@ -71,7 +71,7 @@ func tickPrep(a []string, p parsed) Call {
 	}
 	step, jitter, layout := int64(p.ints[0]), p.ints[1], layoutOf(a[3])
 	counter := "tick(" + strings.Join(a, ",") + ")"
-	return func(s *drawstate.State, _ string, _ []string) string {
+	return func(s *drawstate.State, _ []byte, _ []string) string {
 		offset := int64(s.Seq(counter)-1)*step + int64(s.IntN(jitter+1))
 		return time.Unix(start.Unix()+offset, int64(start.Nanosecond())).UTC().Format(layout)
 	}

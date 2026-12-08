@@ -48,8 +48,8 @@ func hetuPrep(a []string, _ parsed) Call {
 	if len(a) == 2 {
 		individuals = hetuIssued
 	}
-	return func(s *drawstate.State, emitted string, operands []string) string {
-		date, yy := lastSixDigits(emitted)
+	return func(s *drawstate.State, emitted []byte, operands []string) string {
+		date, yy := lastSixDigits(string(emitted))
 		sign := hetuSign(s.Today().Year(), yy)
 		if sign == 0 {
 			return ""

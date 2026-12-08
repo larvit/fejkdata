@@ -22,7 +22,7 @@ func pathArgs(a []string) error {
 }
 
 func renderedByFejkdata([]string, parsed) Call {
-	return func(*drawstate.State, string, []string) string {
+	return func(*drawstate.State, []byte, []string) string {
 		panic(invariant.Broken("{%s()} renders in package fejkdata, which holds its words", RewordName))
 	}
 }

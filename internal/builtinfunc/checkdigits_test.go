@@ -9,7 +9,7 @@ import (
 )
 
 func derived(name, emitted string) string {
-	return Prep(name, nil)(drawstate.New(1, time.Time{}), emitted, nil)
+	return Prep(name, nil)(drawstate.New(1, time.Time{}), []byte(emitted), nil)
 }
 
 func TestIsinCompletesPublishedIdentifiers(t *testing.T) {
@@ -112,7 +112,7 @@ func TestVinDrawsAWholeVinOfTheWmiThatPassesItsCheck(t *testing.T) {
 	call := Prep("vin", []string{"1M8"})
 	s := drawstate.New(1, time.Time{})
 	for range 500 {
-		vin := call(s, "", nil)
+		vin := call(s, nil, nil)
 		if !strings.HasPrefix(vin, "1M8") || !vinValid(vin) {
 			t.Fatalf("vin(1M8) = %q, want 17 characters from 1M8 whose position 9 passes", vin)
 		}
@@ -144,7 +144,7 @@ func TestVinDrawsEveryPositionButTheWmiAndTheCheckAfresh(t *testing.T) {
 		seen[i] = map[byte]bool{}
 	}
 	for range 300 {
-		vin := call(s, "", nil)
+		vin := call(s, nil, nil)
 		for i := range vin {
 			seen[i][vin[i]] = true
 		}

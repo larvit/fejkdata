@@ -70,19 +70,19 @@ var builtins = withTransforms(map[string]builtin{
 	"lower": {calls: []string{"lower(n)"}, arity: 1, checkArgs: countArg, prep: chars(lowerLetters), avoids: charRuns(lowerLetters, 'a')},
 	"base64": {calls: []string{"base64(n)"}, arity: 1, checkArgs: countArg, avoids: base64Runs, prep: func(_ []string, p parsed) Call {
 		n := p.ints[0]
-		return func(s *drawstate.State, _ string, _ []string) string {
+		return func(s *drawstate.State, _ []byte, _ []string) string {
 			return base64.StdEncoding.EncodeToString(randBytes(s, n))
 		}
 	}},
 	"int": {calls: []string{"int(min,max)"}, arity: 2, checkArgs: intRangeArgs, leastDigits: leastIntDigits, shapes: intShapes, prep: func(_ []string, p parsed) Call {
 		lo, span := p.ints[0], p.ints[1]-p.ints[0]+1
-		return func(s *drawstate.State, _ string, _ []string) string { return strconv.Itoa(lo + s.IntN(span)) }
+		return func(s *drawstate.State, _ []byte, _ []string) string { return strconv.Itoa(lo + s.IntN(span)) }
 	}, prints: datatype.Integer, proveNumber: func(token string, prints datatype.DataType, p parsed) proven.Facts {
 		return proven.Printing(token, prints, proven.Bounded(float64(p.ints[0]), float64(p.ints[1]), true))
 	}},
 	"float": {calls: []string{"float(min,max,dp)"}, arity: 3, checkArgs: floatArgs, prep: func(_ []string, p parsed) Call {
 		lo, hi, dp := p.floats[0], p.floats[1], p.ints[0]
-		return func(s *drawstate.State, _ string, _ []string) string {
+		return func(s *drawstate.State, _ []byte, _ []string) string {
 			return formatFloat(lo+s.Float64()*(hi-lo), dp)
 		}
 	}, prints: datatype.Number, proveNumber: func(token string, _ datatype.DataType, p parsed) proven.Facts {
@@ -90,7 +90,7 @@ var builtins = withTransforms(map[string]builtin{
 	}},
 	"iban": {calls: []string{"iban(CC)"}, arity: 1, checkArgs: plain(ibanArg), prep: func(a []string, _ parsed) Call {
 		cc := a[0]
-		return func(s *drawstate.State, _ string, _ []string) string { return iban(s, cc) }
+		return func(s *drawstate.State, _ []byte, _ []string) string { return iban(s, cc) }
 	}},
 	"vin":       {calls: []string{"vin(WMI)"}, arity: 1, checkArgs: plain(vinArg), prep: vinPrep},
 	"date":      {calls: []string{"date(from,to,'layout')"}, arity: -1, checkArgs: plain(dateArgs), prep: datePrep, shapes: dateShapes},
@@ -108,7 +108,7 @@ var builtins = withTransforms(map[string]builtin{
 		if len(a) == 1 {
 			key = a[0]
 		}
-		return func(s *drawstate.State, _ string, _ []string) string {
+		return func(s *drawstate.State, _ []byte, _ []string) string {
 			return strconv.FormatUint(s.Seq(key), 10)
 		}
 	}, prints: datatype.Integer, proveNumber: func(token string, prints datatype.DataType, _ parsed) proven.Facts {
@@ -121,18 +121,18 @@ var builtins = withTransforms(map[string]builtin{
 // sample of n characters drawn from an alphabet.
 func derive(f func(emitted string) string) func([]string, parsed) Call {
 	return func([]string, parsed) Call {
-		return func(_ *drawstate.State, emitted string, _ []string) string { return f(emitted) }
+		return func(_ *drawstate.State, emitted []byte, _ []string) string { return f(string(emitted)) }
 	}
 }
 func sample(f func(rng) string) func([]string, parsed) Call {
 	return func([]string, parsed) Call {
-		return func(s *drawstate.State, _ string, _ []string) string { return f(s) }
+		return func(s *drawstate.State, _ []byte, _ []string) string { return f(s) }
 	}
 }
 func chars(alphabet string) func([]string, parsed) Call {
 	return func(_ []string, p parsed) Call {
 		n := p.ints[0]
-		return func(s *drawstate.State, _ string, _ []string) string { return randChars(s, n, alphabet) }
+		return func(s *drawstate.State, _ []byte, _ []string) string { return randChars(s, n, alphabet) }
 	}
 }
 

@@ -16,7 +16,8 @@ type fakeKey struct {
 }
 
 func drawReword(d *tree.RewordDraw, s *drawstate.State, t *tree.Template, env renderEnv) string {
-	return reword(d.Words(), s, env.fakes, readField(s, t, env, *d.Text()).text)
+	start := len(s.Text)
+	return reword(d.Words(), s, env.fakes, readField(s, t, env, *d.Text()).owned(s, start).text)
 }
 
 // reword rewrites each run of letters in text as a word of its length, or of the nearest length

@@ -6,10 +6,30 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// readValue is what one read drew: its text, and whether it landed on a null.
+// readValue is what one read drew: its text, and whether it landed on a null. Where written is
+// set, the text is not in text but at the end of s.Text, where the read wrote it.
 type readValue struct {
-	text string
-	null bool
+	text    string
+	null    bool
+	written bool
+}
+
+// appendTo puts v's text at the end of s.Text, where the read did not write it there already.
+func (v readValue) appendTo(s *drawstate.State) {
+	if !v.written {
+		s.Text = append(s.Text, v.text...)
+	}
+}
+
+// owned is v with its text in a string of its own, where it was written to s.Text from start; it
+// takes that text back off s.Text.
+func (v readValue) owned(s *drawstate.State, start int) readValue {
+	if !v.written {
+		return v
+	}
+	v.text, v.written = string(s.Text[start:]), false
+	s.Text = s.Text[:start]
+	return v
 }
 
 // rewordFakes is the fakes a render's {reword()} calls drew, which last the whole render: each

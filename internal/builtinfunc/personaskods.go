@@ -28,7 +28,7 @@ const personasKodsUndated = "32"
 // the register gives, so the serial number is drawn evenly from 000 to 999. The code holds no sex
 // digit.
 func personasKodsPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		date := operands[0]
 		d, ok := IDDate(date)
 		if !ok {

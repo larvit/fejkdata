@@ -66,33 +66,78 @@ func (r *Record) CSVLine() string { return r.csvLine("") }
 // csvLine is CSVLine with a null column written as text, and any other value equal to text
 // quoted, so a reader keeps it as a value.
 func (r *Record) csvLine(text string) string {
-	null := text
-	if text != "" {
-		null = csvField(text)
-	}
-	fields := make([]string, len(r.columns))
+	var b strings.Builder
+	b.Grow(r.csvSize(text))
 	for i, c := range r.columns {
-		fields[i] = literal(c, csvField, "")
-		if c.Null {
-			fields[i] = null
-		} else if c.Value == text {
-			fields[i] = csvQuoted(c.Value)
+		if i > 0 {
+			b.WriteByte(',')
 		}
+		writeCSVValue(&b, c, text)
 	}
-	return strings.Join(fields, ",")
+	return b.String()
+}
+
+// csvSize is the length of r's CSV line where no value holds a quote to double: each value, or
+// text for a null, in quotes and followed by a comma.
+func (r *Record) csvSize(text string) int {
+	n := 0
+	for _, c := range r.columns {
+		n += max(len(c.Value), len(text)) + 3
+	}
+	return n
+}
+
+// writeCSVValue writes c as csvLine does.
+func writeCSVValue(b *strings.Builder, c Column, text string) {
+	switch {
+	case c.Null:
+		if text != "" {
+			writeCSVField(b, text)
+		}
+	case c.Value == text:
+		writeCSVQuoted(b, c.Value)
+	case c.DataType == DataTypeString:
+		writeCSVField(b, c.Value)
+	default:
+		b.WriteString(c.Value)
+	}
 }
 
 // csvField quotes a field where encoding/csv would, which the CLI's --null-text check relies on, and
 // an empty one too.
 func csvField(s string) string {
-	first, _ := utf8.DecodeRuneInString(s)
-	if s == "" || s == `\.` || strings.ContainsAny(s, "\",\r\n") || unicode.IsSpace(first) {
-		return csvQuoted(s)
+	if !csvQuotes(s) {
+		return s
 	}
-	return s
+	var b strings.Builder
+	writeCSVQuoted(&b, s)
+	return b.String()
 }
 
-func csvQuoted(s string) string { return `"` + strings.ReplaceAll(s, `"`, `""`) + `"` }
+func writeCSVField(b *strings.Builder, s string) {
+	if csvQuotes(s) {
+		writeCSVQuoted(b, s)
+		return
+	}
+	b.WriteString(s)
+}
+
+func csvQuotes(s string) bool {
+	first, _ := utf8.DecodeRuneInString(s)
+	return s == "" || s == `\.` || strings.ContainsAny(s, "\",\r\n") || unicode.IsSpace(first)
+}
+
+// writeCSVQuoted writes s in quotes, with each quote in it doubled.
+func writeCSVQuoted(b *strings.Builder, s string) {
+	b.WriteByte('"')
+	for i := strings.IndexByte(s, '"'); i >= 0; i = strings.IndexByte(s, '"') {
+		b.WriteString(s[:i+1])
+		b.WriteByte('"')
+		s = s[i+1:]
+	}
+	b.WriteString(s)
+	b.WriteByte('"')
+}
 
 // TSVHeader renders the column names as one tab-separated line, the header of a table.
 func (r *Record) TSVHeader() string {
