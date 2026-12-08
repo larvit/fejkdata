@@ -537,7 +537,7 @@ func TestRunRepeatRefusesACountBelowZeroOrPastAnInt(t *testing.T) {
 	} {
 		t.Run(argsName(args), func(t *testing.T) {
 			code, out, errb := runOut("{/sv_SE.word}", args...)
-			if code != 2 || out != "" || !strings.Contains(errb, "an integer of 0 or more") {
+			if code != 2 || out != "" || !strings.Contains(errb, "an integer from 0 to 9223372036854775807") {
 				t.Errorf("run(%v) = %d, %q, %q, want misuse naming the range", args, code, out, errb)
 			}
 		})

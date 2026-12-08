@@ -127,8 +127,8 @@ func TestParsersReadSeedTodayAndRepeatAsTheFlagsDo(t *testing.T) {
 		`needs an unsigned integer, got "-1"`:                             second(ParseSeed("-1")),
 		`needs a date as YYYY-MM-DD, from year 1000 on, got "0999-01-01"`: second(ParseToday("0999-01-01")),
 		`needs a date as YYYY-MM-DD, from year 1000 on, got "today"`:      second(ParseToday("today")),
-		`needs an integer of 0 or more, got "9223372036854775808"`:        second(ParseRepeat("9223372036854775808")),
-		`needs an integer of 0 or more, got "-1"`:                         second(ParseRepeat("-1")),
+		`needs an integer from 0 to 9223372036854775807, got "9223372036854775808"`:        second(ParseRepeat("9223372036854775808")),
+		`needs an integer from 0 to 9223372036854775807, got "-1"`:                         second(ParseRepeat("-1")),
 	} {
 		if err == nil || err.Error() != want {
 			t.Errorf("error = %v, want %s", err, want)
