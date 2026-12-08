@@ -1,5 +1,8 @@
 import re
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from geo_test import script
 
@@ -51,6 +54,19 @@ class Rows(unittest.TestCase):
 		self.assertEqual(starts["0310"], "{digits(1)}")
 		for row in phone_lt.rows():
 			self.assertTrue(row["subscriber"].startswith(row["subscriber-start"].replace("{digits(1)}", "{digits(")), row["area"])
+
+
+class Main(unittest.TestCase):
+	def test_the_table_holds_each_row_s_subscriber_start_and_length(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			out = Path(folder, "phone-fixed-prefix.tsv")
+			with mock.patch("sys.argv", ["phone-lt.py", "--out", str(out)]):
+				phone_lt.main()
+			lines = out.read_text(encoding="utf-8").splitlines()
+		self.assertEqual(lines[:2], [
+			"area\tname\tndc\tsubscriber\tsubscriber-start\tphone-subscriber-length",
+			"05\tVilnius\t5\t2{int(0,7)}{digits(1)} {digits(4)}\t2{int(0,7)}\t7",
+		])
 
 
 if __name__ == "__main__":

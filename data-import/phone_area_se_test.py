@@ -1,6 +1,10 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 from geo_test import script
+
+import tsv
 
 phone_area_se = script("phone-area-se")
 
@@ -23,6 +27,17 @@ class AreaRows(unittest.TestCase):
 		self.assertEqual(rows["0100"]["subscriber"], "{.phone-subscriber.digits-5-6}")
 		self.assertEqual(rows["0100"]["phone-subscriber-length"], "5-6")
 		self.assertEqual(rows["08"]["phone-subscriber-length"], "6-8")
+
+	def test_the_written_columns_hold_the_link_to_the_lengths(self) -> None:
+		text = "".join(f"{100 + i} (NDC) 9 8 Geographic number - Area code for Place " for i in range(264))
+		with tempfile.TemporaryDirectory() as folder:
+			out = Path(folder, "phone-area.tsv")
+			tsv.write(out, phone_area_se.COLUMNS, phone_area_se.area_rows(text + "2024-01-08 "), templates=("subscriber",))
+			lines = out.read_text(encoding="utf-8").splitlines()
+		self.assertEqual(lines[:2], [
+			"area\tndc\tname\tsubscriber\tphone-subscriber-length",
+			"0100\t100\tPlace\t{.phone-subscriber.digits-5-6}\t5-6",
+		])
 
 
 if __name__ == "__main__":

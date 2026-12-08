@@ -116,7 +116,7 @@ func TestNynorskPhoneMobileAndFixedAreBokmalsOwn(t *testing.T) {
 	}
 }
 
-// Every locale with a phone-mobile and a phone-fixed, by the territory whose calling code its numbers open with.
+// The territory whose calling code a locale's numbers open with.
 var phoneTerritories = map[string]string{
 	"da_DK": "DK", "de_DE": "DE", "en_GB": "GB", "en_US": "US", "et_EE": "EE", "fi_FI": "FI",
 	"fr_FR": "FR", "lt_LT": "LT", "lv_LV": "LV", "nb_NO": "NO", "nn_NO": "NO", "sv_SE": "SE",
@@ -126,17 +126,21 @@ var e164 = regexp.MustCompile(`\A\+[1-9]\d{1,14}\z`)
 
 func eachPhoneKind(t *testing.T, test func(t *testing.T, locale, path string)) {
 	t.Helper()
-	for locale := range phoneTerritories {
+	eachLocale(t, ships(t, "phone-mobile"), func(t *testing.T, l shippedLocale) {
 		for _, path := range []string{"phone-mobile", "phone-fixed"} {
-			t.Run(locale+"."+path, func(t *testing.T) { test(t, locale, path) })
+			t.Run(path, func(t *testing.T) { test(t, l.name, path) })
 		}
-	}
+	})
 }
 
 func TestLocalePhoneE164IsItsInternationalFormWithoutSpacesAndItsNationalNumberBehindTheCallingCode(t *testing.T) {
 	eachPhoneKind(t, func(t *testing.T, locale, path string) {
+		territory, ok := phoneTerritories[locale]
+		if !ok {
+			t.Fatalf("%s ships phone-mobile, and phoneTerritories names no territory for it", locale)
+		}
 		f := shipped(t, fejkdata.WithSeed(7))
-		callingCode := "+" + fejktest.Fake(t, f, "misc.territory["+phoneTerritories[locale]+"].calling-code")
+		callingCode := "+" + fejktest.Fake(t, f, "misc.territory["+territory+"].calling-code")
 		fejktest.EachDraw(2000, func() string {
 			return fejktest.FakeTemplate(t, f, "{/"+locale+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}")
 		}, func(got string) {
@@ -158,14 +162,19 @@ func TestLocalePhoneE164IsItsInternationalFormWithoutSpacesAndItsNationalNumberB
 	})
 }
 
-// The table a locale's phone-mobile or phone-fixed draws its area code from, or "" where it draws none.
-func phoneAreaTable(locale, path string) string {
-	for _, table := range []string{path + "-prefix", "phone-area"} {
-		if _, err := os.Stat(locale + "/" + table + ".tsv"); err == nil && (table != "phone-area" || path == "phone-fixed") {
-			return table
-		}
-	}
-	return ""
+// Each phone-mobile and phone-fixed that draws its area code from a table holding a subscriber, with that table.
+var phoneSubscriberTables = []struct{ locale, path, table string }{
+	{"de_DE", "phone-fixed", "phone-fixed-prefix"},
+	{"de_DE", "phone-mobile", "phone-mobile-prefix"},
+	{"en_GB", "phone-fixed", "phone-fixed-prefix"},
+	{"en_GB", "phone-mobile", "phone-mobile-prefix"},
+	{"fi_FI", "phone-fixed", "phone-fixed-prefix"},
+	{"fi_FI", "phone-mobile", "phone-mobile-prefix"},
+	{"fr_FR", "phone-fixed", "phone-fixed-prefix"},
+	{"fr_FR", "phone-mobile", "phone-mobile-prefix"},
+	{"lt_LT", "phone-fixed", "phone-fixed-prefix"},
+	{"lt_LT", "phone-mobile", "phone-mobile-prefix"},
+	{"sv_SE", "phone-fixed", "phone-area"},
 }
 
 // How many digits each subscriber cell of a table draws, by the cell's text.
@@ -186,30 +195,28 @@ func subscriberLengths(t *testing.T, f *fejkdata.Generator, locale, table string
 }
 
 func TestLocalePhoneNationalNumberIsAnAreaCodeOfItsTableAndASubscriberOfThatCodesLength(t *testing.T) {
-	eachPhoneKind(t, func(t *testing.T, locale, path string) {
-		table := phoneAreaTable(locale, path)
-		if table == "" {
-			t.Skip("draws no area code from a table")
-		}
-		rows := fejktest.TSVRows(t, locale+"/"+table+".tsv")
-		if _, ok := rows[0]["subscriber"]; !ok {
-			t.Skip("its table holds no subscriber")
-		}
-		f := shipped(t, fejkdata.WithSeed(3))
-		lengths := subscriberLengths(t, f, locale, table, rows)
-		byCode := map[string]map[int]bool{}
-		for _, row := range rows {
-			byCode[fejktest.DigitsOnly(row["ndc"])] = lengths[row["subscriber"]]
-		}
-		fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, locale+"."+path+".national-number") }, func(n string) {
-			for i := 1; i < len(n); i++ {
-				if byCode[n[:i]][len(n)-i] {
-					return
+	for _, l := range phoneSubscriberTables {
+		t.Run(l.locale+"."+l.path, func(t *testing.T) {
+			rows := fejktest.TSVRows(t, l.locale+"/"+l.table+".tsv")
+			f := shipped(t, fejkdata.WithSeed(3))
+			lengths := subscriberLengths(t, f, l.locale, l.table, rows)
+			byCode := map[string]map[int]bool{}
+			for _, row := range rows {
+				if row["ndc"] == "" || row["subscriber"] == "" {
+					t.Fatalf("%s holds a row without an ndc or a subscriber: %v", l.table, row)
 				}
+				byCode[fejktest.DigitsOnly(row["ndc"])] = lengths[row["subscriber"]]
 			}
-			t.Fatalf("national-number %q opens with no code of %s that takes a subscriber of the digits behind it", n, table)
+			fejktest.EachDraw(3000, func() string { return fejktest.Fake(t, f, l.locale+"."+l.path+".national-number") }, func(n string) {
+				for i := 1; i < len(n); i++ {
+					if byCode[n[:i]][len(n)-i] {
+						return
+					}
+				}
+				t.Fatalf("national-number %q opens with no code of %s that takes a subscriber of the digits behind it", n, l.table)
+			})
 		})
-	})
+	}
 }
 
 func TestLocalePhoneDigitsColumnIsItsColumnWithoutSpaces(t *testing.T) {
