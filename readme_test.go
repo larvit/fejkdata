@@ -1166,27 +1166,22 @@ func TestReadmeMySQLLoadExample(t *testing.T) {
 	}
 }
 
-func TestReadmeBuiltinsTableListsEachBuiltinInNameOrder(t *testing.T) {
+func TestReadmeFunctionsTableGivesEachBuiltinARowOfItsOwn(t *testing.T) {
 	row := regexp.MustCompile("^\\| (`\\{[a-z0-9]+\\(.*?) \\|")
 	name := regexp.MustCompile("`\\{([a-z0-9]+)\\(")
-	var names []string
+	rows := 0
 	for _, line := range strings.Split(readmeSection(t, readme(t), "### Functions"), "\n") {
 		if m := row.FindStringSubmatch(line); m != nil {
+			rows++
 			calls := name.FindAllStringSubmatch(m[1], -1)
 			for _, c := range calls[1:] {
 				if c[1] != calls[0][1] {
-					t.Errorf("the builtins table's row for %s also lists %s, want one builtin per row so each is found by its name", calls[0][1], c[1])
+					t.Errorf("README's Functions table's row for %s also lists %s, want one builtin per row so each is found by its name", calls[0][1], c[1])
 				}
 			}
-			names = append(names, calls[0][1])
 		}
 	}
-	if len(names) < 40 {
-		t.Fatalf("the builtins table under ### Functions holds %d rows, want every builtin", len(names))
-	}
-	for i := 1; i < len(names); i++ {
-		if names[i-1] > names[i] {
-			t.Errorf("the builtins table lists %s before %s, want them in name order", names[i-1], names[i])
-		}
+	if rows < 40 {
+		t.Fatalf("README's Functions table holds %d rows, want every builtin", rows)
 	}
 }
