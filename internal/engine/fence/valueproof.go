@@ -76,7 +76,7 @@ func (p *valueProof) proveNode(n tree.Node) proven.Facts {
 	case *tree.Template:
 		return p.proveTemplate(n)
 	case *tree.TableColumn:
-		return p.proveCells(n)
+		return p.proveTableColumn(n)
 	case *tree.Table:
 		return p.prove(n.RowNode())
 	case *tree.TableRow:
@@ -85,6 +85,15 @@ func (p *valueProof) proveNode(n tree.Node) proven.Facts {
 		return proven.NeverNumber(`it reads a null, which renders "" outside its own column`)
 	}
 	panic(invariant.Broken("proveNode has no case for node %T", n))
+}
+
+// proveTableColumn proves a column a run's template wrote by the field that wrote it, since the
+// cells hold only what this run drew, and any other column by its cells.
+func (p *valueProof) proveTableColumn(c *tree.TableColumn) proven.Facts {
+	if field := c.WrittenBy(); field != nil {
+		return p.prove(field)
+	}
+	return p.proveCells(c)
 }
 
 // proveCells proves a table column over every cell it may render.
