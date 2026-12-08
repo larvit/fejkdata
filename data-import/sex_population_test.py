@@ -75,8 +75,24 @@ class Greenland(unittest.TestCase):
 
 # The country code each locale reads from Eurostat's table demo_pjan.
 EUROSTAT = {
-	"de_DE": "DE", "et_EE": "EE", "lt_LT": "LT", "lv_LV": "LV", "fr_FR": "FR", "is_IS": "IS", "de_AT": "AT", "nl_BE": "BE", "bg_BG": "BG",
-	"hr_HR": "HR", "el_CY": "CY", "el_GR": "EL", "cs_CZ": "CZ", "en_IE": "IE", "hu_HU": "HU", "it_IT": "IT", "fr_LU": "LU", "mt_MT": "MT",
+	"bg_BG": "BG",
+	"cs_CZ": "CZ",
+	"de_AT": "AT",
+	"de_DE": "DE",
+	"el_CY": "CY",
+	"el_GR": "EL",
+	"en_IE": "IE",
+	"et_EE": "EE",
+	"fr_FR": "FR",
+	"fr_LU": "LU",
+	"hr_HR": "HR",
+	"hu_HU": "HU",
+	"is_IS": "IS",
+	"it_IT": "IT",
+	"lt_LT": "LT",
+	"lv_LV": "LV",
+	"mt_MT": "MT",
+	"nl_BE": "BE",
 }
 
 

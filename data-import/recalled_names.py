@@ -1,4 +1,4 @@
-"""A language model's recall of names, as a script lists it, and the name tables a script writes."""
+"""Read a language model's recall of names, as a script lists it, and write a script's name tables."""
 import argparse
 import sys
 from collections.abc import Collection, Sequence
@@ -47,7 +47,10 @@ def firsts(girls: str, boys: str, top: int) -> list[dict[str, object]]:
 
 
 def write(doc: str, out: Path, firsts: list[dict[str, object]], lasts: list[dict[str, object]]) -> None:
-	"""Write first-name.tsv and last-name.tsv, sorted, into `--out`, which defaults to `out`; last-name.tsv has a sex column where its rows have one."""
+	"""Write first-name.tsv and last-name.tsv, sorted, into the folder the command line's `--out` names, or else `out`.
+
+	A file has a sex column where its rows have one.
+	"""
 	p = argparse.ArgumentParser(description=doc.splitlines()[0])
 	p.add_argument("--out", default=str(out))
 	folder = Path(p.parse_args().out)
