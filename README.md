@@ -965,7 +965,7 @@ nothing is sure to reach `os.Stdout` before it. A second `Close` doesn't write a
 a `Write` after `Close` fails. For a CSV or TSV file with no rows, call `WriteHeader(r)`
 with one record instead of `Write`: it writes the header alone.
 
-`Write(w, template)` writes a whole template the way the CLI does: as many rows as its top
+`Generator.Write(w, template)` is not a `RecordWriter`'s `Write`: it writes a whole template the way the CLI does, as many rows as its top
 [`repeat`](#repeat) says, in the formatter its [`output`](#output) names. It fails before it
 writes anything where the template doesn't load.
 
@@ -1404,18 +1404,21 @@ that many times — each an independent draw — joined by `separator` (default 
 ```
 
 Renders e.g. `bar foo baz`. A `separator` without a `repeat` above `1` does nothing.
-Rejected at load: a `repeat` that multiplies to more than 1 048 576 renders along any
-path of nested repeats.
+Rejected at load: a `repeat` that is not a whole number of 0 or more, and one that multiplies
+to more than 1 048 576 renders along any path of nested repeats.
 
-The `repeat` at the top of the template being run is its row count. The CLI and the library's
-`Write` stream those rows, so that limit doesn't hold for it, and a [record](#records) may carry it:
-`{ "columns": { "id": "{seq()}" }, "repeat": 2000000 }` is two million records. `-n` replaces it.
-A template read by reference is not the one being run: its `repeat` renders into one string, under the limit.
+The template being run is the one the CLI reads on its stdin, or the one Go's
+[`Generator.Write`](#library) is given. The `repeat` at its top is its row count. Those rows are
+streamed, so that limit doesn't hold for it: it takes any number below 4611686018427387904, which is 2^62.
+A [record](#records) may carry it too: `{ "columns": { "id": "{seq()}" }, "repeat": 2000000, "output": "csv" }`
+writes that many rows of csv. `-n` replaces it. Any other template is a value: one read by
+reference, one nested in another, or one given to Go's `NewTemplate`. Its `repeat` renders into
+one string, under the limit.
 
 ### Output
 
-The template being run may name its formatter as `output`: `text`, the default, or a record
-format, `csv`, `tsv`, `json`, `ndjson`, `sql` or `pgcopy`.
+The [template being run](#repeat) may name its formatter as `output`: `text`, the default, or a record
+format, `csv`, `json`, `ndjson`, `pgcopy`, `sql` or `tsv`.
 
 ```json
 { "columns": { "id": "{seq()}", "name": ["Ada", "Bo"] }, "repeat": 3, "output": "csv" }
@@ -1424,13 +1427,13 @@ format, `csv`, `tsv`, `json`, `ndjson`, `sql` or `pgcopy`.
 Writes a header and three rows, e.g. `id,name`, `1,Bo`, `2,Ada`, `3,Ada`. A formatter's settings go in an object
 under its name: `{ "sql": { "table": "app.users" } }` and `{ "pgcopy": { "table": "app.users" } }`
 name the table, and `{ "csv": { "null-text": "NULL" } }` spells a [null](#null). A setting
-another formatter takes fails to load. A `separator` beside a record format does nothing. Without a `table`, `sql` and `pgcopy` write to `records`, or
+another formatter takes fails to load, and so does a `null-text` that csv would quote. A `separator` beside a record format does nothing. Without a `table`, `sql` and `pgcopy` write to `records`, or
 to the last name of the path where the template is one reference, as `{ "format": "{/users}", "output": "sql" }` is.
 
 The CLI's `--format` replaces `output`, and `--table` and `--null-text` are its settings. Without
 `--format`, each of the two sets its setting in the template's own `output`. In Go,
 [`Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
-template being run does nothing, and `output` can't name a field.
+template being run does nothing. `output` is an option, so a field can't have that name.
 
 ### Datatype
 
