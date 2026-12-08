@@ -22,10 +22,11 @@ for its old pull requests. Valid while the maintainer keeps a Gitea copy.
 
 2026-09-02, Lilleman auf Larv.
 
-`format`, `weight`, `repeat`, `separator`, `datatype` and `hidden` are reserved, and so is `let`, the old
-name of `hidden`; every other key is a field. Nesting fields under a key, or prefixing options, would tax every template to
-guard against a misspelt option. `hidden` is the one option that holds fields, the ones that write
-no column ("A `hidden` field writes no column and is left out of the listing").
+`format`, `columns`, `weight`, `repeat`, `separator`, `datatype` and `hidden` are reserved, and so is `let`, the old
+name of `hidden`; every other key beside a `format` is a field. Prefixing options, or nesting every template's fields under a key,
+would tax every template to guard against a misspelt option. Two options hold fields: `hidden`, the ones that write
+no column ("A `hidden` field writes no column and is left out of the listing"), and `columns`, the ones of a
+record that has no text ("Everything is a template", under "A record's `columns`").
 
 ## `{a|b}` stays beside nested choices
 
@@ -1293,11 +1294,11 @@ Valid while fejkdata is below 1.0.0 and a run's rows are rendered by one process
 The founding principle: one declarative language describes every output, and the CLI's flags are shortcuts that generate parts of it. Goal 4.9 already says everything fejkdata renders is written as a template; this extends it from the value to the output.
 
 - **What a template holds.** What is written: a record's `columns` in place of `"format": ""`, its row count as `repeat` (`todo.md` item 840), its formatter as `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }` (`todo.md` item 841), and the records one run writes together as a `dataset`, read at `/dataset.<name>` in place of `/run.<name>` (`todo.md` item 846).
+- **A record's `columns`.** A template takes `format`, as text, or `columns`, as a record, never both. Beside `columns` it holds only options, so a field that writes no column stays under `hidden`. A `format` with fields beside it is still a template seen as columns, as the shipped categories are. An empty `format` with fields beside it, how a record was declared before, fails to load at any depth, and the error prints that record rewritten, with every record inside it. That error is the converter this fence ships: the fix moves fields, which is more than one local edit.
 - **What stays outside.** Seed, date and data, which the caller supplies (goal 9.1), and where the bytes go: stdout or `--out-dir`. A template that names files can't run in a browser.
 - **Flags generate keys.** Each output flag sets one key, replacing what the file wrote there, silently; a flag that would change the template's shape is refused. `--print-template` prints the template the flags make (`todo.md` item 842). Text on stdin that is not a JSON object is `{ "format": <it> }`, so a first value needs nothing new (goals 6, 6.2).
 - **Formatter, not format.** csv, sql and the rest frame and escape columns; `format` already holds a template's text, so the key is `output`.
 - **Names.** `dataset`, by a board of four readers seated as the audience, 3 to 1 over `records`, with `related`, `linked`, `entities` and `collections` behind: `related` read as ORM relation settings, `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. "Data" already means the category files a template reads (`--data-path`), so the docs and the error for an undeclared `/dataset.<name>` say it reads the rows this run wrote.
 - **Follow-ups:** a `unique` column refused at load from the declared row count (`todo.md` item 843), the README rewritten around the principle (`todo.md` item 844), and the npm and Python packages (`todo.md` item 845).
-- **A record's `columns`.** A template takes `format`, as text, or `columns`, as a record, never both. Beside `columns` it holds only options, so a field that writes no column stays under `hidden`. A `format` with fields beside it is still a template seen as columns, as the shipped categories are. An empty `format` with fields beside it, the record of 0.9.0, fails to load at any depth, and the error prints the whole template rewritten. That error is the converter this fence ships: the fix moves fields, which is more than one local edit.
 
 Breaking changes are allowed before 1.0.0 by the decision above. Valid while fejkdata is below 1.0.0.
