@@ -221,7 +221,7 @@ func TestReadmeLinkedTemplatesExample(t *testing.T) {
 	}
 	files := map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
 	var got strings.Builder
-	err := FakeRun([]Emit{{"customers", 2}, {"orders", 4}}, func(e Emit, fake func() (*Record, error)) error {
+	err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}, func(e Emit, fake func() (*Record, error)) error {
 		for i := 0; i < e.Count; i++ {
 			r, err := fake()
 			if err != nil {

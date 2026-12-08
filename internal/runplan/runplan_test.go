@@ -14,11 +14,11 @@ var shop = []Category{
 }
 
 func TestNewWritesAParentBeforeItsFirstChild(t *testing.T) {
-	p, err := New([]Emit{{"orders", 4}, {"customers", 2}}, shop, nil)
+	p, err := New([]Emit{{Template: "orders", Count: 4}, {Template: "customers", Count: 2}}, shop, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := []Emit{{"customers", 2}, {"orders", 4}}; !reflect.DeepEqual(p.Emits, want) {
+	if want := []Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}; !reflect.DeepEqual(p.Emits, want) {
 		t.Errorf("Emits = %v, want %v", p.Emits, want)
 	}
 	if !p.IsRead("customers") || p.IsRead("orders") {
@@ -32,9 +32,9 @@ func TestNewRefusesARun(t *testing.T) {
 		want  string
 	}{
 		{nil, "the run names no template"},
-		{[]Emit{{"orders", 1}}, "orders reads /run.customers.id, and the run doesn't name the template those rows belong to"},
-		{[]Emit{{"lines", 1}}, "orders reads /run.customers.id, and the run doesn't name the template those rows belong to"},
-		{[]Emit{{"customers", 0}, {"orders", 1}}, "orders reads the rows of customers, whose count is 0"},
+		{[]Emit{{Template: "orders", Count: 1}}, "orders reads /run.customers.id, and the run doesn't name the template those rows belong to"},
+		{[]Emit{{Template: "lines", Count: 1}}, "orders reads /run.customers.id, and the run doesn't name the template those rows belong to"},
+		{[]Emit{{Template: "customers", Count: 0}, {Template: "orders", Count: 1}}, "orders reads the rows of customers, whose count is 0"},
 	} {
 		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("New(%v) = %v, want an error holding %q", tc.emits, err, tc.want)
@@ -46,8 +46,8 @@ func TestNewRefusesAFreshDrawOfATemplateTheRunWrites(t *testing.T) {
 	data := append(shop[:len(shop):len(shop)], Category{Path: "receipts", Reads: [][]string{{"lines"}}})
 	want := "lines reads /orders.total afresh, though the run writes orders; read its written rows with /run.orders.total"
 	for _, emits := range [][]Emit{
-		{{"customers", 1}, {"orders", 1}, {"lines", 1}},
-		{{"customers", 1}, {"orders", 1}, {"receipts", 1}},
+		{{Template: "customers", Count: 1}, {Template: "orders", Count: 1}, {Template: "lines", Count: 1}},
+		{{Template: "customers", Count: 1}, {Template: "orders", Count: 1}, {Template: "receipts", Count: 1}},
 	} {
 		if _, err := New(emits, data, nil); err == nil || err.Error() != want {
 			t.Errorf("New(%v) = %v, want %q", emits, err, want)
@@ -60,7 +60,7 @@ func TestNewTakesAFreshDrawOfACategoryTheRunDoesntWriteOrOfItself(t *testing.T) 
 		Category{Path: "threads", Reads: [][]string{{"threads", "id"}}},
 		Category{Path: "posts", Reads: [][]string{{"run", "threads", "id"}}},
 	)
-	for _, emits := range [][]Emit{{{"customers", 1}, {"lines", 1}}, {{"threads", 1}}, {{"threads", 1}, {"posts", 1}}} {
+	for _, emits := range [][]Emit{{{Template: "customers", Count: 1}, {Template: "lines", Count: 1}}, {{Template: "threads", Count: 1}}, {{Template: "threads", Count: 1}, {Template: "posts", Count: 1}}} {
 		if _, err := New(emits, data, nil); err != nil {
 			t.Errorf("New(%v) = %v, want no error", emits, err)
 		}
@@ -88,7 +88,7 @@ func TestTablePanicsOnRowsWithNoHeaderLine(t *testing.T) {
 }
 
 func TestReadsRowsHoldsForACategoryThatReadsARunsRowsItselfOrThroughAReference(t *testing.T) {
-	p, err := New([]Emit{{"customers", 2}, {"orders", 4}}, shop, nil)
+	p, err := New([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}, shop, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,15 +116,15 @@ var chain = []Category{
 }
 
 func TestNewFollowsAChainOfReferencesToTheRowsItReads(t *testing.T) {
-	p, err := New([]Emit{{"a", 1}, {"customers", 1}}, chain, nil)
+	p, err := New([]Emit{{Template: "a", Count: 1}, {Template: "customers", Count: 1}}, chain, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := []Emit{{"customers", 1}, {"a", 1}}; !reflect.DeepEqual(p.Emits, want) {
+	if want := []Emit{{Template: "customers", Count: 1}, {Template: "a", Count: 1}}; !reflect.DeepEqual(p.Emits, want) {
 		t.Errorf("Emits = %v, want %v", p.Emits, want)
 	}
 	want := "reads /run.customers.id, and the run doesn't name the template those rows belong to"
-	if _, err := New([]Emit{{"a", 1}}, chain, nil); err == nil || !strings.Contains(err.Error(), want) {
+	if _, err := New([]Emit{{Template: "a", Count: 1}}, chain, nil); err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("New(a alone) = %v, want an error holding %q", err, want)
 	}
 }
@@ -136,7 +136,7 @@ func TestKeepsTheColumnsATemplateOfTheRunReadsThroughAPathOrAName(t *testing.T) 
 		{Path: "comments", Reads: [][]string{{"run", "posts"}, {"run", "posts", "[3]", "path"}}, Named: [][]string{{"run", "posts", "community_id"}, {"run", "posts", "[1]", "published_at"}}},
 		{Path: "votes", Reads: [][]string{{"run", "shop", "users", "name"}, {"run", "posts", "id"}, {}}},
 	}
-	p, err := New([]Emit{{"posts", 2}, {"shop.users", 2}, {"comments", 2}, {"votes", 2}}, data, nil)
+	p, err := New([]Emit{{Template: "posts", Count: 2}, {Template: "shop.users", Count: 2}, {Template: "comments", Count: 2}, {Template: "votes", Count: 2}}, data, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
