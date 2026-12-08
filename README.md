@@ -736,11 +736,11 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   row. Each template's rows stay together. The templates otherwise come in the order of
   their `--emit` flags.
 - **What a template reads.** `{/run.<template>}` is a [table](#table) of the columns that
-  template wrote. Read alone, as `{/run.customers}`, it prints the first column. Only this
-  path reads another template's rows. Each read picks one parent row at random, and every row is as likely as the next. So one
-  parent may get many children and another none. To give every parent the same
-  number of children, see [Children per parent](#children-per-parent). To let some parents
-  get more children than others, see [Weighted parents](#weighted-parents).
+  template wrote. Read alone, as `{/run.customers}`, it prints the first column. Only this path
+  reads another template's rows. Each read picks one parent row at random, and every row is as
+  likely as the next. So one parent may get many children and another none. To give every parent
+  the same number of children, see [Children per parent](#children-per-parent). To let some
+  parents get more children than others, see [Weighted parents](#weighted-parents).
 - **Hidden fields.** A child reads a [`hidden`](#hidden) field of its parent as it reads a
   column, though the parent writes no column for it. With `"hidden": { "tier": ["free", "paid"] }`
   in `customers`, `{c.tier}` in `orders` prints that customer's tier. So a parent can hand its
@@ -780,11 +780,12 @@ A run that can't work is refused with exit code 2 before any row is written:
 - a template reads another template of the run by a path outside `/run`, such as
   `{.customers}`. That draws a new customer, not one the run wrote, so its id may point at
   no written row or at the wrong one. The error names `/run.customers` as the fix;
-- a child with a count above `0` has a parent with count `0`. A child counted per row of
-  that parent is not refused: it writes no row;
+- a child that writes a row has a parent with count `0`. A child counted per row of such a
+  parent writes no row, so it isn't refused;
 - a template reads its own rows, or two templates read each other's;
 - an `--emit` counts a template per row of itself, or of one that the run doesn't name;
-- an `--emit` counts a template per row of one that it doesn't read under `/run`;
+- an `--emit` counts a template per row of one that it doesn't read under `/run`, or reads
+  only with a `where` or a `distinct`;
 - an `--emit` ends in a slash with no template after it, as in `orders=2/`;
 - a count per row makes more records in all than `9223372036854775807`;
 - an `--emit` names no category, names one twice, or gives a count that isn't a whole number from `0` to `9223372036854775807`;
@@ -797,9 +798,9 @@ Data that fails to load stops the run with exit code 1, also before any row is w
 child that reads a column its parent doesn't have is one such failure.
 
 The run holds in memory every row that a child may read. Of each row it keeps only the first
-column, the column its template's `weight` names and the columns a child reads. Where that leaves any row of a template as one empty cell,
-it keeps every column of that template's rows. A million orders kept with two columns take
-about 50 MB, however many other columns they write.
+column, the column its template's `weight` names and the columns a child reads. Where that
+leaves any row of a template as one empty cell, it keeps every column of that template's rows. A
+million orders kept with two columns take about 50 MB, however many other columns they write.
 
 ### Children per parent
 
@@ -827,7 +828,8 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   `lines` template that reads `/run.orders`, and add `--emit lines=3/orders`: the run then
   writes twelve lines, three for each of the four orders.
 - **The parent must be read.** The template before the slash reads the one after it
-  under `/run`, as `orders` reads `{/run.customers as c}`. Otherwise the run is refused.
+  under `/run`, as `orders` reads `{/run.customers as c}`. One such read must have no
+  `where` and no `distinct`. Otherwise the run is refused.
 
 ### Weighted parents
 
