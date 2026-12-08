@@ -3,10 +3,9 @@
     data-import/sex-population.py [--cache DIR] [--out-dir DIR]
 
 DATA-LICENSES.md names each locale's source, licence and credit. Each count is the whole population,
-all ages summed. nl_BE counts the people of Belgium as a whole, not of Flanders, since Eurostat's table
-counts countries. Statbel's population structure table counts the Flemish Region, but reading it would
-need an import of its own. A cell Statistics Greenland leaves out and marks "-" counts zero. The names
-of the sexes are ours.
+all ages summed. nl_BE counts the people of Belgium as a whole, not of Flanders alone, until a reader of
+a Flemish count is added. A cell Statistics Greenland leaves out and marks "-" counts zero. The names of
+the sexes are ours.
 """
 import argparse
 import csv
