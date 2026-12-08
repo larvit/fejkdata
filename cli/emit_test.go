@@ -297,3 +297,28 @@ func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
 		})
 	}
 }
+
+func TestRunEmitChildReadsAHiddenFieldItsParentWritesNoColumnFor(t *testing.T) {
+	dir := writeDataFiles(t, map[string]string{
+		"contacts.json": `{ "format": "{inbox as i}", "hidden": { "inbox": ["a", "b", "c", "d"] }, "id": "{seq()}", "tag": "{i}" }`,
+		"links.json":    `{ "format": "", "contact": "{/run.contacts as c}{c.id}", "inbox": "{c.inbox}" }`,
+	})
+	out := t.TempDir()
+	code, _, errb := runEmit(dir, "--format", "csv", "--out-dir", out, "--emit", "contacts=5", "--emit", "links=20")
+	if code != 0 {
+		t.Fatalf("run = %d, stderr %q, want 0", code, errb)
+	}
+	contacts := csvFile(t, filepath.Join(out, "contacts.csv"))
+	if got := strings.Join(contacts[0], ","); got != "id,tag" {
+		t.Fatalf("contacts header %q, want id,tag, with no column for the hidden inbox", got)
+	}
+	tagOf := map[string]string{}
+	for _, row := range contacts[1:] {
+		tagOf[row[0]] = row[1]
+	}
+	for _, row := range csvFile(t, filepath.Join(out, "links.csv"))[1:] {
+		if tag, exists := tagOf[row[0]]; !exists || row[1] != tag {
+			t.Fatalf("link %v, want the inbox its contact drew, of %v", row, tagOf)
+		}
+	}
+}
