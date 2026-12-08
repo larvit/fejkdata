@@ -46,7 +46,8 @@ func spelledReads(dir []string, nodes fence.NodeSet) [][]string {
 
 // nameReads is the path of each read the templates of nodes make through a name bound to a
 // reference: the reference's path, then what the read spells after the name. The reference is read
-// from the folder dir. A name that two of the templates bind gives a path for each reference.
+// from the folder dir. A name that two of the templates bind gives a path for each reference,
+// whichever binding a read sees: the extra path lists at most one category more, as linkedOn's does.
 func nameReads(dir []string, nodes fence.NodeSet) [][]string {
 	bound := boundRefs(dir, nodes)
 	if len(bound) == 0 {
