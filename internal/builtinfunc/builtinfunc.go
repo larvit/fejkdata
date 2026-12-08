@@ -17,8 +17,9 @@ import (
 
 // Call is a builtin prepared for one call site: its args already parsed. It reads the
 // output emitted so far in the current expansion (a derivation's payload) and the
-// values of the operands it named, which the caller read for it. emitted is the render's
-// own buffer, so a call reads it only while it runs and never keeps it.
+// values of the operands it named, which the caller read for it. emitted is a view of
+// the draw state's buffer, which later renders write over, so a call must read it only while
+// it runs and must not keep it.
 type Call func(s *drawstate.State, emitted []byte, operands []string) string
 
 // builtin is a format-string function invoked as {name(args)}. Its Call stays pure over its

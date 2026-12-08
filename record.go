@@ -77,8 +77,8 @@ func (r *Record) csvLine(text string) string {
 	return b.String()
 }
 
-// csvSize is the length of r's CSV line where no value holds a quote to double: each value, or
-// text for a null, in quotes and followed by a comma.
+// csvSize bounds the length of r's CSV line where no value holds a quote to double: each value,
+// or text where that is longer, in quotes and followed by a comma.
 func (r *Record) csvSize(text string) int {
 	n := 0
 	for _, c := range r.columns {
@@ -87,7 +87,9 @@ func (r *Record) csvSize(text string) int {
 	return n
 }
 
-// writeCSVValue writes c as csvLine does.
+// writeCSVValue writes c as one CSV field: a null as text, quoted where encoding/csv would quote
+// it; a value equal to text in quotes; a string quoted where encoding/csv would quote it; and any
+// other value as it is.
 func writeCSVValue(b *strings.Builder, c Column, text string) {
 	switch {
 	case c.Null:
