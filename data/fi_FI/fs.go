@@ -21,6 +21,11 @@
 //
 // The date is two bands, born 0 to 64 and 65 to 99, drawn evenly within a band and weighted by
 // Statistics Finland's population aged 65 or over at the end of 2025.
+//
+// henkilotunnus-invalid holds two codes broken by hand, each with a breaks column naming the
+// fault: one with a wrong check character, one a character short. Each keeps the unissued
+// individual number 992, so neither is a person's. A panel of readers picked the spelling: an
+// invalid path beside its valid one.
 package fifi
 
 import (

@@ -1,7 +1,7 @@
 # `nb_NO`
 
 `nb_NO`, Norwegian in the Bokmål standard, carries `address`, `birth-day`, `color`, `company`, `company-coined`,
-`company-word`, `date`, `email`, `first-name`, `fodselsnummer`, `individ`, `last-name`, `month`, `paragraph`, `person`,
+`company-word`, `date`, `email`, `first-name`, `fodselsnummer`, `fodselsnummer-invalid`, `individ`, `last-name`, `month`, `paragraph`, `person`,
 `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `price`, `sentence`, `sex`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`.
 `fodselsnummer` reads `birth-day` and `individ`. `title` has no `parent`, like `sv_SE.title`, so it is selected as
 `nb_NO.title[dr.]`.
@@ -21,6 +21,10 @@ about 13 million, so a fixture of a few thousand rows starts to repeat one, and 
 column needs a category of your own.
 
 `nb_NO.birth-day` holds the 365 days of a year as `ddmm`, with 80 added to the month.
+
+`nb_NO.fodselsnummer-invalid` draws a fødselsnummer a validator should refuse: `15915925738`, whose check
+digits are wrong, or `1591592573`, a digit short. Its `breaks` column names the rule the number breaks.
+Both keep the synthetic series' month plus 80, so neither is a person's.
 
 ## Fødselsnummer matched to a sex
 

@@ -8,6 +8,11 @@
 // INSEE's 101 departments, each with a commune code in its range that need not exist, and 99, a
 // birth abroad, with the country's code from birth-country. Corsica is always 2A or 2B. Valid
 // while INSEE publishes no test series or unassigned range.
+//
+// nir-invalid holds INSEE's worked example of a NIR broken by hand, each row with a breaks column
+// naming the fault: one with a wrong key, one a character short. It starts from a published
+// example rather than from a drawn NIR, which may be a person's. A panel of readers picked the
+// spelling: an invalid path beside its valid one.
 package frfr
 
 import (

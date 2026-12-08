@@ -1,15 +1,15 @@
 # `misc`
 
 `misc` carries `bic` (ISO 9362), `car`, `coordinate`, `creditcard`
-(Luhn-valid), `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name` and `edge-name-invalid` (odd names), `emoji`, `httpmethod`,
-`httpstatus`, `iban-test`, `invalid-creditcard`, `invalid-iban`, `invalid-id`, `ip` (IPv4, or IPv6 one time in nine), `ipv6` (in `2001:db8::/32`), `isin` (ISO 6166), `language` (ISO 639-1, with its 639-2/T code), `loglevel` (syslog
+(Luhn-valid), `creditcard-invalid`, `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name` and `edge-name-invalid` (odd names), `emoji`, `httpmethod`,
+`httpstatus`, `iban-invalid`, `iban-test`, `ip` (IPv4, or IPv6 one time in nine), `ipv6` (in `2001:db8::/32`), `isin` (ISO 6166), `language` (ISO 639-1, with its 639-2/T code), `loglevel` (syslog
 severity), `mac`, `mimetype`, `objectid`, `port`, `protocol`, `territory` (ISO
 3166-1), `timezone` (IANA), `tld` (IANA root zone), `useragent`, `uuid` (v4) and `version` (such as `1.24.3` or `v2.0.1-rc.1`). Many
 carry sub-fields — `misc.currency.symbol`, `misc.territory.alpha2`,
-`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `httpmethod`,
-`httpstatus`, `iban-test`, `invalid-creditcard`, `invalid-iban`, `invalid-id`, `language`, `loglevel`, `mimetype`, `port`, `protocol`, `territory`,
+`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-invalid`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `httpmethod`,
+`httpstatus`, `iban-invalid`, `iban-test`, `language`, `loglevel`, `mimetype`, `port`, `protocol`, `territory`,
 `timezone`, `tld` and `useragent` are [tables](../../README.md#table), so
-`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `edge-name`, `edge-name-invalid`, the three `invalid-` tables and
+`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `creditcard-invalid`, `edge-name`, `edge-name-invalid`, `iban-invalid` and
 `useragent` carry no key or name, so they are drawn from rather than selected in.
 `misc.useragent` carries `browser`, `device` and `os` beside the string, and `misc.car` a `make` and a `model`, until an international source replaces them.
 
@@ -53,26 +53,25 @@ the structure ISO 9362 sets, and a real bank may hold the code. A BIC is eight o
 
 A checker that looks the code up in SWIFT's register can refuse a draw.
 
-## Invalid ids, IBANs and cards
+## Invalid IBANs and cards
 
-Three tables hold values a validator should refuse. Their kind is `invalid`, and each row's `breaks`
+Two tables hold values a validator should refuse. Their kind is `invalid`, and each row's `breaks`
 column says the one rule the value breaks:
 
-- `misc.invalid-iban`: each test IBAN of `misc.iban-test` twice, once with wrong check digits and once
+- `misc.iban-invalid`: each test IBAN of `misc.iban-test` twice, once with wrong check digits and once
   one character short. Its `country` column holds the country code.
-- `misc.invalid-creditcard`: each test card of `misc.creditcard-test` twice, once with a wrong Luhn
+- `misc.creditcard-invalid`: each test card of `misc.creditcard-test` twice, once with a wrong Luhn
   check digit and once 20 digits long. Its `brand` column holds the brand.
-- `misc.invalid-id`: an id of `sv_SE.personnummer`, `nb_NO.fodselsnummer`, `fi_FI.henkilotunnus` and
-  `fr_FR.nir` twice, once with a wrong check and once one character short. Its `path` column holds the
-  path the id belongs to.
 
-A row with the wrong length keeps a valid check where the check works on any length, so it fails on
-the length alone. An id's check works on its own length only, so a short id is a valid id less its
-last character. `as r` keeps the drawn row:
+A row with the wrong length still has valid check digits, so it fails on the length alone. A row is
+drawn from the whole table: you can't pick a country or a brand. `as r` keeps the drawn row:
 
 ```sh
-echo '{/misc.invalid-id as r}{r} is not a {r.path}: {r.breaks}' | fejkdata
+echo '{/misc.iban-invalid as r}{r} ({r.country}): {r.breaks}' | fejkdata
 ```
+
+A national id's invalid values sit beside the id, in its locale: `sv_SE.personnummer-invalid`,
+`nb_NO.fodselsnummer-invalid`, `fi_FI.henkilotunnus-invalid` and `fr_FR.nir-invalid`.
 
 ## Securities identifiers
 

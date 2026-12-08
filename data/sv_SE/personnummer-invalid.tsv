@@ -1,0 +1,3 @@
+id	breaks
+120419-2396	a personnummer ends in its Luhn check digit
+120419-239	a personnummer has 10 digits

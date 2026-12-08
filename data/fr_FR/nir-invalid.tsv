@@ -1,0 +1,3 @@
+id	breaks
+121127713123251	a NIR ends in its key, 97 less its first 13 digits modulo 97
+12112771312325	a NIR has 15 characters
