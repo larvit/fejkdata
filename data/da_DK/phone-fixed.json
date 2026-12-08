@@ -1,9 +1,12 @@
 {
-  "format": "{block as b}{subscriber as s}{national}",
+  "format": "{.phone-fixed-prefix as p}{first as a}{second as b}{third as c}{national}",
   "hidden": {
-    "block": "{.phone-fixed-prefix}",
-    "subscriber": "{.phone.subscriber}"
+    "first": "{digits(1)}",
+    "second": "{digits(2)}",
+    "third": "{digits(2)}"
   },
-  "national": "{b}{s}",
-  "international": "+45 {b}{s}"
+  "national": "{p.prefix}{a} {b} {c}",
+  "international": "+45 {p.prefix}{a} {b} {c}",
+  "e164": "+45{p.prefix-digits}{a}{b}{c}",
+  "national-number": "{p.prefix-digits}{a}{b}{c}"
 }

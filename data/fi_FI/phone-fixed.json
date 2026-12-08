@@ -1,5 +1,18 @@
-{
-  "format": "{.phone-fixed-prefix as a}{national}",
-  "national": "{a.area} {a.subscriber}",
-  "international": "+358 {a.ndc} {a.subscriber}"
-}
+[
+  {
+    "format": "{.phone-subscriber-length[5-7].phone-fixed-prefix as a}{.phone-subscriber.fixed-5-7 as s}{national}",
+    "weight": 7,
+    "national": "{a.area} {s}",
+    "international": "+358 {a.ndc} {s}",
+    "e164": "+358{a.ndc}{s.digits}",
+    "national-number": "{a.ndc}{s.digits}"
+  },
+  {
+    "format": "{.phone-subscriber-length[6-8].phone-fixed-prefix as a}{.phone-subscriber.fixed-6-8 as s}{national}",
+    "weight": 6,
+    "national": "{a.area} {s}",
+    "international": "+358 {a.ndc} {s}",
+    "e164": "+358{a.ndc}{s.digits}",
+    "national-number": "{a.ndc}{s.digits}"
+  }
+]

@@ -1,9 +1,13 @@
 {
-  "format": "{ndc as d}{subscriber as s}{national}",
+  "format": "{ndc as d}{first as a}{second as b}{third as c}{national}",
   "hidden": {
     "ndc": ["70", "72", "73", "76", "79"],
-    "subscriber": "{digits(3)} {digits(2)} {digits(2)}"
+    "first": "{digits(3)}",
+    "second": "{digits(2)}",
+    "third": "{digits(2)}"
   },
-  "national": "0{d}-{s}",
-  "international": "+46 {d} {s}"
+  "national": "0{d}-{a} {b} {c}",
+  "international": "+46 {d} {a} {b} {c}",
+  "e164": "+46{d}{a}{b}{c}",
+  "national-number": "{d}{a}{b}{c}"
 }

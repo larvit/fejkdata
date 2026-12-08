@@ -3,7 +3,9 @@
     data-import/phone-area-se.py [--source URL_OR_FILE] [--cache DIR] [--out FILE]
 
 A row of the plan reads `<ndc> (NDC) <max> <min> Geographic number - Area code for <name>`, where max and min count the
-national number, so a subscriber number is the NDC's length shorter. The plan is a PDF: its page contents are Flate
+national number, so a subscriber number is the NDC's length shorter. A row names those two lengths twice: in the
+`subscriber` template, and as the key of its row in `phone-subscriber-length`, by which `sv_SE.phone-fixed` picks the
+area codes of each length. The plan is a PDF: its page contents are Flate
 streams that place runs of Windows-1252 text at positions, read here without a PDF library.
 """
 import argparse
@@ -19,6 +21,7 @@ import tsv
 SOURCE = "https://pts.se/globalassets/globala-block/nummertillstand/the-swedish-numbering-plan-for-telephony-according-to-itu---2024-01-08.pdf"
 OUT = Path(__file__).resolve().parent.parent / "data" / "sv_SE" / "phone-area.tsv"
 CACHE = Path(__file__).resolve().parent / "cache"
+COLUMNS = ["area", "ndc", "name", "subscriber", "phone-subscriber-length"]
 AREA_CODES = 264
 STREAM = re.compile(rb"(?<!end)stream\r?\n(.*?)endstream", re.DOTALL)
 PLACED_TEXT = re.compile(rb"([\d.-]+) ([\d.-]+) ?Tm(.*?)ET", re.DOTALL)
@@ -57,11 +60,13 @@ def plan_text(pdf: bytes) -> str:
 def area_rows(text: str) -> list[dict[str, str]]:
 	rows = []
 	for ndc, longest, shortest, name in ROW.findall(text):
+		lengths = f"{int(shortest) - len(ndc)}-{int(longest) - len(ndc)}"
 		rows.append({
 			"area": "0" + ndc,
 			"ndc": ndc,
 			"name": name.replace("- ", "-"),
-			"subscriber": f"{{.phone-subscriber.digits-{int(shortest) - len(ndc)}-{int(longest) - len(ndc)}}}",
+			"subscriber": f"{{.phone-subscriber.digits-{lengths}}}",
+			"phone-subscriber-length": lengths,
 		})
 	if len(rows) != AREA_CODES:
 		sys.exit(f"the plan yields {len(rows)} geographic area codes, and states {AREA_CODES}")
@@ -75,7 +80,7 @@ def main() -> None:
 	parser.add_argument("--out", default=str(OUT))
 	args = parser.parse_args()
 	pdf = source.fetch(args.source, args.cache, "pts-numbering-plan.pdf", magic=b"%PDF-")
-	tsv.write(args.out, ["area", "ndc", "name", "subscriber"], area_rows(plan_text(pdf)), templates=("subscriber",))
+	tsv.write(args.out, COLUMNS, area_rows(plan_text(pdf)), templates=("subscriber",))
 
 
 if __name__ == "__main__":

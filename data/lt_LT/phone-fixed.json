@@ -1,5 +1,29 @@
-{
-  "format": "{.phone-fixed-prefix as a}{national}",
-  "national": "0 {a.ndc} {a.subscriber}",
-  "international": "+370 {a.ndc} {a.subscriber}"
-}
+[
+  {
+    "format": "{.phone-subscriber-length[5].phone-fixed-prefix as a}{last as r}{national}",
+    "weight": 42,
+    "hidden": { "last": "{digits(4)}" },
+    "national": "0 {a.ndc} {a.subscriber-start}{r}",
+    "international": "+370 {a.ndc} {a.subscriber-start}{r}",
+    "e164": "+370{a.ndc}{a.subscriber-start}{r}",
+    "national-number": "{a.ndc}{a.subscriber-start}{r}"
+  },
+  {
+    "format": "{.phone-subscriber-length[6].phone-fixed-prefix as a}{next as b}{last as r}{national}",
+    "weight": 4,
+    "hidden": { "next": "{digits(1)}", "last": "{digits(4)}" },
+    "national": "0 {a.ndc} {a.subscriber-start}{b} {r}",
+    "international": "+370 {a.ndc} {a.subscriber-start}{b} {r}",
+    "e164": "+370{a.ndc}{a.subscriber-start}{b}{r}",
+    "national-number": "{a.ndc}{a.subscriber-start}{b}{r}"
+  },
+  {
+    "format": "{.phone-subscriber-length[7].phone-fixed-prefix as a}{next as b}{last as r}{national}",
+    "weight": 1,
+    "hidden": { "next": "{digits(1)}", "last": "{digits(4)}" },
+    "national": "0 {a.ndc} {a.subscriber-start}{b} {r}",
+    "international": "+370 {a.ndc} {a.subscriber-start}{b} {r}",
+    "e164": "+370{a.ndc}{a.subscriber-start}{b}{r}",
+    "national-number": "{a.ndc}{a.subscriber-start}{b}{r}"
+  }
+]

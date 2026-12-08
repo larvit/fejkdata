@@ -9,6 +9,12 @@ row is one such code, with the trunk 0 in front as `area`, the code as `ndc` and
 for the digits behind it. A number has 8 digits: Vilnius's code is 5, Kaunas's, Šiauliai's, Panevėžys's
 and Klaipėda's have 2 digits, and a district's has 3. Where the plan fixes the first subscriber digits,
 as in Vilnius's 20 to 27, the template holds them as a range.
+
+`lt_LT.phone-fixed` prints a number with and without spaces, and no transform strips a space, so it builds the
+subscriber number from parts instead of reading `subscriber`. A row gives it `subscriber-start`, the digits the plan
+fixes or else one free digit, and `phone-subscriber-length`, the count of subscriber digits, which is the key of the
+row in the table of that name. `lt_LT.phone-fixed` holds one item for each length, which picks the area codes of that
+length and adds the free digits in that length's groups.
 """
 import argparse
 from pathlib import Path
@@ -50,7 +56,14 @@ def subscriber(ndc_len: int, lead: str = "", lead_len: int = 0) -> str:
 
 def rows() -> list[dict[str, str]]:
 	return [
-		{"area": "0" + code, "name": name, "ndc": code, "subscriber": subscriber(len(code), *LEADS.get(code, ("", 0)))}
+		{
+			"area": "0" + code,
+			"name": name,
+			"ndc": code,
+			"subscriber": subscriber(len(code), *LEADS.get(code, ("", 0))),
+			"subscriber-start": LEADS.get(code, ("{digits(1)}", 1))[0],
+			"phone-subscriber-length": str(8 - len(code)),
+		}
 		for code, name in AREAS
 	]
 
@@ -59,7 +72,8 @@ def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	parser.add_argument("--out", default=str(OUTPUTS["fixed"]))
 	args = parser.parse_args()
-	tsv.write(args.out, ["area", "name", "ndc", "subscriber"], rows(), templates={"subscriber"})
+	columns = ["area", "name", "ndc", "subscriber", "subscriber-start", "phone-subscriber-length"]
+	tsv.write(args.out, columns, rows(), templates={"subscriber", "subscriber-start"})
 
 
 if __name__ == "__main__":

@@ -1,5 +1,8 @@
 {
-  "format": "{.phone-fixed-prefix as a}{national}",
-  "national": "{a.area} {a.subscriber}",
-  "international": "+33 {a.ndc} {a.subscriber}"
+  "format": "{.phone-fixed-prefix as a}{first as b}{second as c}{national}",
+  "hidden": { "first": "{digits(2)}", "second": "{digits(2)}" },
+  "national": "{a.area} {b} {c}",
+  "international": "+33 {a.ndc} {b} {c}",
+  "e164": "+33{a.ndc-digits}{b}{c}",
+  "national-number": "{a.ndc-digits}{b}{c}"
 }

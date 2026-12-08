@@ -2,7 +2,8 @@
 
     data-import/phone-no.py [--source URL_OR_FILE] [--cache DIR] [--out-mobile FILE] [--out-fixed FILE]
 
-A row is the first four digits of an 8-digit number, written in two pairs, when Nkom has assigned
+A row is the first four digits of an 8-digit number, written in two pairs in `prefix` and without the
+space in `prefix-digits`, which the forms of a number without spaces read, when Nkom has assigned
 every one of the ten thousand numbers behind them to a provider ("Tildelt") as mobile
 ("Mobilnummer") or fixed ("Fastnettnummer"). A prefix only partly assigned is dropped, so no
 number drawn from the tables lies in a block Nkom has left free or blocked. Every block of the
@@ -43,6 +44,10 @@ def assigned(register: bytes) -> dict[str, list[int]]:
 	}
 
 
+def row(prefix: int) -> dict[str, str]:
+	return {"prefix": f"{prefix // 100:02d} {prefix % 100:02d}", "prefix-digits": f"{prefix:04d}"}
+
+
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	parser.add_argument("--cache", default=str(CACHE))
@@ -52,7 +57,7 @@ def main() -> None:
 	args = parser.parse_args()
 	prefixes = assigned(source.fetch(args.source, args.cache, "E164.csv", magic=b"\xef\xbb\xbf\"Fra\""))
 	for kind, out in ((MOBILE, args.out_mobile), (FIXED, args.out_fixed)):
-		tsv.write(out, ["prefix"], [{"prefix": f"{n // 100:02d} {n % 100:02d}"} for n in prefixes[kind]])
+		tsv.write(out, ["prefix", "prefix-digits"], [row(n) for n in prefixes[kind]])
 
 
 if __name__ == "__main__":
