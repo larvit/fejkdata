@@ -1,6 +1,7 @@
 package load
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -105,5 +106,25 @@ func TestSplitRunRefusesASeparatorUnderARecordOutput(t *testing.T) {
 	run, err := splitRun(t, `{"format":"a","separator":",","output":"text"}`)
 	if err != nil || run.Separator != "," {
 		t.Errorf("a separator under text = %q, %v; want it kept", run.Separator, err)
+	}
+}
+
+func TestRepeatLimitsHoldAtTheirBoundary(t *testing.T) {
+	nested := func(repeat int) error {
+		v, _ := jsonvalue.Decode([]byte(fmt.Sprintf(`{"format":"{a}","a":{"format":"y","repeat":%d}}`, repeat)))
+		_, err := compileFrom(v, atTop, tree.NewLoadFinds())
+		return err
+	}
+	if err := nested(MaxRepeat); err != nil {
+		t.Errorf("a nested repeat of MaxRepeat: %v", err)
+	}
+	if err := nested(MaxRepeat + 1); err == nil || !strings.Contains(err.Error(), "exceeds the maximum 1048576") {
+		t.Errorf("a nested repeat of MaxRepeat+1 = %v, want it refused", err)
+	}
+	if run, err := splitRun(t, `{"format":"a","repeat":4611686018427387392}`); err != nil || run.Repeat != 4611686018427387392 {
+		t.Errorf("the largest row count below 2^62 = %d, %v; want it kept", run.Repeat, err)
+	}
+	if _, err := splitRun(t, `{"format":"a","repeat":4611686018427387904}`); err == nil || err.Error() != "repeat 4611686018427387904 is more rows than a run can count" {
+		t.Errorf("a row count of 2^62 = %v, want it refused", err)
 	}
 }
