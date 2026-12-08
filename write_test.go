@@ -139,14 +139,9 @@ func TestWriteRefusesWhatItCannotWriteBeforeWritingAnything(t *testing.T) {
 	}
 }
 
-type refusingWriter struct{ err error }
-
-func (w refusingWriter) Write([]byte) (int, error) { return 0, w.err }
-
 func TestWriteReturnsTheWritersError(t *testing.T) {
-	refused := errors.New("disk full")
 	for _, template := range []string{"a", `{"columns":{"id":"1"},"output":"csv"}`} {
-		if err := writeGenerator(t).Write(refusingWriter{refused}, template); !errors.Is(err, refused) {
+		if err := writeGenerator(t).Write(refusingWriter{}, template); !errors.Is(err, errRefused) {
 			t.Errorf("Write(%s) = %v, want the writer's error", template, err)
 		}
 	}

@@ -365,7 +365,7 @@ func TestRunRecordOnABareValueIsRuntimeError(t *testing.T) {
 	}
 }
 
-func TestRunRecordRejectsATopLevelRepeat(t *testing.T) {
+func TestRunRecordRejectsARepeatOnACategoryReadByReference(t *testing.T) {
 	dir := t.TempDir()
 	content := `{"format":"{a}-","repeat":3,"separator":"|","a":["x","y"]}`
 	if err := os.WriteFile(filepath.Join(dir, "rep.json"), []byte(content), 0o644); err != nil {
@@ -375,9 +375,9 @@ func TestRunRecordRejectsATopLevelRepeat(t *testing.T) {
 	if code != 1 || !strings.Contains(errb, "carries repeat 3") {
 		t.Errorf("record on a repeating path = %d, %q; want exit 1 naming the repeat", code, errb)
 	}
-	code, _, errb = runOut(content, "--format", "json")
-	if code != 2 || !strings.Contains(errb, "carries repeat 3") {
-		t.Errorf("record on a repeating inline template = %d, %q; want exit 2 naming the repeat", code, errb)
+	code, out, errb := runOut(content, "--format", "ndjson", "--seed", "1")
+	if code != 0 || strings.Count(out, "\n") != 3 || !strings.HasPrefix(out, `{"a":"`) {
+		t.Errorf("a repeating template on stdin = %d, %q, stderr %q; want its repeat as 3 records", code, out, errb)
 	}
 	if code, out, _ := runOut("{/rep}", "--seed", "1", "--data-path", dir); code != 0 || strings.TrimSpace(out) != "x-|x-|x-" {
 		t.Errorf("text view = %d, %q; want the repeat still composed", code, out)
