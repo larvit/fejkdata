@@ -35,7 +35,7 @@
 - Public texts (README, Docker Hub, GitHub description, package descriptions) use plain words and short sentences with few commas, and read like a person wrote them. Where they say how many rows a run can make, they say any number, never a figure such as "a million" or "millions". They say that related values match, such as a postcode and its city, not only a person's. A text too short to name which checkers refuse an id says that ids pass validation "where possible", since a strict checker refuses some test series.
 - A README example is a `json` block that loads and renders as a category; `readme_test.go` runs every one. An example that replaces a file an earlier command reads names that file, and names any table column it needs beyond the earlier ones. A `python` block, there or in `python-package/README.md`, is followed by a `text` block of what it prints; `python-package/render_test.py` runs every one. A `js` block, there or in `npm-package/README.md`, is followed by a `text` block too, and `npm-package/render.test.js` runs every one. A `go` block is a whole file, type declarations, or statements after an optional `import`; `readme_go_test.go` builds each against the working tree and runs each but the API listing under Library, and a new block needs an entry in the test's `readmeGoBlocks` table.
 - Cyclomatic complexity is gated at 7: split a function that would go over it.
-- A proof over a `tree.Read` handles a read of a distinct draw joined and a where clause's fallback,
+- A proof over a `tree.Read` handles a read of a unique draw joined and a where clause's fallback,
   as `fence`'s `proveRead`, `dateProof.read` and `digitProof.read` do. A proof that walks nodes proves each node once,
   as `valueProof.memo` does: two categories may read one, and a walk that proves it per reader doubles at each level.
 
@@ -136,7 +136,7 @@ In [docs/decisions.md](docs/decisions.md):
 - No database or HTTP sink is built in
 - A date offset is `adddays(d,n)`, and its `d` reads `date` or `born` calls in one layout that reads back
 - A where clause follows its path: `length 5`, `length 4 to 6`, `not 'cat'` and `not containing 'cat'`, joined by `and`
-- A distinct draw is `distinct N` after any `where` and before `as`; its members read `[1]` to `[N]`, and `joined 'sep'` prints them as one
+- A unique draw is `unique N` after any `where` and before `as`; its members read `[1]` to `[N]`, and `joined 'sep'` prints them as one
 - `{reword(text,words)}` replaces each word of `text` with one drawn from the path `words`
 - A where clause also filters a call drawing from an alphabet, reads a name unquoted, and may end in `else` and a fallback
 - One run writes several linked templates through a repeated `--emit <template>=<count>`, and a template reads another's rows with `{/run.<template>}`

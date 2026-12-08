@@ -933,18 +933,20 @@ and JavaScript count alike. Counting what a reader sees means segmenting graphem
 library doesn't, and JavaScript's `Intl.Segmenter` follows its runtime's Unicode tables, so the two
 could count one value differently, which goal 9.2 rules out. Valid while goal 4 stands.
 
-## A distinct draw is `distinct N` after any `where` and before `as`; its members read `[1]` to `[N]`, and `joined 'sep'` prints them as one
+## A unique draw is `unique N` after any `where` and before `as`; its members read `[1]` to `[N]`, and `joined 'sep'` prints them as one
 
 2026-11-08, Lilleman auf Larv.
 
 Goal 4.2 keeps `{d},{d}` as two draws, so several different values of one path in one pick take a spelling of
 their own, and goal 4 asks that it be easy to write and read. A panel of four readers, seated as the bulk
 fixture author, the data author, the JavaScript test author and the hand fixture author, all chose
-`distinct N`: they read `pick` as allowing repeats and `take` as the first rows. All four counted
+`distinct N`: they read `pick` as allowing repeats and `take` as the first rows. Release 0.10.0
+renamed the word to `unique`, since `unique` is the one word for "never the same value twice", and a
+token that writes `distinct N` fails to load with an error naming the rewrite. All four counted
 members from 1; two chose `{t[1]}`, one `{t#1}` and one `{t.1}`. For one value, two chose
 `joined ','`, one `sep ','` and one `{join(d, ',')}` over a bound name.
 
-The two readers who chose otherwise read `[1]` as a selector's key. On a distinct name `[k]` is always a member,
+The two readers who chose otherwise read `[1]` as a selector's key. On a unique name `[k]` is always a member,
 since such a name refuses every other tail. Valid while goal 4 stands.
 
 Members are different values, not different items: each value of a nested choice counts on its own.
@@ -986,7 +988,7 @@ author and the data author, picked the spelling. All four chose `else` over `oth
 `not` as a name, and a name as its one pick. On a field holding a list, all four leaned to reading
 every string, but only 55 to 65 percent sure, so, as goal 4.6 asks, `New` refuses a field there,
 and its error shows both meanings: bind the field to a name for one of its values, or quote each
-string for every one. A joined distinct name read whole is refused for the same reason, and its
+string for every one. A joined unique name read whole is refused for the same reason, and its
 error lists the members to read. All four wanted the fallback to take a name or a path; `else` takes
 a name, so a path is bound to one first. Valid while goal 4 stands.
 
@@ -1279,7 +1281,7 @@ Valid while no transform strips spaces from a value, a cell holds no fields, and
 
 `distinct N` kept one render's members apart, and `email.unique` and `username.unique` kept a run's rows apart for two categories by a counter. Two words for one idea read as two features (goal 4), and a counter in every address reads as fake. So:
 
-- **One word, scoped by where it is written.** In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` did (`todo.md` item 835). On a record column, `"unique": true` keeps every row of the run different (`todo.md` item 834). No scope parameter: the place says it.
+- **One word, scoped by where it is written.** In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` did in 0.9.0. On a record column, `"unique": true` keeps every row of the run different (`todo.md` item 834). No scope parameter: the place says it.
 - **A column's pool is counted at load.** A pool small enough to list is dealt in a seeded shuffle, so `--repeat` equal to its size prints every value once; a larger one is redrawn on a collision, seeded from the row number and the attempt, so the bytes don't depend on the CPUs (goal 9). A run asking for more than the pool allows is refused at load, and the error names `{seq()}` as the fix (goal 5.4).
 - **`email.unique` and `username.unique` go** (`todo.md` item 836). They never shipped in a release. The locales' `email` and `username` pools grow instead (`todo.md` items 837 and 838), so a million-row run can mark them `unique`.
 - **Before 1.0.0, a minor may change what exists**, listing each such change under Breaking, as semver allows for 0.y.z. Rejected: keeping `distinct` as a second spelling until 1.0.0, which leaves two words for one idea in every template a reader meets.
