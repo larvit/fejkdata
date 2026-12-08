@@ -529,6 +529,7 @@ The maintainer chose the word on 2026-12-08, after a board of four readers seate
 - `/run.<name>` no longer loads; its error names `/dataset.<name>`. The root name `dataset` is reserved in data, as `run` is today. Breaking, by the decision this item carries.
 - `--emit E=N` sets `dataset.E.repeat`, creating `dataset.E` as `{ "format": "{/E}" }` where absent. `--table E=T` sets that entry's table. Order, per-entry seeds and refusals stay as today. An inline entry ends the rule that a directory holding a `/run` read serves nothing but runs.
 - Go: `(*Generator).WriteEach(template string, open func(name string) (io.Writer, error)) error`; `FakeRun` and `Emit` are rebuilt on it and stay until item 129 ships.
+- Item 817 shipped `--emit E=N/P`, N records of E per row of P, and a record's `"weight": "<column>"`. An entry carries the first as a key beside its `repeat`, which `--emit E=N/P` sets; the bench that picked `=N/P` had readers ask for `"repeat": 5, "per": "accounts"`, and a bench picks the key here. An entry's `weight` stays as it is.
 - Blocked by the 0.10.0 items that change `/run` reads, so they land first and this renames once.
 
 Touches:
