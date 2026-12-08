@@ -1014,7 +1014,7 @@ Five limits follow, and each is accepted:
 - A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole.
 - The run keeps every column of a parent in memory. On 2026-11-27, under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 12.
 - Each parent a child reads is rendered twice. Keeping its records from the first render was rejected: that holds every record of a parent in memory, beside its rows.
-- A reference in a table's cell and a category of an indexed source are not read for `/run` paths, so such a reference fails the load.
+- A category of an indexed source is not read for `/run` paths, so a run fails to load where a template of such a source reads another's rows. A table's cell may read them.
 - A data folder that holds a run's templates serves nothing but runs. Loading such a template outside a run with its `/run` reads left empty was rejected: a render would print a customer id of nothing without saying why.
 
 Valid while the README's Audience names bulk fixture authors.

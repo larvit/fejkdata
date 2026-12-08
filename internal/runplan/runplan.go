@@ -20,7 +20,8 @@ type Emit struct {
 	Count    int
 }
 
-// Category is a category of the data, and the path from the root of each reference its templates spell.
+// Category is a category of the data, and the path from the root of each reference its templates
+// spell and of each linked table their paths step into.
 type Category struct {
 	Path  string
 	Reads [][]string
@@ -298,7 +299,8 @@ func (p Plan) IsRead(template string) bool {
 	return false
 }
 
-// ReadsRows reports whether category reads a path under /run, itself or through what it references.
+// ReadsRows reports whether category reads a path under /run, itself or through what it reads: a
+// category it references, or a linked table its paths step into.
 // Such a category can load only once the rows it reads are written, and never where the run
 // writes no such rows.
 func (p Plan) ReadsRows(category string) bool {

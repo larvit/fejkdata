@@ -91,11 +91,19 @@ func FolderAt(root *tree.Folder, segs []string) (*tree.Folder, int) {
 }
 
 // RefSpellings returns the reference spellings a format reads, as tokens or as operands, or binds.
-func RefSpellings(toks []grammar.Token) []string {
+func RefSpellings(toks []grammar.Token) []string { return spellings(toks, grammar.IsRef) }
+
+// LocalSpellings returns the spellings a format reads that are no reference: the path of a field
+// or of a name, or an operand's literal.
+func LocalSpellings(toks []grammar.Token) []string {
+	return spellings(toks, func(spelling string) bool { return !grammar.IsRef(spelling) })
+}
+
+func spellings(toks []grammar.Token, keep func(spelling string) bool) []string {
 	var refs []string
 	seen := map[string]bool{}
 	add := func(spelling string) {
-		if grammar.IsRef(spelling) && !seen[spelling] {
+		if keep(spelling) && !seen[spelling] {
 			seen[spelling] = true
 			refs = append(refs, spelling)
 		}
