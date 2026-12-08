@@ -4216,3 +4216,41 @@ Read most (opens and searches):
 ## Reading cost, chunk 36d48dc3e18e, finished 2026-12-08T10:46:46Z
 
 75915 new input tokens before the first commit.
+
+## Reading cost, chunk 0fcadbb9cd88, finished 2026-12-08T13:47:17Z
+
+76522 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `run_test.go` 4
+- `internal/engine/fence/valueproof.go` 3
+- `run.go` 3
+- `internal/engine/load/adddays.go` 2
+- `internal/engine/record.go` 2
+- `internal/engine/sources.go` 2
+- `internal/engine/tree/table.go` 2
+- `internal/runplan/runplan.go` 2
+- `README.md` 1
+- `internal/engine/tree/loadfinds.go` 1
+
+## Reading cost, chunk 763a88b0e1f2, finished 2026-12-08T14:34:04Z
+
+63313 new input tokens before the first commit.
+
+## Reading cost, chunk 3b521dbb8efc, finished 2026-12-08T18:13:23Z
+
+70624 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `run_test.go` 5
+- `internal/engine/load/record.go` 4
+- `internal/engine/record.go` 4
+- `run.go` 4
+- `README.md` 3
+- `cli/emit_test.go` 3
+- `internal/engine/render/record.go` 3
+- `internal/runplan/runplan.go` 3
+- `record.go` 3
+- `internal/engine/sources.go` 1
