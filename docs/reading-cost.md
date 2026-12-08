@@ -4195,3 +4195,20 @@ Read most (opens and searches):
 - `data-import/names-cy.py` 1
 - `data-import/names-hr.py` 1
 - `internal/fejktest/ids.go` 1
+
+## Reading cost, chunk 611aad5e95c6, finished 2026-12-08T10:35:03Z
+
+108662 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `run_test.go` 6
+- `internal/engine/tree/loadfinds.go` 5
+- `bench_test.go` 4
+- `internal/engine/lazy.go` 3
+- `internal/engine/sources.go` 3
+- `internal/runplan/runplan.go` 3
+- `internal/runplan/runplan_test.go` 3
+- `run.go` 3
+- `data/en_US/address.json` 1
+- `internal/engine/entry.go` 1
