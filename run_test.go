@@ -12,6 +12,8 @@ import (
 	"testing"
 	"testing/fstest"
 	"time"
+
+	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
 var runData = map[string]string{
@@ -619,5 +621,55 @@ func TestFakeRunAChildsTypedCalcLoadsOverAParentFieldBoundToAWhereClauseThatNeve
 		if !strings.HasSuffix(line, ",4") {
 			t.Errorf("lines wrote %q, want c to be 4: the only n that passes the where clause is 2", line)
 		}
+	}
+}
+
+var lemmyPosts = `{
+	"format": "",
+	"hidden": { "tier": ["hot", "cold"] },
+	"id": "{seq()}",
+	"community_id": "{seq()}",
+	"path": "0.{seq()}",
+	"body": "{upper(40)}"
+}`
+
+// heldColumns runs emits up to their first write, and returns the columns the run holds of each row
+// template wrote.
+func heldColumns(t *testing.T, files map[string]string, template string, emits ...Emit) []string {
+	t.Helper()
+	r, err := newRun(emits, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.dryLoad(); err != nil {
+		t.Fatal(err)
+	}
+	run := r.root.Children()["run"].(*tree.Folder)
+	return run.Children()[template].(*tree.Table).Rows().Header()
+}
+
+func TestFakeRunHoldsOnlyTheFirstColumnAndTheColumnsAChildReadsOfItsParentsRows(t *testing.T) {
+	for child, want := range map[string][]string{
+		`{ "format": "", "post": "{/run.posts as p}{p.community_id}", "tier": "{p.tier}" }`: {"id", "community_id", "tier"},
+		`{ "format": "", "post": "{/run.posts}", "path": "{/run.posts.path}" }`:             {"id", "path"},
+		`{ "format": "", "post": "{/run.posts distinct 2 as ps}{ps[2]}" }`:                  {"id"},
+	} {
+		files := map[string]string{"posts": lemmyPosts, "comments": child}
+		if got := heldColumns(t, files, "posts", Emit{"posts", 3}, Emit{"comments", 5}); !slices.Equal(got, want) {
+			t.Errorf("under %s, the run holds %v of each post, want %v", child, got, want)
+		}
+	}
+}
+
+func TestFakeRunHoldsEveryColumnOfAParentWhoseOnlyColumnAChildReadsMayBeEmpty(t *testing.T) {
+	files := map[string]string{
+		"posts":    `{ "format": "", "code": [null, ""], "body": "{upper(40)}" }`,
+		"comments": `{ "format": "", "post": "{/run.posts}" }`,
+	}
+	if got, want := heldColumns(t, files, "posts", Emit{"posts", 3}, Emit{"comments", 5}), []string{"code", "body"}; !slices.Equal(got, want) {
+		t.Errorf("the run holds %v of each post, want %v", got, want)
+	}
+	if _, _, err := fakeRun(t, files, Emit{"posts", 3}, Emit{"comments", 5}); err != nil {
+		t.Errorf("FakeRun = %v, want the run written", err)
 	}
 }

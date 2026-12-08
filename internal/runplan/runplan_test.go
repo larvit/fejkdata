@@ -128,3 +128,26 @@ func TestNewFollowsAChainOfReferencesToTheRowsItReads(t *testing.T) {
 		t.Errorf("New(a alone) = %v, want an error holding %q", err, want)
 	}
 }
+
+func TestKeepsTheColumnsATemplateOfTheRunReadsThroughAPathOrAName(t *testing.T) {
+	data := []Category{
+		{Path: "posts"},
+		{Path: "shop.users"},
+		{Path: "comments", Reads: [][]string{{"run", "posts"}, {"run", "posts", "[3]", "path"}}, Named: [][]string{{"run", "posts", "community_id"}, {"run", "posts", "[1]", "published_at"}}},
+		{Path: "votes", Reads: [][]string{{"run", "shop", "users", "name"}, {"run", "posts", "id"}}},
+	}
+	p, err := New([]Emit{{"posts", 2}, {"shop.users", 2}, {"comments", 2}, {"votes", 2}}, data, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for template, columns := range map[string]map[string]bool{
+		"posts":      {"id": true, "community_id": true, "published_at": true, "path": true, "body": false},
+		"shop.users": {"name": true, "email": false},
+	} {
+		for column, want := range columns {
+			if got := p.Keeps(template, column); got != want {
+				t.Errorf("Keeps(%s, %s) = %v, want %v", template, column, got, want)
+			}
+		}
+	}
+}
