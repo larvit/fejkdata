@@ -188,7 +188,7 @@ func Kind(v any) string {
 }
 
 // Compact writes v, a value as Any gives it, as JSON on one line: an object's keys in the order
-// written, and every character as it is, where encoding/json would escape <, > and &.
+// written, with <, > and & as they are, where encoding/json would escape them.
 func Compact(v any) string {
 	var b bytes.Buffer
 	writeCompact(&b, v)
