@@ -281,18 +281,18 @@ func TestHelpDescribesEmit(t *testing.T) {
 	}
 }
 
-func TestParseEmitTakesACountUpToTheRepeatCap(t *testing.T) {
-	e, err := parseEmit("a.b=1048576")
-	if err != nil || e.Template != "a.b" || e.Count != 1048576 {
-		t.Errorf("parseEmit = %v, %v, want a.b with the cap as its count", e, err)
+func TestParseEmitTakesACountPastAMillion(t *testing.T) {
+	e, err := parseEmit("a.b=3000000")
+	if err != nil || e.Template != "a.b" || e.Count != 3000000 {
+		t.Errorf("parseEmit = %v, %v, want a.b with 3000000 as its count", e, err)
 	}
 }
 
 func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
-	for _, count := range []string{"x", "-1", "1048577", "1.5"} {
+	for _, count := range []string{"x", "-1", "9223372036854775808", "1.5"} {
 		t.Run(count, func(t *testing.T) {
 			_, err := parseEmit("a.b=" + count)
-			if want := fmt.Sprintf("--emit a.b needs an integer in 0..1048576, got %q", count); err == nil || err.Error() != want {
+			if want := fmt.Sprintf("--emit a.b needs an integer of 0 or more, got %q", count); err == nil || err.Error() != want {
 				t.Errorf("parseEmit(a.b=%s) = %v, want %q", count, err, want)
 			}
 		})

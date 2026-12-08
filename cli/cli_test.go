@@ -530,29 +530,28 @@ func TestRunRepeatOfZeroStillRefusesAReferenceToNothing(t *testing.T) {
 	}
 }
 
-func TestRunRepeatIsBounded(t *testing.T) {
+func TestRunRepeatRefusesACountBelowZeroOrPastAnInt(t *testing.T) {
 	for _, args := range [][]string{
-		{"--repeat", "9223372036854775807"},
-		{"--repeat", "1048577"},
-		{"-n", "99999999999"},
+		{"--repeat", "9223372036854775808"},
+		{"-n", "-1"},
 	} {
 		t.Run(argsName(args), func(t *testing.T) {
 			code, out, errb := runOut("{/sv_SE.word}", args...)
-			if code != 2 || out != "" || !strings.Contains(errb, "0..1048576") {
+			if code != 2 || out != "" || !strings.Contains(errb, "an integer of 0 or more") {
 				t.Errorf("run(%v) = %d, %q, %q, want misuse naming the range", args, code, out, errb)
 			}
 		})
 	}
 }
 
-func TestRunRepeatAtTheCapStreamsEveryRender(t *testing.T) {
+func TestRunRepeatPastAMillionStreamsEveryRender(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "x.json"), []byte(`"x"`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	code, out, errb := runOut("{/x}", "--no-shipped-data", "-d", dir, "--repeat", "1048576", "--separator", "")
-	if code != 0 || len(out) != 1048576 {
-		t.Errorf("repeat at the cap = %d, %d bytes, stderr %q; want every render streamed", code, len(out), errb)
+	code, out, errb := runOut("{/x}", "--no-shipped-data", "-d", dir, "--repeat", "1048577", "--separator", "")
+	if code != 0 || len(out) != 1048577 {
+		t.Errorf("repeat past a million = %d, %d bytes, stderr %q; want every render streamed", code, len(out), errb)
 	}
 }
 
