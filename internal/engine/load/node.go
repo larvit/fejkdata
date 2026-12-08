@@ -311,12 +311,24 @@ func readOptions(m map[string]any, pos position) (templateOptions, error) {
 	if o.rowWeight, err = rowWeight(m); err != nil {
 		return o, err
 	}
-	if sv, ok := m["separator"]; ok {
-		if o.separator, ok = sv.(string); !ok {
-			return o, fmt.Errorf("separator must be a string, not %s", jsonvalue.Kind(sv))
-		}
+	if o.separator, err = separatorOf(m); err != nil {
+		return o, err
 	}
-	return o, nil
+	_, err = outputOf(m) // counts only on the template a run writes, which SplitRun reads it off
+	return o, err
+}
+
+// separatorOf reads a template's "separator" (default empty): what stands between two repeats.
+func separatorOf(m map[string]any) (string, error) {
+	sv, ok := m["separator"]
+	if !ok {
+		return "", nil
+	}
+	separator, isString := sv.(string)
+	if !isString {
+		return "", fmt.Errorf("separator must be a string, not %s", jsonvalue.Kind(sv))
+	}
+	return separator, nil
 }
 
 // compileFields compiles the fields beside the options, and those the "hidden" option holds, which
@@ -375,24 +387,33 @@ func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos posi
 // repeatOf reads a template's "repeat" (default 1): how many times its format
 // is rendered and concatenated. A present one must be an integer of 0 or more.
 func repeatOf(m map[string]any) (int, error) {
-	rv, ok := m["repeat"]
-	if !ok {
-		return 1, nil
-	}
-	r, ok := numberOf(rv)
-	if !ok {
-		return 0, fmt.Errorf("repeat must be a number, not %s", jsonvalue.Kind(rv))
-	}
-	if err := notTiny("repeat", rv, r); err != nil {
+	r, written, err := repeatNumber(m)
+	if err != nil {
 		return 0, err
 	}
-	if !isCount(r) {
-		return 0, fmt.Errorf("repeat must be an integer of 0 or more, got %v", rv)
-	}
 	if r > MaxRepeat { // caps the renders one repeat asks for; fence.RepeatCheck bounds what nested ones multiply to
-		return 0, fmt.Errorf("repeat %v exceeds the maximum %d", rv, MaxRepeat)
+		return 0, fmt.Errorf("repeat %v exceeds the maximum %d", written, MaxRepeat)
 	}
 	return int(r), nil
+}
+
+// repeatNumber reads a "repeat" as it is written, uncapped: 1 where m holds none.
+func repeatNumber(m map[string]any) (r float64, written any, err error) {
+	rv, ok := m["repeat"]
+	if !ok {
+		return 1, nil, nil
+	}
+	r, ok = numberOf(rv)
+	if !ok {
+		return 0, nil, fmt.Errorf("repeat must be a number, not %s", jsonvalue.Kind(rv))
+	}
+	if err := notTiny("repeat", rv, r); err != nil {
+		return 0, nil, err
+	}
+	if !isCount(r) {
+		return 0, nil, fmt.Errorf("repeat must be an integer of 0 or more, got %v", rv)
+	}
+	return r, rv, nil
 }
 
 func isCount(r float64) bool {
@@ -482,7 +503,7 @@ func optionPhrase(name string) string {
 
 func isOption(name string) bool {
 	switch name {
-	case "columns", "datatype", "format", "hidden", "let", "repeat", "separator", "weight":
+	case "columns", "datatype", "format", "hidden", "let", "output", "repeat", "separator", "weight":
 		return true
 	}
 	return false

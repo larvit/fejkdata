@@ -23,6 +23,7 @@ var readmeGoBlocks = []struct {
 	{marker: "func TestSignup", prints: []string{"ok"}},
 	{marker: "paths := f.List()", compileOnly: true},
 	{marker: "fejkdata.NewRecordWriter(os.Stdout, fejkdata.CSV{})", prints: []string{"birthdate,first,last"}},
+	{marker: "f.Write(os.Stdout", prints: []string{"id,name\n1,"}},
 	{marker: "type Address struct", fill: "User"},
 	{marker: "fejkdata.FakeRun(", prints: []string{`INSERT INTO "customers"`, `INSERT INTO "orders"`}},
 	{marker: "cli.Main(", args: []string{"--version"}, prints: []string{"fejkdata"}},
