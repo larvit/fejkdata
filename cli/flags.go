@@ -79,8 +79,7 @@ func ParseToday(text string) (time.Time, error) {
 }
 
 // ParseRepeat reads a count of renders as --repeat and --emit do: any int from 0 up. --repeat
-// streams each render, so its count costs time, not memory; a caller that holds the rows bounds
-// them itself.
+// streams each render, so its count costs time, not memory.
 func ParseRepeat(text string) (int, error) {
 	n, err := strconv.Atoi(text)
 	if err != nil || n < 0 {
