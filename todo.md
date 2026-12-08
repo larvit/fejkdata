@@ -22,7 +22,6 @@
 | 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
-| 163 | 0.10.0 |  |  | **Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.** | 2 | 1 | 2 | 3 | 2 | 1 by 2 | 1.3 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
 | 829 | 0.10.0 |  |  | **Order the README's builtins table so a reader finds a builtin by its name.** | 1 | 1 | 1 | 1 | 2 | 11 by 2 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
@@ -542,23 +541,6 @@ Touches:
 - `internal/runplan/runplan_test.go`
 - `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
 - `README.md`: `### Linked templates` (small)
-
-### 163. Lift the CLI's `--repeat` cap, since the CLI streams each render, and give the builtins' count and decimal caps a technical reason in the README.
-
-The README's Audience names a bulk fixture author writing millions of rows, and `-n 5000000` is misuse today, so they loop. The decision "The repeat cap bounds renders, not bytes" covers nested repeats in data, not `-n`. The README's Functions section justifies the builtin caps by a fat-fingered `hex(2000000000)`, a guess at a mistake under goal 4.7; the reason that holds is that one render may not allocate gigabytes. The goals audit of the narrowed goal 4.7 found it.
-
-Lift `--emit`'s count cap too. Chatwoot's study needed 3 million messages and got `--emit us.messages needs an integer in 0..1048576, got "3000000"`; Chatwoot's own generator aims at 20 to 200 million. A run holds every row a child may read, so `--emit` needs item 544's answer on memory more than `--repeat` does; until it lands, the error says how to go past the cap.
-
-Touches:
-
-- `cli/flags.go`: `ParseRepeat`
-- `cli/emit.go`: `parseEmit` (small)
-- `cli/cli.go`: `usage` (small)
-- `cli/outcome_test.go`
-- `cli/emit_test.go`: `TestParseEmitTakesACountUpToTheRepeatCap`, `TestParseEmitReadsItsCountAsRepeatDoes`
-- `cli/flags_test.go`
-- `README.md`: `## Why fejkdata` (small), `## CLI` (small), `### Linked templates` (small), `### Functions` (small)
-- `AGENTS.md`: `# Rules` (small)
 
 ### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
 
