@@ -17,8 +17,7 @@
 //
 // fodselsnummer-invalid holds two numbers of the synthetic series broken by hand, each with a
 // breaks column naming the fault: one with wrong check digits, one a digit short. Each keeps the
-// month plus 80, so neither is a person's. A panel of readers picked the spelling: an invalid path
-// beside its valid one.
+// month plus 80, so neither is a person's.
 package nbno
 
 import (

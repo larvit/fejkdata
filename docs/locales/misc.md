@@ -58,20 +58,22 @@ A checker that looks the code up in SWIFT's register can refuse a draw.
 Two tables hold values a validator should refuse. Their kind is `invalid`, and each row's `breaks`
 column says the one rule the value breaks:
 
-- `misc.iban-invalid`: each test IBAN of `misc.iban-test` twice, once with wrong check digits and once
-  one character short. Its `country` column holds the country code.
 - `misc.creditcard-invalid`: each test card of `misc.creditcard-test` twice, once with a wrong Luhn
   check digit and once 20 digits long. Its `brand` column holds the brand.
+- `misc.iban-invalid`: each test IBAN of `misc.iban-test` twice, once with wrong check digits and once
+  one character short. Its `country` column holds the country code.
 
 A row with the wrong length still has valid check digits, so it fails on the length alone. A row is
-drawn from the whole table: you can't pick a country or a brand. `as r` keeps the drawn row:
+drawn from the whole table, so a draw can't be held to one country or brand. To test one country, list its
+two values in a field of your own, which draws one of them:
+`{ "format": "{iban}", "iban": ["SE3650000000054910000003", "SE685000000005491000000"] }`. `as r` keeps the drawn row:
 
 ```sh
 echo '{/misc.iban-invalid as r}{r} ({r.country}): {r.breaks}' | fejkdata
 ```
 
-A national id's invalid values sit beside the id, in its locale: `sv_SE.personnummer-invalid`,
-`nb_NO.fodselsnummer-invalid`, `fi_FI.henkilotunnus-invalid` and `fr_FR.nir-invalid`.
+A national id's invalid values sit beside the id, in its locale: `fi_FI.henkilotunnus-invalid`,
+`fr_FR.nir-invalid`, `nb_NO.fodselsnummer-invalid` and `sv_SE.personnummer-invalid`.
 
 ## Securities identifiers
 

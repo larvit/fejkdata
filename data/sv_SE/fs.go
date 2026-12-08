@@ -25,8 +25,7 @@
 //
 // personnummer-invalid holds two numbers of the test series broken by hand, each with a breaks
 // column naming the fault: one with a wrong check digit, one a digit short. Each keeps birth number
-// 239, so neither is a person's. A panel of readers picked the spelling: an invalid path beside
-// its valid one.
+// 239, so neither is a person's.
 package svse
 
 import (

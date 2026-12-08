@@ -25,16 +25,18 @@ FRANCE = "99100"
 def countries(text: str) -> list[dict[str, str]]:
 	reader = csv.DictReader(io.StringIO(text))
 	if not {"COG", "LIBCOG"} <= set(reader.fieldnames or []):
-		sys.exit("INSEE's file has no COG and LIBCOG columns; where the cache holds an error page, delete it")
+		sys.exit("INSEE's file lacks a COG or LIBCOG column; where insee-pays-2025.csv in the cache is an error page, delete it")
 	rows = []
 	for row in reader:
 		cog = row["COG"]
 		if len(cog) != 5 or not cog.startswith("99") or not cog.isdigit():
-			sys.exit(f"INSEE's file holds the code {cog!r}, not five digits opening 99; its columns have moved")
+			sys.exit(f"INSEE's file holds the code {cog!r} under COG, where a country's is five digits opening 99")
 		if cog != FRANCE:
 			rows.append({"code": cog[2:], "name": row["LIBCOG"]})
-	if len({r["code"] for r in rows}) != len(rows):
-		sys.exit("INSEE's file lists a code twice")
+	codes = [r["code"] for r in rows]
+	twice = sorted({c for c in codes if codes.count(c) > 1})
+	if twice:
+		sys.exit(f"INSEE's file lists the code 99{twice[0]} twice")
 	return sorted(rows, key=lambda r: r["code"])
 
 

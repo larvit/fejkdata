@@ -53,7 +53,7 @@ func TestMiscIBANInvalidBreaksTheCheckOrTheLengthOfEachTestIBAN(t *testing.T) {
 		case len(iban) != len(want) && ibanValid(iban) && strings.Contains(breaks, " "+country+" ") && strings.Contains(breaks, strconv.Itoa(len(want))):
 			wrongLength[country] = true
 		default:
-			t.Errorf("misc.iban-invalid drew %s, breaking %q, want a bad mod-97 check that breaks names, or a length other than %s's %d that breaks names", iban, breaks, country, len(want))
+			t.Errorf("misc.iban-invalid drew %s, breaking %q, want a bad mod-97 check with a breaks column naming the check, or a length other than %s's %d and a good check with a breaks column naming that length", iban, breaks, country, len(want))
 		}
 	}
 	for country := range testIBANs {
@@ -85,7 +85,7 @@ func TestMiscCreditcardInvalidBreaksTheLuhnCheckOrTheLengthOfEachTestCard(t *tes
 		case len(number) == 20 && fejktest.LuhnValid(number) && strings.Contains(breaks, "19 digits"):
 			tooLong[brand] = true
 		default:
-			t.Errorf("misc.creditcard-invalid drew %s, breaking %q, want the length of %s's test card and a bad Luhn check that breaks names, or 20 digits, a good check and a breaks naming 19 digits", number, breaks, brand)
+			t.Errorf("misc.creditcard-invalid drew %s, breaking %q, want the length of %s's test card and a bad Luhn check with a breaks column naming the check, or 20 digits and a good check with a breaks column naming 19 digits", number, breaks, brand)
 		}
 	}
 	for brand := range testCards {
@@ -148,7 +148,7 @@ func TestAnIDsInvalidPathBreaksItsCheckOrItsLength(t *testing.T) {
 			case len(id) != len(valid) && !namesCheck(breaks) && (strings.Contains(breaks, length[0]) || strings.Contains(breaks, length[1])):
 				wrongLength = true
 			default:
-				t.Errorf("%s-invalid drew %s, breaking %q, want the length of %s and a breaks naming the check, or another length and a breaks naming %s", path, id, breaks, valid, length)
+				t.Errorf("%s-invalid drew %s, breaking %q, want the length of %s and a bad check with a breaks column naming the check, or another length with a breaks column naming %s", path, id, breaks, valid, length)
 			}
 		}
 		if !badCheck || !wrongLength {
