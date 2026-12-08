@@ -471,3 +471,65 @@ func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentColumnNotProvenANumber(t *
 		})
 	}
 }
+
+var hiddenContacts = `{
+	"format": "{inbox as i}",
+	"hidden": { "inbox": ["a", "b", "c", "d"], "due": "{date(2026-01-01,2026-06-30,'2006-01-02')}", "code": "{upper(4)}" },
+	"id": "{seq()}",
+	"tag": "{i}"
+}`
+
+func TestFakeRunAChildReadsAHiddenFieldOfItsParentThatWritesNoColumnForIt(t *testing.T) {
+	files := map[string]string{
+		"contacts": hiddenContacts,
+		"links":    `{ "format": "", "contact": "{/run.contacts as c}{c.id}", "inbox": "{c.inbox}", "code": "{c.code}", "due": "{c.due}", "after": "{adddays(c.due,3)}" }`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{"contacts", 6}, Emit{"links", 30})
+	if err != nil {
+		t.Fatal(err)
+	}
+	tagOf := map[string]string{}
+	for _, l := range lines["contacts"] {
+		cells := strings.Split(l, ",")
+		if len(cells) != 2 {
+			t.Fatalf("contact %q, want its two columns, id and tag, and none for a hidden field", l)
+		}
+		tagOf[cells[0]] = cells[1]
+	}
+	codeOf := map[string]string{}
+	for _, l := range lines["links"] {
+		cells := strings.Split(l, ",")
+		if tag, exists := tagOf[cells[0]]; !exists || cells[1] != tag {
+			t.Fatalf("link %q, want the inbox its contact drew, of %v", l, tagOf)
+		}
+		if code, seen := codeOf[cells[0]]; len(cells[2]) != 4 || seen && code != cells[2] {
+			t.Fatalf("link %q, want its contact's one code of four letters, after %v", l, codeOf)
+		}
+		codeOf[cells[0]] = cells[2]
+		due, err := time.Parse("2006-01-02", cells[3])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := due.AddDate(0, 0, 3).Format("2006-01-02"); cells[4] != want {
+			t.Fatalf("link %q, want after %s, three days after its contact's hidden due", l, want)
+		}
+	}
+}
+
+func TestFakeRunKeepsATemplatesRowsWhetherOrNotAChildReadsItsHiddenFields(t *testing.T) {
+	files := map[string]string{
+		"contacts": hiddenContacts,
+		"links":    `{ "format": "", "contact": "{/run.contacts as c}{c.id}", "code": "{c.code}" }`,
+	}
+	alone, _, err := fakeRun(t, files, Emit{"contacts", 6})
+	if err != nil {
+		t.Fatal(err)
+	}
+	read, _, err := fakeRun(t, files, Emit{"contacts", 6}, Emit{"links", 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := strings.Join(read["contacts"], "\n"), strings.Join(alone["contacts"], "\n"); got != want {
+		t.Errorf("contacts beside a child that reads a hidden field:\n%s\nwant as without it:\n%s", got, want)
+	}
+}
