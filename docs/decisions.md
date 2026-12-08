@@ -1011,14 +1011,14 @@ values it leads to, and a uuid's counts already exceed 2^64.
 - Adding a template to a run doesn't change the rows another template draws under the same `--seed`: each template draws from the seed and its own path.
 - Each template's rows come out together, parents first, so a SQL load never sees a dangling key.
 
-The library's `FakeRun` is the run, since the CLI reads only the library's public API. It loads the data once per template, parents first, and lays the parents each template reads over the data as tables at `/run.<template>`. So the engine draws a parent's row as it draws any table's, and a run adds no way to draw. Before the first row it loads every template and renders each parent's rows, which is how a load error comes ahead of any output.
+The library's `FakeRun` is the run, since the CLI reads only the library's public API. It loads the data once, holding back each category that reads a template's rows until a template first reaches it, and adds each parent's rows to the data as a table at `/run.<template>`, parents first. So the engine draws a parent's row as it draws any table's, and a run adds no way to draw. Before the first row it renders each parent's rows and one record of every other template, which loads every template, and is how a load error comes ahead of any output.
 
 Five limits follow, and each is accepted:
 
 - A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole.
 - The run keeps every column of a parent in memory. On 2026-11-27, under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 12.
 - Each parent a child reads is rendered twice. Keeping its records from the first render was rejected: that holds every record of a parent in memory, beside its rows.
-- A reference in a table's cell and a category of an indexed source are not read for `/run` paths, so such a reference fails the load.
+- A category of an indexed source is not read for `/run` paths, so a run fails to load where a template of such a source reads another's rows. A table's cell may read them.
 - A data folder that holds a run's templates serves nothing but runs. Loading such a template outside a run with its `/run` reads left empty was rejected: a render would print a customer id of nothing without saying why.
 
 Valid while the README's Audience names bulk fixture authors.
