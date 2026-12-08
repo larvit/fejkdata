@@ -13,7 +13,7 @@ func invalidRows(t *testing.T, f *Generator, path, column string) map[string][2]
 	t.Helper()
 	rows := map[string][2]string{}
 	for range 600 {
-		got := mustRender(t, f, `"{/`+path+` as r}{r}\t{r.`+column+`}\t{r.breaks}"`)
+		got := fejktest.FakeTemplate(t, f, `"{/`+path+` as r}{r}\t{r.`+column+`}\t{r.breaks}"`)
 		parts := strings.Split(got, "\t")
 		if len(parts) != 3 || parts[2] == "" {
 			t.Fatalf("%s drew %q, want a value, its %s and the rule it breaks", path, got, column)
@@ -121,7 +121,7 @@ func TestMiscInvalidIDBreaksTheCheckOrTheLengthOfAShippedID(t *testing.T) {
 			t.Errorf("misc.invalid-id drew %s under %s, a path this test has no check for", id, path)
 			continue
 		}
-		valid := mustRender(t, f, `"{/`+path+`}"`)
+		valid := fejktest.FakeTemplate(t, f, `"{/`+path+`}"`)
 		if !check(valid) {
 			t.Fatalf("%s drew %s, which this test's check refuses", path, valid)
 		}
@@ -146,12 +146,12 @@ func TestOnlyAPathNamedInvalidDrawsAnInvalidRow(t *testing.T) {
 	invalid := map[string]bool{}
 	for _, table := range []string{"misc.invalid-iban", "misc.invalid-creditcard", "misc.invalid-id"} {
 		for range 300 {
-			invalid[mustRender(t, f, `"{/`+table+`}"`)] = true
+			invalid[fejktest.FakeTemplate(t, f, `"{/`+table+`}"`)] = true
 		}
 	}
 	for _, path := range []string{"misc.iban-test", "misc.creditcard-test", "misc.creditcard", "sv_SE.personnummer", "nb_NO.fodselsnummer", "fi_FI.henkilotunnus", "fr_FR.nir"} {
 		for range 300 {
-			if got := mustRender(t, f, `"{/`+path+`}"`); invalid[got] {
+			if got := fejktest.FakeTemplate(t, f, `"{/`+path+`}"`); invalid[got] {
 				t.Fatalf("%s drew %s, a row of an invalid table", path, got)
 			}
 		}
