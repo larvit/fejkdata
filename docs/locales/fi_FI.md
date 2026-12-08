@@ -39,14 +39,14 @@ and its `subscriber`. `fi_FI.phone-mobile-prefix` holds the mobile codes whose r
 under Available ranges, such as `040` and `0451`. A row is selected by its code, `phone-fixed-prefix[09]`.
 A row's `phone-subscriber-length` is the fewest and the most digits a subscriber number of its code takes, such as
 `6-8`. It is the key of a row in `fi_FI.phone-subscriber-length`, the table of those lengths, so
-`{/fi_FI.phone-subscriber-length[6-8].phone-fixed-prefix}` draws a code of that length.
+`{/fi_FI.phone-subscriber-length[6-8].phone-fixed-prefix}` draws a code whose subscriber numbers take 6 to 8 digits, such as `03`.
 A fixed number has 7 to 9 digits after the 0 and a mobile number 8 to 10, as Table 1 of the
 regulation gives, each length equally likely since the regulation publishes no frequency. A fixed
 subscriber number begins with 2 to 8, the ranges section 11 reserves for it. A number is valid, not
 real: a real subscriber may hold it. The tables leave out the mobile codes the plan assigns as five
 digits, such as `04300`, among them the machine-to-machine codes `049`, and the `059` codes.
 
-`fi_FI.phone-mobile` draws a mobile number and `fi_FI.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+35841971024`, and `national-number`, the digits after the country code, without the trunk 0, `41971024`.
+`fi_FI.phone-mobile` draws a mobile number and `fi_FI.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+35841971024`, and `national-number`, such as `41971024`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## Finnish words
 

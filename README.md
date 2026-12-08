@@ -1130,7 +1130,7 @@ Where a value mixes kinds, its source says which part is which. An example is a 
 [`data-listing/paths.json`](data-listing/paths.json) is the same list for programs, with `path`, `kind` (an
 array), `example` (not cut) and `source` for each path.
 
-A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL`, `mt_MT` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. A `geo` line lists the
+A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL`, `mt_MT` and `nl_BE` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. Bound to a name, such a number also reads `international`, `e164` and `national-number`. `e164` is the international form without its spaces, such as `+462397102`. `national-number` is the digits after the country code, with no trunk prefix, such as `2397102`. A `geo` line lists the
 places of one country, from region down to street, and `misc` holds what every locale shares.
 
 The main paths of each module:

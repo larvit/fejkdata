@@ -80,7 +80,7 @@ the [mobile blocks](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunika
 and the [Vorwahlverzeichnis](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/ONRufnr/_DL/Vorwahlverzeichnis_ONB.zip.zip),
 and says the data was changed: each block and code is a row.
 
-`de_DE.phone-mobile` draws a mobile number and `de_DE.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+4915732297170`, and `national-number`, the digits after the country code, without the trunk 0, `15732297170`.
+`de_DE.phone-mobile` draws a mobile number and `de_DE.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+4915732297170`, and `national-number`, such as `15732297170`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## German words
 

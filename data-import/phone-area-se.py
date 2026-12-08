@@ -4,8 +4,8 @@
 
 A row of the plan reads `<ndc> (NDC) <max> <min> Geographic number - Area code for <name>`, where max and min count the
 national number, so a subscriber number is the NDC's length shorter. A row names those two lengths twice: in the
-`subscriber` template, and as the key of its row in `phone-subscriber-length`, by which `sv_SE.phone-fixed` picks the
-area codes of each length. The plan is a PDF: its page contents are Flate
+`subscriber` template, and in `phone-subscriber-length`, such as `5-7`, which links the row to the row of the same key
+in `sv_SE.phone-subscriber-length`. The plan is a PDF: its page contents are Flate
 streams that place runs of Windows-1252 text at positions, read here without a PDF library.
 """
 import argparse

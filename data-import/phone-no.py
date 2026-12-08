@@ -2,10 +2,10 @@
 
     data-import/phone-no.py [--source URL_OR_FILE] [--cache DIR] [--out-mobile FILE] [--out-fixed FILE]
 
-A row is the first four digits of an 8-digit number, written in two pairs in `prefix` and without the
-space in `prefix-digits`, which the forms of a number without spaces read, when Nkom has assigned
-every one of the ten thousand numbers behind them to a provider ("Tildelt") as mobile
-("Mobilnummer") or fixed ("Fastnettnummer"). A prefix only partly assigned is dropped, so no
+A row is the first four digits of an 8-digit number, when Nkom has assigned every one of the ten
+thousand numbers behind them to a provider ("Tildelt") as mobile ("Mobilnummer") or fixed
+("Fastnettnummer"). The row writes them in two pairs in `prefix`, and without the space in
+`prefix-digits`, which `e164` and `national-number` read. A prefix only partly assigned is dropped, so no
 number drawn from the tables lies in a block Nkom has left free or blocked. Every block of the
 register is a whole number of thousands.
 """

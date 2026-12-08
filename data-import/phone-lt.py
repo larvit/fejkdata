@@ -10,11 +10,10 @@ for the digits behind it. A number has 8 digits: Vilnius's code is 5, Kaunas's, 
 and Klaipėda's have 2 digits, and a district's has 3. Where the plan fixes the first subscriber digits,
 as in Vilnius's 20 to 27, the template holds them as a range.
 
-`lt_LT.phone-fixed` prints a number with and without spaces, and no transform strips a space, so it builds the
-subscriber number from parts instead of reading `subscriber`. A row gives it `subscriber-start`, the digits the plan
-fixes or else one free digit, and `phone-subscriber-length`, the count of subscriber digits, which is the key of the
-row in the table of that name. `lt_LT.phone-fixed` holds one item for each length, which picks the area codes of that
-length and adds the free digits in that length's groups.
+A row also holds `subscriber-start`, the subscriber digits the plan fixes, or else one free digit, and
+`phone-subscriber-length`, how many digits a subscriber number takes behind the code. That count links the row to
+the row of the same key in `lt_LT.phone-subscriber-length`. `lt_LT.phone-fixed` reads these two columns, not
+`subscriber`.
 """
 import argparse
 from pathlib import Path

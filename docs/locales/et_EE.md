@@ -82,7 +82,7 @@ number for another service, such as 900 for premium rates.
 A number is valid, not real: it lies in a range the Annex allocates, and a real subscriber may hold it. The
 Annex doesn't reserve any range for fiction or tests, so don't call or text a drawn number.
 
-`et_EE.phone-mobile` draws a mobile number and `et_EE.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+37257252971`, and `national-number`, the digits after the country code, `57252971`.
+`et_EE.phone-mobile` draws a mobile number and `et_EE.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+37257252971`, and `national-number`, such as `57252971`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## Estonian words
 

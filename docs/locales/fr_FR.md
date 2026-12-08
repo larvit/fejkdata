@@ -111,7 +111,7 @@ The tables hold 60,000 numbers, and the 10,000 mobile ones are ten draws in elev
 hundred rows repeats a number and a `UNIQUE` column needs a category of your own. No
 checker is promised to accept a number: the roots are no operator's.
 
-`fr_FR.phone-mobile` draws a mobile number and `fr_FR.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+33639985097`, and `national-number`, the digits after the country code, without the 0 that opens the national form, `639985097`.
+`fr_FR.phone-mobile` draws a mobile number and `fr_FR.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+33639985097`, and `national-number`, such as `639985097`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## French words
 
