@@ -92,6 +92,23 @@ func TestLocalePhoneMobileAndFixedDrawOnlyTheirOwnKind(t *testing.T) {
 	})
 }
 
+func TestLocalePhoneWithItsOwnSubscriberDrawsOnlyAShapeItsMobileOrFixedDraws(t *testing.T) {
+	for _, locale := range []string{"da_DK", "nb_NO"} {
+		t.Run(locale, func(t *testing.T) {
+			shapes := map[string]bool{}
+			f := shipped(t, fejkdata.WithSeed(13))
+			for _, path := range []string{"phone-mobile", "phone-fixed"} {
+				fejktest.EachDraw(30000, func() string { return fejktest.Fake(t, f, locale+"."+path) }, func(n string) { shapes[digitShape(n)] = true })
+			}
+			eachPhone(t, locale, func(n string) {
+				if !shapes[digitShape(n)] {
+					t.Fatalf("%s.phone drew %q, whose grouping and length %q neither %s.phone-mobile nor %s.phone-fixed draws", locale, n, digitShape(n), locale, locale)
+				}
+			})
+		})
+	}
+}
+
 func digitShape(number string) string {
 	return strings.Map(func(r rune) rune {
 		if r >= '0' && r <= '9' {
