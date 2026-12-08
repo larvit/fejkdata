@@ -152,7 +152,7 @@ func (t *table) name(columns []fejkdata.Column) error {
 		t.types = append(t.types, c.DataType.String())
 		t.size += 2*cellCost + len(c.Name) + len(c.DataType.String())
 	}
-	if t.size+t.rows*len(columns)*cellCost > maxOutput {
+	if len(columns) > 0 && t.rows > (maxOutput-t.size)/(len(columns)*cellCost) {
 		return kindError{"limit", errTooMany}
 	}
 	return nil

@@ -15,9 +15,9 @@ import (
 )
 
 // maxLen caps sample output lengths (hex, nanoid, base64, digits, upper, lower)
-// and maxDecimals float/calc decimal places, so a fat-fingered or overflowing
-// argument fails at New instead of trying to allocate gigabytes — or panicking —
-// at render.
+// and maxDecimals float/calc decimal places. A render is built whole in memory, so
+// one call may not take gigabytes of it, and an argument past a cap fails at New
+// instead of allocating them, or panicking on an overflow, at render.
 const (
 	maxLen      = 1 << 20
 	maxDecimals = 1024
