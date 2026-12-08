@@ -478,7 +478,12 @@ func (t *Table[O]) groupByParent() {
 	}
 }
 
+// Draw draws a row over the whole table, by weight where it has one. Where s fixes a row of the
+// table, Draw returns that row and draws nothing.
 func (t *Table[O]) Draw(s *drawstate.State) int {
+	if r, fixed := s.FixedRow(t.path); fixed {
+		return r
+	}
 	if t.cum == nil {
 		return s.IntN(t.Len())
 	}

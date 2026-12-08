@@ -11,6 +11,10 @@ import (
 	"github.com/larvit/fejkdata"
 )
 
+// parseEmit reads --emit's <template>=<count>, or <template>=<count>/<parent> for count records
+// per row of parent, a spelling a bench of four readers seated as the README's audience chose over
+// a --per flag, <parent>*<count> and a key in the template: it reads as a rate, and keeps the count
+// and what it counts in one argument.
 func parseEmit(v string) (fejkdata.Emit, error) {
 	template, count, counted := strings.Cut(v, "=")
 	if template == "" {
@@ -19,11 +23,15 @@ func parseEmit(v string) (fejkdata.Emit, error) {
 	if !counted {
 		return fejkdata.Emit{}, fmt.Errorf("--emit %s gives no count; write --emit %s=<count>", v, v)
 	}
+	count, per, perParent := strings.Cut(count, "/")
 	n, err := ParseRepeat(count)
 	if err != nil {
 		return fejkdata.Emit{}, named("--emit "+template, err)
 	}
-	return fejkdata.Emit{Template: template, Count: n}, nil
+	if perParent && per == "" {
+		return fejkdata.Emit{}, fmt.Errorf("--emit %s names no template after the slash; write --emit %s<template> for %d records per row of that template, or --emit %s=%d", v, v, n, template, n)
+	}
+	return fejkdata.Emit{Template: template, Count: n, Per: per}, nil
 }
 
 // checkEmitFlags rejects --out-dir without --emit, and under --emit: --repeat, a --table that
