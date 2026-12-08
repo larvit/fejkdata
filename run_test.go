@@ -7,9 +7,11 @@ import (
 	"path/filepath"
 	"reflect"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 )
 
 var runData = map[string]string{
@@ -395,5 +397,51 @@ func TestAFakeKeptAfterItsWriteReturnedStillRendersItsOwnTemplate(t *testing.T) 
 		if r, err := fakes[template](); err != nil || r.CSVLine() != want {
 			t.Errorf("the fake of %s rendered %v, %v after the run, want %s", template, r, err, want)
 		}
+	}
+}
+
+var conversations = `{ "format": "", "id": "{seq()}", "created": "{date(2026-01-01,2026-12-31,'2006-01-02')}", "seats": "{int(2,9)}" }`
+
+func TestFakeRunAChildAddsDaysToADateColumnOfItsParentRow(t *testing.T) {
+	files := map[string]string{
+		"conv": conversations,
+		"msg":  `{ "format": "", "conv": "{/run.conv as c}{c.id}", "created": "{c.created}", "sent": "{adddays(c.created,3)}", "seats": { "format": "{calc(n + 1, 0)}", "n": "{c.seats}", "datatype": "integer" }, "of": "{c.seats}" }`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{"conv", 5}, Emit{"msg", 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, l := range lines["msg"] {
+		cells := strings.Split(l, ",")
+		created, err := time.Parse("2006-01-02", cells[1])
+		if err != nil {
+			t.Fatal(err)
+		}
+		of, err := strconv.Atoi(cells[4])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := created.AddDate(0, 0, 3).Format("2006-01-02"); cells[2] != want || cells[3] != strconv.Itoa(of+1) {
+			t.Fatalf("msg %q, want sent %s, three days after its conversation, and seats %d", l, want, of+1)
+		}
+	}
+}
+
+func TestFakeRunAChildsAddDaysFailsToLoadOverAParentColumnNotProvenADate(t *testing.T) {
+	for name, created := range map[string]string{
+		"that may be null":                `["{date(2026-01-01,2026-12-31,'2006-01-02')}", null]`,
+		"whose layout a table cell loses": `"{date(2026-01-01,2026-12-31,'2006-01-02\t15')}"`,
+		"that is text":                    `"{upper(4)}"`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			files := map[string]string{
+				"conv": `{ "format": "", "id": "{seq()}", "created": ` + created + ` }`,
+				"msg":  `{ "format": "", "conv": "{/run.conv as c}{c.id}", "sent": "{adddays(c.created,3)}" }`,
+			}
+			lines, _, err := fakeRun(t, files, Emit{"conv", 5}, Emit{"msg", 20})
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "c.created is not proven a date") || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad saying c.created is not proven a date, before any record", err, lines)
+			}
+		})
 	}
 }
