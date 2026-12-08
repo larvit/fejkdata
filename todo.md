@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
 | 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
@@ -387,23 +386,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 818. Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.
-
-Chatwoot's study ran 19 linked templates and 1,058,620 rows in 27.5 s, of which about 18 s did not depend on rows. One template reading `en_US.address` for one row took 0.64 s; six took 2.41 s. One such parent and six children that read only `/run.<parent>` took 2.90 s, so each child cost about 0.4 s though it reads no shipped data. Rendering 500,000 messages took 4.7 s. A run seems to load and prove, per template, every category the template or its parents reach.
-
-Load one generator for the run and compile every template against it, as `--repeat` does. Profile the child case first. Item 602 keeps loaded data between renders in the npm package, a different path; items 465 and 470 make a large table cheaper to load but don't remove the repeat.
-
-Which part of the engine changes is not predictable before the profile: the list names `internal/engine/sources.go` whole, for a load that takes a run's tables after the caller's sources are compiled.
-
-Touches:
-
-- `run.go`: `FakeRun` (small), `runOf`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`
-- `run_test.go`
-- `internal/runplan/runplan.go`: `Plan.Files`, `Plan.readsBeyond`
-- `internal/runplan/runplan_test.go`
-- `internal/engine/sources.go`
-- `bench_test.go`: `new benchmark at the end` (small)
 
 ### 820. Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.
 
