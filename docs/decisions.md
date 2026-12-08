@@ -266,13 +266,15 @@ A `--data-path` category replaces a shipped one without saying so, against goal 
 
 ## The repeat cap bounds renders, not bytes
 
-2026-09-02, Lilleman auf Larv.
+2026-09-02, Lilleman auf Larv; revised 2026-12-08.
 
-A repeat in a template, alone or nested, may ask for at most 1 048 576 renders. The CLI's
-`--repeat` and `--emit` counts are not repeats in a template and have no cap. How large each render
-is stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
+A repeat in a template, alone or nested, may ask for at most 1 048 576 renders. A count
+given outside a template has no cap but the largest int: the CLI's `--repeat` and `--emit`, the
+npm and Python packages' `repeat` option, and Go's `Emit.Count`. How large each render is
+stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
 loaded without complaint. A byte estimate would need every builtin to declare a width to
-fence a shape no data comes near, and the harm lands on the author who wrote it.
+fence a shape no data comes near, and the harm lands on the author who wrote it. Serves
+goal 5.4: a template that asks for too many renders fails at load, not mid-render.
 
 ## 64-bit targets only
 
