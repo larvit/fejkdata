@@ -98,5 +98,5 @@ the US. Left out are non-geographic codes such as `800` and `500`, and every cod
 `en_US.phone-mobile` and `en_US.phone-fixed` draw the same numbers, since a US number doesn't show its kind:
 mobile and fixed numbers share area codes and exchanges, so `en_US.phone-fixed` reads `en_US.phone-mobile`.
 Both print a number such as `(305) 973-5616`, which `national` prints too. `international` prints
-`+1 305 973 5616`, `e164` the same without its spaces, `+13059735616`, and `national-number` the digits after
-the country code, `3059735616`. The area codes are `en_US.phone-area`'s and the exchanges `en_US.phone-exchange`'s.
+`+1 305 973 5616`, `e164` prints `+13059735616` and `national-number` prints `3059735616`, as the
+[README](../../README.md#every-shipped-path) defines them. The area codes are `en_US.phone-area`'s and the exchanges `en_US.phone-exchange`'s.

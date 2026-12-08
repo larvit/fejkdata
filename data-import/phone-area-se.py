@@ -3,9 +3,9 @@
     data-import/phone-area-se.py [--source URL_OR_FILE] [--cache DIR] [--out FILE]
 
 A row of the plan reads `<ndc> (NDC) <max> <min> Geographic number - Area code for <name>`, where max and min count the
-national number, so a subscriber number is the NDC's length shorter. A row names those two lengths twice: in the
-`subscriber` template, and in `phone-subscriber-length`, such as `5-7`, which links the row to the row of the same key
-in `sv_SE.phone-subscriber-length`. The plan is a PDF: its page contents are Flate
+national number, so a subscriber number is the NDC's length shorter. Each written row names its subscriber's shortest and
+longest length twice: in its `subscriber` template, and in its `phone-subscriber-length` cell, such as `5-7`, which
+links it to the row of that key in `sv_SE.phone-subscriber-length`. The plan is a PDF: its page contents are Flate
 streams that place runs of Windows-1252 text at positions, read here without a PDF library.
 """
 import argparse
