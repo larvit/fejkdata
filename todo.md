@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
@@ -391,25 +390,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 824. Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.
-
-Supabase's study: every Supabase project with sign-in writes `auth.users`, beside a `public.users` or `public.profiles`. `--table auth.users` writes `INSERT INTO "auth.users"`, which PostgreSQL reads as one table name with a dot in it: `relation "auth.users" does not exist`. Under `--emit`, templates `auth/users.json` and `public/users.json` both write `INSERT INTO "users"`, so the two tables can't be told apart; `--out-dir` already names the files `auth.users.csv` and `public.users.csv`. Twenty's study hit the same with a schema per workspace. The workaround, `set local search_path`, breaks where two schemas share a table name.
-
-It changes what `--table` writes for a dotted name, so it goes in the changelog. A bench of users picks how an `--emit` template names its schema.
-
-Touches:
-
-- `record.go`: `Record.PGCopyHeader` (small), `Record.SQLInsert` (small), `Record.SQLInsertHeader` (small), `quoteIdent`
-- `record_test.go`
-- `recordwriter.go`: `SQL` (small), `PGCopy` (small)
-- `recordwriter_test.go`
-- `cli/emit.go`: `invocation.writeTemplate`
-- `cli/emit_test.go`
-- `cli/records_test.go`
-- `cli/cli.go`: `usage` (small)
-- `README.md`: `## CLI` (small), `### Records` (small), `### Linked templates` (small)
-- `python-package/README.md`: `## Arguments` (small)
 
 ### 807. Lower the reading cost of the files a chunk reads most before its first commit.
 
