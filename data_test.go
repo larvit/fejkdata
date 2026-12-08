@@ -319,8 +319,7 @@ func femaleFirstNamesDrawnBesidePeopleOfTheirSex(t *testing.T, f *Generator, loc
 }
 
 // TestShippedPersonIsOneNamedPick pins that a person's first name, sex and title come
-// from one pick, and that two names bound to one person category are two people. It takes
-// each locale shipping both person and the sex table its first names hang under.
+// from one pick, and that two names bound to one person category are two people.
 func TestShippedPersonIsOneNamedPick(t *testing.T) {
 	f := shippedGenerator(t, WithSeed(9))
 	index := shippedIndex(t)

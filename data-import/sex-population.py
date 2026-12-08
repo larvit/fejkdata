@@ -1,12 +1,12 @@
-"""Rebuild data/<locale>/sex.tsv for each locale of LOCALES: the people of each sex.
+"""Rebuild data/<locale>/sex.tsv for each locale this script lists: the people of each sex.
 
     data-import/sex-population.py [--cache DIR] [--out-dir DIR]
 
 DATA-LICENSES.md names each locale's source, licence and credit. Each count is the whole population,
-all ages summed. nl_BE counts the people of Belgium as a whole, not of Flanders: Statbel's population
-structure table has the Flemish Region's, but would add a second import for weights that no draw of
-`nl_BE.person` reads. A cell Statistics Greenland leaves out and marks "-" counts zero. The names of
-the sexes are ours.
+all ages summed. nl_BE counts the people of Belgium as a whole, not of Flanders, since Eurostat's table
+counts countries. Statbel's population structure table counts the Flemish Region, but reading it would
+need an import of its own. A cell Statistics Greenland leaves out and marks "-" counts zero. The names
+of the sexes are ours.
 """
 import argparse
 import csv
@@ -140,31 +140,31 @@ def britain(cache: str) -> tuple[int, int]:
 
 # Each locale's reader of (women, men), and its names for women and men.
 LOCALES = {
-	"sv_SE": (sweden, "kvinna", "man"),
-	"nb_NO": (norway, "kvinne", "mann"),
-	"da_DK": (denmark, "kvinde", "mand"),
-	"fi_FI": (finland, "nainen", "mies"),
-	"de_DE": (eurostat("DE"), "Frau", "Mann"),
-	"et_EE": (eurostat("EE"), "naine", "mees"),
-	"lt_LT": (eurostat("LT"), "moteris", "vyras"),
-	"lv_LV": (eurostat("LV"), "sieviete", "vīrietis"),
-	"fr_FR": (eurostat("FR"), "femme", "homme"),
-	"en_US": (america, "female", "male"),
-	"kl_GL": (greenland, "arnaq", "angut"),
-	"is_IS": (eurostat("IS"), "kona", "karl"),
-	"de_AT": (eurostat("AT"), "Frau", "Mann"),
-	"nl_BE": (eurostat("BE"), "vrouw", "man"),
 	"bg_BG": (eurostat("BG"), "жена", "мъж"),
-	"hr_HR": (eurostat("HR"), "žena", "muškarac"),
+	"cs_CZ": (eurostat("CZ"), "žena", "muž"),
+	"da_DK": (denmark, "kvinde", "mand"),
+	"de_AT": (eurostat("AT"), "Frau", "Mann"),
+	"de_DE": (eurostat("DE"), "Frau", "Mann"),
 	"el_CY": (eurostat("CY"), "γυναίκα", "άνδρας"),
 	"el_GR": (eurostat("EL"), "γυναίκα", "άνδρας"),
-	"cs_CZ": (eurostat("CZ"), "žena", "muž"),
-	"en_IE": (eurostat("IE"), "female", "male"),
-	"hu_HU": (eurostat("HU"), "nő", "férfi"),
-	"it_IT": (eurostat("IT"), "donna", "uomo"),
-	"fr_LU": (eurostat("LU"), "femme", "homme"),
-	"mt_MT": (eurostat("MT"), "mara", "raġel"),
 	"en_GB": (britain, "female", "male"),
+	"en_IE": (eurostat("IE"), "female", "male"),
+	"en_US": (america, "female", "male"),
+	"et_EE": (eurostat("EE"), "naine", "mees"),
+	"fi_FI": (finland, "nainen", "mies"),
+	"fr_FR": (eurostat("FR"), "femme", "homme"),
+	"fr_LU": (eurostat("LU"), "femme", "homme"),
+	"hr_HR": (eurostat("HR"), "žena", "muškarac"),
+	"hu_HU": (eurostat("HU"), "nő", "férfi"),
+	"is_IS": (eurostat("IS"), "kona", "karl"),
+	"it_IT": (eurostat("IT"), "donna", "uomo"),
+	"kl_GL": (greenland, "arnaq", "angut"),
+	"lt_LT": (eurostat("LT"), "moteris", "vyras"),
+	"lv_LV": (eurostat("LV"), "sieviete", "vīrietis"),
+	"mt_MT": (eurostat("MT"), "mara", "raġel"),
+	"nb_NO": (norway, "kvinne", "mann"),
+	"nl_BE": (eurostat("BE"), "vrouw", "man"),
+	"sv_SE": (sweden, "kvinna", "man"),
 }
 
 
