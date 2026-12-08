@@ -185,7 +185,7 @@ func TestNewRefusesATemplateGivenPerRowOfOneItCannotFollow(t *testing.T) {
 	}{
 		{[]Emit{{Template: "orders", Count: 2, Per: "users"}, {Template: "customers", Count: 1}}, "orders is given 2 records per row of users, and the run doesn't name users"},
 		{[]Emit{{Template: "customers", Count: 2, Per: "customers"}}, "customers is given 2 records per row of customers, itself"},
-		{[]Emit{{Template: "customers", Count: 2, Per: "orders"}, {Template: "orders", Count: 1, Per: "customers"}}, "customers is given 2 records per row of orders, and reads no row of orders; read one, as {/run.orders as o} does"},
+		{[]Emit{{Template: "customers", Count: 2, Per: "orders"}, {Template: "orders", Count: 1, Per: "customers"}}, "customers is given 2 records per row of orders, and reads no row of orders; read one, as {/run.orders as p} does"},
 		{[]Emit{{Template: "customers", Count: most}, {Template: "orders", Count: 2, Per: "customers"}}, "orders is given 2 records per row of customers, more in all than a count can hold"},
 	} {
 		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {

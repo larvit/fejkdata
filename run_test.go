@@ -762,13 +762,26 @@ func TestFakeRunAPerReadsEachParentRowWhateverItsWeight(t *testing.T) {
 	}
 }
 
+func TestFakeRunAPersReadWithAWhereClauseStillPicksAmongEveryParentRow(t *testing.T) {
+	lines, _, err := fakeRun(t, map[string]string{
+		"customers": `{ "columns": { "id": "{seq()}" } }`,
+		"orders":    `{ "columns": { "own": "{/run.customers.id}", "other": "{/run.customers.id where not '1'}" } }`,
+	}, Emit{Template: "customers", Count: 2}, Emit{Template: "orders", Count: 3, Per: "customers"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := strings.Join(lines["orders"], " "), "1,2 1,2 1,2 2,2 2,2 2,2"; got != want {
+		t.Errorf("orders = %q, want %q: a where clause picks among every customer it passes", got, want)
+	}
+}
+
 func TestFakeRunFailsBeforeTheFirstRecordWhereAWeightColumnHoldsNoWeight(t *testing.T) {
 	files := map[string]string{
 		"customers": `{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo"] }, "weight": "name" }`,
 		"orders":    `{ "columns": { "customer_id": "{/run.customers.id}" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "customers", Count: 2}, Emit{Template: "orders", Count: 2})
-	if err == nil || !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "customers") || !strings.Contains(err.Error(), "weight") || len(lines) != 0 {
+	if err == nil || !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "customers weighs its records by name") || !strings.Contains(err.Error(), "line 2 is the first record") || len(lines) != 0 {
 		t.Fatalf("FakeRun = %v, after %v, want an ErrLoad naming customers and its weight before any record", err, lines)
 	}
 }
