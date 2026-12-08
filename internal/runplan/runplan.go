@@ -20,9 +20,9 @@ type Emit struct {
 	Count    int
 }
 
-// Category is a category of the data, the path from the root of each reference its templates spell
-// and of each linked table their paths step into, and of each read through a name bound to a
-// reference.
+// Category is a category of the data and what it reads. Each read is a path from the root. Reads
+// holds each reference its templates spell and each linked table their paths step into. Named holds
+// each read through a name bound to a reference.
 type Category struct {
 	Path  string
 	Reads [][]string
@@ -147,25 +147,25 @@ func templates(emits []Emit) map[string]bool {
 	return named
 }
 
-// readColumns fills columns from each path under /run that a category reads, itself or through a
-// name. A name reads a row's columns only where it binds a reference, so these paths name every
-// column a template reads, valid while no name bound to a field reads past it: item 821 may let
-// one do so through a choice of references.
+// readColumns fills columns from each path under /run that a category spells or reads through a
+// name. Only a name bound to a reference can read a row's columns, so these paths name every
+// column a template reads. Valid while no name bound to a field reads past that field: item 821
+// may let one do so through a choice of references.
 func (p *Plan) readColumns(emits []Emit, compiled []Category) {
-	named := templates(emits)
+	emitted := templates(emits)
 	for _, c := range compiled {
 		for _, segs := range slices.Concat(c.Reads, c.Named) {
 			if len(segs) > 0 && segs[0] == "run" {
-				p.readColumn(segs[1:], named)
+				p.readColumn(segs[1:], emitted)
 			}
 		}
 	}
 }
 
-// readColumn records the column that /run.<rest> names of a template's rows: the first segment after
-// the template's path that is no selector.
-func (p *Plan) readColumn(rest []string, named map[string]bool) {
-	template := longestPath(rest, named)
+// readColumn records which column of a template's rows the path /run.<rest> reads: the first
+// segment after the template's path that is no selector.
+func (p *Plan) readColumn(rest []string, emitted map[string]bool) {
+	template := longestPath(rest, emitted)
 	if template == "" {
 		return
 	}
@@ -342,8 +342,7 @@ func (p Plan) IsRead(template string) bool {
 	return false
 }
 
-// Keeps reports whether a path under /run names column of the rows template writes, so the run
-// holds that column. The run holds the rows' first column as well, as it is their table's format.
+// Keeps reports whether a path under /run reads the column of template's rows, so the run holds it.
 func (p Plan) Keeps(template, column string) bool {
 	return p.columns[template][column]
 }
