@@ -19,9 +19,9 @@ func TestCutWordIgnoresAnApostropheOutsideAClauseOrInsideASelector(t *testing.T)
 }
 
 func TestCutWordHonoursAQuoteOnceAClauseOpens(t *testing.T) {
-	head, rest, found := cutWord("w where not 'a distinct b' distinct 2", distinctWord, false)
-	if !found || head != "w where not 'a distinct b'" || rest != "2" {
-		t.Errorf("cutWord(distinct) = %q, %q, %v, want %q, %q", head, rest, found, "w where not 'a distinct b'", "2")
+	head, rest, found := cutWord("w where not 'a unique b' unique 2", uniqueWord, false)
+	if !found || head != "w where not 'a unique b'" || rest != "2" {
+		t.Errorf("cutWord(unique) = %q, %q, %v, want %q, %q", head, rest, found, "w where not 'a unique b'", "2")
 	}
 }
 

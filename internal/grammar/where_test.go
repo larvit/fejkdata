@@ -40,8 +40,8 @@ func TestParseFormatReadsAWhereClause(t *testing.T) {
 			Where: &Where{NotContaining: []string{"ou"}, Else: &Fallback{Text: "none"}}},
 		"{w where not t else ''}": {Kind: PathRead, Body: "w where not t else ''", Arms: []string{"w"},
 			Where: &Where{NotNames: []string{"t"}, Else: &Fallback{}}},
-		"{w where not t else f distinct 2 as v}": {Kind: NameBind, Body: "w where not t else f distinct 2 as v", BoundRef: "w", Bound: "v",
-			Where: &Where{NotNames: []string{"t"}, Else: &Fallback{Name: "f"}}, Distinct: &Distinct{N: 2}},
+		"{w where not t else f unique 2 as v}": {Kind: NameBind, Body: "w where not t else f unique 2 as v", BoundRef: "w", Bound: "v",
+			Where: &Where{NotNames: []string{"t"}, Else: &Fallback{Name: "f"}}, Unique: &Unique{N: 2}},
 		"{w where not 'else'}": {Kind: PathRead, Body: "w where not 'else'", Arms: []string{"w"},
 			Where: &Where{Not: []string{"else"}}},
 		"{lower(5) where length 5}": {Kind: BuiltinCall, Body: "lower(5) where length 5", Fn: "lower", Args: []string{"5"},
@@ -96,7 +96,7 @@ func TestParseFormatRefusesAMalformedWhereClause(t *testing.T) {
 		"{w where not 'a' else 'x' and length 3}",
 		"{w where not 'a' else 'x' else 'y'}",
 		"{w where not 'a' else 'x' 'y'}",
-		"{lower(5) where length 5 distinct 2 joined ','}",
+		"{lower(5) where length 5 unique 2 joined ','}",
 		"{lower(5) where length 5 as v}",
 		"{lower(5)|w where length 5}",
 		"{lower(5 where length 5}",
@@ -109,28 +109,28 @@ func TestParseFormatRefusesAMalformedWhereClause(t *testing.T) {
 	}
 }
 
-func TestParseFormatReadsADistinctClause(t *testing.T) {
+func TestParseFormatReadsAUniqueClause(t *testing.T) {
 	five := &LengthRange{Lo: Length{N: 5}, Hi: Length{N: 5}}
 	for format, want := range map[string]Token{
-		"{/w distinct 2 joined ','}": {Kind: PathRead, Body: "/w distinct 2 joined ','", Arms: []string{"/w"},
-			Distinct: &Distinct{N: 2, Joins: true, Sep: ","}},
-		"{w distinct 3 as e}": {Kind: NameBind, Body: "w distinct 3 as e", BoundRef: "w", Bound: "e", Distinct: &Distinct{N: 3}},
-		"{/w where length 5 distinct 3 as v}": {Kind: NameBind, Body: "/w where length 5 distinct 3 as v", BoundRef: "/w", Bound: "v",
-			Where: &Where{Length: five}, Distinct: &Distinct{N: 3}},
-		"{w distinct 2 joined ' as ' as d}": {Kind: NameBind, Body: "w distinct 2 joined ' as ' as d", BoundRef: "w", Bound: "d",
-			Distinct: &Distinct{N: 2, Joins: true, Sep: " as "}},
-		"{w where not 'distinct' distinct 2 joined ''}": {Kind: PathRead, Body: "w where not 'distinct' distinct 2 joined ''", Arms: []string{"w"},
-			Where: &Where{Not: []string{"distinct"}}, Distinct: &Distinct{N: 2, Joins: true}},
-		"{o'neil distinct 2 joined ','}": {Kind: PathRead, Body: "o'neil distinct 2 joined ','", Arms: []string{"o'neil"},
-			Distinct: &Distinct{N: 2, Joins: true, Sep: ","}},
-		"{w distinct 2 joined ' where '}": {Kind: PathRead, Body: "w distinct 2 joined ' where '", Arms: []string{"w"},
-			Distinct: &Distinct{N: 2, Joins: true, Sep: " where "}},
-		"{w where not 'a distinct b' distinct 2 joined ''}": {Kind: PathRead, Body: "w where not 'a distinct b' distinct 2 joined ''", Arms: []string{"w"},
-			Where: &Where{Not: []string{"a distinct b"}}, Distinct: &Distinct{N: 2, Joins: true}},
-		"{w where not ']' distinct 2 joined ''}": {Kind: PathRead, Body: "w where not ']' distinct 2 joined ''", Arms: []string{"w"},
-			Where: &Where{Not: []string{"]"}}, Distinct: &Distinct{N: 2, Joins: true}},
-		"{w[a distinct b] distinct 2 joined ','}": {Kind: PathRead, Body: "w[a distinct b] distinct 2 joined ','", Arms: []string{"w[a distinct b]"},
-			Distinct: &Distinct{N: 2, Joins: true, Sep: ","}},
+		"{/w unique 2 joined ','}": {Kind: PathRead, Body: "/w unique 2 joined ','", Arms: []string{"/w"},
+			Unique: &Unique{N: 2, Joins: true, Sep: ","}},
+		"{w unique 3 as e}": {Kind: NameBind, Body: "w unique 3 as e", BoundRef: "w", Bound: "e", Unique: &Unique{N: 3}},
+		"{/w where length 5 unique 3 as v}": {Kind: NameBind, Body: "/w where length 5 unique 3 as v", BoundRef: "/w", Bound: "v",
+			Where: &Where{Length: five}, Unique: &Unique{N: 3}},
+		"{w unique 2 joined ' as ' as d}": {Kind: NameBind, Body: "w unique 2 joined ' as ' as d", BoundRef: "w", Bound: "d",
+			Unique: &Unique{N: 2, Joins: true, Sep: " as "}},
+		"{w where not 'unique' unique 2 joined ''}": {Kind: PathRead, Body: "w where not 'unique' unique 2 joined ''", Arms: []string{"w"},
+			Where: &Where{Not: []string{"unique"}}, Unique: &Unique{N: 2, Joins: true}},
+		"{o'neil unique 2 joined ','}": {Kind: PathRead, Body: "o'neil unique 2 joined ','", Arms: []string{"o'neil"},
+			Unique: &Unique{N: 2, Joins: true, Sep: ","}},
+		"{w unique 2 joined ' where '}": {Kind: PathRead, Body: "w unique 2 joined ' where '", Arms: []string{"w"},
+			Unique: &Unique{N: 2, Joins: true, Sep: " where "}},
+		"{w where not 'a unique b' unique 2 joined ''}": {Kind: PathRead, Body: "w where not 'a unique b' unique 2 joined ''", Arms: []string{"w"},
+			Where: &Where{Not: []string{"a unique b"}}, Unique: &Unique{N: 2, Joins: true}},
+		"{w where not ']' unique 2 joined ''}": {Kind: PathRead, Body: "w where not ']' unique 2 joined ''", Arms: []string{"w"},
+			Where: &Where{Not: []string{"]"}}, Unique: &Unique{N: 2, Joins: true}},
+		"{w[a unique b] unique 2 joined ','}": {Kind: PathRead, Body: "w[a unique b] unique 2 joined ','", Arms: []string{"w[a unique b]"},
+			Unique: &Unique{N: 2, Joins: true, Sep: ","}},
 	} {
 		t.Run(format, func(t *testing.T) {
 			toks, err := ParseFormat(format)
@@ -145,27 +145,27 @@ func TestParseFormatReadsADistinctClause(t *testing.T) {
 	}
 }
 
-func TestParseFormatRefusesAMalformedDistinctClause(t *testing.T) {
+func TestParseFormatRefusesAMalformedUniqueClause(t *testing.T) {
 	for _, format := range []string{
-		"{w distinct}",
-		"{w distinct 0 joined ','}",
-		"{w distinct -1 joined ','}",
-		"{w distinct 2.5 as v}",
-		"{w distinct x joined ','}",
-		"{w distinct 2}",
-		"{w where length 5 distinct 2}",
-		"{w distinct 2 joined}",
-		"{w distinct 2 joined ,}",
-		"{w distinct 2 joined ',' ','}",
-		"{w distinct 2 and 3 joined ','}",
-		"{w distinct 2 as}",
-		"{w as v distinct 2}",
-		"{a|b distinct 2 joined ','}",
-		"{lower(5) distinct 2 joined ','}",
-		"{w distinct 2 where length 5 as v}",
-		"{w distinct 2 distinct 3 as v}",
-		"{w where length 5 distinct}",
-		"{w where length distinct 2 as v}",
+		"{w unique}",
+		"{w unique 0 joined ','}",
+		"{w unique -1 joined ','}",
+		"{w unique 2.5 as v}",
+		"{w unique x joined ','}",
+		"{w unique 2}",
+		"{w where length 5 unique 2}",
+		"{w unique 2 joined}",
+		"{w unique 2 joined ,}",
+		"{w unique 2 joined ',' ','}",
+		"{w unique 2 and 3 joined ','}",
+		"{w unique 2 as}",
+		"{w as v unique 2}",
+		"{a|b unique 2 joined ','}",
+		"{lower(5) unique 2 joined ','}",
+		"{w unique 2 where length 5 as v}",
+		"{w unique 2 unique 3 as v}",
+		"{w where length 5 unique}",
+		"{w where length unique 2 as v}",
 	} {
 		t.Run(format, func(t *testing.T) {
 			if toks, err := ParseFormat(format); err == nil {
@@ -175,8 +175,34 @@ func TestParseFormatRefusesAMalformedDistinctClause(t *testing.T) {
 	}
 }
 
+func TestParseFormatNamesUniqueForTheClauseSpelledDistinct(t *testing.T) {
+	for format, want := range map[string]string{
+		"{day distinct 2 joined ','}":        "{day unique 2 joined ','}",
+		"{w where length 5 distinct 3 as e}": "{w where length 5 unique 3 as e}",
+		"{w distinct 2}":                     "{w unique 2}",
+	} {
+		t.Run(format, func(t *testing.T) {
+			if toks, err := ParseFormat(format); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("ParseFormat(%q) = %+v, %v, want an error holding %s", format, toks, err, want)
+			}
+		})
+	}
+}
+
+func TestDistinctIsAWordOfAName(t *testing.T) {
+	for _, name := range []string{"a distinct b", "a distinct"} {
+		if err := CheckIdentifier(name); err != nil {
+			t.Errorf("CheckIdentifier(%q) = %v, want nil", name, err)
+		}
+		want := Token{Kind: PathRead, Body: name, Arms: []string{name}}
+		if toks, err := ParseFormat("{" + name + "}"); err != nil || len(toks) != 1 || !reflect.DeepEqual(toks[0], want) {
+			t.Errorf("ParseFormat({%s}) = %+v, %v, want %+v", name, toks, err, want)
+		}
+	}
+}
+
 func TestCheckIdentifierRefusesAWordOfTheClausesInsideAName(t *testing.T) {
-	for _, word := range []string{"where", "distinct"} {
+	for _, word := range []string{"where", "unique"} {
 		t.Run(word, func(t *testing.T) {
 			inside := strconv.Quote(" " + word + " ")
 			if err := CheckIdentifier("a " + word + " b"); err == nil || !strings.Contains(err.Error(), "contains "+inside) {
@@ -187,7 +213,7 @@ func TestCheckIdentifierRefusesAWordOfTheClausesInsideAName(t *testing.T) {
 }
 
 func TestCheckIdentifierRefusesAWordOfTheClausesEndingAName(t *testing.T) {
-	for _, word := range []string{"where", "distinct"} {
+	for _, word := range []string{"where", "unique"} {
 		t.Run(word, func(t *testing.T) {
 			end := strconv.Quote(" " + word)
 			if err := CheckIdentifier("a " + word); err == nil || !strings.Contains(err.Error(), "ends in "+end) {
@@ -198,7 +224,7 @@ func TestCheckIdentifierRefusesAWordOfTheClausesEndingAName(t *testing.T) {
 }
 
 func TestCheckIdentifierAcceptsAWordOfTheClausesAlone(t *testing.T) {
-	for _, word := range []string{"where", "distinct"} {
+	for _, word := range []string{"where", "unique"} {
 		t.Run(word, func(t *testing.T) {
 			if err := CheckIdentifier(word); err != nil {
 				t.Errorf("CheckIdentifier(%q) = %v, want nil", word, err)

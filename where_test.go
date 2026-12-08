@@ -120,9 +120,9 @@ func TestAClauseDrawsWholeRowsOfATableReadingSeveralColumns(t *testing.T) {
 		"car.tsv":  "make\tmodel\nVolvo\tV70\nSaab\t900\nKia\tRio\n",
 	}))
 	for src, want := range map[string][]string{
-		`"{/car where length 7}"`:               {"Kia Rio"},
-		`"{/car where not containing 'a'}"`:     {"Volvo V70"},
-		`"{/car distinct 2 as c}{c[1]}/{c[2]}"`: {"Volvo V70/Saab 900", "Volvo V70/Kia Rio", "Saab 900/Volvo V70", "Saab 900/Kia Rio", "Kia Rio/Volvo V70", "Kia Rio/Saab 900"},
+		`"{/car where length 7}"`:             {"Kia Rio"},
+		`"{/car where not containing 'a'}"`:   {"Volvo V70"},
+		`"{/car unique 2 as c}{c[1]}/{c[2]}"`: {"Volvo V70/Saab 900", "Volvo V70/Kia Rio", "Saab 900/Volvo V70", "Saab 900/Kia Rio", "Kia Rio/Volvo V70", "Kia Rio/Saab 900"},
 	} {
 		t.Run(src, func(t *testing.T) {
 			tp, err := f.NewTemplate(src)
@@ -189,11 +189,12 @@ func TestWhereRefusesAFieldReadOfAFilteredDraw(t *testing.T) {
 func TestAClauseWordRightAfterAsIsTheNameItBinds(t *testing.T) {
 	f := emptyGenerator(1)
 	for src, want := range map[string]string{
-		`{"format":"{x as where}{where}","x":"a"}`:                                "a",
-		`{"format":"{x as distinct}{distinct}","x":"a"}`:                          "a",
-		`{"format":"{w where length 1 as where}{where}","w":["a","bb"]}`:          "a",
-		`{"format":"{w distinct 1 as distinct}{distinct[1]}","w":["a"]}`:          "a",
-		`{"format":"{w where length 1 distinct 1 as where}{where[1]}","w":["a"]}`: "a",
+		`{"format":"{x as where}{where}","x":"a"}`:                              "a",
+		`{"format":"{x as unique}{unique}","x":"a"}`:                            "a",
+		`{"format":"{a distinct b}","a distinct b":"a"}`:                        "a",
+		`{"format":"{w where length 1 as where}{where}","w":["a","bb"]}`:        "a",
+		`{"format":"{w unique 1 as unique}{unique[1]}","w":["a"]}`:              "a",
+		`{"format":"{w where length 1 unique 1 as where}{where[1]}","w":["a"]}`: "a",
 	} {
 		t.Run(src, func(t *testing.T) {
 			if got := mustRender(t, f, src); got != want {
@@ -212,7 +213,7 @@ func TestWhereNamesTheLengthsThatLeaveNoValue(t *testing.T) {
 		`{"format":"{n as k}{w where length 3 to k}","n":"{int(1,5)}","w":["cat","bird","horse"]}`:                          "where k is 1, length 3 to 1 holds no length; keep k at 3 or above",
 		`{"format":"{n as k}{m as j}{w where length k to j}","n":"{int(3,5)}","m":"{int(4,6)}","w":["cat","bird"]}`:         "where k is 5 and j is 4, length 5 to 4 holds no length; keep k at or below j",
 		`{"format":"{n as k}{w where length k to 9}","n":"{int(3,6)}","w":["cat","bird","horse"]}`:                          "where k is 6, no value passes the where clause",
-		`{"format":"{n as k}{w where length k to 9 distinct 2 joined ','}","n":"{int(3,5)}","w":["cat","bird","horse"]}`:    "where k is 5, distinct 2 draws 2 values, and only 1 passes",
+		`{"format":"{n as k}{w where length k to 9 unique 2 joined ','}","n":"{int(3,5)}","w":["cat","bird","horse"]}`:      "where k is 5, unique 2 draws 2 values, and only 1 passes",
 		`{"format":"{v as t}{w where not t as n}{x where length n}","v":"1","w":["1"],"x":["a","bb"]}`:                      "leaves out a string read from a name, so it may print its fallback or an empty string, which are text; leave out quoted strings instead, as in not '1'",
 		`{"format":"{x where length n}{v as t}{w where not t as n}","v":"1","w":["1","2"],"x":["a","bb"]}`:                  "leaves out a string read from a name, so it may print its fallback or an empty string, which are text; leave out quoted strings instead, as in not '1'",
 		`{"format":"{n as k}{x where length k}","n":{"format":"{v as t}{w where not t}","v":"1","w":["1"]},"x":["a","bb"]}`: "leaves out a string read from a name, so it may print its fallback or an empty string, which are text; leave out quoted strings instead, as in not '1'",
@@ -320,24 +321,24 @@ func prefixedWithEach(prefixes []string, suffixes string) []string {
 	return out
 }
 
-func TestWhereReadsItsStringsFromTheMembersOfADistinctDraw(t *testing.T) {
+func TestWhereReadsItsStringsFromTheMembersOfAUniqueDraw(t *testing.T) {
 	f := emptyGenerator(1)
-	src := `{"format":"{v distinct 2 as m}{m[1]}{m[2]}:{digits(1) where not containing m[1], m[2]}","v":["1","2"]}`
+	src := `{"format":"{v unique 2 as m}{m[1]}{m[2]}:{digits(1) where not containing m[1], m[2]}","v":["1","2"]}`
 	drawsExactly(t, src, func() string { return mustRender(t, f, src) }, prefixedWithEach([]string{"12", "21"}, "03456789")...)
 }
 
 func TestWherePrintsTheFallbackWhereNoValuePasses(t *testing.T) {
 	f := emptyGenerator(1)
 	for src, want := range map[string]string{
-		`{"format":"{v as t}{w where not t else 'none'}","v":"cat","w":["cat"]}`:                                          "none",
-		`{"format":"{v as t}{u as f}{w where not containing t else f}","v":"a","u":"fb","w":["cat","bar"]}`:               "fb",
-		`{"format":"{v as t}{uuid() where not containing t else 'none'}","v":"-"}`:                                        "none",
-		`{"format":"{v as t}{uuid() where not containing t else '-'}","v":"-"}`:                                           "-",
-		`{"format":"{v as t}{w where not t else '-' distinct 2 joined ','}","v":"cat","w":["cat","dog"]}`:                 "dog,-",
-		`{"format":"{v as t}{w where not t else '-' distinct 2 as m}{m[2]}{m[1]}","v":"cat","w":["cat","dog"]}`:           "-dog",
-		`{"format":"{v as t}{w where not t else t}","v":"a","w":["a"]}`:                                                   "a",
-		`{"format":"{v as t}{w where length 2 and not t else 'none'}","v":"bb","w":["a","bb"]}`:                           "none",
-		`{"format":"{v as t}{u as r}{w where not t, r else 'none' distinct 2 joined ','}","v":"a","u":"b","w":["a","b"]}`: "none,none",
+		`{"format":"{v as t}{w where not t else 'none'}","v":"cat","w":["cat"]}`:                                        "none",
+		`{"format":"{v as t}{u as f}{w where not containing t else f}","v":"a","u":"fb","w":["cat","bar"]}`:             "fb",
+		`{"format":"{v as t}{uuid() where not containing t else 'none'}","v":"-"}`:                                      "none",
+		`{"format":"{v as t}{uuid() where not containing t else '-'}","v":"-"}`:                                         "-",
+		`{"format":"{v as t}{w where not t else '-' unique 2 joined ','}","v":"cat","w":["cat","dog"]}`:                 "dog,-",
+		`{"format":"{v as t}{w where not t else '-' unique 2 as m}{m[2]}{m[1]}","v":"cat","w":["cat","dog"]}`:           "-dog",
+		`{"format":"{v as t}{w where not t else t}","v":"a","w":["a"]}`:                                                 "a",
+		`{"format":"{v as t}{w where length 2 and not t else 'none'}","v":"bb","w":["a","bb"]}`:                         "none",
+		`{"format":"{v as t}{u as r}{w where not t, r else 'none' unique 2 joined ','}","v":"a","u":"b","w":["a","b"]}`: "none,none",
 	} {
 		t.Run(src, func(t *testing.T) {
 			fejktest.EachDraw(20, func() string { return mustRender(t, f, src) }, func(got string) {
@@ -353,7 +354,7 @@ func TestWherePrintsADefaultWhereNoValuePassesAndNoFallbackIsNamed(t *testing.T)
 	f := emptyGenerator(1)
 	for src, want := range map[string]string{
 		`{"format":"<{v as t}{w where not t}>","v":"cat","w":["cat"]}`:                                                                                                  "<>",
-		`{"format":"{v as t}{w where not t distinct 2 joined ','}","v":"cat","w":["cat","dog"]}`:                                                                        "dog,",
+		`{"format":"{v as t}{w where not t unique 2 joined ','}","v":"cat","w":["cat","dog"]}`:                                                                          "dog,",
 		`{"format":"{v as t}{uuid() where not containing t}","v":"-"}`:                                                                                                  "00000000-0000-0000-0000-000000000000",
 		`{"format":"{v as t}{ulid() where not containing t,` + quotedAllBut("01234567", "0") + `}","v":"0"}`:                                                            "00000000000000000000000000",
 		`{"format":"{v as t}{digits(3) where not containing t,` + quotedAllBut("0123456789", "0") + `}","v":"0"}`:                                                       "000",
@@ -376,20 +377,20 @@ func TestWhereOnACallOrReadingANameRefusesAtLoad(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{"x": `"x"`}))
 	for src, want := range map[string]string{
 		`"{int(1,9) where not '3'}"`: "{base64()}, {digits()}, {hex()}, {lower()}, {nanoid()}, {ulid()}, {upper()} or {uuid()}",
-		`"{digits(1) where not containing ` + quotedAllBut("0123456789", "") + `}"`:                      "no value passes the where clause",
-		`"{uuid() where not containing '-'}"`:                                                            "no value passes the where clause",
-		`"{digits(2) where length 3}"`:                                                                   "no value passes the where clause",
-		`{"format":"{n as k}{digits(2) where length k}","n":"{int(2,3)}"}`:                               "where k is 3, no value passes the where clause",
-		`{"format":"{digits(1) where not t}","t":"3"}`:                                                   "{t as n}",
-		`{"format":"{w where not containing t}","t":"3","w":["a"]}`:                                      "{t as n}",
-		`{"format":"{w where not 'a' else f}","f":"x","w":["a","b"]}`:                                    "{f as n}",
-		`{"format":"{w where not t}","w":["a"]}`:                                                         "or quote the text, as 't'",
-		`"{digits(0) where not ''}"`:                                                                     "no value passes the where clause",
-		`{"format":"{uuid() where not containing t}","t":["7958","beef"]}`:                               "for every value, quote each",
-		`{"format":"{v distinct 2 as m}{uuid() where not containing m}","v":["7958","beef"]}`:            "not containing m[1], m[2]",
-		`{"format":"{v distinct 2 joined ',' as m}{uuid() where not containing m}","v":["7958","beef"]}`: "not containing m[1], m[2]",
-		`{"format":"{v distinct 2 joined ',' as m}{w where not m}","v":["a","b"],"w":["a","c"]}`:         "not m[1], m[2]",
-		`{"format":"{x as and}{w where not and}","x":"a","w":["a","b"]}`:                                 `"and" is a word of the clause`,
+		`"{digits(1) where not containing ` + quotedAllBut("0123456789", "") + `}"`:                    "no value passes the where clause",
+		`"{uuid() where not containing '-'}"`:                                                          "no value passes the where clause",
+		`"{digits(2) where length 3}"`:                                                                 "no value passes the where clause",
+		`{"format":"{n as k}{digits(2) where length k}","n":"{int(2,3)}"}`:                             "where k is 3, no value passes the where clause",
+		`{"format":"{digits(1) where not t}","t":"3"}`:                                                 "{t as n}",
+		`{"format":"{w where not containing t}","t":"3","w":["a"]}`:                                    "{t as n}",
+		`{"format":"{w where not 'a' else f}","f":"x","w":["a","b"]}`:                                  "{f as n}",
+		`{"format":"{w where not t}","w":["a"]}`:                                                       "or quote the text, as 't'",
+		`"{digits(0) where not ''}"`:                                                                   "no value passes the where clause",
+		`{"format":"{uuid() where not containing t}","t":["7958","beef"]}`:                             "for every value, quote each",
+		`{"format":"{v unique 2 as m}{uuid() where not containing m}","v":["7958","beef"]}`:            "not containing m[1], m[2]",
+		`{"format":"{v unique 2 joined ',' as m}{uuid() where not containing m}","v":["7958","beef"]}`: "not containing m[1], m[2]",
+		`{"format":"{v unique 2 joined ',' as m}{w where not m}","v":["a","b"],"w":["a","c"]}`:         "not m[1], m[2]",
+		`{"format":"{x as and}{w where not and}","x":"a","w":["a","b"]}`:                               `"and" is a word of the clause`,
 	} {
 		t.Run(src, func(t *testing.T) {
 			if _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {

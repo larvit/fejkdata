@@ -191,7 +191,7 @@ func TestFakeRunAChildDrawsFromEveryRowOfItsParent(t *testing.T) {
 		orders string
 		want   []string
 	}{
-		"distinct 2":    {`{ "columns": { "n": "{/run.customers distinct 2 joined ' '}" } }`, []string{"1 2", "1 3", "2 1", "2 3", "3 1", "3 2"}},
+		"unique 2":      {`{ "columns": { "n": "{/run.customers unique 2 joined ' '}" } }`, []string{"1 2", "1 3", "2 1", "2 3", "3 1", "3 2"}},
 		"where not '1'": {`{ "columns": { "n": "{/run.customers where not '1'}" } }`, []string{"2", "3"}},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -571,14 +571,14 @@ func TestFakeRunAOneColumnParentWithAHiddenFieldMayDrawAnEmptyColumn(t *testing.
 	}
 }
 
-func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAJoinedDistinctDraw(t *testing.T) {
+func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAJoinedUniqueDraw(t *testing.T) {
 	for name, fields := range map[string]string{
 		"a column":       `"n": ["1", "2", "3"]`,
 		"a hidden field": `"hidden": { "n": ["1", "2", "3"] }`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			files := map[string]string{
-				"orders": `{ "format": "{n distinct 2 joined ',' as q}", "id": "{seq()}", ` + fields + ` }`,
+				"orders": `{ "format": "{n unique 2 joined ',' as q}", "id": "{seq()}", ` + fields + ` }`,
 				"lines":  `{ "columns": { "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
 			}
 			lines, _, err := fakeRun(t, files, Emit{"orders", 1}, Emit{"lines", 3})
