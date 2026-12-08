@@ -158,6 +158,7 @@ func (r *runOf) dryLoad() error {
 		if err := engine.Add(&r.root, datafiles.Files(runplan.Table(e.Template, tsv))); err != nil {
 			return fmt.Errorf("fejkdata: %w", err)
 		}
+		engine.WrittenBy(&r.root, "run."+e.Template, e.Template)
 	}
 	return nil
 }

@@ -1002,7 +1002,7 @@ values it leads to, and a uuid's counts already exceed 2^64.
 
 ## One run writes several linked templates through a repeated `--emit <template>=<count>`, and a template reads another's rows with `{/run.<template>}`
 
-2026-11-11, Lilleman auf Larv, from a bench of five bulk fixture authors. Serves goal 1, and goal 6.1: a repeated flag works like other command-line tools'. The README says what a run accepts and refuses.
+2026-11-11, Lilleman auf Larv, from a bench of five bulk fixture authors; revised 2026-12-08, when a parent's table began to keep the field behind each column. Serves goal 1, and goal 6.1: a repeated flag works like other command-line tools'. The README says what a run accepts and refuses.
 
 - The readers chose the flag 4 to 1 over a manifest file, which drifts from the command that sets the counts, and over a folder of templates, which mixes how many rows with what a row looks like.
 - All five chose `{/run.customers as c}` over a flag that binds one template's column to another's, which makes a template mean a real customer in one run and an invented one when run alone, and over a new keyword, since `as` already binds a name.
@@ -1015,7 +1015,7 @@ The library's `FakeRun` is the run, since the CLI reads only the library's publi
 
 Five limits follow, and each is accepted:
 
-- A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole.
+- A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole. The table keeps the parent's field that rendered each column, and `adddays` proves a date column's layout by that field, since the text of a cell can't prove one. A column that may be null stays unproven. `calc` proves a number column by its cells.
 - The run keeps every column of a parent in memory. On 2026-11-27, under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 12.
 - Each parent a child reads is rendered twice. Keeping its records from the first render was rejected: that holds every record of a parent in memory, beside its rows.
 - A category of an indexed source is not read for `/run` paths, so a run fails to load where a template of such a source reads another's rows. A table's cell may read them.

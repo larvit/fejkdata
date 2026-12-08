@@ -16,6 +16,7 @@ type Table struct {
 	rowNode        *TableRow
 	cellTemplates  map[int]*Template // by CellIndex
 	siblings       map[string]Node   // the folder holding t, set by SetSiblings; every table linked to t sits there
+	writtenBy      []Node            // by column, set by SetWrittenBy
 }
 
 func (t *Table) CellTemplates() map[int]*Template { return t.cellTemplates }
@@ -46,6 +47,19 @@ func (c *TableColumn) Name() string { return c.t.rows.Header()[c.i] }
 func (c *TableColumn) Index() int { return c.i }
 
 func (c *TableColumn) Table() *Table { return c.t }
+
+// SetWrittenBy records the field that rendered each column's cells, nil for a column no field
+// did: a template of a run wrote t's rows, so a load can prove a column by that field, as the
+// text of the cells can't prove a date's layout.
+func (t *Table) SetWrittenBy(fields []Node) { t.writtenBy = fields }
+
+// WrittenBy is the field that rendered c's cells, or nil where no template of a run wrote them.
+func (c *TableColumn) WrittenBy() Node {
+	if c.t.writtenBy == nil {
+		return nil
+	}
+	return c.t.writtenBy[c.i]
+}
 
 // TableRow is the row of a table the render pinned, rendered by the table's format.
 type TableRow struct{ t *Table }

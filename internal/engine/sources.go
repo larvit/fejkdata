@@ -2,6 +2,8 @@ package engine
 
 import (
 	"errors"
+	"slices"
+	"strings"
 
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine/load"
@@ -118,6 +120,33 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 		return loadError{err}
 	}
 	return nil
+}
+
+// WrittenBy records that the record template at writer rendered the rows of the table at table,
+// both loaded, so a later load proves a column of that table by the field that rendered it. It
+// leaves alone a writer that is a table's row, whose cells are text already.
+func WrittenBy(root *tree.Folder, table, writer string) {
+	t, isTable := categoryNode(root, table).(*tree.Table)
+	record, isTemplate := categoryNode(root, writer).(*tree.Template)
+	if !isTable || !isTemplate {
+		return
+	}
+	fields := make([]tree.Node, len(t.Rows().Header()))
+	for _, c := range record.Columns() {
+		if i := slices.Index(t.Rows().Header(), c.Name()); i >= 0 {
+			fields[i] = c.Field()
+		}
+	}
+	t.SetWrittenBy(fields)
+}
+
+// categoryNode is the category path names, or nil where it names none or reads into one.
+func categoryNode(root *tree.Folder, path string) tree.Node {
+	_, n, tail, err := load.ResolveCategory(root.Children(), strings.Split(path, "."))
+	if err != nil || len(tail) > 0 {
+		return nil
+	}
+	return n
 }
 
 func compileInto(place func(dir []string) *tree.Folder, l *tree.LoadFinds) func(datafiles.Category) error {

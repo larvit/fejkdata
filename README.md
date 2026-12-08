@@ -736,6 +736,11 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
 - **Values.** A child reads every column of its parent as text. It reads a null as an empty
   text, and a tab or a line break as a space. A parent with one column can't hold an empty
   or null value, so give such a parent a second column.
+- **Dates and numbers.** A child's `{adddays()}` adds days to a date column of the parent row
+  it picked, so `{/run.orders as o}{adddays(o.placed,3)}` is three days after its order. The
+  column's format is one `{date()}` or `{born()}` call, as for a [date offset](#date-offsets)
+  within one template. It has no `null` item, and no tab or line break in its layout. A
+  `{calc()}` reads a parent's number column in the same way.
 - **Output.** Under `--format sql` or `pgcopy` everything goes to stdout, and the last
   segment of a template's path is its INSERT or COPY target, so `eu.users` and `us.users`
   both write to `users`. To keep them apart, put each in a schema of its own:
