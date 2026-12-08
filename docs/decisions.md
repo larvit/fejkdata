@@ -268,7 +268,8 @@ A `--data-path` category replaces a shipped one without saying so, against goal 
 
 2026-09-02, Lilleman auf Larv.
 
-A repeat, alone or nested, may ask for at most 1 048 576 renders; how large each render
+A repeat in a template, alone or nested, may ask for at most 1 048 576 renders. The CLI's
+`--repeat` and `--emit` counts are not repeats in a template and have no cap. How large each render
 is stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
 loaded without complaint. A byte estimate would need every builtin to declare a width to
 fence a shape no data comes near, and the harm lands on the author who wrote it.
