@@ -1,5 +1,6 @@
 import unittest
 
+import recalled_names
 from geo_test import script
 
 names_cy = script("names-cy")
@@ -30,7 +31,7 @@ class Lasts(unittest.TestCase):
 
 class Firsts(unittest.TestCase):
 	def test_a_first_name_has_the_sex_of_its_list(self) -> None:
-		rows = {(str(r["name"]), str(r["sex"])): int(str(r["count"])) for r in names_cy.firsts()}
+		rows = {(str(r["name"]), str(r["sex"])): int(str(r["count"])) for r in recalled_names.firsts(names_cy.GIRLS_RECALLED, names_cy.BOYS_RECALLED, names_cy.TOP)}
 		self.assertEqual(rows[("Μαρία", "f")], 100000)
 		self.assertEqual(rows[("Ανδρέας", "m")], 100000)
 		self.assertNotIn(("Ανδρέας", "f"), rows)
