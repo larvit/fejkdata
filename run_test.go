@@ -533,3 +533,38 @@ func TestFakeRunKeepsATemplatesRowsWhetherOrNotAChildReadsItsHiddenFields(t *tes
 		t.Errorf("contacts beside a child that reads a hidden field:\n%s\nwant as without it:\n%s", got, want)
 	}
 }
+
+func TestFakeRunDrawsHiddenFieldsAfterTheColumnsInNameOrder(t *testing.T) {
+	files := map[string]string{
+		"p": `{ "format": "", "hidden": { "n": "{seq()}", "m": "{seq()}" }, "id": "{seq()}" }`,
+		"k": `{ "format": "", "id": "{/run.p as p}{p.id}", "m": "{p.m}", "n": "{p.n}" }`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{"p", 3}, Emit{"k", 12})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(lines["p"], " "); got != "1 4 7" {
+		t.Fatalf("p = %q, want ids 1 4 7: each record counts its id first, then its two hidden fields", got)
+	}
+	for _, l := range lines["k"] {
+		if l != "1,2,3" && l != "4,5,6" && l != "7,8,9" {
+			t.Fatalf("k %q, want an id, then its m and n counted after it in name order", l)
+		}
+	}
+}
+
+func TestFakeRunAOneColumnParentWithAHiddenFieldMayDrawAnEmptyColumn(t *testing.T) {
+	files := map[string]string{
+		"p": `{ "format": "", "hidden": { "n": "{seq()}" }, "note": "" }`,
+		"k": `{ "format": "", "n": "{/run.p as p}{p.n}", "note": "{p.note}" }`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{"p", 2}, Emit{"k", 4})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, l := range lines["k"] {
+		if l != `1,""` && l != `2,""` {
+			t.Fatalf("k %q, want its parent's hidden count and an empty note", l)
+		}
+	}
+}

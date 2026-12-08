@@ -36,7 +36,7 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // {/run.customers as c} keeps one customer, and {c.id} and {c.name} read that row. The template
 // read is the parent, and the one reading it the child. A child reads a "hidden" field of its
 // parent the same way, as the column it would write, though the parent's records hold no column
-// for it. So every template of a run draws its hidden fields for each record, after its columns.
+// for it. Every template of a run draws its hidden fields for each record, after its columns.
 //
 // FakeRun calls write once per emit, and each call of fake renders that template's next record.
 // A child reads its parent's first Count records, the ones fake returns. FakeRun renders them once
@@ -116,45 +116,35 @@ func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) err
 	}
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		if err := write(e, r.records(e.Template)); err != nil {
+		if err := write(e, r.records(e.Template, false)); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// records returns a function that renders template's next record on each call, from its first,
-// as write gets it: without the hidden fields that rows draws after its columns.
-func (r *runOf) records(template string) func() (*Record, error) {
-	rows := r.rows(template)
-	return func() (*Record, error) {
-		record, written, err := rows()
-		if err != nil {
-			return nil, err
-		}
-		record.columns = record.columns[:written]
-		return record, nil
-	}
-}
-
-// rows returns a function that renders template's next record on each call, from its first, as a
-// child reads it: its written columns, then its hidden fields as columns. It also returns how
-// many columns are written. Every template draws its hidden fields, read or not, so its records
-// stay the same whatever else the run names.
+// records returns a function that renders template's next record on each call, from its first.
+// It draws the template's hidden fields after its columns, and keeps them as columns only where
+// hidden is set: a child reads them in the rows dryLoad adds, and write gets none. Both draw them,
+// so dryLoad's records of a template are the ones write gets. Every template draws them, read or
+// not, so its records stay the same whatever else the run names.
 //
-// Each such function holds a draw state of its own, made from the seed and the template's name: so
-// dryLoad's records of a template are the ones write gets, and a function called after its write
-// returned still draws its own template's records.
-func (r *runOf) rows(template string) func() (record *Record, written int, err error) {
+// Each such function holds a draw state of its own, made from the seed and the template's name,
+// so a function called after its write returned still draws its own template's records.
+func (r *runOf) records(template string, hidden bool) func() (*Record, error) {
 	state := drawstate.New(runplan.Seed(r.c.seed, template), r.c.today)
-	return func() (*Record, int, error) {
+	return func() (*Record, error) {
 		r.mu.Lock()
 		defer r.mu.Unlock()
 		record, err := engine.RecordAt(state, &r.root, template)
 		if err != nil {
-			return nil, 0, fmt.Errorf("fejkdata: %w", err)
+			return nil, fmt.Errorf("fejkdata: %w", err)
 		}
-		return renderRecord(state, record.WithHidden()), record.WrittenCount(), nil
+		drawn := renderRecord(state, record.WithHidden())
+		if !hidden {
+			drawn.columns = drawn.columns[:record.WrittenCount()]
+		}
+		return drawn, nil
 	}
 }
 
@@ -164,9 +154,9 @@ func (r *runOf) rows(template string) func() (record *Record, written int, err e
 func (r *runOf) dryLoad() error {
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		fake := r.rows(e.Template)
+		fake := r.records(e.Template, true)
 		if !r.plan.IsRead(e.Template) {
-			if _, _, err := fake(); err != nil {
+			if _, err := fake(); err != nil {
 				return err
 			}
 			continue
@@ -194,10 +184,10 @@ func (r *runOf) addRows(template, tsv string) error {
 
 // rowsOf renders e's Count records with fake, as the TSV of the rows a child reads, under their
 // header. A table can't be empty, so at count 0 rowsOf renders one record.
-func rowsOf(e Emit, fake func() (*Record, int, error)) (string, error) {
+func rowsOf(e Emit, fake func() (*Record, error)) (string, error) {
 	var tsv strings.Builder
 	for i := 0; i < max(e.Count, 1); i++ {
-		record, _, err := fake()
+		record, err := fake()
 		if err != nil {
 			return "", err
 		}
