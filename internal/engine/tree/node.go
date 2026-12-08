@@ -106,9 +106,7 @@ func (t *Template) FromString() bool { return t.syntax.FromString }
 
 func (t *Template) IsRecord() bool { return t.syntax.IsRecord }
 
-// RowWeight is the column or hidden field a record's "weight" names, empty where it names none: a
-// run of linked templates weighs the rows it writes of t by that column, as a table's "weight"
-// weighs its rows, when a child template picks one.
+// RowWeight is the column or hidden field a record's "weight" names, empty where it names none.
 func (t *Template) RowWeight() string { return t.syntax.RowWeight }
 
 func (t *Template) Written() []string { return t.syntax.Written }

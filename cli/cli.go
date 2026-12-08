@@ -80,8 +80,8 @@ written as a record: --emit customers=100 --emit orders=500 --format sql. A temp
 reads the rows another one wrote through {/run.<template>}, so in orders,
 {/run.customers as c}{c.id} is the id of a customer the run wrote. A template that
 another one reads is written first, and each template's rows stay together.
---emit orders=5/customers writes 5 orders for each customer, in the customers' order,
-and each of them reads its own customer there. Under
+--emit orders=5/customers writes 5 orders for each customer, in the customers' order.
+Each order's {/run.customers} then reads the customer it belongs to. Under
 --format sql or pgcopy the last segment of a template's path is its INSERT or COPY
 target, unless --table <template>=<target> names another. Under json, ndjson, csv or
 tsv, more than one --emit needs --out-dir. --emit reads stdin to its end and refuses a

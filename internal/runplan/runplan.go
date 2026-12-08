@@ -41,7 +41,8 @@ type Plan struct {
 	// per is, by template with a Per, the template its Per names.
 	per map[string]string
 	// drawn is, by category, each template it draws a row of as it renders, itself or through a
-	// category it references. rows also holds the templates those rows were themselves drawn from.
+	// category it references. rows holds more: where orders draws a row of customers, and customers
+	// one of regions, rows lists regions under orders too, and drawn doesn't.
 	drawn map[string]map[string]bool
 	// rows is, by category, each template whose rows it reads, itself or through what it references.
 	rows map[string]map[string]bool

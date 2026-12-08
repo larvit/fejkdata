@@ -57,8 +57,8 @@ func (s *State) Seq(key string) uint64 {
 }
 
 // FixRow makes every draw over the whole table at path return row, until the next FixRow of that
-// path. A run of linked templates fixes so the parent row of each record a template is given per
-// row of that parent.
+// path. A run of linked templates calls it before each record of a template counted per row of
+// its parent, with that record's parent row.
 func (s *State) FixRow(path string, row int) {
 	if s.fixed == nil {
 		s.fixed = map[string]int{}
