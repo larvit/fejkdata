@@ -53,13 +53,13 @@ func loadValue(root *tree.Folder, v jsonvalue.Value, label string) (Template, er
 // Output is the formatter a run's template names, with its settings.
 type Output = load.Output
 
-// Run is an inline template loaded as the one a run writes.
+// Run is an inline template loaded as the one a run writes: load.Run's fields, with Template loaded.
 type Run struct {
 	Template  Template
-	Repeat    int    // the rows to write
-	Separator string // what stands between two rows of text
+	Repeat    int
+	Separator string
 	Output    Output
-	Reference string // the path Template reads, where it is one reference from the root and nothing else
+	Reference string
 }
 
 // LoadRun loads an inline template as LoadTemplate does, but as the template a run writes: its

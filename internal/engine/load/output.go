@@ -37,7 +37,8 @@ var outputSettings = map[string][]string{
 	"tsv":    nil,
 }
 
-// maxRunRepeat is the first row count an int may not hold on every target.
+// maxRunRepeat is the first row count a run refuses. A JSON number is a float64, which holds no
+// whole number between 2^63-1024 and 2^63, where an int overflows, so the limit stands clear of it.
 const maxRunRepeat = 1 << 62
 
 // SplitRun reads v as the template a run writes, taking the run's keys off its top.

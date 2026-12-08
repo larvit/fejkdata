@@ -18,8 +18,8 @@ func isObject(template string) bool {
 	return strings.HasPrefix(trimmed, "{") && json.Valid([]byte(trimmed))
 }
 
-// writeObject writes the JSON object on stdin as the library's Write does, each flag given
-// first replacing the key it sets. An "output" the CLI can't read stays as written, for Write
+// writeObject writes the JSON object on stdin as the library's Write does, after each given
+// flag has replaced the key it sets. An "output" the CLI can't read stays as written, for Write
 // to refuse.
 func (in invocation) writeObject(f *fejkdata.Generator, object string, w io.Writer) error {
 	in.templateRead = true
@@ -76,8 +76,8 @@ func namedOutput(object string) map[string]map[string]json.RawMessage {
 	return named
 }
 
-// firstRefusal keeps the first error its writer returns, which tells a write that failed from a
-// template that Write refused.
+// firstRefusal keeps the first error its writer returns, so its caller can tell a failed write
+// from a template that Write refused.
 type firstRefusal struct {
 	w   io.Writer
 	err error

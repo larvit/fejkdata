@@ -267,10 +267,13 @@ A `--data-path` category replaces a shipped one without saying so, against goal 
 
 ## The repeat cap bounds renders, not bytes
 
-2026-09-02, Lilleman auf Larv; revised 2026-12-08.
+2026-09-02, Lilleman auf Larv; revised 2026-12-08 and 2026-12-09.
 
 A repeat in a template, alone or nested, may ask for at most 1 048 576 renders along any
-one path. A count given outside a template takes any whole number from 0 to
+one path. The `repeat` at the top of the template being run is outside that cap: it is the run's
+row count, streamed, and takes any whole number below 2^62, since a JSON number is a float64
+("Everything is a template"). `--repeat` over a JSON object on stdin sets that key, so it takes
+the same range there. A count given outside a template takes any whole number from 0 to
 9223372036854775807, Go's largest `int`: the CLI's `--repeat` and `--emit`, the npm and
 Python packages' `repeat` option, and Go's `Emit.Count`. How large each render is
 stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
@@ -1297,7 +1300,7 @@ The founding principle: one declarative language describes every output, and the
 
 - **What a template holds.** What is written: a record's `columns` in place of `"format": ""`, its row count as `repeat`, its formatter as `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and the records one run writes together as a `dataset`, read at `/dataset.<name>` in place of `/run.<name>` (`todo.md` item 846).
 - **A record's `columns`.** A template takes `format`, as text, or `columns`, as a record, never both. Beside `columns` it holds only options, so a field that writes no column stays under `hidden`. A `format` with fields beside it is still a template seen as columns, as the shipped categories are. An empty `format` with fields beside it, how a record was declared before, fails to load at any depth, and the error prints that record rewritten, with every record inside it. That error is the converter this fence ships: the fix moves fields, which is more than one local edit.
-- **Where `repeat` and `output` count.** At the top of the template being run, where the load splits them off with `separator` before it compiles the rest: `Generator.Write` writes that many rows through that formatter, and the CLI runs a JSON object on stdin through it. A template read by a reference or nested in another is a value, so its `repeat` joins renders into one value, capped by `MaxRepeat`, and its `output` is checked and does nothing. `NewTemplate` and `NewRecordTemplate` return one render or one record, so they treat the template they are given as a value too.
+- **Where `repeat` and `output` count.** At the top of the template being run, where the load splits them off with `separator` before it compiles the rest: `Generator.Write` writes that many rows through that formatter, and the CLI hands `Write` a JSON object on its stdin. A template's own `separator` beside a record formatter does nothing, as it did under `--format`. A template read by a reference or nested in another is a value, so its `repeat` joins renders into one value, capped by `MaxRepeat`, and its `output` is checked and does nothing. `NewTemplate` returns one render, so it treats the template it is given as a value too, and `NewRecordTemplate` returns one record, so it refuses a `repeat`. `--table` and `--null-text` without `--format` each set one setting of the object's own `output`.
 - **What stays outside.** Seed, date and data, which the caller supplies (goal 9.1), and where the bytes go: stdout or `--out-dir`. A template that names files can't run in a browser.
 - **Flags generate keys.** Each output flag sets one key, replacing what the file wrote there, silently; a flag that would change the template's shape is refused. `--print-template` prints the template the flags make (`todo.md` item 842). Text on stdin that is not a JSON object is `{ "format": <it> }`, so a first value needs nothing new (goals 6, 6.2).
 - **Formatter, not format.** csv, sql and the rest frame and escape columns; `format` already holds a template's text, so the key is `output`.
