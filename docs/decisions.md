@@ -1240,4 +1240,6 @@ A panel of four readers, seated as the validator-facing author, the coding agent
 
 Rejected: a `sv_SE.edge` beside `misc`, since an odd name isn't tied to a country, and item 569's names in scripts belong in `misc` too.
 
+An invalid path sits beside the valid path it breaks, in that path's namespace, with `invalid` last: `misc.iban-invalid`, `misc.creditcard-invalid`, and a national id's in its locale, such as `sv_SE.personnummer-invalid`. By the chunk of item 593, every seat of a second panel picked this over `misc.invalid-iban`, `misc.iban-test-invalid` and one `misc` path holding every locale's ids. Each seat typed it first without looking, having learnt `-invalid` from `misc.edge-name-invalid`. A shared path of ids would hand a Swedish validator's test a French NIR.
+
 Valid while the panel's words read as the audience writes them.

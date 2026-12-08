@@ -1,6 +1,6 @@
 # `fi_FI`
 
-`fi_FI`, Finnish, carries `address`, `color`, `company`, `company-coined`, `company-word`, `date`, `email`, `first-name`, `henkilotunnus`, `henkilotunnus-issued`, `individ`, `last-name`, `month`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `phone-subscriber`, `price`, `sentence`, `sex`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`, built like [`nb_NO`'s](nb_NO.md).
+`fi_FI`, Finnish, carries `address`, `color`, `company`, `company-coined`, `company-word`, `date`, `email`, `first-name`, `henkilotunnus`, `henkilotunnus-invalid`, `henkilotunnus-issued`, `individ`, `last-name`, `month`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `phone-subscriber`, `price`, `sentence`, `sex`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`, built like [`nb_NO`'s](nb_NO.md).
 `fi_FI.sex` is `nainen` and `mies`, weighted by [Statistics Finland](https://stat.fi/en)'s population of 31 December
 2025, and `fi_FI.title` is `tohtori` and `professori`. `fi_FI.first-name` holds each first given name of each sex borne by at least 5 citizens
 and `fi_FI.last-name` each last name the sheet lists, each weighted by the Finnish citizens bearing it in the name statistics of 4 August 2026 of the Digital and
@@ -77,6 +77,10 @@ after its date: it reads the last six digits emitted, takes the sign from the la
 or `WithToday` that bears the year digits, then adds an individual number of the parity of the digit `x` reads and the
 control character, and renders nothing in the cases the Functions table lists. A fixture of a few
 thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own.
+
+`fi_FI.henkilotunnus-invalid` draws a henkilötunnus a validator should refuse: `250887-9922`, whose check
+character is wrong, or `250887-992`, a character short. Its `breaks` column names the rule the code breaks.
+Both keep the unissued individual number 992, so neither is a person's.
 
 ## Henkilötunnus matched to a sex
 

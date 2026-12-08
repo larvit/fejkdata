@@ -283,6 +283,7 @@ fi_FI.date	invented	hand-written
 fi_FI.email	invented	the locale's names and hand-written words, at example domains
 fi_FI.first-name	real	DVV's name statistics
 fi_FI.henkilotunnus	valid	DVV's unissued individual numbers 900 to 999
+fi_FI.henkilotunnus-invalid	invalid	an id of DVV's unissued individual numbers, with a wrong check character or one character short
 fi_FI.henkilotunnus-issued	valid	DVV's issued individual numbers 002 to 899
 fi_FI.individ	valid	DVV's individual numbers
 fi_FI.last-name	real	DVV's name statistics
@@ -335,6 +336,7 @@ fr_FR.first-name	real	INSEE's Fichier des prénoms
 fr_FR.last-name	real	INSEE's Fichier des noms; Wikidata's family names for their accents
 fr_FR.month	real	Unicode CLDR's stand-alone month names
 fr_FR.nir	valid	INSEE's key check; no test series is published
+fr_FR.nir-invalid	invalid	INSEE's example NIR, with a wrong key or one character short
 fr_FR.nonzero-number	invented	hand-written
 fr_FR.paragraph	invented	a fixed pattern filled with the locale's words
 fr_FR.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
@@ -677,6 +679,7 @@ misc.bic	valid	hand-written, with ISO 9362's structure and an ISO 3166-1 country
 misc.car	real	hand-written
 misc.coordinate	valid	hand-written
 misc.creditcard	valid	hand-written, with a Luhn check
+misc.creditcard-invalid	invalid	Stripe's published test cards, each with a wrong Luhn check digit or 20 digits
 misc.creditcard-test	valid	Stripe's published test cards
 misc.currency	real	datasets/currency-codes (ISO 4217), with symbols from Unicode CLDR
 misc.cusip	valid	hand-written, with ANSI X9.6's check digit
@@ -686,10 +689,8 @@ misc.edge-name-invalid	invalid	hand-written, each name made up for a validator t
 misc.emoji	real	hand-written
 misc.httpmethod	real	IANA's HTTP Method Registry
 misc.httpstatus	real	IANA's HTTP Status Code Registry
+misc.iban-invalid	invalid	Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short
 misc.iban-test	valid	Stripe's test IBANs, and Danske Bank's fictive example for DK
-misc.invalid-creditcard	invalid	Stripe's published test cards, each with a wrong Luhn check digit or 20 digits
-misc.invalid-iban	invalid	Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short
-misc.invalid-id	invalid	hand-written from an id of its path's test or unissued series, or INSEE's example NIR, each with a wrong check or none
 misc.ip	valid	hand-written
 misc.ipv6	valid	hand-written, inside RFC 3849's 2001:db8::/32
 misc.isin	valid	hand-written, with ISO 6166's check digit and an ISO 3166-1 country code
@@ -731,6 +732,7 @@ nb_NO.date	invented	hand-written
 nb_NO.email	invented	the locale's names and hand-written words, at example domains
 nb_NO.first-name	real	Statistics Norway's StatBank table 10501
 nb_NO.fodselsnummer	valid	Skatteetaten's synthetic series
+nb_NO.fodselsnummer-invalid	invalid	an id of Skatteetaten's synthetic series, with wrong check digits or one character short
 nb_NO.individ	valid	Skatteetaten's synthetic series
 nb_NO.last-name	real	Statistics Norway's StatBank table 12891
 nb_NO.month	real	Unicode CLDR's stand-alone month names
@@ -850,6 +852,7 @@ sv_SE.person.sex	real	SCB's table BefolkningR1860N
 sv_SE.personnummer	valid	Skatteverket's test series
 sv_SE.personnummer-12	valid	Skatteverket's test series
 sv_SE.personnummer-date	valid	Skatteverket's test series
+sv_SE.personnummer-invalid	invalid	an id of Skatteverket's test series, with a wrong check digit or one character short
 sv_SE.phone	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-area	real	PTS's numbering plan of 2024-01-08
 sv_SE.phone-fixed	valid	PTS's numbering plan of 2024-01-08

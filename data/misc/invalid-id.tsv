@@ -1,9 +1,0 @@
-path	id	breaks
-fi_FI.henkilotunnus	250887-9922	a henkilötunnus ends in the check character of its nine digits
-fi_FI.henkilotunnus	250887-992	a henkilötunnus has 11 characters
-fr_FR.nir	121127713123251	a NIR ends in its key, 97 less its first 13 digits modulo 97
-fr_FR.nir	12112771312325	a NIR has 15 characters
-nb_NO.fodselsnummer	15915925738	a fødselsnummer ends in its two modulus 11 check digits
-nb_NO.fodselsnummer	1591592573	a fødselsnummer has 11 digits
-sv_SE.personnummer	120419-2396	a personnummer ends in its Luhn check digit
-sv_SE.personnummer	120419-239	a personnummer has 10 digits

@@ -89,6 +89,10 @@ law that governs it, states no `+`.
 
 Skatteverket's test series is small: a personnummer is one of about 83,000 values, a day in the 114 years up to the given date against the two birth numbers, so a fixture past a few hundred rows repeats one and a `UNIQUE` column needs a category of your own.
 
+`sv_SE.personnummer-invalid` draws a personnummer a validator should refuse: `120419-2396`, whose check digit
+is wrong, or `120419-239`, a digit short. Its `breaks` column names the rule the number breaks. Both keep
+the test series' birth number 239, so neither is a person's.
+
 ## Personnummer and samordningsnummer, twelve digits
 
 `sv_SE.personnummer-12` and `sv_SE.samordningsnummer-12` draw a personnummer and a samordningsnummer as twelve

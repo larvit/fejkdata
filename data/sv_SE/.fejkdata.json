@@ -24,6 +24,7 @@
 		"sv_SE.personnummer": {"parent":"sex","paths":["","adult","centenarian","child","number","senior","sex"]},
 		"sv_SE.personnummer-12": {"paths":[""]},
 		"sv_SE.personnummer-date": {"paths":[""]},
+		"sv_SE.personnummer-invalid": {"paths":["","breaks","id"]},
 		"sv_SE.phone": {"paths":["","international","national"]},
 		"sv_SE.phone-area": {"paths":["","area","name","ndc","subscriber"]},
 		"sv_SE.phone-fixed": {"paths":["","international","national"]},

@@ -10,6 +10,7 @@
 		"nb_NO.email": {"paths":["","domain","local","local.n","reserved","unique"]},
 		"nb_NO.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"nb_NO.fodselsnummer": {"paths":["","birth"]},
+		"nb_NO.fodselsnummer-invalid": {"paths":["","breaks","id"]},
 		"nb_NO.individ": {"parent":"sex","paths":["","digit","sex"]},
 		"nb_NO.last-name": {"paths":["","count","name"]},
 		"nb_NO.month": {"paths":["","code","name"]},

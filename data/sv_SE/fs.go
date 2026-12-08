@@ -22,6 +22,11 @@
 // before 1900, falls outside the test series, and so does a birth in a year Skatteverket hasn't
 // published. Valid while callers' dates lie from 2013 up to the years Skatteverket has published,
 // and while no Swede passes 113.
+//
+// personnummer-invalid holds two numbers of the test series broken by hand, each with a breaks
+// column naming the fault: one with a wrong check digit, one a digit short. Each keeps birth number
+// 239, so neither is a person's. A panel of readers picked the spelling: an invalid path beside
+// its valid one.
 package svse
 
 import (
