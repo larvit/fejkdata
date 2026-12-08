@@ -41,7 +41,7 @@ export interface LoadOptions {
 	files?: Readonly<Record<string, string | Uint8Array>>;
 }
 
-type OptionKey = "datatype" | "format" | "hidden" | "repeat" | "separator" | "weight";
+type OptionKey = "columns" | "datatype" | "format" | "hidden" | "repeat" | "separator" | "weight";
 
 type LoneReference<S extends string> = S extends `{${infer Inner}}`
 	? Inner extends `${string}${"{" | "}" | " " | "|" | "(" | ","}${string}` ? false : true
@@ -59,8 +59,10 @@ type ColumnOf<F> = F extends null ? null
 	: F extends number | boolean ? string
 	: ColumnValue;
 
-/** A row of records drawn from the object template T: a key per field that writes a column. */
-export type RecordRow<T> = { -readonly [K in Exclude<keyof T, OptionKey> & string]: ColumnOf<T[K]> };
+/** A row of records drawn from the object template T: a key per column, which is a key of its `columns`, or else a field beside its `format`. */
+export type RecordRow<T> = T extends { columns: infer C }
+	? { -readonly [K in keyof C & string]: ColumnOf<C[K]> }
+	: { -readonly [K in Exclude<keyof T, OptionKey> & string]: ColumnOf<T[K]> };
 
 export interface Fejkdata {
 	/**

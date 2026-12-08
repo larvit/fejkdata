@@ -483,7 +483,7 @@ Columns are written in the order the template lists its fields. A [table](#table
 columns of its TSV in the order of that file's header. A category
 whose fields are the parts of one value — `misc.uuid` — projects those parts rather than
 the value, so for one column holding what `Fake` renders, write
-`{"format":"","uuid":"{/misc.uuid}"}` as a fieldless category asks for. A category whose
+`{"columns":{"uuid":"{/misc.uuid}"}}` as a fieldless category asks for. A category whose
 every field is in [`hidden`](#hidden), such as `sv_SE.price`, has no column and fails with `ErrNoColumns`,
 which names the same one-column record to write instead.
 
@@ -512,10 +512,11 @@ Save `ids.json`:
 
 ```json
 {
-  "format": "",
-  "callsign": "T-{seq(callsign)}",
-  "email": "{/sv_SE.email.unique}",
-  "username": "{/sv_SE.username.unique}"
+  "columns": {
+    "callsign": "T-{seq(callsign)}",
+    "email": "{/sv_SE.email.unique}",
+    "username": "{/sv_SE.username.unique}"
+  }
 }
 ```
 
@@ -538,7 +539,7 @@ string and a backslash as an escape.
 A `series` record is run once, and its output kept as `mydata/series.tsv`:
 
 ```json
-{ "format": "", "id": "{seq()}", "customer": ["Ada", "Bo", "Cy"] }
+{ "columns": { "id": "{seq()}", "customer": ["Ada", "Bo", "Cy"] } }
 ```
 
 ```sh
@@ -560,7 +561,7 @@ naming a series that exists and the customer on that row:
 ```
 
 ```sh
-echo '{"format":"","series_id":"{/series as s}{s.id}","customer":"{s.customer}"}' |
+echo '{"columns":{"series_id":"{/series as s}{s.id}","customer":"{s.customer}"}}' |
   fejkdata --seed 1 -d ./mydata --format csv -n 4
 ```
 
@@ -579,9 +580,11 @@ a brace is doubled, `{{x}}` for `{x}`, and a tab or line break in a value is a s
 column and an empty string are both an empty cell. A record of one column whose value is
 empty writes a blank line, which a table refuses, so give such a record a second column.
 
-A record written only to emit columns still needs a `format` — the grammar's one
-required key — so `"format": ""` carries the fields with an inert format: `Fake` renders
-it as nothing.
+A record that is only columns declares them under `columns` and takes no `format`: `Fake`
+renders it as nothing. A template takes `format` or `columns`, never both, and beside `columns`
+it holds only options, so a field that writes no column goes under [`hidden`](#hidden). Through
+0.9.0 such a record was an empty `format` with its fields beside it. That now fails to load, and
+the error prints the template rewritten with `columns`.
 
 A record is one render, so its columns read one pick of each [name](#names) its category
 binds: `"code": "{/currency as c}{c.code}"` beside `"symbol": "{c.symbol}"` is one
@@ -602,7 +605,7 @@ database or an HTTP endpoint ([Decisions](docs/decisions.md#no-database-or-http-
 `mydata/users.json`:
 
 ```json
-{ "format": "", "id": { "format": "{seq()}", "datatype": "integer" }, "name": ["Ada", "Bo", "Cy"] }
+{ "columns": { "id": { "format": "{seq()}", "datatype": "integer" }, "name": ["Ada", "Bo", "Cy"] } }
 ```
 
 Each line sends a thousand records to `users`: a table for `psql`, `sqlite3` and `mysql`,
@@ -646,10 +649,11 @@ in place of `mydata/users.json`, and give `users` an `email text unique` column:
 
 ```json
 {
-  "format": "",
-  "id": { "format": "{calc(n + 2000000, 0)}", "n": "{seq(id)}", "datatype": "number" },
-  "email": { "format": "{/sv_SE.email.local}.{calc(n + 2000000, 0)}@{/sv_SE.email.domain}", "n": "{seq(email)}" },
-  "name": ["Ada", "Bo", "Cy"]
+  "columns": {
+    "id": { "format": "{calc(n + 2000000, 0)}", "n": "{seq(id)}", "datatype": "number" },
+    "email": { "format": "{/sv_SE.email.local}.{calc(n + 2000000, 0)}@{/sv_SE.email.domain}", "n": "{seq(email)}" },
+    "name": ["Ada", "Bo", "Cy"]
+  }
 }
 ```
 
@@ -664,7 +668,7 @@ in place of `mydata/users.json`, and give `users` an `email text unique` column:
 `ESCAPED BY ''`, and run `csv` with `--null-text NULL`, the null MySQL then reads ([Null](#null)). Save `mydata/files.json`:
 
 ```json
-{ "format": "", "id": { "format": "{seq()}", "datatype": "integer" }, "note": [null, "ok"], "path": ["C:\\temp", "D:\\data"] }
+{ "columns": { "id": { "format": "{seq()}", "datatype": "integer" }, "note": [null, "ok"], "path": ["C:\\temp", "D:\\data"] } }
 ```
 
 The table `files (id bigint primary key, note text, path text)` must exist. `csv` writes the columns in the
@@ -698,7 +702,7 @@ as a [record](#records). Keep a run's templates in a data directory of their own
 `shop`. Save `shop/customers.json`:
 
 ```json
-{ "format": "", "id": { "format": "{seq()}", "datatype": "integer" }, "name": "{/sv_SE.person}" }
+{ "columns": { "id": { "format": "{seq()}", "datatype": "integer" }, "name": "{/sv_SE.person}" } }
 ```
 
 Then save `shop/orders.json`. Its `{/run.customers as c}` picks one customer this run wrote,
@@ -707,11 +711,12 @@ and `{c.id}` and `{c.name}` read that customer's columns. The template that is r
 
 ```json
 {
-  "format": "",
-  "id": { "format": "{seq()}", "datatype": "integer" },
-  "customer_id": { "format": "{/run.customers as c}{c.id}", "datatype": "integer" },
-  "customer": "{c.name}",
-  "placed": "{date(2026-01-01,2026-06-30,'2006-01-02')}"
+  "columns": {
+    "id": { "format": "{seq()}", "datatype": "integer" },
+    "customer_id": { "format": "{/run.customers as c}{c.id}", "datatype": "integer" },
+    "customer": "{c.name}",
+    "placed": "{date(2026-01-01,2026-06-30,'2006-01-02')}"
+  }
 }
 ```
 
@@ -811,7 +816,7 @@ v = t.Fake()                                              // render many times, 
 r, err := f.FakeRecord("users")           // one record: each field a column
 s := r.JSON()                             // {"first":"Ada","last":"Lovelace"}
 r, err = f.FakeRecordTemplate(`{"format":"{x}","x":["a","b"]}`) // compile + render inline
-rt, err := f.NewRecordTemplate(`{"format":"","id":{"format":"{seq(users)}","datatype":"integer"}}`) // compile once
+rt, err := f.NewRecordTemplate(`{"columns":{"id":{"format":"{seq(users)}","datatype":"integer"}}}`) // compile once
 r = rt.Fake()                             // render a row; loop this for bulk output
 err = f.FakeStruct(&user)                 // fill a struct's fake:"…" tagged fields
 ok, err := fejkdata.IsTemplate(arg)       // an inline template by its shape, else a path
@@ -1234,6 +1239,7 @@ Every value is a **node**, nestable without limit:
 | string | `"Malmö"` | its text, with any `{…}` tokens expanded |
 | choice | `["a", "b", …]` | one item, picked at random |
 | template | `{"format": "…", …}` | its format, with `{name}` tokens rendering the named fields |
+| record | `{"columns": {…}, …}` | nothing as text; each column as a [record](#records)'s |
 | table | `{"format": "…", "rows": "x.tsv", …}` | its format over one row of the TSV beside it ([Table](#table)) |
 | number | `5`, `1.50` | its text as written |
 | boolean | `true` | its text as written |
@@ -1313,10 +1319,10 @@ writes `42` rather than `"42"` and `sql` a bare literal; a column without one, o
 `string`, is a string:
 
 ```json
-{ "format": "",
+{ "columns": {
   "id": { "format": "{seq()}", "datatype": "integer" },
   "paid": { "format": "{p}", "p": ["true", "false"], "datatype": "boolean" },
-  "total": { "format": "{calc(net * qty, 2)}", "net": ["19.99", "5.00"], "qty": ["3", "7"], "datatype": "number" } }
+  "total": { "format": "{calc(net * qty, 2)}", "net": ["19.99", "5.00"], "qty": ["3", "7"], "datatype": "number" } } }
 ```
 
 Writes e.g. `{"id":1,"paid":true,"total":59.97}`. A column is a field of the top-level
@@ -1381,7 +1387,7 @@ null in CSV mode but most CSV readers skip, so write such a record as `json`, `s
 renders a null as `""`. The other items' weights skew its odds:
 
 ```json
-{ "format": "", "deleted_at": null, "middle": [null, { "format": "{n}", "n": ["Ann", "Eva"], "weight": 3 }] }
+{ "columns": { "deleted_at": null, "middle": [null, { "format": "{n}", "n": ["Ann", "Eva"], "weight": 3 }] } }
 ```
 
 `deleted_at` is null every draw, `middle` a name three draws in four. Anywhere but a
@@ -1549,7 +1555,7 @@ reference, `..` is the folder above ([References](#references)).
 
 ### Options and fields
 
-`format`, `weight`, `repeat`, `separator`, `datatype` and `hidden` are the only options, and
+`format`, `columns`, `weight`, `repeat`, `separator`, `datatype` and `hidden` are the only options, and
 `let`, the old name of `hidden`, is refused; **any other key is a field** (see [Decisions](docs/decisions.md#options-and-fields-share-one-namespace)), and `rows` makes a category
 a [table](#table), so no template carries a field of that name. `hidden` holds fields that write
 no [column](#hidden). A [name](#names) shares the namespace too.

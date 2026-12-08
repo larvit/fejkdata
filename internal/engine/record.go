@@ -98,7 +98,7 @@ func recordAtNode(path string, segments []string, n tree.Node, row render.Row) (
 	}
 	if errors.Is(err, ErrNoColumns) {
 		ns := grammar.IdentifierSegments(segments)
-		return Record{}, fmt.Errorf(`%s %w; render it as a column of one: {"format":"","%s":"{/%s}"}`, path, err, ns[len(ns)-1], path)
+		return Record{}, fmt.Errorf(`%s %w; render it as a column of one: {"columns":{"%s":"{/%s}"}}`, path, err, ns[len(ns)-1], path)
 	}
 	if err != nil {
 		return Record{}, fmt.Errorf("%s %w", path, err)
