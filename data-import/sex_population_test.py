@@ -1,5 +1,6 @@
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -118,6 +119,14 @@ class Eurostat(unittest.TestCase):
 				read, _, _ = sex_population.LOCALES[locale]
 				self.assertEqual(read("cache"), (2, 1))
 				self.assertIn(f"geo={geo}&", fetch.call_args.args[0])
+
+
+class Main(unittest.TestCase):
+	def test_it_writes_the_women_on_the_f_row_and_the_men_on_the_m_row_under_the_locales_names(self) -> None:
+		with tempfile.TemporaryDirectory() as folder, mock.patch.object(sex_population, "LOCALES", {"xx_XX": (lambda cache: (2, 1), "woman", "man")}), mock.patch.object(sys, "argv", ["sex-population.py", "--out-dir", folder]):
+			Path(folder, "xx_XX").mkdir()
+			sex_population.main()
+			self.assertEqual(Path(folder, "xx_XX", "sex.tsv").read_text(encoding="utf-8"), "code\tname\tcount\nf\twoman\t2\nm\tman\t1\n")
 
 
 def mye1(women: str, men: str, persons: str, code: str = "K02000001", great_britain: bool = True) -> str:
