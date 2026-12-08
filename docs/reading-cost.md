@@ -4178,3 +4178,20 @@ Read most (opens and searches):
 - `cli/records_test.go` 1
 
 ## Reading cost reset, 2026-12-08T00:43:22Z
+
+## Reading cost, chunk f6c544c0cd51, finished 2026-12-08T02:01:20Z
+
+123606 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `shipped_test.go` 7
+- `data-import/sex-population.py` 5
+- `data/locales_test.go` 5
+- `data/modules.go` 3
+- `data_test.go` 3
+- `data-import/recalled_names.py` 2
+- `docs/score-anchors.md` 2
+- `data-import/names-cy.py` 1
+- `data-import/names-hr.py` 1
+- `internal/fejktest/ids.go` 1
