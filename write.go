@@ -12,11 +12,11 @@ import (
 // writes, 1 where it has none, and MaxRepeat doesn't cap it: the rows are streamed. Its "output"
 // names the formatter: "text", the default, writes each render with the template's "separator"
 // between two, and a record format, such as "csv" or {"sql":{"table":"app.users"}}, writes each
-// row as a record, as a RecordWriter of that format does. "sql" and "pgcopy" with no table write
-// to the one named as the last name of the path a lone reference reads, or else to records.
+// row as a record, as a RecordWriter of that format does.
 //
 // A template that is one reference from the root and nothing else, as {"format":"{/users}"}, is
-// the record that path names under a record format. A template that fails to load, or that is no
+// the record that path names under a record format. "sql" and "pgcopy" with no table then write
+// to the path's last name, here users, and for any other template to records. A template that fails to load, or that is no
 // record under a record format, fails before anything is written.
 func (f *Generator) Write(w io.Writer, template string) error {
 	f.mu.Lock()

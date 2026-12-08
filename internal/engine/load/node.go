@@ -314,7 +314,7 @@ func readOptions(m map[string]any, pos position) (templateOptions, error) {
 	if o.separator, err = separatorOf(m); err != nil {
 		return o, err
 	}
-	_, err = outputOf(m) // counts only on the template a run writes, which SplitRun reads it off
+	_, err = outputOf(m) // checked here; it counts only on the template a run writes, where SplitRun reads it
 	return o, err
 }
 
