@@ -33,6 +33,9 @@ func Record(s *drawstate.State, t *tree.Template, row Row, emit func(i int, text
 
 // emitWritten copies what Record wrote to s.Text from start into one string, and emits each
 // column s.Columns names as its part of that string. It then takes the text back off s.Text.
+// One string, not one per column, makes a row cost one allocation for its text, and a caller
+// that keeps one column keeps the whole row, as the public Column's doc warns. This holds while
+// callers mostly write a row out and drop it, as the CLI and the record writers do.
 func emitWritten(s *drawstate.State, start int, emit func(i int, text string, null bool)) {
 	if len(s.Columns) == 0 {
 		return
