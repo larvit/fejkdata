@@ -23,9 +23,9 @@ func writeGenerator(t *testing.T) *Generator {
 func TestWriteWritesTextOnceByDefault(t *testing.T) {
 	f := writeGenerator(t)
 	for template, want := range map[string]string{
-		"hi {int(1,1)}":                    "hi 1",
-		`{"format":"a"}`:                   "a",
-		`{"format":"a","output":"text"}`:   "a",
+		"hi {int(1,1)}":                       "hi 1",
+		`{"format":"a"}`:                      "a",
+		`{"format":"a","output":"text"}`:      "a",
 		`{"format":"a","output":{"text":{}}}`: "a",
 	} {
 		if got := written(t, f, template); got != want {
@@ -119,9 +119,9 @@ func TestWriteIgnoresTheOutputOfACategoryReadByReference(t *testing.T) {
 func TestWriteRefusesWhatItCannotWriteBeforeWritingAnything(t *testing.T) {
 	f := writeGenerator(t)
 	for template, want := range map[string]string{
-		`{"format":"a","output":"csv"}`:               "no columns",
-		`{"format":"a","output":"xml"}`:               `"xml"`,
-		`{"format":"{/nothing}"}`:                     "nothing",
+		`{"format":"a","output":"csv"}`:              "no columns",
+		`{"format":"a","output":"xml"}`:              `"xml"`,
+		`{"format":"{/nothing}"}`:                    "nothing",
 		`{"format":"{output}","output":"some text"}`: `"some text"`,
 	} {
 		var out strings.Builder

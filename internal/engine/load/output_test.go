@@ -68,20 +68,20 @@ func TestSplitRunNamesALoneReference(t *testing.T) {
 
 func TestOutputErrorsNameTheFix(t *testing.T) {
 	for template, want := range map[string]string{
-		`{"format":"a","output":7}`:                               `output is an option and takes a formatter's name, such as "csv", or an object holding one with its settings, such as {"sql":{"table":"app.users"}}, not a number; a field cannot be named "output"`,
-		`{"format":"a","output":"xml"}`:                           `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
-		`{"format":"a","output":{"xml":{}}}`:                      `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
-		`{"format":"a","output":{}}`:                              `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 0`,
-		`{"format":"a","output":{"csv":{},"sql":{}}}`:             `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 2`,
-		`{"format":"a","output":{"sql":"app.users"}}`:             `output's "sql" takes an object of its settings, as in {"sql":{"table":"app.users"}}, not a string`,
-		`{"format":"a","output":{"csv":{"table":"t"}}}`:           `output's "csv" takes the setting "null-text", not "table"`,
-		`{"format":"a","output":{"json":{"table":"t"}}}`:          `output's "json" takes no settings, so not "table"`,
-		`{"format":"a","output":{"sql":{"table":7}}}`:             `output's "table" takes a string, not a number`,
-		`{"format":"a","output":{"sql":{"table":""}}}`:            `output's "table" names the table the rows go into, so it cannot be empty`,
+		`{"format":"a","output":7}`:                                 `output is an option and takes a formatter's name, such as "csv", or an object holding one with its settings, such as {"sql":{"table":"app.users"}}, not a number; a field cannot be named "output"`,
+		`{"format":"a","output":"xml"}`:                             `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
+		`{"format":"a","output":{"xml":{}}}`:                        `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
+		`{"format":"a","output":{}}`:                                `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 0`,
+		`{"format":"a","output":{"csv":{},"sql":{}}}`:               `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 2`,
+		`{"format":"a","output":{"sql":"app.users"}}`:               `output's "sql" takes an object of its settings, as in {"sql":{"table":"app.users"}}, not a string`,
+		`{"format":"a","output":{"csv":{"table":"t"}}}`:             `output's "csv" takes the setting "null-text", not "table"`,
+		`{"format":"a","output":{"json":{"table":"t"}}}`:            `output's "json" takes no settings, so not "table"`,
+		`{"format":"a","output":{"sql":{"table":7}}}`:               `output's "table" takes a string, not a number`,
+		`{"format":"a","output":{"sql":{"table":""}}}`:              `output's "table" names the table the rows go into, so it cannot be empty`,
 		`{"format":"a","output":{"pgcopy":{"table":"app..users"}}}`: `output's "table" is "app..users", which leaves a name beside a dot empty`,
-		`{"format":"a","repeat":-1}`:                              `repeat must be an integer of 0 or more, got -1`,
-		`{"format":"a","repeat":1e30}`:                            `repeat 1e30 is more rows than a run can count`,
-		`{"format":"a","separator":7}`:                            `separator must be a string, not a number`,
+		`{"format":"a","repeat":-1}`:                                `repeat must be an integer of 0 or more, got -1`,
+		`{"format":"a","repeat":1e30}`:                              `repeat 1e30 is more rows than a run can count`,
+		`{"format":"a","separator":7}`:                              `separator must be a string, not a number`,
 	} {
 		_, err := splitRun(t, template)
 		if err == nil || err.Error() != want {
