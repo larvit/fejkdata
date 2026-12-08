@@ -7,7 +7,7 @@ import (
 )
 
 // readValue is what one read drew: its text, and whether it landed on a null. Where written is
-// set, the text is not in text but at the end of s.Text, where the read wrote it.
+// set, the read wrote its text at the end of s.Text, and the field text is empty.
 type readValue struct {
 	text    string
 	null    bool

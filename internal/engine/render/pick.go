@@ -126,7 +126,8 @@ func (p *namedPick) framesFrom(scope *tree.NameScope) openFrames {
 	return fs
 }
 
-// readName reads a from the pick of its name, held in the frame of the name's scope.
+// readName reads a from the pick of its name, held in the frame of the name's scope. Its value
+// always holds its text, never written to s.Text, so a caller may read the field text.
 func readName(s *drawstate.State, env renderEnv, a tree.Read) readValue {
 	f := env.frames.of(a.Named().Scope())
 	if f == nil {
