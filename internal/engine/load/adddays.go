@@ -54,12 +54,12 @@ func nodeDateLayout(n tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) (st
 	return "", "it renders a table cell or a null"
 }
 
-// writtenDateLayout is the layout of the dates field rendered into the rows a run's child reads.
-// Such a row holds a tab or a line break as a space, so a layout with one doesn't read back.
+// writtenDateLayout is the layout in which field rendered dates into the rows a run's child
+// reads. Such a row holds a tab or a line break as a space, so a layout with one doesn't read back.
 func writtenDateLayout(field tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) (string, string) {
 	layout, why := nodeDateLayout(field, l, seen)
 	if why == "" && strings.ContainsAny(layout, "\t\r\n") {
-		return "", fmt.Sprintf("its layout '%s' holds a tab or a line break, which a row read through /run holds as a space", layout)
+		return "", fmt.Sprintf("its layout %q holds a tab or a line break, which a row read through /run holds as a space; write a space in the layout instead", layout)
 	}
 	return layout, why
 }
