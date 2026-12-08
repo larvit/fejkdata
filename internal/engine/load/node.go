@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"maps"
 	"math"
 	"strconv"
 
@@ -23,12 +22,10 @@ func Compile(v jsonvalue.Value, l *tree.LoadFinds) (tree.Node, error) {
 	return compileFrom(v, atTop, l)
 }
 
-// CompileStruct compiles the template a Go struct's tags spell. Its format is empty, and its
-// fields are its columns, in name order.
+// CompileStruct compiles the record a Go struct's tags spell: they are its columns, in name order.
 func CompileStruct(tags map[string]jsonvalue.Value, l *tree.LoadFinds) (*tree.Template, error) {
-	template := maps.Clone(tags)
-	template["format"] = jsonvalue.String("")
-	n, err := compileFrom(jsonvalue.SortedObject(template), atGoTop, l)
+	record := map[string]jsonvalue.Value{"columns": jsonvalue.SortedObject(tags)}
+	n, err := compileFrom(jsonvalue.SortedObject(record), atGoTop, l)
 	if err != nil {
 		return nil, err
 	}
@@ -250,10 +247,14 @@ func checkWeightSum(total float64) error {
 }
 
 func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
-	m := o.Fields
-	if _, isTable := m["rows"]; isTable {
+	if _, isTable := o.Fields["rows"]; isTable {
 		return nil, fmt.Errorf("rows names a TSV beside a category's file, so only a category is a table; an inline template has no file beside it")
 	}
+	o, err := besideOptions(o)
+	if err != nil {
+		return nil, err
+	}
+	m := o.Fields
 	opts, err := readOptions(m, pos)
 	if err != nil {
 		return nil, err
@@ -295,7 +296,7 @@ func readOptions(m map[string]any, pos position) (templateOptions, error) {
 	var o templateOptions
 	format, ok := m["format"].(string)
 	if !ok {
-		return o, fmt.Errorf("template object missing string \"format\"")
+		return o, missingFormat(m)
 	}
 	o.format = format
 	repeat, err := repeatOf(m)
@@ -444,7 +445,7 @@ func optionPhrase(name string) string {
 
 func isOption(name string) bool {
 	switch name {
-	case "datatype", "format", "hidden", "let", "repeat", "separator", "weight":
+	case "columns", "datatype", "format", "hidden", "let", "repeat", "separator", "weight":
 		return true
 	}
 	return false

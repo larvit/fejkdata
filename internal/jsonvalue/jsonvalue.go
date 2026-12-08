@@ -186,3 +186,43 @@ func Kind(v any) string {
 	}
 	return fmt.Sprintf("%T", v)
 }
+
+// Compact writes v, a value as Any gives it, as JSON on one line: an object's keys in the order
+// written, and every character as it is, where encoding/json would escape <, > and &.
+func Compact(v any) string {
+	var b bytes.Buffer
+	writeCompact(&b, v)
+	return b.String()
+}
+
+func writeCompact(b *bytes.Buffer, v any) {
+	switch v := v.(type) {
+	case Object:
+		b.WriteByte('{')
+		for i, k := range v.Keys {
+			writeItem(b, i, k)
+			b.WriteByte(':')
+			writeCompact(b, v.Fields[k])
+		}
+		b.WriteByte('}')
+	case []any:
+		b.WriteByte('[')
+		for i, item := range v {
+			writeItem(b, i, item)
+		}
+		b.WriteByte(']')
+	default:
+		enc := json.NewEncoder(b)
+		enc.SetEscapeHTML(false)
+		_ = enc.Encode(v) // a string, number, boolean or null that Any gives always encodes
+		b.Truncate(b.Len() - 1)
+	}
+}
+
+// writeItem writes the item at index i of a list, or a key of an object, after a comma where it is not the first.
+func writeItem(b *bytes.Buffer, i int, item any) {
+	if i > 0 {
+		b.WriteByte(',')
+	}
+	writeCompact(b, item)
+}
