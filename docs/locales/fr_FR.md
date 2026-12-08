@@ -41,7 +41,7 @@ born abroad. The commune and the order number are drawn evenly, from 001 to 999 
 commune is a code in its department's range, not one that exists. Corsica is always `2A` or `2B`, though a birth there
 before 1976 is under `20`. After `99` comes the country of birth instead of a commune: the last three digits of INSEE's
 code for it, drawn evenly from the 228 countries and territories abroad in `fr_FR.birth-country`, such as `104` for
-Sweden. Such a NIR is valid, like any other: INSEE writes `99` and the country for everyone born abroad. The first
+Sweden. Such a NIR is valid: INSEE writes `99` and the country of birth in the NIR of a person born abroad. The first
 digits 3, 4, 7 and 8 are not drawn. A fixture of a few hundred thousand rows starts
 to repeat a number, so a `UNIQUE` column needs a category of your own.
 
