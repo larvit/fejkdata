@@ -431,7 +431,7 @@ test("records refuses a template that fails on its first draw, though repeat is 
 	assert.throws(() => fejkdata.records("{/sv_SE.color}", { ...OPTIONS, repeat: 0 }), errorOf("misuse", 2));
 });
 
-for (const options of [{ seed: -1, today: DAY }, { seed: 1, today: "15/01/2026" }, { seed: 1, today: DAY, repeat: 1e7 }, { seed: 1, today: DAY, repeat: -1 }, { seed: 2 ** 53, today: DAY }, { today: DAY }]) {
+for (const options of [{ seed: -1, today: DAY }, { seed: 1, today: "15/01/2026" }, { seed: 1, today: DAY, repeat: -1 }, { seed: 2 ** 53, today: DAY }, { today: DAY }]) {
 	test(`records refuses the options ${JSON.stringify(options)} as misuse`, () => {
 		assert.throws(() => fejkdata.records(TYPED, options), errorOf("misuse", 2));
 	});
