@@ -7,8 +7,8 @@ import (
 
 // countInAll returns emits with each Count as the records the run writes of that template in all.
 // An emit with a Per comes with Count as its records per row of the template Per names, so its
-// count in all is that many times its parent's count in all. countInAll keeps the count per row in
-// each, and its error says why the run can't follow a Per.
+// count in all is that many times its parent's count in all. countInAll stores the count per row
+// in p.each, and its error says why the run can't follow a Per.
 func (p *Plan) countInAll(emits []Emit) ([]Emit, error) {
 	named := map[string]Emit{}
 	for _, e := range emits {
@@ -66,7 +66,7 @@ func (p Plan) perRefusal(e Emit, named map[string]Emit) error {
 	case !isNamed:
 		return fmt.Errorf("%s, and the run doesn't name %s", given(e), e.Per)
 	case !p.drawn[e.Template][e.Per]:
-		return fmt.Errorf("%s, and reads no row of %s; read one, as {/run.%s as %s} does", given(e), e.Per, e.Per, e.Per[:1])
+		return fmt.Errorf("%s, and reads no row of %s; read one, as {/run.%s as p} does", given(e), e.Per, e.Per)
 	}
 	return p.parentCycle(e, parent)
 }

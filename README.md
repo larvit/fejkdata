@@ -737,8 +737,8 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   their `--emit` flags.
 - **What a template reads.** `{/run.<template>}` is a [table](#table) of the columns that
   template wrote. Read alone, as `{/run.customers}`, it prints the first column. Only this
-  path reads another template's rows. It picks each parent row equally often, so there may be
-  more children than parents, and a parent may have no child. To give every parent the same
+  path reads another template's rows. Each read picks one parent row at random, and every row is as likely as the next. So one
+  parent may get many children and another none. To give every parent the same
   number of children, see [Children per parent](#children-per-parent). To let some parents
   get more children than others, see [Weighted parents](#weighted-parents).
 - **Hidden fields.** A child reads a [`hidden`](#hidden) field of its parent as it reads a
@@ -780,10 +780,13 @@ A run that can't work is refused with exit code 2 before any row is written:
 - a template reads another template of the run by a path outside `/run`, such as
   `{.customers}`. That draws a new customer, not one the run wrote, so its id may point at
   no written row or at the wrong one. The error names `/run.customers` as the fix;
-- a child with a count above `0` has a parent with count `0`;
+- a child with a count above `0` has a parent with count `0`. A child counted per row of
+  that parent is not refused: it writes no row;
 - a template reads its own rows, or two templates read each other's;
-- an `--emit` counts a template per row of one that the run doesn't name, of itself, or of
-  one that the template doesn't read under `/run`;
+- an `--emit` counts a template per row of itself, or of one that the run doesn't name;
+- an `--emit` counts a template per row of one that it doesn't read under `/run`;
+- an `--emit` ends in a slash with no template after it, as in `orders=2/`;
+- a count per row makes more records in all than `9223372036854775807`;
 - an `--emit` names no category, names one twice, or gives a count that isn't a whole number from `0` to `9223372036854775807`;
 - the data holds a root category or folder named `run`;
 - a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, names
@@ -794,7 +797,7 @@ Data that fails to load stops the run with exit code 1, also before any row is w
 child that reads a column its parent doesn't have is one such failure.
 
 The run holds in memory every row that a child may read. Of each row it keeps only the first
-column and the columns a child reads. Where that leaves any row of a template as one empty cell,
+column, the column its template's `weight` names and the columns a child reads. Where that leaves any row of a template as one empty cell,
 it keeps every column of that template's rows. A million orders kept with two columns take
 about 50 MB, however many other columns they write.
 
@@ -815,19 +818,23 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
 
 - **Which parent.** The children come in their parents' order: the first two orders belong
   to the first customer, the next two to the second. Every read of `/run.customers` in an
-  order reads that customer, with a name or without one, so it never draws another.
+  order reads that customer, with a name or without one. Only a read with a `where` or a
+  `distinct` still picks among all the customers.
 - **One each.** `--emit profiles=1/users` writes exactly one profile for every user.
-- **Other parents.** The count fixes only the parent after the slash. Any other template
-  that `orders` reads is still drawn row by row.
-- **Chains.** A parent may itself be counted per row of a third template: with
-  `--emit lines=3/orders` added, the run above writes twelve lines.
+- **Other parents.** The count fixes only the parent after the slash. For any other template
+  that `orders` reads, each order still picks a row at random.
+- **Chains.** A parent may itself be counted per row of a third template. Give the shop a
+  `lines` template that reads `/run.orders`, and add `--emit lines=3/orders`: the run then
+  writes twelve lines, three for each of the four orders.
 - **The parent must be read.** The template before the slash reads the one after it
   under `/run`, as `orders` reads `{/run.customers as c}`. Otherwise the run is refused.
 
 ### Weighted parents
 
-A parent's `weight` names one of its columns or [`hidden`](#hidden) fields. Its children then
-pick each row that many times as often, as a [table](#table)'s `weight` column does. Here
+A template written with `columns` may hold a `weight`. It names one of the template's columns
+or [`hidden`](#hidden) fields, and the number a row holds there is the row's weight. Children
+pick a row of weight `3` three times as often as a row of weight `1`, as they do with a
+[table](#table)'s `weight` column. Here
 one post in five is busy, and draws 500 times the comments of a quiet one. Save
 `forum/posts.json`:
 
@@ -855,8 +862,8 @@ INSERT INTO "comments" ("id", "post_id") VALUES (1, 5),(2, 5),(3, 5),(4, 5),(5, 
 ```
 
 - **The weights.** Each row's weight is a number of `0` or more, and a row of weight `0` gets
-  no child. A run whose weight column holds anything else, or only zeros, stops with exit
-  code 1 before any row is written.
+  no child. Where another template reads the rows, a weight column that holds anything else,
+  or only zeros, stops the run with exit code 1 before any row is written.
 - **Outside a run.** The `weight` of a record does nothing: it counts only where another
   template picks among the rows a run wrote.
 - **Beside a count per parent.** A template counted [per parent](#children-per-parent) reads
@@ -1372,8 +1379,9 @@ An item of a choice may carry a `weight` (default `1`) to skew its odds:
 Renders `070-412 38 91` ten times as often as `08-…`. A string item is weighted by
 writing it as `{ "format": "AB", "weight": 3 }`. A repeated item counts as written,
 so `["a", "a", "b"]` draws `a` two times in three, and an item of weight `0` is never
-drawn. A weight outside a choice does nothing, and so does one above `0` on the item of
-a one-item choice. Rejected at load: a weight that is negative, not a number, or too
+drawn. A number weight outside a choice does nothing, and so does one above `0` on the item of
+a one-item choice. A text `weight` beside `columns` is another key: it names the column that
+[weighs a run's parents](#weighted-parents). Rejected at load: a weight that is negative, not a number, or too
 close to `0` to tell from it, such as `1e-400`; and a choice whose every weight is `0`, a one-item choice of weight `0` among them.
 
 ### Repeat
