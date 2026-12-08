@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 830`
+`Next ID = 832`
 
 ## Renamed
 
@@ -59,6 +59,7 @@
 | 791 | 0.11.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 813 | 0.11.0 |  |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.11.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
+| 830 | 0.11.0 |  |  | **Let a template draw an invalid IBAN of one country and an invalid card of one brand.** | 2 | 1 | 2 | 3 | 4 | 1 by 3, 3 by 2 | 1.5 |
 | 324 | 0.11.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.11.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 626 | 0.11.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -89,6 +90,7 @@
 | 815 | 0.11.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 3 by 4 | 1.0 |
 | 497 | 0.11.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
+| 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
 | 806 | 0.12.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 683 | 0.12.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 688 | 0.12.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 2.1 by 4 | 2.6 |
@@ -1117,6 +1119,28 @@ Touches:
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 
+### 830. Let a template draw an invalid IBAN of one country and an invalid card of one brand.
+
+A product-owner finding from item 593's review, raised by every reviewer seat. Today `misc.iban-invalid` and `misc.creditcard-invalid` (`data/misc/iban-invalid.{json,tsv}`, `data/misc/creditcard-invalid.{json,tsv}`) are keyless tables with the columns `country` or `brand`, then the value and `breaks`. A draw comes from the whole table, so a validator's test for German IBANs also gets Belgian or Swedish ones, and a Visa test gets Amex numbers. The valid counterparts, `misc.iban-test` and `misc.creditcard-test`, key on `country` and `brand`, one row per key, and select a row as `misc.iban-test[DE]`.
+
+The design is open. Each invalid table holds two rows per country or brand, a bad check and a wrong length, so a plain key on `country` or `brand` would not select one row. Options include a key that draws among the rows sharing it, a where clause over the column, or a path per country or brand. The decision "A table selects by one key column, a code, never a free-form name" in `docs/decisions.md` bears on it: `country` and `brand` are codes, but the decision assumes a key selects one row. A change to what a key means, or a new where clause, is a choice made in more than one place and goes in `docs/decisions.md`; a new spelling a template writes goes to a reader panel first.
+
+`docs/locales/misc.md`'s "## Invalid IBANs and cards" says today that "you can't pick a country or a brand", and the page's opening lists both tables among those that "carry no key or name": change both to what ships. The package doc in `data/misc/fs.go` states the tables' rules and changes with them. A change to the shape pin or the listing adds a `CHANGELOG.md` entry under `Unreleased`.
+
+Touches:
+
+- `data/misc/iban-invalid.json`
+- `data/misc/creditcard-invalid.json`
+- `data/misc/iban-invalid.tsv`
+- `data/misc/creditcard-invalid.tsv`
+- `data/misc/fs.go`: lines 28-34 (small)
+- `invalid_test.go`: `TestMiscIBANInvalidBreaksTheCheckOrTheLengthOfEachTestIBAN`, `TestMiscCreditcardInvalidBreaksTheLuhnCheckOrTheLengthOfEachTestCard`
+- `docs/locales/misc.md`: `` # `misc` `` (small), `## Invalid IBANs and cards`
+- `testdata/shipped_shape.txt`: lines 2131-2131 (small), lines 2161-2161 (small)
+- `CHANGELOG.md`: `### Added` (small)
+
+The TSV files are listed whole, since whether they change depends on the design. Where the design adds a selector to the engine rather than data, the change also reaches `internal/engine/` and the README's Data format section, which is not predictable before the design is chosen.
+
 ### 324. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
 Read them from the register the streets item names, Staðfangaskrá, where it holds them; else find an open source first.
@@ -1686,6 +1710,17 @@ Touches:
 - `docs/locales/de_DE.md`: `## German words` (small)
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `AGENTS.md`: `## Project principles` (small)
+
+### 831. Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.
+
+A prose finding. Today each Licence Ouverte / Open Licence 2.0 link points at `https://www.etalab.gouv.fr/licence-ouverte-open-licence/`, which redirects to data.gouv.fr's home page, so a reader doesn't reach the licence. On 2026-12-08, `https://www.data.gouv.fr/pages/legal/licences/etalab-2-0` answered 200 with no redirect, titled "Licence Ouverte 2.0"; recheck it with curl before shipping.
+
+The link appears in five entries of `DATA-LICENSES.md` (`grep -n etalab DATA-LICENSES.md`), and once more in `docs/locales/fr_FR.md`'s "## French companies", which the item fixes too.
+
+Touches:
+
+- `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
+- `docs/locales/fr_FR.md`: `## French companies` (small)
 
 ### 806. Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.
 
