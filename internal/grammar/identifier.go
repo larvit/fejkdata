@@ -48,7 +48,7 @@ func checkClauseWords(name string) error {
 		}
 	}
 	if _, _, old := cutDistinctCount(name); old {
-		return fmt.Errorf("%q holds \" distinct\" before a count, which a token refuses as the old spelling of \"unique\"; rename it", name)
+		return fmt.Errorf("%q holds \" distinct\" before a digit, which a token refuses as the old spelling of \"unique\"; rename it", name)
 	}
 	return nil
 }

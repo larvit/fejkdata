@@ -1025,7 +1025,7 @@ Sources merge in order; matching folders combine, any other clash is won by the
 last loaded. Names may not use `.`, `|`, `(`, `{`, `}`, `[`, `]`, `"` or `/`, nor be `-`, which a
 struct tag reserves. Nor may a name contain ` as `, which binds a [name](#names), ` where `, which
 opens a [filter](#filters), or ` unique `, which opens a [unique draw](#unique-draws), or end in
-` where` or ` unique`. Nor may it hold ` distinct` before a number, as `top distinct 10` does:
+` where` or ` unique`. Nor may it hold ` distinct` before a digit, as `top distinct 10` does:
 a token refuses that as the old spelling of `unique`. A dot-prefixed
 entry is never a category or a folder, so a data directory can also be a checkout, though
 a category may name a hidden rows file beside it.
