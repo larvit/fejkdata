@@ -54,3 +54,11 @@ func TestRunRefusesATemplateItCannotWriteAsMisuse(t *testing.T) {
 		}
 	}
 }
+
+func TestRunRefusesSeparatorOverAnObjectsRecordOutput(t *testing.T) {
+	stdin := `{"columns":{"id":"1"},"output":"csv"}`
+	code, out, errb := runOut(stdin, "--no-shipped-data", "--separator", ",")
+	if code != 2 || out != "" || !strings.Contains(errb, "separator joins text renders") {
+		t.Errorf("%s --separator , = %d, %q, stderr %q; want exit 2 naming the separator", stdin, code, out, errb)
+	}
+}
