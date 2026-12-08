@@ -731,15 +731,16 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   their `--emit` flags.
 - **What a template reads.** `{/run.<template>}` is a [table](#table) of the columns that
   template wrote. Read alone, as `{/run.customers}`, it prints the first column. Only this
-  path reads another template's rows. A child also reads a [`hidden`](#hidden) field of its
-  parent, as `{c.inbox}` after `{/run.contacts as c}`, though the parent writes no column for
-  it. It reads what the field would write as a column: the pick of a name where the field is
-  bound to one, as `{inbox as i}` binds `inbox`, and else a draw of its own, made once for
-  each parent row. So a parent can hand its children a value it doesn't write, such as the
-  key of another table. There may be more children than parents, and a parent
+  path reads another template's rows.
+- **Hidden fields.** A child reads a [`hidden`](#hidden) field of its parent as it reads a
+  column, though the parent writes no column for it. With `"hidden": { "tier": ["free", "paid"] }`
+  in `customers`, `{c.tier}` in `orders` prints that customer's tier. So a parent can hand its
+  children a value it doesn't write. Where the parent's `format` binds the field to a name, as
+  `{tier as t}` does, the child reads that name's pick, the one the parent's own columns read.
+  Any other hidden field is drawn once for each parent row, after the row's columns. There may be more children than parents, and a parent
   may have no child.
 - **Values.** A child reads every column of its parent as text. It reads a null as an empty
-  text, and a tab or a line break as a space. A parent with one column can't hold an empty
+  text, and a tab or a line break as a space. A parent with one column and no hidden field can't hold an empty
   or null value, so give such a parent a second column.
 - **Dates and numbers.** A template that reads `orders` can add days to a date it reads there:
   after `{/run.orders as o}`, `{adddays(o.placed,3)}` prints the day three days after `placed`

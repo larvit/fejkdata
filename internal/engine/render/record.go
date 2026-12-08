@@ -9,8 +9,9 @@ import (
 // pick of each name. It calls emit with each column's index in t.Columns(), its text and whether
 // it drew null; a table's columns read row.
 //
-// Where hidden is set, Record then draws t's "hidden" fields in name order, as the columns after
-// the written ones. They come last so that a written column draws the same value either way.
+// Where hidden is set, Record then draws t's "hidden" fields in name order, each with the index
+// len(t.Columns()) plus its place in t.HiddenColumns(). They come last, so what a hidden field
+// draws changes no written column of the same record.
 func Record(s *drawstate.State, t *tree.Template, row Row, hidden bool, emit func(i int, text string, null bool)) {
 	var fakes rewordFakes
 	env := renderEnv{fakes: &fakes, row: row}.inScopeOf(t)
@@ -28,8 +29,8 @@ func Record(s *drawstate.State, t *tree.Template, row Row, hidden bool, emit fun
 	release(s)
 }
 
-// drawColumn draws c as column i: it emits a value that is no part of s.Text, and notes in
-// s.Columns where any other ends, for emitWritten.
+// drawColumn draws c as column i. A value drawn into s.Text is noted in s.Columns, with where it
+// ends, for emitWritten to emit. Any other value is emitted here.
 func drawColumn(s *drawstate.State, env renderEnv, c tree.RecordColumn, i int, emit func(i int, text string, null bool)) {
 	var v readValue
 	if c.BoundWhole() != nil {
