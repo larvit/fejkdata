@@ -16,13 +16,12 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 841 | 0.10.0 |  | decision | **Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.** | 3 | 2 | 2 | 5 | 5 | 4 by 3, 1 by 2 | 0.8 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 846 | 0.10.0 | 817, 819, 821, 827, 841 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 846 | 0.10.0 | 817, 821, 827, 841 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 840 | 0.10.0 |  | decision | **Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.** | 3 | 2 | 2 | 5 | 4 | 4 by 4, 12.3 by 1 | 1.2 |
 | 842 | 0.10.0 | 840, 841 | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
@@ -398,19 +397,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 819. Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.
-
-Lemmy's study peaked at 2.5 GB resident: the run held every column of every parent, one million post bodies included, though children read only `id`, `community_id`, `published_at` and `path`. Twenty's study saw the same. Every `/run` read is a path, so the load knows which columns a child reads. The README's estimate, 50 MB for a million two-column orders, says the memory is per row; say it is per column a child reads, once this ships.
-
-Touches:
-
-- `run.go`: `FakeRun` (small), `runOf.dryLoad` (small), `keepInto`
-- `run_test.go`
-- `internal/runplan/runplan.go`: `Category`, `Plan`, `Plan.readNeeds`, `Plan.readRows`, `Plan.Files`
-- `internal/runplan/runplan_test.go`
-- `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
-- `README.md`: `### Linked templates` (small)
 
 ### 841. Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.
 
