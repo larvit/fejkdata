@@ -20,7 +20,6 @@
 | 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
-| 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 3 | 1 | 2 | 4 | 5 | 1 by 4, 3 by 2 | 1.1 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
@@ -505,25 +504,6 @@ Touches:
 - `internal/runplan/runplan_test.go`
 - `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
 - `README.md`: `### Linked templates` (small)
-
-### 593. Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.
-
-Each invalid row says what is wrong with it. A NIR with department `99` is valid and belongs in `fr_FR.nir`, whose docs must say so.
-
-Touches:
-
-- `data/misc/invalid-iban.json`
-- `data/misc/invalid-creditcard.json`
-- `data/misc/invalid-id.json`
-- `data/misc/invalid-id.tsv`
-- `data/misc/.fejkdata.json`
-- `data/fr_FR/nir.json`
-- `data/fr_FR/department.tsv`
-- `nir_test.go`
-- `iban_test.go`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/fr_FR.md`: `## NIR`
-- `docs/locales/misc.md`: `## Credit cards, IBANs and BICs`
 
 ### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
 
