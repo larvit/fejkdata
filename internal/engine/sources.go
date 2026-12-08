@@ -81,8 +81,8 @@ func (c Compiled) addSource(src datafiles.Source, m datafiles.Manifest) error {
 // whose path held returns true. A held category stays unloaded, and loads on the first call that
 // reaches it, as a category of an indexed source does, so it may reference what Add puts into the
 // data after this load. The caller holds every category that reads a held one, as References lists
-// a category's reads: this load would load a held category that another it loads reads. Its error
-// matches ErrLoad.
+// a category's reads. Otherwise this load loads the reader, and the held category with it. Its
+// error matches ErrLoad.
 func (c Compiled) LoadHolding(held func(path string) bool) (tree.Folder, error) {
 	var sites []categorySite
 	for _, s := range categorySites(c.root) {

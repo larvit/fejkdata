@@ -42,10 +42,10 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // of its first child. opts are those of [New]. A template draws from the seed and its own name, so
 // its records stay the same whatever else the run names, and a {seq()} counts within one template.
 //
-// FakeRun reads the data once. A category that reads a template's rows loads when a template first
-// reaches it. Of one that no template of the run reaches, FakeRun checks only that it compiles: a
-// reference to nothing in it doesn't fail the run. A fake renders its own template's records, also
-// after its write returned.
+// FakeRun loads the data once. A category that reads a template's rows loads when a template first
+// reaches it. Where no template of the run reaches such a category, FakeRun checks only that it
+// compiles: a reference in it that names nothing doesn't fail the run. A fake renders its own
+// template's records, also after its write returned.
 //
 // FakeRun returns an error before the first write in each of these cases. The error matches [ErrRun]
 // where:
@@ -97,7 +97,7 @@ func categories(compiled []engine.CategoryReads) []runplan.Category {
 	return out
 }
 
-// runOf is a planned run, the config it draws with, and the data, loaded once for every template.
+// runOf is a planned run, the config it draws with, and the data, loaded once for the whole run.
 // A category that reads a template's rows loads on the first render reaching it, after dryLoad has
 // added those rows.
 type runOf struct {
