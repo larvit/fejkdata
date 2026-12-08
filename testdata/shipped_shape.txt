@@ -727,6 +727,9 @@ fi_FI.first-name.count	string
 fi_FI.first-name.name	string
 fi_FI.first-name.sex	string
 fi_FI.henkilotunnus	format "{/fi_FI.sex as s}{birth}{hetu(s.individ.digit)}"	reads fi_FI.sex	columns birth
+fi_FI.henkilotunnus-invalid	format "{id}"	columns id breaks
+fi_FI.henkilotunnus-invalid.breaks	string
+fi_FI.henkilotunnus-invalid.id	string
 fi_FI.henkilotunnus-issued	format "{/fi_FI.sex as s}{birth}{hetu(s.individ.digit,'issued')}"	reads fi_FI.henkilotunnus fi_FI.sex	columns birth
 fi_FI.henkilotunnus-issued.birth	string
 fi_FI.henkilotunnus.birth	string
@@ -864,6 +867,9 @@ fr_FR.month	format "{name}"	key code	name name	columns code name
 fr_FR.month.code	string
 fr_FR.month.name	string
 fr_FR.nir	format "{/fr_FR.sex as s}{s.sex-digit.digit}{body}{nir()}"	reads fr_FR.department fr_FR.nonzero-number fr_FR.sex	columns body
+fr_FR.nir-invalid	format "{id}"	columns id breaks
+fr_FR.nir-invalid.breaks	string
+fr_FR.nir-invalid.id	string
 fr_FR.nir.body	string
 fr_FR.nir.body.birth
 fr_FR.nir.body.place
@@ -2122,6 +2128,10 @@ misc.coordinate	format "{lat}, {lon}"	columns lat lon
 misc.coordinate.lat	string
 misc.coordinate.lon	string
 misc.creditcard
+misc.creditcard-invalid	format "{number}"	columns brand number breaks
+misc.creditcard-invalid.brand	string
+misc.creditcard-invalid.breaks	string
+misc.creditcard-invalid.number	string
 misc.creditcard-test	format "{number}"	key brand	columns brand number
 misc.creditcard-test.brand	string
 misc.creditcard-test.number	string
@@ -2148,21 +2158,13 @@ misc.httpmethod.safe	string
 misc.httpstatus	format "{code} {reason}"	key code	name reason	columns code reason
 misc.httpstatus.code	string
 misc.httpstatus.reason	string
+misc.iban-invalid	format "{iban}"	columns country iban breaks
+misc.iban-invalid.breaks	string
+misc.iban-invalid.country	string
+misc.iban-invalid.iban	string
 misc.iban-test	format "{iban}"	key country	columns country iban
 misc.iban-test.country	string
 misc.iban-test.iban	string
-misc.invalid-creditcard	format "{number}"	columns brand number breaks
-misc.invalid-creditcard.brand	string
-misc.invalid-creditcard.breaks	string
-misc.invalid-creditcard.number	string
-misc.invalid-iban	format "{iban}"	columns country iban breaks
-misc.invalid-iban.breaks	string
-misc.invalid-iban.country	string
-misc.invalid-iban.iban	string
-misc.invalid-id	format "{id}"	columns path id breaks
-misc.invalid-id.breaks	string
-misc.invalid-id.id	string
-misc.invalid-id.path	string
 misc.ip	format "{wide4|wide4|wide4|wide4|wide4|wide4|wide4|wide4|wide6}"	columns wide4 wide6 documentation private cidr
 misc.ip.cidr	string
 misc.ip.documentation	string
@@ -2293,6 +2295,9 @@ nb_NO.first-name.count	string
 nb_NO.first-name.name	string
 nb_NO.first-name.sex	string
 nb_NO.fodselsnummer	format "{/nb_NO.sex as s}{birth}{fnr(s.individ.digit)}"	reads nb_NO.birth-day nb_NO.sex	columns birth
+nb_NO.fodselsnummer-invalid	format "{id}"	columns id breaks
+nb_NO.fodselsnummer-invalid.breaks	string
+nb_NO.fodselsnummer-invalid.id	string
 nb_NO.fodselsnummer.birth	string
 nb_NO.individ	format "{digit}"	parent sex	columns sex digit
 nb_NO.individ.digit	string
@@ -2574,6 +2579,9 @@ sv_SE.person.sex	string
 sv_SE.personnummer	format "{number}"	parent sex	reads sv_SE.personnummer-date sv_SE.sex	columns sex number child adult senior centenarian
 sv_SE.personnummer-12	reads sv_SE.birth-number
 sv_SE.personnummer-date
+sv_SE.personnummer-invalid	format "{id}"	columns id breaks
+sv_SE.personnummer-invalid.breaks	string
+sv_SE.personnummer-invalid.id	string
 sv_SE.personnummer.adult	string
 sv_SE.personnummer.centenarian	string
 sv_SE.personnummer.child	string
