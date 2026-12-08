@@ -30,6 +30,7 @@ type Category struct {
 	Path  string
 	Reads [][]string
 	Named [][]string
+	Whole [][]string
 }
 
 // Plan is a run that can be written.
@@ -40,8 +41,9 @@ type Plan struct {
 	each map[string]int
 	// per is, by template with a Per, the template its Per names.
 	per map[string]string
-	// drawn is, by category, each template it draws a row of as it renders, itself or through a
-	// category it references. rows holds more: where orders draws a row of customers, and customers
+	// drawn is, by category, each template it draws a row of over all that template's rows, with no
+	// where clause and no distinct draw, as it renders, itself or through a category it references.
+	// Only such a draw reads the row a Per fixes. rows holds more: where orders draws a row of customers, and customers
 	// one of regions, rows lists regions under orders too, and drawn doesn't.
 	drawn map[string]map[string]bool
 	// rows is, by category, each template whose rows it reads, itself or through what it references.
@@ -147,6 +149,7 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	references := map[string]links{}
 	for _, c := range compiled {
 		references[c.Path] = p.referenced(c, named, isCategory)
+		p.drawWhole(c, named)
 	}
 	for spread := true; spread; {
 		spread = false
@@ -226,12 +229,23 @@ func (p *Plan) referenced(c Category, named, isCategory map[string]bool) links {
 	return read
 }
 
+// drawWhole records each template of named that c draws a row of over all its rows.
+func (p *Plan) drawWhole(c Category, named map[string]bool) {
+	for _, segs := range c.Whole {
+		if len(segs) == 0 || segs[0] != "run" {
+			continue
+		}
+		if template := longestPath(segs[1:], named); template != "" {
+			p.drawn[c.Path][template] = true
+		}
+	}
+}
+
 // readRows records that category reads /run.<rest>, and returns the template whose rows that reads,
 // if the run names it.
 func (p *Plan) readRows(category string, named map[string]bool, rest []string) []string {
 	if template := longestPath(rest, named); template != "" {
 		p.rows[category][template] = true
-		p.drawn[category][template] = true
 		return []string{template}
 	}
 	p.spell(p.unnamed, category, "/run."+strings.Join(rest, "."))

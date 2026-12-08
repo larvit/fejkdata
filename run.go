@@ -40,27 +40,29 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // parent the same way, as the column it would write, though the parent's records hold no column
 // for it. Every template of a run draws its hidden fields for each record, after its columns.
 //
-// A child picks a row of its parent at random, each row as likely as the next. Where the parent's template holds a "weight"
-// naming one of its columns or hidden fields, the child picks each row by the number that column
-// holds, as a table's "weight" weighs its rows. An emit whose Per names its parent instead writes
-// Count records for each record of that parent, in the parent's order: its record i, counted from
-// 0, reads the parent's record i/Count wherever it reads the parent, whatever the weight. A read with
-// a where clause or a distinct draw still picks among all the parent's records.
+// A child picks a row of its parent at random, each row as likely as the next. Where the parent's
+// template holds a "weight" naming one of its columns or hidden fields, the child picks each row by
+// the number that column holds, as a table's "weight" weighs its rows. An emit whose Per names its
+// parent instead writes Count records for each record of that parent, in the parent's order: its
+// record i, counted from 0, reads the parent's record i/Count wherever it reads the parent,
+// whatever the weight. A read with a where clause or a distinct draw still picks among all the
+// parent's records.
 //
 // FakeRun calls write once per emit, with Count as the records to write in all: an emit of 5 per
 // row of a parent of 100 arrives with Count 500. Each call of fake renders that template's next
-// record.
-// A child reads its parent's first Count records, the ones fake returns. FakeRun renders them once
-// before the first write as well, and holds of each only the first column, the column a weight names and the columns a
-// child reads. Where that leaves any record as one empty cell, it holds every column of that template's
-// records. The emits come in the order given, save that a parent moves ahead of its first child.
-// opts are those of [New]. A template draws from the seed and its own name, so
-// its records stay the same whatever else the run names, and a {seq()} counts within one template.
+// record. A child reads its parent's first Count records, the ones fake returns. FakeRun renders
+// them once before the first write as well, and holds of each only the first column, the column a
+// weight names and the columns a child reads. Where that leaves any record as one empty cell, it
+// holds every column of that template's records. The emits come in the order given, save that a
+// parent moves ahead of its first child. opts are those of [New]. A template draws from the seed
+// and its own name, so its records stay the same whatever else the run names, and a {seq()} counts
+// within one template.
 //
 // FakeRun loads the data once. A category that reads a template's rows loads when a template first
 // reaches it. Where no template of the run reaches such a category, FakeRun checks only that it
 // compiles: a reference in it that names nothing doesn't fail the run. A fake renders its own
-// template's records, also after its write returned.
+// template's records, also after its write returned. The fake of an emit with a Per returns an
+// error once it is called more than Count times, since no parent's record is left for that record.
 //
 // FakeRun returns an error before the first write in each of these cases. The error matches [ErrRun]
 // where:
@@ -68,8 +70,7 @@ func (runError) Is(target error) bool { return target == ErrRun }
 //   - a template reads the rows of a template the run doesn't name;
 //   - a template draws afresh from another template the run writes, as {/customers} does;
 //     {/run.customers} reads the rows written instead;
-//   - a template with a count above 0, and no Per naming that parent, reads the rows of one with
-//     count 0;
+//   - a template with a count in all above 0 reads the rows of one with count 0;
 //   - a template reads its own rows, or two templates read each other's;
 //   - an emit's Per names its own template, or one the run doesn't name;
 //   - an emit's Per names a template that its own reads no row of;
@@ -161,10 +162,14 @@ func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) err
 func (r *runOf) records(template string, hidden bool) func() (*Record, error) {
 	state := drawstate.New(runplan.Seed(r.c.seed, template), r.c.today)
 	parent, each, drawn := r.plan.Per(template), r.plan.Each(template), 0
+	parents := r.tableRows(parent)
 	return func() (*Record, error) {
 		r.mu.Lock()
 		defer r.mu.Unlock()
 		if each > 0 {
+			if drawn/each >= parents {
+				return nil, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", template, each, parents, parent)
+			}
 			state.FixRow(runplan.TablePath(parent), drawn/each)
 			drawn++
 		}
@@ -178,6 +183,17 @@ func (r *runOf) records(template string, hidden bool) func() (*Record, error) {
 		}
 		return drawn, nil
 	}
+}
+
+// tableRows is the rows that the table of template's records holds: its count in all, or 1 at count
+// 0, since a table can't be empty.
+func (r *runOf) tableRows(template string) int {
+	for _, e := range r.plan.Emits {
+		if e.Template == template {
+			return max(e.Count, 1)
+		}
+	}
+	return 1
 }
 
 // dryLoad renders the rows of each template a child reads, and one record of any other, so data
@@ -202,11 +218,15 @@ func (r *runOf) dryLoad() error {
 
 // addRows renders e's rows with fake and adds them to the data, as the table e's children read.
 // It tells that table which field of e's template wrote each column, and to weigh its rows by the
-// column that template's "weight" names.
+// column that template's "weight" names. At count 0 the table weighs no row: it holds one record
+// that no child reads, whose weight may be 0.
 func (r *runOf) addRows(e Emit, fake func() (*Record, error)) error {
 	weight, err := r.rowWeight(e.Template)
 	if err != nil {
 		return err
+	}
+	if e.Count == 0 {
+		weight = ""
 	}
 	tsv, err := r.rowsOf(e, fake, weight)
 	if err != nil {

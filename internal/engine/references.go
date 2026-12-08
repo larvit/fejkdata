@@ -11,11 +11,13 @@ import (
 
 // CategoryReads is a category Compile compiles, and the path from the root of each reference its
 // templates spell, then of each linked table their paths step into. Named is the path from the root
-// of each read through a name bound to a reference, as nameReads gives it.
+// of each read through a name bound to a reference, as nameReads gives it. Whole is those of Reads
+// that a template spells with no where clause and no distinct draw.
 type CategoryReads struct {
 	Path  string
 	Reads [][]string
 	Named [][]string
+	Whole [][]string
 }
 
 // References is what each compiled category of c references, and the path of each category an
@@ -23,21 +25,22 @@ type CategoryReads struct {
 func (c Compiled) References() (compiled []CategoryReads, unloaded []string) {
 	for _, s := range categorySites(c.root) {
 		nodes := siteNodes([]categorySite{s})
-		reads := spelledReads(s.dir, nodes)
+		reads := spelledReads(s.dir, nodes, load.RefSpellings)
 		for _, linked := range steppedInto(c.root, s.dir, nodes, reads) {
 			reads = append(reads, append(slices.Clip(linked.dir), linked.name))
 		}
-		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads, Named: nameReads(s.dir, nodes)})
+		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads, Named: nameReads(s.dir, nodes), Whole: spelledReads(s.dir, nodes, load.WholeRefSpellings)})
 	}
 	return compiled, unloadedPaths(nil, c.root)
 }
 
-// spelledReads is the path of each reference the templates of nodes spell, each read from the
-// folder dir, save one that no path can be read from, which resolveRefs reports.
-func spelledReads(dir []string, nodes fence.NodeSet) [][]string {
+// spelledReads is the path of each reference the templates of nodes spell, as spellings lists
+// them, each read from the folder dir, save one that no path can be read from, which resolveRefs
+// reports.
+func spelledReads(dir []string, nodes fence.NodeSet, spellings func([]grammar.Token) []string) [][]string {
 	var reads [][]string
 	eachTemplate(nodes, func(t *tree.Template) {
-		for _, spelling := range load.RefSpellings(t.Tokens()) {
+		for _, spelling := range spellings(t.Tokens()) {
 			if segs, err := load.RefSegments(spelling, dir); err == nil {
 				reads = append(reads, segs)
 			}
