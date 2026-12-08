@@ -400,12 +400,12 @@ func TestAFakeKeptAfterItsWriteReturnedStillRendersItsOwnTemplate(t *testing.T) 
 	}
 }
 
-var conversations = `{ "format": "", "id": "{seq()}", "created": "{date(2026-01-01,2026-12-31,'2006-01-02')}", "seats": "{int(2,9)}" }`
+var conversations = `{ "format": "", "opened": "{date(2025-01-01,2025-12-31,'2006-01-02')}", "id": "{seq()}", "created": "{date(2026-01-01,2026-12-31,'2006-01-02')}", "seats": "{int(2,9)}" }`
 
 func TestFakeRunAChildAddsDaysToADateColumnOfItsParentRow(t *testing.T) {
 	files := map[string]string{
 		"conv": conversations,
-		"msg":  `{ "format": "", "conv": "{/run.conv as c}{c.id}", "created": "{c.created}", "sent": "{adddays(c.created,3)}", "seats": { "format": "{calc(n + 1, 0)}", "n": "{c.seats}", "datatype": "integer" }, "of": "{c.seats}" }`,
+		"msg":  `{ "format": "", "conv": "{/run.conv as c}{c.id}", "created": "{c.created}", "sent": "{adddays(c.created,3)}", "seats": { "format": "{calc(n + 1, 0)}", "n": "{c.seats}", "datatype": "integer" }, "of": "{c.seats}", "opened": "{c.opened}", "next": "{adddays(c.opened,1)}" }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{"conv", 5}, Emit{"msg", 20})
 	if err != nil {
@@ -420,6 +420,13 @@ func TestFakeRunAChildAddsDaysToADateColumnOfItsParentRow(t *testing.T) {
 		of, err := strconv.Atoi(cells[4])
 		if err != nil {
 			t.Fatal(err)
+		}
+		opened, err := time.Parse("2006-01-02", cells[5])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := opened.AddDate(0, 0, 1).Format("2006-01-02"); cells[6] != want {
+			t.Fatalf("msg %q, want next %s, the day after its conversation opened, read from its parent's first column", l, want)
 		}
 		if want := created.AddDate(0, 0, 3).Format("2006-01-02"); cells[2] != want || cells[3] != strconv.Itoa(of+1) {
 			t.Fatalf("msg %q, want sent %s, three days after its conversation, and seats %d", l, want, of+1)
