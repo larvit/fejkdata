@@ -226,3 +226,19 @@ func writeItem(b *bytes.Buffer, i int, item any) {
 	}
 	writeCompact(b, item)
 }
+
+// Without is v without the fields named keys, where v is an object, and else v.
+func (v Value) Without(keys ...string) Value {
+	o, isObject := v.v.(Object)
+	if !isObject {
+		return v
+	}
+	kept := Object{Fields: make(map[string]any, len(o.Fields))}
+	for _, k := range o.Keys {
+		if !slices.Contains(keys, k) {
+			kept.Keys = append(kept.Keys, k)
+			kept.Fields[k] = o.Fields[k]
+		}
+	}
+	return Value{kept}
+}

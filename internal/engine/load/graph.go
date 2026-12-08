@@ -97,5 +97,6 @@ func containedByName(m map[string]tree.Node) []ContainedNode {
 	return out
 }
 
-// MaxRepeat caps a repeat, and the renders nested repeats multiply to along any one path.
+// MaxRepeat caps a repeat, and the renders nested repeats multiply to along any one path. It
+// doesn't cap the rows of the template a run writes, which SplitRun takes off its top.
 const MaxRepeat = 1 << 20

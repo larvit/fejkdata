@@ -35,8 +35,12 @@ type Template struct{ n tree.Node }
 // categories it reads, and runs it through the pipeline against root. A failed lazy load
 // matches ErrLoad.
 func LoadTemplate(root *tree.Folder, input, label string) (Template, error) {
+	return loadValue(root, InputValue(input), label)
+}
+
+func loadValue(root *tree.Folder, v jsonvalue.Value, label string) (Template, error) {
 	l := tree.NewLoadFinds()
-	n, err := load.Compile(InputValue(input), l)
+	n, err := load.Compile(v, l)
 	if err != nil {
 		return Template{}, err
 	}
@@ -44,6 +48,29 @@ func LoadTemplate(root *tree.Folder, input, label string) (Template, error) {
 		return Template{}, noDataNote(root, err)
 	}
 	return Template{n}, nil
+}
+
+// Output is the formatter a run's template names, with its settings.
+type Output = load.Output
+
+// Run is an inline template loaded as the one a run writes.
+type Run struct {
+	Template  Template
+	Repeat    int    // the rows to write
+	Separator string // what stands between two rows of text
+	Output    Output
+	Reference string // the path Template reads, where it is one reference from the root and nothing else
+}
+
+// LoadRun loads an inline template as LoadTemplate does, but as the template a run writes: its
+// top "repeat" is the run's row count, which MaxRepeat doesn't cap, and its "output" the formatter.
+func LoadRun(root *tree.Folder, input, label string) (Run, error) {
+	split, err := load.SplitRun(InputValue(input))
+	if err != nil {
+		return Run{}, err
+	}
+	t, err := loadValue(root, split.Template, label)
+	return Run{Template: t, Repeat: split.Repeat, Separator: split.Separator, Output: split.Output, Reference: split.Reference}, err
 }
 
 // Draw draws t once.

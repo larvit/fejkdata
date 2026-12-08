@@ -160,7 +160,7 @@ func recordOf(n tree.Node) (*tree.Template, error) {
 		return nil, ErrNoColumns
 	}
 	if !t.IsRecord() {
-		return nil, fmt.Errorf("carries repeat %d, which composes its format into one string; a record projects columns instead — drop the repeat and render the record again for more rows", t.Repeat())
+		return nil, fmt.Errorf("carries repeat %d, which composes its format into one string; a record projects columns instead — drop the repeat and render the record again for more rows, or let Write write the template, which takes its top repeat as the row count", t.Repeat())
 	}
 	if !t.Finished() {
 		panic(invariant.Broken("record %q was reached before its load finished", t.Format()))

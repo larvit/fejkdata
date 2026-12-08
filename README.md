@@ -347,9 +347,9 @@ these paths; a template reads one as `{/path}`.
 | `--no-shipped-data` | load only the `--data-path` directories |
 | `-s`, `--seed N` | same seed, date, data and versions: identical output (default: a random seed) |
 | `--today DAY` | the date to treat as today, as `YYYY-MM-DD` from year 1000 on; ages in [`{born(…)}`](#functions), and so in `sv_SE.personnummer` and `sv_SE.person`, count from it, as does `today` in a [`{date(…)}`](#dates-around-today) bound (default: the system's date, so those draws change as days pass); give it beside `--seed` to repeat a run's output on a later day |
-| `-n`, `--repeat N` | render the template N times (0 or more), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv` |
-| `--separator S` | between repeated renders (default empty); refused with a record `--format`, which has its own separators |
-| `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array) |
+| `-n`, `--repeat N` | render the template N times (0 or more), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv`. It replaces the [`repeat`](#repeat) at the top of a JSON object on stdin |
+| `--separator S` | between repeated renders (default empty); refused with a record `--format`, which has its own separators. It replaces the `separator` at the top of a JSON object on stdin |
+| `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array). It replaces the [`output`](#output) at the top of a JSON object on stdin |
 | `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--repeat` and a template on stdin |
 | `--emit T=N/P` | write `N` records of `T` for each record of the template `P`: [children per parent](#children-per-parent) |
 | `--out-dir D` | the folder `--emit` writes to, one file per template, named by the template and the `--format`, such as `customers.csv` (created where missing) |
@@ -476,9 +476,9 @@ echo '{/users}' | fejkdata --seed 1 -d ./mydata --format sql --table auth.users 
 `COPY … FROM STDIN;` line, a tab-separated row per record and a closing `\.`; `sql` one multi-row
 INSERT per line, each of up to 1000 rows. Only a category-level template is a record, or a one-item choice holding one; a
 field, a choice of more items or a folder errors, and so does a `repeat` on
-the template itself, which composes the format into one string rather than
-projecting columns — ask for more records with `--repeat`. A `repeat` on a column
-is fine.
+a category read by reference, which composes the format into one string rather than
+projecting columns. Ask for more records with `--repeat`, or with a [`repeat`](#repeat) at the top
+of the template on stdin. A `repeat` on a column is fine.
 
 Columns are written in the order the template lists its fields. A [table](#table) writes the
 columns of its TSV in the order of that file's header. A category
@@ -965,6 +965,14 @@ nothing is sure to reach `os.Stdout` before it. A second `Close` doesn't write a
 a `Write` after `Close` fails. For a CSV or TSV file with no rows, call `WriteHeader(r)`
 with one record instead of `Write`: it writes the header alone.
 
+`Write(w, template)` writes a whole template the way the CLI does: as many rows as its top
+[`repeat`](#repeat) says, in the formatter its [`output`](#output) names. It fails before it
+writes anything where the template doesn't load.
+
+```go
+return f.Write(os.Stdout, `{ "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 3, "output": "csv" }`)
+```
+
 A record also serializes itself, without a trailing newline: `JSON()` (one object),
 `CSVHeader()`/`CSVLine()`, `TSVHeader()`/`TSVLine()`, `SQLInsert(table)` (one statement),
 `SQLInsertHeader(table)`/`SQLValues()` and `PGCopyHeader(table)`/`PGCopyLine()`.
@@ -1398,6 +1406,30 @@ that many times — each an independent draw — joined by `separator` (default 
 Renders e.g. `bar foo baz`. A `separator` without a `repeat` above `1` does nothing.
 Rejected at load: a `repeat` that multiplies to more than 1 048 576 renders along any
 path of nested repeats.
+
+The `repeat` at the top of the template being run is its row count. The CLI and the library's
+`Write` stream those rows, so that limit doesn't hold for it, and a [record](#records) may carry it:
+`{ "columns": { "id": "{seq()}" }, "repeat": 2000000 }` is two million records. `-n` replaces it.
+A template read by reference is not the one being run: its `repeat` renders into one string, under the limit.
+
+### Output
+
+The template being run may name its formatter as `output`: `text`, the default, or a record
+format, `csv`, `tsv`, `json`, `ndjson`, `sql` or `pgcopy`.
+
+```json
+{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo"] }, "repeat": 3, "output": "csv" }
+```
+
+Writes a header and three rows, e.g. `id,name`, `1,Bo`, `2,Ada`, `3,Ada`. A formatter's settings go in an object
+under its name: `{ "sql": { "table": "app.users" } }` and `{ "pgcopy": { "table": "app.users" } }`
+name the table, and `{ "csv": { "null-text": "NULL" } }` spells a [null](#null). A setting
+another formatter takes fails to load. Without a `table`, `sql` and `pgcopy` write to `records`, or
+to the last name of the path where the template is one reference, as `{ "format": "{/users}", "output": "sql" }` is.
+
+The CLI's `--format` replaces `output`, and `--table` and `--null-text` are its settings. In Go,
+[`Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
+template being run does nothing, and `output` can't name a field.
 
 ### Datatype
 
@@ -2394,6 +2426,7 @@ datatype.go     DataType, what a record column holds
 render.go       Fake
 record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their entry points
 recordwriter.go records: RecordWriter writes them framed as --format does, in the format a value such as CSV or SQL names
+write.go        Write writes a template as its own repeat and output say
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /run.<template>; Emit names one, ErrRun marks a refusal
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName

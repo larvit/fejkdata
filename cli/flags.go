@@ -23,7 +23,7 @@ var flagDefs = []flagDef{
 		in.emits = append(in.emits, e)
 		return err
 	}},
-	{"format", "", true, func(in *invocation, v string) error { in.format = v; return nil }},
+	{"format", "", true, func(in *invocation, v string) error { in.format, in.formatSet = v, true; return nil }},
 	{"help", "h", false, func(in *invocation, _ string) error { in.help = true; return nil }},
 	{"list", "", false, func(in *invocation, _ string) error { in.list = true; return nil }},
 	{"no-shipped-data", "", false, func(in *invocation, _ string) error { in.noShipped = true; return nil }},

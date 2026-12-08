@@ -102,7 +102,9 @@ that reads /run loads only under --emit.
       --out-dir D        the folder --emit writes to, one file per template, named T.F for its --format
                          (created where missing); without it every template goes to stdout
   -n, --repeat N         render the template N times, 0 or more (default 1); 0 prints nothing,
-                         [] under --format json, or the header under --format csv or tsv
+                         [] under --format json, or the header under --format csv or tsv; where stdin
+                         is a JSON object, -n, --separator and --format replace the repeat, separator
+                         and output it holds
   -s, --seed N           same seed, date, data and versions: identical output (default: a random seed)
       --separator S      string between repeated renders (default empty); refused with a record
                          --format, which has its own separators
@@ -125,6 +127,7 @@ type invocation struct {
 	dirs         []string
 	emits        []fejkdata.Emit
 	format       string
+	formatSet    bool
 	help         bool
 	list         bool
 	noShipped    bool
@@ -190,8 +193,12 @@ func (in invocation) options(modules []fs.FS, sys system) []fejkdata.Option {
 }
 
 // write streams the input's renders to w, repeat of them joined by the separator, and stops at
-// the first write w refuses: bufio keeps that error and returns it from every later write.
+// the first write w refuses: bufio keeps that error and returns it from every later write. A JSON
+// object declares its own rows and formatter, so the library's Write writes it.
 func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error {
+	if isObject(src.template) {
+		return in.writeObject(f, src.template, w)
+	}
 	if in.format != "text" {
 		return in.writeRecords(f, src, w)
 	}
