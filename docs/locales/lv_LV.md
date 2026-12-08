@@ -90,7 +90,7 @@ reserve any range for fiction or tests, so don't call or text a drawn number. Th
 further, but Google's libphonenumber refuses some blocks of the mobile range 23: it rejects about one mobile number
 in a hundred that fejkdata draws.
 
-`lv_LV.phone-mobile` draws a mobile number and `lv_LV.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`.
+`lv_LV.phone-mobile` draws a mobile number and `lv_LV.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+37127502717`, and `national-number`, the digits after the country code, `27502717`.
 
 ## Latvian words
 

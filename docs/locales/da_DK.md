@@ -77,7 +77,7 @@ are in a range the plan calls mainly mobile, or where the plan's note lists it a
 fixed range. A prefix with third digit 0 is left out, as the plan keeps it for expansion. So are the
 ranges the plan reserves, 67, 68, 83 to 85, 94 and 95, and those it gives to other services: 80 to
 freephone, 90 to premium rate services and 37 to 12-digit M2M numbers. A row is selected by its
-prefix, `phone-mobile-prefix[34 2]`.
+prefix, `phone-mobile-prefix[34 2]`, and holds it again without the space in `prefix-digits`, `342`.
 
 A number's `block` is one of those prefixes and its `subscriber` the last five digits, such as
 `5 12 34`. A number is valid, not real: a real subscriber may hold it. It lies in a range the plan
@@ -85,7 +85,7 @@ allocates, and the plan says "mainly" because numbers move between fixed and mob
 Neither the order nor the authority's guide to it lists the numbers assigned to providers. A bound
 number reads `national`, `41 23 45 67`, and `international`, `+45 41 23 45 67`.
 
-`da_DK.phone-mobile` draws a mobile number and `da_DK.phone-fixed` a fixed one, each in the national form.
+`da_DK.phone-mobile` draws a mobile number and `da_DK.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+4561652917`, and `national-number`, the digits after the country code, `61652917`.
 
 ## Danish words
 

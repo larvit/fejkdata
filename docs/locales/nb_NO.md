@@ -79,14 +79,15 @@ since 22 May 2019, on its page «Tall, tid og dato»: `46 12 34 56`.
 `nb_NO.phone-mobile-prefix` and `nb_NO.phone-fixed-prefix` hold the first four digits, such as `46 12`, of the
 numbers in Nkom's E.164 register, downloaded on 2026-10-22. A prefix is a row only when Nkom has
 assigned all ten thousand numbers behind it to providers, as mobile or as fixed numbers. A row is
-selected by its prefix, `phone-fixed-prefix[56 12]`.
+selected by its prefix, `phone-fixed-prefix[56 12]`, and holds it again without the space in `prefix-digits`,
+`5612`.
 
 A number's `block` is one of those prefixes and its `subscriber` the last four digits, such as
 `34 56`. A number is valid, not real: it lies in a block Nkom has assigned, and a real subscriber
 may hold it. A bound number reads `national`, `46 12 34 56`, and `international`,
 `+47 46 12 34 56`. The page names no country-code form, so fejkdata puts `+47` before the same pairs.
 
-`nb_NO.phone-mobile` draws a mobile number and `nb_NO.phone-fixed` a fixed one, each in the national form.
+`nb_NO.phone-mobile` draws a mobile number and `nb_NO.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+4795795097`, and `national-number`, the digits after the country code, `95795097`.
 
 ## Norwegian words
 

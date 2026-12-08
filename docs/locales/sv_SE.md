@@ -144,7 +144,10 @@ A name is invented, and may also be a real company's.
 area code drawn evenly from `sv_SE.phone-area`, which holds the 264 geographic area codes in the
 Swedish Post and Telecom Authority's (PTS) numbering plan of 2024-01-08. A row is selected by the
 code as Swedes write it, `phone-area[08]`, and carries its `ndc`, the code without the trunk `0`
-that international dialling uses (`8`), and the `name` of its place.
+that international dialling uses (`8`), and the `name` of its place. Its `phone-subscriber-length` is the fewest and
+the most digits a subscriber number takes there, `6-8` in Stockholm. It is the key of a row in
+`sv_SE.phone-subscriber-length`, the table of those lengths, so
+`{/sv_SE.phone-subscriber-length[5-7].phone-area}` draws an area code of that length.
 
 The rest of a fixed number comes from `sv_SE.phone-subscriber`. It has any length the plan allows
 that area code, five to eight digits, and is grouped as Språkrådet writes it, such as `08-16 01 01`
@@ -152,7 +155,7 @@ and `031-668 01 50`. No subscriber number starts with the trunk `0`. A number is
 follows the plan, and a real subscriber may hold it. A bound number reads `national`,
 `070-123 45 67`, and `international`, `+46 70 123 45 67`.
 
-`sv_SE.phone-mobile` draws a mobile number and `sv_SE.phone-fixed` a fixed one, each in the national form.
+`sv_SE.phone-mobile` draws a mobile number and `sv_SE.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+46765027102`, and `national-number`, the digits after the country code, without the trunk 0, `765027102`.
 The mobile numbers use the codes 70, 72, 73, 76 and 79.
 
 ## Swedish words
