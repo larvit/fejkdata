@@ -182,6 +182,7 @@ func TestParseFormatNamesUniqueForTheClauseSpelledDistinct(t *testing.T) {
 		"{w distinct 2}":                     "{w unique 2}",
 		"{w distinct 0 joined ','}":          "{w unique 0 joined ','}",
 		"{w distinct 9 as e}":                "{w unique 9 as e}",
+		"{w distinct  2 as e}":               "{w unique 2 as e}",
 	} {
 		t.Run(format, func(t *testing.T) {
 			if toks, err := ParseFormat(format); err == nil || !strings.Contains(err.Error(), want) {
@@ -199,6 +200,14 @@ func TestDistinctIsAWordOfAName(t *testing.T) {
 		want := Token{Kind: PathRead, Body: name, Arms: []string{name}}
 		if toks, err := ParseFormat("{" + name + "}"); err != nil || len(toks) != 1 || !reflect.DeepEqual(toks[0], want) {
 			t.Errorf("ParseFormat({%s}) = %+v, %v, want %+v", name, toks, err, want)
+		}
+	}
+}
+
+func TestCheckIdentifierRefusesDistinctBeforeACount(t *testing.T) {
+	for _, name := range []string{"top distinct 10", "top distinct  5 more"} {
+		if err := CheckIdentifier(name); err == nil || !strings.Contains(err.Error(), `"unique"`) {
+			t.Errorf("CheckIdentifier(%q) = %v, want an error naming \"unique\"", name, err)
 		}
 	}
 }
