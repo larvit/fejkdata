@@ -22,7 +22,7 @@ for its old pull requests. Valid while the maintainer keeps a Gitea copy.
 
 2026-09-02, Lilleman auf Larv.
 
-`format`, `columns`, `weight`, `repeat`, `separator`, `datatype` and `hidden` are reserved, and so is `let`, the old
+`format`, `columns`, `weight`, `repeat`, `separator`, `output`, `datatype` and `hidden` are reserved, and so is `let`, the old
 name of `hidden`; every other key beside a `format` is a field. Prefixing options, or nesting every template's fields under a key,
 would tax every template to guard against a misspelt option. Two options hold fields: `hidden`, the ones that write
 no column ("A `hidden` field writes no column and is left out of the listing"), and `columns`, the ones of a
