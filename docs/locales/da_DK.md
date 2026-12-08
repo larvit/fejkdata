@@ -85,7 +85,7 @@ allocates, and the plan says "mainly" because numbers move between fixed and mob
 Neither the order nor the authority's guide to it lists the numbers assigned to providers. A bound
 number reads `national`, `41 23 45 67`, and `international`, `+45 41 23 45 67`.
 
-`da_DK.phone-mobile` draws a mobile number and `da_DK.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+4561652917`, and `national-number`, the digits after the country code, `61652917`.
+`da_DK.phone-mobile` draws a mobile number and `da_DK.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+4561652917`, and `national-number`, such as `61652917`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## Danish words
 

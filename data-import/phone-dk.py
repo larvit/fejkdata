@@ -6,7 +6,7 @@ The plan is Annex 1 of Executive Order No. 1883 of 7 December 2020 on the Overal
 Plan, in force from 21 December 2020. It calls each range of 8-digit numbers, by their first two
 digits, mainly mobile or mainly fixed. Its note (!) lists the three-digit prefixes that are mobile
 inside the fixed ranges. A row is a three-digit prefix, written as "34 2" in `prefix` and as "342" in
-`prefix-digits`, which the forms of a number without spaces read. A prefix with third digit 0
+`prefix-digits`, which `e164` and `national-number` read. A prefix with third digit 0
 is kept for expansion, and the plan reserves 67, 68, 83-85, 94 and 95, gives 80 to freephone, 90 to
 premium rate services and 37 to 12-digit M2M numbers, so none of these is a row.
 """

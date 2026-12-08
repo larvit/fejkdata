@@ -87,7 +87,7 @@ A number's `block` is one of those prefixes and its `subscriber` the last four d
 may hold it. A bound number reads `national`, `46 12 34 56`, and `international`,
 `+47 46 12 34 56`. The page names no country-code form, so fejkdata puts `+47` before the same pairs.
 
-`nb_NO.phone-mobile` draws a mobile number and `nb_NO.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+4795795097`, and `national-number`, the digits after the country code, `95795097`.
+`nb_NO.phone-mobile` draws a mobile number and `nb_NO.phone-fixed` a fixed one, each in the national form. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+4795795097`, and `national-number`, such as `95795097`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## Norwegian words
 

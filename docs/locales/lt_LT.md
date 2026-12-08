@@ -93,7 +93,7 @@ the first digits of the subscriber numbers, `subscriber` draws only those: Vilni
 first digits alone, or one digit where the plan fixes none. Its `phone-subscriber-length` counts the digits of its
 subscriber numbers, 7 for Vilnius, 6 for a 2-digit code and 5 for a district. It is the key of a row in
 `lt_LT.phone-subscriber-length`, the table of those lengths, so
-`{/lt_LT.phone-subscriber-length[6].phone-fixed-prefix}` draws a 2-digit code.
+`{/lt_LT.phone-subscriber-length[6].phone-fixed-prefix}` draws a 2-digit code, printed with its trunk 0, such as `037`.
 
 The digits are grouped by the length of the area code, `0 5 234 5678` for Vilnius's 1 digit, `0 37 12 3456`
 for a 2-digit code such as Kaunas's, and `0 310 12345` for a district's 3; a mobile number groups as a
@@ -101,7 +101,7 @@ district. The plan fixes only the digits, and RRT's recommendation, as the Klaip
 page "Telefonų numerių rašymas" gives it, lets them be grouped as the writer likes, so the groups are this
 project's choice.
 
-`lt_LT.phone-mobile` draws a mobile number and `lt_LT.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+37065097170`, and `national-number`, the digits after the country code, without the 0 that opens the national form, `65097170`.
+`lt_LT.phone-mobile` draws a mobile number and `lt_LT.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+37065097170`, and `national-number`, such as `65097170`, as the [README](../../README.md#every-shipped-path) defines them.
 
 ## Lithuanian words
 

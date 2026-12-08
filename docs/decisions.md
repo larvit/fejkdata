@@ -1258,14 +1258,14 @@ Valid while the panel's words read as the audience writes them.
 
 Three shapes follow, by what the locale's tables hold:
 
-- A code with no space in it is read as it is, and the subscriber's groups are hidden fields of the category.
-- A code written with a space, such as `34 2` in `da_DK.phone-mobile-prefix` or `6 39 98` in `fr_FR`'s `ndc`, has a second column that holds it without: `prefix-digits` beside `prefix`, `ndc-digits` beside `ndc`. The import writes both from one value.
-- Where the rows of one table take subscribers of different lengths, as in `sv_SE.phone-area`, both prefix tables of `fi_FI` and `lt_LT.phone-fixed-prefix`, the table has a `phone-subscriber-length` column that links it to a table of that name. The number's category is a choice with one item per length. An item draws a code of its length, `{.phone-subscriber-length[5-7].phone-area as a}`, and then the groups that length takes. Its `weight` is the count of the table's rows with that length, so every row is drawn as often as before. `data/locale_phone_test.go` holds the weights to those counts.
+- A code with no space in it is read as it is. The subscriber's groups are hidden fields of the category, except in `de_DE` and `en_GB`, whose rows' `subscriber` cells draw digits with no space, read once through the row's name.
+- A code written with a space, such as `34 2` in `da_DK.phone-mobile-prefix` or `6 39 98` in `fr_FR`'s `ndc`, has a second column that holds it without: `prefix-digits` beside `prefix`, `ndc-digits` beside `ndc`. The imports of `da_DK` and `nb_NO` write both from one value. The tables of `en_GB` and `fr_FR` are written by hand, and `TestLocalePhoneDigitsColumnIsItsColumnWithoutSpaces` holds each pair equal.
+- Where the rows of one table take subscribers of different lengths, as in `sv_SE.phone-area`, both prefix tables of `fi_FI` and `lt_LT.phone-fixed-prefix`, the table has a `phone-subscriber-length` column that links it to a table of that name. The number's category is a choice with one item per length. An item draws a code whose subscriber numbers take that length, `{.phone-subscriber-length[5-7].phone-area as a}`, and then the groups of such a subscriber number. Its `weight` is the count of the table's rows with that length, so every row is drawn as often as before. `data/locale_phone_test.go` holds the weights to those counts.
 
-The `subscriber` cells of those tables, and of `fr_FR`'s and `lt_LT`'s other prefix tables, stay for a template that reads a row alone. The number's category no longer reads them.
+The `subscriber` cells of those tables, of both prefix tables of `fr_FR` and of `lt_LT.phone-mobile-prefix` stay for a template that reads a row alone. The number's category no longer reads them.
 
 Rejected: a `subscriber-digits` cell beside `subscriber`. A row's two cells draw apart, so the two forms would show different digits.
 
-No reader panel has picked `prefix-digits`, `ndc-digits`, `subscriber-start` or `phone-subscriber-length`: each follows a column or a table already beside it.
+A bench of three readers picked `phone-subscriber-length`, its keys such as `5-7`, `prefix-digits`, `ndc-digits` and `subscriber-start`, each by a majority: a data author, a fixture author and a coding agent.
 
 Valid while no transform strips spaces from a value, a cell holds no fields, and a row's cells draw apart.
