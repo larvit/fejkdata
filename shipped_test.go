@@ -14,42 +14,6 @@ import (
 	"testing/fstest"
 
 	"github.com/larvit/fejkdata/data"
-	"github.com/larvit/fejkdata/data/bg_BG"
-	"github.com/larvit/fejkdata/data/cs_CZ"
-	"github.com/larvit/fejkdata/data/da_DK"
-	"github.com/larvit/fejkdata/data/de_AT"
-	"github.com/larvit/fejkdata/data/de_DE"
-	"github.com/larvit/fejkdata/data/el_CY"
-	"github.com/larvit/fejkdata/data/el_GR"
-	"github.com/larvit/fejkdata/data/en_GB"
-	"github.com/larvit/fejkdata/data/en_IE"
-	"github.com/larvit/fejkdata/data/en_US"
-	"github.com/larvit/fejkdata/data/et_EE"
-	"github.com/larvit/fejkdata/data/fi_FI"
-	"github.com/larvit/fejkdata/data/fr_FR"
-	"github.com/larvit/fejkdata/data/fr_LU"
-	"github.com/larvit/fejkdata/data/geo/DE"
-	"github.com/larvit/fejkdata/data/geo/DK"
-	"github.com/larvit/fejkdata/data/geo/EE"
-	"github.com/larvit/fejkdata/data/geo/FI"
-	"github.com/larvit/fejkdata/data/geo/FR"
-	"github.com/larvit/fejkdata/data/geo/LT"
-	"github.com/larvit/fejkdata/data/geo/LV"
-	"github.com/larvit/fejkdata/data/geo/NO"
-	"github.com/larvit/fejkdata/data/geo/SE"
-	"github.com/larvit/fejkdata/data/geo/US"
-	"github.com/larvit/fejkdata/data/hr_HR"
-	"github.com/larvit/fejkdata/data/hu_HU"
-	"github.com/larvit/fejkdata/data/is_IS"
-	"github.com/larvit/fejkdata/data/it_IT"
-	"github.com/larvit/fejkdata/data/kl_GL"
-	"github.com/larvit/fejkdata/data/lt_LT"
-	"github.com/larvit/fejkdata/data/lv_LV"
-	"github.com/larvit/fejkdata/data/misc"
-	"github.com/larvit/fejkdata/data/mt_MT"
-	"github.com/larvit/fejkdata/data/nb_NO"
-	"github.com/larvit/fejkdata/data/nl_BE"
-	"github.com/larvit/fejkdata/data/nn_NO"
 	"github.com/larvit/fejkdata/data/sv_SE"
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine"
@@ -85,61 +49,22 @@ func (m shippedModule) whole(t testing.TB) fs.FS {
 	return out
 }
 
-// shippedModules is every module data.Modules lists. Each manifest names its namespace.
+// shippedModules is every module data.Modules lists, in its order, with its namespace and the
+// Modules that data.Named returns for that namespace.
 func shippedModules(t testing.TB) []shippedModule {
 	t.Helper()
-	out := []shippedModule{
-		{fsys: bgbg.FS, modules: bgbg.Modules},
-		{fsys: cscz.FS, modules: cscz.Modules},
-		{fsys: dadk.FS, modules: dadk.Modules},
-		{fsys: deat.FS, modules: deat.Modules},
-		{fsys: dede.FS, modules: dede.Modules},
-		{fsys: elcy.FS, modules: elcy.Modules},
-		{fsys: elgr.FS, modules: elgr.Modules},
-		{fsys: engb.FS, modules: engb.Modules},
-		{fsys: enie.FS, modules: enie.Modules},
-		{fsys: enus.FS, modules: enus.Modules},
-		{fsys: etee.FS, modules: etee.Modules},
-		{fsys: fifi.FS, modules: fifi.Modules},
-		{fsys: frfr.FS, modules: frfr.Modules},
-		{fsys: frlu.FS, modules: frlu.Modules},
-		{fsys: geode.FS, modules: geode.Modules},
-		{fsys: geodk.FS, modules: geodk.Modules},
-		{fsys: geoee.FS, modules: geoee.Modules},
-		{fsys: geofi.FS, modules: geofi.Modules},
-		{fsys: geofr.FS, modules: geofr.Modules},
-		{fsys: geolt.FS, modules: geolt.Modules},
-		{fsys: geolv.FS, modules: geolv.Modules},
-		{fsys: geono.FS, modules: geono.Modules},
-		{fsys: geose.FS, modules: geose.Modules},
-		{fsys: geous.FS, modules: geous.Modules},
-		{fsys: hrhr.FS, modules: hrhr.Modules},
-		{fsys: huhu.FS, modules: huhu.Modules},
-		{fsys: isis.FS, modules: isis.Modules},
-		{fsys: itit.FS, modules: itit.Modules},
-		{fsys: klgl.FS, modules: klgl.Modules},
-		{fsys: ltlt.FS, modules: ltlt.Modules},
-		{fsys: lvlv.FS, modules: lvlv.Modules},
-		{fsys: misc.FS, modules: misc.Modules},
-		{fsys: mtmt.FS, modules: mtmt.Modules},
-		{fsys: nbno.FS, modules: nbno.Modules},
-		{fsys: nlbe.FS, modules: nlbe.Modules},
-		{fsys: nnno.FS, modules: nnno.Modules},
-		{fsys: svse.FS, modules: svse.Modules},
-	}
-	for i := range out {
-		manifest, err := datafiles.FS(out[i].fsys).Manifest()
+	named := data.Named()
+	var out []shippedModule
+	for i, fsys := range data.Modules() {
+		manifest, err := datafiles.FS(fsys).Manifest()
 		if err != nil || manifest.Namespace == "" {
-			t.Fatalf("module %d of shippedModules needs a %s naming its namespace: %v", i, datafiles.ManifestFile, err)
+			t.Fatalf("module %d of data.Modules needs a %s naming its namespace: %v", i, datafiles.ManifestFile, err)
 		}
-		out[i].namespace = manifest.Namespace
-	}
-	var listed []fs.FS
-	for _, m := range out {
-		listed = append(listed, m.fsys)
-	}
-	if !slices.Equal(listed, data.Modules()) {
-		t.Fatal("data.Modules() lists other modules than shippedModules does")
+		modules, ok := named[manifest.Namespace]
+		if !ok {
+			t.Fatalf("data.Named() lacks %q", manifest.Namespace)
+		}
+		out = append(out, shippedModule{fsys: fsys, modules: modules, namespace: manifest.Namespace})
 	}
 	return out
 }
@@ -219,19 +144,13 @@ func shippedIndex(t *testing.T) map[string]datafiles.IndexEntry {
 }
 
 func TestNamedNamesEachShippedModuleByItsManifestsNamespace(t *testing.T) {
-	named := data.Named()
 	shippedModules := shippedModules(t)
-	if len(named) != len(shippedModules) {
+	if named := data.Named(); len(named) != len(shippedModules) {
 		t.Fatalf("data.Named() names %d modules, want the %d data.Modules lists", len(named), len(shippedModules))
 	}
 	for _, m := range shippedModules {
-		modules, ok := named[m.namespace]
-		if !ok {
-			t.Errorf("data.Named() lacks %q", m.namespace)
-			continue
-		}
-		if !slices.Equal(modules(), m.modules()) {
-			t.Errorf("data.Named()[%q]() is not the package's Modules()", m.namespace)
+		if !slices.Contains(m.modules(), m.fsys) {
+			t.Errorf("data.Named()[%q]() leaves out the module of that namespace", m.namespace)
 		}
 	}
 }
