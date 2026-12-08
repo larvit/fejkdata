@@ -400,7 +400,8 @@ func isCount(r float64) bool {
 }
 
 // weightOf reads a node's "weight" (default 1) from its raw JSON form. Only
-// template objects carry weight; a present one must be finite and not negative.
+// template objects carry weight; a present one must be finite and not negative, save a record's
+// text weight, which rowWeightOf reads and which weighs no choice.
 func weightOf(raw any) (float64, error) {
 	m, ok := jsonvalue.Fields(raw)
 	if !ok {
@@ -426,6 +427,9 @@ func weightOf(raw any) (float64, error) {
 // rowWeightOf is the column a record's "weight" names, where m is a record whose weight is a
 // text. A table's "weight" names the column its rows weigh by, and a record's does the same for
 // the rows a run writes of it, which a child template picks from. Outside a run it does nothing.
+// A bench of four readers seated as the README's audience chose this key, all four, over a flag
+// and over a key of its own such as "run-weight": the table's key already means this. The choice
+// is valid while a record takes no number weight of its own.
 func rowWeightOf(m map[string]any) (column string, named bool) {
 	if _, isRecord := m["columns"]; !isRecord {
 		return "", false

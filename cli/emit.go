@@ -12,9 +12,10 @@ import (
 )
 
 // parseEmit reads --emit's <template>=<count>, or <template>=<count>/<parent> for count records
-// per row of parent, a spelling a bench of four readers seated as the README's audience chose over
-// a --per flag, <parent>*<count> and a key in the template: it reads as a rate, and keeps the count
-// and what it counts in one argument.
+// per row of parent. A bench of four readers seated as the README's audience chose the slash, three
+// to one, over a --per flag, <parent>*<count> and a key in the template. It reads as a rate, and it
+// keeps the count and what it counts in one argument. The choice is valid while a template's name
+// holds no slash and the count is a flag's; todo.md item 846 moves the count into a template.
 func parseEmit(v string) (fejkdata.Emit, error) {
 	template, count, counted := strings.Cut(v, "=")
 	if template == "" {
