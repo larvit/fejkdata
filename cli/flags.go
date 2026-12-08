@@ -6,8 +6,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/larvit/fejkdata"
 )
 
 type flagDef struct {
@@ -79,11 +77,12 @@ func ParseToday(text string) (time.Time, error) {
 	return day, nil
 }
 
-// ParseRepeat reads a count of renders as --repeat does.
+// ParseRepeat reads a count of renders as --repeat does. It takes any count an int holds: the
+// CLI streams each render and holds none, so a count costs time, not memory.
 func ParseRepeat(text string) (int, error) {
 	n, err := strconv.Atoi(text)
-	if err != nil || n < 0 || n > fejkdata.MaxRepeat {
-		return 0, fmt.Errorf("needs an integer in 0..%d, got %q", fejkdata.MaxRepeat, text)
+	if err != nil || n < 0 {
+		return 0, fmt.Errorf("needs an integer of 0 or more, got %q", text)
 	}
 	return n, nil
 }
