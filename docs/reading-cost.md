@@ -4254,3 +4254,20 @@ Read most (opens and searches):
 - `internal/runplan/runplan.go` 3
 - `record.go` 3
 - `internal/engine/sources.go` 1
+
+## Reading cost, chunk af3869b31186, finished 2026-12-08T20:12:34Z
+
+108033 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 9
+- `record_test.go` 7
+- `internal/engine/load/node.go` 6
+- `npm-package/render.test.js` 4
+- `perf_test.go` 3
+- `internal/engine/record.go` 2
+- `internal/engine/struct.go` 2
+- `internal/jsonvalue/jsonvalue.go` 2
+- `loading_test.go` 2
+- `record_order_test.go` 2
