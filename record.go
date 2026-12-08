@@ -77,7 +77,7 @@ func (r *Record) csvLine(text string) string {
 	return b.String()
 }
 
-// csvSize bounds the length of r's CSV line where no value holds a quote to double: each value,
+// csvSize bounds the length of r's CSV line where neither a value nor text holds a quote to double: each value,
 // or text where that is longer, in quotes and followed by a comma.
 func (r *Record) csvSize(text string) int {
 	n := 0
@@ -87,9 +87,8 @@ func (r *Record) csvSize(text string) int {
 	return n
 }
 
-// writeCSVValue writes c as one CSV field: a null as text, quoted where encoding/csv would quote
-// it; a value equal to text in quotes; a string quoted where encoding/csv would quote it; and any
-// other value as it is.
+// writeCSVValue writes c as one CSV field: a null as text and a string as itself, each quoted
+// where csvQuotes says; a value equal to text in quotes; and any other value as it is.
 func writeCSVValue(b *strings.Builder, c Column, text string) {
 	switch {
 	case c.Null:
@@ -124,6 +123,8 @@ func writeCSVField(b *strings.Builder, s string) {
 	b.WriteString(s)
 }
 
+// csvQuotes reports whether s takes quotes: where encoding/csv would quote it, and where it is
+// empty, which PostgreSQL's COPY would read as a null.
 func csvQuotes(s string) bool {
 	first, _ := utf8.DecodeRuneInString(s)
 	return s == "" || s == `\.` || strings.ContainsAny(s, "\",\r\n") || unicode.IsSpace(first)

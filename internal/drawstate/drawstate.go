@@ -15,7 +15,8 @@ type State struct {
 	today    time.Time
 	// Text is the buffer a render writes its text to. Columns holds, for each column a record
 	// wrote to Text, its index and then where its text ends in Text. Both outlive a render, so
-	// the next one reuses the memory this one grew.
+	// the next one reuses the memory this one grew, unless the render package dropped Text for
+	// growing too large.
 	Text    []byte
 	Columns []int
 }

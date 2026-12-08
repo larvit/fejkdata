@@ -45,8 +45,8 @@ func release(s *drawstate.State) {
 }
 
 // render renders n. It returns a string where it has one already, such as a table's cell, and
-// otherwise writes the text to s.Text. Take a child this switch renders from a Rendered method of tree/renderedge.go, or
-// tree.RenderEdges doesn't list it and the fences miss it.
+// otherwise writes the text to s.Text. Take a child this switch renders from a Rendered method
+// of tree/renderedge.go, or tree.RenderEdges doesn't list it and the fences miss it.
 func render(s *drawstate.State, n tree.Node, env renderEnv) readValue {
 	switch n := n.(type) {
 	case *tree.Choice:
