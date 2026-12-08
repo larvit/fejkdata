@@ -988,6 +988,9 @@ func TestReadmeFunctionsTableRowsFollowTheBuiltinsNames(t *testing.T) {
 	for _, row := range regexp.MustCompile("(?m)^\\| `\\{([a-z0-9]+)\\(").FindAllStringSubmatch(readmeSection(t, readme(t), "### Functions"), -1) {
 		names = append(names, row[1])
 	}
+	if len(names) < 2 {
+		t.Fatalf("README's Functions table has %d rows a builtin opens, want the whole table", len(names))
+	}
 	if !slices.IsSorted(names) {
 		t.Errorf("README's Functions table orders its rows %v, want them sorted by the first builtin's name", names)
 	}
