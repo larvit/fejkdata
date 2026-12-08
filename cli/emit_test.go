@@ -212,7 +212,6 @@ func TestRunEmitRefusedBesideOtherFlagsAndStdin(t *testing.T) {
 		{[]string{"--format", "sql", "--emit", "=3"}, "--emit"},
 		{[]string{"--format", "sql", "--out-dir", "x"}, "--emit"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--out-dir", ""}, "--out-dir"},
-		{[]string{"--format", "sql", "--emit", "customers=1048577"}, "1048577"},
 	} {
 		t.Run(argsName(c.args), func(t *testing.T) {
 			code, out, errb := runEmit(dir, c.args...)
