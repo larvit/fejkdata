@@ -661,6 +661,16 @@ func TestFakeRunHoldsOnlyTheFirstColumnAndTheColumnsAChildReadsOfItsParentsRows(
 	}
 }
 
+func TestFakeRunHoldsAColumnWhoseNameHoldsATabByTheNameItsTableReads(t *testing.T) {
+	files := map[string]string{
+		"posts":    `{ "format": "", "id": "{seq()}", "x\ty": "payload", "body": "b" }`,
+		"comments": `{ "format": "", "post": "{/run.posts.x y}" }`,
+	}
+	if got, want := heldColumns(t, files, "posts", Emit{"posts", 2}, Emit{"comments", 2}), []string{"id", "x y"}; !slices.Equal(got, want) {
+		t.Errorf("the run holds %q of each post, want %q", got, want)
+	}
+}
+
 func TestFakeRunHoldsEveryColumnOfAParentWhoseOnlyColumnAChildReadsMayBeEmpty(t *testing.T) {
 	files := map[string]string{
 		"posts":    `{ "format": "", "code": [null, ""], "body": "{upper(40)}" }`,
