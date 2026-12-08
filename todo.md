@@ -20,8 +20,7 @@
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
-| 467 | 0.10.0 |  |  | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 4 | 1 | 3 | 6 | 6 | 12.3 by 3 | 0.2 |
-| 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
+| 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 1.3 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
@@ -466,27 +465,6 @@ Touches:
 - `reference_test.go`
 - `cli/emit_test.go`
 - `README.md`: `### Names` (small), `### Linked templates`
-
-### 467. Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.
-
-- Reading the code found, on 2026-12-08: an allocation profile of the README's eight-column record written as CSV gave 38 allocations a row, about 14.5 of them `strings.Builder` growth in `expand` and 2 in `Record.csvLine`. A render appending into one buffer must still cut a string where a value is kept or handed on: a named pick's memo (`levelDraw.value`), builtin operands (`seq(name)` keys a map by one), where clauses, `reword`, and the `emitted` text the id builtins read. No `unsafe` is used.
-- `strings.Builder` growth makes 31% of a row's allocations, and `CSVLine` takes 5.5% of its time. Rendering a record into a reused buffer may save a further 15 to 25%, an estimate no spike measured.
-- The bytes stay the same.
-- Not blocked by 466: this changes the builders in `internal/engine/render/render.go` and the root's `record.go`, and 466 the memo in `internal/engine/render/pick.go` and `internal/rows`. Should the two meet in one function, land 466 first.
-
-Touches:
-
-- `internal/engine/render/render.go`: `render`, `renderTemplate`, `renderRepeat`, `expand`, `renderLeaf`
-- `internal/engine/render/record.go`: `Record`
-- `internal/engine/render/env.go`: `renderEnv` (small)
-- `internal/engine/record.go`: `Record.Draw` (small)
-- `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
-- `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
-- `perf_test.go`: `TestNoRecordAllocRegression`
-- `internal/engine/render/pick.go`
-- `internal/engine/render/where.go`
-- `internal/engine/render/reword.go`
-- `internal/engine/render/alphabetdraw.go`
 
 ### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
 
