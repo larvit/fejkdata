@@ -124,7 +124,8 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 }
 
 // WrittenBy records that the record template at writer rendered the rows of the table at table.
-// A later load then proves a column of that table by the field that rendered it. Both paths
+// A later load then proves a column of that table by the field that rendered it, a hidden field
+// included. Both paths
 // name loaded categories. Where writer names a table, WrittenBy doesn't record anything, and a load
 // proves each column by its cells.
 func WrittenBy(root *tree.Folder, table, writer string) {
@@ -137,7 +138,7 @@ func WrittenBy(root *tree.Folder, table, writer string) {
 		return
 	}
 	fields := make([]tree.Node, len(t.Rows().Header()))
-	for _, c := range record.Columns() {
+	for _, c := range slices.Concat(record.Columns(), record.HiddenColumns()) {
 		if i := slices.Index(t.Rows().Header(), c.Name()); i >= 0 {
 			fields[i] = c.Field()
 		}

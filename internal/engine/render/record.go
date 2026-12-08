@@ -8,27 +8,40 @@ import (
 // Record draws each column of t once, in name order, as one render, so the columns read one
 // pick of each name. It calls emit with each column's index in t.Columns(), its text and whether
 // it drew null; a table's columns read row.
-func Record(s *drawstate.State, t *tree.Template, row Row, emit func(i int, text string, null bool)) {
+//
+// Where hidden is set, Record then draws t's "hidden" fields in name order, as the columns after
+// the written ones. They come last so that a written column draws the same value either way.
+func Record(s *drawstate.State, t *tree.Template, row Row, hidden bool, emit func(i int, text string, null bool)) {
 	var fakes rewordFakes
 	env := renderEnv{fakes: &fakes, row: row}.inScopeOf(t)
 	start := len(s.Text)
 	s.Columns = s.Columns[:0]
 	for _, i := range t.ColumnDrawOrder() {
-		c := t.Columns()[i]
-		var v readValue
-		if c.BoundWhole() != nil {
-			v = readName(s, env, tree.NewRead("", "", nil, wholeLevels, nil, nil).ThroughName(c.BoundWhole(), 0, wholeSlots))
-		} else {
-			v = renderLeaf(s, c.Field(), env)
+		drawColumn(s, env, t.Columns()[i], i, emit)
+	}
+	if hidden {
+		for k, c := range t.HiddenColumns() {
+			drawColumn(s, env, c, len(t.Columns())+k, emit)
 		}
-		if v.written {
-			s.Columns = append(s.Columns, i, len(s.Text))
-			continue
-		}
-		emit(i, v.text, v.null)
 	}
 	emitWritten(s, start, emit)
 	release(s)
+}
+
+// drawColumn draws c as column i: it emits a value that is no part of s.Text, and notes in
+// s.Columns where any other ends, for emitWritten.
+func drawColumn(s *drawstate.State, env renderEnv, c tree.RecordColumn, i int, emit func(i int, text string, null bool)) {
+	var v readValue
+	if c.BoundWhole() != nil {
+		v = readName(s, env, tree.NewRead("", "", nil, wholeLevels, nil, nil).ThroughName(c.BoundWhole(), 0, wholeSlots))
+	} else {
+		v = renderLeaf(s, c.Field(), env)
+	}
+	if v.written {
+		s.Columns = append(s.Columns, i, len(s.Text))
+		return
+	}
+	emit(i, v.text, v.null)
 }
 
 // emitWritten copies what Record wrote to s.Text from start into one string, and emits each

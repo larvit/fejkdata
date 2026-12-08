@@ -731,7 +731,12 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   their `--emit` flags.
 - **What a template reads.** `{/run.<template>}` is a [table](#table) of the columns that
   template wrote. Read alone, as `{/run.customers}`, it prints the first column. Only this
-  path reads another template's rows. There may be more children than parents, and a parent
+  path reads another template's rows. A child also reads a [`hidden`](#hidden) field of its
+  parent, as `{c.inbox}` after `{/run.contacts as c}`, though the parent writes no column for
+  it. It reads what the field would write as a column: the pick of a name where the field is
+  bound to one, as `{inbox as i}` binds `inbox`, and else a draw of its own, made once for
+  each parent row. So a parent can hand its children a value it doesn't write, such as the
+  key of another table. There may be more children than parents, and a parent
   may have no child.
 - **Values.** A child reads every column of its parent as text. It reads a null as an empty
   text, and a tab or a line break as a space. A parent with one column can't hold an empty
@@ -1412,7 +1417,8 @@ run Tue,every Tue
 ```
 
 A field is in `hidden` or beside it, never both, and an option name can't be a field in
-`hidden`. A record holding every field in `hidden` has no column and fails with `ErrNoColumns`.
+`hidden`. In a run of [linked templates](#linked-templates), a child reads its parent's hidden
+fields too. A record holding every field in `hidden` has no column and fails with `ErrNoColumns`.
 
 ### Table
 
