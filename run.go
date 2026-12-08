@@ -125,9 +125,10 @@ func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) err
 
 // records returns a function that renders template's next record on each call, from its first.
 // It draws the template's hidden fields after its columns, and keeps them as columns only where
-// hidden is set: a child reads them in the rows dryLoad adds, and write gets none. Both draw them,
-// so dryLoad's records of a template are the ones write gets. Every template draws them, read or
-// not, so its records stay the same whatever else the run names.
+// hidden is set: a child reads them in the rows dryLoad adds, and write doesn't get any. They are
+// drawn with hidden set or not, so dryLoad's records of a template are the ones write gets. Every
+// template draws them, read by a child or not, so its records stay the same whatever else the run
+// names.
 //
 // Each such function holds a draw state of its own, made from the seed and the template's name,
 // so a function called after its write returned still draws its own template's records.
