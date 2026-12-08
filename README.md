@@ -759,7 +759,7 @@ A run that can't work is refused with exit code 2 before any row is written:
   no written row or at the wrong one. The error names `/run.customers` as the fix;
 - a child with a count above `0` has a parent with count `0`;
 - a template reads its own rows, or two templates read each other's;
-- an `--emit` names no category, names one twice, or gives a count that isn't a whole number of `0` or more;
+- an `--emit` names no category, names one twice, or gives a count that isn't a whole number from `0` to `9223372036854775807`;
 - the data holds a root category or folder named `run`;
 - a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, names
   one template's target twice, or leaves a name beside a dot empty, as in `auth.`;

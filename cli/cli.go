@@ -187,7 +187,7 @@ func (in invocation) options(modules []fs.FS, sys system) []fejkdata.Option {
 }
 
 // write streams the input's renders to w, repeat of them joined by the separator, and stops at
-// the first write w refuses, which bufio keeps and returns from every later write.
+// the first write w refuses: bufio keeps that error and returns it from every later write.
 func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error {
 	if in.format != "text" {
 		return in.writeRecords(f, src, w)

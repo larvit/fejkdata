@@ -16,8 +16,9 @@ import (
 
 // maxLen caps n in hex, nanoid, base64, digits, upper, lower and luhn, and maxDecimals the
 // decimal places of float and calc. A render is built whole in memory, so New refuses an
-// argument that would make one call allocate gigabytes, or overflow, at render; luhn reads
-// no more than it is given, and shares maxLen only so every count has one bound.
+// argument that would make one call allocate gigabytes, or overflow, at render. luhn's n
+// allocates nothing, as it only counts back over digits already written; it shares maxLen
+// only so every count has one bound.
 const (
 	maxLen      = 1 << 20
 	maxDecimals = 1024
