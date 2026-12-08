@@ -393,6 +393,54 @@ el_GR.sex.sex-digit.sex
 el_GR.title	format "{name}"	key name	weight share	columns name share
 el_GR.title.name	string
 el_GR.title.share	string
+en_GB.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+en_GB.first-name.count	string
+en_GB.first-name.name	string
+en_GB.first-name.sex	string
+en_GB.last-name	format "{name}"	key name	weight count	columns name count
+en_GB.last-name.count	string
+en_GB.last-name.name	string
+en_GB.national-insurance-number	format "{prefix} {digits(2)} {digits(2)} {digits(2)} {suffix}"	columns prefix suffix
+en_GB.national-insurance-number.prefix	string
+en_GB.national-insurance-number.suffix	string
+en_GB.person	format "{prefix}{first} {last}"	reads en_GB.first-name en_GB.last-name	columns first last prefix sex
+en_GB.person.first	string
+en_GB.person.last	string
+en_GB.person.prefix	string null
+en_GB.person.sex	string
+en_GB.phone	reads en_GB.phone-fixed en_GB.phone-mobile
+en_GB.phone-fixed	format "{.phone-fixed-prefix as a}{national}"	reads en_GB.phone-fixed-prefix	columns national international
+en_GB.phone-fixed-prefix	format "{area}"	key area	columns area ndc subscriber
+en_GB.phone-fixed-prefix.area	string
+en_GB.phone-fixed-prefix.ndc	string
+en_GB.phone-fixed-prefix.subscriber	string
+en_GB.phone-fixed.international	string
+en_GB.phone-fixed.national	string
+en_GB.phone-mobile	format "{.phone-mobile-prefix as a}{national}"	reads en_GB.phone-mobile-prefix	columns national international
+en_GB.phone-mobile-prefix	format "{area}"	key area	columns area ndc subscriber
+en_GB.phone-mobile-prefix.area	string
+en_GB.phone-mobile-prefix.ndc	string
+en_GB.phone-mobile-prefix.subscriber	string
+en_GB.phone-mobile.international	string
+en_GB.phone-mobile.national	string
+en_GB.phone.international
+en_GB.phone.national
+en_GB.sex	format "{name}"	key code	name name	weight count	columns code name count
+en_GB.sex.code	string
+en_GB.sex.count	string
+en_GB.sex.first-name
+en_GB.sex.first-name.count
+en_GB.sex.first-name.name
+en_GB.sex.first-name.sex
+en_GB.sex.name	string
+en_GB.sex.title
+en_GB.sex.title.name
+en_GB.sex.title.sex
+en_GB.sex.title.share
+en_GB.title	format "{name}"	name name	weight share	parent sex	columns name sex share
+en_GB.title.name	string
+en_GB.title.sex	string
+en_GB.title.share	string
 en_IE.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 en_IE.first-name.count	string
 en_IE.first-name.name	string

@@ -147,6 +147,25 @@ el_GR.person.sex	real	Eurostat's table demo_pjan
 el_GR.sex	real	Eurostat's table demo_pjan
 el_GR.sex-digit	valid	the check digit; no test series is published
 el_GR.title	real	hand-written
+en_GB.first-name	real	the ONS's counts of babies' first names in England and Wales, 1996 to 2025
+en_GB.last-name	real	National Records of Scotland's counts of surnames in Scotland's 2025 registers
+en_GB.national-insurance-number	valid	HMRC's manual NIM39110: prefixes it says are not to be used
+en_GB.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+en_GB.person.first	real	the ONS's counts of babies' first names in England and Wales, 1996 to 2025
+en_GB.person.last	real	National Records of Scotland's counts of surnames in Scotland's 2025 registers
+en_GB.person.prefix	real	hand-written
+en_GB.person.sex	real	the ONS's mid-2025 population estimates
+en_GB.phone	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-fixed	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-fixed-prefix	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-fixed.international	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-fixed.national	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-mobile	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-mobile-prefix	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-mobile.international	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-mobile.national	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.sex	real	the ONS's mid-2025 population estimates
+en_GB.title	real	hand-written
 en_IE.first-name	real	the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60
 en_IE.last-name	real	the Central Statistics Office's counts of babies' surnames, table VSA110
 en_IE.person	real, invented	real first and last names from the locale's name tables; the pairing is invented

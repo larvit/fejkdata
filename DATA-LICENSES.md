@@ -262,6 +262,47 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-gr.py`
 
+## `en_GB/first-name.tsv`, `last-name.tsv`
+
+- Source: first names: the [Office for National Statistics](https://www.ons.gov.uk/)' dataset
+  [Baby names in England and Wales: from 1996](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996),
+  its Table_1 (girls) and Table_2 (boys), summed per name and sex over the years 1996 to 2025. A
+  year the ONS writes as `[x]` counts as 0. Last names: [National Records of Scotland](https://www.nrscotland.gov.uk/)'
+  [Most common surnames 2025](https://nrscotland.gov.uk/publications/most-common-surnames-2025/), its
+  sheet "All Surnames for 2025": the surnames with 10 or more entries in Scotland's 2025 registers of
+  births, marriages and deaths, with a capital written after a leading `Mc` or `O'`
+- Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+- Attribution: "Source: Office for National Statistics licensed under the Open Government Licence
+  v3.0" for the first names. For the last names it is "Source: National Records of Scotland, ©
+  Crown copyright 2026." and then "Contains public sector information licensed under the Open
+  Government Licence v3.0.", the sentence the licence asks for where NRS states no credit of its
+  own. Each credit links the licence's text
+- Rebuild: `data-import/names-gb.py`
+
+## `en_GB/national-insurance-number.json`
+
+- Source: HMRC's [National Insurance Manual, NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110):
+  the shape of a number and the prefixes `BG`, `GB`, `KN`, `NK`, `NT` and `ZZ`, which it says are not
+  to be used
+- Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+- Attribution: "Contains public sector information licensed under the Open Government Licence v3.0.",
+  with a link to the licence's text
+- Rebuild: hand-written
+
+## `en_GB/phone-fixed-prefix.tsv`, `phone-mobile-prefix.tsv`
+
+- Source: [Ofcom](https://www.ofcom.org.uk/)'s page [Numbers for drama](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama),
+  last updated 11 May 2023: the geographic ranges of Leeds, Sheffield, Nottingham, Leicester,
+  Bristol, Reading, Birmingham, Edinburgh, Glasgow, Liverpool, Manchester, London,
+  Tyneside/Durham/Sunderland, Northern Ireland and Cardiff, the range `01632 960000` to `960999`
+  with no area, which are the fixed table, and the mobile range `07700 900000` to `900999`, which
+  is the mobile one
+- Licence: none stated on the page. The ranges are facts that Ofcom offers anyone for use in drama,
+  and this project reads that offer as also letting it ship them as test data; that reading is
+  ours, not Ofcom's
+- Attribution: none required
+- Rebuild: hand-written, 17 rows
+
 ## `en_IE/first-name.tsv`, `last-name.tsv`
 
 - Source: the [Central Statistics Office](https://www.cso.ie/en/)'s open data, through its PxStat
@@ -1374,17 +1415,17 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 24 more
+## `sv_SE/birth-number.tsv` and 25 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
   `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
-  `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
+  `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
   `mt_MT/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
-  `el_CY/title.tsv`, `el_GR/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
+  `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
   `it_IT/title.tsv` and `mt_MT/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
@@ -1496,13 +1537,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 23 more
+## `sv_SE/sex.tsv` and 24 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
-  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`
+  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1516,18 +1557,23 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
-  the population on 1 January 2026; the names are ours
+  the population on 1 January 2026; the [Office for National Statistics](https://www.ons.gov.uk/) (ONS)'s
+  mid-2025 population estimates for the UK, sheet MYE1, the population of the United Kingdom on
+  30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
   Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland and Finland;
-  Statistics Greenland's "Data and content may be used with attribution."; public domain
+  Statistics Greenland's "Data and content may be used with attribution."; public domain; the
+  [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+  for the United Kingdom
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
   2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, and 3 December 2026 for
   Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta;
   "Source: Statistics Finland"; "Source:
-  Statistics Greenland"; none required
+  Statistics Greenland"; none required; "Source: Office for National Statistics licensed under the
+  Open Government Licence v3.0", with a link to the licence's text
 - Rebuild: `data-import/sex-population.py`
 
 ## `sv_SE/sni.tsv`

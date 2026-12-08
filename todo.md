@@ -18,9 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
-| 810 | 0.10.0 |  |  | **Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 4, 2.1 by 4 | 3.5 |
 | 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
-| 811 | 0.10.0 | 810 |  | **Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
@@ -34,7 +32,6 @@
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 812 | 0.11.0 | 810 |  | **Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.** | 1 | 2 | 1 | 2 | 2 | 1 by 2, 2.1 by 3, 3.3 by 2 | 3.9 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
 | 569 | 0.11.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 2.1 by 3 | 3.1 |
@@ -66,7 +63,7 @@
 | 673 | 0.11.0 |  |  | **Add `it_IT.company`, `it_IT.email` and `it_IT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 679 | 0.11.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 791 | 0.11.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
-| 813 | 0.11.0 | 810 |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
+| 813 | 0.11.0 |  |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 2.1 by 3 | 1.7 |
 | 522 | 0.11.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 3.2 by 6 | 1.5 |
 | 324 | 0.11.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 620 | 0.11.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
@@ -81,7 +78,7 @@
 | 674 | 0.11.0 |  |  | **Add `geo/IT` with Italy's places and postal codes, and `it_IT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 680 | 0.11.0 |  |  | **Add `geo/LU` with Luxembourg's places and postal codes, and `fr_LU.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 792 | 0.11.0 |  |  | **Add `geo/GL` with Greenland's places and postal codes, and `kl_GL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
-| 814 | 0.11.0 | 810 |  | **Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
+| 814 | 0.11.0 |  |  | **Add `geo/GB` with the United Kingdom's places and postcodes, and `en_GB.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 2.1 by 5 | 1.2 |
 | 325 | 0.11.0 | 324 |  | **Give `geo/IS`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 621 | 0.11.0 | 620 |  | **Give `geo/AT`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
 | 627 | 0.11.0 | 626 |  | **Give `geo/BE`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 2.1 by 4, 3.3 by 2 | 1.1 |
@@ -446,26 +443,6 @@ Touches:
 
 The change is not predictable within each file: it depends on what the cheapest cut of each file is, so every file is listed whole, and any file a cut moves text into is not named.
 
-### 810. Add `en_GB` with its given names by sex, last names and titles, and `en_GB.person`.
-
-The United Kingdom is outside the EU, but its shops and apps are the ones the checked projects' demos most often name after the US: Vendure seeds `en_GB` customers, and Medusa's demo store sells to `gb`. The ONS publishes baby names by sex for England and Wales under the Open Government Licence. No open bulk file of surname counts was found yet, so look first, and else follow the project principle for name tables without one.
-
-Touches:
-
-- `data/en_GB/.fejkdata.json`
-- `data/en_GB/fs.go`
-- `data/en_GB/first-name.json`
-- `data/en_GB/last-name.json`
-- `data/en_GB/person.json`
-- `data/en_GB/sex.json`
-- `data/en_GB/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-gb.py`
-- `docs/locales/en_GB.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
 ### 677. Add `fr_LU`'s national personal id, the national identification number, with its check digits.
 
 Format: 13 digits, YYYYMMDD and a three-digit serial with a Luhn and a Verhoeff check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
@@ -477,18 +454,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/nationalidentificationnumber.go`
 - `docs/locales/fr_LU.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 811. Add `en_GB.national-insurance-number`, drawn from the prefixes HMRC never allocates.
-
-Format: two letters, six digits and a suffix letter A to D, with no check digit. HMRC's National Insurance Manual (NIM39110) lists the prefixes it doesn't allocate, such as `BG`, `GB`, `KN`, `NK`, `NT`, `TN` and `ZZ`. Draw those, as the project principle for ids with a series their issuer never issues says, and say on the locale's page which checkers refuse them. Read the manual itself before writing the list.
-
-Touches:
-
-- `data/en_GB/.fejkdata.json`
-- `data/en_GB/national-insurance-number.json`
-- `docs/locales/en_GB.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
@@ -788,21 +753,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`: `seq` (small)
 - `builtins_test.go`
 - `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
-
-### 812. Add `en_GB.phone`, drawn from the numbers Ofcom keeps for TV and radio drama.
-
-Ofcom reserves ranges such as 07700 900000 to 900999 for mobiles and 020 7946 0000 to 0999 for London, so no real line rings. Read Ofcom's list of drama numbers for every range before writing the tables.
-
-Touches:
-
-- `data/en_GB/.fejkdata.json`
-- `data/en_GB/phone.json`
-- `data/en_GB/phone-mobile.json`
-- `data/en_GB/phone-fixed.json`
-- `docs/locales/en_GB.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
 

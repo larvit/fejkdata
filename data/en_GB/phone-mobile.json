@@ -1,0 +1,5 @@
+{
+  "format": "{.phone-mobile-prefix as a}{national}",
+  "national": "{a.area} {a.subscriber}",
+  "international": "+44 {a.ndc} {a.subscriber}"
+}
