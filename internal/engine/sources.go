@@ -126,7 +126,9 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 // WrittenBy records that the record template at writer rendered the rows of the table at table.
 // A later load then proves a column of that table by the field that rendered it, a hidden field
 // included. Both paths name loaded categories. Where writer names a table, WrittenBy doesn't
-// record anything, and a load proves each column by its cells.
+// record anything, and a load proves each column by its cells. It proves by its cells too a
+// column bound to a distinct draw, which holds that draw's members joined, not what its field
+// renders.
 func WrittenBy(root *tree.Folder, table, writer string) {
 	t, isTable := categoryNode(root, table).(*tree.Table)
 	if !isTable {
@@ -138,6 +140,9 @@ func WrittenBy(root *tree.Folder, table, writer string) {
 	}
 	fields := make([]tree.Node, len(t.Rows().Header()))
 	for _, c := range slices.Concat(record.Columns(), record.HiddenColumns()) {
+		if joined := c.BoundWhole() != nil && c.BoundWhole().Distinct() != nil; joined {
+			continue
+		}
 		if i := slices.Index(t.Rows().Header(), c.Name()); i >= 0 {
 			fields[i] = c.Field()
 		}
