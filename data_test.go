@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
@@ -318,10 +319,16 @@ func femaleFirstNamesDrawnBesidePeopleOfTheirSex(t *testing.T, f *Generator, loc
 }
 
 // TestShippedPersonIsOneNamedPick pins that a person's first name, sex and title come
-// from one pick, and that two names bound to one person category are two people.
+// from one pick, and that two names bound to one person category are two people. It takes
+// each locale shipping both person and the sex table its first names hang under.
 func TestShippedPersonIsOneNamedPick(t *testing.T) {
 	f := shippedGenerator(t, WithSeed(9))
-	for _, locale := range []string{"sv_SE", "en_US", "nb_NO", "da_DK", "de_AT", "de_DE", "et_EE", "lt_LT", "lv_LV", "fr_FR", "kl_GL", "is_IS", "nl_BE", "bg_BG", "hr_HR", "el_CY", "el_GR", "cs_CZ", "en_IE", "hu_HU", "it_IT", "fr_LU", "mt_MT", "en_GB"} {
+	index := shippedIndex(t)
+	for _, p := range tree.SortedNames(index) {
+		locale, category, _ := strings.Cut(p, ".")
+		if _, sex := index[locale+".sex"]; category != "person" || !sex {
+			continue
+		}
 		t.Run(locale, func(t *testing.T) {
 			if !twoPeopleOf300RendersDrawApart(t, f, locale) {
 				t.Errorf("%s: two names bound to person drew one first name in 300 renders, want two people", locale)
