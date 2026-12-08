@@ -586,3 +586,38 @@ func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAJoinedDistinc
 		})
 	}
 }
+
+func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAWhereClauseThatMayFallBack(t *testing.T) {
+	for name, orders := range map[string]string{
+		"a hidden field with an else": `"format": "{t as u}{n where not u else 'none' as q}", "hidden": { "n": ["1"] }`,
+		"a column with an else":       `"format": "{t as u}{n where not u else 'none' as q}", "n": ["1"]`,
+		"a column without an else":    `"format": "{t as u}{n where not u as q}", "n": ["1"]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			files := map[string]string{
+				"orders": `{ ` + orders + `, "id": "{seq()}", "t": ["1", "2"] }`,
+				"lines":  `{ "format": "", "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } }`,
+			}
+			lines, _, err := fakeRun(t, files, Emit{"orders", 6}, Emit{"lines", 6})
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), `operand "q"`) || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming the operand \"q\" before any record: where t draws 1, no n passes the where clause, and orders prints its fallback or an empty text, which is no number", err, lines)
+			}
+		})
+	}
+}
+
+func TestFakeRunAChildsTypedCalcLoadsOverAParentFieldBoundToAWhereClauseThatNeverFallsBack(t *testing.T) {
+	files := map[string]string{
+		"orders": `{ "format": "{n where not '1' as q}", "id": "{seq()}", "n": ["1", "2"] }`,
+		"lines":  `{ "format": "", "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } }`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{"orders", 2}, Emit{"lines", 2})
+	if err != nil {
+		t.Fatalf("FakeRun = %v, want no error: the where clause leaves out a quoted text, so orders always prints an n, which is a number", err)
+	}
+	for _, line := range lines["lines"] {
+		if !strings.HasSuffix(line, ",4") {
+			t.Errorf("lines wrote %q, want c to be 4: the only n that passes the where clause is 2", line)
+		}
+	}
+}
