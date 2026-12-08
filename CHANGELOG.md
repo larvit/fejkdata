@@ -65,7 +65,7 @@ with its replacement, and each removed path, column or flag.
 
 ### Changed
 
-- `--emit` and `FakeRun` load the data once for a run, where each template loaded it twice. A run of one template that reads `en_US.address` and six that read only its rows took 1.6 s and now takes 0.23 s. A category that reads `/run.<template>` now loads when a template of the run first reaches it. One that no template reaches is no longer checked, so a mistake in it doesn't fail the run.
+- `--emit` and `FakeRun` read the data once for a run, where they read it again twice for each template. In the library's benchmark, `FakeRun` with one template that reads `en_US.address` and six that read only its rows, one record each and none written out, took 1.6 s and now takes 0.23 s. A category that reads `/run.<template>` now loads when a template of the run first reaches it. One that no template reaches must still be a category that compiles, but a reference in it to a column its parent lacks no longer fails the run.
 
 ## 0.9.2 - 2026-12-06
 
