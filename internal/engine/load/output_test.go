@@ -1,0 +1,98 @@
+package load
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/jsonvalue"
+)
+
+func splitRun(t *testing.T, template string) (Run, error) {
+	t.Helper()
+	v, err := jsonvalue.Decode([]byte(template))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return SplitRun(v)
+}
+
+func TestSplitRunTakesTheRunsKeysOffTheTop(t *testing.T) {
+	run, err := splitRun(t, `{"b":"x","repeat":2000000,"format":"{b}{a}","separator":"\n","output":{"sql":{"table":"app.users"}},"a":{"format":"y","repeat":2}}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if run.Repeat != 2000000 || run.Separator != "\n" || run.Output.Formatter != "sql" || run.Output.Settings["table"] != "app.users" {
+		t.Errorf("run = %+v, want repeat 2000000, a newline separator and sql into app.users", run)
+	}
+	if got, want := jsonvalue.Compact(run.Template.Any()), `{"b":"x","format":"{b}{a}","a":{"format":"y","repeat":2}}`; got != want {
+		t.Errorf("template = %s, want %s", got, want)
+	}
+}
+
+func TestSplitRunDefaultsToOneTextRow(t *testing.T) {
+	for _, template := range []string{`{"format":"a"}`, `"a"`, `["a","b"]`} {
+		run, err := splitRun(t, template)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if run.Repeat != 1 || run.Separator != "" || run.Output.Formatter != "text" || len(run.Output.Settings) != 0 {
+			t.Errorf("%s: run = %+v, want one text row", template, run)
+		}
+		if got := jsonvalue.Compact(run.Template.Any()); got != template {
+			t.Errorf("template = %s, want %s", got, template)
+		}
+	}
+}
+
+func TestSplitRunNamesALoneReference(t *testing.T) {
+	for template, want := range map[string]string{
+		`{"format":"{/users}","repeat":3}`:     "users",
+		`"{/a.b}"`:                             "a.b",
+		`{"format":"{/users} "}`:               "",
+		`{"format":"{/users}","users":"x"}`:    "",
+		`{"format":"{/users as u}"}`:           "",
+		`{"columns":{"id":"{/users}"}}`:        "",
+		`{"format":"{/users}","hidden":{}}`:    "",
+		`{"format":"{/users}","output":"csv"}`: "users",
+	} {
+		run, err := splitRun(t, template)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if run.Reference != want {
+			t.Errorf("%s: reference = %q, want %q", template, run.Reference, want)
+		}
+	}
+}
+
+func TestOutputErrorsNameTheFix(t *testing.T) {
+	for template, want := range map[string]string{
+		`{"format":"a","output":7}`:                               `output is an option and takes a formatter's name, such as "csv", or an object holding one with its settings, such as {"sql":{"table":"app.users"}}, not a number; a field cannot be named "output"`,
+		`{"format":"a","output":"xml"}`:                           `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
+		`{"format":"a","output":{"xml":{}}}`:                      `output takes csv, json, ndjson, pgcopy, sql, text or tsv, got "xml"`,
+		`{"format":"a","output":{}}`:                              `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 0`,
+		`{"format":"a","output":{"csv":{},"sql":{}}}`:             `output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds 2`,
+		`{"format":"a","output":{"sql":"app.users"}}`:             `output's "sql" takes an object of its settings, as in {"sql":{"table":"app.users"}}, not a string`,
+		`{"format":"a","output":{"csv":{"table":"t"}}}`:           `output's "csv" takes the setting "null-text", not "table"`,
+		`{"format":"a","output":{"json":{"table":"t"}}}`:          `output's "json" takes no settings, so not "table"`,
+		`{"format":"a","output":{"sql":{"table":7}}}`:             `output's "table" takes a string, not a number`,
+		`{"format":"a","output":{"sql":{"table":""}}}`:            `output's "table" names the table the rows go into, so it cannot be empty`,
+		`{"format":"a","output":{"pgcopy":{"table":"app..users"}}}`: `output's "table" is "app..users", which leaves a name beside a dot empty`,
+		`{"format":"a","repeat":-1}`:                              `repeat must be an integer of 0 or more, got -1`,
+		`{"format":"a","repeat":1e30}`:                            `repeat 1e30 is more rows than a run can count`,
+		`{"format":"a","separator":7}`:                            `separator must be a string, not a number`,
+	} {
+		_, err := splitRun(t, template)
+		if err == nil || err.Error() != want {
+			t.Errorf("%s:\n got %v\nwant %s", template, err, want)
+		}
+		if strings.Contains(template, "repeat") {
+			continue
+		}
+		v, _ := jsonvalue.Decode([]byte(`{"format":"{a}","a":` + template + `}`))
+		if _, err := compileFrom(v, atTop, tree.NewLoadFinds()); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("below the top, %s:\n got %v\nwant %s", template, err, want)
+		}
+	}
+}
