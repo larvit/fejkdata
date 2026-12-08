@@ -6,6 +6,7 @@ package cli
 
 import (
 	"bufio"
+	"encoding/json"
 	"fmt"
 	"io"
 	"io/fs"
@@ -98,7 +99,8 @@ that reads /run loads only under --emit.
                          --emit, --format, --null-text, --out-dir, --repeat, --separator and --table have no effect here
       --no-shipped-data  load only the --data-path directories
       --null-text T      the text --format csv writes for a null column, with a value equal to it quoted
-                         (default: an empty field); refused under any other format
+                         (default: an empty field); refused under any other format. Where stdin is a
+                         JSON object and no --format is given, it sets null-text in the object's output
       --out-dir D        the folder --emit writes to, one file per template, named T.F for its --format
                          (created where missing); without it every template goes to stdout
   -n, --repeat N         render the template N times, 0 or more (default 1); 0 prints nothing,
@@ -107,11 +109,14 @@ that reads /run loads only under --emit.
                          and output it holds
   -s, --seed N           same seed, date, data and versions: identical output (default: a random seed)
       --separator S      string between repeated renders (default empty); refused with a record
-                         --format, which has its own separators
+                         format, which has its own separators, whether --format names it or the
+                         output of a JSON object on stdin
       --table T          the INSERT or COPY target for --format sql or pgcopy, ignored under any other
                          (default: a lone reference's last segment, else records); auth.users is the
-                         table users in the schema auth. Under --emit, --table <template>=<target>
-                         names one template's target (repeatable; default: the template's last segment)
+                         table users in the schema auth. Where stdin is a JSON object and no --format
+                         is given, it sets table in the object's output. Under --emit,
+                         --table <template>=<target> names one template's target (repeatable; default:
+                         the template's last segment)
       --today DAY        the date to treat as today, as YYYY-MM-DD (default: the system's date);
                          give it beside --seed to repeat a run's output on a later day
       --version          print the version, then exit
@@ -135,15 +140,18 @@ type invocation struct {
 	nullText     string
 	outDir       string
 	outDirSet    bool
+	ownOutput    bool // format is a record format that the template's own "output" names
 	repeat       int
 	repeatSet    bool
 	seed         uint64
 	seeded       bool
 	separator    string
 	separatorSet bool
+	settings     map[string]json.RawMessage // what the template's own "output" holds for format
 	table        string
 	tableSet     bool
 	tables       []string
+	templateRead bool // stdin is read, so format is the run's
 	today        time.Time
 	version      bool
 }
@@ -199,10 +207,18 @@ func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error 
 	if isObject(src.template) {
 		return in.writeObject(f, src.template, w)
 	}
+	in.templateRead = true
+	if err := in.checkRecordFlags(); err != nil {
+		return flagError{err}
+	}
 	if in.format != "text" {
 		return in.writeRecords(f, src, w)
 	}
-	t, err := f.NewTemplate(src.template)
+	return in.writeText(f, src.template, w)
+}
+
+func (in invocation) writeText(f *fejkdata.Generator, template string, w io.Writer) error {
+	t, err := f.NewTemplate(template)
 	if err != nil {
 		return templateError(err)
 	}

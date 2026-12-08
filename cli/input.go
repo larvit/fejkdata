@@ -136,6 +136,10 @@ func templateError(err error) error {
 	return inputError{err}
 }
 
+// flagError marks a flag the run refuses once stdin is read: one whose meaning hangs on the
+// "output" of the template there.
+type flagError struct{ error }
+
 // loneReferenceError marks the failure of a lone reference under --format to draw a record:
 // the template's fault, and exit code 1 until a lone reference compiles as any other.
 type loneReferenceError struct{ error }

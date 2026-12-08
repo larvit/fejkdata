@@ -32,7 +32,11 @@ func (f *Generator) Write(w io.Writer, template string) error {
 	if err != nil {
 		return err
 	}
-	return writeRecords(NewRecordWriter(w, recordFormatOf(run.Output, run.Reference)), record, run.Repeat)
+	format, err := recordFormatOf(run.Output, run.Reference)
+	if err != nil {
+		return err
+	}
+	return writeRecords(NewRecordWriter(w, format), record, run.Repeat)
 }
 
 func (f *Generator) writeText(w io.Writer, run engine.Run) error {
@@ -62,22 +66,29 @@ func (f *Generator) recordSource(run engine.Run) (func() (*Record, error), error
 	return func() (*Record, error) { return t.Fake(), nil }, nil
 }
 
+// outputFormats builds the record format each "output" that writes records names, with its
+// settings and the table its rows go into.
+var outputFormats = map[string]func(settings map[string]string, table string) RecordFormat{
+	"csv":    func(settings map[string]string, _ string) RecordFormat { return CSV{NullText: settings["null-text"]} },
+	"json":   func(map[string]string, string) RecordFormat { return JSON{} },
+	"ndjson": func(map[string]string, string) RecordFormat { return NDJSON{} },
+	"pgcopy": func(_ map[string]string, table string) RecordFormat { return PGCopy{Table: table} },
+	"sql":    func(_ map[string]string, table string) RecordFormat { return SQL{Table: table} },
+	"tsv":    func(map[string]string, string) RecordFormat { return TSV{} },
+}
+
 // recordFormatOf is the record format o names. reference is the path the template reads where
-// it is a lone reference, whose last name is the table where o names none.
-func recordFormatOf(o engine.Output, reference string) RecordFormat {
-	switch o.Formatter {
-	case "csv":
-		return CSV{NullText: o.Settings["null-text"]}
-	case "tsv":
-		return TSV{}
-	case "json":
-		return JSON{}
-	case "ndjson":
-		return NDJSON{}
-	case "sql":
-		return SQL{Table: tableOf(o, reference)}
+// it is a lone reference, whose last name is the table where o names none. It refuses a
+// "null-text" that csv would quote, which a reader loads as a value, not a null.
+func recordFormatOf(o engine.Output, reference string) (RecordFormat, error) {
+	format, writesRecords := outputFormats[o.Formatter]
+	if !writesRecords {
+		return nil, fmt.Errorf("fejkdata: output %q writes no record", o.Formatter)
 	}
-	return PGCopy{Table: tableOf(o, reference)}
+	if null := o.Settings["null-text"]; null != "" && csvQuotes(null) {
+		return nil, fmt.Errorf(`fejkdata: output's "null-text" is %q, which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space`, null)
+	}
+	return format(o.Settings, tableOf(o, reference)), nil
 }
 
 func tableOf(o engine.Output, reference string) string {

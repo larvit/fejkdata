@@ -348,13 +348,13 @@ these paths; a template reads one as `{/path}`.
 | `-s`, `--seed N` | same seed, date, data and versions: identical output (default: a random seed) |
 | `--today DAY` | the date to treat as today, as `YYYY-MM-DD` from year 1000 on; ages in [`{born(…)}`](#functions), and so in `sv_SE.personnummer` and `sv_SE.person`, count from it, as does `today` in a [`{date(…)}`](#dates-around-today) bound (default: the system's date, so those draws change as days pass); give it beside `--seed` to repeat a run's output on a later day |
 | `-n`, `--repeat N` | render the template N times (0 or more), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv`. It replaces the [`repeat`](#repeat) at the top of a JSON object on stdin |
-| `--separator S` | between repeated renders (default empty); refused with a record `--format`, which has its own separators. It replaces the `separator` at the top of a JSON object on stdin |
+| `--separator S` | between repeated renders (default empty); refused with a record format, which has its own separators, whether `--format` names it or the `output` of a JSON object on stdin. It replaces the `separator` at the top of a JSON object on stdin |
 | `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array). It replaces the [`output`](#output) at the top of a JSON object on stdin |
 | `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--repeat` and a template on stdin |
 | `--emit T=N/P` | write `N` records of `T` for each record of the template `P`: [children per parent](#children-per-parent) |
 | `--out-dir D` | the folder `--emit` writes to, one file per template, named by the template and the `--format`, such as `customers.csv` (created where missing) |
-| `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format |
-| `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`, and `auth.` is refused. Under `--emit`, `--table <template>=<target>` names one template's target (repeatable) |
+| `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format. Where stdin is a JSON object and no `--format` is given, it sets `null-text` in the object's `output` |
+| `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`, and `auth.` is refused. Where stdin is a JSON object and no `--format` is given, it sets `table` in the object's `output`. Under `--emit`, `--table <template>=<target>` names one template's target (repeatable) |
 | `--list` | print every path, then exit; `--emit`, `--format`, `--null-text`, `--out-dir`, `--repeat`, `--separator` and `--table` have no effect here |
 | `--version`, `-h`, `--help` | print, then exit |
 
@@ -1424,10 +1424,11 @@ format, `csv`, `tsv`, `json`, `ndjson`, `sql` or `pgcopy`.
 Writes a header and three rows, e.g. `id,name`, `1,Bo`, `2,Ada`, `3,Ada`. A formatter's settings go in an object
 under its name: `{ "sql": { "table": "app.users" } }` and `{ "pgcopy": { "table": "app.users" } }`
 name the table, and `{ "csv": { "null-text": "NULL" } }` spells a [null](#null). A setting
-another formatter takes fails to load, and so does a `separator` beside a record format, which writes its own. Without a `table`, `sql` and `pgcopy` write to `records`, or
+another formatter takes fails to load. A `separator` beside a record format does nothing. Without a `table`, `sql` and `pgcopy` write to `records`, or
 to the last name of the path where the template is one reference, as `{ "format": "{/users}", "output": "sql" }` is.
 
-The CLI's `--format` replaces `output`, and `--table` and `--null-text` are its settings. In Go,
+The CLI's `--format` replaces `output`, and `--table` and `--null-text` are its settings. Without
+`--format`, each of the two sets its setting in the template's own `output`. In Go,
 [`Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
 template being run does nothing, and `output` can't name a field.
 
