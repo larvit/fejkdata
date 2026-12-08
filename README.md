@@ -788,9 +788,9 @@ Data that fails to load stops the run with exit code 1, also before any row is w
 child that reads a column its parent doesn't have is one such failure.
 
 The run holds in memory every row that a child may read. Of each row it keeps only the first
-column and the columns a child reads. Where that leaves a row as one empty cell, it keeps every
-column of that template. A million orders kept with two columns take about 50 MB, however many
-other columns they write.
+column and the columns a child reads. Where that leaves any row of a template as one empty cell,
+it keeps every column of that template's rows. A million orders kept with two columns take
+about 50 MB, however many other columns they write.
 
 ## Library
 

@@ -148,9 +148,9 @@ func templates(emits []Emit) map[string]bool {
 }
 
 // readColumns fills columns from each path under /run that a category spells or reads through a
-// name. Only a name bound to a reference can read a row's columns, so these paths name every
-// column a template reads. Valid while no name bound to a field reads past that field: item 821
-// may let one do so through a choice of references.
+// name. Of the names, only one bound to a reference can read a row's columns, so these paths name
+// every column a template reads. Valid while no name bound to a field reads past that field: item
+// 821 may let one do so through a choice of references.
 func (p *Plan) readColumns(emits []Emit, compiled []Category) {
 	emitted := templates(emits)
 	for _, c := range compiled {
