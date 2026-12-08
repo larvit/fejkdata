@@ -169,6 +169,7 @@ func TestNoRecordAllocRegression(t *testing.T) {
 // The column home prints p's home, whose format reads city, and the column city reads that city
 // through the name, so the pick keeps one draw for both.
 func namedPickFS() fstest.MapFS {
+	// Go makes a one-byte string without allocating, so the cities take two letters to count home's text.
 	p := `{"format":"","home":{"format":"{city}","city":["EE","FF"]}`
 	x := `{"format":"","home":"{/p as q}{q.home}","city":"{q.home.city}"`
 	for i := 0; i < 12; i++ {
@@ -240,5 +241,23 @@ func TestNoNewAllocRegression(t *testing.T) {
 	})
 	if allocs > base*1.10 {
 		t.Errorf("New: %.1f allocs/op regressed past %.1f (baseline %.1f + 10%%); bump the baseline only as a deliberate change", allocs, base*1.10, base)
+	}
+}
+
+func TestALargeRenderKeepsNoLargeBuffer(t *testing.T) {
+	f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{
+		"x.json": {Data: []byte(`{"format":"{a}","a":{"format":"0123456789","repeat":100000}}`)},
+		"r.json": {Data: []byte(`{"format":"","a":{"format":"0123456789","repeat":100000}}`)},
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.Fake("x")
+	if c := cap(f.drawState.Text); c > 64<<10 {
+		t.Errorf("after a 1 MB render the generator keeps a %d-byte buffer, want at most 64 KiB", c)
+	}
+	f.FakeRecord("r")
+	if c := cap(f.drawState.Text); c > 64<<10 {
+		t.Errorf("after a 1 MB record the generator keeps a %d-byte buffer, want at most 64 KiB", c)
 	}
 }

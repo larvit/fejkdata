@@ -13,10 +13,11 @@ type State struct {
 	rand     *rand.Rand
 	counters map[string]uint64
 	today    time.Time
-	// Text is the buffer a render writes its text to, and Ends the ends in it of the columns a
-	// record wrote there. Both outlive a render, so the next one reuses the memory this one grew.
-	Text []byte
-	Ends []int
+	// Text is the buffer a render writes its text to. Columns holds, for each column a record
+	// wrote to Text, its index and then where its text ends in Text. Both outlive a render, so
+	// the next one reuses the memory this one grew.
+	Text    []byte
+	Columns []int
 }
 
 // New builds the state a seed and a date reproduce. It keeps the calendar day the date shows in its

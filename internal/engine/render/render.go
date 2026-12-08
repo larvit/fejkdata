@@ -28,11 +28,24 @@ func Once(s *drawstate.State, n tree.Node) string {
 // rendered renders n into a string of its own.
 func rendered(s *drawstate.State, n tree.Node, env renderEnv) string {
 	start := len(s.Text)
-	return render(s, n, env).owned(s, start).text
+	text := render(s, n, env).owned(s, start).text
+	release(s)
+	return text
 }
 
-// render renders n: a string it holds already, such as a table's cell, or text it writes to
-// s.Text. Take a child this switch renders from a Rendered method of tree/renderedge.go, or
+// keptText is the most memory s.Text keeps from one render to the next, so a generator that once
+// renders a large text doesn't hold that much memory for the rest of its life.
+const keptText = 64 << 10
+
+// release drops s.Text where a render grew it past keptText and nothing is left in it.
+func release(s *drawstate.State) {
+	if len(s.Text) == 0 && cap(s.Text) > keptText {
+		s.Text = nil
+	}
+}
+
+// render renders n. It returns a string where it has one already, such as a table's cell, and
+// otherwise writes the text to s.Text. Take a child this switch renders from a Rendered method of tree/renderedge.go, or
 // tree.RenderEdges doesn't list it and the fences miss it.
 func render(s *drawstate.State, n tree.Node, env renderEnv) readValue {
 	switch n := n.(type) {
