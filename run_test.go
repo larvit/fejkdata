@@ -653,7 +653,7 @@ func TestFakeRunHoldsOnlyTheFirstColumnAndTheColumnsAChildReadsOfItsParentsRows(
 	for child, want := range map[string][]string{
 		`{ "columns": { "post": "{/run.posts as p}{p.community_id}", "tier": "{p.tier}" } }`: {"id", "community_id", "tier"},
 		`{ "columns": { "post": "{/run.posts}", "path": "{/run.posts.path}" } }`:             {"id", "path"},
-		`{ "columns": { "post": "{/run.posts distinct 2 as ps}{ps[2]}" } }`:                  {"id"},
+		`{ "columns": { "post": "{/run.posts unique 2 as ps}{ps[2]}" } }`:                    {"id"},
 	} {
 		files := map[string]string{"posts": lemmyPosts, "comments": child}
 		if got := heldColumns(t, files, "posts", Emit{"posts", 3}, Emit{"comments", 5}); !slices.Equal(got, want) {
