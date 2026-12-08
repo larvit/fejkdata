@@ -759,7 +759,7 @@ A run that can't work is refused with exit code 2 before any row is written:
   no written row or at the wrong one. The error names `/run.customers` as the fix;
 - a child with a count above `0` has a parent with count `0`;
 - a template reads its own rows, or two templates read each other's;
-- an `--emit` names no category, names one twice, or gives a count below `0`;
+- an `--emit` names no category, names one twice, or gives a count that isn't a whole number of `0` or more;
 - the data holds a root category or folder named `run`;
 - a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, names
   one template's target twice, or leaves a name beside a dot empty, as in `auth.`;
@@ -1541,10 +1541,12 @@ no [column](#hidden). A [name](#names) shares the namespace too.
 
 ### Functions
 
-A `{name(args)}` token calls a builtin. Arguments are checked at `New`: a bad
-count, range, country or expression fails fast; an integer may carry a sign or leading
-zeros (`+5` and `05` are `5`); a count of `0` renders nothing, except in `luhn(n)`, which refuses it; bounds are finite; and a length or count above 1048576, or more than 1024 decimal places, is rejected: a render is built
-whole in memory, and one call may not take gigabytes of it. Every builtin draws only from the seed, and a
+A `{name(args)}` token calls a builtin. `New` checks its arguments, so a bad count, range,
+country or expression fails fast. An integer may carry a sign or leading zeros (`+5` and `05`
+are `5`). A count of `0` renders nothing, except in `luhn(n)`, which refuses it. Bounds are
+finite. A render is built whole in memory, so `New` refuses a length above 1048576 or more
+than 1024 decimal places: one call may not ask for gigabytes. `luhn(n)` shares the 1048576
+cap. Every builtin draws only from the seed, and a
 time-based id takes its timestamp from the rng, not the clock. A builtin also receives the output its template has rendered so far, which `{fnr(x)}` uses to complete a number from the digits before it. `born` and a `date` bound relative to `today` also read the date, as their rows below say. The same seed and date repeat the output.
 
 | Function | Kind | Renders |
@@ -1552,6 +1554,7 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{aba()}` | derivation | ABA routing number check digit over the last 8 digits emitted, weighted 3, 7, 1, 3, 7, 1, 3, 7 from the first; fewer than 8 digits read as if zeros came first |
 | `{adddays(d,n)}`, `{adddays(d,n,'layout')}` | computation | the date `d` reads plus `n` days, an integer, field, path or name, negative for earlier; the time of day stays, and the layout is `d`'s unless given ([Date offsets](#date-offsets)) |
 | `{amka(x,d)}` | derivation | a Greek AMKA, 11 digits: the date that `d` reads, written `YYYYMMDD`, as `DDMMYY`; three digits it picks; a tenth digit it picks, odd if `x` is `1`, a man, and even if `x` is `2`, a woman; and the Luhn check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a day outside those years prints no number ([Greek AMKA](docs/locales/el_GR.md)) |
+| `{ascii(x)}` | transform | the value of `x` folded to ASCII ([Transforms](#transforms)) |
 | `{asmenskodas(x,d)}` | derivation | a Lithuanian asmens kodas, 11 digits: the digit for the sex that `x` reads, `1` for a man or `2` for a woman, raised by 2 for each century after the 1800s; the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`; a serial number from 001 to 999 it picks; and the check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no code ([Lithuanian personal codes](docs/locales/lt_LT.md)) |
 | `{base64(n)}` | sample | `n` random bytes, base64 |
 | `{bgmod11(x)}` | derivation | a random digit, then the check digit, that complete the digits emitted so far in this expansion to a number Bankgirot's 11-modul accepts: its digits, weighted 1 to 10 from the right and then 1 again, sum to a multiple of 11; the literal digits `x` count as coming first and are not printed (`0` for none) |
@@ -1573,7 +1576,8 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{isikukood(x,d)}` | derivation | an Estonian isikukood, 11 digits: the digit for the sex that `x` reads, `1` for a man or `2` for a woman, raised by 2 for each century after the 1800s; the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`; a serial number from 001 to 999 it picks; and the check digit. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no code ([Estonian personal codes](docs/locales/et_EE.md)) |
 | `{isin()}` | derivation | ISIN check digit: Luhn over the last 11 digits and capital letters emitted, each letter written as its two-digit value, `A` 10 to `Z` 35 |
 | `{kennitala(d)}` | derivation | an Icelandic kennitala, 10 digits: the date that `d` reads, written `YYYYMMDD`, as `DDMMYY`; `14` or `15`, the digits Registers Iceland's synthetic series has there; the check digit; and `8` for the 1800s, `9` for the 1900s or `0` for the 2000s. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no code, and python-stdnum refuses a final `8` ([Icelandic kennitölur](docs/locales/is_IS.md)) |
-| `{lowercase(x)}`, `{uppercase(x)}`, `{ascii(x)}`, `{slugify(x)}` | transform | a field's value rewritten ([Transforms](#transforms)) |
+| `{lower(n)}` | sample | `n` letters a–z |
+| `{lowercase(x)}` | transform | the value of `x` in lower case ([Transforms](#transforms)) |
 | `{luhn()}`, `{luhn(n)}` | derivation | Luhn check digit over the digits emitted so far in this expansion, or over the last `n` digits of them |
 | `{mod11()}` | derivation | weighted mod-11 check char (weights 2–7 from the right); `X` for 10 |
 | `{nanoid(n)}` | sample | URL-safe Nano ID, `n` chars |
@@ -1587,12 +1591,14 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{reword(text,words)}` | transform | each word of `text` replaced by one drawn from `words` ([Transforms](#transforms)) |
 | `{rodnecislo(x,d)}` | derivation | a Czech rodné číslo: the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`, its month raised by 50 if `x` is `2`, a woman; a slash; three digits it picks; and, for a day from 1954, a check digit, the first nine digits modulo 11. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1880 to 2053, a `date` call within those years or counted from today, or a `born` call, each written `YYYYMMDD`; a day counted from today that falls outside them prints no number ([Czech rodné číslo](docs/locales/cs_CZ.md)) |
 | `{seq()}`, `{seq(name)}` | counter | next integer from 1 in this generator; `name` selects an independent counter |
+| `{slugify(x)}` | transform | the value of `x` folded to ASCII, lower-cased and joined by `-` ([Transforms](#transforms)) |
 | `{socialinsurancenumber(d)}` | derivation | an Austrian social insurance number, 10 digits: a serial number from 100 to 999 it picks, the check digit, and the date that `d` reads, written `YYYYMMDD`, as `DDMMYY`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`; a `born` day outside those years prints no number ([Austrian social insurance numbers](docs/locales/de_AT.md)) |
 | `{steuerid()}` | sample | a German Steueridentifikationsnummer of ELSTER's test series, with a leading zero (see [Steuer-ID](docs/locales/de_DE.md#steuer-id)) |
 | `{tick(start,step,jitter,'layout')}` | counter | a time that steps with each render: `start` plus `step` seconds per render and 0 to `jitter` seconds, below `step`, so renders ascend ([Time steps](#time-steps)) |
 | `{time('layout')}` | sample | a second within a day: `'15:04'`, `'3:04 PM'` |
 | `{ulid()}` | sample | ULID, 26 Crockford base32 chars |
-| `{upper(n)}`, `{lower(n)}` | sample | `n` letters A–Z, a–z |
+| `{upper(n)}` | sample | `n` letters A–Z |
+| `{uppercase(x)}` | transform | the value of `x` in upper case ([Transforms](#transforms)) |
 | `{uuid()}` | sample | UUID v7 (`misc.uuid` ships v4 as data) |
 | `{vin(WMI)}` | sample | a 17-character VIN that starts with the three characters `WMI`, then five random ones, the check character, a model year code, a plant character and six digits of serial. The check character is the weighted sum of the other 16 values, modulo 11, written `X` for 10. A VIN under a real `WMI` may be a real vehicle's |
 
