@@ -741,8 +741,9 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   in the order it picked. The load proves `placed` by the field of `orders` that wrote it, as
   it proves the date of a [date offset](#date-offsets) within one template. So the reading
   template fails to load where that field holds a `null` item, or a tab or a line break in
-  its layout. A `{calc()}` reads a number column by the same proof, and fails to load where
-  the field that wrote the column can print a null or a text that is no number.
+  its layout. A [typed column](#datatype)'s `{calc()}` reads a number column by the same
+  proof, and fails to load where the field that wrote the column can print a null or a text
+  that is no number.
 - **Output.** Under `--format sql` or `pgcopy` everything goes to stdout, and the last
   segment of a template's path is its INSERT or COPY target, so `eu.users` and `us.users`
   both write to `users`. To keep them apart, put each in a schema of its own:
