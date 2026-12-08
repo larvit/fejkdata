@@ -248,7 +248,7 @@ func TestFakeRunRefusesAOneColumnParentThatDrawsAnEmptyRow(t *testing.T) {
 	if err == nil || len(lines) != 0 {
 		t.Fatalf("FakeRun = %v, after %v, want an error before any record", err, lines)
 	}
-	for _, want := range []string{"customers", "second column"} {
+	for _, want := range []string{"customers: record 1 holds", "second column"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("FakeRun = %v, want it to name %s", err, want)
 		}
