@@ -31,7 +31,6 @@
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 1.4 |
 | 843 | 0.10.0 | 834, 840 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 1.1 |
-| 835 | 0.10.0 |  | decision | **Rename a token's `distinct N` to `unique N`, so one word means "never the same value twice", and let a minor release before 1.0.0 change what exists, as semver allows.** | 3 | 1 | 2 | 4 | 5 | 4 by 5, 11 by 2 | 1.0 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 1.3 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
@@ -731,33 +730,6 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/unique_test.go`
 - `record.go`: `Generator.NewRecordTemplate` (small)
-
-### 835. Rename a token's `distinct N` to `unique N`, so one word means "never the same value twice", and let a minor release before 1.0.0 change what exists, as semver allows.
-
-The maintainer chose on 2026-12-08: having both `distinct` and `unique` is confusing, so one word stays, scoped by where it is written. In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` does today; on a record column, item 834's `"unique": true` keeps the run's rows apart. Goal 4.8 asks that a clearer name replace the old one.
-
-`distinct` shipped in v0.9.0, and the README's Versioning table makes a spelling a load rejects that it accepted a major change. The maintainer chose to rename it in 0.10.0 instead, and to change the Versioning section: before 1.0.0, a minor may change what exists, and its changelog section lists each such change under Breaking, as semver's rule for 0.y.z allows. A patch still changes nothing in the table but what a seed draws. From 1.0.0 the table holds as it stands.
-
-- `distinct` no longer loads. Its error names the replacement, as `{day unique 2 joined ','}` (goal 5): a template written for 0.9.0 gets the fix, not a bare refusal.
-- ` unique ` is reserved in names in place of ` distinct `, as `checkClauseWords` reserves the words that open a clause.
-- The code's names follow: `grammar.Distinct` becomes `grammar.Unique`, and so on, so the code says what the docs say.
-- The decision "A distinct draw is `distinct N` after any `where` and before `as`" is revised to the new word, citing this item.
-- The CHANGELOG's Breaking names the rename and the Versioning change.
-
-Touches:
-
-- `internal/grammar/where.go`: `distinctWord`, `Distinct`, `distinctClause`, `parseDistinct`, `distinctCount`, `parseJoined` (small)
-- `internal/grammar/format.go`: `Token` (small), `bodyToken` (small)
-- `internal/grammar/identifier.go`: `checkClauseWords`
-- `internal/grammar/where_test.go`
-- `internal/engine/tree/name.go`: `NameBinding`, `NameBinding.Distinct`
-- `internal/engine/load/read.go`: `drawOf` (small), `memberRead`, `readsAllMembers`
-- `internal/engine/load/where.go`: `newValueDraw` (small)
-- `internal/engine/render/pick.go`: `namedPick` (small)
-- `distinct_test.go`
-- `where_test.go`
-- `README.md`: `### Distinct draws`, `## Versioning`, `### Filters` (small)
-- `CHANGELOG.md`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
