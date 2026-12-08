@@ -16,13 +16,13 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
+| 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 4 | 2 | 2 | 6 | 7 | 1 by 4, 2.1 by 3 | 0.4 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
@@ -388,75 +388,6 @@
 
 ## Details
 
-### 820. Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.
-
-Chatwoot stores phones as E.164 and checks `\A\+[1-9]\d{1,14}\z`; CRMs such as Twenty store the calling code and the national number apart. `international` holds spaces (`+46 72 973 71 05`), and the French and Swedish parts hold spaces too, so both studies built the number by hand, the French and Swedish ones away from the shipped numbering plans. The calling code is in `misc.territory[<code>].calling-code`. Data only, no language change. Item 583 adds odd phone numbers, not this form.
-
-Eleven locales hold `phone-mobile` and `phone-fixed`. How a number loses its spaces is not predictable, since no transform strips them: the list names whole each file that writes a spaced part of a number, and the importers that write the Danish, Norwegian and Lithuanian prefix tables.
-
-Touches:
-
-- `data/da_DK/.fejkdata.json`: `index` (small)
-- `data/da_DK/phone-fixed.json`
-- `data/da_DK/phone-mobile.json`
-- `data/da_DK/phone.json`
-- `data/da_DK/phone-fixed-prefix.tsv`
-- `data/da_DK/phone-mobile-prefix.tsv`
-- `data/de_DE/.fejkdata.json`: `index` (small)
-- `data/de_DE/phone-fixed.json`
-- `data/de_DE/phone-mobile.json`
-- `data/en_US/.fejkdata.json`: `index` (small)
-- `data/en_US/phone-fixed.json`
-- `data/en_US/phone-mobile.json`
-- `data/et_EE/.fejkdata.json`: `index` (small)
-- `data/et_EE/phone-fixed.json`
-- `data/et_EE/phone-mobile.json`
-- `data/fi_FI/.fejkdata.json`: `index` (small)
-- `data/fi_FI/phone-fixed.json`
-- `data/fi_FI/phone-mobile.json`
-- `data/fi_FI/phone-subscriber.json`
-- `data/fr_FR/.fejkdata.json`: `index` (small)
-- `data/fr_FR/phone-fixed.json`
-- `data/fr_FR/phone-mobile.json`
-- `data/fr_FR/phone-fixed-prefix.tsv`
-- `data/fr_FR/phone-mobile-prefix.tsv`
-- `data/lt_LT/.fejkdata.json`: `index` (small)
-- `data/lt_LT/phone-fixed.json`
-- `data/lt_LT/phone-mobile.json`
-- `data/lt_LT/phone-fixed-prefix.tsv`
-- `data/lt_LT/phone-mobile-prefix.tsv`
-- `data/lv_LV/.fejkdata.json`: `index` (small)
-- `data/lv_LV/phone-fixed.json`
-- `data/lv_LV/phone-mobile.json`
-- `data/nb_NO/.fejkdata.json`: `index` (small)
-- `data/nb_NO/phone-fixed.json`
-- `data/nb_NO/phone-mobile.json`
-- `data/nb_NO/phone.json`
-- `data/nb_NO/phone-fixed-prefix.tsv`
-- `data/nb_NO/phone-mobile-prefix.tsv`
-- `data/nn_NO/.fejkdata.json`: `index` (small)
-- `data/nn_NO/phone-fixed.json`
-- `data/nn_NO/phone-mobile.json`
-- `data/sv_SE/.fejkdata.json`: `index` (small)
-- `data/sv_SE/phone-fixed.json`
-- `data/sv_SE/phone-mobile.json`
-- `data/sv_SE/phone-subscriber.json`
-- `data-import/phone-dk.py`
-- `data-import/phone-lt.py`
-- `data-import/phone-no.py`
-- `data/locale_phone_test.go`
-- `data/locales_test.go`: `phone` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `docs/locales/da_DK.md`: `## Danish phone numbers` (small)
-- `docs/locales/de_DE.md`: `## German phone numbers` (small)
-- `docs/locales/en_US.md`: `## US phone numbers` (small)
-- `docs/locales/et_EE.md`: `## Estonian phone numbers` (small)
-- `docs/locales/fi_FI.md`: `## Finnish phone numbers` (small)
-- `docs/locales/fr_FR.md`: `## French phone numbers` (small)
-- `docs/locales/lt_LT.md`: `## Lithuanian phone numbers` (small)
-- `docs/locales/lv_LV.md`: `## Latvian phone numbers` (small)
-- `docs/locales/nb_NO.md`: `## Norwegian phone numbers` (small)
-- `docs/locales/sv_SE.md`: `## Swedish phone numbers` (small)
 
 ### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
 
@@ -569,6 +500,84 @@ Touches:
 - `reference_test.go`
 - `cli/emit_test.go`
 - `README.md`: `### Names` (small), `### Linked templates`
+
+### 820. Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.
+
+Chatwoot stores phones as E.164 and checks `\A\+[1-9]\d{1,14}\z`; CRMs such as Twenty store the calling code and the national number apart. `international` holds spaces (`+46 72 973 71 05`), and the French and Swedish parts hold spaces too, so both studies built the number by hand, the French and Swedish ones away from the shipped numbering plans. The calling code is in `misc.territory[<code>].calling-code`. Data only, no language change. Item 583 adds odd phone numbers, not this form.
+
+Twelve locales hold `phone-mobile` and `phone-fixed`, `en_GB` among them. How a number loses its spaces is not predictable, since no transform strips them: the list names whole each file that writes a spaced part of a number, and the importers that write the Danish, Norwegian and Lithuanian prefix tables.
+
+Two facts shape the design. No transform strips spaces, so each digits-only part is built from digit-only parts, and the spaced forms join those parts with spaces. A table cell holds no fields: `{a.subscriber.digits}` fails to load with `"subscriber" is a column, and a cell holds no fields`, even through a hidden field bound to the cell. So a subscriber cell that draws a spaced template per length class, such as `{.phone-subscriber.digits-5-6}` in `data/sv_SE/phone-area.tsv` or `{.phone-subscriber.mobile-6-8}` in the Finnish prefix tables, can't give a digits-only twin of the number it draws.
+
+Touches:
+
+- `data/da_DK/.fejkdata.json`: `index` (small)
+- `data/da_DK/phone-fixed.json`
+- `data/da_DK/phone-mobile.json`
+- `data/da_DK/phone.json`
+- `data/da_DK/phone-fixed-prefix.tsv`
+- `data/da_DK/phone-mobile-prefix.tsv`
+- `data/en_GB/.fejkdata.json`: `index` (small)
+- `data/en_GB/phone-fixed.json`
+- `data/en_GB/phone-mobile.json`
+- `data/en_GB/phone-fixed-prefix.tsv`
+- `data/en_GB/phone-mobile-prefix.tsv`
+- `data/de_DE/.fejkdata.json`: `index` (small)
+- `data/de_DE/phone-fixed.json`
+- `data/de_DE/phone-mobile.json`
+- `data/en_US/.fejkdata.json`: `index` (small)
+- `data/en_US/phone-fixed.json`
+- `data/en_US/phone-mobile.json`
+- `data/et_EE/.fejkdata.json`: `index` (small)
+- `data/et_EE/phone-fixed.json`
+- `data/et_EE/phone-mobile.json`
+- `data/fi_FI/.fejkdata.json`: `index` (small)
+- `data/fi_FI/phone-fixed.json`
+- `data/fi_FI/phone-mobile.json`
+- `data/fi_FI/phone-subscriber.json`
+- `data/fr_FR/.fejkdata.json`: `index` (small)
+- `data/fr_FR/phone-fixed.json`
+- `data/fr_FR/phone-mobile.json`
+- `data/fr_FR/phone-fixed-prefix.tsv`
+- `data/fr_FR/phone-mobile-prefix.tsv`
+- `data/lt_LT/.fejkdata.json`: `index` (small)
+- `data/lt_LT/phone-fixed.json`
+- `data/lt_LT/phone-mobile.json`
+- `data/lt_LT/phone-fixed-prefix.tsv`
+- `data/lt_LT/phone-mobile-prefix.tsv`
+- `data/lv_LV/.fejkdata.json`: `index` (small)
+- `data/lv_LV/phone-fixed.json`
+- `data/lv_LV/phone-mobile.json`
+- `data/nb_NO/.fejkdata.json`: `index` (small)
+- `data/nb_NO/phone-fixed.json`
+- `data/nb_NO/phone-mobile.json`
+- `data/nb_NO/phone.json`
+- `data/nb_NO/phone-fixed-prefix.tsv`
+- `data/nb_NO/phone-mobile-prefix.tsv`
+- `data/nn_NO/.fejkdata.json`: `index` (small)
+- `data/nn_NO/phone-fixed.json`
+- `data/nn_NO/phone-mobile.json`
+- `data/sv_SE/.fejkdata.json`: `index` (small)
+- `data/sv_SE/phone-fixed.json`
+- `data/sv_SE/phone-mobile.json`
+- `data/sv_SE/phone-subscriber.json`
+- `data-import/phone-dk.py`
+- `data-import/phone-lt.py`
+- `data-import/phone-no.py`
+- `data/locale_phone_test.go`
+- `data/locales_test.go`: `phone` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/da_DK.md`: `## Danish phone numbers` (small)
+- `docs/locales/de_DE.md`: `## German phone numbers` (small)
+- `docs/locales/en_GB.md`: `## British phone numbers` (small)
+- `docs/locales/en_US.md`: `## US phone numbers` (small)
+- `docs/locales/et_EE.md`: `## Estonian phone numbers` (small)
+- `docs/locales/fi_FI.md`: `## Finnish phone numbers` (small)
+- `docs/locales/fr_FR.md`: `## French phone numbers` (small)
+- `docs/locales/lt_LT.md`: `## Lithuanian phone numbers` (small)
+- `docs/locales/lv_LV.md`: `## Latvian phone numbers` (small)
+- `docs/locales/nb_NO.md`: `## Norwegian phone numbers` (small)
+- `docs/locales/sv_SE.md`: `## Swedish phone numbers` (small)
 
 ### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
 
