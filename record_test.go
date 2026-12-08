@@ -217,6 +217,7 @@ func TestRecordCSVQuotesWhereEncodingCSVQuotes(t *testing.T) {
 		{"a leading space", " x", `" x"`},
 		{"a leading no-break space", " x", "\" x\""},
 		{"a carriage return", "a\rb", "\"a\rb\""},
+		{"a leading quote", `"a"b`, `"""a""b"`},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			value, want := c.value, c.want
