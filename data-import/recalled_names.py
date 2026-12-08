@@ -1,6 +1,8 @@
-"""A language model's recall of names, as a script lists it."""
+"""A language model's recall of names, as a script lists it, and the name tables a script writes."""
+import argparse
 import sys
 from collections.abc import Collection, Sequence
+from pathlib import Path
 
 import tsv
 
@@ -34,3 +36,22 @@ def ranked(top: Sequence[tuple[str, int]], recalled: str, what: str) -> list[tup
 		rows.append((name, smallest * len(top) // rank))
 	last = smallest * len(top) // (len(top) + len(ordered))
 	return rows + [(name, last) for name in rarer]
+
+
+def firsts(girls: str, boys: str, top: int) -> list[dict[str, object]]:
+	"""The rows (name, sex, count) of recalled girls' and boys' names, each weighed as `weighted` does."""
+	rows: list[dict[str, object]] = []
+	for sex, what, text in (("f", "girls", girls), ("m", "boys", boys)):
+		rows += [{"name": name, "sex": sex, "count": n} for name, n in weighted(what, text, top)]
+	return rows
+
+
+def write(doc: str, out: Path, firsts: list[dict[str, object]], lasts: list[dict[str, object]]) -> None:
+	"""Write first-name.tsv and last-name.tsv, sorted, into `--out`, which defaults to `out`; last-name.tsv has a sex column where its rows have one."""
+	p = argparse.ArgumentParser(description=doc.splitlines()[0])
+	p.add_argument("--out", default=str(out))
+	folder = Path(p.parse_args().out)
+	folder.mkdir(parents=True, exist_ok=True)
+	for name, rows in (("first-name.tsv", firsts), ("last-name.tsv", lasts)):
+		columns = ["name", "sex", "count"] if "sex" in rows[0] else ["name", "count"]
+		tsv.write(folder / name, columns, sorted(rows, key=lambda r: (str(r["name"]), str(r.get("sex", "")))))

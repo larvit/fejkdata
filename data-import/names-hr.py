@@ -12,11 +12,9 @@
   no count under 10 and states no licence. Its 2011 files on data.gov.hr, the commonest surnames by municipality and
   first names by county, state "Licence not specified". Valid until such a file exists.
 """
-import argparse
 from pathlib import Path
 
 import recalled_names
-import tsv
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "hr_HR"
 TOP = 100000
@@ -102,21 +100,8 @@ def lasts() -> list[dict[str, object]]:
 	return [{"name": name, "count": n} for name, n in recalled_names.weighted("last names", LAST_RECALLED, TOP)]
 
 
-def firsts() -> list[dict[str, object]]:
-	"""The rows (name, sex, count) of the first names."""
-	rows: list[dict[str, object]] = []
-	for sex, what, text in (("f", "girls", GIRLS_RECALLED), ("m", "boys", BOYS_RECALLED)):
-		rows += [{"name": name, "sex": sex, "count": n} for name, n in recalled_names.weighted(what, text, TOP)]
-	return rows
-
-
 def main() -> None:
-	p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-	p.add_argument("--out", default=str(OUT))
-	out = Path(p.parse_args().out)
-	out.mkdir(parents=True, exist_ok=True)
-	tsv.write(out / "first-name.tsv", ["name", "sex", "count"], sorted(firsts(), key=lambda r: (str(r["name"]), str(r["sex"]))))
-	tsv.write(out / "last-name.tsv", ["name", "count"], sorted(lasts(), key=lambda r: str(r["name"])))
+	recalled_names.write(__doc__, OUT, recalled_names.firsts(GIRLS_RECALLED, BOYS_RECALLED, TOP), lasts())
 
 
 if __name__ == "__main__":

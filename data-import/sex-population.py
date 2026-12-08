@@ -1,74 +1,19 @@
-"""Rebuild data/sv_SE/sex.tsv, nb_NO/sex.tsv, da_DK/sex.tsv, fi_FI/sex.tsv, de_DE/sex.tsv, et_EE/sex.tsv, lt_LT/sex.tsv, lv_LV/sex.tsv, fr_FR/sex.tsv, en_US/sex.tsv, kl_GL/sex.tsv, is_IS/sex.tsv, de_AT/sex.tsv, nl_BE/sex.tsv, bg_BG/sex.tsv, hr_HR/sex.tsv, el_CY/sex.tsv, el_GR/sex.tsv, cs_CZ/sex.tsv, en_IE/sex.tsv, hu_HU/sex.tsv, it_IT/sex.tsv, fr_LU/sex.tsv, mt_MT/sex.tsv and en_GB/sex.tsv: the people of each sex.
+"""Rebuild data/<locale>/sex.tsv for each locale of LOCALES: the people of each sex.
 
     data-import/sex-population.py [--cache DIR] [--out-dir DIR]
 
-- sv_SE: SCB's table BefolkningR1860N, the population at the end of 2024 (CC0 1.0, "Källa: SCB")
-- nb_NO: Statistics Norway's StatBank table 07459, the population on 1 January 2026, all ages summed
-  (CC BY 4.0, "Kilde: Statistisk sentralbyrå")
-- da_DK: Statistics Denmark's table FOLK1A, the population on 1 January 2026 (CC BY 4.0, "Kilde: Danmarks Statistik")
-- fi_FI: Statistics Finland's table 11rb, the population on 31 December 2025 (CC BY 4.0, "Source: Statistics Finland")
-- de_DE: Eurostat's table demo_pjan, the population of Germany on 1 January 2025, from the Federal Statistical
-  Office (CC BY 4.0, "Source: Eurostat")
-- et_EE: Eurostat's table demo_pjan, the population of Estonia on 1 January 2025, from Statistics Estonia
-  (CC BY 4.0, "Source: Eurostat")
-- lt_LT: Eurostat's table demo_pjan, the population of Lithuania on 1 January 2025, from Statistics Lithuania
-  (CC BY 4.0, "Source: Eurostat")
-- lv_LV: Eurostat's table demo_pjan, the population of Latvia on 1 January 2025, from the Central Statistical Bureau
-  of Latvia (CC BY 4.0, "Source: Eurostat")
-- fr_FR: Eurostat's table demo_pjan, the population of France on 1 January 2025, from INSEE (CC BY 4.0,
-  "Source: Eurostat"); Eurostat marks the figure provisional
-- en_US: the Census Bureau's national population estimates by age and sex, the resident population on
-  1 July 2024 (vintage 2024, public domain)
-- kl_GL: Statistics Greenland's table BEXSTA, the population on 1 January 2026, all ages summed ("Data and content
-  may be used with attribution", footer of stat.gl/en); a cell it leaves out and marks "-" counts zero
-- is_IS: Eurostat's table demo_pjan, the population of Iceland on 1 January 2025, from Statistics Iceland (CC BY 4.0,
-  "Source: Eurostat")
-- de_AT: Eurostat's table demo_pjan, the population of Austria on 1 January 2025, from Statistics Austria (CC BY 4.0,
-  "Source: Eurostat")
-- nl_BE: the people of Belgium as a whole, not of Flanders: Statbel's population structure table has the Flemish
-  Region's, but would add a second import for weights that no draw of `nl_BE.person` reads. Eurostat's table
-  demo_pjan, the population of Belgium on 1 January 2025, from Statbel (CC BY 4.0,
-  "Source: Eurostat")
-- bg_BG: Eurostat's table demo_pjan, the population of Bulgaria on 1 January 2025, from the National Statistical
-  Institute; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
-- hr_HR: Eurostat's table demo_pjan, the population of Croatia on 1 January 2025, from the Croatian Bureau of
-  Statistics; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
-- el_CY: Eurostat's table demo_pjan, the population of Cyprus on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- el_GR: Eurostat's table demo_pjan, the population of Greece on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- en_IE: Eurostat's table demo_pjan, the population of Ireland on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- cs_CZ: Eurostat's table demo_pjan, the population of Czechia on 1 January 2025; Eurostat's licence is CC BY 4.0, and its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- hu_HU: Eurostat's table demo_pjan, the population of Hungary on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- it_IT: Eurostat's table demo_pjan, the population of Italy on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- fr_LU: Eurostat's table demo_pjan, the population of Luxembourg on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- mt_MT: Eurostat's table demo_pjan, the population of Malta on 1 January 2025; Eurostat's licence is CC BY 4.0, and
-  its credit is "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- en_GB: the ONS's mid-2025 population estimates for the UK, the column of the United Kingdom (K02000001) in sheet
-  MYE1, the population on 30 June 2025. Its licence is the Open Government Licence v3.0, and its credit is
-  "Source: Office for National Statistics licensed under the Open Government Licence v3.0"
-
-The names are ours: `kvinna` and `man`, `kvinne` and `mann`, `kvinde` and `mand`, `nainen` and `mies`, `Frau` and `Mann`, `naine` and `mees`, `moteris` and `vyras`, `sieviete` and `vīrietis`, `femme` and `homme`, `female` and `male`, `arnaq` and `angut`, `kona` and `karl`, `vrouw` and `man`, `жена` and `мъж`, `žena` and `muškarac`, `γυναίκα` and `άνδρας`, `žena` and `muž`, `nő` and `férfi`, `donna` and `uomo`, `mara` and `raġel`.
+DATA-LICENSES.md names each locale's source, licence and credit. Each count is the whole population,
+all ages summed. nl_BE counts the people of Belgium as a whole, not of Flanders: Statbel's population
+structure table has the Flemish Region's, but would add a second import for weights that no draw of
+`nl_BE.person` reads. A cell Statistics Greenland leaves out and marks "-" counts zero. The names of
+the sexes are ours.
 """
 import argparse
 import csv
 import io
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -87,7 +32,6 @@ CENSUS = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/nat
 ROOT = Path(__file__).resolve().parent.parent / "data"
 CACHE = Path(__file__).resolve().parent / "cache"
 JSON = {"Content-Type": "application/json"}
-NAMES = {"sv_SE": ("kvinna", "man"), "nb_NO": ("kvinne", "mann"), "da_DK": ("kvinde", "mand"), "fi_FI": ("nainen", "mies"), "de_DE": ("Frau", "Mann"), "et_EE": ("naine", "mees"), "lt_LT": ("moteris", "vyras"), "lv_LV": ("sieviete", "vīrietis"), "fr_FR": ("femme", "homme"), "en_US": ("female", "male"), "kl_GL": ("arnaq", "angut"), "is_IS": ("kona", "karl"), "de_AT": ("Frau", "Mann"), "nl_BE": ("vrouw", "man"), "bg_BG": ("жена", "мъж"), "hr_HR": ("žena", "muškarac"), "el_CY": ("γυναίκα", "άνδρας"), "el_GR": ("γυναίκα", "άνδρας"), "cs_CZ": ("žena", "muž"), "en_IE": ("female", "male"), "hu_HU": ("nő", "férfi"), "it_IT": ("donna", "uomo"), "fr_LU": ("femme", "homme"), "mt_MT": ("mara", "raġel"), "en_GB": ("female", "male")}
 
 
 def post(url: str, cache: str, name: str, query: object) -> Any:
@@ -133,86 +77,16 @@ def denmark(cache: str) -> tuple[int, int]:
 	return counts["Kvinder"], counts["Mænd"]
 
 
-def eurostat(cache: str, geo: str) -> tuple[int, int]:
-	"""(women, men) of a country on 1 January 2025."""
-	cube = json.loads(source.fetch(EUROSTAT.format(geo=geo), cache, f"eurostat-demo_pjan-{geo}-2025.json", magic=b"{"))
-	sexes = cube["dimension"]["sex"]["category"]
-	if cube["id"] != ["freq", "unit", "age", "sex", "geo", "time"] or cube["size"] != [1, 1, 1, 2, 1, 1] or sexes["label"] != {"M": "Males", "F": "Females"}:
-		sys.exit(f"table demo_pjan answers {cube['id']} of sizes {cube['size']} with sexes {sexes['label']}, not the Males and Females of {geo} in 2025")
-	counts = {code: cube["value"][str(i)] for code, i in sexes["index"].items()}
-	return counts["F"], counts["M"]
-
-
-def germany(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "DE")
-
-
-def estonia(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "EE")
-
-
-def lithuania(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "LT")
-
-
-def latvia(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "LV")
-
-
-def france(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "FR")
-
-
-def austria(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "AT")
-
-
-def belgium(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "BE")
-
-
-def bulgaria(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "BG")
-
-
-def croatia(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "HR")
-
-
-def cyprus(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "CY")
-
-
-def greece(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "EL")
-
-
-def czechia(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "CZ")
-
-
-def ireland(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "IE")
-
-
-def hungary(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "HU")
-
-
-def italy(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "IT")
-
-
-def luxembourg(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "LU")
-
-
-def malta(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "MT")
-
-
-def iceland(cache: str) -> tuple[int, int]:
-	return eurostat(cache, "IS")
+def eurostat(geo: str) -> Callable[[str], tuple[int, int]]:
+	"""A reader of (women, men) of a country on 1 January 2025, from Eurostat's table demo_pjan."""
+	def read(cache: str) -> tuple[int, int]:
+		cube = json.loads(source.fetch(EUROSTAT.format(geo=geo), cache, f"eurostat-demo_pjan-{geo}-2025.json", magic=b"{"))
+		sexes = cube["dimension"]["sex"]["category"]
+		if cube["id"] != ["freq", "unit", "age", "sex", "geo", "time"] or cube["size"] != [1, 1, 1, 2, 1, 1] or sexes["label"] != {"M": "Males", "F": "Females"}:
+			sys.exit(f"table demo_pjan answers {cube['id']} of sizes {cube['size']} with sexes {sexes['label']}, not the Males and Females of {geo} in 2025")
+		counts = {code: cube["value"][str(i)] for code, i in sexes["index"].items()}
+		return counts["F"], counts["M"]
+	return read
 
 
 def finland(cache: str) -> tuple[int, int]:
@@ -264,13 +138,43 @@ def britain(cache: str) -> tuple[int, int]:
 	return women, men
 
 
+# Each locale's reader of (women, men), and its names for women and men.
+LOCALES = {
+	"sv_SE": (sweden, "kvinna", "man"),
+	"nb_NO": (norway, "kvinne", "mann"),
+	"da_DK": (denmark, "kvinde", "mand"),
+	"fi_FI": (finland, "nainen", "mies"),
+	"de_DE": (eurostat("DE"), "Frau", "Mann"),
+	"et_EE": (eurostat("EE"), "naine", "mees"),
+	"lt_LT": (eurostat("LT"), "moteris", "vyras"),
+	"lv_LV": (eurostat("LV"), "sieviete", "vīrietis"),
+	"fr_FR": (eurostat("FR"), "femme", "homme"),
+	"en_US": (america, "female", "male"),
+	"kl_GL": (greenland, "arnaq", "angut"),
+	"is_IS": (eurostat("IS"), "kona", "karl"),
+	"de_AT": (eurostat("AT"), "Frau", "Mann"),
+	"nl_BE": (eurostat("BE"), "vrouw", "man"),
+	"bg_BG": (eurostat("BG"), "жена", "мъж"),
+	"hr_HR": (eurostat("HR"), "žena", "muškarac"),
+	"el_CY": (eurostat("CY"), "γυναίκα", "άνδρας"),
+	"el_GR": (eurostat("EL"), "γυναίκα", "άνδρας"),
+	"cs_CZ": (eurostat("CZ"), "žena", "muž"),
+	"en_IE": (eurostat("IE"), "female", "male"),
+	"hu_HU": (eurostat("HU"), "nő", "férfi"),
+	"it_IT": (eurostat("IT"), "donna", "uomo"),
+	"fr_LU": (eurostat("LU"), "femme", "homme"),
+	"mt_MT": (eurostat("MT"), "mara", "raġel"),
+	"en_GB": (britain, "female", "male"),
+}
+
+
 def main() -> None:
 	p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	p.add_argument("--cache", default=str(CACHE))
 	p.add_argument("--out-dir", default=str(ROOT))
 	a = p.parse_args()
-	for locale, read in (("sv_SE", sweden), ("nb_NO", norway), ("da_DK", denmark), ("fi_FI", finland), ("de_DE", germany), ("et_EE", estonia), ("lt_LT", lithuania), ("lv_LV", latvia), ("fr_FR", france), ("en_US", america), ("kl_GL", greenland), ("is_IS", iceland), ("de_AT", austria), ("nl_BE", belgium), ("bg_BG", bulgaria), ("hr_HR", croatia), ("el_CY", cyprus), ("el_GR", greece), ("cs_CZ", czechia), ("en_IE", ireland), ("hu_HU", hungary), ("it_IT", italy), ("fr_LU", luxembourg), ("mt_MT", malta), ("en_GB", britain)):
-		(women, men), (woman, man) = read(a.cache), NAMES[locale]
+	for locale, (read, woman, man) in LOCALES.items():
+		women, men = read(a.cache)
 		tsv.write(Path(a.out_dir) / locale / "sex.tsv", ["code", "name", "count"], [{"code": "f", "name": woman, "count": women}, {"code": "m", "name": man, "count": men}])
 
 
