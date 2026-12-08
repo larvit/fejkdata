@@ -1007,7 +1007,7 @@ values it leads to, and a uuid's counts already exceed 2^64.
 - Adding a template to a run doesn't change the rows another template draws under the same `--seed`: each template draws from the seed and its own path.
 - Each template's rows come out together, parents first, so a SQL load never sees a dangling key.
 
-The library's `FakeRun` is the run, since the CLI reads only the library's public API. It loads the data once per template, parents first, and lays the parents each template reads over the data as tables at `/run.<template>`. So the engine draws a parent's row as it draws any table's, and a run adds no way to draw. Before the first row it loads every template and renders each parent's rows, which is how a load error comes ahead of any output.
+The library's `FakeRun` is the run, since the CLI reads only the library's public API. It loads the data once, holding back each category that reads a template's rows until a template first reaches it, and adds each parent's rows to the data as a table at `/run.<template>`, parents first. So the engine draws a parent's row as it draws any table's, and a run adds no way to draw. Before the first row it renders each parent's rows and one record of every other template, which loads every template, and is how a load error comes ahead of any output.
 
 Five limits follow, and each is accepted:
 

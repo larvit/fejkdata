@@ -298,8 +298,9 @@ func (p Plan) IsRead(template string) bool {
 	return false
 }
 
-// ReadsRows reports whether category reads the rows of a run, itself or through what it references.
-// Such a category can load only once those rows are written.
+// ReadsRows reports whether category reads a path under /run, itself or through what it references.
+// Such a category can load only once the rows it reads are written, and never where the run
+// writes no such rows.
 func (p Plan) ReadsRows(category string) bool {
 	return len(p.rows[category]) > 0 || len(p.unnamed[category]) > 0
 }
