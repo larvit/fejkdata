@@ -375,7 +375,7 @@ func TestRunRecordRejectsARepeatOnACategoryReadByReference(t *testing.T) {
 	if code != 1 || !strings.Contains(errb, "carries repeat 3") {
 		t.Errorf("record on a repeating path = %d, %q; want exit 1 naming the repeat", code, errb)
 	}
-	code, out, errb := runOut(content, "--format", "ndjson", "--seed", "1")
+	code, out, errb := runOut(strings.Replace(content, `"separator":"|",`, "", 1), "--format", "ndjson", "--seed", "1")
 	if code != 0 || strings.Count(out, "\n") != 3 || !strings.HasPrefix(out, `{"a":"`) {
 		t.Errorf("a repeating template on stdin = %d, %q, stderr %q; want its repeat as 3 records", code, out, errb)
 	}
