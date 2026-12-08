@@ -4212,3 +4212,7 @@ Read most (opens and searches):
 - `run.go` 3
 - `data/en_US/address.json` 1
 - `internal/engine/entry.go` 1
+
+## Reading cost, chunk 36d48dc3e18e, finished 2026-12-08T10:46:46Z
+
+75915 new input tokens before the first commit.
