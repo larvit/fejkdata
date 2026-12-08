@@ -217,11 +217,7 @@ func tokenReads(t grammar.Token) (own []string, clause []clauseSpelling) {
 // newOp. checkTokens proved every token valid.
 func compileFormat(t *tree.Template, l *tree.LoadFinds) (tree.FormatOps, error) {
 	var ops []tree.Op
-	grow := 0
 	for _, tok := range t.Tokens() {
-		if tok.Kind == grammar.LiteralRun {
-			grow += len(tok.Lit)
-		}
 		if tok.Kind == grammar.NameBind && tok.Where == nil && tok.Distinct == nil {
 			continue
 		}
@@ -231,7 +227,7 @@ func compileFormat(t *tree.Template, l *tree.LoadFinds) (tree.FormatOps, error) 
 		}
 		ops = append(ops, op)
 	}
-	return tree.NewFormatOps(ops, grow), nil
+	return tree.NewFormatOps(ops), nil
 }
 
 // compileOp compiles the reads of tok's op: a call's operands, a path read's alternatives, and the

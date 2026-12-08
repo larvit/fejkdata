@@ -1,5 +1,5 @@
-// Package drawstate holds a generator's seeded randomness, its {seq()} counters and the date it
-// treats as today.
+// Package drawstate holds a generator's seeded randomness, its {seq()} counters, the date it
+// treats as today and the buffers its renders write to.
 package drawstate
 
 import (
@@ -13,6 +13,10 @@ type State struct {
 	rand     *rand.Rand
 	counters map[string]uint64
 	today    time.Time
+	// Text is the buffer a render writes its text to, and Ends the ends in it of the columns a
+	// record wrote there. Both outlive a render, so the next one reuses the memory this one grew.
+	Text []byte
+	Ends []int
 }
 
 // New builds the state a seed and a date reproduce. It keeps the calendar day the date shows in its

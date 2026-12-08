@@ -11,7 +11,7 @@ import (
 var egnWeights = [9]int{2, 4, 8, 5, 10, 9, 7, 3, 6}
 
 func egnPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex, date := provenDigit("egn", operands[0]), operands[1]
 		d, ok := IDDate(date)
 		if !ok {

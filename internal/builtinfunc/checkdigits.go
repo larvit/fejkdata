@@ -126,5 +126,5 @@ func vin(r rng, wmi string) string {
 
 func vinPrep(a []string, _ parsed) Call {
 	wmi := a[0]
-	return func(s *drawstate.State, _ string, _ []string) string { return vin(s, wmi) }
+	return func(s *drawstate.State, _ []byte, _ []string) string { return vin(s, wmi) }
 }

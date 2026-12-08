@@ -20,7 +20,7 @@ var kennitalaSyntheticDigits = [2]string{"14", "15"}
 // names the century. It prints no number for a day outside 1800 to 2099, which the load can't refuse
 // where the day counts from today, a date it doesn't see.
 func kennitalaPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		d, ok := IDDate(operands[0])
 		if !ok {
 			return ""

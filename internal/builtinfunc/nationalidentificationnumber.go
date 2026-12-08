@@ -11,7 +11,7 @@ import (
 // draws the three digits evenly. OECD's sheet on Luxembourg's tax identification numbers makes the
 // check digits the Luhn digit and the Verhoeff digit, each over the first 11.
 func nationalIdentificationNumberPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		d, ok := IDDate(operands[0])
 		if !ok {
 			return ""

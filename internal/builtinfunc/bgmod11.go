@@ -16,8 +16,8 @@ func bgmod11Arg(a []string) error {
 
 func bgmod11Prep(a []string, _ parsed) Call {
 	weighted := a[0]
-	return func(s *drawstate.State, emitted string, _ []string) string {
-		tails := bgmod11Tails(weighted + digitsOf(emitted))
+	return func(s *drawstate.State, emitted []byte, _ []string) string {
+		tails := bgmod11Tails(weighted + digitsOf(string(emitted)))
 		return tails[s.IntN(len(tails))]
 	}
 }

@@ -11,7 +11,7 @@ import (
 // digit is 1 for a man and 2 for a woman born in the 1900s, and 3 and 4 for the 1800s and 2000s. It
 // draws no serial whose check digit would be 10, which the register never issues.
 func personalIdentificationNumberPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex := provenDigit("personalidentificationnumber", operands[0])
 		d, ok := IDDate(operands[1])
 		if !ok {

@@ -96,7 +96,7 @@ func bgmod11TailsDrawnAfter5And1234(t *testing.T, draws int) map[string]bool {
 	s := drawstate.New(1, time.Time{})
 	seen := map[string]bool{}
 	for range draws {
-		tail := call(s, "1 2-3 4", nil)
+		tail := call(s, []byte("1 2-3 4"), nil)
 		if !bankgirotMod11Valid("51234" + tail) {
 			t.Fatalf("5 and 1 2-3 4 completed by %q, which Bankgirot's 11-modul refuses", tail)
 		}

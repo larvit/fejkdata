@@ -182,6 +182,7 @@ func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.PinS
 	env = env.at(leaf, pins)
 	env.pick, env.pickAt = p, slot
 	d := p.level(slot)
-	d.value, d.read = renderLeaf(s, leaf, env), true
+	start := len(s.Text)
+	d.value, d.read = renderLeaf(s, leaf, env).owned(s, start), true
 	return d.value
 }

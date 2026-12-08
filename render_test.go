@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"reflect"
 	"slices"
-	"strconv"
 	"strings"
 	"testing"
 
@@ -12,45 +11,12 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/render"
 	"github.com/larvit/fejkdata/internal/engine/tree"
-	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
 func TestRecursionHasNoDepthLimit(t *testing.T) {
 	tmpl := strings.Repeat(`{"format":"{a}","a":`, 50) + `"deep"` + strings.Repeat("}", 50)
 	if got := mustRender(t, emptyGenerator(1), tmpl); got != "deep" {
 		t.Fatalf("deep recursion = %q, want deep", got)
-	}
-}
-
-// TestGrowIsALowerBound pins the property that makes the pre-sized render buffer
-// safe: grow must never exceed what one render emits. A repeat multiplies it,
-// so an over-estimate would amplify up to a million-fold.
-func TestGrowIsALowerBound(t *testing.T) {
-	f := emptyGenerator(3)
-	for _, format := range []string{
-		"",
-		"plain literal",
-		"{digits(2)}-{int(1,9)}{int(1,9)}-{upper(2)}-{lower(2)}",
-		"01Aa# literal",
-		"{{}} {{{x}}}",
-		"Ö dag åäö 日本語",
-		"{x}{x}{x}",
-		"{hex(8)}-{int(10,99)}-{nanoid(5)}",
-		"9{d}{luhn()}",
-		"{a|b} and {a|b}",
-	} {
-		t.Run(strconv.Quote(format), func(t *testing.T) {
-			src := `{"format":` + quote(format) + `,"x":"1","a":"A","b":"B","d":"012345678901234"}`
-			tmpl, ok := compiled(t, src).(*tree.Template)
-			if !ok {
-				t.Fatalf("format %q did not compile to a template", format)
-			}
-			fejktest.EachDraw(50, func() string { return render.Once(f.drawState, tmpl) }, func(rendered string) {
-				if got := len(rendered); got < tmpl.Compiled().Grow() {
-					t.Errorf("format %q: a render emitted %d bytes, below grow %d", format, got, tmpl.Compiled().Grow())
-				}
-			})
-		})
 	}
 }
 

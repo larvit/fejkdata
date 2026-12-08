@@ -11,7 +11,7 @@ import (
 // digit. The number holds only the two digits of the year, which python-stdnum reads as 19YY, or as
 // 20YY where that day doesn't exist in 19YY.
 func amkaPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex := provenDigit("amka", operands[0])
 		d, ok := IDDate(operands[1])
 		if !ok {

@@ -24,8 +24,8 @@ func fnrArg(a []string) error {
 // one of the ten second digits, so any third digit completes any date; a second digit drawn by data
 // couldn't promise that, and a template can't redraw a check digit of 10.
 func fnrPrep([]string, parsed) Call {
-	return func(s *drawstate.State, emitted string, operands []string) string {
-		return fnrTail(emitted, provenDigit("fnr", operands[0]), s.IntN(10))
+	return func(s *drawstate.State, emitted []byte, operands []string) string {
+		return fnrTail(string(emitted), provenDigit("fnr", operands[0]), s.IntN(10))
 	}
 }
 

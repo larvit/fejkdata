@@ -70,7 +70,7 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 		if err != nil {
 			panic(invariant.Broken("transform arg %q reached prep unvalidated: %v", a[0], err))
 		}
-		return func(_ *drawstate.State, _ string, operands []string) string {
+		return func(_ *drawstate.State, _ []byte, operands []string) string {
 			v := operands[0]
 			for i := len(chain) - 1; i >= 0; i-- {
 				v = chain[i](v)

@@ -118,7 +118,7 @@ func AddDays(from string, a []string) Call {
 		to = layoutOf(a[2])
 	}
 	days, literal, _ := literalDays(a[1])
-	return func(_ *drawstate.State, _ string, operands []string) string {
+	return func(_ *drawstate.State, _ []byte, operands []string) string {
 		d, err := time.Parse(from, operands[0])
 		if err != nil {
 			panic(invariant.Broken("adddays read %q, which its layout %q cannot parse: %v", operands[0], from, err))

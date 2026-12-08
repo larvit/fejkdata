@@ -23,7 +23,7 @@ var isikukoodWeights = [2][10]int{{1, 2, 3, 4, 5, 6, 7, 8, 9, 1}, {3, 4, 5, 6, 7
 // valid one is: a 0 for an unknown birth month or day, and a code starting with 9, which the
 // Lithuanian Wikipedia says has no check digit and python-stdnum checks all the same.
 func isikukoodPrep([]string, parsed) Call {
-	return func(s *drawstate.State, _ string, operands []string) string {
+	return func(s *drawstate.State, _ []byte, operands []string) string {
 		sex, date := operands[0], operands[1]
 		first, ok := isikukoodFirstDigit(date, provenDigit("isikukood", sex))
 		if !ok {

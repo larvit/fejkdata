@@ -6,7 +6,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-func drawAlphabet(d *tree.AlphabetDraw, s *drawstate.State, env renderEnv, emitted string) string {
+func drawAlphabet(d *tree.AlphabetDraw, s *drawstate.State, env renderEnv, start int) string {
 	not, containing := readClauseStrings(d.Strings(), s, env)
 	read := avoid.Patterns(d.Runs().Len(), not, containing)
 	switch {
@@ -19,5 +19,5 @@ func drawAlphabet(d *tree.AlphabetDraw, s *drawstate.State, env renderEnv, emitt
 	case d.Plan() != nil:
 		return d.Plan().Draw(s)
 	}
-	return d.Call()(s, emitted, nil)
+	return d.Call()(s, s.Text[start:], nil)
 }

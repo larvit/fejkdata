@@ -77,7 +77,7 @@ func checkCalcDecimals(arg string) (parsed, error) {
 func calcPrep(args []string, p parsed) Call {
 	expr := ParsedCalc(args[0]).Expr
 	dp := calcDecimals(p)
-	return func(_ *drawstate.State, _ string, operands []string) string {
+	return func(_ *drawstate.State, _ []byte, operands []string) string {
 		return formatFloat(evalCalc(expr, operands), dp)
 	}
 }
