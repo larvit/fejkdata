@@ -4142,3 +4142,39 @@ Read most (opens and searches):
 - `internal/engine/fence/idshape.go` 2
 - `amka_test.go` 1
 - `codicefiscale_test.go` 1
+
+## Reading cost, chunk 2e9b7622c961, finished 2026-12-07T23:40:04Z
+
+82524 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 9
+- `data/locale_everyday_test.go` 3
+- `data/locales_test.go` 3
+- `CHANGELOG.md` 2
+- `data/en_US/email.json` 2
+- `data/locale_email_test.go` 2
+- `data/nn_NO/email.json` 2
+- `data/en_US/username.json` 1
+- `data/sv_SE/email.json` 1
+- `docs/shipped-paths.md` 1
+
+## Reading cost, chunk 512eb086870d, finished 2026-12-08T00:39:09Z
+
+239178 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `cli/cli.go` 4
+- `README.md` 3
+- `cli/emit_test.go` 3
+- `cli/flags.go` 3
+- `docs/decisions.md` 2
+- `record.go` 2
+- `record_test.go` 2
+- `cli/emit.go` 1
+- `cli/records.go` 1
+- `cli/records_test.go` 1
+
+## Reading cost reset, 2026-12-08T00:43:22Z
