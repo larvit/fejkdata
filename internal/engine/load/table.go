@@ -168,7 +168,7 @@ func refuseUnknownColumns(toks []grammar.Token, rs *tree.RowsTable) error {
 }
 
 // refuseInTable refuses a table's format or cell binding a name, filtering a draw or drawing
-// distinct values.
+// unique values.
 func refuseInTable(toks []grammar.Token) error {
 	for _, tok := range toks {
 		switch {
@@ -176,8 +176,8 @@ func refuseInTable(toks []grammar.Token) error {
 			return fmt.Errorf("token {%s}: a table binds no name; bind it in a template reading the table", tok.Body)
 		case tok.Where != nil:
 			return fmt.Errorf("token {%s}: a table filters no draw; filter it in a template reading the table", tok.Body)
-		case tok.Distinct != nil:
-			return fmt.Errorf("token {%s}: a table draws no distinct values; draw them in a template reading the table", tok.Body)
+		case tok.Unique != nil:
+			return fmt.Errorf("token {%s}: a table draws no unique values; draw them in a template reading the table", tok.Body)
 		}
 	}
 	return nil

@@ -81,8 +81,8 @@ type Token struct {
 	Arms []string // PathRead: the '|' alternatives
 	// NameBind: the reference it binds, and the name.
 	BoundRef, Bound string
-	Where           *Where    // PathRead, NameBind or BuiltinCall: the filter on its draw, nil for none
-	Distinct        *Distinct // PathRead or NameBind: several distinct draws in one pick, nil for one draw
+	Where           *Where  // PathRead, NameBind or BuiltinCall: the filter on its draw, nil for none
+	Unique          *Unique // PathRead or NameBind: several unique draws in one pick, nil for one draw
 }
 
 type TokenKind uint8
@@ -124,9 +124,12 @@ func ParseFormat(format string) ([]Token, error) {
 	return toks, nil
 }
 
-// bodyToken parses the body of a {…} token: one carrying a where or distinct clause, a name bound, a
+// bodyToken parses the body of a {…} token: one carrying a where or unique clause, a name bound, a
 // path read, or a call.
 func bodyToken(body string) (Token, error) {
+	if err := refuseDistinct(body); err != nil {
+		return Token{}, err
+	}
 	if c, found := cutClauses(body); found {
 		return clauseToken(body, c)
 	}

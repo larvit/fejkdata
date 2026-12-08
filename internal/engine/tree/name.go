@@ -19,7 +19,7 @@ func NewNameScope(up *NameScope, owner Node) *NameScope { return &NameScope{up: 
 // Bind records in sc the name tok binds, in binder's format; where spells the fields reaching
 // binder, as a compile error spells them.
 func (sc *NameScope) Bind(tok grammar.Token, where string, binder *Template) {
-	b := &NameBinding{name: tok.Bound, ref: tok.BoundRef, body: tok.Body, distinct: tok.Distinct, where: where, scope: sc, index: len(sc.order), binder: binder}
+	b := &NameBinding{name: tok.Bound, ref: tok.BoundRef, body: tok.Body, unique: tok.Unique, where: where, scope: sc, index: len(sc.order), binder: binder}
 	if sc.bindings == nil {
 		sc.bindings = map[string]*NameBinding{}
 	}
@@ -37,14 +37,14 @@ func (sc *NameScope) Up() *NameScope { return sc.up }
 
 type NameBinding struct {
 	// Set as the load binds the names of its compiled category:
-	name     string
-	ref      string // what it binds, as written: a reference, or a path into a field of binder
-	body     string
-	distinct *grammar.Distinct // what a {ref distinct N as name} draws; nil for a single value
-	where    string            // the fields reaching the binding template, as a compile error spells them
-	scope    *NameScope
-	index    int
-	binder   *Template
+	name   string
+	ref    string // what it binds, as written: a reference, or a path into a field of binder
+	body   string
+	unique *grammar.Unique // what a {ref unique N as name} draws; nil for a single value
+	where  string          // the fields reaching the binding template, as a compile error spells them
+	scope  *NameScope
+	index  int
+	binder *Template
 
 	finds *BindingFinds // written by LoadFinds.Finish, from what its load found
 }
@@ -58,7 +58,7 @@ func (b *NameBinding) Binder() *Template { return b.binder }
 
 func (b *NameBinding) Body() string { return b.body }
 
-func (b *NameBinding) Distinct() *grammar.Distinct { return b.distinct }
+func (b *NameBinding) Unique() *grammar.Unique { return b.unique }
 
 func (b *NameBinding) Index() int { return b.index }
 

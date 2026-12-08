@@ -8,10 +8,10 @@ import (
 	"strings"
 )
 
-// The words that open a token's clauses, in the order they come: {path where … distinct N … as name}.
+// The words that open a token's clauses, in the order they come: {path where … unique N … as name}.
 const (
-	whereWord    = "where"
-	distinctWord = "distinct"
+	whereWord  = "where"
+	uniqueWord = "unique"
 )
 
 // Where is a filter over the values a path or a call can draw: a value passes when every condition
@@ -38,8 +38,8 @@ type Length struct {
 	Name string
 }
 
-// Distinct is a draw of N distinct values in one pick, printed joined by Sep where Joins is set.
-type Distinct struct {
+// Unique is a draw of N unique values in one pick, printed joined by Sep where Joins is set.
+type Unique struct {
 	N     int
 	Joins bool
 	Sep   string
@@ -55,12 +55,12 @@ func containsWord(s, word string) bool {
 // cutWord cuts a token's body around its first " "+word outside a selector and a quote, where the
 // word ends the body or a space follows it. A quote opens only inside a clause; inClause says body
 // starts inside one. Otherwise a clause opens at the first of three words found with no quote
-// open: word itself, where or distinct.
+// open: word itself, where or unique.
 func cutWord(body, word string, inClause bool) (head, rest string, found bool) {
 	opens := 0
 	if !inClause {
 		opens = scanner{}.find(body, func(i int) bool {
-			return atWord(body, i, word) || atWord(body, i, whereWord) || atWord(body, i, distinctWord)
+			return atWord(body, i, word) || atWord(body, i, whereWord) || atWord(body, i, uniqueWord)
 		})
 		if opens < 0 {
 			return body, "", false
@@ -97,30 +97,30 @@ func lastAsOutside(clause string) (before, name string, found bool) {
 	return clause[:at], clause[at+len(AsWord):], true
 }
 
-// clauses is a token body cut around its where and distinct clauses and the name it binds.
+// clauses is a token body cut around its where and unique clauses and the name it binds.
 type clauses struct {
-	head, where, distinct, name string
-	filters, picks, binds       bool
+	head, where, unique, name string
+	filters, picks, binds     bool
 }
 
 // cutClauses cuts body around its clauses; found is false for a body with neither a where nor a
-// distinct clause.
+// unique clause.
 func cutClauses(body string) (c clauses, found bool) {
 	c.head, c.where, c.filters = cutWord(body, whereWord, false)
 	if c.filters {
-		c.where, c.distinct, c.picks = cutWord(c.where, distinctWord, true)
+		c.where, c.unique, c.picks = cutWord(c.where, uniqueWord, true)
 	} else {
-		c.head, c.distinct, c.picks = cutWord(body, distinctWord, false)
+		c.head, c.unique, c.picks = cutWord(body, uniqueWord, false)
 	}
 	last := &c.where
 	if c.picks {
-		last = &c.distinct
+		last = &c.unique
 	}
 	*last, c.name, c.binds = lastAsOutside(*last)
 	return c, c.filters || c.picks
 }
 
-// clauseToken parses a token body carrying a where or a distinct clause: one path, its clauses, and
+// clauseToken parses a token body carrying a where or a unique clause: one path, its clauses, and
 // the name it may bind.
 func clauseToken(body string, c clauses) (Token, error) {
 	if err := refuseClauseHead(body, c); err != nil {
@@ -137,7 +137,7 @@ func clauseToken(body string, c clauses) (Token, error) {
 		}
 	}
 	if c.picks {
-		if tok.Distinct, err = distinctClause(body, c); err != nil {
+		if tok.Unique, err = uniqueClause(body, c); err != nil {
 			return Token{}, err
 		}
 	}
@@ -153,36 +153,46 @@ func clauseHeadToken(body string, c clauses) Token {
 	return Token{Kind: PathRead, Body: body, Arms: []string{c.head}}
 }
 
-// distinctClause parses the distinct clause of the token body, refusing one that neither joins nor
+// uniqueClause parses the unique clause of the token body, refusing one that neither joins nor
 // binds its values.
-func distinctClause(body string, c clauses) (*Distinct, error) {
-	d, err := parseDistinct(c.distinct)
+func uniqueClause(body string, c clauses) (*Unique, error) {
+	d, err := parseUnique(c.unique)
 	if err != nil {
 		return nil, fmt.Errorf("token {%s}: %w", body, err)
 	}
 	if !c.binds && !d.Joins {
 		n := d.N
-		return nil, fmt.Errorf("token {%s}: distinct %d draws %d values into one token; join them, such as {w distinct %d joined ','}, or bind them, such as {w distinct %d as name}", body, n, n, n, n)
+		return nil, fmt.Errorf("token {%s}: unique %d draws %d values into one token; join them, such as {w unique %d joined ','}, or bind them, such as {w unique %d as name}", body, n, n, n, n)
 	}
 	return d, nil
 }
 
 // refuseClauseHead refuses a head of the token body that draws from several paths, binds a name
-// before its clauses, or puts distinct before where.
+// before its clauses, or puts unique before where.
 func refuseClauseHead(body string, c clauses) error {
 	_, _, bindsInHead := cutOutside(c.head, AsWord)
 	switch {
 	case indexOutside(c.head, '|') >= 0:
-		return fmt.Errorf("token {%s}: a where or distinct clause draws from one path; write a token for each", body)
+		return fmt.Errorf("token {%s}: a where or unique clause draws from one path; write a token for each", body)
 	case bindsInHead:
-		return fmt.Errorf("token {%s}: \"as\" comes after the clauses: {path where … distinct N as name}", body)
-	case c.filters && containsWord(c.head, distinctWord):
-		return fmt.Errorf("token {%s}: the where clause comes before distinct: {path where … distinct N}", body)
+		return fmt.Errorf("token {%s}: \"as\" comes after the clauses: {path where … unique N as name}", body)
+	case c.filters && containsWord(c.head, uniqueWord):
+		return fmt.Errorf("token {%s}: the where clause comes before unique: {path where … unique N}", body)
 	}
 	return nil
 }
 
-// callClauseToken parses a call carrying a where clause, which neither draws distinct values nor binds a
+// refuseDistinct refuses the word 0.9.0 spelled a unique clause with, naming the token rewritten. It
+// refuses the word only before a count, so a name holding it still reads.
+func refuseDistinct(body string) error {
+	head, rest, found := cutWord(body, "distinct", false)
+	if !found || rest == "" || rest[0] < '0' || rest[0] > '9' {
+		return nil
+	}
+	return fmt.Errorf("token {%s}: \"distinct\" is now \"unique\"; write {%s unique %s}", body, head, rest)
+}
+
+// callClauseToken parses a call carrying a where clause, which neither draws unique values nor binds a
 // name.
 func callClauseToken(body string, c clauses) (Token, error) {
 	fn, args, ok := FuncCall(c.head)
@@ -190,7 +200,7 @@ func callClauseToken(body string, c clauses) (Token, error) {
 	case !ok:
 		return Token{}, fmt.Errorf("malformed function token {%s}", body)
 	case c.picks:
-		return Token{}, fmt.Errorf("token {%s}: a distinct clause draws from a path, not a call", body)
+		return Token{}, fmt.Errorf("token {%s}: a unique clause draws from a path, not a call", body)
 	case c.binds:
 		return Token{}, fmt.Errorf("token {%s}: a call can't be bound; put the call and its clause in a field, and bind the field", body)
 	}
@@ -201,43 +211,43 @@ func callClauseToken(body string, c clauses) (Token, error) {
 	return Token{Kind: BuiltinCall, Body: body, Fn: fn, Args: args, Where: w}, nil
 }
 
-// parseDistinct parses a distinct clause: a whole number of 1 or more, then joined and a quoted
+// parseUnique parses a unique clause: a whole number of 1 or more, then joined and a quoted
 // separator where the values print as one.
-func parseDistinct(clause string) (*Distinct, error) {
+func parseUnique(clause string) (*Unique, error) {
 	lx, err := lexWhere(clause)
 	if err != nil {
-		return nil, fmt.Errorf("distinct %s: %w", clause, err)
+		return nil, fmt.Errorf("unique %s: %w", clause, err)
 	}
 	p := &whereParser{lx: lx}
-	n, ok := distinctCount(p)
+	n, ok := uniqueCount(p)
 	if !ok {
-		return nil, fmt.Errorf("distinct %s: \"distinct\" takes a whole number of 1 or more, such as {w distinct 3 joined ','}", clause)
+		return nil, fmt.Errorf("unique %s: \"unique\" takes a whole number of 1 or more, such as {w unique 3 joined ','}", clause)
 	}
-	d := &Distinct{N: n}
+	d := &Unique{N: n}
 	if err := parseJoined(p, clause, d); err != nil {
 		return nil, err
 	}
 	if !p.done() {
-		return nil, fmt.Errorf("distinct %s: %s follows the count, where only \"joined\" and a quoted separator may", clause, p.peek())
+		return nil, fmt.Errorf("unique %s: %s follows the count, where only \"joined\" and a quoted separator may", clause, p.peek())
 	}
 	return d, nil
 }
 
-// distinctCount reads the whole number of 1 or more that opens a distinct clause.
-func distinctCount(p *whereParser) (int, bool) {
+// uniqueCount reads the whole number of 1 or more that opens a unique clause.
+func uniqueCount(p *whereParser) (int, bool) {
 	l, ok := p.next()
 	n, err := strconv.Atoi(l.text)
 	return n, ok && !l.quoted && err == nil && n >= 1
 }
 
 // parseJoined reads the optional word "joined" and its quoted separator into d.
-func parseJoined(p *whereParser, clause string, d *Distinct) error {
+func parseJoined(p *whereParser, clause string, d *Unique) error {
 	if !p.word("joined") {
 		return nil
 	}
 	sep, ok := p.next()
 	if !ok || !sep.quoted {
-		return fmt.Errorf("distinct %s: \"joined\" takes a quoted separator, such as {w distinct 2 joined ','}", clause)
+		return fmt.Errorf("unique %s: \"joined\" takes a quoted separator, such as {w unique 2 joined ','}", clause)
 	}
 	d.Joins, d.Sep = true, sep.text
 	return nil

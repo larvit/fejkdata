@@ -147,7 +147,7 @@ func WrittenBy(root *tree.Folder, table, writer string) {
 }
 
 // holdsItsField says whether c always holds a text that its field renders. A column bound to a
-// distinct draw doesn't: it holds that draw's members joined. Nor does a column bound to a where
+// unique draw doesn't: it holds that draw's members joined. Nor does a column bound to a where
 // clause that may leave no value to draw: it then holds the clause's fallback, or an empty text
 // where the clause has no else.
 func holdsItsField(c tree.RecordColumn) bool {
@@ -155,7 +155,7 @@ func holdsItsField(c tree.RecordColumn) bool {
 	if b == nil {
 		return true
 	}
-	return b.Distinct() == nil && (b.Values() == nil || !b.Values().MayFallBack())
+	return b.Unique() == nil && (b.Values() == nil || !b.Values().MayFallBack())
 }
 
 // categoryNode is the category that path names. It is nil where path names no category, or

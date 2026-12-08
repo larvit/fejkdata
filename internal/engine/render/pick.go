@@ -44,7 +44,7 @@ type namedPick struct {
 	// entered is the frames of the other category this pick renders, by the innermost scope a
 	// read lands inside (framesFrom).
 	entered map[*tree.NameScope]openFrames
-	// drawn is what a where or a distinct clause drew, nil before the first read.
+	// drawn is what a where or a unique clause drew, nil before the first read.
 	drawn []string
 }
 

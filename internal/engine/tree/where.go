@@ -1,7 +1,7 @@
 package tree
 
 // ValueDraw draws among the values a path renders, fixed at load with the odds each has in a draw of
-// the path: one of the values that pass its where clause, or count distinct ones where a distinct
+// the path: one of the values that pass its where clause, or count unique ones where a unique
 // clause asks. A name the clause reads is read at each draw.
 type ValueDraw struct{ spec ValueDrawSpec }
 
@@ -11,7 +11,7 @@ type ValueDrawSpec struct {
 	Lo, Hi  LengthEnd
 	Clause  []Read // the op's clause: the names the where clause reads
 	Filters bool   // a where clause filters the values
-	Count   int    // how many distinct values one draw takes
+	Count   int    // how many unique values one draw takes
 	Sep     string // what prints between them
 	Strings ReadStrings
 	// Fallback prints in place of each value a draw can't take, once a string read at render left

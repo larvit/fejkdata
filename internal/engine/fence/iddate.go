@@ -43,7 +43,7 @@ func checkIDDates(o tree.Op) error {
 }
 
 // read proves a, which prints one value or its where clause's fallback, unless it reads a
-// distinct draw's members joined.
+// unique draw's members joined.
 func (p dateProof) read(a tree.Read) string {
 	if a.ReadsJoined() {
 		return fmt.Sprintf("{%s} joins several values", a.Spelling())
@@ -164,9 +164,9 @@ func (p dateProof) reads(reads []tree.Read) string {
 }
 
 // readsOneValue says whether tok is a path read printing a value as it stands: a where clause may
-// print a fallback in its place, and a distinct draw joins several.
+// print a fallback in its place, and a unique draw joins several.
 func readsOneValue(tok grammar.Token) bool {
-	return tok.Kind == grammar.PathRead && tok.Where == nil && tok.Distinct == nil
+	return tok.Kind == grammar.PathRead && tok.Where == nil && tok.Unique == nil
 }
 
 func (p dateProof) dateCall(tok grammar.Token) string {

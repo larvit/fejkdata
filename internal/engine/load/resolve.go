@@ -123,7 +123,7 @@ func setAddressed(ts []TemplateSite, l *tree.LoadFinds) {
 }
 
 // buildOps completes each op of ts, and gives l the draw
-// of each name bound to a token with a where or a distinct clause.
+// of each name bound to a token with a where or a unique clause.
 func buildOps(ts []TemplateSite, l *tree.LoadFinds) error {
 	words := map[tree.WordsAt]*tree.WordList{}
 	for _, s := range ts {

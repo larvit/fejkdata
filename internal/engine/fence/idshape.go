@@ -86,7 +86,7 @@ func (p shapeProof) op(o tree.Op) []string {
 	return unproven
 }
 
-// read follows a, which prints one value or its where clause's fallback. A distinct draw's
+// read follows a, which prints one value or its where clause's fallback. A unique draw's
 // members joined are unproven.
 func (p shapeProof) read(a tree.Read) []string {
 	if a.ReadsJoined() {

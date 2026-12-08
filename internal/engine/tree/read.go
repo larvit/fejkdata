@@ -17,7 +17,7 @@ type Read struct {
 	leaves   []Node // every node the path may land on, one per variant it passes
 	kind     ReadKind
 	named    *NameBinding // NamedRead: the binding of the name it reads through
-	member   int          // NamedRead of a distinct draw: the member it reads, counted from 1; 0 reads them joined
+	member   int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
 	slots    []int        // NamedRead: the slot of each level in the name's PickSlots
 }
 
@@ -57,7 +57,7 @@ func NewRead(spelling, head string, tail []string, levels []PickKey, steps []Pat
 	return Read{spelling: spelling, head: head, tail: tail, levels: levels, steps: steps, leaves: leaves}
 }
 
-// ThroughName is a read through b's pick, of b's member where b draws distinct members. slots is
+// ThroughName is a read through b's pick, of b's member where b draws unique members. slots is
 // the slot of each of a's levels, as b's PickSlots number them.
 func (a Read) ThroughName(b *NameBinding, member int, slots []int) Read {
 	a.kind, a.named, a.member, a.slots = NamedRead, b, member, slots
@@ -67,10 +67,10 @@ func (a Read) ThroughName(b *NameBinding, member int, slots []int) Read {
 // Key is the key of the leaf a lands on, the one key every way of writing this read shares.
 func (a Read) Key() PickKey { return a.levels[len(a.levels)-1] }
 
-// ReadsJoined is whether a reads the members of a distinct draw joined, which is text whatever
+// ReadsJoined is whether a reads the members of a unique draw joined, which is text whatever
 // they are.
 func (a Read) ReadsJoined() bool {
-	return a.kind == NamedRead && a.named.Distinct() != nil && a.member == 0
+	return a.kind == NamedRead && a.named.Unique() != nil && a.member == 0
 }
 
 // Op is one compiled unit of a format string: a literal run, a path read with its alternatives,
@@ -85,7 +85,7 @@ type Op struct {
 	// clause is the reads of the token's where clause, each once: its length's first, then not's,
 	// not containing's and else's
 	clause []Read
-	// draw is what a token with a where or a distinct clause, or a {reword()} call, prints in
+	// draw is what a token with a where or a unique clause, or a {reword()} call, prints in
 	// place of a plain read or call; nil for any other token
 	draw TokenDraw
 }
