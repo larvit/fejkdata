@@ -96,3 +96,13 @@ func TestOutputErrorsNameTheFix(t *testing.T) {
 		}
 	}
 }
+
+func TestSplitRunRefusesASeparatorUnderARecordOutput(t *testing.T) {
+	want := `separator joins text renders, and output "csv" writes its own between records; remove one`
+	if _, err := splitRun(t, `{"columns":{"id":"1"},"separator":",","output":"csv"}`); err == nil || err.Error() != want {
+		t.Errorf("got %v\nwant %s", err, want)
+	}
+	if _, err := splitRun(t, `{"format":"a","separator":",","output":"text"}`); err != nil {
+		t.Errorf("a separator under text: %v", err)
+	}
+}
