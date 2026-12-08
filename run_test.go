@@ -3,6 +3,8 @@ package fejkdata
 import (
 	"errors"
 	"io/fs"
+	"os"
+	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -298,5 +300,60 @@ func TestFakeRunLeavesUnloadedACategoryNoTemplateReachesThatReadsRows(t *testing
 	}
 	if _, _, err := fakeRun(t, files, Emit{"customers", 1}, Emit{"orders", 1}); err != nil {
 		t.Errorf("FakeRun = %v, want no error for a category that reads rows and that no template reaches", err)
+	}
+}
+
+func TestFakeRunLoadsATableWhoseCellReadsRowsOnlyWhenATemplateReachesIt(t *testing.T) {
+	dir := writeData(t, map[string]string{
+		"customers": `{ "format": "", "id": "{seq()}", "name": ["Ada"] }`,
+		"region":    `{ "format": "{name}", "rows": "region.tsv", "key": "code" }`,
+		"shop":      `{ "format": "{owner}", "rows": "shop.tsv", "parent": "region" }`,
+		"orders":    `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/shop}" }`,
+		"places":    `{ "format": "", "region": "{/region}" }`,
+	})
+	for name, tsv := range map[string]string{"region.tsv": "code\tname\nN\tNorth\n", "shop.tsv": "region\towner\nN\t{/run.customers.name}\n"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(tsv), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, c := range map[string]struct {
+		last Emit
+		want string
+	}{
+		"a template reaches the table": {Emit{"orders", 1}, "1,Ada"},
+		"no template reaches it":       {Emit{"places", 1}, "North"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var lines []string
+			err := FakeRun([]Emit{{"customers", 1}, c.last}, func(e Emit, fake func() (*Record, error)) error {
+				r, err := fake()
+				if err != nil {
+					return err
+				}
+				lines = append(lines, r.CSVLine())
+				return nil
+			}, WithDataPath(dir), WithSeed(1), onTestDay)
+			if want := []string{"1,Ada", c.want}; err != nil || !reflect.DeepEqual(lines, want) {
+				t.Errorf("FakeRun wrote %q, %v, want %q", lines, err, want)
+			}
+		})
+	}
+}
+
+func TestAFakeKeptAfterItsWriteReturnedStillRendersItsOwnTemplate(t *testing.T) {
+	files := map[string]string{"a": `{ "format": "", "id": "a{seq()}" }`, "b": `{ "format": "", "id": "b{seq()}" }`}
+	fakes := map[string]func() (*Record, error){}
+	err := FakeRun([]Emit{{"a", 1}, {"b", 1}}, func(e Emit, fake func() (*Record, error)) error {
+		fakes[e.Template] = fake
+		_, err := fake()
+		return err
+	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for template, want := range map[string]string{"a": "a2", "b": "b2"} {
+		if r, err := fakes[template](); err != nil || r.CSVLine() != want {
+			t.Errorf("the fake of %s rendered %v, %v after the run, want %s", template, r, err, want)
+		}
 	}
 }
