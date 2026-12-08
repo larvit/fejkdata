@@ -1424,7 +1424,7 @@ format, `csv`, `tsv`, `json`, `ndjson`, `sql` or `pgcopy`.
 Writes a header and three rows, e.g. `id,name`, `1,Bo`, `2,Ada`, `3,Ada`. A formatter's settings go in an object
 under its name: `{ "sql": { "table": "app.users" } }` and `{ "pgcopy": { "table": "app.users" } }`
 name the table, and `{ "csv": { "null-text": "NULL" } }` spells a [null](#null). A setting
-another formatter takes fails to load. Without a `table`, `sql` and `pgcopy` write to `records`, or
+another formatter takes fails to load, and so does a `separator` beside a record format, which writes its own. Without a `table`, `sql` and `pgcopy` write to `records`, or
 to the last name of the path where the template is one reference, as `{ "format": "{/users}", "output": "sql" }` is.
 
 The CLI's `--format` replaces `output`, and `--table` and `--null-text` are its settings. In Go,

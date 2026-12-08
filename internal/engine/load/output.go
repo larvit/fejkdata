@@ -59,8 +59,19 @@ func SplitRun(v jsonvalue.Value) (Run, error) {
 	if run.Separator, err = separatorOf(m); err != nil {
 		return run, err
 	}
-	run.Output, err = outputOf(m)
-	return run, err
+	if run.Output, err = outputOf(m); err != nil {
+		return run, err
+	}
+	return run, checkRunSeparator(m, run.Output)
+}
+
+// checkRunSeparator refuses a separator beside a record formatter, which frames its records itself
+// and would drop the separator silently.
+func checkRunSeparator(m map[string]any, o Output) error {
+	if _, written := m["separator"]; written && o.Formatter != "text" {
+		return fmt.Errorf("separator joins text renders, and output %q writes its own between records; remove one", o.Formatter)
+	}
+	return nil
 }
 
 // loneReference is the path v reads where v is one reference from the root and nothing else: as a
