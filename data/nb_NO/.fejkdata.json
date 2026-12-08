@@ -16,7 +16,7 @@
 		"nb_NO.month": {"paths":["","code","name"]},
 		"nb_NO.paragraph": {"paths":[""]},
 		"nb_NO.person": {"paths":["","first","last","prefix","sex"]},
-		"nb_NO.phone": {"paths":["","block","international","national","subscriber"]},
+		"nb_NO.phone": {"paths":["","international","national"]},
 		"nb_NO.phone-fixed": {"paths":["","e164","international","national","national-number"]},
 		"nb_NO.phone-fixed-prefix": {"paths":["","prefix","prefix-digits"]},
 		"nb_NO.phone-mobile": {"paths":["","e164","international","national","national-number"]},
