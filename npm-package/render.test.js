@@ -464,6 +464,7 @@ for (const [cell, json] of [["null", "null"], ["empty", '""']]) {
 	test(`records of 1024 ${cell} columns past 512 MB are refused as a limit before they are drawn`, () => {
 		const template = `{"format": ""${Array.from({ length: 1024 }, (_, i) => `, "c${i}": ${json}`).join("")}}`;
 		assert.throws(() => fejkdata.records(template, { ...OPTIONS, repeat: 20000 }), errorOf("limit", 1));
+		assert.throws(() => fejkdata.records(template, { ...OPTIONS, repeat: Number.MAX_SAFE_INTEGER }), errorOf("limit", 1));
 	});
 }
 
