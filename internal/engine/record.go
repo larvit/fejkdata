@@ -30,8 +30,7 @@ type Record struct {
 }
 
 // WithHidden is r drawing its template's "hidden" fields too, as columns after the written ones,
-// in name order. A run of linked templates draws them so, for a child to read: a hidden field
-// writes no column, yet a child may need its value, such as the weight or the key a parent drew.
+// in name order. A run of linked templates draws them so, for a child to read.
 func (r Record) WithHidden() Record {
 	r.hidden = true
 	return r
@@ -60,7 +59,8 @@ func (r Record) column(i int) tree.RecordColumn {
 func (r Record) Name(i int) string { return r.column(i).Name() }
 
 // Draw draws r's written columns in name order, then any hidden ones, handing each to set with
-// its index, its place in the order written.
+// its index: a written column's place in the order written, and a hidden one's after those, in
+// name order.
 func (r Record) Draw(s *drawstate.State, set func(i int, c Column)) {
 	render.Record(s, r.template, r.row, r.hidden, func(i int, text string, null bool) {
 		c := r.column(i)
