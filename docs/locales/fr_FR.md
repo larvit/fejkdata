@@ -105,13 +105,13 @@ Every number is invented and reaches no one. The Arcep's plan national de numér
 audiovisuelles": it doesn't allot them to anyone, and says they may be used as telephone numbers in fiction.
 `fr_FR.phone-fixed-prefix` holds the five fixed roots, `01 99 00`, `02 61 91`, `03 53 01`, `04 65 71` and
 `05 36 49`, and `fr_FR.phone-mobile-prefix` the mobile one, `06 39 98`. Each is a row's `area`, with its `ndc`, the
-root without the 0, and its `subscriber`, the last four digits. A row is selected by its `area`,
+root without the 0, its `ndc-digits`, the `ndc` without its spaces, such as `63998`, and its `subscriber`, the last four digits. A row is selected by its `area`,
 `phone-fixed-prefix[01 99 00]`, and `{/fr_FR.phone-fixed-prefix.area}` prints one.
 The tables hold 60,000 numbers, and the 10,000 mobile ones are ten draws in eleven, so a fixture of a few
 hundred rows repeats a number and a `UNIQUE` column needs a category of your own. No
 checker is promised to accept a number: the roots are no operator's.
 
-`fr_FR.phone-mobile` draws a mobile number and `fr_FR.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`.
+`fr_FR.phone-mobile` draws a mobile number and `fr_FR.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+33639985097`, and `national-number`, the digits after the country code, without the 0 that opens the national form, `639985097`.
 
 ## French words
 

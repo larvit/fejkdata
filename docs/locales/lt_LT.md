@@ -1,6 +1,6 @@
 # `lt_LT`
 
-`lt_LT`, Lithuanian, carries `address`, `asmens-kodas`, `color`, `company`, `company-coined`, `company-word`, `date`, `email`, `first-name`, `last-name`, `month`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `price`, `sentence`, `sex`, `sex-digit`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`. `sex` is `moteris` and `vyras`, `title` is
+`lt_LT`, Lithuanian, carries `address`, `asmens-kodas`, `color`, `company`, `company-coined`, `company-word`, `date`, `email`, `first-name`, `last-name`, `month`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `phone-subscriber-length`, `price`, `sentence`, `sex`, `sex-digit`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`. `sex` is `moteris` and `vyras`, `title` is
 `dr.` and `prof.`, drawn whatever the sex. `{/lt_LT.person}` renders e.g. `Ona Kazlauskienė`.
 
 `first-name` holds, with the counts the State Enterprise Centre of Registers published for the people born since 1900 in the
@@ -89,7 +89,11 @@ its code with the trunk 0, such as `037` for Kaunas, and its `ndc` is the code w
 `subscriber` is the digits after the code, and a fixed row also has a `name`, the city or district. A row is selected by its `area`,
 `phone-fixed-prefix[037]`, and each is drawn evenly, since the plan publishes no frequency. Where the plan fixes
 the first digits of the subscriber numbers, `subscriber` draws only those: Vilnius's `5` is followed by
-20 to 27, Panevėžys's `45` by 4 or 5, and Klaipėda's `46` by 2 to 4.
+20 to 27, Panevėžys's `45` by 4 or 5, and Klaipėda's `46` by 2 to 4. A fixed row's `subscriber-start` draws those
+first digits alone, or one digit where the plan fixes none. Its `phone-subscriber-length` counts the digits of its
+subscriber numbers, 7 for Vilnius, 6 for a 2-digit code and 5 for a district. It is the key of a row in
+`lt_LT.phone-subscriber-length`, the table of those lengths, so
+`{/lt_LT.phone-subscriber-length[6].phone-fixed-prefix}` draws a 2-digit code.
 
 The digits are grouped by the length of the area code, `0 5 234 5678` for Vilnius's 1 digit, `0 37 12 3456`
 for a 2-digit code such as Kaunas's, and `0 310 12345` for a district's 3; a mobile number groups as a
@@ -97,7 +101,7 @@ district. The plan fixes only the digits, and RRT's recommendation, as the Klaip
 page "Telefonų numerių rašymas" gives it, lets them be grouped as the writer likes, so the groups are this
 project's choice.
 
-`lt_LT.phone-mobile` draws a mobile number and `lt_LT.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`.
+`lt_LT.phone-mobile` draws a mobile number and `lt_LT.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, the international form without its spaces, such as `+37065097170`, and `national-number`, the digits after the country code, without the 0 that opens the national form, `65097170`.
 
 ## Lithuanian words
 
