@@ -18,14 +18,12 @@
 - Valid while no open register of Hungarian last names, or of first names below the top 50, exists; one replaces the
   recall.
 """
-import argparse
 import itertools
 import sys
 import unicodedata
 from pathlib import Path
 
 import recalled_names
-import tsv
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "hu_HU"
 TOP = 100000
@@ -143,12 +141,7 @@ def lasts() -> list[dict[str, object]]:
 
 
 def main() -> None:
-	p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-	p.add_argument("--out", default=str(OUT))
-	out = Path(p.parse_args().out)
-	out.mkdir(parents=True, exist_ok=True)
-	tsv.write(out / "first-name.tsv", ["name", "sex", "count"], sorted(firsts(), key=lambda r: (str(r["name"]), str(r["sex"]))))
-	tsv.write(out / "last-name.tsv", ["name", "count"], sorted(lasts(), key=lambda r: str(r["name"])))
+	recalled_names.write(__doc__, OUT, firsts(), lasts())
 
 
 if __name__ == "__main__":
