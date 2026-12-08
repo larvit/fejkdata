@@ -91,7 +91,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>da_DK</code>, 125 paths</summary>
+<summary><code>da_DK</code>, 123 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -147,7 +147,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `da_DK.person.last` | real | `Pedersen` | Statistics Denmark's top 20; for every other name a language model's recall, not checked against a register |
 | `da_DK.person.prefix` | real | `dr. ` | hand-written |
 | `da_DK.person.sex` | real | `mand` | Statistics Denmark's table FOLK1A |
-| `da_DK.phone` | valid | `25 79 55 56` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone` | valid | `43 76 55 61` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-fixed` | valid | `43 21 69 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-fixed-prefix` | valid | `33 1` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-fixed-prefix.prefix` | valid | `33 1` | the Danish Overall Numbering Plan, Annex 1 |
@@ -164,10 +164,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `da_DK.phone-mobile.international` | valid | `+45 57 29 66 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-mobile.national` | valid | `57 29 66 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-mobile.national-number` | valid | `57296655` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone.block` | valid | `43 2` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone.international` | valid | `+45 91 16 95 55` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone.national` | valid | `91 16 95 55` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone.subscriber` | valid | `0 61 91` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone.international` | valid | `+45 43 21 69 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone.national` | valid | `43 21 69 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.price` | invented | `236 kr.` | hand-written |
 | `da_DK.sentence` | invented | `Skal denne umbra okkupant time mod stedmoderblom…` | a fixed pattern filled with the locale's words |
 | `da_DK.sentence.adj` | invented | `empiriske` | a fixed pattern filled with the locale's words |
@@ -2574,7 +2572,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nb_NO</code>, 133 paths</summary>
+<summary><code>nb_NO</code>, 131 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2638,7 +2636,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.person.last` | real | `Røed` | Statistics Norway's StatBank table 12891 |
 | `nb_NO.person.prefix` | real | `dr. ` | hand-written |
 | `nb_NO.person.sex` | real | `mann` | Statistics Norway's StatBank table 07459 |
-| `nb_NO.phone` | valid | `45 41 95 55` | Nkom's national numbering plan |
+| `nb_NO.phone` | valid | `24 14 69 55` | Nkom's national numbering plan |
 | `nb_NO.phone-fixed` | valid | `23 88 16 95` | Nkom's national numbering plan |
 | `nb_NO.phone-fixed-prefix` | valid | `21 95` | Nkom's national numbering plan |
 | `nb_NO.phone-fixed-prefix.prefix` | valid | `21 95` | Nkom's national numbering plan |
@@ -2655,10 +2653,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.phone-mobile.international` | valid | `+47 94 44 91 69` | Nkom's national numbering plan |
 | `nb_NO.phone-mobile.national` | valid | `94 44 91 69` | Nkom's national numbering plan |
 | `nb_NO.phone-mobile.national-number` | valid | `94449169` | Nkom's national numbering plan |
-| `nb_NO.phone.block` | valid | `23 88` | Nkom's national numbering plan |
-| `nb_NO.phone.international` | valid | `+47 98 24 69 55` | Nkom's national numbering plan |
-| `nb_NO.phone.national` | valid | `98 24 69 55` | Nkom's national numbering plan |
-| `nb_NO.phone.subscriber` | valid | `06 19` | Nkom's national numbering plan |
+| `nb_NO.phone.international` | valid | `+47 23 88 16 95` | Nkom's national numbering plan |
+| `nb_NO.phone.national` | valid | `23 88 16 95` | Nkom's national numbering plan |
 | `nb_NO.price` | invented | `236 kr` | hand-written |
 | `nb_NO.sentence` | invented | `Hvorfor skal denne uoppredde navneretten ratifis…` | a fixed pattern filled with the locale's words |
 | `nb_NO.sentence.adj` | invented | `ertne` | a fixed pattern filled with the locale's words |
@@ -2784,7 +2780,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nn_NO.person.last` | real | `Røed` | Statistics Norway's StatBank table 12891 |
 | `nn_NO.person.prefix` | real | `dr. ` | hand-written |
 | `nn_NO.person.sex` | real | `mann` | Statistics Norway's StatBank table 07459 |
-| `nn_NO.phone` | valid | `93 84 55 56` | Nkom's national numbering plan |
+| `nn_NO.phone` | valid | `93 84 95 56` | Nkom's national numbering plan |
 | `nn_NO.phone-fixed` | valid | `75 71 66 55` | Nkom's national numbering plan |
 | `nn_NO.phone-fixed.e164` | valid | `+4767839169` | Nkom's national numbering plan |
 | `nn_NO.phone-fixed.international` | valid | `+47 67 83 91 69` | Nkom's national numbering plan |
@@ -2795,8 +2791,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nn_NO.phone-mobile.international` | valid | `+47 94 44 91 69` | Nkom's national numbering plan |
 | `nn_NO.phone-mobile.national` | valid | `94 44 91 69` | Nkom's national numbering plan |
 | `nn_NO.phone-mobile.national-number` | valid | `94449169` | Nkom's national numbering plan |
-| `nn_NO.phone.international` | valid | `+47 98 24 69 55` | Nkom's national numbering plan |
-| `nn_NO.phone.national` | valid | `98 24 69 55` | Nkom's national numbering plan |
+| `nn_NO.phone.international` | valid | `+47 98 24 66 55` | Nkom's national numbering plan |
+| `nn_NO.phone.national` | valid | `98 24 66 55` | Nkom's national numbering plan |
 | `nn_NO.price` | invented | `92,95 kr` | hand-written |
 | `nn_NO.sentence` | invented | `Skal denne usentimentale nasallyden ruste nær vi…` | a fixed pattern filled with the locale's words |
 | `nn_NO.sentence.adj` | invented | `endelege` | a fixed pattern filled with the locale's words |

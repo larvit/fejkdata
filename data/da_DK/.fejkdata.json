@@ -14,7 +14,7 @@
 		"da_DK.month": {"paths":["","code","name"]},
 		"da_DK.paragraph": {"paths":[""]},
 		"da_DK.person": {"paths":["","first","last","prefix","sex"]},
-		"da_DK.phone": {"paths":["","block","international","national","subscriber"]},
+		"da_DK.phone": {"paths":["","international","national"]},
 		"da_DK.phone-fixed": {"paths":["","e164","international","national","national-number"]},
 		"da_DK.phone-fixed-prefix": {"paths":["","prefix","prefix-digits"]},
 		"da_DK.phone-mobile": {"paths":["","e164","international","national","national-number"]},
