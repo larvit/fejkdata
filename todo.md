@@ -18,7 +18,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 824 | 0.10.0 |  |  | **Write `--table auth.users` as `"auth"."users"` in `sql` and `pgcopy`, and let an `--emit` template name its table's schema, so `auth.users` and `public.users` load from one run.** | 2 | 2 | 2 | 4 | 3 | 1 by 4, 6.3 by 2 | 8.1 |
 | 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 4 | 5.2 |
-| 677 | 0.10.0 |  |  | **Add `fr_LU`'s national personal id, the national identification number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
@@ -442,20 +441,6 @@ Touches:
 - `data-import/names-hr.py`
 
 The change is not predictable within each file: it depends on what the cheapest cut of each file is, so every file is listed whole, and any file a cut moves text into is not named.
-
-### 677. Add `fr_LU`'s national personal id, the national identification number, with its check digits.
-
-Format: 13 digits, YYYYMMDD and a three-digit serial with a Luhn and a Verhoeff check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/fr_LU/.fejkdata.json`
-- `data/fr_LU/national-identification-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/nationalidentificationnumber.go`
-- `docs/locales/fr_LU.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 818. Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.
 
