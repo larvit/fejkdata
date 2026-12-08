@@ -36,6 +36,15 @@ class Render(unittest.TestCase):
 	def test_repeat_renders_the_template_that_many_times(self) -> None:
 		self.assertEqual(fejkdata.render("{/misc.territory[SE].alpha2} ", seed=1, today=DAY, repeat=3), "SE SE SE ")
 
+	def test_a_template_s_own_repeat_and_output_hold_where_none_is_passed(self) -> None:
+		self.assertEqual(fejkdata.render('{"format": "{seq()} ", "repeat": 3}', seed=1, today=DAY), "1 2 3 ")
+		template = '{"columns": {"id": "{seq()}"}, "repeat": 2, "output": "csv"}'
+		self.assertEqual(fejkdata.render(template, seed=1, today=DAY), "id\n1\n2\n")
+
+	def test_repeat_and_format_replace_a_template_s_own(self) -> None:
+		template = '{"columns": {"id": "{seq()}"}, "repeat": 2, "output": "csv"}'
+		self.assertEqual(fejkdata.render(template, seed=1, today=DAY, repeat=1, format="tsv"), "id\n1\n")
+
 	def test_format_writes_records(self) -> None:
 		template = '{"columns": {"code": "{/misc.territory[SE].alpha2}"}}'
 		self.assertEqual(fejkdata.render(template, seed=1, today=DAY, repeat=2, format="csv"), "code\nSE\nSE\n")
