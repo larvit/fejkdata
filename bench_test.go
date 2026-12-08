@@ -120,7 +120,7 @@ func BenchmarkRunChildren(b *testing.B) {
 		if err := os.WriteFile(filepath.Join(dir, child+".json"), []byte(`{"columns":{"parent":"{/run.parent.id}"}}`), 0o644); err != nil {
 			b.Fatal(err)
 		}
-		emits = append(emits, Emit{child, 1})
+		emits = append(emits, Emit{Template: child, Count: 1})
 	}
 	b.ReportAllocs()
 	b.ResetTimer()

@@ -13,6 +13,8 @@ type State struct {
 	rand     *rand.Rand
 	counters map[string]uint64
 	today    time.Time
+	// fixed is, by a table's path, the row every draw over that whole table returns; see FixRow.
+	fixed map[string]int
 	// Text is the buffer a render writes its text to. Columns holds, for each column a record
 	// wrote to Text, its index and then where its text ends in Text. Both outlive a render, so
 	// the next one reuses the memory this one grew, unless the render package dropped Text for
@@ -52,4 +54,23 @@ func (s *State) Weighted(cum []float64) int {
 func (s *State) Seq(key string) uint64 {
 	s.counters[key]++
 	return s.counters[key]
+}
+
+// FixRow makes every draw over the whole table at path return row, until the next FixRow of that
+// path. A run of linked templates fixes so the parent row of each record a template is given per
+// row of that parent.
+func (s *State) FixRow(path string, row int) {
+	if s.fixed == nil {
+		s.fixed = map[string]int{}
+	}
+	s.fixed[path] = row
+}
+
+// FixedRow is the row FixRow fixed for the table at path, if any.
+func (s *State) FixedRow(path string) (row int, fixed bool) {
+	if s.fixed == nil {
+		return 0, false
+	}
+	row, fixed = s.fixed[path]
+	return row, fixed
 }

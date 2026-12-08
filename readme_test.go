@@ -220,8 +220,17 @@ func TestReadmeLinkedTemplatesExample(t *testing.T) {
 		t.Fatalf("the section holds %d json blocks and sql block %q, want customers, orders and what the run prints", len(blocks), want)
 	}
 	files := map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
+	emits := []Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}
+	if got, err := readmeRun(t, files, emits); err != nil || got != want[1] {
+		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
+	}
+}
+
+// readmeRun is what a run of emits over files prints under --format sql, with seed 1.
+func readmeRun(t *testing.T, files map[string]string, emits []Emit) (string, error) {
+	t.Helper()
 	var got strings.Builder
-	err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}, func(e Emit, fake func() (*Record, error)) error {
+	err := FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
 		for i := 0; i < e.Count; i++ {
 			r, err := fake()
 			if err != nil {
@@ -237,8 +246,35 @@ func TestReadmeLinkedTemplatesExample(t *testing.T) {
 		got.WriteString(";\n")
 		return nil
 	}, withShipped(), WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
-	if err != nil || got.String() != want[1] {
-		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got.String(), want[1])
+	return got.String(), err
+}
+
+var sqlBlock = regexp.MustCompile("(?s)```sql\n(.*?)```")
+
+func TestReadmeChildrenPerParentExample(t *testing.T) {
+	blocks := jsonBlock.FindAllStringSubmatch(readmeSection(t, readme(t), "### Linked templates"), -1)
+	want := sqlBlock.FindStringSubmatch(readmeSection(t, readme(t), "### Children per parent"))
+	if len(blocks) != 2 || want == nil {
+		t.Fatalf("README lost the shop's two templates or what the run per parent prints")
+	}
+	files := map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
+	emits := []Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 2, Per: "customers"}}
+	if got, err := readmeRun(t, files, emits); err != nil || got != want[1] {
+		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
+	}
+}
+
+func TestReadmeWeightedParentsExample(t *testing.T) {
+	section := readmeSection(t, readme(t), "### Weighted parents")
+	blocks := jsonBlock.FindAllStringSubmatch(section, -1)
+	want := sqlBlock.FindStringSubmatch(section)
+	if len(blocks) != 2 || want == nil {
+		t.Fatalf("the section holds %d json blocks and sql block %q, want posts, comments and what the run prints", len(blocks), want)
+	}
+	files := map[string]string{"posts": blocks[0][1], "comments": blocks[1][1]}
+	emits := []Emit{{Template: "posts", Count: 5}, {Template: "comments", Count: 8}}
+	if got, err := readmeRun(t, files, emits); err != nil || got != want[1] {
+		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
 	}
 }
 

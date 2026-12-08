@@ -3,6 +3,7 @@
 package runplan
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"hash/fnv"
@@ -14,10 +15,12 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// Emit is the fejkdata package's Emit: a category's path, and how many records of it the run writes.
+// Emit is the fejkdata package's Emit: a category's path, and how many records of it the run
+// writes, in all or, where Per names another template of the run, per row of that one.
 type Emit struct {
 	Template string
 	Count    int
+	Per      string
 }
 
 // Category is a category of the data and what it reads. Each read is a path from the root. Reads
@@ -31,7 +34,15 @@ type Category struct {
 
 // Plan is a run that can be written.
 type Plan struct {
-	Emits []Emit // in the order to write them
+	// Emits is the run's emits in the order to write them, each Count its records in all.
+	Emits []Emit
+	// each is, by template with a Per, its records per row of the template Per names.
+	each map[string]int
+	// per is, by template with a Per, the template its Per names.
+	per map[string]string
+	// drawn is, by category, each template it draws a row of as it renders, itself or through a
+	// category it references. rows also holds the templates those rows were themselves drawn from.
+	drawn map[string]map[string]bool
 	// rows is, by category, each template whose rows it reads, itself or through what it references.
 	rows map[string]map[string]bool
 	// unnamed is, by category, each /run path it reads, itself or through what it references, that
@@ -54,9 +65,13 @@ func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
 	if err := checkEmits(emits, compiled, unloaded); err != nil {
 		return Plan{}, err
 	}
-	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}, columns: map[string]map[string]bool{}}
+	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}, columns: map[string]map[string]bool{}, each: map[string]int{}, per: map[string]string{}, drawn: map[string]map[string]bool{}}
 	p.readNeeds(emits, compiled)
 	p.readColumns(emits, compiled)
+	emits, err := p.countInAll(emits)
+	if err != nil {
+		return Plan{}, err
+	}
 	for _, e := range emits {
 		if err := p.refusal(e, emits); err != nil {
 			return Plan{}, err
@@ -123,6 +138,7 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	for _, c := range compiled {
 		isCategory[c.Path] = true
 		p.rows[c.Path] = map[string]bool{}
+		p.drawn[c.Path] = map[string]bool{}
 		p.unnamed[c.Path] = map[string]bool{}
 		p.fresh[c.Path] = map[string]bool{}
 	}
@@ -214,6 +230,7 @@ func (p *Plan) referenced(c Category, named, isCategory map[string]bool) links {
 func (p *Plan) readRows(category string, named map[string]bool, rest []string) []string {
 	if template := longestPath(rest, named); template != "" {
 		p.rows[category][template] = true
+		p.drawn[category][template] = true
 		return []string{template}
 	}
 	p.spell(p.unnamed, category, "/run."+strings.Join(rest, "."))
@@ -229,8 +246,8 @@ func (p *Plan) spell(needs map[string]map[string]bool, category, path string) {
 }
 
 // inherit adds to category's needs those of what it reads, and reports whether it added any. rows
-// and unnamed follow both kinds of link. fresh follows only a referenced category: a template read
-// under /run isn't rendered, so its fresh draws aren't made.
+// and unnamed follow both kinds of link. fresh and drawn follow only a referenced category: a
+// template read under /run isn't rendered, so its draws aren't made.
 func (p *Plan) inherit(category string, read links) bool {
 	added := false
 	for _, from := range slices.Concat(read.categories, read.rowsOf) {
@@ -239,6 +256,7 @@ func (p *Plan) inherit(category string, read links) bool {
 	}
 	for _, from := range read.categories {
 		added = addAll(p.fresh[category], p.fresh[from]) || added
+		added = addAll(p.drawn[category], p.drawn[from]) || added
 	}
 	return added
 }
@@ -311,11 +329,19 @@ func (p Plan) parentRefusal(e, parent Emit) error {
 	case parent.Template == e.Template || !p.rows[e.Template][parent.Template]:
 		return nil
 	case p.rows[parent.Template][e.Template]:
-		return fmt.Errorf("%s reads the rows of %s, which reads the rows of %s: a cycle, so neither can be written first", e.Template, parent.Template, e.Template)
+		return p.parentCycle(e, parent)
 	case e.Count > 0 && parent.Count == 0:
 		return fmt.Errorf("%s reads the rows of %s, whose count is 0; give %s a count above 0, or %s the count 0", e.Template, parent.Template, parent.Template, e.Template)
 	}
 	return nil
+}
+
+// parentCycle is the refusal of e where parent, whose rows e reads, reads the rows of e in turn.
+func (p Plan) parentCycle(e, parent Emit) error {
+	if !p.rows[parent.Template][e.Template] {
+		return nil
+	}
+	return fmt.Errorf("%s reads the rows of %s, which reads the rows of %s: a cycle, so neither can be written first", e.Template, parent.Template, e.Template)
 }
 
 // place appends e to the plan's emits, after each template it needs.
@@ -342,6 +368,13 @@ func (p Plan) IsRead(template string) bool {
 	return false
 }
 
+// Each is how many records template is given per row of the template its Per names: record i of
+// it, counted from 0, reads row i/Each of that one. It is 0 for a template with no Per.
+func (p Plan) Each(template string) int { return p.each[template] }
+
+// Per is the template whose rows template is counted per, empty where its emit names none.
+func (p Plan) Per(template string) string { return p.per[template] }
+
 // Keeps reports whether a path under /run reads the column of template's rows, so the run holds it.
 func (p Plan) Keeps(template, column string) bool {
 	return p.columns[template][column]
@@ -356,16 +389,22 @@ func (p Plan) ReadsRows(category string) bool {
 }
 
 // Table is the data files that give a run the rows template wrote: the category /run.<template>,
-// whose format is its first column. tsv holds those rows, under their header.
-func Table(template, tsv string) map[string]string {
+// whose format is its first column. tsv holds those rows, under their header. weight is the header
+// cell of the column the table weighs its rows by, empty where a row is picked evenly.
+func Table(template, tsv, weight string) map[string]string {
 	header, _, found := strings.Cut(tsv, "\n")
 	if !found {
 		panic(invariant.Broken("the rows of %s hold no header line", template))
 	}
 	file := strings.ReplaceAll(TablePath(template), ".", "/")
 	firstColumn, _, _ := strings.Cut(header, "\t")
+	options := ""
+	if weight != "" {
+		quoted, _ := json.Marshal(weight) // a string always marshals
+		options = `,"weight":` + string(quoted)
+	}
 	return map[string]string{
-		file + ".json": fmt.Sprintf(`{"format":"{%s}","rows":"%s.tsv"}`, firstColumn, path.Base(file)),
+		file + ".json": fmt.Sprintf(`{"format":"{%s}","rows":"%s.tsv"%s}`, firstColumn, path.Base(file), options),
 		file + ".tsv":  tsv,
 	}
 }

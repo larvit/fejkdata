@@ -79,7 +79,9 @@ or line break in a value as a space.
 written as a record: --emit customers=100 --emit orders=500 --format sql. A template
 reads the rows another one wrote through {/run.<template>}, so in orders,
 {/run.customers as c}{c.id} is the id of a customer the run wrote. A template that
-another one reads is written first, and each template's rows stay together. Under
+another one reads is written first, and each template's rows stay together.
+--emit orders=5/customers writes 5 orders for each customer, in the customers' order,
+and each of them reads its own customer there. Under
 --format sql or pgcopy the last segment of a template's path is its INSERT or COPY
 target, unless --table <template>=<target> names another. Under json, ndjson, csv or
 tsv, more than one --emit needs --out-dir. --emit reads stdin to its end and refuses a
@@ -89,6 +91,7 @@ that reads /run loads only under --emit.
   -d, --data-path D      a data directory to layer over the shipped data (repeatable; last wins on a clash)
       --emit T=N         write N records of the category T, a template of the run (repeatable); needs a
                          record --format, and is refused beside --repeat and a template on stdin
+      --emit T=N/P       write N records of T for each record of the template P, which T reads
       --format F         output form: text (default), json, ndjson, csv, tsv, pgcopy or sql
   -h, --help             print this help, then exit
       --list             list the paths the data offers, each written after {/ in a template, then exit;

@@ -73,7 +73,7 @@ func TestTableIsTheRowsOfATemplateAsTheCategoryItsChildrenRead(t *testing.T) {
 		"run/shop/customers.json": `{"format":"{id}","rows":"customers.tsv"}`,
 		"run/shop/customers.tsv":  tsv,
 	}
-	if got := Table("shop.customers", tsv); !reflect.DeepEqual(got, want) {
+	if got := Table("shop.customers", tsv, ""); !reflect.DeepEqual(got, want) {
 		t.Errorf("Table(shop.customers) = %v, want %v", got, want)
 	}
 }
@@ -84,7 +84,7 @@ func TestTablePanicsOnRowsWithNoHeaderLine(t *testing.T) {
 			t.Error("Table read rows with no header line, and did not panic")
 		}
 	}()
-	Table("customers", "")
+	Table("customers", "", "")
 }
 
 func TestReadsRowsHoldsForACategoryThatReadsARunsRowsItselfOrThroughAReference(t *testing.T) {
@@ -191,5 +191,12 @@ func TestNewRefusesATemplateGivenPerRowOfOneItCannotFollow(t *testing.T) {
 		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("New(%v) = %v, want an error holding %q", tc.emits, err, tc.want)
 		}
+	}
+}
+
+func TestTableWeighsItsRowsByTheColumnGiven(t *testing.T) {
+	got := Table("posts", "id\ta \"b\"\n1\t2\n", `a "b"`)["run/posts.json"]
+	if want := `{"format":"{id}","rows":"posts.tsv","weight":"a \"b\""}`; got != want {
+		t.Errorf("Table's json = %s, want %s", got, want)
 	}
 }

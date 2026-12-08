@@ -271,7 +271,7 @@ func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
 	if err != nil {
 		return nil, err
 	}
-	return tree.NewTemplate(tree.TemplateSyntax{Format: opts.format, Tokens: toks, Fields: fields, Written: writtenFields(o.Keys), Hiddens: hiddens, Repeat: opts.repeat, Separator: opts.separator, DataType: opts.datatype, IsRecord: fieldPos.column(), Unbound: unbound}), nil
+	return tree.NewTemplate(tree.TemplateSyntax{Format: opts.format, Tokens: toks, Fields: fields, Written: writtenFields(o.Keys), Hiddens: hiddens, Repeat: opts.repeat, RowWeight: opts.rowWeight, Separator: opts.separator, DataType: opts.datatype, IsRecord: fieldPos.column(), Unbound: unbound}), nil
 }
 
 // writtenFields is the keys of a template object that name a field, not an option, in the order written.
@@ -289,6 +289,7 @@ type templateOptions struct {
 	datatype  *datatype.DataType
 	format    string
 	repeat    int
+	rowWeight string
 	separator string
 }
 
@@ -305,6 +306,9 @@ func readOptions(m map[string]any, pos position) (templateOptions, error) {
 	}
 	o.repeat = repeat
 	if o.datatype, err = datatypeOf(m, pos); err != nil {
+		return o, err
+	}
+	if o.rowWeight, err = rowWeight(m); err != nil {
 		return o, err
 	}
 	if sv, ok := m["separator"]; ok {
@@ -406,6 +410,9 @@ func weightOf(raw any) (float64, error) {
 	if !ok {
 		return 1, nil
 	}
+	if _, named := rowWeightOf(m); named {
+		return 1, nil
+	}
 	w, ok := numberOf(wv)
 	if !ok {
 		return 0, fmt.Errorf(`weight is an option and takes a number, not %s; a field cannot be named "weight"`, jsonvalue.Kind(wv))
@@ -414,6 +421,32 @@ func weightOf(raw any) (float64, error) {
 		return 0, fmt.Errorf("weight must be a finite number of 0 or more, got %v", wv)
 	}
 	return w, notTiny("weight", wv, w)
+}
+
+// rowWeightOf is the column a record's "weight" names, where m is a record whose weight is a
+// text. A table's "weight" names the column its rows weigh by, and a record's does the same for
+// the rows a run writes of it, which a child template picks from. Outside a run it does nothing.
+func rowWeightOf(m map[string]any) (column string, named bool) {
+	if _, isRecord := m["columns"]; !isRecord {
+		return "", false
+	}
+	column, named = m["weight"].(string)
+	return column, named
+}
+
+// rowWeight is rowWeightOf's column, refused where the record m holds no such column or hidden field.
+func rowWeight(m map[string]any) (string, error) {
+	column, named := rowWeightOf(m)
+	if !named {
+		return "", nil
+	}
+	hidden, _ := jsonvalue.Fields(m["hidden"])
+	_, isColumn := m[column]
+	_, isHidden := hidden[column]
+	if isOption(column) || !isColumn && !isHidden {
+		return "", fmt.Errorf("weight names %q, and this record holds no such column or hidden field", column)
+	}
+	return column, nil
 }
 
 // notTiny refuses the number v of option name where grammar.Underflows does.

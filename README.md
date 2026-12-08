@@ -351,6 +351,7 @@ these paths; a template reads one as `{/path}`.
 | `--separator S` | between repeated renders (default empty); refused with a record `--format`, which has its own separators |
 | `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array) |
 | `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--repeat` and a template on stdin |
+| `--emit T=N/P` | write `N` records of `T` for each record of the template `P`: [children per parent](#children-per-parent) |
 | `--out-dir D` | the folder `--emit` writes to, one file per template, named by the template and the `--format`, such as `customers.csv` (created where missing) |
 | `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format |
 | `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`, and `auth.` is refused. Under `--emit`, `--table <template>=<target>` names one template's target (repeatable) |
@@ -736,8 +737,10 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   their `--emit` flags.
 - **What a template reads.** `{/run.<template>}` is a [table](#table) of the columns that
   template wrote. Read alone, as `{/run.customers}`, it prints the first column. Only this
-  path reads another template's rows. There may be more children than parents, and a parent
-  may have no child.
+  path reads another template's rows. It picks each parent row equally often, so there may be
+  more children than parents, and a parent may have no child. To give every parent the same
+  number of children, see [Children per parent](#children-per-parent). To let some parents
+  get more children than others, see [Weighted parents](#weighted-parents).
 - **Hidden fields.** A child reads a [`hidden`](#hidden) field of its parent as it reads a
   column, though the parent writes no column for it. With `"hidden": { "tier": ["free", "paid"] }`
   in `customers`, `{c.tier}` in `orders` prints that customer's tier. So a parent can hand its
@@ -764,7 +767,8 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   `orders.csv`. `--out-dir` works under `sql` and `pgcopy` too.
 - **Seed.** A template draws from the seed and its own name, so adding a template to the
   run doesn't change the rows of the others. A `{seq()}` counts within its own template.
-- **Counts.** A count is `0` or more. A count of `0` writes what `--repeat 0` does.
+- **Counts.** A count is `0` or more. A count of `0` writes what `--repeat 0` does. A count
+  followed by a slash and a parent is a count [per parent](#children-per-parent).
 - **Stdin.** `--emit` takes no template on stdin. It reads stdin to its end to check that,
   so inside a `while read` loop give it `< /dev/null`.
 - **Its own directory.** A template that reads `/run` loads only under `--emit`. Any other
@@ -778,6 +782,8 @@ A run that can't work is refused with exit code 2 before any row is written:
   no written row or at the wrong one. The error names `/run.customers` as the fix;
 - a child with a count above `0` has a parent with count `0`;
 - a template reads its own rows, or two templates read each other's;
+- an `--emit` counts a template per row of one that the run doesn't name, of itself, or of
+  one that the template doesn't read under `/run`;
 - an `--emit` names no category, names one twice, or gives a count that isn't a whole number from `0` to `9223372036854775807`;
 - the data holds a root category or folder named `run`;
 - a `--table` under `--emit` isn't `<template>=<target>` for a template the run names, names
@@ -791,6 +797,70 @@ The run holds in memory every row that a child may read. Of each row it keeps on
 column and the columns a child reads. Where that leaves any row of a template as one empty cell,
 it keeps every column of that template's rows. A million orders kept with two columns take
 about 50 MB, however many other columns they write.
+
+### Children per parent
+
+`--emit orders=2/customers` writes two orders for each customer. The count before the slash
+is per row of the template after it. With the `shop` templates of
+[Linked templates](#linked-templates):
+
+```sh
+fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 --emit orders=2/customers
+```
+
+```sql
+INSERT INTO "customers" ("id", "name") VALUES (1, 'Ulrika Lundkvist'),(2, 'Hilde Eriksson');
+INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, 'Ulrika Lundkvist', '2026-02-03'),(2, 1, 'Ulrika Lundkvist', '2026-01-21'),(3, 2, 'Hilde Eriksson', '2026-03-27'),(4, 2, 'Hilde Eriksson', '2026-06-04');
+```
+
+- **Which parent.** The children come in their parents' order: the first two orders belong
+  to the first customer, the next two to the second. Every read of `/run.customers` in an
+  order reads that customer, with a name or without one, so it never draws another.
+- **One each.** `--emit profiles=1/users` writes exactly one profile for every user.
+- **Other parents.** The count fixes only the parent after the slash. Any other template
+  that `orders` reads is still drawn row by row.
+- **Chains.** A parent may itself be counted per row of a third template: with
+  `--emit lines=3/orders` added, the run above writes twelve lines.
+- **The parent must be read.** The template before the slash reads the one after it
+  under `/run`, as `orders` reads `{/run.customers as c}`. Otherwise the run is refused.
+
+### Weighted parents
+
+A parent's `weight` names one of its columns or [`hidden`](#hidden) fields. Its children then
+pick each row that many times as often, as a [table](#table)'s `weight` column does. Here
+one post in five is busy, and draws 500 times the comments of a quiet one. Save
+`forum/posts.json`:
+
+```json
+{
+  "columns": { "id": { "format": "{seq()}", "datatype": "integer" }, "title": ["Hello", "News", "Help"] },
+  "hidden": { "activity": [{ "format": "1", "weight": 4 }, "500"] },
+  "weight": "activity"
+}
+```
+
+And `forum/comments.json`:
+
+```json
+{ "columns": { "id": { "format": "{seq()}", "datatype": "integer" }, "post_id": { "format": "{/run.posts.id}", "datatype": "integer" } } }
+```
+
+```sh
+fejkdata --seed 1 --today 2026-11-27 -d ./forum --format sql --emit posts=5 --emit comments=8
+```
+
+```sql
+INSERT INTO "posts" ("id", "title") VALUES (1, 'Help'),(2, 'News'),(3, 'News'),(4, 'Hello'),(5, 'News');
+INSERT INTO "comments" ("id", "post_id") VALUES (1, 5),(2, 5),(3, 5),(4, 5),(5, 5),(6, 5),(7, 5),(8, 5);
+```
+
+- **The weights.** Each row's weight is a number of `0` or more, and a row of weight `0` gets
+  no child. A run whose weight column holds anything else, or only zeros, stops with exit
+  code 1 before any row is written.
+- **Outside a run.** The `weight` of a record does nothing: it counts only where another
+  template picks among the rows a run wrote.
+- **Beside a count per parent.** A template counted [per parent](#children-per-parent) reads
+  each parent row in turn, whatever its weight.
 
 ## Library
 
@@ -956,6 +1026,10 @@ err := fejkdata.FakeRun(emits, func(e fejkdata.Emit, fake func() (*fejkdata.Reco
 
 `FakeRun` calls the function once per template, parents first. A run it refuses before
 the first call gives an error matching `ErrRun`.
+
+`Emit{Template: "orders", Count: 2, Per: "customers"}` is `--emit orders=2/customers`
+([Children per parent](#children-per-parent)). The function gets such an emit with `Count`
+as the records to write in all, here 4, so the loop above stays as it is.
 
 ### Your own CLI
 

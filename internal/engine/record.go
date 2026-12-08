@@ -36,6 +36,9 @@ func (r Record) WithHidden() Record {
 	return r
 }
 
+// RowWeight is the column or hidden field r's "weight" names, empty where it names none.
+func (r Record) RowWeight() string { return r.template.RowWeight() }
+
 // WrittenCount is how many columns r writes: all of them, save the hidden ones of WithHidden.
 func (r Record) WrittenCount() int { return len(r.template.Columns()) }
 
