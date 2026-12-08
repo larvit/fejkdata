@@ -568,3 +568,21 @@ func TestFakeRunAOneColumnParentWithAHiddenFieldMayDrawAnEmptyColumn(t *testing.
 		}
 	}
 }
+
+func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAJoinedDistinctDraw(t *testing.T) {
+	for name, fields := range map[string]string{
+		"a column":       `"n": ["1", "2", "3"]`,
+		"a hidden field": `"hidden": { "n": ["1", "2", "3"] }`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			files := map[string]string{
+				"orders": `{ "format": "{n distinct 2 joined ',' as q}", "id": "{seq()}", ` + fields + ` }`,
+				"lines":  `{ "format": "", "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } }`,
+			}
+			lines, _, err := fakeRun(t, files, Emit{"orders", 1}, Emit{"lines", 3})
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), `operand "q"`) || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming the operand \"q\" before any record: orders prints two of its n joined by a comma, which is no number", err, lines)
+			}
+		})
+	}
+}
