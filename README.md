@@ -1025,7 +1025,8 @@ Sources merge in order; matching folders combine, any other clash is won by the
 last loaded. Names may not use `.`, `|`, `(`, `{`, `}`, `[`, `]`, `"` or `/`, nor be `-`, which a
 struct tag reserves. Nor may a name contain ` as `, which binds a [name](#names), ` where `, which
 opens a [filter](#filters), or ` unique `, which opens a [unique draw](#unique-draws), or end in
-` where` or ` unique`. A dot-prefixed
+` where` or ` unique`. Nor may it hold ` distinct` before a number, as `top distinct 10` does:
+a token refuses that as the old spelling of `unique`. A dot-prefixed
 entry is never a category or a folder, so a data directory can also be a checkout, though
 a category may name a hidden rows file beside it.
 
@@ -2062,11 +2063,11 @@ or GoReleaser, which sits on a branch cut from the release before it; one versio
 the shipped data, the library, the CLI, the Python package and the npm package.
 [`CHANGELOG.md`](CHANGELOG.md) names what each release changed. A consumer's data, code and scripts keep working across a
 patch, and from 1.0.0 across a minor too: a minor then only adds, and a major is the only
-release that changes what exists. Before 1.0.0 a minor may also make a change the table below
-calls major, as semver allows for `0.y.z`, and its changelog section lists each one under
-Breaking. Two exceptions: any release, a patch too, may change what a seed draws; and before 1.0.0 a
+release that changes what exists. Two exceptions: any release, a patch too, may change what a seed draws; and before 1.0.0 a
 patch built with a new Go minor may drop a system the binaries, packages and image run on,
-such as an older macOS, and its changelog section names each one under Breaking. Where you
+such as an older macOS, and its changelog section names each one under Breaking. Before 1.0.0 a
+minor may also make a change the table below calls major, as semver allows for `0.y.z`, and
+its changelog section lists each one under Breaking. Where you
 compare seeded output, install one exact version
 (`go install github.com/larvit/fejkdata/cmd/fejkdata@vX.Y.Z`, the image
 `larvit/fejkdata:X.Y.Z` or a release's binary; `go.mod` already pins one),
@@ -2088,8 +2089,8 @@ A patch changes no row of this table: performance, docs, an update to Go, a modu
 GoReleaser, or a fix inside a promised behaviour
 that adds or removes no value and changes no path, format or spelling.
 
-An error's wording may improve in a minor; the path, rejected spelling and replacement
-it names may not.
+An error's wording may improve in a minor; a change to the path, rejected spelling or
+replacement it names is a major change.
 
 `v1.0.0` is
 cut once the shipped data is in its record shape and one full minor has shipped
