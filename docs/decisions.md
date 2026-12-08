@@ -876,13 +876,15 @@ for streets and for `et_EE`'s names.
 
 ## A `hidden` field writes no column and is left out of the listing
 
-2026-11-08, Lilleman auf Larv, as `let`; widened 2026-11-19, and renamed `hidden` the same day. Serves goals 4, 4.3, 4.7 and 4.8.
+2026-11-08, Lilleman auf Larv, as `let`; widened 2026-11-19, and renamed `hidden` the same day; a run's children read it from 2026-12-08. Serves goals 4, 4.3, 4.7 and 4.8.
 
 A record wrote one column per field, so a field there only to be named by another, as `{"ride":…}` is by `{ride.fare}`, showed up as a column nobody asked for. `hidden` holds such fields: they bind and resolve as any field does and write no column. A key in `hidden` and beside it fails to load, so a field has one place. A `hidden` field, at any depth, is also left out of `--list` and the index with every path below it, so a reader tells a path meant to be read from a scaffold such as `misc.ipv6.g`; a read of its path still draws it. A prefix such as `_` would have made a key's spelling carry meaning and changed what a user's own `_x` field means.
 
 A shipped field is moved into `hidden` when only its own category's fields read it, no README text, test or other category reads its path, and it is a piece only the template needs: a syllable half, a digit class, a number's head or tail. A part the README names or a domain gives a name, such as `phone.block` or an email's `local`, stays a field and a column, and so do the pieces that a choice's variants share.
 
 `let` is the option's old name, shipped from 0.4.0 through 0.6.0. A panel of three readers ranked `hidden` first and `let` second. A reader takes `hidden` for a field that is drawn and read by its path yet left out of columns and listings, as a dotfile is, and takes `let` for a binding scoped to its template. `let` stays reserved: a template written with it fails to load and the error names `hidden`, because a bare `let` taken for a field would write a column and change what loads. A later major may free the word.
+
+In a run of linked templates, `/run.<parent>` holds the parent's `hidden` fields beside its written columns, so a child reads a value its parent drew and didn't write, such as the key of a third table. A real-world study had recomputed such a key in each child, by arithmetic over the parent's id that tied every template to one layout. A child reads what the field would write as a column, which keeps "drawn and read, never listed": the parent's own output still has no column for it. Every template of a run draws its `hidden` fields for each record, after its columns, whether or not a child reads them. A template's rows then stay the same whatever else the run names, as `FakeRun` promises, and a written column of one record draws the same value either way. Drawing them only for the fields a child reads would have changed a parent's rows when a child was added.
 
 Valid while a data author reads `hidden` as "a field drawn and read, never listed".
 

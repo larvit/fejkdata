@@ -14,25 +14,32 @@ import (
 func SettleRecords(nodes func(fn func(label string, n tree.Node) error) error, l *tree.LoadFinds) {
 	_ = nodes(func(_ string, n tree.Node) error {
 		if t, isTemplate := n.(*tree.Template); isTemplate {
-			columns := recordColumns(t, l)
-			l.SetColumns(t, columns, drawOrder(columns))
+			columns, hidden := recordColumns(t, l)
+			l.SetColumns(t, columns, drawOrder(columns), hidden)
 		}
 		return nil
 	})
 }
 
-// recordColumns is t's columns in the order written where t is a record with fields, else nil.
-func recordColumns(t *tree.Template, l *tree.LoadFinds) []tree.RecordColumn {
+// recordColumns is t's columns in the order written, and its "hidden" fields as columns in name
+// order, where t is a record with fields, else nil.
+func recordColumns(t *tree.Template, l *tree.LoadFinds) (columns, hidden []tree.RecordColumn) {
 	if !t.IsRecord() || len(t.Fields()) == 0 {
-		return nil
+		return nil, nil
 	}
 	whole := wholeFieldNames(t, l)
-	var columns []tree.RecordColumn
-	for _, name := range t.Written() {
+	column := func(name string) tree.RecordColumn {
 		field := t.Fields()[name]
-		columns = append(columns, tree.NewRecordColumn(name, ColumnDatatype(field, l.ReadsColumn), field, whole[field]))
+		return tree.NewRecordColumn(name, ColumnDatatype(field, l.ReadsColumn), field, whole[field])
 	}
-	return columns
+	for _, name := range t.Written() {
+		columns = append(columns, column(name))
+	}
+	for name := range t.Hiddens() {
+		hidden = append(hidden, column(name))
+	}
+	slices.SortFunc(hidden, func(a, b tree.RecordColumn) int { return strings.Compare(a.Name(), b.Name()) })
+	return columns, hidden
 }
 
 // drawOrder is the indexes of columns in name order, the order a record draws them in: a seed

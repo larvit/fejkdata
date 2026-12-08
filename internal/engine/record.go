@@ -26,19 +26,44 @@ type Column struct {
 type Record struct {
 	template *tree.Template
 	row      render.Row
+	hidden   bool // set by WithHidden
 }
 
+// WithHidden is r drawing its template's "hidden" fields too, as columns after the written ones,
+// in name order. A run of linked templates draws them so, for a child to read: a hidden field
+// writes no column, yet a child may need its value, such as the weight or the key a parent drew.
+func (r Record) WithHidden() Record {
+	r.hidden = true
+	return r
+}
+
+// WrittenCount is how many columns r writes: all of them, save the hidden ones of WithHidden.
+func (r Record) WrittenCount() int { return len(r.template.Columns()) }
+
 // ColumnCount is how many columns r draws.
-func (r Record) ColumnCount() int { return len(r.template.Columns()) }
+func (r Record) ColumnCount() int {
+	if r.hidden {
+		return len(r.template.Columns()) + len(r.template.HiddenColumns())
+	}
+	return len(r.template.Columns())
+}
+
+// column is r's column i, a written one or, after those, a hidden one.
+func (r Record) column(i int) tree.RecordColumn {
+	if written := r.template.Columns(); i < len(written) {
+		return written[i]
+	}
+	return r.template.HiddenColumns()[i-len(r.template.Columns())]
+}
 
 // Name is the name of r's column i.
-func (r Record) Name(i int) string { return r.template.Columns()[i].Name() }
+func (r Record) Name(i int) string { return r.column(i).Name() }
 
-// Draw draws r's columns in name order, handing each to set with its index, its place in the
-// order written.
+// Draw draws r's written columns in name order, then any hidden ones, handing each to set with
+// its index, its place in the order written.
 func (r Record) Draw(s *drawstate.State, set func(i int, c Column)) {
-	render.Record(s, r.template, r.row, func(i int, text string, null bool) {
-		c := r.template.Columns()[i]
+	render.Record(s, r.template, r.row, r.hidden, func(i int, text string, null bool) {
+		c := r.column(i)
 		set(i, Column{Name: c.Name(), DataType: c.DataType(), Value: text, Null: null})
 	})
 }

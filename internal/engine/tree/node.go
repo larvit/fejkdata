@@ -87,6 +87,10 @@ type Template struct {
 // Columns is a record's columns in the order written: a template's fields, or a table's header.
 func (t *Template) Columns() []RecordColumn { return t.found().columns }
 
+// HiddenColumns is a record's "hidden" fields in name order, each as the column it would write
+// outside "hidden". Only a run of linked templates draws them, for the children that read them.
+func (t *Template) HiddenColumns() []RecordColumn { return t.found().hidden }
+
 // ColumnDrawOrder is the indexes of Columns in name order, the order a record draws them in.
 func (t *Template) ColumnDrawOrder() []int { return t.found().drawOrder }
 

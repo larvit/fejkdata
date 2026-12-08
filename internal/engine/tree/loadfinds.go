@@ -26,6 +26,7 @@ type TemplateFinds struct {
 	compiled    FormatOps
 	readsColumn *ColumnRead    // the column its format only reads, nil where it reads more
 	columns     []RecordColumn // a record's, where it has fields, in the order written
+	hidden      []RecordColumn // a record's "hidden" fields in name order, as the columns a run draws them as
 	drawOrder   []int          // the indexes of columns in the order they are drawn in
 }
 
@@ -105,11 +106,11 @@ func (l *LoadFinds) SetOp(t *Template, i int, o Op) { l.template(t).compiled.ops
 // SetReadsColumn records the column t's format only reads; nil where it reads more.
 func (l *LoadFinds) SetReadsColumn(t *Template, c *ColumnRead) { l.template(t).readsColumn = c }
 
-// SetColumns records a record's columns, in the order written, and the indexes of those columns
-// in the order they are drawn in.
-func (l *LoadFinds) SetColumns(t *Template, columns []RecordColumn, drawOrder []int) {
+// SetColumns records a record's columns, in the order written, the indexes of those columns
+// in the order they are drawn in, and its "hidden" fields as columns, in name order.
+func (l *LoadFinds) SetColumns(t *Template, columns []RecordColumn, drawOrder []int, hidden []RecordColumn) {
 	f := l.template(t)
-	f.columns, f.drawOrder = columns, drawOrder
+	f.columns, f.drawOrder, f.hidden = columns, drawOrder, hidden
 }
 
 // SetTarget records what b resolves to, the first find of a binding.
