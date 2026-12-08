@@ -1284,17 +1284,17 @@ Valid while no transform strips spaces from a value, a cell holds no fields, and
 
 Valid while fejkdata is below 1.0.0 and a run's rows are rendered by one process.
 
-## Everything is a template: a template declares the whole output, its records by `columns`, its row count by `repeat`, its formatter by `output` and its related records by `related`, and CLI flags only set keys of it
+## Everything is a template: a template declares the whole output, its records by `columns`, its row count by `repeat`, its formatter by `output` and the records one run writes together by `dataset`, and CLI flags only set keys of it
 
 2026-12-08, Lilleman auf Larv.
 
 The founding principle: one declarative language describes every output, and the CLI's flags are shortcuts that generate parts of it. Goal 4.9 already says everything fejkdata renders is written as a template; this extends it from the value to the output.
 
-- **What a template holds.** What is written: a record's `columns` in place of `"format": ""` (`todo.md` item 839), its row count as `repeat` (`todo.md` item 840), its formatter as `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }` (`todo.md` item 841), and several related records written in one run as `related`, read at `/related.<name>` in place of `/run.<name>` (`todo.md` item 846).
+- **What a template holds.** What is written: a record's `columns` in place of `"format": ""` (`todo.md` item 839), its row count as `repeat` (`todo.md` item 840), its formatter as `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }` (`todo.md` item 841), and the records one run writes together as a `dataset`, read at `/dataset.<name>` in place of `/run.<name>` (`todo.md` item 846).
 - **What stays outside.** Seed, date and data, which the caller supplies (goal 9.1), and where the bytes go: stdout or `--out-dir`. A template that names files can't run in a browser.
 - **Flags generate keys.** Each output flag sets one key, replacing what the file wrote there, silently; a flag that would change the template's shape is refused. `--print-template` prints the template the flags make (`todo.md` item 842). Text on stdin that is not a JSON object is `{ "format": <it> }`, so a first value needs nothing new (goals 6, 6.2).
 - **Formatter, not format.** csv, sql and the rest frame and escape columns; `format` already holds a template's text, so the key is `output`.
-- **Names.** `related` over `emit` and `run`, which say nothing of what the run does, and `tables`, which speaks only to databases. A reader board is asked to confirm it.
+- **Names.** `dataset`, by a board of four readers seated as the audience, 3 to 1 over `records`, with `related`, `linked`, `entities` and `collections` behind: `related` read as ORM relation settings, `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. "Data" already means the category files a template reads (`--data-path`), so the docs and the error for an undeclared `/dataset.<name>` say it reads the rows this run wrote.
 - **Follow-ups:** a `unique` column refused at load from the declared row count (`todo.md` item 843), the README rewritten around the principle (`todo.md` item 844), and the npm and Python packages (`todo.md` item 845).
 
 Breaking changes are allowed before 1.0.0 by the decision above. Valid while fejkdata is below 1.0.0.

@@ -24,11 +24,11 @@
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 846 | 0.10.0 | 817, 819, 821, 825, 827, 841 | decision | **Let a template declare several related records in one file with `related`, each with its own `repeat`, a later one reading an earlier one's rows at `/related.<name>`, in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
-| 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `related` templates from the npm and Python packages, with npm `records()` over a `related` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
+| 846 | 0.10.0 | 817, 819, 821, 825, 827, 841 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 840 | 0.10.0 | 839 | decision | **Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.** | 3 | 2 | 2 | 5 | 4 | 4 by 4, 12.3 by 1 | 1.2 |
 | 842 | 0.10.0 | 840, 841 | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
-| 844 | 0.10.0 | 842, 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `related`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
+| 844 | 0.10.0 | 842, 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
 | 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
 | 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
@@ -490,7 +490,7 @@ Touches:
 csv, tsv, sql, pgcopy, json, ndjson and text are formatters: they frame and escape columns. `format` already holds a template's text, so the key is `output`, chosen by the maintainer on 2026-12-08.
 
 - `output` is a formatter's name, or a one-key object holding its settings: `{ "sql": { "table": "app.users" } }`, `{ "csv": { "null-text": "NULL" } }`. A setting of another formatter can't be written. The default is `"text"`.
-- `output` counts only at the top of the template being run, or on a `related` entry (item 846); on a category read by reference it does nothing.
+- `output` counts only at the top of the template being run, or on a `dataset` entry (item 846); on a category read by reference it does nothing.
 - `(*Generator).Write(w io.Writer, template string) error` honours `repeat` and `output`. `NewRecordWriter` and the format values stay.
 - `output` becomes a reserved field name. Breaking for a user's field so named; the changelog says so.
 
@@ -604,18 +604,18 @@ Touches:
 - `builtins_test.go`
 - `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
 
-### 846. Let a template declare several related records in one file with `related`, each with its own `repeat`, a later one reading an earlier one's rows at `/related.<name>`, in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.
+### 846. Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.
 
-The maintainer chose the word on 2026-12-08, pending a reader board's feedback: `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. `related` says the records are written together because they relate: an order points to a customer that exists. Example:
+The maintainer chose the word on 2026-12-08, after a board of four readers seated as the audience voted 3 to 1 for it over `related`, `records`, `linked`, `entities` and `collections`: `related` read as ORM relation settings ("related to what?"), and `emit` and `run` say nothing of what the run does. `/dataset.customers` reads as "a customer already in this dataset", the same for every formatter. Its one risk: "data" already means the category files a template reads (`--data-path`), so the README and the error for a `/dataset.<name>` that no entry declares say that it reads rows this run wrote, not a category. Example:
 
     { "output": "sql",
-      "related": {
+      "dataset": {
         "customers": { "repeat": 100, "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" } },
-        "orders":    { "repeat": 500, "columns": { "customer_id": "{/related.customers as c}{c.id}" } } } }
+        "orders":    { "repeat": 500, "columns": { "customer_id": "{/dataset.customers as c}{c.id}" } } } }
 
-- An entry's key is its `/related.<name>` read, its default table and its `--out-dir` file name. An entry is inline or a reference: `"customers": { "format": "{/customers}", "repeat": 100 }`. Its `output` may set only the run's formatter's settings.
-- `/run.<name>` no longer loads; its error names `/related.<name>`. The root name `related` is reserved in data, as `run` is today. Breaking, by the decision this item carries.
-- `--emit E=N` sets `related.E.repeat`, creating `related.E` as `{ "format": "{/E}" }` where absent. `--table E=T` sets that entry's table. Order, per-entry seeds and refusals stay as today. An inline entry ends the rule that a directory holding a `/run` read serves nothing but runs.
+- An entry's key is its `/dataset.<name>` read, its default table and its `--out-dir` file name. An entry is inline or a reference: `"customers": { "format": "{/customers}", "repeat": 100 }`. Its `output` may set only the run's formatter's settings.
+- `/run.<name>` no longer loads; its error names `/dataset.<name>`. The root name `dataset` is reserved in data, as `run` is today. Breaking, by the decision this item carries.
+- `--emit E=N` sets `dataset.E.repeat`, creating `dataset.E` as `{ "format": "{/E}" }` where absent. `--table E=T` sets that entry's table. Order, per-entry seeds and refusals stay as today. An inline entry ends the rule that a directory holding a `/run` read serves nothing but runs.
 - Go: `(*Generator).WriteEach(template string, open func(name string) (io.Writer, error)) error`; `FakeRun` and `Emit` are rebuilt on it and stay until item 129 ships.
 - Blocked by the 0.10.0 items that change `/run` reads, so they land first and this renames once.
 
@@ -624,7 +624,7 @@ Touches:
 - `internal/runplan/runplan.go`: `runCategories`, `Plan.referenced`, `Plan.readRows`, `Plan.spell`
 - `internal/runplan/runplan_test.go`
 - `internal/engine/load/reference.go`
-- `internal/engine/load/related.go`
+- `internal/engine/load/dataset.go`
 - `run.go`
 - `run_test.go`
 - `write.go`
@@ -632,9 +632,9 @@ Touches:
 - `cli/emit_test.go`
 - `README.md`: `### Linked templates`, `### Linked templates in Go`
 
-### 845. Render `columns`, `output` and `related` templates from the npm and Python packages, with npm `records()` over a `related` template returning each record's rows by name.
+### 845. Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.
 
-Goals 1.2 and 1.3: a library feature that reaches JavaScript or Python a release after Go is the counter-signal, so these ship in 0.10.0 beside items 839 to 842 and 846. `render(template, { seed, today })` reads `repeat` and `output` from the template; the `repeat` and `format` options stay as the same overrides the CLI's flags are. npm `records()` over a `related` template returns `{ customers: […], orders: […] }`.
+Goals 1.2 and 1.3: a library feature that reaches JavaScript or Python a release after Go is the counter-signal, so these ship in 0.10.0 beside items 839 to 842 and 846. `render(template, { seed, today })` reads `repeat` and `output` from the template; the `repeat` and `format` options stay as the same overrides the CLI's flags are. npm `records()` over a `dataset` template returns `{ customers: […], orders: […] }`.
 
 Touches:
 
@@ -667,10 +667,10 @@ Touches:
 
 ### 842. Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.
 
-Under "everything is a template", the CLI builds a template from stdin and the flags, then renders it with `Generator.Write`. `-n` sets `repeat`, `--separator` the top-level `separator`, `--format` `output`, `--null-text` `output.csv.null-text`, `--table` the sql or pgcopy `table`, `--emit E=N` `related.E.repeat` (item 846). `--seed`, `--today`, `-d`, `--out-dir` and `--list` set nothing: the caller supplies seed, date and data (goal 9.1), and the destination stays outside the template, as the maintainer chose on 2026-12-08.
+Under "everything is a template", the CLI builds a template from stdin and the flags, then renders it with `Generator.Write`. `-n` sets `repeat`, `--separator` the top-level `separator`, `--format` `output`, `--null-text` `output.csv.null-text`, `--table` the sql or pgcopy `table`, `--emit E=N` `dataset.E.repeat` (item 846). `--seed`, `--today`, `-d`, `--out-dir` and `--list` set nothing: the caller supplies seed, date and data (goal 9.1), and the destination stays outside the template, as the maintainer chose on 2026-12-08.
 
 - Stdin that is not a JSON object is `{ "format": <it> }`, so `echo '{/sv_SE.email}' | fejkdata` is unchanged (goals 6, 6.2).
-- A flag replaces the key it sets, silently (goal 6.1). A flag that would change the template's shape is refused, naming both sides: `-n` beside `related`, `--emit` beside `columns`.
+- A flag replaces the key it sets, silently (goal 6.1). A flag that would change the template's shape is refused, naming both sides: `-n` beside `dataset`, `--emit` beside `columns`.
 - `--print-template` prints the template stdin and the flags make, then exits. A test renders each README example both ways, from its command and from its printed template, with one seed and day, and compares the bytes.
 
 Touches:
@@ -684,7 +684,7 @@ Touches:
 - `readme_test.go`
 - `README.md`: `## CLI`
 
-### 844. Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `related`.
+### 844. Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.
 
 Items 839 to 842 and 846 each document their own key. This item reorders the README so it states the principle once at the top of Data format: a template declares the output, and flags only generate parts of it. Each formatter's settings are documented once (goal 11.3), and the CLI's flag table becomes the mapping from flag to key, which `--print-template` shows. Goal 4's counter-signal, the Data format section growing faster than what ships, is checked: the flag table and the linked-templates section should shrink.
 
