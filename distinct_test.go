@@ -153,7 +153,7 @@ func TestDistinctRefusesInATable(t *testing.T) {
 
 func TestDistinctJoinedColumnIsTextAndAMemberTheColumnItReads(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{
-		"src": `{"format":"","n":[{"format":"10","datatype":"integer"},{"format":"20","datatype":"integer"},{"format":"30","datatype":"integer"}]}`,
+		"src": `{"columns":{"n":[{"format":"10","datatype":"integer"},{"format":"20","datatype":"integer"},{"format":"30","datatype":"integer"}]}}`,
 		"row": `{"format":"{/src.n distinct 2 joined ',' as e}","pair":"{/src.n distinct 2 joined ','}","both":"{e}","first":"{e[1]}","own":"{/src.n distinct 2 as y}{y[1]}","kept":"{/src.n where length 2 as z}{z}","lit":{"format":"{/src.n where length 2 as q}5","datatype":"integer"}}`,
 	}))
 	r, err := f.FakeRecord("row")
@@ -179,7 +179,7 @@ func distinctColumnType(name string) DataType {
 func TestDistinctJoinedIsNoTypedValue(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{"n": `["1","2","3"]`}))
 	for _, src := range []string{
-		`{"format":"","c":{"format":"{/n distinct 2 joined ','}","datatype":"integer"}}`,
+		`{"columns":{"c":{"format":"{/n distinct 2 joined ','}","datatype":"integer"}}}`,
 		`{"format":"{w distinct 2 joined ',' as e}","c":{"format":"{e}","datatype":"integer"},"w":["1","2","3"]}`,
 	} {
 		t.Run(src, func(t *testing.T) {

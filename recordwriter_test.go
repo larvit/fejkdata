@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-const writerRow = `{"format":"","age":{"format":"42","datatype":"integer"},"gone":null,"name":"Bo"}`
+const writerRow = `{"columns":{"age":{"format":"42","datatype":"integer"},"gone":null,"name":"Bo"}}`
 
 func writtenRecords(t *testing.T, category string, format RecordFormat, n int) string {
 	t.Helper()
@@ -67,7 +67,7 @@ func TestRecordWriterStartsASQLStatementEvery1000Rows(t *testing.T) {
 }
 
 func TestRecordWriterCSVSpellsANullAndQuotesAValueEqualToIt(t *testing.T) {
-	category := `{"format":"","age":{"format":"42","datatype":"integer"},"gone":null,"name":"NULL","nick":"","note":"x, y","zero":{"format":"0","datatype":"integer"}}`
+	category := `{"columns":{"age":{"format":"42","datatype":"integer"},"gone":null,"name":"NULL","nick":"","note":"x, y","zero":{"format":"0","datatype":"integer"}}}`
 	for _, c := range []struct{ null, want string }{
 		{"", `42,,NULL,"","x, y",0`},
 		{"NULL", `42,NULL,"NULL","","x, y",0`},

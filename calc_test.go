@@ -329,7 +329,7 @@ func TestCalcRefusesABadOperand(t *testing.T) {
 
 func TestATypedColumnRefusesACalcOverNoDigits(t *testing.T) {
 	_, err := New(WithSeed(1), onTestDay, WithDataPath(writeData(t, map[string]string{
-		"row": `{"format":"","x":{"format":"{calc(d + 1)}","d":"{digits(0)}","datatype":"integer"}}`,
+		"row": `{"columns":{"x":{"format":"{calc(d + 1)}","d":"{digits(0)}","datatype":"integer"}}}`,
 	})))
 	if err == nil || !strings.Contains(err.Error(), "{digits(0)} prints nothing, which is no number") {
 		t.Fatalf("New = %v, want a calc over {digits(0)} refused in a typed column", err)

@@ -99,7 +99,7 @@ func TestAlternationThreeWay(t *testing.T) {
 func TestHashIsLiteral(t *testing.T) {
 	f := emptyGenerator(1)
 	cases := map[string]string{
-		`{"format":"","x":"v"}`:         "",
+		`{"columns":{"x":"v"}}`:         "",
 		`{"format":"#","x":"v"}`:        "#",
 		`{"format":"##","x":"v"}`:       "##",
 		`{"format":"#0#1#A#a","x":"v"}`: "#0#1#A#a",

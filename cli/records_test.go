@@ -126,7 +126,7 @@ func TestRunRecordTSVFeedsALaterRun(t *testing.T) {
 		}
 	}
 	first := t.TempDir()
-	writeFile(first, "series.json", `{"format":"","id":"{seq()}","customer":["Ada","{{x}}"]}`)
+	writeFile(first, "series.json", `{"columns":{"id":"{seq()}","customer":["Ada","{{x}}"]}}`)
 	code, tsv, errb := runOut("{/series}", "--seed", "1", "--format", "tsv", "-n", "30", "-d", first)
 	if code != 0 {
 		t.Fatalf("tsv run = %d, stderr=%q", code, errb)
@@ -141,7 +141,7 @@ func TestRunRecordTSVFeedsALaterRun(t *testing.T) {
 	second := t.TempDir()
 	writeFile(second, "series.tsv", tsv)
 	writeFile(second, "series.json", `{"format":"{id}","rows":"series.tsv"}`)
-	writeFile(second, "orders.json", `{"format":"","series_id":"{/series as s}{s.id}","customer":"{s.customer}"}`)
+	writeFile(second, "orders.json", `{"columns":{"series_id":"{/series as s}{s.id}","customer":"{s.customer}"}}`)
 	code, out, errb := runOut("{/orders}", "--seed", "2", "--format", "ndjson", "-n", "100", "-d", second)
 	if code != 0 {
 		t.Fatalf("second run = %d, stderr=%q", code, errb)
@@ -299,7 +299,7 @@ func TestRunRecordMisuse(t *testing.T) {
 func nullDir(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	content := `{"format":"","first":"Ada","gone":null,"word":"NULL"}`
+	content := `{"columns":{"first":"Ada","gone":null,"word":"NULL"}}`
 	if err := os.WriteFile(filepath.Join(dir, "users.json"), []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -389,8 +389,8 @@ func TestRunRecordRejectsATopLevelRepeat(t *testing.T) {
 // template is well-formed and only the data cannot serve it, so the code is 1.
 func TestRunRecordOfAPathWithNoColumns(t *testing.T) {
 	for category, wrapper := range map[string]string{
-		"sv_SE.personnummer-12": `{"format":"","personnummer-12":"{/sv_SE.personnummer-12}"}`,
-		"sv_SE.time":            `{"format":"","time":"{/sv_SE.time}"}`,
+		"sv_SE.personnummer-12": `{"columns":{"personnummer-12":"{/sv_SE.personnummer-12}"}}`,
+		"sv_SE.time":            `{"columns":{"time":"{/sv_SE.time}"}}`,
 	} {
 		t.Run(category, func(t *testing.T) {
 			code, out, errb := runOut("{/"+category+"}", "--format", "csv")
@@ -411,7 +411,7 @@ func TestRunRecordOfAPathWithNoColumns(t *testing.T) {
 }
 
 func TestRunRecordWritesColumnsInTheOrderTheTemplateListsItsFields(t *testing.T) {
-	const template = `{"format":"","zip":"1","city":"2","age":"3"}`
+	const template = `{"columns":{"zip":"1","city":"2","age":"3"}}`
 	for format, want := range map[string]string{
 		"csv":    "zip,city,age\n1,2,3\n",
 		"tsv":    "zip\tcity\tage\n1\t2\t3\n",

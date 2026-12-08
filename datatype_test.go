@@ -14,12 +14,12 @@ import (
 
 func TestDatatypeSitsOnlyInAColumn(t *testing.T) {
 	for _, src := range []string{
-		`{"format":"","age":{"format":"{int(18,99)}","datatype":"integer"}}`,
-		`{"format":"","n":{"format":"42","datatype":"integer"}}`,
-		`{"format":"","gone":null}`,
-		`{"format":"","middle":[null,"Ann","Eva"]}`,
-		`{"format":"","age":[null,{"format":"{int(18,99)}","datatype":"integer","weight":9}]}`,
-		`{"format":"","pick":[[null,"a"],"b"]}`,
+		`{"columns":{"age":{"format":"{int(18,99)}","datatype":"integer"}}}`,
+		`{"columns":{"n":{"format":"42","datatype":"integer"}}}`,
+		`{"columns":{"gone":null}}`,
+		`{"columns":{"middle":[null,"Ann","Eva"]}}`,
+		`{"columns":{"age":[null,{"format":"{int(18,99)}","datatype":"integer","weight":9}]}}`,
+		`{"columns":{"pick":[[null,"a"],"b"]}}`,
 	} {
 		t.Run(src, func(t *testing.T) {
 			if _, err := resolved(t, src); err != nil {
@@ -31,8 +31,8 @@ func TestDatatypeSitsOnlyInAColumn(t *testing.T) {
 
 func TestDatatypeNamesTheTypesItTakes(t *testing.T) {
 	for src, want := range map[string]string{
-		`{"format":"","n":{"format":"1","datatype":"int"}}`: `datatype takes "string", "integer", "number" or "boolean", got "int"`,
-		`{"format":"","n":{"format":"1","datatype":1}}`:     "datatype must be a string, not a number",
+		`{"columns":{"n":{"format":"1","datatype":"int"}}}`: `datatype takes "string", "integer", "number" or "boolean", got "int"`,
+		`{"columns":{"n":{"format":"1","datatype":1}}}`:     "datatype must be a string, not a number",
 	} {
 		t.Run(src, func(t *testing.T) {
 			if _, err := resolved(t, src); err == nil || !strings.Contains(err.Error(), want) {
@@ -44,7 +44,7 @@ func TestDatatypeNamesTheTypesItTakes(t *testing.T) {
 
 var datatypeRejectionData = map[string]string{
 	"cat": `[{"format":"{code}","code":"200"},{"format":"{code}","code":"2x","note":"n"}]`,
-	"src": `{"format":"","code":[null,"200","2x"],"flag":{"format":"{b}","b":["true","false"],"datatype":"boolean"},"ratio":{"format":"{float(0,9,0)}","datatype":"number"},"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}`,
+	"src": `{"columns":{"code":[null,"200","2x"],"flag":{"format":"{b}","b":["true","false"],"datatype":"boolean"},"ratio":{"format":"{float(0,9,0)}","datatype":"number"},"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}}`,
 }
 
 func TestDatatypeRejectsAValueItsTypeRejects(t *testing.T) {
@@ -100,7 +100,7 @@ func TestDatatypeRejectsAValueItsTypeRejects(t *testing.T) {
 		{"a name holding a path's draw", `{"format":"{v as t}{w where not t as d}{calc(d + 1)}","v":"1","w":["1","2"],"datatype":"integer"}`, "may print its fallback"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			row := `{"format":"","col":` + c.column + `}`
+			row := `{"columns":{"col":` + c.column + `}}`
 			files := maps.Clone(datatypeRejectionData)
 			files["row"] = row
 			_, err := New(WithSeed(1), onTestDay, WithDataPath(writeData(t, files)))
@@ -121,7 +121,7 @@ func TestDatatypeRejectsItemsOfTwoDeclaredDatatypes(t *testing.T) {
 		`[{"format":"1","datatype":"integer"},{"format":"1.5","datatype":"number"}]`:   "its items hold integer and number; a column holds one datatype",
 	} {
 		t.Run(column, func(t *testing.T) {
-			row := `{"format":"","col":` + column + `}`
+			row := `{"columns":{"col":` + column + `}}`
 			if _, err := New(WithSeed(1), onTestDay, WithDataPath(writeData(t, map[string]string{"row": row}))); err == nil || !strings.HasSuffix(err.Error(), want) {
 				t.Errorf("items of two declared datatypes %s: New = %v, want an error ending %q", column, err, want)
 			}
@@ -134,8 +134,8 @@ func TestDatatypeRejectsItemsOfTwoDeclaredDatatypes(t *testing.T) {
 
 func TestAColumnReadingOneWhoseItemsDisagreeReportsTheColumnReadFirst(t *testing.T) {
 	_, err := New(WithSeed(1), onTestDay, WithDataPath(writeData(t, map[string]string{
-		"a": `{"format":"","c":["{/b.x}",{"format":"1","datatype":"integer"}]}`,
-		"b": `{"format":"","x":["2",{"format":"1","datatype":"integer"}]}`,
+		"a": `{"columns":{"c":["{/b.x}",{"format":"1","datatype":"integer"}]}}`,
+		"b": `{"columns":{"x":["2",{"format":"1","datatype":"integer"}]}}`,
 	})))
 	if want := `b: field "x": item "2"`; err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("a column reading one whose items disagree: New = %v, want the column read reported first, containing %q", err, want)
@@ -198,8 +198,8 @@ func TestDatatypeAcceptsAColumnThatAlwaysParses(t *testing.T) {
 		`{"format":"{/src.n}","datatype":"number"}`,
 	} {
 		t.Run(column, func(t *testing.T) {
-			row := `{"format":"","col":` + column + `}`
-			src := `{"format":"","code":["200","404"],"n":{"format":"{int(1,9)}","datatype":"integer"}}`
+			row := `{"columns":{"col":` + column + `}}`
+			src := `{"columns":{"code":["200","404"],"n":{"format":"{int(1,9)}","datatype":"integer"}}}`
 			f, err := New(WithDataPath(writeData(t, map[string]string{"cat": cat, "row": row, "src": src})), WithSeed(1), onTestDay)
 			if err != nil {
 				t.Errorf("%s: New = %v, want it loaded", column, err)
@@ -288,7 +288,7 @@ func TestAColumnItsOwnRecordReadsIsNamedByItsCategory(t *testing.T) {
 }
 
 func TestASignedZeroIsZero(t *testing.T) {
-	f := newGenerator(t, writeData(t, map[string]string{"row": `{"format":"","i":{"format":"-0","datatype":"integer"},"n":{"format":"-0.00","datatype":"number"}}`}))
+	f := newGenerator(t, writeData(t, map[string]string{"row": `{"columns":{"i":{"format":"-0","datatype":"integer"},"n":{"format":"-0.00","datatype":"number"}}}`}))
 	r, err := f.FakeRecord("row")
 	if err != nil {
 		t.Fatal(err)
@@ -300,8 +300,8 @@ func TestASignedZeroIsZero(t *testing.T) {
 
 func TestADeclaredDatatypeOverAColumnRead(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{
-		"src": `{"format":"","score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}`,
-		"row": `{"format":"","same":{"format":"{/src.score}","datatype":"integer"},"text":{"format":"{/src.score}","datatype":"string"}}`,
+		"src": `{"columns":{"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}}`,
+		"row": `{"columns":{"same":{"format":"{/src.score}","datatype":"integer"},"text":{"format":"{/src.score}","datatype":"string"}}}`,
 	}), WithSeed(1), onTestDay)
 	empty := 0
 	eachRecordOf(t, f, "row", 50, func(r *Record) {

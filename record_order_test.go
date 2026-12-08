@@ -16,7 +16,7 @@ func columnNames(r *Record) []string {
 
 func TestRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T) {
 	dir := writeData(t, map[string]string{
-		"place": `{"zip": "1", "format": "", "city": "2", "hidden": {"secret": "4"}, "age": "3"}`,
+		"place": `{"hidden": {"secret": "4"}, "columns": {"zip": "1", "city": "2", "age": "3"}}`,
 	})
 	r, err := newGenerator(t, dir, WithSeed(1)).FakeRecord("place")
 	if err != nil {
@@ -37,7 +37,7 @@ func TestRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T) {
 }
 
 func TestInlineRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T) {
-	r, err := recordCat(t).FakeRecordTemplate(`{"format":"","b":"1","a":{"format":"{y}{x}","y":"2","x":"3"},"c":"4"}`)
+	r, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":{"format":"{y}{x}","y":"2","x":"3"},"c":"4"}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -47,7 +47,7 @@ func TestInlineRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T
 }
 
 func TestRecordColumnOfAKeyWrittenTwiceTakesItsFirstPlaceAndItsLastValue(t *testing.T) {
-	r, err := recordCat(t).FakeRecordTemplate(`{"format":"","b":"1","a":"2","b":"3"}`)
+	r, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":"2","b":"3"}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,8 +58,8 @@ func TestRecordColumnOfAKeyWrittenTwiceTakesItsFirstPlaceAndItsLastValue(t *test
 
 func TestRecordDrawsTheSameValuesInWhateverOrderItsFieldsAreWritten(t *testing.T) {
 	const digits = `["0","1","2","3","4","5","6","7","8","9"]`
-	inNameOrder := `{"format":"","a":` + digits + `,"b":` + digits + `,"c":` + digits + `}`
-	reversed := `{"format":"","c":` + digits + `,"b":` + digits + `,"a":` + digits + `}`
+	inNameOrder := `{"columns":{"a":` + digits + `,"b":` + digits + `,"c":` + digits + `}}`
+	reversed := `{"columns":{"c":` + digits + `,"b":` + digits + `,"a":` + digits + `}}`
 	for seed := uint64(1); seed <= 20; seed++ {
 		want, err := newGenerator(t, writeData(t, nil), WithSeed(seed)).FakeRecordTemplate(inNameOrder)
 		if err != nil {

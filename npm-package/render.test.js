@@ -286,7 +286,7 @@ const swedish = await load({ data: ["sv_SE"] });
 const leftOut = {
 	render: () => swedish.render("{/en_US.person}", OPTIONS),
 	fake: () => swedish.fake("en_US.person", OPTIONS),
-	records: () => swedish.records({ format: "", person: "{/en_US.person}" }, OPTIONS),
+	records: () => swedish.records({ columns: { person: "{/en_US.person}" } }, OPTIONS),
 };
 for (const [call, run] of Object.entries(leftOut)) {
 	test(`${call} reading a module that data leaves out is a load error, naming the module to add`, () => {
@@ -377,14 +377,15 @@ test("fake refuses a path that isn't a string", () => {
 });
 
 const TYPED = {
-	format: "",
-	zeta: "{/sv_SE.first-name}",
-	id: { format: "{seq()}", datatype: "integer" },
-	share: { format: "{float(0,1,2)}", datatype: "number" },
-	paid: { format: "{p}", p: ["true", "false"], datatype: "boolean" },
-	nothing: null,
-	maybe: ["x", null],
-	color: { format: "{/sv_SE.color}", datatype: "string" },
+	columns: {
+		zeta: "{/sv_SE.first-name}",
+		id: { format: "{seq()}", datatype: "integer" },
+		share: { format: "{float(0,1,2)}", datatype: "number" },
+		paid: { format: "{p}", p: ["true", "false"], datatype: "boolean" },
+		nothing: null,
+		maybe: ["x", null],
+		color: { format: "{/sv_SE.color}", datatype: "string" },
+	},
 };
 
 test("records are the rows render writes as ndjson, each column read by its datatype", () => {
@@ -404,7 +405,7 @@ test("records are the rows render writes as ndjson, each column read by its data
 });
 
 test("an integer column is a bigint, exact beyond 2^53", () => {
-	const [row] = fejkdata.records({ format: "", big: { format: "9007199254740993", datatype: "integer" } }, OPTIONS);
+	const [row] = fejkdata.records({ columns: { big: { format: "9007199254740993", datatype: "integer" } } }, OPTIONS);
 	assert.equal(row.big, 9007199254740993n);
 });
 
@@ -451,18 +452,18 @@ test("records tells whitespace around a lone reference, as render does", () => {
 });
 
 test("records keeps a column named __proto__", () => {
-	const [row] = fejkdata.records('{"format": "", "__proto__": "x", "a": "y"}', OPTIONS);
+	const [row] = fejkdata.records('{"columns": {"__proto__": "x", "a": "y"}}', OPTIONS);
 	assert.deepEqual(Object.entries(row), [["__proto__", "x"], ["a", "y"]]);
 });
 
 test("records past 512 MB are refused as a limit, and the next call works", () => {
-	assert.throws(() => fejkdata.records({ format: "", wide: "x".repeat(70000) }, { ...OPTIONS, repeat: 10000 }), errorOf("limit", 1));
+	assert.throws(() => fejkdata.records({ columns: { wide: "x".repeat(70000) } }, { ...OPTIONS, repeat: 10000 }), errorOf("limit", 1));
 	assert.equal(fejkdata.records(TYPED, OPTIONS).length, 1);
 });
 
 for (const [cell, json] of [["null", "null"], ["empty", '""']]) {
 	test(`records of 1024 ${cell} columns past 512 MB are refused as a limit before they are drawn`, () => {
-		const template = `{"format": ""${Array.from({ length: 1024 }, (_, i) => `, "c${i}": ${json}`).join("")}}`;
+		const template = `{"columns": {${Array.from({ length: 1024 }, (_, i) => `"c${i}": ${json}`).join(", ")}}}`;
 		assert.throws(() => fejkdata.records(template, { ...OPTIONS, repeat: 20000 }), errorOf("limit", 1));
 		assert.throws(() => fejkdata.records(template, { ...OPTIONS, repeat: Number.MAX_SAFE_INTEGER }), errorOf("limit", 1));
 	});

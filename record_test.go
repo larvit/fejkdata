@@ -150,8 +150,8 @@ func TestRecordErrors(t *testing.T) {
 		want string
 	}{
 		{"bare", "has no fields, so no columns"},
-		{"onlyhidden", `holds every field in "hidden", which writes no column; render it as a column of one: {"format":"","onlyhidden":"{/onlyhidden}"}`},
-		{"pick", `names a choice, not a template; a record is a template whose fields are its columns; render it as a column of one: {"format":"","pick":"{/pick}"}`},
+		{"onlyhidden", `holds every field in "hidden", which writes no column; render it as a column of one: {"columns":{"onlyhidden":"{/onlyhidden}"}}`},
+		{"pick", `names a choice, not a template; a record is a template whose fields are its columns; render it as a column of one: {"columns":{"pick":"{/pick}"}}`},
 		{"group", "names a folder"},
 		{"nope", "no entry"},
 	} {
@@ -221,7 +221,7 @@ func TestRecordCSVQuotesWhereEncodingCSVQuotes(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			value, want := c.value, c.want
-			body, _ := json.Marshal(map[string]string{"format": "", "v": value})
+			body, _ := json.Marshal(map[string]any{"columns": map[string]string{"v": value}})
 			r, err := newGenerator(t, writeData(t, map[string]string{"q": string(body)})).FakeRecord("q")
 			if err != nil {
 				t.Fatal(err)
@@ -234,7 +234,7 @@ func TestRecordCSVQuotesWhereEncodingCSVQuotes(t *testing.T) {
 }
 
 func TestRecordCSVEmptyValueStaysARow(t *testing.T) {
-	dir := writeData(t, map[string]string{"blank": `{"format": "", "note": ""}`})
+	dir := writeData(t, map[string]string{"blank": `{"columns": {"note": ""}}`})
 	f := newGenerator(t, dir, WithSeed(1))
 	r, err := f.FakeRecord("blank")
 	if err != nil {
@@ -251,8 +251,8 @@ func TestRecordCSVEmptyValueStaysARow(t *testing.T) {
 
 func TestRecordTSV(t *testing.T) {
 	dir := writeData(t, map[string]string{
-		"row": `{"format":"","age":{"format":"42","datatype":"integer"},"gone":null,"id":"{{x}}","name":"a\tb\r\nc","nick":""}`,
-		"odd": `{"format":"","x\ny":"1","z\tw":"2"}`,
+		"row": `{"columns":{"age":{"format":"42","datatype":"integer"},"gone":null,"id":"{{x}}","name":"a\tb\r\nc","nick":""}}`,
+		"odd": `{"columns":{"x\ny":"1","z\tw":"2"}}`,
 	})
 	r, err := newGenerator(t, dir, WithSeed(1)).FakeRecord("row")
 	if err != nil {
@@ -275,7 +275,7 @@ func TestRecordTSV(t *testing.T) {
 
 func TestRecordWritesTypedAndNullColumns(t *testing.T) {
 	dir := writeData(t, map[string]string{
-		"row": `{"format":"","age":{"format":"42","datatype":"integer"},"gone":null,"name":"O'Brien","nick":"","paid":{"format":"true","datatype":"boolean"},"price":{"format":"19.99","datatype":"number"}}`,
+		"row": `{"columns":{"age":{"format":"42","datatype":"integer"},"gone":null,"name":"O'Brien","nick":"","paid":{"format":"true","datatype":"boolean"},"price":{"format":"19.99","datatype":"number"}}}`,
 	})
 	r, err := newGenerator(t, dir, WithSeed(1)).FakeRecord("row")
 	if err != nil {
@@ -304,7 +304,7 @@ func TestRecordWritesTypedAndNullColumns(t *testing.T) {
 	if got := DataTypeNumber.String(); got != "number" {
 		t.Errorf("DataTypeNumber.String() = %q, want the data's spelling", got)
 	}
-	lone, err := newGenerator(t, writeData(t, map[string]string{"gone": `{"format":"","note":null}`})).FakeRecord("gone")
+	lone, err := newGenerator(t, writeData(t, map[string]string{"gone": `{"columns":{"note":null}}`})).FakeRecord("gone")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -317,13 +317,13 @@ func TestRecordColumnsReadingOneReferenceLoad(t *testing.T) {
 	cat := `{"format":"{a}","a":[{"format":"A={b}","b":"1"},{"format":"A={b}","b":"2"}]}`
 	mid := `"{/cat.a}"`
 	for _, row := range []string{
-		`{"format":"","whole":"{/cat.a}","inner":{"format":"{/cat.a.b}","repeat":2,"separator":"-"}}`,
-		`{"format":"","whole":"{/cat.a}","inner":"{/cat.a.b}"}`,
-		`{"format":"","whole":"{/cat.a}","inner":{"format":"{/cat.a.b} {x}","x":"1"}}`,
-		`{"format":"","whole":"{/cat.a}","inner":[{"format":"{/cat.a.b} {x}","x":"1"},{"format":"{/cat.a.b}! {x}","x":"2"}]}`,
-		`{"format":"","whole":"{uppercase(/cat.a)}","inner":"{/cat.a.b}"}`,
-		`{"format":"","whole":"{/cat}","inner":"{/cat.a.b}"}`,
-		`{"format":"","whole":"{/mid}","inner":"{/cat.a.b}"}`,
+		`{"columns":{"whole":"{/cat.a}","inner":{"format":"{/cat.a.b}","repeat":2,"separator":"-"}}}`,
+		`{"columns":{"whole":"{/cat.a}","inner":"{/cat.a.b}"}}`,
+		`{"columns":{"whole":"{/cat.a}","inner":{"format":"{/cat.a.b} {x}","x":"1"}}}`,
+		`{"columns":{"whole":"{/cat.a}","inner":[{"format":"{/cat.a.b} {x}","x":"1"},{"format":"{/cat.a.b}! {x}","x":"2"}]}}`,
+		`{"columns":{"whole":"{uppercase(/cat.a)}","inner":"{/cat.a.b}"}}`,
+		`{"columns":{"whole":"{/cat}","inner":"{/cat.a.b}"}}`,
+		`{"columns":{"whole":"{/mid}","inner":"{/cat.a.b}"}}`,
 	} {
 		t.Run(row, func(t *testing.T) {
 			f := newGenerator(t, writeData(t, map[string]string{"cat": cat, "mid": mid, "row": row}), WithSeed(1))
@@ -349,7 +349,7 @@ func TestRecordColumnReadingItsOwnRecordIsAFreshDraw(t *testing.T) {
 func TestRecordBareReferenceStaysIndependentAsAnOperand(t *testing.T) {
 	dir := writeData(t, map[string]string{
 		"cur": `[{"format":"{code}","code":"aud"},{"format":"{code}","code":"eur","symbol":"€"}]`,
-		"row": `{"format":"","up":"{uppercase(/cur)}","low":"{lowercase(/cur)}"}`,
+		"row": `{"columns":{"up":"{uppercase(/cur)}","low":"{lowercase(/cur)}"}}`,
 	})
 	f := newGenerator(t, dir, WithSeed(1))
 	t.Run("record columns", func(t *testing.T) {
@@ -497,12 +497,12 @@ func TestRecordNamesDrawApart(t *testing.T) {
 func eachRowAndInlineRecordOfOneReference(t *testing.T, check func(r, inline *Record, cols map[string]Column)) {
 	t.Helper()
 	dir := writeData(t, map[string]string{
-		"mid": `{"format":"","score":"{/src.score}"}`,
-		"row": `{"format":"","chain":"{/mid.score}","code":{"format":"{/src.code}","datatype":"integer"},"dot":"{.src.score}","label":"n={/src.score}","mixed":[{"format":"{text}","text":"{/src.score}"},"n/a"],"pick":["{/src.score}",{"format":"7","datatype":"integer"}],"same":"{/src.score}","score":"{/src.score}","text":"{/src.code}"}`,
-		"src": `{"format":"","code":[null,"200","404"],"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}`,
+		"mid": `{"columns":{"score":"{/src.score}"}}`,
+		"row": `{"columns":{"chain":"{/mid.score}","code":{"format":"{/src.code}","datatype":"integer"},"dot":"{.src.score}","label":"n={/src.score}","mixed":[{"format":"{text}","text":"{/src.score}"},"n/a"],"pick":["{/src.score}",{"format":"7","datatype":"integer"}],"same":"{/src.score}","score":"{/src.score}","text":"{/src.code}"}}`,
+		"src": `{"columns":{"code":[null,"200","404"],"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}}`,
 	})
 	f := newGenerator(t, dir, WithSeed(1))
-	inline, err := f.NewRecordTemplate(`{"format":"","score":"{/src.score}"}`)
+	inline, err := f.NewRecordTemplate(`{"columns":{"score":"{/src.score}"}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -584,7 +584,7 @@ func TestRecordColumnOfOneReferenceDrawsBothNullAndAValue(t *testing.T) {
 
 func TestRecordSQLQuotesIdentifiers(t *testing.T) {
 	dir := writeData(t, map[string]string{
-		"row": `{"format": "", "postal-code": "1", "street-number": "2"}`,
+		"row": `{"columns": {"postal-code": "1", "street-number": "2"}}`,
 	})
 	f := newGenerator(t, dir, WithSeed(1))
 	r, err := f.FakeRecord("row")
@@ -667,7 +667,7 @@ func TestRecordTemplateRejectsATopLevelRepeat(t *testing.T) {
 // author types: a choice has no columns, and the error names the record that gives it one.
 func TestRecordOfAChoiceNamesTheWrapper(t *testing.T) {
 	f := shippedGenerator(t, WithSeed(1))
-	want := `{"format":"","personnummer-12":"{/sv_SE.personnummer-12}"}`
+	want := `{"columns":{"personnummer-12":"{/sv_SE.personnummer-12}"}}`
 	_, err := f.FakeRecord("sv_SE.personnummer-12")
 	if err == nil || !strings.Contains(err.Error(), want) {
 		t.Fatalf("FakeRecord(sv_SE.personnummer-12) = %v, want it to name %s", err, want)
@@ -675,7 +675,7 @@ func TestRecordOfAChoiceNamesTheWrapper(t *testing.T) {
 	if !errors.Is(err, ErrNoColumns) {
 		t.Errorf("FakeRecord(sv_SE.personnummer-12) = %v, want it to match ErrNoColumns", err)
 	}
-	if _, err := f.FakeRecordTemplate(`{"format":"","personnummer-12":"{/sv_SE.personnummer-12}"}`); err != nil {
+	if _, err := f.FakeRecordTemplate(`{"columns":{"personnummer-12":"{/sv_SE.personnummer-12}"}}`); err != nil {
 		t.Fatalf("the named wrapper does not render: %v", err)
 	}
 }
@@ -713,7 +713,7 @@ func TestEveryRecordCarriesItsShapeOnceLoaded(t *testing.T) {
 
 func TestRecordPGCopyEscapesWhatCOPYTextReadsSpecially(t *testing.T) {
 	t.Parallel()
-	dir := writeData(t, map[string]string{"row": `{"format":"","age":{"format":"42","datatype":"integer"},"gone":null,"na":"\\N","name":"a\tb\r\nc\\d","nick":""}`})
+	dir := writeData(t, map[string]string{"row": `{"columns":{"age":{"format":"42","datatype":"integer"},"gone":null,"na":"\\N","name":"a\tb\r\nc\\d","nick":""}}`})
 	f, err := New(WithDataPath(dir), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)
@@ -732,7 +732,7 @@ func TestRecordPGCopyEscapesWhatCOPYTextReadsSpecially(t *testing.T) {
 
 func TestRecordSQLHeaderAndValuesJoinIntoAMultiRowInsert(t *testing.T) {
 	t.Parallel()
-	dir := writeData(t, map[string]string{"t": `{"format":"","age":{"format":"42","datatype":"integer"},"name":"O'Brien"}`})
+	dir := writeData(t, map[string]string{"t": `{"columns":{"age":{"format":"42","datatype":"integer"},"name":"O'Brien"}}`})
 	f, err := New(WithDataPath(dir), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)
@@ -751,7 +751,7 @@ func TestRecordSQLHeaderAndValuesJoinIntoAMultiRowInsert(t *testing.T) {
 
 func TestRecordTargetSplitsAtEachDot(t *testing.T) {
 	t.Parallel()
-	dir := writeData(t, map[string]string{"t": `{"format":"","age":{"format":"42","datatype":"integer"}}`})
+	dir := writeData(t, map[string]string{"t": `{"columns":{"age":{"format":"42","datatype":"integer"}}}`})
 	f, err := New(WithDataPath(dir), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)
@@ -776,7 +776,7 @@ func recordsWithHiddenFields(t *testing.T) *Generator {
 	t.Helper()
 	dir := writeData(t, map[string]string{
 		"sched": `{"format":"{weekday as d}","hidden":{"weekday":["MO","TU"],"helper":"x"},"day":"{d}","rrule":"BYDAY={d}"}`,
-		"copy":  `{"format":"","rrule":"{/sched.rrule}","weekday":"{/sched.weekday}"}`,
+		"copy":  `{"columns":{"rrule":"{/sched.rrule}","weekday":"{/sched.weekday}"}}`,
 	})
 	return newGenerator(t, dir, WithSeed(1))
 }
@@ -827,12 +827,12 @@ func TestRecordHiddenErrors(t *testing.T) {
 	t.Parallel()
 	f := generatorOfOneLiteral(t)
 	for _, c := range []struct{ input, want string }{
-		{`{"format":"","hidden":"a","b":"y"}`, "hidden is an option and takes an object of fields, not a string"},
-		{`{"format":"","hidden":{"a":"x"},"a":"y"}`, `field "a" is in hidden and beside it`},
-		{`{"format":"","hidden":{"a.b":"x"},"c":"y"}`, "field"},
-		{`{"format":"","hidden":{"weight":"w"},"b":"y"}`, `"weight" is an option`},
-		{`{"format":"","hidden":{"let":"w"},"b":"y"}`, `"let" was the option now named hidden`},
-		{`{"format":"","let":{"a":"x"},"b":"y"}`, `the option let is now named hidden`},
+		{`{"columns":{"b":"y"},"hidden":"a"}`, "hidden is an option and takes an object of fields, not a string"},
+		{`{"columns":{"a":"y"},"hidden":{"a":"x"}}`, `field "a" is in hidden and beside it`},
+		{`{"columns":{"c":"y"},"hidden":{"a.b":"x"}}`, "field"},
+		{`{"columns":{"b":"y"},"hidden":{"weight":"w"}}`, `"weight" is an option`},
+		{`{"columns":{"b":"y"},"hidden":{"let":"w"}}`, `"let" was the option now named hidden`},
+		{`{"columns":{"b":"y"},"let":{"a":"x"}}`, `the option let is now named hidden`},
 	} {
 		t.Run(c.input, func(t *testing.T) {
 			if _, err := f.NewRecordTemplate(c.input); err == nil || !strings.Contains(err.Error(), c.want) {
@@ -958,7 +958,7 @@ func TestColumnIsTheEngineColumn(t *testing.T) {
 
 func TestRecordNULIsEscapedByJSONAndPGCopyAndRawInCSVTSVAndSQL(t *testing.T) {
 	t.Parallel()
-	dir := writeData(t, map[string]string{"row": `{"format":"","v":"a\u0000b"}`})
+	dir := writeData(t, map[string]string{"row": `{"columns":{"v":"a\u0000b"}}`})
 	f, err := New(WithDataPath(dir), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)
@@ -1006,4 +1006,88 @@ func TestRecordColumnBoundWholeKeepsTheReadsItsNameAddresses(t *testing.T) {
 			t.Fatalf("record %s, want home to print the city its name's pick drew", r.JSON())
 		}
 	})
+}
+
+func TestRecordDeclaresItsColumns(t *testing.T) {
+	t.Parallel()
+	f := newGenerator(t, writeData(t, map[string]string{
+		"users": `{"hidden":{"day":["Mon"]},"columns":{"zip":"1","at":"{/users.day}","id":{"format":"7","datatype":"integer"}}}`,
+	}), WithSeed(1))
+	r, err := f.FakeRecord("users")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := r.JSON(), `{"zip":"1","at":"Mon","id":7}`; got != want {
+		t.Errorf("JSON() = %s, want %s", got, want)
+	}
+	if got, err := f.Fake("users"); err != nil || got != "" {
+		t.Errorf(`Fake("users") = %q, %v, want "", as a record has no text`, got, err)
+	}
+	if got, err := f.Fake("users.zip"); err != nil || got != "1" {
+		t.Errorf(`Fake("users.zip") = %q, %v, want the column "1"`, got, err)
+	}
+}
+
+func TestNewRefusesAMisdeclaredRecord(t *testing.T) {
+	t.Parallel()
+	for name, c := range map[string]struct{ template, want string }{
+		"the old form, rewritten with its options kept": {
+			`{"format":"","id":"{seq()}","repeat":2,"hidden":{"h":"x"},"name":["Ada","Bo"]}`,
+			`{"columns":{"id":"{seq()}","name":["Ada","Bo"]},"repeat":2,"hidden":{"h":"x"}}`,
+		},
+		"the old form in a column": {
+			`{"columns":{"a":{"format":"","b":"<x> & y"}}}`,
+			`{"columns":{"b":"<x> & y"}}`,
+		},
+		"format beside columns": {
+			`{"format":"x","columns":{"a":"1"}}`,
+			`holds "format" and "columns"`,
+		},
+		"a field beside columns": {
+			`{"columns":{"a":"1"},"b":"2"}`,
+			`field "b" is beside columns`,
+		},
+		"columns that is no object": {
+			`{"columns":"x"}`,
+			`columns is an option and takes an object of columns, not a string`,
+		},
+		"a column named as an option": {
+			`{"columns":{"repeat":"1"}}`,
+			`columns holds a record's columns, and "repeat" is an option; name the column otherwise`,
+		},
+		"a column in hidden too": {
+			`{"columns":{"a":"1"},"hidden":{"a":"2"}}`,
+			`field "a" is in hidden and beside it`,
+		},
+		"neither format nor columns": {
+			`{"hidden":{"a":"1"}}`,
+			`"columns"`,
+		},
+		"columns read as a field": {
+			`"{columns}"`,
+			`"columns" is an option and can never be a field`,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			_, err := New(WithSeed(1), onTestDay, WithDataPath(writeData(t, map[string]string{"a": c.template})))
+			if err == nil || !strings.Contains(err.Error(), c.want) {
+				t.Errorf("New(%s) = %v, want an error containing %s", c.template, err, c.want)
+			}
+		})
+	}
+}
+
+func TestEmptyFormatWithoutFieldsStillLoads(t *testing.T) {
+	t.Parallel()
+	f := newGenerator(t, writeData(t, map[string]string{
+		"a": `{"format":"{n}{h}","n":[{"format":"","weight":1}],"hidden":{"h":{"format":"","hidden":{"x":"1"}}}}`,
+		"b": `{"columns":{}}`,
+	}), WithSeed(1))
+	if got, err := f.Fake("a"); err != nil || got != "" {
+		t.Errorf(`Fake("a") = %q, %v, want ""`, got, err)
+	}
+	if _, err := f.FakeRecord("b"); !errors.Is(err, ErrNoColumns) {
+		t.Errorf(`FakeRecord("b") = %v, want ErrNoColumns for a record of no columns`, err)
+	}
 }

@@ -142,9 +142,9 @@ func TestNoRecordAllocRegression(t *testing.T) {
 		name, json string
 		base       float64
 	}{
-		{"record 3 columns", `{"format":"","a":"x","b":"y","c":"z"}`, 3},
+		{"record 3 columns", `{"columns":{"a":"x","b":"y","c":"z"}}`, 3},
 		{"record 50 columns", wideTokenJSON(50), 3},
-		{"record of nested columns", `{"format":"","a":{"format":"{n}-{n}","n":["1","2"]},"b":` + nestedJSON(10) + `,"c":` + wideTokenJSON(20) + `}`, 4},
+		{"record of nested columns", `{"columns":{"a":{"format":"{n}-{n}","n":["1","2"]},"b":` + nestedJSON(10) + `,"c":` + wideTokenJSON(20) + `}}`, 4},
 	} {
 		t.Run(s.name, func(t *testing.T) {
 			f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{"x.json": {Data: []byte(s.json)}}))
@@ -170,13 +170,13 @@ func TestNoRecordAllocRegression(t *testing.T) {
 // through the name, so the pick keeps one draw for both.
 func namedPickFS() fstest.MapFS {
 	// Go makes a one-byte string without allocating, so the cities take two letters for the gate to count home's text.
-	p := `{"format":"","home":{"format":"{city}","city":["EE","FF"]}`
-	x := `{"format":"","home":"{/p as q}{q.home}","city":"{q.home.city}"`
+	p := `{"columns":{"home":{"format":"{city}","city":["EE","FF"]}`
+	x := `{"columns":{"home":"{/p as q}{q.home}","city":"{q.home.city}"`
 	for i := 0; i < 12; i++ {
 		p += fmt.Sprintf(`,"f%d":["A","B"]`, i)
 		x += fmt.Sprintf(`,"c%d":"{q.f%d}"`, i, i)
 	}
-	return fstest.MapFS{"p.json": {Data: []byte(p + "}")}, "x.json": {Data: []byte(x + "}")}}
+	return fstest.MapFS{"p.json": {Data: []byte(p + "}}")}, "x.json": {Data: []byte(x + "}}")}}
 }
 
 // A named pick keeps its draws in slots the load numbered, so a row allocates the record's three,
@@ -197,7 +197,7 @@ func TestNoNamedPickAllocRegression(t *testing.T) {
 }
 
 func TestNoStructAllocRegression(t *testing.T) {
-	f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{"x.json": {Data: []byte(`{"format":"","a":"x","b":"y","c":"z"}`)}}))
+	f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{"x.json": {Data: []byte(`{"columns":{"a":"x","b":"y","c":"z"}}`)}}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -247,7 +247,7 @@ func TestNoNewAllocRegression(t *testing.T) {
 func TestALargeRenderKeepsNoLargeBuffer(t *testing.T) {
 	f, err := New(WithSeed(1), onTestDay, WithDataFS(fstest.MapFS{
 		"x.json": {Data: []byte(`{"format":"{a}","a":{"format":"0123456789","repeat":100000}}`)},
-		"r.json": {Data: []byte(`{"format":"","a":{"format":"0123456789","repeat":100000}}`)},
+		"r.json": {Data: []byte(`{"columns":{"a":{"format":"0123456789","repeat":100000}}}`)},
 	}))
 	if err != nil {
 		t.Fatal(err)
