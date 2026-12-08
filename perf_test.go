@@ -169,7 +169,7 @@ func TestNoRecordAllocRegression(t *testing.T) {
 // The column home prints p's home, whose format reads city, and the column city reads that city
 // through the name, so the pick keeps one draw for both.
 func namedPickFS() fstest.MapFS {
-	// Go makes a one-byte string without allocating, so the cities take two letters to count home's text.
+	// Go makes a one-byte string without allocating, so the cities take two letters for the gate to count home's text.
 	p := `{"format":"","home":{"format":"{city}","city":["EE","FF"]}`
 	x := `{"format":"","home":"{/p as q}{q.home}","city":"{q.home.city}"`
 	for i := 0; i < 12; i++ {

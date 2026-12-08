@@ -1042,7 +1042,7 @@ Valid while a shipped table is a TSV, and the shipped data may grow by several t
 
 In a CPU profile of the README's eight-column record, garbage collection took about 19%, `mallocgc` 16%, string-keyed maps about 20% and the weighted draw 3.2%. On one ten-column US record fejkdata wrote 79 to 85 thousand rows a second and gofakeit 426 to 465 thousand, whose rows don't hold together. The path, in order:
 
-- **Fewer allocations.** A pick's slots numbered at load and child rows indexed by parent row have shipped. So has a render written into one buffer the draw state keeps, with a record row copied out of it once, and a CSV line written into one builder.
+- **Fewer allocations.** A pick's slots numbered at load and child rows indexed by parent row have shipped. So have a render written into one buffer the draw state keeps, with a record row copied out of it once, and a CSV line written into one builder.
 - **A GC target of 400 in the CLI**, unless `GOGC` is set, ran the README's record in 10.6 to 11.2 s where the default took 12.6 to 13.5 s, for 134 to 149 MB where 64 MB was (item 468).
 - **Rows rendered on every CPU.** Every row is seeded from the run's seed and its row number, so the bytes don't depend on the number of CPUs (goal 9), and `{seq()}` and `--emit` render serially. That changes seeded output once, which the README's Versioning section allows in any release (item 469).
 - **Publishing the comparison**, with the command that reproduces each row (item 473).
