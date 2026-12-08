@@ -304,37 +304,77 @@ func TestFakeRunLeavesUnloadedACategoryNoTemplateReachesThatReadsRows(t *testing
 }
 
 func TestFakeRunLoadsATableWhoseCellReadsRowsOnlyWhenATemplateReachesIt(t *testing.T) {
-	dir := writeData(t, map[string]string{
+	files := map[string]string{
 		"customers": `{ "format": "", "id": "{seq()}", "name": ["Ada"] }`,
 		"region":    `{ "format": "{name}", "rows": "region.tsv", "key": "code" }`,
 		"shop":      `{ "format": "{owner}", "rows": "shop.tsv", "parent": "region" }`,
 		"orders":    `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/shop}" }`,
 		"places":    `{ "format": "", "region": "{/region}" }`,
-	})
-	for name, tsv := range map[string]string{"region.tsv": "code\tname\nN\tNorth\n", "shop.tsv": "region\towner\nN\t{/run.customers.name}\n"} {
-		if err := os.WriteFile(filepath.Join(dir, name), []byte(tsv), 0o644); err != nil {
-			t.Fatal(err)
-		}
+		"through":   `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/region.shop.owner}" }`,
+		"keyed":     `{ "format": "", "customer": "{/run.customers.id}", "shop": "{/region.shop.sid}" }`,
+		"selected":  `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/region[N].shop.owner}" }`,
+		"named":     `{ "format": "{/region as r}", "customer": "{/run.customers.id}", "owner": "{r.shop.owner}" }`,
+		"back":      `{ "format": "", "customer": "{/run.customers.id}", "region": "{/region.shop..region.name}" }`,
+		"rowless":   `{ "format": "", "owner": "{/region.shop.owner}" }`,
 	}
+	tables := map[string]string{"region.tsv": "code\tname\nN\tNorth\n", "shop.tsv": "region\tsid\towner\nN\ts1\t{/run.customers.name}\n"}
+	customer := Emit{"customers", 1}
 	for name, c := range map[string]struct {
-		last Emit
-		want string
+		emits []Emit
+		want  []string
 	}{
-		"a template reaches the table": {Emit{"orders", 1}, "1,Ada"},
-		"no template reaches it":       {Emit{"places", 1}, "North"},
+		"a template reaches the table":                     {[]Emit{customer, {"orders", 1}}, []string{"1,Ada", "1,Ada"}},
+		"no template reaches it":                           {[]Emit{customer, {"places", 1}}, []string{"1,Ada", "North"}},
+		"a path enters it through its parent":              {[]Emit{customer, {"through", 2}}, []string{"1,Ada", "1,Ada", "1,Ada"}},
+		"a path reads its column through its parent":       {[]Emit{customer, {"keyed", 2}}, []string{"1,Ada", "1,s1", "1,s1"}},
+		"a path enters it through a selected row":          {[]Emit{customer, {"selected", 1}}, []string{"1,Ada", "1,Ada"}},
+		"a name bound to its parent enters it":             {[]Emit{customer, {"named", 1}}, []string{"1,Ada", "1,Ada"}},
+		"a path enters it and steps back up":               {[]Emit{customer, {"back", 1}}, []string{"1,Ada", "1,North"}},
+		"its parent is read before a path enters it":       {[]Emit{customer, {"places", 2}, {"through", 2}}, []string{"1,Ada", "North", "North", "1,Ada", "1,Ada"}},
+		"a path enters it before a template names it":      {[]Emit{customer, {"through", 1}, {"orders", 1}}, []string{"1,Ada", "1,Ada", "1,Ada"}},
+		"a template names it before a path enters it":      {[]Emit{customer, {"orders", 1}, {"through", 1}}, []string{"1,Ada", "1,Ada", "1,Ada"}},
+		"a template that reads no rows itself enters it":   {[]Emit{customer, {"rowless", 1}}, []string{"1,Ada", "Ada"}},
+		"that template is named ahead of the rows' parent": {[]Emit{{"rowless", 1}, customer}, []string{"1,Ada", "Ada"}},
 	} {
 		t.Run(name, func(t *testing.T) {
-			var lines []string
-			err := FakeRun([]Emit{{"customers", 1}, c.last}, func(e Emit, fake func() (*Record, error)) error {
-				r, err := fake()
-				if err != nil {
-					return err
+			dir := writeData(t, files)
+			for name, tsv := range tables {
+				if err := os.WriteFile(filepath.Join(dir, name), []byte(tsv), 0o644); err != nil {
+					t.Fatal(err)
 				}
-				lines = append(lines, r.CSVLine())
+			}
+			var lines []string
+			err := FakeRun(c.emits, func(e Emit, fake func() (*Record, error)) error {
+				for i := 0; i < e.Count; i++ {
+					r, err := fake()
+					if err != nil {
+						return err
+					}
+					lines = append(lines, r.CSVLine())
+				}
 				return nil
 			}, WithDataPath(dir), WithSeed(1), onTestDay)
-			if want := []string{"1,Ada", c.want}; err != nil || !reflect.DeepEqual(lines, want) {
-				t.Errorf("FakeRun wrote %q, %v, want %q", lines, err, want)
+			if err != nil || !reflect.DeepEqual(lines, c.want) {
+				t.Errorf("FakeRun wrote %q, %v, want %q", lines, err, c.want)
+			}
+		})
+	}
+}
+
+func TestFakeRunFailsToLoadATemplateOfAnIndexedSourceThatReadsRows(t *testing.T) {
+	files := map[string]string{
+		".fejkdata": `{ "index": { "customers": { "paths": [] }, "orders": { "paths": [] } } }`,
+		"customers": `{ "format": "", "id": "{seq()}", "name": ["Ada"] }`,
+		"orders":    `{ "format": "", "customer": "{/run.customers.id}" }`,
+	}
+	for name, emits := range map[string][]Emit{
+		"the parent named first": {{"customers", 1}, {"orders", 1}},
+		"the child named first":  {{"orders", 1}, {"customers", 1}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			lines, _, err := fakeRun(t, files, emits...)
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "{/run.customers.id}") || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming {/run.customers.id} before any record", err, lines)
 			}
 		})
 	}
