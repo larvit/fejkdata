@@ -3690,16 +3690,18 @@ The release review of 0.9.0 found that the run planner works by inventing data f
 
 The maintainer, 2026-11-21: the CLI streams a top-level `--repeat`, yet it stops at 1,048,576, and a repeat inside a template builds its whole result in memory. Find out whether streaming can reach deep, nested structures, so the limit can be very high without memory trouble.
 
+Item 163 has since lifted the `--repeat` and `--emit` count caps, so what remains is a repeat inside a template, nested ones, and the parent rows an `--emit` run holds.
+
 Questions to answer with a measurement, not a guess:
 
-- Does a 100-million-row `--repeat` stream in flat memory today if the CLI's own limit is lifted, and does seeded output stay the same?
+- Does a 100-million-row `--repeat` stream in flat memory on today's CLI, and does seeded output stay the same?
 - Can a repeat inside a template, and nested ones, write to the output as they go, so the library and the CLI need no whole result string?
 - What would the load check in `internal/engine/fence/graph.go` bound instead of a count, given goal 5.4's rule that errors surface at load?
 - Once item 393 builds `--emit`: how does `{/run.<template>}` hold a parent's rows while its children render, and what bounds that? The other questions don't wait for it.
 
 The answer is a decision in `docs/decisions.md`, replacing "The repeat cap bounds renders, not bytes" where it changes, and a plan item for the change. Goal 12 may need new wording, which is the maintainer's.
 
-If the cap changes, change AGENTS.md's rule that calls it "a million rows", and the public texts that say so, in the same chunk.
+If `MaxRepeat` changes, change the public texts that state it in the same chunk.
 
 ### 36. Report every mistake a load finds in one error, as the decision "A load reports every mistake at once" states.
 

@@ -186,8 +186,8 @@ func (in invocation) options(modules []fs.FS, sys system) []fejkdata.Option {
 	return append(opts, fejkdata.WithSeed(seed), fejkdata.WithToday(today))
 }
 
-// write streams the input's renders to w, repeat of them joined by the separator; a write
-// failure surfaces from Flush, bufio keeping the first one.
+// write streams the input's renders to w, repeat of them joined by the separator, and stops at
+// the first write w refuses, which bufio keeps and returns from every later write.
 func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error {
 	if in.format != "text" {
 		return in.writeRecords(f, src, w)
@@ -201,7 +201,9 @@ func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error 
 		if i > 0 {
 			out.WriteString(in.separator)
 		}
-		out.WriteString(t.Fake())
+		if _, err := out.WriteString(t.Fake()); err != nil {
+			return err
+		}
 	}
 	return out.Flush()
 }
