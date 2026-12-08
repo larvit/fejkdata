@@ -99,7 +99,7 @@ func steppedInto(root *tree.Folder, dir []string, nodes fence.NodeSet, reads [][
 // reference read from the folder dir, and every linked table their paths step into.
 func referenced(root *tree.Folder, dir []string, nodes fence.NodeSet) []categoryAt {
 	var out []categoryAt
-	reads := spelledReads(dir, nodes)
+	reads := spelledReads(dir, nodes, load.RefSpellings)
 	for _, segs := range reads {
 		if c, ok := categoryOn(root, segs); ok {
 			out = append(out, c)
