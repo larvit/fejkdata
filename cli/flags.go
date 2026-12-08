@@ -221,16 +221,34 @@ func (in invocation) checkFlags() error {
 }
 
 // checkRecordFlags rejects a --table that checkTable refuses, --separator under a record format
-// and --null-text under a format other than csv.
+// and --null-text under a format other than csv. The format is --format's, or else the one
+// formatOf reads from the template's own "output".
 func (in invocation) checkRecordFlags() error {
 	f, records := recordFormats[in.format]
 	if err := in.checkTable(f); err != nil {
 		return err
 	}
 	if records && in.separatorSet && !in.list {
-		return fmt.Errorf("--separator joins text renders; --format %s %s", in.format, f.writes)
+		return fmt.Errorf("--separator joins text renders; %s %s", in.formatName(), f.writes)
+	}
+	if in.awaitsTemplate() {
+		return nil
 	}
 	return in.checkNullText(f, records)
+}
+
+// formatName names the format a refusal is about by where the run reads it.
+func (in invocation) formatName() string {
+	if in.ownOutput {
+		return fmt.Sprintf("output %q", in.format)
+	}
+	return "--format " + in.format
+}
+
+// awaitsTemplate reports whether the run's format is still unknown: no --format names it, and
+// stdin, which may be an object with an "output" of its own, is not read yet.
+func (in invocation) awaitsTemplate() bool {
+	return !in.formatSet && !in.templateRead && len(in.emits) == 0
 }
 
 // checkTable rejects a --table outside --emit that is empty or leaves a name beside a dot empty,
@@ -258,7 +276,7 @@ func (in invocation) checkNullText(f recordFormat, records bool) error {
 		if records {
 			writes = f.nulls
 		}
-		return fmt.Errorf("--null-text spells a null in --format csv; --format %s %s", in.format, writes)
+		return fmt.Errorf("--null-text spells a null in --format csv; %s %s", in.formatName(), writes)
 	}
 	var b strings.Builder
 	w := csv.NewWriter(&b)

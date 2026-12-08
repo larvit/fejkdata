@@ -59,19 +59,8 @@ func SplitRun(v jsonvalue.Value) (Run, error) {
 	if run.Separator, err = separatorOf(m); err != nil {
 		return run, err
 	}
-	if run.Output, err = outputOf(m); err != nil {
-		return run, err
-	}
-	return run, checkRunSeparator(m, run.Output)
-}
-
-// checkRunSeparator refuses a separator beside a record formatter, which frames its records itself
-// and would drop the separator silently.
-func checkRunSeparator(m map[string]any, o Output) error {
-	if _, written := m["separator"]; written && o.Formatter != "text" {
-		return fmt.Errorf("separator joins text renders, and output %q writes its own between records; remove one", o.Formatter)
-	}
-	return nil
+	run.Output, err = outputOf(m)
+	return run, err
 }
 
 // loneReference is the path v reads where v is one reference from the root and nothing else: as a
@@ -99,43 +88,57 @@ func outputOf(m map[string]any) (Output, error) {
 	if !ok {
 		return Output{Formatter: "text"}, nil
 	}
-	name, settings, err := outputParts(written)
+	name, held, err := outputParts(written)
 	if err != nil {
 		return Output{}, err
 	}
 	taken, known := outputSettings[name]
 	if !known {
-		return Output{}, fmt.Errorf("output takes %s, got %q", formatterNames(), name)
+		return Output{}, fmt.Errorf("output takes %s, got %q; %s", formatterNames(), name, outputIsAnOption)
 	}
-	o := Output{Formatter: name, Settings: make(map[string]string, len(settings))}
-	for _, setting := range tree.SortedNames(settings) {
-		if !slices.Contains(taken, setting) {
-			return Output{}, foreignSetting(name, taken, setting)
-		}
-		text, isString := settings[setting].(string)
-		if !isString {
-			return Output{}, fmt.Errorf("output's %q takes a string, not %s", setting, jsonvalue.Kind(settings[setting]))
-		}
-		o.Settings[setting] = text
+	o := Output{Formatter: name}
+	if o.Settings, err = settingsOf(name, taken, held); err != nil {
+		return Output{}, err
 	}
 	return o, checkOutputTable(o.Settings)
 }
 
-// outputParts splits a written "output" into its formatter's name and the settings beside it.
-func outputParts(written any) (name string, settings map[string]any, err error) {
+// settingsOf reads held, what an "output" holds under the formatter name, as the settings of
+// those taken that are written there.
+func settingsOf(name string, taken []string, held any) (map[string]string, error) {
+	written, isObject := jsonvalue.Fields(held)
+	if !isObject {
+		return nil, fmt.Errorf(`output's %q takes an object of its settings, as in {"sql":{"table":"app.users"}}, not %s`, name, jsonvalue.Kind(held))
+	}
+	settings := make(map[string]string, len(written))
+	for _, setting := range tree.SortedNames(written) {
+		if !slices.Contains(taken, setting) {
+			return nil, foreignSetting(name, taken, setting)
+		}
+		text, isString := written[setting].(string)
+		if !isString {
+			return nil, fmt.Errorf("output's %q takes a string, not %s", setting, jsonvalue.Kind(written[setting]))
+		}
+		settings[setting] = text
+	}
+	return settings, nil
+}
+
+// outputIsAnOption ends the error for an "output" that names no formatter, which a field of
+// that name written before "output" was an option gets.
+const outputIsAnOption = `output is an option, so a field cannot be named "output"`
+
+// outputParts splits a written "output" into its formatter's name and what the name holds: no
+// settings under a bare name, or else the value written beside it.
+func outputParts(written any) (name string, held any, err error) {
 	switch v := written.(type) {
 	case string:
-		return v, nil, nil
+		return v, jsonvalue.Object{}, nil
 	case jsonvalue.Object:
 		if len(v.Keys) != 1 {
-			return "", nil, fmt.Errorf(`output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds %d`, len(v.Keys))
+			return "", nil, fmt.Errorf(`output names one formatter, as in {"sql":{"table":"app.users"}}, and this object holds %d; %s`, len(v.Keys), outputIsAnOption)
 		}
-		name = v.Keys[0]
-		settings, isObject := jsonvalue.Fields(v.Fields[name])
-		if !isObject {
-			return "", nil, fmt.Errorf(`output's %q takes an object of its settings, as in {"sql":{"table":"app.users"}}, not %s`, name, jsonvalue.Kind(v.Fields[name]))
-		}
-		return name, settings, nil
+		return v.Keys[0], v.Fields[v.Keys[0]], nil
 	}
 	return "", nil, fmt.Errorf(`output is an option and takes a formatter's name, such as "csv", or an object holding one with its settings, such as {"sql":{"table":"app.users"}}, not %s; a field cannot be named "output"`, jsonvalue.Kind(written))
 }

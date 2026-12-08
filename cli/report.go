@@ -75,6 +75,10 @@ func failure(name string, err error) Outcome {
 	if errors.As(err, &te) {
 		return misuse(name, StageTemplate, te.error)
 	}
+	var fe flagError
+	if errors.As(err, &fe) {
+		return misuse(name, StageArguments, fe.error)
+	}
 	out := Outcome{ExitCode: 1, Stage: StageOutput, Err: err, name: name}
 	var lone loneReferenceError
 	switch {
