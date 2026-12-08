@@ -828,7 +828,7 @@ func TestRecordHiddenErrors(t *testing.T) {
 	f := generatorOfOneLiteral(t)
 	for _, c := range []struct{ input, want string }{
 		{`{"columns":{"b":"y"},"hidden":"a"}`, "hidden is an option and takes an object of fields, not a string"},
-		{`{"columns":{"a":"y"},"hidden":{"a":"x"}}`, `field "a" is in hidden and beside it`},
+		{`{"columns":{"a":"y"},"hidden":{"a":"x"}}`, `field "a" is in hidden and outside it`},
 		{`{"columns":{"c":"y"},"hidden":{"a.b":"x"}}`, "field"},
 		{`{"columns":{"b":"y"},"hidden":{"weight":"w"}}`, `"weight" is an option`},
 		{`{"columns":{"b":"y"},"hidden":{"let":"w"}}`, `"let" was the option now named hidden`},
@@ -1028,6 +1028,20 @@ func TestRecordDeclaresItsColumns(t *testing.T) {
 	}
 }
 
+func TestTheFixNamedByAColumnReadingAFieldBesideItWritesTheColumn(t *testing.T) {
+	t.Parallel()
+	f := newGenerator(t, writeData(t, map[string]string{
+		"a": `{"format":"{b as n}","a":"x{n}","hidden":{"b":"y"}}`,
+	}), WithSeed(1))
+	r, err := f.FakeRecord("a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := r.JSON(), `{"a":"xy"}`; got != want {
+		t.Errorf("JSON() = %s, want %s", got, want)
+	}
+}
+
 func TestNewRefusesAMisdeclaredRecord(t *testing.T) {
 	t.Parallel()
 	for name, c := range map[string]struct{ template, want string }{
@@ -1039,9 +1053,17 @@ func TestNewRefusesAMisdeclaredRecord(t *testing.T) {
 			`{"columns":{"a":{"format":"","b":"<x> & y"}}}`,
 			`{"columns":{"b":"<x> & y"}}`,
 		},
+		"the old form inside the old form, in a field and in a choice": {
+			`{"format":"","a":{"format":"","b":"1"},"c":[{"format":"","d":"2"}]}`,
+			`{"columns":{"a":{"columns":{"b":"1"}},"c":[{"columns":{"d":"2"}}]}}`,
+		},
 		"format beside columns": {
 			`{"format":"x","columns":{"a":"1"}}`,
-			`holds "format" and "columns"`,
+			`a template holds "format" or "columns", not both`,
+		},
+		"a field named columns beside a format": {
+			`{"format":"{columns}","columns":["a","b"]}`,
+			`or rename the field where "columns" is a field, since "columns" is an option`,
 		},
 		"a field beside columns": {
 			`{"columns":{"a":"1"},"b":"2"}`,
@@ -1057,7 +1079,7 @@ func TestNewRefusesAMisdeclaredRecord(t *testing.T) {
 		},
 		"a column in hidden too": {
 			`{"columns":{"a":"1"},"hidden":{"a":"2"}}`,
-			`field "a" is in hidden and beside it`,
+			`field "a" is in hidden and outside it`,
 		},
 		"neither format nor columns": {
 			`{"hidden":{"a":"1"}}`,

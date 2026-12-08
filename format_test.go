@@ -157,6 +157,7 @@ func TestAReadOfAFieldBesideItsTemplateNamesTheRuleAndTheFix(t *testing.T) {
 		{"a bare string reading a name", `{"format":"{w as p}{a}","w":["v","z"],"a":"{p}{b}","b":"y"}`, `field "a"`, `{b as n}`},
 		{"a path into the field", `{"format":"{a}","a":"x{b.c}","b":{"format":"{c}","c":"y"}}`, `field "a"`, `{b as n}`},
 		{"an item of a choice in the field", `{"format":"{a}","a":["x{b}","z"],"b":"y"}`, `the item of field "a"`, `{b as n}`},
+		{"a column of a record", `{"columns":{"a":"x{b}"},"hidden":{"b":"y"}}`, `field "a"`, `write the record as a format with its fields beside it, {"format":"{b as n}", …}`},
 		{"a field of a choice's item", `{"format":"{c}","c":[{"format":"{a}","a":"x{b}","b":"y"},"z"]}`, `field "a"`, ""},
 	} {
 		t.Run(c.name, func(t *testing.T) {
