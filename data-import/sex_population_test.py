@@ -73,95 +73,35 @@ class Greenland(unittest.TestCase):
 		])
 
 
-class Belgium(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_belgium(self) -> None:
-		table = {
-			"id": ["freq", "unit", "age", "sex", "geo", "time"],
-			"size": [1, 1, 1, 2, 1, 1],
-			"dimension": {"sex": {"category": {"index": {"M": 0, "F": 1}, "label": {"M": "Males", "F": "Females"}}}},
-			"value": {"0": 5870869, "1": 6012626},
-		}
-		with mock.patch.object(sex_population.source, "fetch", return_value=json.dumps(table).encode()) as fetch:
-			result: tuple[int, int] = sex_population.belgium("cache")
+# The country code each locale reads from Eurostat's table demo_pjan.
+EUROSTAT = {
+	"de_DE": "DE", "et_EE": "EE", "lt_LT": "LT", "lv_LV": "LV", "fr_FR": "FR", "is_IS": "IS", "de_AT": "AT", "nl_BE": "BE", "bg_BG": "BG",
+	"hr_HR": "HR", "el_CY": "CY", "el_GR": "EL", "cs_CZ": "CZ", "en_IE": "IE", "hu_HU": "HU", "it_IT": "IT", "fr_LU": "LU", "mt_MT": "MT",
+}
+
+
+def demo_pjan(women: int, men: int) -> bytes:
+	"""Eurostat's answer from table demo_pjan for one country."""
+	return json.dumps({
+		"id": ["freq", "unit", "age", "sex", "geo", "time"],
+		"size": [1, 1, 1, 2, 1, 1],
+		"dimension": {"sex": {"category": {"index": {"M": 0, "F": 1}, "label": {"M": "Males", "F": "Females"}}}},
+		"value": {"0": men, "1": women},
+	}).encode()
+
+
+class Eurostat(unittest.TestCase):
+	def test_it_reads_the_women_and_men_of_a_country(self) -> None:
+		with mock.patch.object(sex_population.source, "fetch", return_value=demo_pjan(6012626, 5870869)):
+			result: tuple[int, int] = sex_population.eurostat("BE")("cache")
 		self.assertEqual(result, (6012626, 5870869))
-		self.assertIn("geo=BE&", fetch.call_args.args[0])
 
-
-class Bulgaria(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_bulgaria(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(3342220, 3095140)) as eurostat:
-			result: tuple[int, int] = sex_population.bulgaria("cache")
-		self.assertEqual(result, (3342220, 3095140))
-		eurostat.assert_called_once_with("cache", "BG")
-
-
-class Croatia(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_croatia(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(1982195, 1892155)) as eurostat:
-			result: tuple[int, int] = sex_population.croatia("cache")
-		self.assertEqual(result, (1982195, 1892155))
-		eurostat.assert_called_once_with("cache", "HR")
-
-
-class Cyprus(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_cyprus(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(498765, 484201)) as eurostat:
-			result: tuple[int, int] = sex_population.cyprus("cache")
-		self.assertEqual(result, (498765, 484201))
-		eurostat.assert_called_once_with("cache", "CY")
-
-class Czechia(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_czechia(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(5554921, 5354579)) as eurostat:
-			result: tuple[int, int] = sex_population.czechia("cache")
-		self.assertEqual(result, (5554921, 5354579))
-		eurostat.assert_called_once_with("cache", "CZ")
-
-
-class Italy(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_italy(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(30071747, 28871717)) as eurostat:
-			result: tuple[int, int] = sex_population.italy("cache")
-		self.assertEqual(result, (30071747, 28871717))
-		eurostat.assert_called_once_with("cache", "IT")
-
-
-class Greece(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_greece_under_its_own_code(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(5278241, 5094094)) as eurostat:
-			result: tuple[int, int] = sex_population.greece("cache")
-		self.assertEqual(result, (5278241, 5094094))
-		eurostat.assert_called_once_with("cache", "EL")
-class Ireland(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_ireland(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(2749740, 2690538)) as eurostat:
-			result: tuple[int, int] = sex_population.ireland("cache")
-		self.assertEqual(result, (2749740, 2690538))
-		eurostat.assert_called_once_with("cache", "IE")
-
-
-class Hungary(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_hungary(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(4933836, 4605666)) as eurostat:
-			result: tuple[int, int] = sex_population.hungary("cache")
-		self.assertEqual(result, (4933836, 4605666))
-		eurostat.assert_called_once_with("cache", "HU")
-
-
-class Luxembourg(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_luxembourg(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(339161, 342812)) as eurostat:
-			result: tuple[int, int] = sex_population.luxembourg("cache")
-		self.assertEqual(result, (339161, 342812))
-		eurostat.assert_called_once_with("cache", "LU")
-
-
-class Malta(unittest.TestCase):
-	def test_it_reads_the_eurostat_table_of_malta(self) -> None:
-		with mock.patch.object(sex_population, "eurostat", return_value=(269303, 304947)) as eurostat:
-			result: tuple[int, int] = sex_population.malta("cache")
-		self.assertEqual(result, (269303, 304947))
-		eurostat.assert_called_once_with("cache", "MT")
+	def test_each_locale_reads_its_countrys_code(self) -> None:
+		for locale, geo in EUROSTAT.items():
+			with self.subTest(locale), mock.patch.object(sex_population.source, "fetch", return_value=demo_pjan(2, 1)) as fetch:
+				read, _, _ = sex_population.LOCALES[locale]
+				self.assertEqual(read("cache"), (2, 1))
+				self.assertIn(f"geo={geo}&", fetch.call_args.args[0])
 
 
 def mye1(women: str, men: str, persons: str, code: str = "K02000001", great_britain: bool = True) -> str:

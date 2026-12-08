@@ -1,5 +1,6 @@
 import unittest
 
+import recalled_names
 from geo_test import script
 
 names_cz = script("names-cz")
@@ -41,7 +42,7 @@ class Feminine(unittest.TestCase):
 
 class Firsts(unittest.TestCase):
 	def test_a_first_name_has_the_sex_of_its_list(self) -> None:
-		rows = {(str(r["name"]), str(r["sex"])): int(str(r["count"])) for r in names_cz.firsts()}
+		rows = {(str(r["name"]), str(r["sex"])): int(str(r["count"])) for r in recalled_names.firsts(names_cz.GIRLS_RECALLED, names_cz.BOYS_RECALLED, names_cz.TOP)}
 		self.assertEqual(rows[("Marie", "f")], 100000)
 		self.assertEqual(rows[("Jiří", "m")], 100000)
 		self.assertNotIn(("Jiří", "f"), rows)
