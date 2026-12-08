@@ -18,12 +18,12 @@ func splitRun(t *testing.T, template string) (Run, error) {
 }
 
 func TestSplitRunTakesTheRunsKeysOffTheTop(t *testing.T) {
-	run, err := splitRun(t, `{"b":"x","repeat":2000000,"format":"{b}{a}","separator":"\n","output":{"sql":{"table":"app.users"}},"a":{"format":"y","repeat":2}}`)
+	run, err := splitRun(t, `{"b":"x","repeat":2000000,"format":"{b}{a}","output":{"sql":{"table":"app.users"}},"a":{"format":"y","repeat":2}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if run.Repeat != 2000000 || run.Separator != "\n" || run.Output.Formatter != "sql" || run.Output.Settings["table"] != "app.users" {
-		t.Errorf("run = %+v, want repeat 2000000, a newline separator and sql into app.users", run)
+	if run.Repeat != 2000000 || run.Output.Formatter != "sql" || run.Output.Settings["table"] != "app.users" {
+		t.Errorf("run = %+v, want repeat 2000000 and sql into app.users", run)
 	}
 	if got, want := jsonvalue.Compact(run.Template.Any()), `{"b":"x","format":"{b}{a}","a":{"format":"y","repeat":2}}`; got != want {
 		t.Errorf("template = %s, want %s", got, want)
@@ -102,7 +102,8 @@ func TestSplitRunRefusesASeparatorUnderARecordOutput(t *testing.T) {
 	if _, err := splitRun(t, `{"columns":{"id":"1"},"separator":",","output":"csv"}`); err == nil || err.Error() != want {
 		t.Errorf("got %v\nwant %s", err, want)
 	}
-	if _, err := splitRun(t, `{"format":"a","separator":",","output":"text"}`); err != nil {
-		t.Errorf("a separator under text: %v", err)
+	run, err := splitRun(t, `{"format":"a","separator":",","output":"text"}`)
+	if err != nil || run.Separator != "," {
+		t.Errorf("a separator under text = %q, %v; want it kept", run.Separator, err)
 	}
 }
