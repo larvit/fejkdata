@@ -912,7 +912,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fr_FR</code>, 125 paths</summary>
+<summary><code>fr_FR</code>, 128 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -923,6 +923,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.address.region` | real | `Nouvelle-Aquitaine` | INSEE's populations file and the Base Adresse Nationale |
 | `fr_FR.address.street` | real | `Boulevard du Marechal Foch` | the Base Adresse Nationale |
 | `fr_FR.address.street-number` | invented | `7 bis` | invented house numbers |
+| `fr_FR.birth-country` | real | `108` | INSEE's Code officiel géographique of countries and territories |
+| `fr_FR.birth-country.code` | real | `108` | INSEE's Code officiel géographique of countries and territories |
+| `fr_FR.birth-country.name` | real | `Lituanie` | INSEE's Code officiel géographique of countries and territories |
 | `fr_FR.color` | real, valid | `Orange` | hand-written colour names, or a random hex code in two draws of three |
 | `fr_FR.company` | invented | `Easy World SAS` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.company-coined` | invented | `Visual` | words from INSEE's Sirene company names |
@@ -945,10 +948,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.company.snc` | invented | `Groupe Groupe SNC` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.company.snc.name` | invented | `Kurz` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.date` | invented | `05/11/1971` | hand-written |
-| `fr_FR.department` | real | `04` | INSEE's department codes in a NIR |
-| `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR |
-| `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR |
-| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR |
+| `fr_FR.department` | real | `04` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR, and 99 for a birth abroad |
 | `fr_FR.email` | invented | `zenpanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.domain` | invented | `demo.example.net` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.local` | invented | `chatcool14` | the locale's names and hand-written words, at example domains |
@@ -965,7 +968,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.month` | real | `janvier` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.code` | real | `1` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.name` | real | `janvier` | Unicode CLDR's stand-alone month names |
-| `fr_FR.nir` | valid | `149125502665757` | INSEE's key check; no test series is published |
+| `fr_FR.nir` | valid | `149125602665730` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body` | valid | `320465555780` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.birth` | valid | `5012` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.place` | valid | `69266` | INSEE's key check; no test series is published |
@@ -2364,7 +2367,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>misc</code>, 100 paths</summary>
+<summary><code>misc</code>, 112 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2405,6 +2408,18 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.iban-test` | valid | `BE62510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
 | `misc.iban-test.country` | valid | `BE` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
 | `misc.iban-test.iban` | valid | `BE62510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
+| `misc.invalid-creditcard` | invalid | `378282246310006` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.invalid-creditcard.brand` | invalid | `amex` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.invalid-creditcard.breaks` | invalid | `a card number passes the Luhn check` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.invalid-creditcard.number` | invalid | `378282246310006` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
+| `misc.invalid-iban` | invalid | `BE63510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.invalid-iban.breaks` | invalid | `an IBAN passes the mod-97 check` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.invalid-iban.country` | invalid | `BE` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.invalid-iban.iban` | invalid | `BE63510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
+| `misc.invalid-id` | invalid | `15915925738` | hand-written from an id of its path's test or unissued series, or INSEE's example NIR, each with a wrong check or none |
+| `misc.invalid-id.breaks` | invalid | `a fødselsnummer ends in its two modulus 11 check…` | hand-written from an id of its path's test or unissued series, or INSEE's example NIR, each with a wrong check or none |
+| `misc.invalid-id.id` | invalid | `15915925738` | hand-written from an id of its path's test or unissued series, or INSEE's example NIR, each with a wrong check or none |
+| `misc.invalid-id.path` | invalid | `nb_NO.fodselsnummer` | hand-written from an id of its path's test or unissued series, or INSEE's example NIR, each with a wrong check or none |
 | `misc.ip` | valid | `92.169.5.168` | hand-written |
 | `misc.ip.cidr` | valid | `10.0.0.0/8` | hand-written |
 | `misc.ip.documentation` | valid | `192.0.2.174` | hand-written |

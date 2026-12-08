@@ -1,0 +1,15 @@
+brand	number	breaks
+amex	378282246310006	a card number passes the Luhn check
+amex	37828224631000000003	a card number has at most 19 digits
+diners	3056930009020005	a card number passes the Luhn check
+diners	30569300090200000004	a card number has at most 19 digits
+discover	6011111111111118	a card number passes the Luhn check
+discover	60111111111111100007	a card number has at most 19 digits
+jcb	3566002020360506	a card number passes the Luhn check
+jcb	35660020203605000005	a card number has at most 19 digits
+mastercard	5555555555554445	a card number passes the Luhn check
+mastercard	55555555555544400004	a card number has at most 19 digits
+unionpay	6200000000000006	a card number passes the Luhn check
+unionpay	62000000000000000005	a card number has at most 19 digits
+visa	4242424242424243	a card number passes the Luhn check
+visa	42424242424242400002	a card number has at most 19 digits

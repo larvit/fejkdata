@@ -1,0 +1,15 @@
+country	iban	breaks
+BE	BE63510007547061	an IBAN passes the mod-97 check
+BE	BE0951000754706	a BE IBAN has 16 characters
+DE	DE90370400440532013000	an IBAN passes the mod-97 check
+DE	DE5137040044053201300	a DE IBAN has 22 characters
+DK	DK5100400440116243	an IBAN passes the mod-97 check
+DK	DK390040044011624	a DK IBAN has 18 characters
+ES	ES0800120345030000067890	an IBAN passes the mod-97 check
+ES	ES260012034503000006789	an ES IBAN has 24 characters
+FI	FI2212345600000785	an IBAN passes the mod-97 check
+FI	FI211234560000078	an FI IBAN has 18 characters
+NO	NO9486011117947	an IBAN passes the mod-97 check
+NO	NO698601111794	an NO IBAN has 15 characters
+SE	SE3650000000054910000003	an IBAN passes the mod-97 check
+SE	SE685000000005491000000	an SE IBAN has 24 characters
