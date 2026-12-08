@@ -122,7 +122,7 @@ da_DK.person.first	string
 da_DK.person.last	string
 da_DK.person.prefix	string null
 da_DK.person.sex	string
-da_DK.phone	reads da_DK.phone-fixed da_DK.phone-mobile
+da_DK.phone	format "{block as b}{subscriber as s}{national}"	reads da_DK.phone-fixed-prefix da_DK.phone-mobile-prefix	columns block subscriber national international
 da_DK.phone-fixed	format "{.phone-fixed-prefix as p}{first as a}{second as b}{third as c}{national}"	reads da_DK.phone-fixed-prefix	columns national international e164 national-number
 da_DK.phone-fixed-prefix	format "{prefix}"	key prefix	columns prefix prefix-digits
 da_DK.phone-fixed-prefix.prefix	string
@@ -139,8 +139,10 @@ da_DK.phone-mobile.e164	string
 da_DK.phone-mobile.international	string
 da_DK.phone-mobile.national	string
 da_DK.phone-mobile.national-number	string
-da_DK.phone.international
-da_DK.phone.national
+da_DK.phone.block	string
+da_DK.phone.international	string
+da_DK.phone.national	string
+da_DK.phone.subscriber	string
 da_DK.price	format "{amt}{ore} kr."
 da_DK.sentence	reads da_DK.word-adj da_DK.word-noun da_DK.word-verb
 da_DK.sentence.adj
@@ -2383,7 +2385,7 @@ nb_NO.person.first	string
 nb_NO.person.last	string
 nb_NO.person.prefix	string null
 nb_NO.person.sex	string
-nb_NO.phone	reads nb_NO.phone-fixed nb_NO.phone-mobile
+nb_NO.phone	format "{block as b}{subscriber as s}{national}"	reads nb_NO.phone-fixed-prefix nb_NO.phone-mobile-prefix	columns block subscriber national international
 nb_NO.phone-fixed	format "{.phone-fixed-prefix as p}{first as a}{second as b}{national}"	reads nb_NO.phone-fixed-prefix	columns national international e164 national-number
 nb_NO.phone-fixed-prefix	format "{prefix}"	key prefix	columns prefix prefix-digits
 nb_NO.phone-fixed-prefix.prefix	string
@@ -2400,8 +2402,10 @@ nb_NO.phone-mobile.e164	string
 nb_NO.phone-mobile.international	string
 nb_NO.phone-mobile.national	string
 nb_NO.phone-mobile.national-number	string
-nb_NO.phone.international
-nb_NO.phone.national
+nb_NO.phone.block	string
+nb_NO.phone.international	string
+nb_NO.phone.national	string
+nb_NO.phone.subscriber	string
 nb_NO.price	format "{amt}{ore} kr"
 nb_NO.sentence	reads nb_NO.word-adj nb_NO.word-noun nb_NO.word-verb
 nb_NO.sentence.adj
