@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 809 | 0.10.0 |  |  | **Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.** | 3 | 2 | 2 | 5 | 5 | 1 by 4, 2 by 4, 4 by 2 | 1.7 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
@@ -388,23 +387,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 809. Let `adddays` and `calc` in a child template read a date or number column of the parent row it picked through `/run`, so a message dates after its conversation.
-
-Today `{/run.conv as c}{adddays(c.created,3)}` fails to load: `c.created is not proven a date: it renders a table cell or a null`. A child reads its parent's columns as text from a TSV, so the load can't prove the layout the parent's template wrote. The parent's template is in the same run, though, and its column's format proves the layout or the number. Carry that proof to the `/run` table's column, so `adddays` and `calc` read it as they read a field of their own template. A null in the parent column still fails the proof, as the decision on linked templates says.
-
-This blocks child rows that follow their parent in time: a message after its conversation, an invoice due after its issue date, `last_seen` after `created`. About 15 of the 39 projects checked on 2026-12-03 need one.
-
-Revise the decision "One run writes several linked templates…" where it says a child reads each column as text.
-
-Touches:
-
-- `run.go`: `runOf.generator`, `keepInto`
-- `internal/runplan/runplan.go`
-- `internal/engine/load/adddays.go`
-- `internal/engine/fence/valueproof.go`
-- `README.md`: `### Linked templates`
-- `docs/decisions.md`: `One run writes several linked templates through a repeated --emit <template>=<count>, and a template reads another's rows with {/run.<template>}` (small)
 
 ### 825. Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.
 
