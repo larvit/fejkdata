@@ -66,7 +66,10 @@ func familyHead(g *tree.Folder, name string) string {
 
 // linkedOn is each table that a path from root names after the category it enters, and that parent
 // columns link to that category. A path steps from a table's row into a linked table's, so it
-// reads that table too, which is a category of its own beside the first.
+// reads that table too, which is a category of its own beside the first. linkedOn doesn't walk the
+// path's rows, so it also lists a table of that family that a segment names as a column. That
+// only holds back or loads one category more, and refuses a run only where that category reads
+// rows the run doesn't write.
 func linkedOn(root *tree.Folder, segs []string) []categoryAt {
 	entered, ok := categoryOn(root, segs)
 	if !ok {
