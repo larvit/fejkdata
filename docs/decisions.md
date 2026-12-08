@@ -1015,7 +1015,7 @@ The library's `FakeRun` is the run, since the CLI reads only the library's publi
 
 Five limits follow, and each is accepted:
 
-- A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole. The table keeps the parent's field that rendered each column, and `adddays` proves a date column's layout by that field, since the text of a cell can't prove one. A column that may be null stays unproven. `calc` proves a number column by its cells.
+- A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole. The table keeps the parent's field that rendered each column, and `adddays` proves a date column's layout by that field, since the text of a cell can't prove one. `calc` proves a number column by that field too, so a run loads or fails the same under every seed. A column that may be null stays unproven.
 - The run keeps every column of a parent in memory. On 2026-11-27, under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 12.
 - Each parent a child reads is rendered twice. Keeping its records from the first render was rejected: that holds every record of a parent in memory, beside its rows.
 - A category of an indexed source is not read for `/run` paths, so a run fails to load where a template of such a source reads another's rows. A table's cell may read them.

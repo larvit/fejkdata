@@ -8,6 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // ErrLoad marks data that fails to load: in Load, or on the first call reaching a category
@@ -122,13 +123,17 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 	return nil
 }
 
-// WrittenBy records that the record template at writer rendered the rows of the table at table,
-// both loaded, so a later load proves a column of that table by the field that rendered it. It
-// leaves alone a writer that is a table's row, whose cells are text already.
+// WrittenBy records that the record template at writer rendered the rows of the table at table.
+// A later load then proves a column of that table by the field that rendered it. Both paths
+// name loaded categories. Where writer names a table, WrittenBy records nothing, and a load
+// proves each column by its cells.
 func WrittenBy(root *tree.Folder, table, writer string) {
 	t, isTable := categoryNode(root, table).(*tree.Table)
+	if !isTable {
+		panic(invariant.Broken("%s is not a table whose rows %s wrote", table, writer))
+	}
 	record, isTemplate := categoryNode(root, writer).(*tree.Template)
-	if !isTable || !isTemplate {
+	if !isTemplate {
 		return
 	}
 	fields := make([]tree.Node, len(t.Rows().Header()))
@@ -140,7 +145,8 @@ func WrittenBy(root *tree.Folder, table, writer string) {
 	t.SetWrittenBy(fields)
 }
 
-// categoryNode is the category path names, or nil where it names none or reads into one.
+// categoryNode is the category that path names. It is nil where path names no category, or
+// reads into one.
 func categoryNode(root *tree.Folder, path string) tree.Node {
 	_, n, tail, err := load.ResolveCategory(root.Children(), strings.Split(path, "."))
 	if err != nil || len(tail) > 0 {

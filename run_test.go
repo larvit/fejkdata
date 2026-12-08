@@ -207,9 +207,9 @@ func TestFakeRunAChildDrawsFromEveryRowOfItsParent(t *testing.T) {
 	}
 }
 
-func TestFakeRunFailsBeforeTheFirstRecordWhereALaterParentRowDoesNotLoadInAChild(t *testing.T) {
+func TestFakeRunFailsBeforeTheFirstRecordWhereAParentsFieldDoesNotProveAChildsTypedColumn(t *testing.T) {
 	files := map[string]string{
-		// ref is an integer in the first customer, and not in the third.
+		// ref is an integer in the first customer, and its field proves a number, not an integer.
 		"customers": `{ "format": "", "ref": { "format": "{calc(2 / k)}", "k": "{seq()}" } }`,
 		"orders":    `{ "format": "", "ref": { "format": "{/run.customers.ref}", "datatype": "integer" } }`,
 	}

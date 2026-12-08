@@ -48,9 +48,9 @@ func (c *TableColumn) Index() int { return c.i }
 
 func (c *TableColumn) Table() *Table { return c.t }
 
-// SetWrittenBy records the field that rendered each column's cells, nil for a column no field
-// did: a template of a run wrote t's rows, so a load can prove a column by that field, as the
-// text of the cells can't prove a date's layout.
+// SetWrittenBy records, for a table whose rows a template of a run wrote, the field that
+// rendered each column's cells, with nil for a column no field rendered. A load proves a column
+// by that field, since the text of a cell can't prove a date's layout.
 func (t *Table) SetWrittenBy(fields []Node) { t.writtenBy = fields }
 
 // WrittenBy is the field that rendered c's cells, or nil where no template of a run wrote them.

@@ -314,13 +314,16 @@ func Table(template, tsv string) map[string]string {
 	if !found {
 		panic(invariant.Broken("the rows of %s hold no header line", template))
 	}
-	file := "run/" + strings.ReplaceAll(template, ".", "/")
+	file := strings.ReplaceAll(TablePath(template), ".", "/")
 	firstColumn, _, _ := strings.Cut(header, "\t")
 	return map[string]string{
 		file + ".json": fmt.Sprintf(`{"format":"{%s}","rows":"%s.tsv"}`, firstColumn, path.Base(file)),
 		file + ".tsv":  tsv,
 	}
 }
+
+// TablePath is the category path of the table that holds the rows template wrote.
+func TablePath(template string) string { return "run." + template }
 
 // Seed is the seed template draws from in a run seeded with seed. Mixing in the template's name
 // keeps its records the same whatever else the run names; seeded output depends on this exact mix.

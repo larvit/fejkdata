@@ -155,11 +155,20 @@ func (r *runOf) dryLoad() error {
 		if err != nil {
 			return err
 		}
-		if err := engine.Add(&r.root, datafiles.Files(runplan.Table(e.Template, tsv))); err != nil {
-			return fmt.Errorf("fejkdata: %w", err)
+		if err := r.addRows(e.Template, tsv); err != nil {
+			return err
 		}
-		engine.WrittenBy(&r.root, "run."+e.Template, e.Template)
 	}
+	return nil
+}
+
+// addRows adds the rows template wrote to the data, as the table its children read, and tells
+// that table which field of template wrote each column.
+func (r *runOf) addRows(template, tsv string) error {
+	if err := engine.Add(&r.root, datafiles.Files(runplan.Table(template, tsv))); err != nil {
+		return fmt.Errorf("fejkdata: %w", err)
+	}
+	engine.WrittenBy(&r.root, runplan.TablePath(template), template)
 	return nil
 }
 
