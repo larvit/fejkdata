@@ -555,6 +555,22 @@ func TestRunRepeatPastAMillionStreamsEveryRender(t *testing.T) {
 	}
 }
 
+func TestRunRepeatStopsAtTheFirstFailedWrite(t *testing.T) {
+	done := make(chan int)
+	go func() {
+		var errb bytes.Buffer
+		done <- run("fejkdata", nil, []string{"--repeat", "9223372036854775807"}, machine(1, testDay), strings.NewReader("x"), refusingWriter{}, &errb)
+	}()
+	select {
+	case code := <-done:
+		if code != 1 {
+			t.Errorf("run = %d, want 1", code)
+		}
+	case <-time.After(30 * time.Second):
+		t.Fatal("run kept rendering after its stdout refused a write")
+	}
+}
+
 func TestRunNumbersFollowTheShell(t *testing.T) {
 	_, want, _ := runOut("{/sv_SE.word}", "--seed", "7", "--repeat", "3")
 	code, got, errb := runOut("{/sv_SE.word}", "--seed", "007", "--repeat", "+3")
