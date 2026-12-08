@@ -127,8 +127,7 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 // A later load then proves a column of that table by the field that rendered it, a hidden field
 // included. Both paths name loaded categories. Where writer names a table, WrittenBy doesn't
 // record anything, and a load proves each column by its cells. It proves by its cells too a
-// column bound to a distinct draw, which holds that draw's members joined, not what its field
-// renders.
+// column that holds what its field doesn't render, which holdsItsField tells.
 func WrittenBy(root *tree.Folder, table, writer string) {
 	t, isTable := categoryNode(root, table).(*tree.Table)
 	if !isTable {
@@ -140,14 +139,23 @@ func WrittenBy(root *tree.Folder, table, writer string) {
 	}
 	fields := make([]tree.Node, len(t.Rows().Header()))
 	for _, c := range slices.Concat(record.Columns(), record.HiddenColumns()) {
-		if joined := c.BoundWhole() != nil && c.BoundWhole().Distinct() != nil; joined {
-			continue
-		}
-		if i := slices.Index(t.Rows().Header(), c.Name()); i >= 0 {
+		if i := slices.Index(t.Rows().Header(), c.Name()); i >= 0 && holdsItsField(c) {
 			fields[i] = c.Field()
 		}
 	}
 	t.SetWrittenBy(fields)
+}
+
+// holdsItsField says whether c always holds a text that its field renders. A column bound to a
+// distinct draw doesn't: it holds that draw's members joined. Nor does a column bound to a where
+// clause that may leave no value to draw: it then holds the clause's fallback, or an empty text
+// where the clause has no else.
+func holdsItsField(c tree.RecordColumn) bool {
+	b := c.BoundWhole()
+	if b == nil {
+		return true
+	}
+	return b.Distinct() == nil && (b.Values() == nil || !b.Values().MayFallBack())
 }
 
 // categoryNode is the category that path names. It is nil where path names no category, or
