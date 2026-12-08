@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 839 | 0.10.0 |  | decision | **Declare a record by its `"columns": {…}`, in place of `"format": ""` and its fields beside the options, so a record reads as one, and refuse the old form at load with the template rewritten.** | 4 | 2 | 3 | 7 | 7 | 4 by 5 | 0.2 |
 | 841 | 0.10.0 | 839 | decision | **Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.** | 3 | 2 | 2 | 5 | 5 | 4 by 3, 1 by 2 | 0.8 |
@@ -399,23 +398,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 825. Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.
-
-Chatwoot's study had to pass an inbox id from a contact to its contact_inboxes, but `contacts` has no `inbox_id` column, and a hidden field isn't in `/run.contacts`. So each child recomputed link values from the parent's written columns, with id arithmetic that tied every template to one layout. A hidden field is drawn anyway. It would also carry the weight item 817 may read from a parent. Item 604 carries a parent's nulls and tabs whole, a different gap. Revise the decision "A `hidden` field writes no column and is left out of the listing" where this changes what it says.
-
-Touches:
-
-- `run.go`: `FakeRun` (small), `keepInto`
-- `run_test.go`
-- `record.go`: `Record`, `renderRecord`
-- `internal/engine/record.go`: `Record`, `Record.Draw`
-- `internal/engine/render/record.go`: `Record`
-- `internal/engine/load/record.go`: `SettleRecords` (small), `recordColumns`
-- `internal/engine/tree/node.go`: `Template` (small)
-- `internal/runplan/runplan.go`: `Plan.Files` (small)
-- `cli/emit_test.go`
-- `README.md`: `### Hidden` (small), `### Linked templates` (small)
 
 ### 819. Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.
 
