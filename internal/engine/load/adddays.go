@@ -59,7 +59,7 @@ func nodeDateLayout(n tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) (st
 func writtenDateLayout(field tree.Node, l *tree.LoadFinds, seen map[tree.Node]bool) (string, string) {
 	layout, why := nodeDateLayout(field, l, seen)
 	if why == "" && strings.ContainsAny(layout, "\t\r\n") {
-		return "", fmt.Sprintf("its layout %q holds a tab or a line break, which a row read through /run holds as a space; write a space in the layout instead", layout)
+		return "", fmt.Sprintf("its layout %q has a tab or a line break, which a row read through /run turns into a space; write a space in the layout instead", layout)
 	}
 	return layout, why
 }
