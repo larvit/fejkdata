@@ -237,13 +237,13 @@ func TestNirLoadsFieldsOfFixedDigitsHoweverManyHoldATwo(t *testing.T) {
 func TestNirDrawsPeopleBornAbroadUnderDepartment99AndAnInseeCountryCode(t *testing.T) {
 	f := shippedGenerator(t)
 	for code, name := range map[string]string{"104": "Suède", "430": "Groenland", "216": "Chine"} {
-		if got := mustRender(t, f, `"{/fr_FR.birth-country[`+code+`].name}"`); got != name {
+		if got := fejktest.FakeTemplate(t, f, `"{/fr_FR.birth-country[`+code+`].name}"`); got != name {
 			t.Errorf("fr_FR.birth-country[%s].name = %q, want INSEE's %q", code, got, name)
 		}
 	}
 	abroad := 0
 	for range 3000 {
-		nir := mustRender(t, f, `"{/fr_FR.nir}"`)
+		nir := fejktest.FakeTemplate(t, f, `"{/fr_FR.nir}"`)
 		if !fejktest.ValidNir(nir) {
 			t.Fatalf("fr_FR.nir drew %s, which fails the key check", nir)
 		}
@@ -254,7 +254,7 @@ func TestNirDrawsPeopleBornAbroadUnderDepartment99AndAnInseeCountryCode(t *testi
 		if nir[7:10] == "100" {
 			t.Fatalf("fr_FR.nir drew %s, born abroad in France", nir)
 		}
-		if got := mustRender(t, f, `"{/fr_FR.birth-country[`+nir[7:10]+`].code}"`); got != nir[7:10] {
+		if got := fejktest.FakeTemplate(t, f, `"{/fr_FR.birth-country[`+nir[7:10]+`].code}"`); got != nir[7:10] {
 			t.Fatalf("fr_FR.nir drew %s, whose country %s fr_FR.birth-country doesn't hold", nir, nir[7:10])
 		}
 	}
