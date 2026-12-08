@@ -1,13 +1,7 @@
-[
-  {
-    "format": "{.phone-mobile as p}{p}",
-    "weight": 10,
-    "national": "{p.national}",
-    "international": "{p.international}"
-  },
-  {
-    "format": "{.phone-fixed as p}{p}",
-    "national": "{p.national}",
-    "international": "{p.international}"
-  }
-]
+{
+  "format": "{block as b}{subscriber as s}{national}",
+  "block": [{ "format": "{.phone-mobile-prefix}", "weight": 10 }, "{.phone-fixed-prefix}"],
+  "subscriber": "{digits(1)} {digits(2)} {digits(2)}",
+  "national": "{b}{s}",
+  "international": "+45 {b}{s}"
+}
