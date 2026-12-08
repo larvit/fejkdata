@@ -8,7 +8,7 @@ import (
 
 var shop = []Category{
 	{Path: "customers"},
-	{Path: "orders", Reads: [][]string{{"run", "customers", "id"}}},
+	{Path: "orders", Reads: [][]string{{"run", "customers", "id"}}, Whole: [][]string{{"run", "customers", "id"}}},
 	{Path: "lines", Reads: [][]string{{"orders", "total"}}},
 	{Path: "audits", Reads: [][]string{{"run", "ledger"}}},
 }
@@ -153,7 +153,7 @@ func TestKeepsTheColumnsATemplateOfTheRunReadsThroughAPathOrAName(t *testing.T) 
 }
 
 func TestNewCountsATemplateGivenPerParentRowByItsParentsCount(t *testing.T) {
-	data := append(shop[:len(shop):len(shop)], Category{Path: "notes", Reads: [][]string{{"run", "orders", "id"}}})
+	data := append(shop[:len(shop):len(shop)], Category{Path: "notes", Reads: [][]string{{"run", "orders", "id"}}, Whole: [][]string{{"run", "orders", "id"}}})
 	p, err := New([]Emit{{Template: "notes", Count: 2, Per: "orders"}, {Template: "orders", Count: 3, Per: "customers"}, {Template: "customers", Count: 4}}, data, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -185,7 +185,7 @@ func TestNewRefusesATemplateGivenPerRowOfOneItCannotFollow(t *testing.T) {
 	}{
 		{[]Emit{{Template: "orders", Count: 2, Per: "users"}, {Template: "customers", Count: 1}}, "orders is given 2 records per row of users, and the run doesn't name users"},
 		{[]Emit{{Template: "customers", Count: 2, Per: "customers"}}, "customers is given 2 records per row of customers, itself"},
-		{[]Emit{{Template: "customers", Count: 2, Per: "orders"}, {Template: "orders", Count: 1, Per: "customers"}}, "customers is given 2 records per row of orders, and reads no row of orders; read one, as {/run.orders as p} does"},
+		{[]Emit{{Template: "customers", Count: 2, Per: "orders"}, {Template: "orders", Count: 1, Per: "customers"}}, "customers is given 2 records per row of orders, and reads no row of orders without a where clause or a distinct draw; read one, as {/run.orders as p} does"},
 		{[]Emit{{Template: "customers", Count: most}, {Template: "orders", Count: 2, Per: "customers"}}, "orders is given 2 records per row of customers, more in all than a count can hold"},
 	} {
 		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
@@ -198,5 +198,13 @@ func TestTableWeighsItsRowsByTheColumnGiven(t *testing.T) {
 	got := Table("posts", "id\ta \"b\"\n1\t2\n", `a "b"`)["run/posts.json"]
 	if want := `{"format":"{id}","rows":"posts.tsv","weight":"a \"b\""}`; got != want {
 		t.Errorf("Table's json = %s, want %s", got, want)
+	}
+}
+
+func TestNewRefusesAPerWhoseTemplateReadsItsParentOnlyFilteredOrDistinct(t *testing.T) {
+	data := append(shop[:len(shop):len(shop)], Category{Path: "picks", Reads: [][]string{{"run", "customers", "id"}}})
+	_, err := New([]Emit{{Template: "customers", Count: 2}, {Template: "picks", Count: 2, Per: "customers"}}, data, nil)
+	if want := "picks is given 2 records per row of customers, and reads no row of customers without a where clause or a distinct draw"; err == nil || !strings.Contains(err.Error(), want) {
+		t.Errorf("New = %v, want an error holding %q", err, want)
 	}
 }

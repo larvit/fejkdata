@@ -729,6 +729,16 @@ func TestFakeRunRefusesAPerItCannotFollow(t *testing.T) {
 	}
 }
 
+func TestFakeRunRefusesAPerWhoseEveryReadOfTheParentIsFilteredOrDistinct(t *testing.T) {
+	for _, read := range []string{"{/run.customers.id where not '9'}", "{/run.customers.id distinct 2 joined '+'}", "{/run.customers where not '9' as k}{k.id}"} {
+		data := map[string]string{"customers": `{ "columns": { "id": "{seq()}" } }`, "orders": `{ "columns": { "c": "` + read + `" } }`}
+		_, _, err := fakeRun(t, data, Emit{Template: "customers", Count: 3}, Emit{Template: "orders", Count: 2, Per: "customers"})
+		if want := "reads no row of customers without a where clause or a distinct draw"; !errors.Is(err, ErrRun) || !strings.Contains(err.Error(), want) {
+			t.Errorf("FakeRun with %s = %v, want an ErrRun saying %q", read, err, want)
+		}
+	}
+}
+
 // weighedCustomers holds a customer in ten whose weight is 1, and nine whose weight is 0.
 var weighedCustomers = map[string]string{
 	"customers": `{ "columns": { "id": "{seq()}" }, "hidden": { "active": [{ "format": "0", "weight": 9 }, "1"] }, "weight": "active" }`,
@@ -804,5 +814,28 @@ func TestARecordsWeightNamesAColumnOrAHiddenField(t *testing.T) {
 	}
 	if r, err := g.FakeRecord("a"); err != nil || r.CSVLine() != "1,7" {
 		t.Errorf("FakeRecord = %v, %v, want 1,7: outside a run a record's weight does nothing", r, err)
+	}
+}
+
+func TestFakeRunAPersFakeReturnsAnErrorPastItsCount(t *testing.T) {
+	var past error
+	err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 1, Per: "customers"}}, func(e Emit, fake func() (*Record, error)) error {
+		for i := 0; i <= e.Count && e.Template == "orders"; i++ {
+			_, past = fake()
+		}
+		return nil
+	}, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
+	if want := "orders holds 1 records for each of the 2 of customers"; err != nil || past == nil || !strings.Contains(past.Error(), want) {
+		t.Fatalf("FakeRun = %v, and the fake past its count = %v, want an error saying %q", err, past, want)
+	}
+}
+
+func TestFakeRunWeighsNoRowOfAParentOfCountZero(t *testing.T) {
+	data := map[string]string{
+		"posts":    `{ "columns": { "id": "{seq()}", "activity": "0", "title": "x" }, "weight": "activity" }`,
+		"comments": `{ "columns": { "post": "{/run.posts.id}" } }`,
+	}
+	if lines, _, err := fakeRun(t, data, Emit{Template: "posts", Count: 0}, Emit{Template: "comments", Count: 0}); err != nil || len(lines["comments"]) != 0 {
+		t.Fatalf("FakeRun = %v, after %v, want no error and no record: no child reads a row of a parent of count 0", err, lines)
 	}
 }
