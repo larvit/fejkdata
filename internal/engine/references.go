@@ -10,10 +10,12 @@ import (
 )
 
 // CategoryReads is a category Compile compiles, and the path from the root of each reference its
-// templates spell, then of each linked table their paths step into.
+// templates spell, then of each linked table their paths step into. Named is the path from the root
+// of each read through a name bound to a reference, as nameReads gives it.
 type CategoryReads struct {
 	Path  string
 	Reads [][]string
+	Named [][]string
 }
 
 // References is what each compiled category of c references, and the path of each category an
@@ -25,7 +27,7 @@ func (c Compiled) References() (compiled []CategoryReads, unloaded []string) {
 		for _, linked := range steppedInto(c.root, s.dir, nodes, reads) {
 			reads = append(reads, append(slices.Clip(linked.dir), linked.name))
 		}
-		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads})
+		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads, Named: nameReads(s.dir, nodes)})
 	}
 	return compiled, unloadedPaths(nil, c.root)
 }
