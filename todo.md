@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 807 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 1 | 4 | 4 | code health by 4 | 5.2 |
 | 818 | 0.10.0 |  |  | **Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.** | 3 | 2 | 2 | 5 | 4 | 12 by 6, 1 by 3 | 2.3 |
 | 820 | 0.10.0 |  |  | **Give every locale's `phone-mobile` and `phone-fixed` an `e164` part, such as `+46765029717`, and a `national-number` of digits only, without the trunk prefix.** | 2 | 1 | 2 | 3 | 4 | 1 by 4, 2.1 by 3 | 2.1 |
 | 593 | 0.10.0 |  |  | **Ship national ids, IBANs and cards with a bad checksum or wrong length under an `invalid` path, and French NIRs of people born abroad.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3 by 2 | 1.8 |
@@ -390,37 +389,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 807. Lower the reading cost of the files a chunk reads most before its first commit.
-
-`reading-cost` reports the last 5 chunks' median at 141069 new input tokens before their first commit, the 5 before them at 95939. The files read most over the last 5 chunks, by opens and searches:
-
-- `data-import/sex-population.py` 15
-- `shipped_test.go` 14
-- `data-import/names-cy.py` 13
-- `data/locales_test.go` 9
-- `data_test.go` 7
-- `docs/decisions.md` 7
-- `data-import/names-is.py` 5
-- `data-import/names-lt.py` 5
-- `internal/fejktest/ids.go` 5
-- `DATA-LICENSES.md` 4
-
-Touches:
-
-- `data-import/sex-population.py`
-- `shipped_test.go`
-- `data-import/names-cy.py`
-- `data/locales_test.go`
-- `data_test.go`
-- `docs/decisions.md`
-- `data-import/names-is.py`
-- `data-import/names-lt.py`
-- `internal/fejktest/ids.go`
-- `DATA-LICENSES.md`
-- `data-import/names-hr.py`
-
-The change is not predictable within each file: it depends on what the cheapest cut of each file is, so every file is listed whole, and any file a cut moves text into is not named.
 
 ### 818. Load each category once per `--emit` run, so a child that reads only its parent's rows adds no load time.
 
