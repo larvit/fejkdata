@@ -55,8 +55,7 @@ func containsWord(s, word string) bool {
 // cutWord cuts a token's body around its first " "+word outside a selector and a quote, where the
 // word ends the body or a space follows it. A quote opens only inside a clause; inClause says body
 // starts inside one. Otherwise a clause opens at the first of three words found with no quote
-// open: word itself, where or unique. The word is a clause's own, or distinct, which opened a unique
-// clause in 0.9.0.
+// open: word itself, where or unique. The word is a clause's own, or cutDistinctCount's.
 func cutWord(body, word string, inClause bool) (head, rest string, found bool) {
 	opens := 0
 	if !inClause {
@@ -183,8 +182,8 @@ func refuseClauseHead(body string, c clauses) error {
 	return nil
 }
 
-// cutDistinctCount cuts body around the word distinct where a count follows it, which is how 0.9.0
-// spelled a unique clause. A name may hold the word, but not before a count.
+// cutDistinctCount cuts body around its first word distinct where a digit follows it, which is how
+// 0.9.0 spelled a unique clause. A name may hold the word, but not before a digit.
 func cutDistinctCount(body string) (head, rest string, found bool) {
 	head, rest, found = cutWord(body, "distinct", false)
 	rest = strings.TrimLeft(rest, " ")
