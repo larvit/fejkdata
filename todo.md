@@ -6,7 +6,7 @@
 
 `Bar = 0`
 
-`Next ID = 839`
+`Next ID = 847`
 
 ## Renamed
 
@@ -16,17 +16,25 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
-| 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
-| 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
-| 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
-| 835 | 0.10.0 |  | decision | **Rename a token's `distinct N` to `unique N`, so one word means "never the same value twice", and let a minor release before 1.0.0 change what exists, as semver allows.** | 3 | 1 | 2 | 4 | 5 | 4 by 5, 11 by 2 | 1.0 |
+| 839 | 0.10.0 |  | decision | **Declare a record by its `"columns": {…}`, in place of `"format": ""` and its fields beside the options, so a record reads as one, and refuse the old form at load with the template rewritten.** | 4 | 2 | 3 | 7 | 7 | 4 by 5 | 0.2 |
+| 841 | 0.10.0 | 839 | decision | **Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.** | 3 | 2 | 2 | 5 | 5 | 4 by 3, 1 by 2 | 0.8 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
+| 846 | 0.10.0 | 817, 819, 821, 825, 827, 841 | decision | **Let a template declare several related records in one file with `related`, each with its own `repeat`, a later one reading an earlier one's rows at `/related.<name>`, in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `related` templates from the npm and Python packages, with npm `records()` over a `related` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
+| 840 | 0.10.0 | 839 | decision | **Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.** | 3 | 2 | 2 | 5 | 4 | 4 by 4, 12.3 by 1 | 1.2 |
+| 842 | 0.10.0 | 840, 841 | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
+| 844 | 0.10.0 | 842, 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `related`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
+| 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
+| 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
+| 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
+| 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 1.4 |
+| 843 | 0.10.0 | 834, 840 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 1.1 |
+| 835 | 0.10.0 |  | decision | **Rename a token's `distinct N` to `unique N`, so one word means "never the same value twice", and let a minor release before 1.0.0 change what exists, as semver allows.** | 3 | 1 | 2 | 4 | 5 | 4 by 5, 11 by 2 | 1.0 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 1.3 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
@@ -392,86 +400,6 @@
 
 ## Details
 
-### 834. Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.
-
-The maintainer asked for it on 2026-12-08: a pool of 1000 names drawn with `--repeat 1000` and `unique` must print exactly those 1000, each once, in seeded random order, and a unique email column must fill a database's unique index without a counter in every address. Today `distinct N` keeps one render's members different, and nothing keeps rows apart; `email.unique` and `username.unique` do it only for two categories, by a counter. Item 836 removes them once this ships, and item 835 renames `distinct` to `unique`, so one word means "never the same value twice", scoped by where it is written: in a token, within one value; on a column, across the run's rows.
-
-- **Counting the pool at load.** A choice adds its members, leaving out weight 0; a format multiplies its tokens; a reference counts what it reaches, and a `where` what passes. A token whose values can't be counted, such as `float()`, a date, `calc` or a read of a parent row, makes the pool unknown, and `unique` on it is refused at load (goal 5.4). A `{seq()}` makes it unbounded. The count is of draw paths, an upper bound on distinct texts, since two paths may print one text (an empty separator, a word in two lists). sv_SE's `email` counts about 1.0 million paths.
-- **A pool small enough to list** (a limit the chunk measures, such as 65 536 paths) is listed once, deduplicated by text, and dealt in a shuffle seeded from the run's seed and the column, by weight without replacement. `--repeat` equal to the pool's size prints every value once.
-- **A larger pool** is drawn as today, and a value already printed is redrawn, the attempt seeded from the run's seed, the row number and the attempt, so the bytes don't depend on the number of CPUs (goal 9, items 469 and 827): rows render in parallel, and one pass in row order redraws the rows that collide. A row that fails a bounded number of redraws stops the run with an error naming the row and `{seq()}`.
-- **Refused at load** where the run's row count is known and exceeds half the counted pool, or the listed pool for a small one. The error names the column, the pool's count and the row count, and the fix: add a `{seq()}` to the column, as in `{/sv_SE.email.local}.{seq(email)}@{/sv_SE.email.domain}`.
-- **Memory.** The run keeps a 64-bit hash of each printed value, about 8 bytes a row; a hash collision costs a needless redraw, deterministic still. The README states the bound.
-- **Scope.** Across one template's rows in a run: `--repeat`, `--emit` (each template on its own), `FakeRecord` through one `RecordTemplate`, and the npm and Python `repeat`. Not across separate runs; the README says to add an offset with `calc` for that. It doesn't replace item 407: a dealt choice in exact counts is a different promise. Item 588, each row of a table drawn once, becomes `unique` on a column reading the table; say so in its detail or drop it.
-- A template option reserves a field name, so `unique` is one, as `datatype` is.
-
-Touches:
-
-- `internal/engine/load/node.go`: `readOptions`, `isOption` (small), `optionPhrase` (small)
-- `internal/engine/load/unique.go`
-- `internal/engine/load/unique_test.go`
-- `internal/engine/tree/node.go`: `Template` (small)
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/unique_test.go`
-- `internal/engine/render/record.go`: `Record`
-- `internal/engine/render/unique.go`
-- `internal/drawstate/drawstate.go`: `State`, `New` (small)
-- `record.go`: `RecordTemplate`, `RecordTemplate.Fake`, `Generator.NewRecordTemplate` (small)
-- `record_test.go`
-- `run.go`: `runOf.records`, `FakeRun` (small)
-- `run_test.go`
-- `cli/records.go`: `invocation.recordStream`, `writeRecords`
-- `cli/records_test.go`
-- `npm-package/wasm/records.go`: `drawRecords`, `drawRows`
-- `README.md`: `### Records`, `### Load into a database`
-
-### 837. Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.
-
-The maintainer asked for it on 2026-12-08: item 834 refuses a `unique` column whose run asks for more than half the pool it counts, and the README's first example is a million rows, so a few more values in each list multiply into many more combinations. sv_SE's `email` counts about 1.0 million draw paths today: 76 936 local parts times 13 domains, 70 560 of them `first.last`. Its `n` suffix list holds 6 values; 12 doubles the first form's share.
-
-- Add values that look as real as the ones there (goal 3.3): common name forms and separators of the locale, plausible number suffixes such as birth years, and for `email` more of the reserved and `example` domains, never a domain that reaches a real mailbox.
-- Adding a value to a list is a minor change, and changing what a seed draws is allowed in any release; the CHANGELOG says seeded output changes.
-- A test asserts each locale's count with item 834's pool count, so a later edit that shrinks a pool fails the gate.
-
-Touches:
-
-- `data/da_DK/email.json`
-- `data/de_DE/email.json`
-- `data/en_US/email.json`
-- `data/et_EE/email.json`
-- `data/fi_FI/email.json`
-- `data/fr_FR/email.json`
-- `data/lt_LT/email.json`
-- `data/lv_LV/email.json`
-- `data/nb_NO/email.json`
-- `data/nn_NO/email.json`
-- `data/sv_SE/email.json`
-- `data/locale_email_pool_test.go`
-- `CHANGELOG.md`: `## Unreleased` (small)
-
-### 838. Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.
-
-The maintainer asked for it on 2026-12-08: item 834 refuses a `unique` column whose run asks for more than half the pool it counts, and the README's first example is a million rows, so a few more values in each list multiply into many more combinations. A username's pool is smaller than an email's, which multiplies by the domains, so it takes the larger change.
-
-- Add values that look as real as the ones there (goal 3.3): common name forms and separators of the locale, plausible number suffixes such as birth years, and for `email` more of the reserved and `example` domains, never a domain that reaches a real mailbox.
-- Adding a value to a list is a minor change, and changing what a seed draws is allowed in any release; the CHANGELOG says seeded output changes.
-- A test asserts each locale's count with item 834's pool count, so a later edit that shrinks a pool fails the gate.
-
-Touches:
-
-- `data/da_DK/username.json`
-- `data/de_DE/username.json`
-- `data/en_US/username.json`
-- `data/et_EE/username.json`
-- `data/fi_FI/username.json`
-- `data/fr_FR/username.json`
-- `data/lt_LT/username.json`
-- `data/lv_LV/username.json`
-- `data/nb_NO/username.json`
-- `data/nn_NO/username.json`
-- `data/sv_SE/username.json`
-- `data/locale_username_pool_test.go`
-- `CHANGELOG.md`: `## Unreleased` (small)
-
 ### 825. Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.
 
 Chatwoot's study had to pass an inbox id from a contact to its contact_inboxes, but `contacts` has no `inbox_id` column, and a hidden field isn't in `/run.contacts`. So each child recomputed link values from the parent's written columns, with id arithmetic that tied every template to one layout. A hidden field is drawn anyway. It would also carry the weight item 817 may read from a parent. Item 604 carries a parent's nulls and tabs whole, a different gap. Revise the decision "A `hidden` field writes no column and is left out of the listing" where this changes what it says.
@@ -489,43 +417,6 @@ Touches:
 - `cli/emit_test.go`
 - `README.md`: `### Hidden` (small), `### Linked templates` (small)
 
-### 836. Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.
-
-The maintainer chose on 2026-12-08: once item 834 ships, a column marked `unique` does what these two paths did, for every category, so they go. They came after v0.9.0 and never shipped in a release, so removing them breaks nobody; the CHANGELOG's `## Unreleased` entry that adds them goes, rather than a Breaking line.
-
-- The README's paragraph on them and its `ids.json` example show `"unique": true` on an `email` and a `username` column instead, and the example for a second run into a loaded table keeps its `calc` offset over a `{seq()}`, which `unique` doesn't cover.
-- `data/locale_unique_test.go` tests item 834's column on each locale's `email` and `username` at a row count its pool allows, or goes where 834's tests cover that.
-- `docs/shipped-paths.md` loses the two paths' rows.
-
-Touches:
-
-- `data/da_DK/email.json`: `unique` (small)
-- `data/da_DK/username.json`: `unique` (small)
-- `data/de_DE/email.json`: `unique` (small)
-- `data/de_DE/username.json`: `unique` (small)
-- `data/en_US/email.json`: `unique` (small)
-- `data/en_US/username.json`: `unique` (small)
-- `data/et_EE/email.json`: `unique` (small)
-- `data/et_EE/username.json`: `unique` (small)
-- `data/fi_FI/email.json`: `unique` (small)
-- `data/fi_FI/username.json`: `unique` (small)
-- `data/fr_FR/email.json`: `unique` (small)
-- `data/fr_FR/username.json`: `unique` (small)
-- `data/lt_LT/email.json`: `unique` (small)
-- `data/lt_LT/username.json`: `unique` (small)
-- `data/lv_LV/email.json`: `unique` (small)
-- `data/lv_LV/username.json`: `unique` (small)
-- `data/nb_NO/email.json`: `unique` (small)
-- `data/nb_NO/username.json`: `unique` (small)
-- `data/nn_NO/email.json`: `unique` (small)
-- `data/nn_NO/username.json`: `unique` (small)
-- `data/sv_SE/email.json`: `unique` (small)
-- `data/sv_SE/username.json`: `unique` (small)
-- `data/locale_unique_test.go`
-- `README.md`: `### Records`, `### Load into a database`
-- `docs/shipped-paths.md`
-- `CHANGELOG.md`: `## Unreleased` (small)
-
 ### 819. Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.
 
 Lemmy's study peaked at 2.5 GB resident: the run held every column of every parent, one million post bodies included, though children read only `id`, `community_id`, `published_at` and `path`. Twenty's study saw the same. Every `/run` read is a path, so the load knows which columns a child reads. The README's estimate, 50 MB for a million two-column orders, says the memory is per row; say it is per column a child reads, once this ships.
@@ -539,32 +430,79 @@ Touches:
 - `internal/engine/references.go`: `CategoryReads`, `References`, `spelledReads`
 - `README.md`: `### Linked templates` (small)
 
-### 835. Rename a token's `distinct N` to `unique N`, so one word means "never the same value twice", and let a minor release before 1.0.0 change what exists, as semver allows.
+### 839. Declare a record by its `"columns": {…}`, in place of `"format": ""` and its fields beside the options, so a record reads as one, and refuse the old form at load with the template rewritten.
 
-The maintainer chose on 2026-12-08: having both `distinct` and `unique` is confusing, so one word stays, scoped by where it is written. In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` does today; on a record column, item 834's `"unique": true` keeps the run's rows apart. Goal 4.8 asks that a clearer name replace the old one.
+The maintainer chose on 2026-12-08, with "everything is a template" as the founding principle: a template declares everything an output is, and CLI flags only generate parts of it. `"format": ""` says "record" by a convention a reader must know, and mixes a record's columns with its options (`repeat`, `datatype`, `unique`, `output`) in one object. `{ "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 1000 }` says it.
 
-`distinct` shipped in v0.9.0, and the README's Versioning table makes a spelling a load rejects that it accepted a major change. The maintainer chose to rename it in 0.10.0 instead, and to change the Versioning section: before 1.0.0, a minor may change what exists, and its changelog section lists each such change under Breaking, as semver's rule for 0.y.z allows. A patch still changes nothing in the table but what a seed draws. From 1.0.0 the table holds as it stands.
-
-- `distinct` no longer loads. Its error names the replacement, as `{day unique 2 joined ','}` (goal 5): a template written for 0.9.0 gets the fix, not a bare refusal.
-- ` unique ` is reserved in names in place of ` distinct `, as `checkClauseWords` reserves the words that open a clause.
-- The code's names follow: `grammar.Distinct` becomes `grammar.Unique`, and so on, so the code says what the docs say.
-- The decision "A distinct draw is `distinct N` after any `where` and before `as`" is revised to the new word, citing this item.
-- The CHANGELOG's Breaking names the rename and the Versioning change.
+- A template object holds either `format` (text) or `columns` (a record), never both. A column keeps today's spellings: a string, or an object with `format`, `datatype`, `unique` and the rest.
+- The old form, `"format": ""` with fields beside it, fails to load, and the error prints the template rewritten with `columns` (goal 5). Breaking: allowed before 1.0.0 by the decision this item carries.
+- `hidden` fields stay beside `columns`, as fields a column may read that write no column.
+- Every shipped record is converted, and the README's examples, the Go struct path and the npm and Python packages follow (goal 9.2).
 
 Touches:
 
-- `internal/grammar/where.go`: `distinctWord`, `Distinct`, `distinctClause`, `parseDistinct`, `distinctCount`, `parseJoined` (small)
-- `internal/grammar/format.go`: `Token` (small), `bodyToken` (small)
-- `internal/grammar/identifier.go`: `checkClauseWords`
-- `internal/grammar/where_test.go`
-- `internal/engine/tree/name.go`: `NameBinding`, `NameBinding.Distinct`
-- `internal/engine/load/read.go`: `drawOf` (small), `memberRead`, `readsAllMembers`
-- `internal/engine/load/where.go`: `newValueDraw` (small)
-- `internal/engine/render/pick.go`: `namedPick` (small)
-- `distinct_test.go`
-- `where_test.go`
-- `README.md`: `### Distinct draws`, `## Versioning`, `### Filters` (small)
+- `internal/engine/load/node.go`: `compileFrom`, `CompileCategory`, `readOptions`, `compileFields`, `compileFieldsInto`, `isOption` (small)
+- `internal/engine/load/node_test.go`
+- `internal/engine/tree/node.go`: `Template` (small)
+- `struct.go`
+- `record_test.go`
+- `loading_test.go`
+- `data/da_DK/email.json`
+- `data/da_DK/url.json`
+- `data/da_DK/username.json`
+- `data/de_DE/email.json`
+- `data/de_DE/url.json`
+- `data/de_DE/username.json`
+- `data/en_US/email.json`
+- `data/en_US/url.json`
+- `data/en_US/username.json`
+- `data/et_EE/email.json`
+- `data/et_EE/url.json`
+- `data/et_EE/username.json`
+- `data/fi_FI/email.json`
+- `data/fi_FI/url.json`
+- `data/fi_FI/username.json`
+- `data/fr_FR/email.json`
+- `data/fr_FR/url.json`
+- `data/fr_FR/username.json`
+- `data/lt_LT/email.json`
+- `data/lt_LT/url.json`
+- `data/lt_LT/username.json`
+- `data/lv_LV/email.json`
+- `data/lv_LV/url.json`
+- `data/lv_LV/username.json`
+- `data/misc/bic.json`
+- `data/nb_NO/email.json`
+- `data/nb_NO/url.json`
+- `data/nb_NO/username.json`
+- `data/nn_NO/url.json`
+- `data/nn_NO/username.json`
+- `data/sv_SE/email.json`
+- `data/sv_SE/url.json`
+- `data/sv_SE/username.json`
+- `README.md`: `### Records`, `### Datatype`, `### Linked templates`
+- `python-package/README.md`
+- `npm-package/README.md`
 - `CHANGELOG.md`
+
+### 841. Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.
+
+csv, tsv, sql, pgcopy, json, ndjson and text are formatters: they frame and escape columns. `format` already holds a template's text, so the key is `output`, chosen by the maintainer on 2026-12-08.
+
+- `output` is a formatter's name, or a one-key object holding its settings: `{ "sql": { "table": "app.users" } }`, `{ "csv": { "null-text": "NULL" } }`. A setting of another formatter can't be written. The default is `"text"`.
+- `output` counts only at the top of the template being run, or on a `related` entry (item 846); on a category read by reference it does nothing.
+- `(*Generator).Write(w io.Writer, template string) error` honours `repeat` and `output`. `NewRecordWriter` and the format values stay.
+- `output` becomes a reserved field name. Breaking for a user's field so named; the changelog says so.
+
+Touches:
+
+- `internal/engine/load/node.go`: `readOptions`, `isOption` (small)
+- `internal/engine/load/output.go`
+- `internal/engine/load/output_test.go`
+- `recordwriter.go`: `RecordWriter`
+- `write.go`
+- `write_test.go`
+- `README.md`: `### Records`, `### Load into a database`
 
 ### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
 
@@ -665,6 +603,248 @@ Touches:
 - `internal/builtinfunc/builtins.go`: `seq` (small)
 - `builtins_test.go`
 - `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
+
+### 846. Let a template declare several related records in one file with `related`, each with its own `repeat`, a later one reading an earlier one's rows at `/related.<name>`, in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.
+
+The maintainer chose the word on 2026-12-08, pending a reader board's feedback: `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. `related` says the records are written together because they relate: an order points to a customer that exists. Example:
+
+    { "output": "sql",
+      "related": {
+        "customers": { "repeat": 100, "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" } },
+        "orders":    { "repeat": 500, "columns": { "customer_id": "{/related.customers as c}{c.id}" } } } }
+
+- An entry's key is its `/related.<name>` read, its default table and its `--out-dir` file name. An entry is inline or a reference: `"customers": { "format": "{/customers}", "repeat": 100 }`. Its `output` may set only the run's formatter's settings.
+- `/run.<name>` no longer loads; its error names `/related.<name>`. The root name `related` is reserved in data, as `run` is today. Breaking, by the decision this item carries.
+- `--emit E=N` sets `related.E.repeat`, creating `related.E` as `{ "format": "{/E}" }` where absent. `--table E=T` sets that entry's table. Order, per-entry seeds and refusals stay as today. An inline entry ends the rule that a directory holding a `/run` read serves nothing but runs.
+- Go: `(*Generator).WriteEach(template string, open func(name string) (io.Writer, error)) error`; `FakeRun` and `Emit` are rebuilt on it and stay until item 129 ships.
+- Blocked by the 0.10.0 items that change `/run` reads, so they land first and this renames once.
+
+Touches:
+
+- `internal/runplan/runplan.go`: `runCategories`, `Plan.referenced`, `Plan.readRows`, `Plan.spell`
+- `internal/runplan/runplan_test.go`
+- `internal/engine/load/reference.go`
+- `internal/engine/load/related.go`
+- `run.go`
+- `run_test.go`
+- `write.go`
+- `cli/emit.go`
+- `cli/emit_test.go`
+- `README.md`: `### Linked templates`, `### Linked templates in Go`
+
+### 845. Render `columns`, `output` and `related` templates from the npm and Python packages, with npm `records()` over a `related` template returning each record's rows by name.
+
+Goals 1.2 and 1.3: a library feature that reaches JavaScript or Python a release after Go is the counter-signal, so these ship in 0.10.0 beside items 839 to 842 and 846. `render(template, { seed, today })` reads `repeat` and `output` from the template; the `repeat` and `format` options stay as the same overrides the CLI's flags are. npm `records()` over a `related` template returns `{ customers: […], orders: […] }`.
+
+Touches:
+
+- `npm-package/wasm/records.go`: `drawRecords`, `drawRows`, `bridge.records`
+- `npm-package/index.d.ts`
+- `npm-package/README.md`
+- `python-package/fejkdata/__init__.py`
+- `python-package/README.md`
+- `python-package/render_test.py`
+
+### 840. Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.
+
+Today `repeat` on a record is refused, and only `--repeat` counts rows. Under "everything is a template", `{ "columns": {…}, "repeat": 1000 }` writes 1000 rows, and `-n 10` sets `repeat` to 10 over it, replacing the file's value (one rule, stated once).
+
+- A `format` that is one lone reference, as `{ "format": "{/users}", "repeat": 1000 }`, is the record it names, as stdin already reads `{/users}`.
+- The outermost `repeat` of the template being run streams uncapped, as `-n 2000000` does; `MaxRepeat` stays for nested repeats. A category read by reference that carries a record `repeat` stays refused: only the template being run declares the run.
+- Breaking: `-n` over a stdin text template with its own top-level `repeat` replaces it instead of nesting. The changelog names it.
+
+Touches:
+
+- `internal/engine/load/node.go`: `repeatOf`
+- `internal/engine/load/graph.go`: `MaxRepeat` (small)
+- `internal/engine/fence/repeat.go`
+- `record.go`: `RecordTemplate`, `Generator.NewRecordTemplate`
+- `cli/records.go`: `invocation.recordStream`, `writeRecords`
+- `cli/flags.go`: `ParseRepeat` (small), `invocation.checkFlags`
+- `cli/cli_test.go`
+- `record_test.go`
+- `README.md`: `### Repeat`, `### Records`
+
+### 842. Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.
+
+Under "everything is a template", the CLI builds a template from stdin and the flags, then renders it with `Generator.Write`. `-n` sets `repeat`, `--separator` the top-level `separator`, `--format` `output`, `--null-text` `output.csv.null-text`, `--table` the sql or pgcopy `table`, `--emit E=N` `related.E.repeat` (item 846). `--seed`, `--today`, `-d`, `--out-dir` and `--list` set nothing: the caller supplies seed, date and data (goal 9.1), and the destination stays outside the template, as the maintainer chose on 2026-12-08.
+
+- Stdin that is not a JSON object is `{ "format": <it> }`, so `echo '{/sv_SE.email}' | fejkdata` is unchanged (goals 6, 6.2).
+- A flag replaces the key it sets, silently (goal 6.1). A flag that would change the template's shape is refused, naming both sides: `-n` beside `related`, `--emit` beside `columns`.
+- `--print-template` prints the template stdin and the flags make, then exits. A test renders each README example both ways, from its command and from its printed template, with one seed and day, and compares the bytes.
+
+Touches:
+
+- `cli/cli.go`: `invocation.write`, `invocation.render`, `help`
+- `cli/flags.go`: `setFlag`, `invocation.checkFlags`
+- `cli/build.go`
+- `cli/input.go`
+- `cli/template.go`
+- `cli/cli_test.go`
+- `readme_test.go`
+- `README.md`: `## CLI`
+
+### 844. Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `related`.
+
+Items 839 to 842 and 846 each document their own key. This item reorders the README so it states the principle once at the top of Data format: a template declares the output, and flags only generate parts of it. Each formatter's settings are documented once (goal 11.3), and the CLI's flag table becomes the mapping from flag to key, which `--print-template` shows. Goal 4's counter-signal, the Data format section growing faster than what ships, is checked: the flag table and the linked-templates section should shrink.
+
+Touches:
+
+- `README.md`: `## CLI`, `### Records`, `### Linked templates`, `### Load into a database`, `### Repeat`
+
+### 834. Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.
+
+The maintainer asked for it on 2026-12-08: a pool of 1000 names drawn with `--repeat 1000` and `unique` must print exactly those 1000, each once, in seeded random order, and a unique email column must fill a database's unique index without a counter in every address. Today `distinct N` keeps one render's members different, and nothing keeps rows apart; `email.unique` and `username.unique` do it only for two categories, by a counter. Item 836 removes them once this ships, and item 835 renames `distinct` to `unique`, so one word means "never the same value twice", scoped by where it is written: in a token, within one value; on a column, across the run's rows.
+
+- **Counting the pool at load.** A choice adds its members, leaving out weight 0; a format multiplies its tokens; a reference counts what it reaches, and a `where` what passes. A token whose values can't be counted, such as `float()`, a date, `calc` or a read of a parent row, makes the pool unknown, and `unique` on it is refused at load (goal 5.4). A `{seq()}` makes it unbounded. The count is of draw paths, an upper bound on distinct texts, since two paths may print one text (an empty separator, a word in two lists). sv_SE's `email` counts about 1.0 million paths.
+- **A pool small enough to list** (a limit the chunk measures, such as 65 536 paths) is listed once, deduplicated by text, and dealt in a shuffle seeded from the run's seed and the column, by weight without replacement. `--repeat` equal to the pool's size prints every value once.
+- **A larger pool** is drawn as today, and a value already printed is redrawn, the attempt seeded from the run's seed, the row number and the attempt, so the bytes don't depend on the number of CPUs (goal 9, items 469 and 827): rows render in parallel, and one pass in row order redraws the rows that collide. A row that fails a bounded number of redraws stops the run with an error naming the row and `{seq()}`.
+- **Refused at load** where the run's row count is known and exceeds half the counted pool, or the listed pool for a small one. The error names the column, the pool's count and the row count, and the fix: add a `{seq()}` to the column, as in `{/sv_SE.email.local}.{seq(email)}@{/sv_SE.email.domain}`.
+- **Memory.** The run keeps a 64-bit hash of each printed value, about 8 bytes a row; a hash collision costs a needless redraw, deterministic still. The README states the bound.
+- **Scope.** Across one template's rows in a run: `--repeat`, `--emit` (each template on its own), `FakeRecord` through one `RecordTemplate`, and the npm and Python `repeat`. Not across separate runs; the README says to add an offset with `calc` for that. It doesn't replace item 407: a dealt choice in exact counts is a different promise. Item 588, each row of a table drawn once, becomes `unique` on a column reading the table; say so in its detail or drop it.
+- A template option reserves a field name, so `unique` is one, as `datatype` is.
+
+Touches:
+
+- `internal/engine/load/node.go`: `readOptions`, `isOption` (small), `optionPhrase` (small)
+- `internal/engine/load/unique.go`
+- `internal/engine/load/unique_test.go`
+- `internal/engine/tree/node.go`: `Template` (small)
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/unique_test.go`
+- `internal/engine/render/record.go`: `Record`
+- `internal/engine/render/unique.go`
+- `internal/drawstate/drawstate.go`: `State`, `New` (small)
+- `record.go`: `RecordTemplate`, `RecordTemplate.Fake`, `Generator.NewRecordTemplate` (small)
+- `record_test.go`
+- `run.go`: `runOf.records`, `FakeRun` (small)
+- `run_test.go`
+- `cli/records.go`: `invocation.recordStream`, `writeRecords`
+- `cli/records_test.go`
+- `npm-package/wasm/records.go`: `drawRecords`, `drawRows`
+- `README.md`: `### Records`, `### Load into a database`
+
+### 837. Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.
+
+The maintainer asked for it on 2026-12-08: item 834 refuses a `unique` column whose run asks for more than half the pool it counts, and the README's first example is a million rows, so a few more values in each list multiply into many more combinations. sv_SE's `email` counts about 1.0 million draw paths today: 76 936 local parts times 13 domains, 70 560 of them `first.last`. Its `n` suffix list holds 6 values; 12 doubles the first form's share.
+
+- Add values that look as real as the ones there (goal 3.3): common name forms and separators of the locale, plausible number suffixes such as birth years, and for `email` more of the reserved and `example` domains, never a domain that reaches a real mailbox.
+- Adding a value to a list is a minor change, and changing what a seed draws is allowed in any release; the CHANGELOG says seeded output changes.
+- A test asserts each locale's count with item 834's pool count, so a later edit that shrinks a pool fails the gate.
+
+Touches:
+
+- `data/da_DK/email.json`
+- `data/de_DE/email.json`
+- `data/en_US/email.json`
+- `data/et_EE/email.json`
+- `data/fi_FI/email.json`
+- `data/fr_FR/email.json`
+- `data/lt_LT/email.json`
+- `data/lv_LV/email.json`
+- `data/nb_NO/email.json`
+- `data/nn_NO/email.json`
+- `data/sv_SE/email.json`
+- `data/locale_email_pool_test.go`
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 838. Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.
+
+The maintainer asked for it on 2026-12-08: item 834 refuses a `unique` column whose run asks for more than half the pool it counts, and the README's first example is a million rows, so a few more values in each list multiply into many more combinations. A username's pool is smaller than an email's, which multiplies by the domains, so it takes the larger change.
+
+- Add values that look as real as the ones there (goal 3.3): common name forms and separators of the locale, plausible number suffixes such as birth years, and for `email` more of the reserved and `example` domains, never a domain that reaches a real mailbox.
+- Adding a value to a list is a minor change, and changing what a seed draws is allowed in any release; the CHANGELOG says seeded output changes.
+- A test asserts each locale's count with item 834's pool count, so a later edit that shrinks a pool fails the gate.
+
+Touches:
+
+- `data/da_DK/username.json`
+- `data/de_DE/username.json`
+- `data/en_US/username.json`
+- `data/et_EE/username.json`
+- `data/fi_FI/username.json`
+- `data/fr_FR/username.json`
+- `data/lt_LT/username.json`
+- `data/lv_LV/username.json`
+- `data/nb_NO/username.json`
+- `data/nn_NO/username.json`
+- `data/sv_SE/username.json`
+- `data/locale_username_pool_test.go`
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 836. Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.
+
+The maintainer chose on 2026-12-08: once item 834 ships, a column marked `unique` does what these two paths did, for every category, so they go. They came after v0.9.0 and never shipped in a release, so removing them breaks nobody; the CHANGELOG's `## Unreleased` entry that adds them goes, rather than a Breaking line.
+
+- The README's paragraph on them and its `ids.json` example show `"unique": true` on an `email` and a `username` column instead, and the example for a second run into a loaded table keeps its `calc` offset over a `{seq()}`, which `unique` doesn't cover.
+- `data/locale_unique_test.go` tests item 834's column on each locale's `email` and `username` at a row count its pool allows, or goes where 834's tests cover that.
+- `docs/shipped-paths.md` loses the two paths' rows.
+
+Touches:
+
+- `data/da_DK/email.json`: `unique` (small)
+- `data/da_DK/username.json`: `unique` (small)
+- `data/de_DE/email.json`: `unique` (small)
+- `data/de_DE/username.json`: `unique` (small)
+- `data/en_US/email.json`: `unique` (small)
+- `data/en_US/username.json`: `unique` (small)
+- `data/et_EE/email.json`: `unique` (small)
+- `data/et_EE/username.json`: `unique` (small)
+- `data/fi_FI/email.json`: `unique` (small)
+- `data/fi_FI/username.json`: `unique` (small)
+- `data/fr_FR/email.json`: `unique` (small)
+- `data/fr_FR/username.json`: `unique` (small)
+- `data/lt_LT/email.json`: `unique` (small)
+- `data/lt_LT/username.json`: `unique` (small)
+- `data/lv_LV/email.json`: `unique` (small)
+- `data/lv_LV/username.json`: `unique` (small)
+- `data/nb_NO/email.json`: `unique` (small)
+- `data/nb_NO/username.json`: `unique` (small)
+- `data/nn_NO/email.json`: `unique` (small)
+- `data/nn_NO/username.json`: `unique` (small)
+- `data/sv_SE/email.json`: `unique` (small)
+- `data/sv_SE/username.json`: `unique` (small)
+- `data/locale_unique_test.go`
+- `README.md`: `### Records`, `### Load into a database`
+- `docs/shipped-paths.md`
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 843. Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.
+
+Item 834 refuses an over-large unique run where the run's length is known at load, which is only where the CLI's `--repeat` tells it. Once item 840 puts the row count in the template, the count is known wherever the template loads, so `NewRecordTemplate`, `Generator.Write` and the npm and Python `render` refuse it at load too (goal 5.4), naming `{seq()}` as the fix. A `RecordTemplate` drawn past its declared count without one keeps 834's runtime error.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/unique_test.go`
+- `record.go`: `Generator.NewRecordTemplate` (small)
+
+### 835. Rename a token's `distinct N` to `unique N`, so one word means "never the same value twice", and let a minor release before 1.0.0 change what exists, as semver allows.
+
+The maintainer chose on 2026-12-08: having both `distinct` and `unique` is confusing, so one word stays, scoped by where it is written. In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` does today; on a record column, item 834's `"unique": true` keeps the run's rows apart. Goal 4.8 asks that a clearer name replace the old one.
+
+`distinct` shipped in v0.9.0, and the README's Versioning table makes a spelling a load rejects that it accepted a major change. The maintainer chose to rename it in 0.10.0 instead, and to change the Versioning section: before 1.0.0, a minor may change what exists, and its changelog section lists each such change under Breaking, as semver's rule for 0.y.z allows. A patch still changes nothing in the table but what a seed draws. From 1.0.0 the table holds as it stands.
+
+- `distinct` no longer loads. Its error names the replacement, as `{day unique 2 joined ','}` (goal 5): a template written for 0.9.0 gets the fix, not a bare refusal.
+- ` unique ` is reserved in names in place of ` distinct `, as `checkClauseWords` reserves the words that open a clause.
+- The code's names follow: `grammar.Distinct` becomes `grammar.Unique`, and so on, so the code says what the docs say.
+- The decision "A distinct draw is `distinct N` after any `where` and before `as`" is revised to the new word, citing this item.
+- The CHANGELOG's Breaking names the rename and the Versioning change.
+
+Touches:
+
+- `internal/grammar/where.go`: `distinctWord`, `Distinct`, `distinctClause`, `parseDistinct`, `distinctCount`, `parseJoined` (small)
+- `internal/grammar/format.go`: `Token` (small), `bodyToken` (small)
+- `internal/grammar/identifier.go`: `checkClauseWords`
+- `internal/grammar/where_test.go`
+- `internal/engine/tree/name.go`: `NameBinding`, `NameBinding.Distinct`
+- `internal/engine/load/read.go`: `drawOf` (small), `memberRead`, `readsAllMembers`
+- `internal/engine/load/where.go`: `newValueDraw` (small)
+- `internal/engine/render/pick.go`: `namedPick` (small)
+- `distinct_test.go`
+- `where_test.go`
+- `README.md`: `### Distinct draws`, `## Versioning`, `### Filters` (small)
+- `CHANGELOG.md`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
