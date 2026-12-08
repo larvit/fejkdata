@@ -4,8 +4,9 @@
 // nir draws valid NIRs, which may be a living person's: INSEE publishes no test series and no
 // unassigned range, and the Sécurité sociale doesn't publish its test data. The "fictif" NIRs in
 // the SNDS documentation are a pattern seen in its data, not a series INSEE keeps. It departs from
-// goal 3.3 until todo.md's item 23 ships. The place of birth is a department of INSEE's 101, drawn
-// evenly, and a commune code in its range that need not exist; Corsica is always 2A or 2B. Valid
+// goal 3.3 until todo.md's item 23 ships. The place of birth is one of 102 codes, drawn evenly:
+// INSEE's 101 departments, each with a commune code in its range that need not exist, and 99, a
+// birth abroad, with the country's code from birth-country. Corsica is always 2A or 2B. Valid
 // while INSEE publishes no test series or unassigned range.
 package frfr
 

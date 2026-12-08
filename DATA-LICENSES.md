@@ -495,6 +495,16 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Kotimaisten kielten keskus: Nykysuomen sanalista 2024, CC BY 4.0"
 - Rebuild: `data-import/word-fi.py`
 
+## `fr_FR/birth-country.tsv`
+
+- Source: INSEE's [Code officiel géographique 2025](https://www.insee.fr/fr/information/8377162),
+  the file of countries and territories abroad (`v_pays_territoire_2025.csv`): each code and name
+  but France's
+- Licence: [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
+  as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) state
+- Attribution: "Source : Insee, Code officiel géographique au 1er janvier 2025"
+- Rebuild: `data-import/birth-country-fr.py`
+
 ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv`
 
 - Source: INSEE's [Base Sirene des entreprises et de leurs

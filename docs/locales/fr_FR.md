@@ -1,9 +1,10 @@
 # `fr_FR`
 
-`fr_FR`, French, carries `address`, `color`, `company`, `company-coined`, `company-word`, `date`, `department`, `email`, `first-name`, `last-name`, `month`, `nir`, `nonzero-number`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `price`, `sentence`, `sex`, `sex-digit`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`. `sex` is
+`fr_FR`, French, carries `address`, `birth-country`, `color`, `company`, `company-coined`, `company-word`, `date`, `department`, `email`, `first-name`, `last-name`, `month`, `nir`, `nonzero-number`, `paragraph`, `person`, `phone`, `phone-fixed`, `phone-fixed-prefix`, `phone-mobile`, `phone-mobile-prefix`, `price`, `sentence`, `sex`, `sex-digit`, `time`, `title`, `url`, `username`, `weekday`, `word`, `word-adj`, `word-adv`, `word-noun` and `word-verb`. `sex` is
 `femme` and `homme`, and `title` is `Dr` and `Pr`, drawn whatever the sex. `{/fr_FR.person}` renders e.g. `Danielle Faucher`.
-`department` prints the code INSEE gives a department in a NIR, such as `75`, `2A` or `974`. Its `commune-code` prints that code
-and a commune number in five characters, such as `75056` or `97411`. `nonzero-number` prints a number
+`department` prints the code INSEE gives a department in a NIR, such as `75`, `2A` or `974`, or `99` for a birth abroad. Its `commune-code` prints that code
+and a commune number in five characters, such as `75056` or `97411`, or `99` and a country's code, such as `99104`.
+`birth-country` prints the last three digits of INSEE's code for a country or territory abroad, such as `104`, and its `name` INSEE's name, such as `Suède`. `nonzero-number` prints a number
 from 1 up, written with leading zeros: `two` from `01` to `99` and `three` from `001` to `999`. All three exist for `nir`.
 
 `fr_FR.first-name` holds each first name that at least 5 children of a sex got in the births of 1944 to 2023 and
@@ -21,7 +22,8 @@ from Eurostat's table `demo_pjan`; Eurostat marks that figure provisional.
 A program showing the name counts credits "Source : Insee, Fichier des prénoms, 08/07/2024" and "Source : Insee,
 Fichier des noms de famille, 22/05/2018".
 One showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
-One showing the birth years of a NIR credits "Source : Insee, Bilan démographique 2025".
+One showing the birth years of a NIR credits "Source : Insee, Bilan démographique 2025", and one showing its
+country of birth "Source : Insee, Code officiel géographique au 1er janvier 2025".
 
 ## NIR
 
@@ -34,10 +36,13 @@ divided by 97, with Corsica's `2A` and `2B` counted as 19 and 18.
 
 fejkdata draws the year of birth by INSEE's counts of people under 18, 18 to 64 and 65 to 99 on 1 January 2026
 ("Population au 1er janvier par sexe et âge détaillé", Bilan démographique 2025). The department is drawn evenly from
-INSEE's 101: 01 to 19, 2A, 2B, 21 to 95, and the overseas 971 to 974 and 976. The commune and the order number are drawn
-evenly, from 001 to 999 (01 to 99 for an overseas commune). The commune is a code in its department's range, not one
-that exists. Corsica is always `2A` or `2B`, though a birth there before 1976 is under `20`. A person born abroad, whose
-department is `99`, and the first digits 3, 4, 7 and 8 are not drawn. A fixture of a few hundred thousand rows starts
+102 codes: INSEE's 101, which are 01 to 19, 2A, 2B, 21 to 95, and the overseas 971 to 974 and 976, and `99` for a person
+born abroad. The commune and the order number are drawn evenly, from 001 to 999 (01 to 99 for an overseas commune). The
+commune is a code in its department's range, not one that exists. Corsica is always `2A` or `2B`, though a birth there
+before 1976 is under `20`. After `99` comes the country of birth instead of a commune: the last three digits of INSEE's
+code for it, drawn evenly from the 228 countries and territories abroad in `fr_FR.birth-country`, such as `104` for
+Sweden. Such a NIR is valid, like any other: INSEE writes `99` and the country for everyone born abroad. The first
+digits 3, 4, 7 and 8 are not drawn. A fixture of a few hundred thousand rows starts
 to repeat a number, so a `UNIQUE` column needs a category of your own.
 
 `{nir()}` completes a NIR: it reads the last 13 letters and digits emitted and prints the key. A template loads only
