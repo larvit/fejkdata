@@ -96,16 +96,16 @@ func TestFrenchNirIsFifteenCharactersWithAValidKey(t *testing.T) {
 	})
 }
 
-func TestFrenchNirNamesAHexagonalOrOverseasDepartment(t *testing.T) {
+func TestFrenchNirNamesADepartmentOrABirthAbroad(t *testing.T) {
 	seen := map[string]bool{}
 	eachFrenchNir(t, func(got string) {
 		dep := frenchNirDepartment(got)
 		seen[dep] = true
-		if n, err := strconv.Atoi(dep); err == nil && (n == 0 || n == 20 || (n > 95 && (n < 971 || n > 976 || n == 975))) {
+		if n, err := strconv.Atoi(dep); err == nil && (n == 0 || n == 20 || (n > 95 && n != 99 && (n < 971 || n > 976 || n == 975))) {
 			t.Fatalf("%q names the department %s, want one of INSEE's", got, dep)
 		}
 	})
-	for _, want := range []string{"01", "2A", "2B", "75", "95", "971", "974", "976"} {
+	for _, want := range []string{"01", "2A", "2B", "75", "95", "99", "971", "974", "976"} {
 		if !seen[want] {
 			t.Errorf("%d numbers never named the department %s, want every department drawn", frenchNirDraws, want)
 		}
