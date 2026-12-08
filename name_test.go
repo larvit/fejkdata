@@ -456,7 +456,7 @@ func TestAReadOfAFieldItsCategoryReadsThroughANameIsRefused(t *testing.T) {
 			[]string{"{c}", "{c.registered.legal}", "{/co.registered.legal}"}},
 		"as a transform's operand": {map[string]string{"co": companyLike, "card": `"{/co as c}{c} {uppercase(c.registered)}"`},
 			[]string{"{c}", "{c.registered}"}},
-		"across a record's columns": {map[string]string{"co": companyLike, "card": `{"format":"","a":"{/co as c}{c}","b":"{c.registered}"}`},
+		"across a record's columns": {map[string]string{"co": companyLike, "card": `{"columns":{"a":"{/co as c}{c}","b":"{c.registered}"}}`},
 			[]string{"{c}", "{c.registered}"}},
 		"the name read in a field the format reads": {map[string]string{"co": `{"format":"{registered as r}{x}","x":"{r}","registered":["A","B"]}`, "card": `"{/co as c}{c} {c.registered}"`},
 			[]string{"{c}", "{c.registered}"}},
@@ -518,8 +518,8 @@ func TestReadsOfACategoryReadingAFieldThroughANameThatShareNoPickLoad(t *testing
 func nameReadAloneData(t *testing.T) *Generator {
 	t.Helper()
 	dir := writeData(t, map[string]string{
-		"src": `{"format":"","score":[null,{"format":"{int(1,9)}","datatype":"integer"}],"code":["1","2"]}`,
-		"row": `{"format":"","a":"{/src.score as s}{s}","b":"{s}","c":"{/src as r}{r.score}","d":"{r.code}"}`,
+		"src": `{"columns":{"score":[null,{"format":"{int(1,9)}","datatype":"integer"}],"code":["1","2"]}}`,
+		"row": `{"columns":{"a":"{/src.score as s}{s}","b":"{s}","c":"{/src as r}{r.score}","d":"{r.code}"}}`,
 	})
 	return newGenerator(t, dir, WithSeed(3))
 }
@@ -543,7 +543,7 @@ func TestANameReadAloneIsTheRecordColumnItReads(t *testing.T) {
 
 func TestANameReadAloneIsAcceptedAsAnInlineRecordColumn(t *testing.T) {
 	f := nameReadAloneData(t)
-	if _, err := f.NewRecordTemplate(`{"format":"","a":"{/src.score as s}{s}","b":"{s}"}`); err != nil {
+	if _, err := f.NewRecordTemplate(`{"columns":{"a":"{/src.score as s}{s}","b":"{s}"}}`); err != nil {
 		t.Errorf("NewRecordTemplate = %v, want a name-read column accepted inline", err)
 	}
 }

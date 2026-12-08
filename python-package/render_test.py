@@ -37,16 +37,16 @@ class Render(unittest.TestCase):
 		self.assertEqual(fejkdata.render("{/misc.territory[SE].alpha2} ", seed=1, today=DAY, repeat=3), "SE SE SE ")
 
 	def test_format_writes_records(self) -> None:
-		template = '{"format": "", "code": "{/misc.territory[SE].alpha2}"}'
+		template = '{"columns": {"code": "{/misc.territory[SE].alpha2}"}}'
 		self.assertEqual(fejkdata.render(template, seed=1, today=DAY, repeat=2, format="csv"), "code\nSE\nSE\n")
 
 	def test_table_names_the_sql_target(self) -> None:
-		template = '{"format": "", "code": "{/misc.territory[SE].alpha2}"}'
+		template = '{"columns": {"code": "{/misc.territory[SE].alpha2}"}}'
 		out = fejkdata.render(template, seed=1, today=DAY, format="sql", table="countries")
 		self.assertEqual(out, "INSERT INTO \"countries\" (\"code\") VALUES ('SE');\n")
 
 	def test_table_names_the_pgcopy_target(self) -> None:
-		template = '{"format": "", "code": "{/misc.territory[SE].alpha2}"}'
+		template = '{"columns": {"code": "{/misc.territory[SE].alpha2}"}}'
 		out = fejkdata.render(template, seed=1, today=DAY, format="pgcopy", table="countries")
 		self.assertEqual(out, 'COPY "countries" ("code") FROM STDIN;\nSE\n\\.\n')
 
@@ -58,7 +58,7 @@ class Render(unittest.TestCase):
 
 	def test_an_empty_table_is_passed_and_the_cli_refuses_it(self) -> None:
 		with self.assertRaises(fejkdata.FejkdataError) as raised:
-			fejkdata.render('{"format": "", "code": "x"}', seed=1, today=DAY, format="sql", table="")
+			fejkdata.render('{"columns": {"code": "x"}}', seed=1, today=DAY, format="sql", table="")
 		self.assertEqual(str(raised.exception), "fejkdata: --table names the INSERT target, so it cannot be empty")
 
 	def test_an_empty_null_text_is_passed_and_the_cli_refuses_it_outside_csv(self) -> None:
@@ -67,7 +67,7 @@ class Render(unittest.TestCase):
 		self.assertEqual(raised.exception.returncode, 2)
 
 	def test_null_text_is_what_csv_writes_for_a_null(self) -> None:
-		template = '{"format": "", "a": "x", "deleted_at": null}'
+		template = '{"columns": {"a": "x", "deleted_at": null}}'
 		self.assertEqual(fejkdata.render(template, seed=1, today=DAY, format="csv", null_text="NULL"), "a,deleted_at\nx,NULL\n")
 
 	def test_a_flag_the_format_refuses_raises_the_cli_s_error(self) -> None:
@@ -117,7 +117,7 @@ class Render(unittest.TestCase):
 		self.assertEqual(str(raised.exception), "fejkdata: data path /nonexistent: no such directory")
 
 	def test_a_record_with_no_table_writes_to_records(self) -> None:
-		out = fejkdata.render('{"format": "", "code": "x"}', seed=1, today=DAY, format="sql")
+		out = fejkdata.render('{"columns": {"code": "x"}}', seed=1, today=DAY, format="sql")
 		self.assertEqual(out, "INSERT INTO \"records\" (\"code\") VALUES ('x');\n")
 
 	def test_data_path_none_and_an_empty_list_add_no_folder(self) -> None:

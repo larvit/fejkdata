@@ -34,7 +34,7 @@ func TestOneItemChoiceIsItsItem(t *testing.T) {
 }
 
 func TestOneItemChoiceOfARecordIsTheRecord(t *testing.T) {
-	if r, isTemplate := compiled(t, `[{"format":"","d":"x"}]`).(*tree.Template); !isTemplate || !r.IsRecord() {
+	if r, isTemplate := compiled(t, `[{"columns":{"d":"x"}}]`).(*tree.Template); !isTemplate || !r.IsRecord() {
 		t.Error("a one-item choice of a record is no record, want the record it holds")
 	}
 }
@@ -76,7 +76,7 @@ func TestAPartWithNoEffectRendersAsWithoutIt(t *testing.T) {
 }
 
 func TestAColumnOfDatatypeStringIsAStringColumn(t *testing.T) {
-	r, err := shippedGenerator(t).NewRecordTemplate(`{"format":"","n":{"format":"{x}","x":["1","2"],"datatype":"string"}}`)
+	r, err := shippedGenerator(t).NewRecordTemplate(`{"columns":{"n":{"format":"{x}","x":["1","2"],"datatype":"string"}}}`)
 	if err != nil || r.Fake().Columns()[0].DataType != DataTypeString {
 		t.Errorf("a column of datatype string = %v, want a string column", err)
 	}
@@ -90,11 +90,11 @@ func TestDateWithAClockOnlyLayoutPrintsAClock(t *testing.T) {
 
 func TestAJSONNumberOrBooleanInARecordColumnIsRefused(t *testing.T) {
 	for src, want := range map[string][]string{
-		`{"format":"","n":5}`:                    {`"5"`, `{"format":"5","datatype":"integer"}`},
-		`{"format":"","n":1.50}`:                 {`"1.50"`, `{"format":"1.50","datatype":"number"}`},
-		`{"format":"","b":true}`:                 {`"true"`, `{"format":"true","datatype":"boolean"}`},
-		`{"format":"","n":12345678901234567890}`: {`"12345678901234567890"`, `{"format":"12345678901234567890","datatype":"number"}`},
-		`{"format":"","n":[5,"x"]}`:              {`"5"`, `{"format":"5","datatype":"integer"}`},
+		`{"columns":{"n":5}}`:                    {`"5"`, `{"format":"5","datatype":"integer"}`},
+		`{"columns":{"n":1.50}}`:                 {`"1.50"`, `{"format":"1.50","datatype":"number"}`},
+		`{"columns":{"b":true}}`:                 {`"true"`, `{"format":"true","datatype":"boolean"}`},
+		`{"columns":{"n":12345678901234567890}}`: {`"12345678901234567890"`, `{"format":"12345678901234567890","datatype":"number"}`},
+		`{"columns":{"n":[5,"x"]}}`:              {`"5"`, `{"format":"5","datatype":"integer"}`},
 	} {
 		t.Run(src, func(t *testing.T) {
 			_, err := resolved(t, src)
@@ -110,7 +110,7 @@ func TestAJSONNumberOrBooleanInARecordColumnIsRefused(t *testing.T) {
 }
 
 func TestAJSONNumberNoDatatypeHoldsIsOfferedAsTextAlone(t *testing.T) {
-	_, err := resolved(t, `{"format":"","n":1e400}`)
+	_, err := resolved(t, `{"columns":{"n":1e400}}`)
 	if err == nil || !strings.Contains(err.Error(), `write "1e400" for text`) || strings.Contains(err.Error(), `"datatype"`) {
 		t.Errorf("compile(1e400 in a column) = %v, want text offered alone", err)
 	}

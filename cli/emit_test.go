@@ -11,9 +11,9 @@ import (
 )
 
 const (
-	emitCustomers = `{ "format": "", "id": "{seq()}", "name": ["Ada", "Bo", "Cy", "Di", "Ed"] }`
-	emitOrders    = `{ "format": "", "id": "{seq()}", "customer_id": "{/run.customers as c}{c.id}", "customer": "{c.name}" }`
-	emitProducts  = `{ "format": "", "sku": "{upper(4)}" }`
+	emitCustomers = `{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo", "Cy", "Di", "Ed"] } }`
+	emitOrders    = `{ "columns": { "id": "{seq()}", "customer_id": "{/run.customers as c}{c.id}", "customer": "{c.name}" } }`
+	emitProducts  = `{ "columns": { "sku": "{upper(4)}" } }`
 )
 
 func emitDir(t *testing.T) string {
@@ -103,11 +103,11 @@ func TestRunEmitChildReadsARowItsParentWrote(t *testing.T) {
 
 func TestRunEmitRefusedAtLoad(t *testing.T) {
 	cycle := writeDataFiles(t, map[string]string{
-		"a.json": `{ "format": "", "id": "{seq()}", "b": "{/run.b.id}" }`,
-		"b.json": `{ "format": "", "id": "{seq()}", "a": "{/run.a.id}" }`,
+		"a.json": `{ "columns": { "id": "{seq()}", "b": "{/run.b.id}" } }`,
+		"b.json": `{ "columns": { "id": "{seq()}", "a": "{/run.a.id}" } }`,
 	})
 	reserved := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "run.json": emitProducts})
-	fresh := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "people.json": `{ "format": "", "customer_id": "{.customers as c}{c.id}" }`})
+	fresh := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "people.json": `{ "columns": { "customer_id": "{.customers as c}{c.id}" } }`})
 	dir := emitDir(t)
 	for _, c := range []struct {
 		name string
@@ -301,7 +301,7 @@ func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
 func TestRunEmitChildReadsAHiddenFieldItsParentWritesNoColumnFor(t *testing.T) {
 	dir := writeDataFiles(t, map[string]string{
 		"contacts.json": `{ "format": "{inbox as i}", "hidden": { "inbox": ["a", "b", "c", "d"] }, "id": "{seq()}", "tag": "{i}" }`,
-		"links.json":    `{ "format": "", "contact": "{/run.contacts as c}{c.id}", "inbox": "{c.inbox}" }`,
+		"links.json":    `{ "columns": { "contact": "{/run.contacts as c}{c.id}", "inbox": "{c.inbox}" } }`,
 	})
 	out := t.TempDir()
 	code, _, errb := runEmit(dir, "--format", "csv", "--out-dir", out, "--emit", "contacts=5", "--emit", "links=20")

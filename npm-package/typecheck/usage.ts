@@ -73,6 +73,13 @@ expectSame<Same<typeof rows, {
 	maybeId: bigint | null;
 }[]>>();
 
+const declaredRows = fejkdata.records({
+	hidden: { last: "x" },
+	columns: { id: { format: "{seq()}", datatype: "integer" }, name: "Ada", gone: null },
+	repeat: 1,
+}, day);
+expectSame<Same<typeof declaredRows, { id: bigint; name: string; gone: null }[]>>();
+
 const template = {
 	format: "{/sv_SE.person as p}",
 	hidden: { last: "{p.last}" },
@@ -93,7 +100,7 @@ const fixedTemplate = {
 const fixedRows = fejkdata.records(fixedTemplate, day);
 expectSame<Same<typeof fixedRows, { id: bigint; name: string; member: boolean }[]>>();
 
-const textRows = fejkdata.records('{"format": "", "id": "{uuid()}"}', day);
+const textRows = fejkdata.records('{"columns": {"id": "{uuid()}"}}', day);
 expectSame<Same<typeof textRows, Record<string, ColumnValue>[]>>();
 
 const shipped: ShippedPath = "sv_SE.first-name";
@@ -105,7 +112,7 @@ void unshipped;
 // @ts-expect-error: a path is a string
 fejkdata.fake(5, day);
 // @ts-expect-error: records takes no format
-fejkdata.records('{"format": "", "id": "{uuid()}"}', { ...day, format: "csv" });
+fejkdata.records('{"columns": {"id": "{uuid()}"}}', { ...day, format: "csv" });
 // @ts-expect-error: fake takes no repeat
 fejkdata.fake("misc.uuid", { ...day, repeat: 2 });
 // @ts-expect-error: data is an array of module names

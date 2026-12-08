@@ -71,9 +71,9 @@ func structData(t *testing.T) *Generator {
 	return newGenerator(t, writeData(t, map[string]string{
 		"person": `[{"format":"{first} {last}","first":"Ada","last":"Lovelace"},{"format":"{first} {last}","first":"Bo","last":"Ek","born":"1815"}]`,
 		"place":  `[{"format":"{city}","city":"Stockholm","zip":"111 22"},{"format":"{city}","city":"Tranås","zip":"573 31","region":"F"}]`,
-		"mid":    `{"format":"","score":["{/src.score}",{"format":"5","datatype":"integer"}]}`,
-		"src":    `{"format":"","code":[null,"200","404"],"del":null,"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}`,
-		"trip":   `{"format":"","leg":[{"format":"{to}","to":"Oslo"},{"format":"{to}","to":"Rome"}]}`,
+		"mid":    `{"columns":{"score":["{/src.score}",{"format":"5","datatype":"integer"}]}}`,
+		"src":    `{"columns":{"code":[null,"200","404"],"del":null,"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}}`,
+		"trip":   `{"columns":{"leg":[{"format":"{to}","to":"Oslo"},{"format":"{to}","to":"Rome"}]}}`,
 	}), WithSeed(1), onTestDay)
 }
 

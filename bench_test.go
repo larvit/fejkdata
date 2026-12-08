@@ -114,10 +114,10 @@ func BenchmarkNew(b *testing.B) {
 // BenchmarkRunChildren is a run of one parent that reads shipped data and six children that read
 // only the parent's rows.
 func BenchmarkRunChildren(b *testing.B) {
-	dir := tmpData(b, "parent", `{"format":"","id":"{seq()}","address":"{/en_US.address}"}`)
+	dir := tmpData(b, "parent", `{"columns":{"id":"{seq()}","address":"{/en_US.address}"}}`)
 	emits := []Emit{{"parent", 1}}
 	for _, child := range []string{"a", "b", "c", "d", "e", "f"} {
-		if err := os.WriteFile(filepath.Join(dir, child+".json"), []byte(`{"format":"","parent":"{/run.parent.id}"}`), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, child+".json"), []byte(`{"columns":{"parent":"{/run.parent.id}"}}`), 0o644); err != nil {
 			b.Fatal(err)
 		}
 		emits = append(emits, Emit{child, 1})

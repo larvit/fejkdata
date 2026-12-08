@@ -874,7 +874,7 @@ func loadReadmeTSVExample(t *testing.T) readmeTSVExample {
 	written := tsvBlock.FindStringSubmatch(rest)
 	table := jsonBlock.FindAllStringSubmatch(rest, 2)
 	printed := textBlock.FindStringSubmatch(rest)
-	orders := `{"format":"","series_id":"{/series as s}{s.id}","customer":"{s.customer}"}`
+	orders := `{"columns":{"series_id":"{/series as s}{s.id}","customer":"{s.customer}"}}`
 	if gen == nil || written == nil || len(table) < 2 || printed == nil || !strings.Contains(rest, "echo '"+orders+"'") {
 		t.Fatal("README's tsv example lost its record, its table, its rows, its second record or its printed output")
 	}

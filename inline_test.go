@@ -109,7 +109,8 @@ func TestFakeTemplateErrors(t *testing.T) {
 		input string
 		want  string
 	}{
-		{`{"x":"Q"}`, "missing string \"format\""},
+		{`{"x":"Q"}`, `holds neither "format", as text does, nor "columns", as a record does`},
+		{`{"format":7}`, `missing string "format"`},
 		{`"{x}"`, `no field "x"`},
 		{`"{digits(-1)}"`, "must not be negative"},
 		{`name: {/no.such.path}`, "no entry"},

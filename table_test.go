@@ -291,7 +291,7 @@ func generatorOfStepUpTemplates(t *testing.T) *Generator {
 		"named.json":          `"{/locality as l}{l.code}|{l..municipality.code}|{l..municipality..region.code}"`,
 		"named-down.json":     `"{/locality as l}{l.code}|{l..municipality.locality.code}"`,
 		"named-twice.json":    `"{/locality as l}{l..municipality.locality.code}|{l..municipality.locality.name}"`,
-		"record.json":         `{"format":"","l":"{/locality as x}{x.code}","m":"{x..municipality.code}"}`,
+		"record.json":         `{"columns":{"l":"{/locality as x}{x.code}","m":"{x..municipality.code}"}}`,
 		"named-two-down.json": `"{/locality[L4] as l}{l..municipality..region.municipality.code}|{l..municipality..region.municipality.locality.code}"`,
 	})
 	return newGenerator(t, writeFiles(t, files), WithSeed(4))
@@ -536,7 +536,7 @@ func TestLinkedTablesDrawConsistently(t *testing.T) {
 }
 
 func TestLinkedTablesDrawConsistentlyInARecord(t *testing.T) {
-	addr := `{"format":"","l":"{/locality as x}{x.code}","m":"{x..municipality.code}","r":"{x..municipality..region.code}"}`
+	addr := `{"columns":{"l":"{/locality as x}{x.code}","m":"{x..municipality.code}","r":"{x..municipality..region.code}"}}`
 	f := newGenerator(t, writeFiles(t, with(geo(), map[string]string{"addr.json": addr})), WithSeed(5))
 	drawsOneConsistentLocalityMunicipalityAndRegion(t, "a record", func() string {
 		r, err := f.FakeRecord("addr")
@@ -1476,7 +1476,7 @@ func TestCellReadsLoadAndRender(t *testing.T) {
 func TestDatatypeRefusesARowRead(t *testing.T) {
 	for _, format := range []string{"{/region}", "{/region[01]}"} {
 		t.Run(format, func(t *testing.T) {
-			files := with(geo(), map[string]string{"row.json": `{"format":"","col":{"format":"` + format + `","datatype":"integer"}}`})
+			files := with(geo(), map[string]string{"row.json": `{"columns":{"col":{"format":"` + format + `","datatype":"integer"}}}`})
 			want := `"{name}" renders a row of region, which is composed text`
 			if _, err := New(WithSeed(1), onTestDay, WithDataPath(writeFiles(t, files))); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("%s: New = %v, want an error containing %q", format, err, want)
