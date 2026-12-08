@@ -684,3 +684,112 @@ func TestFakeRunHoldsEveryColumnOfAParentWhoseOnlyColumnAChildReadsMayBeEmpty(t 
 		t.Errorf("FakeRun = %v, want the run written", err)
 	}
 }
+
+func TestFakeRunGivesEachParentRowTheChildrenItsChildsPerCounts(t *testing.T) {
+	files := map[string]string{
+		"customers": runData["customers"],
+		"orders":    `{ "columns": { "customer_id": "{/run.customers as c}{c.id}", "again": "{/run.customers.id}", "customer": "{c.name}" } }`,
+	}
+	lines, order, err := fakeRun(t, files, Emit{Template: "orders", Count: 2, Per: "customers"}, Emit{Template: "customers", Count: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(order, " "); got != "customers orders" {
+		t.Fatalf("order = %q, want customers orders", got)
+	}
+	var want []string
+	for _, customer := range lines["customers"] {
+		id, name, _ := strings.Cut(customer, ",")
+		row := id + "," + id + "," + name
+		want = append(want, row, row)
+	}
+	if !reflect.DeepEqual(lines["orders"], want) {
+		t.Errorf("orders = %q, want %q: two per customer, in the customers' order, each read of the customer its own", lines["orders"], want)
+	}
+}
+
+func TestFakeRunHandsWriteATemplatesCountInAll(t *testing.T) {
+	var got []Emit
+	err := FakeRun([]Emit{{Template: "customers", Count: 3}, {Template: "orders", Count: 2, Per: "customers"}}, func(e Emit, _ func() (*Record, error)) error {
+		got = append(got, e)
+		return nil
+	}, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []Emit{{Template: "customers", Count: 3}, {Template: "orders", Count: 6, Per: "customers"}}; !reflect.DeepEqual(got, want) {
+		t.Errorf("write got %v, want %v", got, want)
+	}
+}
+
+func TestFakeRunRefusesAPerItCannotFollow(t *testing.T) {
+	_, _, err := fakeRun(t, runData, Emit{Template: "customers", Count: 3}, Emit{Template: "products", Count: 2, Per: "customers"})
+	if want := "products is given 2 records per row of customers, and reads no row of customers"; !errors.Is(err, ErrRun) || !strings.Contains(err.Error(), want) {
+		t.Fatalf("FakeRun = %v, want an ErrRun saying %q", err, want)
+	}
+}
+
+// weighedCustomers holds a customer in ten whose weight is 1, and nine whose weight is 0.
+var weighedCustomers = map[string]string{
+	"customers": `{ "columns": { "id": "{seq()}" }, "hidden": { "active": [{ "format": "0", "weight": 9 }, "1"] }, "weight": "active" }`,
+	"orders":    `{ "columns": { "customer_id": "{/run.customers as c}{c.id}", "active": "{c.active}" } }`,
+}
+
+func TestFakeRunAChildPicksAParentRowByTheColumnItsParentsWeightNames(t *testing.T) {
+	lines, _, err := fakeRun(t, weighedCustomers, Emit{Template: "customers", Count: 200}, Emit{Template: "orders", Count: 300})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, order := range lines["orders"] {
+		if !strings.HasSuffix(order, ",1") {
+			t.Fatalf("order %q reads a customer of weight 0, which no child may pick", order)
+		}
+	}
+	if len(lines["customers"]) != 200 || lines["customers"][0] != "1" {
+		t.Errorf("customers = %q, want 200 rows of the id alone: a weight writes no column", lines["customers"][:1])
+	}
+}
+
+func TestFakeRunAPerReadsEachParentRowWhateverItsWeight(t *testing.T) {
+	lines, _, err := fakeRun(t, weighedCustomers, Emit{Template: "customers", Count: 20}, Emit{Template: "orders", Count: 1, Per: "customers"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, order := range lines["orders"] {
+		if id, _, _ := strings.Cut(order, ","); id != strconv.Itoa(i+1) {
+			t.Fatalf("order %d reads customer %s, want customer %d", i+1, id, i+1)
+		}
+	}
+}
+
+func TestFakeRunFailsBeforeTheFirstRecordWhereAWeightColumnHoldsNoWeight(t *testing.T) {
+	files := map[string]string{
+		"customers": `{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo"] }, "weight": "name" }`,
+		"orders":    `{ "columns": { "customer_id": "{/run.customers.id}" } }`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{Template: "customers", Count: 2}, Emit{Template: "orders", Count: 2})
+	if err == nil || !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "customers") || !strings.Contains(err.Error(), "weight") || len(lines) != 0 {
+		t.Fatalf("FakeRun = %v, after %v, want an ErrLoad naming customers and its weight before any record", err, lines)
+	}
+}
+
+func TestARecordsWeightNamesAColumnOrAHiddenField(t *testing.T) {
+	for _, c := range []struct{ name, template, want string }{
+		{"a field the record lacks", `{ "columns": { "id": "{seq()}" }, "weight": "activity" }`, `weight names "activity", and this record holds no such column or hidden field`},
+		{"a text that is no record", `{ "format": "x", "weight": "activity" }`, "weight is an option and takes a number"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			_, err := New(WithDataPath(writeData(t, map[string]string{"a": c.template})), WithSeed(1), onTestDay)
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), c.want) {
+				t.Fatalf("New = %v, want an ErrLoad saying %q", err, c.want)
+			}
+		})
+	}
+	g, err := New(WithDataPath(writeData(t, map[string]string{"a": `{ "columns": { "id": "{seq()}", "n": "7" }, "weight": "n" }`})), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r, err := g.FakeRecord("a"); err != nil || r.CSVLine() != "1,7" {
+		t.Errorf("FakeRecord = %v, %v, want 1,7: outside a run a record's weight does nothing", r, err)
+	}
+}

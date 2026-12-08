@@ -151,3 +151,45 @@ func TestKeepsTheColumnsATemplateOfTheRunReadsThroughAPathOrAName(t *testing.T) 
 		}
 	}
 }
+
+func TestNewCountsATemplateGivenPerParentRowByItsParentsCount(t *testing.T) {
+	data := append(shop[:len(shop):len(shop)], Category{Path: "notes", Reads: [][]string{{"run", "orders", "id"}}})
+	p, err := New([]Emit{{Template: "notes", Count: 2, Per: "orders"}, {Template: "orders", Count: 3, Per: "customers"}, {Template: "customers", Count: 4}}, data, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []Emit{{Template: "customers", Count: 4}, {Template: "orders", Count: 12, Per: "customers"}, {Template: "notes", Count: 24, Per: "orders"}}
+	if !reflect.DeepEqual(p.Emits, want) {
+		t.Errorf("Emits = %v, want %v: each count is the template's records in all", p.Emits, want)
+	}
+	if got := []int{p.Each("customers"), p.Each("orders"), p.Each("notes")}; !reflect.DeepEqual(got, []int{0, 3, 2}) {
+		t.Errorf("Each of customers, orders, notes = %v, want 0, 3, 2", got)
+	}
+}
+
+func TestNewTakesAParentOfCount0UnderATemplateGivenPerItsRows(t *testing.T) {
+	p, err := New([]Emit{{Template: "customers", Count: 0}, {Template: "orders", Count: 5, Per: "customers"}}, shop, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []Emit{{Template: "customers", Count: 0}, {Template: "orders", Count: 0, Per: "customers"}}; !reflect.DeepEqual(p.Emits, want) {
+		t.Errorf("Emits = %v, want %v", p.Emits, want)
+	}
+}
+
+func TestNewRefusesATemplateGivenPerRowOfOneItCannotFollow(t *testing.T) {
+	const most = int(^uint(0) >> 1)
+	for _, tc := range []struct {
+		emits []Emit
+		want  string
+	}{
+		{[]Emit{{Template: "orders", Count: 2, Per: "users"}, {Template: "customers", Count: 1}}, "orders is given 2 records per row of users, and the run doesn't name users"},
+		{[]Emit{{Template: "customers", Count: 2, Per: "customers"}}, "customers is given 2 records per row of customers, itself"},
+		{[]Emit{{Template: "customers", Count: 2, Per: "orders"}, {Template: "orders", Count: 1, Per: "customers"}}, "customers is given 2 records per row of orders, and reads no row of orders; read one, as {/run.orders as o} does"},
+		{[]Emit{{Template: "customers", Count: most}, {Template: "orders", Count: 2, Per: "customers"}}, "orders is given 2 records per row of customers, more in all than a count can hold"},
+	} {
+		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("New(%v) = %v, want an error holding %q", tc.emits, err, tc.want)
+		}
+	}
+}
