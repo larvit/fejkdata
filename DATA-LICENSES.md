@@ -502,7 +502,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   but France's
 - Licence: [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) state
-- Attribution: "Source : Insee, Code officiel géographique au 1er janvier 2025"
+- Attribution: "Source : Insee, Code officiel géographique au 1er janvier 2025, 04/03/2025"
 - Rebuild: `data-import/birth-country-fr.py`
 
 ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv`

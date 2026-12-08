@@ -1049,7 +1049,7 @@ as `example.com` into the template; `todo.md` plans the paths. [`url` and `email
 `sv_SE` and `en_US` each carry `address`, `color`, `company`, `date`, `email`, `first-name`,
 `last-name`, `month`, `paragraph`, `person`, `phone`, `phone-area`, `phone-fixed`, `phone-mobile`, `price`, `sentence`, `sex`, `time`, `title`, `url`, `username`,
 `weekday` and `word`, formatted per locale; `sv_SE` adds `birth-number`, `personnummer`,
-`samordningsnummer`, `personnummer-12`, `personnummer-date`, `samordningsnummer-12`, `organisationsnummer`, `vat`,
+`samordningsnummer`, `personnummer-12`, `personnummer-date`, `personnummer-invalid`, `samordningsnummer-12`, `organisationsnummer`, `vat`,
 `licenseplate`, `licenseplate-letters`, `bankgiro`, `plusgiro`, `bankaccount`, `bloodtype`, `car`, `company-coined`,
 `company-word`, `holiday`, `phone-subscriber`, `sni`, `ssyk`, `territory`, `word-adj`, `word-adv`, `word-noun` and `word-verb`;
 `en_US` adds `ssn`, `itin`, `ein`, `routing`,
@@ -1166,7 +1166,7 @@ The main paths of each module:
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
 - `lv_LV`: `lv_LV.person`, `lv_LV.address`, `lv_LV.personas-kods`, `lv_LV.company`, `lv_LV.phone`.
-- `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`, `misc.edge-name`, `misc.edge-name-invalid`, `misc.invalid-id`.
+- `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`, `misc.edge-name`, `misc.edge-name-invalid`, `misc.iban-invalid`.
 - `mt_MT`: `mt_MT.person`.
 - `nb_NO`: `nb_NO.person`, `nb_NO.address`, `nb_NO.fodselsnummer`, `nb_NO.company`, `nb_NO.phone`.
 - `nl_BE`: `nl_BE.person`, `nl_BE.national-register-number`.
@@ -1204,7 +1204,7 @@ neighbouring postort, or beside another street's postal code.
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
 | `lv_LV` | [Latvian](docs/locales/lv_LV.md) | Latvian companies; Latvian dates and emails; Latvian phone numbers; Latvian words |
-| `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Invalid ids, IBANs and cards; Securities identifiers; Registry tables; Territories; Time zones; Odd names |
+| `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Invalid IBANs and cards; Securities identifiers; Registry tables; Territories; Time zones; Odd names |
 | `mt_MT` | [Maltese](docs/locales/mt_MT.md) | Maltese names |
 | `nb_NO` | [Norwegian Bokmål](docs/locales/nb_NO.md) | Fødselsnummer; Fødselsnummer matched to a sex; Norwegian companies; Norwegian dates and emails; Norwegian phone numbers; Norwegian words |
 | `nl_BE` | [Flemish Dutch](docs/locales/nl_BE.md) | Belgian national register numbers; Flemish names |
@@ -2523,7 +2523,6 @@ docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names-ee.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names-fi.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names-fr.py
-docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/birth-country-fr.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names-no.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names-se.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/names-us.py
@@ -2538,6 +2537,7 @@ docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/geo-n
 docker compose run --rm --user "$(id -u):$(id -g)" -e TRAFIKVERKET_API_KEY data-import data-import/geo-se.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/geo-us.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/bankaccount-se.py
+docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/birth-country-fr.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/car-se.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/cldr.py
 docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/company-ee.py
