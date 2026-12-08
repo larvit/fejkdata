@@ -42,20 +42,72 @@ func categoryOn(root *tree.Folder, segs []string) (categoryAt, bool) {
 	return c, c.unloaded() || g.Children()[c.name] != nil
 }
 
-// referenced is every category, loaded or not, that the templates of nodes reference, each
-// reference read from the folder dir.
-func referenced(root *tree.Folder, dir []string, nodes fence.NodeSet) []categoryAt {
+// parentBeside is the parent table that the category name of g names, loaded or not, "" where it
+// names none.
+func parentBeside(g *tree.Folder, name string) string {
+	if x := g.Unloaded()[name]; x != nil {
+		return x.Entry().Parent
+	}
+	return parentOf(g.Children()[name])
+}
+
+// familyHead is the table of g that the parent columns from name lead up to, name where it names
+// no parent.
+func familyHead(g *tree.Folder, name string) string {
+	for range len(g.Children()) + len(g.Unloaded()) {
+		parent := parentBeside(g, name)
+		if parent == "" {
+			break
+		}
+		name = parent
+	}
+	return name
+}
+
+// linkedOn is each table that a path from root names after the category it enters, and that parent
+// columns link to that category. A path steps from a table's row into a linked table's, so it
+// reads that table too, which is a category of its own beside the first.
+func linkedOn(root *tree.Folder, segs []string) []categoryAt {
+	entered, ok := categoryOn(root, segs)
+	if !ok {
+		return nil
+	}
 	var out []categoryAt
-	for _, segs := range spelledReads(dir, nodes) {
-		if c, ok := categoryOn(root, segs); ok {
-			out = append(out, c)
+	head := familyHead(entered.in, entered.name)
+	for _, seg := range segs[len(entered.dir)+1:] {
+		if parentBeside(entered.in, seg) != "" && familyHead(entered.in, seg) == head {
+			out = append(out, categoryAt{dir: entered.dir, in: entered.in, name: seg})
 		}
 	}
 	return out
 }
 
-// needs is every category, loaded or not, that s references, the table beside s that its
-// parent column names, and every unloaded table beside s whose parent s is and that no load held back.
+// steppedInto is each linked table that a path steps into, as linkedOn says, among reads and the
+// reads the templates of nodes make through a name.
+func steppedInto(root *tree.Folder, dir []string, nodes fence.NodeSet, reads [][]string) []categoryAt {
+	var out []categoryAt
+	for _, segs := range slices.Concat(reads, nameReads(dir, nodes)) {
+		out = append(out, linkedOn(root, segs)...)
+	}
+	return out
+}
+
+// referenced is every category, loaded or not, that the templates of nodes reference, each
+// reference read from the folder dir, and every linked table their paths step into.
+func referenced(root *tree.Folder, dir []string, nodes fence.NodeSet) []categoryAt {
+	var out []categoryAt
+	reads := spelledReads(dir, nodes)
+	for _, segs := range reads {
+		if c, ok := categoryOn(root, segs); ok {
+			out = append(out, c)
+		}
+	}
+	return append(out, steppedInto(root, dir, nodes, reads)...)
+}
+
+// needs is every category, loaded or not, that s references or steps into, the table beside s that
+// its parent column names, and every unloaded table beside s whose parent s is and that no load held
+// back. A held table loads only with a category whose path names it.
 func needs(root *tree.Folder, s categorySite) []categoryAt {
 	out := referenced(root, s.dir, siteNodes([]categorySite{s}))
 	if parent := parentOf(s.n); parent != "" {

@@ -21,8 +21,9 @@ func NewHeld(parent string, src datafiles.Source) *Indexed {
 	return &Indexed{entry: datafiles.IndexEntry{Parent: parent}, src: src, held: true}
 }
 
-// Held reports whether a load held i back. Only a reference to a held category loads it: its parent
-// table loads without it, since it may read what the data doesn't hold yet.
+// Held reports whether a load held i back. Only a path naming a held category loads it, as a
+// reference to it or a step into it from a linked table: its parent table loads without it, since
+// it may read what the data doesn't hold yet.
 func (i Indexed) Held() bool { return i.held }
 
 func (i Indexed) Entry() datafiles.IndexEntry { return i.entry }
