@@ -24,6 +24,18 @@
 // calls its example accounts fictive. Neither source says that no real card or account holds a
 // number, so the misc page claims only that they are published for testing. The -test suffix
 // puts each beside its drawn sibling in --list. Valid while those pages state the numbers.
+//
+// misc.invalid-iban, misc.invalid-creditcard and misc.invalid-id hold values that are wrong on
+// purpose, goal 3's invalid kind, and each row's breaks column states the one rule it breaks. A bad
+// check keeps the length right. A wrong length keeps the check right where the check is defined for
+// any length: an IBAN one character short gets fresh check digits, and a card number 20 digits long
+// a fresh Luhn digit, since ISO/IEC 7812-1 allows at most 19 digits for every brand. An id's check is
+// defined for its own length only, so a short id is a valid id less its last character. The IBANs and
+// cards start from the -test numbers above, the ids from a number in each path's test or unissued
+// series, and the NIR from INSEE's worked example, each published for testing or as an example.
+// misc.invalid-id holds four locales' ids in one table, rather than an invalid path in each locale:
+// its rows are written by hand, not imported from a locale's source, and one path gives a validator's
+// test every kind of id. Valid while no locale ships an invalid id of its own.
 package misc
 
 import (
