@@ -165,6 +165,14 @@ test("a Date that holds no day is refused", () => {
 	);
 });
 
+test("a template's own repeat and output hold where the options give none", () => {
+	assert.equal(fejkdata.render('{"format": "{seq()} ", "repeat": 3}', { seed: 1, today: DAY }), "1 2 3 ");
+	const template = '{"columns": {"id": "{seq()}"}, "repeat": 2, "output": "csv"}';
+	assert.equal(fejkdata.render(template, { seed: 1, today: DAY }), "id\n1\n2\n");
+	assert.equal(fejkdata.render(template, { seed: 1, today: DAY, repeat: undefined, format: undefined }), "id\n1\n2\n");
+	assert.equal(fejkdata.render(template, { seed: 1, today: DAY, repeat: 1, format: "tsv" }), "id\n1\n");
+});
+
 test("repeat defaults to one render and format to text", () => {
 	assert.equal(fejkdata.render("{/misc.territory[SE].alpha2} ", { seed: 1, today: DAY }), "SE ");
 	assert.equal(fejkdata.render("{/misc.territory[SE].alpha2} ", { seed: 1, today: DAY, repeat: 3 }), "SE SE SE ");
