@@ -95,6 +95,7 @@ code	commune	commune-code
 93	{.nonzero-number.three}	93{.nonzero-number.three}
 94	{.nonzero-number.three}	94{.nonzero-number.three}
 95	{.nonzero-number.three}	95{.nonzero-number.three}
+99	{.birth-country.code}	99{.birth-country.code}
 971	{.nonzero-number.two}	971{.nonzero-number.two}
 972	{.nonzero-number.two}	972{.nonzero-number.two}
 973	{.nonzero-number.two}	973{.nonzero-number.two}

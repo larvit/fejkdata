@@ -323,12 +323,13 @@ fr_FR.address.postal-code	real	INSEE's populations file and the Base Adresse Nat
 fr_FR.address.region	real	INSEE's populations file and the Base Adresse Nationale
 fr_FR.address.street	real	the Base Adresse Nationale
 fr_FR.address.street-number	invented	invented house numbers
+fr_FR.birth-country	real	INSEE's Code officiel géographique of countries and territories
 fr_FR.color	real, valid	hand-written colour names, or a random hex code in two draws of three
 fr_FR.company	invented	legal-form weights and name shapes from INSEE's Sirene
 fr_FR.company-coined	invented	words from INSEE's Sirene company names
 fr_FR.company-word	invented	words from INSEE's Sirene company names
 fr_FR.date	invented	hand-written
-fr_FR.department	real	INSEE's department codes in a NIR
+fr_FR.department	real	INSEE's department codes in a NIR, and 99 for a birth abroad
 fr_FR.email	invented	the locale's names and hand-written words, at example domains
 fr_FR.first-name	real	INSEE's Fichier des prénoms
 fr_FR.last-name	real	INSEE's Fichier des noms; Wikidata's family names for their accents
@@ -686,6 +687,9 @@ misc.emoji	real	hand-written
 misc.httpmethod	real	IANA's HTTP Method Registry
 misc.httpstatus	real	IANA's HTTP Status Code Registry
 misc.iban-test	valid	Stripe's test IBANs, and Danske Bank's fictive example for DK
+misc.invalid-creditcard	invalid	Stripe's published test cards, each with a wrong Luhn check digit or 20 digits
+misc.invalid-iban	invalid	Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short
+misc.invalid-id	invalid	hand-written from an id of its path's test or unissued series, or INSEE's example NIR, each with a wrong check or none
 misc.ip	valid	hand-written
 misc.ipv6	valid	hand-written, inside RFC 3849's 2001:db8::/32
 misc.isin	valid	hand-written, with ISO 6166's check digit and an ISO 3166-1 country code
