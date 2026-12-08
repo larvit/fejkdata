@@ -67,6 +67,10 @@ with its replacement, and each removed path, column or flag.
 - `misc.creditcard-invalid`, `misc.iban-invalid`, `fi_FI.henkilotunnus-invalid`, `fr_FR.nir-invalid`, `nb_NO.fodselsnummer-invalid` and `sv_SE.personnummer-invalid` draw values a validator should refuse, of the kind `invalid`. Each row's `breaks` column names the one rule the value breaks: its check, or its length. Each path takes the published test values of its valid path, or INSEE's example NIR, and holds each twice: once with a wrong check and once with a wrong length. So `{/sv_SE.personnummer-invalid as r}{r} {r.breaks}` may print `120419-2396 a personnummer ends in its Luhn check digit`.
 - `fr_FR.birth-country` holds INSEE's 228 countries and territories abroad, keyed by the last three digits of their code, such as `104`, with the name INSEE gives, such as `Suède`. A program showing it credits "Source : Insee, Code officiel géographique au 1er janvier 2025, 04/03/2025".
 
+### Changed
+
+- `--emit` and `FakeRun` load the data once for a run, where they loaded it again twice for each template. In the library's benchmark, `FakeRun` with one template that reads `en_US.address` and six that read only its rows, one record each and none written out, took 1.6 s and now takes 0.23 s. A category that reads `/run.<template>` now loads when a template of the run first reaches it. One that no template reaches must still compile, but a reference in it to a column its parent lacks no longer fails the run.
+
 ## 0.9.2 - 2026-12-06
 
 ### Changed

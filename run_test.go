@@ -2,9 +2,14 @@ package fejkdata
 
 import (
 	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 var runData = map[string]string{
@@ -245,9 +250,150 @@ func TestFakeRunRefusesAOneColumnParentThatDrawsAnEmptyRow(t *testing.T) {
 	if err == nil || len(lines) != 0 {
 		t.Fatalf("FakeRun = %v, after %v, want an error before any record", err, lines)
 	}
-	for _, want := range []string{"customers", "second column"} {
+	for _, want := range []string{"customers: record 1 holds", "second column"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("FakeRun = %v, want it to name %s", err, want)
+		}
+	}
+}
+
+// countedFS counts the opens of each file of the file system it wraps.
+type countedFS struct {
+	fs.FS
+	opens map[string]int
+}
+
+func (c countedFS) Open(name string) (fs.File, error) {
+	c.opens[name]++
+	return c.FS.Open(name)
+}
+
+func TestFakeRunReadsACategoryThatReadsNoRowsOnceHoweverManyTemplatesTheRunNames(t *testing.T) {
+	data := countedFS{fstest.MapFS{
+		"town.json":      {Data: []byte(`{ "format": "Lund" }`)},
+		"customers.json": {Data: []byte(`{ "format": "", "id": "{seq()}", "town": "{/town}" }`)},
+		"orders.json":    {Data: []byte(`{ "format": "", "customer": "{/run.customers.id}" }`)},
+		"visits.json":    {Data: []byte(`{ "format": "", "customer": "{/run.customers.town}" }`)},
+	}, map[string]int{}}
+	var lines []string
+	err := FakeRun([]Emit{{"customers", 1}, {"orders", 1}, {"visits", 1}}, func(e Emit, fake func() (*Record, error)) error {
+		r, err := fake()
+		if err != nil {
+			return err
+		}
+		lines = append(lines, r.CSVLine())
+		return nil
+	}, WithDataFS(data), WithSeed(1), onTestDay)
+	if want := []string{"1,Lund", "1", "Lund"}; err != nil || !reflect.DeepEqual(lines, want) {
+		t.Fatalf("FakeRun wrote %q, %v, want %q", lines, err, want)
+	}
+	if data.opens["town.json"] != 1 || data.opens["customers.json"] != 1 {
+		t.Errorf("FakeRun opened town.json %d times and customers.json %d times, want once each", data.opens["town.json"], data.opens["customers.json"])
+	}
+}
+
+func TestFakeRunLeavesUnloadedACategoryNoTemplateReachesThatReadsRows(t *testing.T) {
+	files := map[string]string{
+		"customers": runData["customers"],
+		"orders":    `{ "format": "", "c": "{/run.customers.id}" }`,
+		"report":    `{ "format": "{/run.customers.nope}" }`,
+	}
+	if _, _, err := fakeRun(t, files, Emit{"customers", 1}, Emit{"orders", 1}); err != nil {
+		t.Errorf("FakeRun = %v, want no error for a category that reads rows and that no template reaches", err)
+	}
+}
+
+func TestFakeRunLoadsATableWhoseCellReadsRowsOnlyWhenATemplateReachesIt(t *testing.T) {
+	files := map[string]string{
+		"customers": `{ "format": "", "id": "{seq()}", "name": ["Ada"] }`,
+		"region":    `{ "format": "{name}", "rows": "region.tsv", "key": "code" }`,
+		"shop":      `{ "format": "{owner}", "rows": "shop.tsv", "parent": "region" }`,
+		"orders":    `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/shop}" }`,
+		"places":    `{ "format": "", "region": "{/region}" }`,
+		"through":   `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/region.shop.owner}" }`,
+		"keyed":     `{ "format": "", "customer": "{/run.customers.id}", "shop": "{/region.shop.sid}" }`,
+		"selected":  `{ "format": "", "customer": "{/run.customers.id}", "owner": "{/region[N].shop.owner}" }`,
+		"named":     `{ "format": "{/region as r}", "customer": "{/run.customers.id}", "owner": "{r.shop.owner}" }`,
+		"back":      `{ "format": "", "customer": "{/run.customers.id}", "region": "{/region.shop..region.name}" }`,
+		"rowless":   `{ "format": "", "owner": "{/region.shop.owner}" }`,
+	}
+	tables := map[string]string{"region.tsv": "code\tname\nN\tNorth\n", "shop.tsv": "region\tsid\towner\nN\ts1\t{/run.customers.name}\n"}
+	customer := Emit{"customers", 1}
+	for name, c := range map[string]struct {
+		emits []Emit
+		want  []string
+	}{
+		"a template reaches the table":                     {[]Emit{customer, {"orders", 1}}, []string{"1,Ada", "1,Ada"}},
+		"no template reaches it":                           {[]Emit{customer, {"places", 1}}, []string{"1,Ada", "North"}},
+		"a path enters it through its parent":              {[]Emit{customer, {"through", 2}}, []string{"1,Ada", "1,Ada", "1,Ada"}},
+		"a path reads its column through its parent":       {[]Emit{customer, {"keyed", 2}}, []string{"1,Ada", "1,s1", "1,s1"}},
+		"a path enters it through a selected row":          {[]Emit{customer, {"selected", 1}}, []string{"1,Ada", "1,Ada"}},
+		"a name bound to its parent enters it":             {[]Emit{customer, {"named", 1}}, []string{"1,Ada", "1,Ada"}},
+		"a path enters it and steps back up":               {[]Emit{customer, {"back", 1}}, []string{"1,Ada", "1,North"}},
+		"its parent is read before a path enters it":       {[]Emit{customer, {"places", 2}, {"through", 2}}, []string{"1,Ada", "North", "North", "1,Ada", "1,Ada"}},
+		"a path enters it before a template names it":      {[]Emit{customer, {"through", 1}, {"orders", 1}}, []string{"1,Ada", "1,Ada", "1,Ada"}},
+		"a template names it before a path enters it":      {[]Emit{customer, {"orders", 1}, {"through", 1}}, []string{"1,Ada", "1,Ada", "1,Ada"}},
+		"a template that reads no rows itself enters it":   {[]Emit{customer, {"rowless", 1}}, []string{"1,Ada", "Ada"}},
+		"that template is named ahead of the rows' parent": {[]Emit{{"rowless", 1}, customer}, []string{"1,Ada", "Ada"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := writeData(t, files)
+			for name, tsv := range tables {
+				if err := os.WriteFile(filepath.Join(dir, name), []byte(tsv), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			var lines []string
+			err := FakeRun(c.emits, func(e Emit, fake func() (*Record, error)) error {
+				for i := 0; i < e.Count; i++ {
+					r, err := fake()
+					if err != nil {
+						return err
+					}
+					lines = append(lines, r.CSVLine())
+				}
+				return nil
+			}, WithDataPath(dir), WithSeed(1), onTestDay)
+			if err != nil || !reflect.DeepEqual(lines, c.want) {
+				t.Errorf("FakeRun wrote %q, %v, want %q", lines, err, c.want)
+			}
+		})
+	}
+}
+
+func TestFakeRunFailsToLoadATemplateOfAnIndexedSourceThatReadsRows(t *testing.T) {
+	files := map[string]string{
+		".fejkdata": `{ "index": { "customers": { "paths": [] }, "orders": { "paths": [] } } }`,
+		"customers": `{ "format": "", "id": "{seq()}", "name": ["Ada"] }`,
+		"orders":    `{ "format": "", "customer": "{/run.customers.id}" }`,
+	}
+	for name, emits := range map[string][]Emit{
+		"the parent named first": {{"customers", 1}, {"orders", 1}},
+		"the child named first":  {{"orders", 1}, {"customers", 1}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			lines, _, err := fakeRun(t, files, emits...)
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "{/run.customers.id}") || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming {/run.customers.id} before any record", err, lines)
+			}
+		})
+	}
+}
+
+func TestAFakeKeptAfterItsWriteReturnedStillRendersItsOwnTemplate(t *testing.T) {
+	files := map[string]string{"a": `{ "format": "", "id": "a{seq()}" }`, "b": `{ "format": "", "id": "b{seq()}" }`}
+	fakes := map[string]func() (*Record, error){}
+	err := FakeRun([]Emit{{"a", 1}, {"b", 1}}, func(e Emit, fake func() (*Record, error)) error {
+		fakes[e.Template] = fake
+		_, err := fake()
+		return err
+	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for template, want := range map[string]string{"a": "a2", "b": "b2"} {
+		if r, err := fakes[template](); err != nil || r.CSVLine() != want {
+			t.Errorf("the fake of %s rendered %v, %v after the run, want %s", template, r, err, want)
 		}
 	}
 }

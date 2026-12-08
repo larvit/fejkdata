@@ -1,50 +1,96 @@
 package engine
 
 import (
-	"github.com/larvit/fejkdata/internal/datafiles"
+	"slices"
+
 	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/grammar"
 )
 
-// CategoryReads is a category Load compiles, and the path from the root of each reference its
-// templates spell.
+// CategoryReads is a category Compile compiles, and the path from the root of each reference its
+// templates spell, then of each linked table their paths step into.
 type CategoryReads struct {
 	Path  string
 	Reads [][]string
 }
 
-// References compiles sources as Load does, without resolving a reference, so it reads data Load
-// would refuse for a reference to nothing. It returns what each category references, and the path of each
-// category an index leaves unloaded.
-func References(sources []datafiles.Source) (compiled []CategoryReads, unloaded []string, err error) {
-	root, _, err := compile(sources)
-	if err != nil {
-		return nil, nil, loadError{err}
+// References is what each compiled category of c references, and the path of each category an
+// index leaves unloaded.
+func (c Compiled) References() (compiled []CategoryReads, unloaded []string) {
+	for _, s := range categorySites(c.root) {
+		nodes := siteNodes([]categorySite{s})
+		reads := spelledReads(s.dir, nodes)
+		for _, linked := range steppedInto(c.root, s.dir, nodes, reads) {
+			reads = append(reads, append(slices.Clip(linked.dir), linked.name))
+		}
+		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads})
 	}
-	for _, s := range categorySites(root) {
-		compiled = append(compiled, CategoryReads{Path: s.path, Reads: spelledReads(s.dir, siteNodes([]categorySite{s}))})
-	}
-	return compiled, unloadedPaths(nil, root), nil
+	return compiled, unloadedPaths(nil, c.root)
 }
 
 // spelledReads is the path of each reference the templates of nodes spell, each read from the
 // folder dir, save one that no path can be read from, which resolveRefs reports.
 func spelledReads(dir []string, nodes fence.NodeSet) [][]string {
 	var reads [][]string
-	_ = nodes(func(_ string, n tree.Node) error {
-		t, isTemplate := n.(*tree.Template)
-		if !isTemplate {
-			return nil
-		}
+	eachTemplate(nodes, func(t *tree.Template) {
 		for _, spelling := range load.RefSpellings(t.Tokens()) {
 			if segs, err := load.RefSegments(spelling, dir); err == nil {
 				reads = append(reads, segs)
 			}
 		}
-		return nil
 	})
 	return reads
+}
+
+// nameReads is the path of each read the templates of nodes make through a name bound to a
+// reference: the reference's path, then what the read spells after the name. The reference is read
+// from the folder dir. A name that two of the templates bind gives a path for each reference,
+// whichever binding a read sees: the extra path lists at most one category more, as linkedOn's does.
+func nameReads(dir []string, nodes fence.NodeSet) [][]string {
+	bound := boundRefs(dir, nodes)
+	if len(bound) == 0 {
+		return nil
+	}
+	var reads [][]string
+	eachTemplate(nodes, func(t *tree.Template) {
+		for _, spelling := range load.LocalSpellings(t.Tokens()) {
+			segs, err := grammar.SplitPath(spelling)
+			if err != nil || len(segs) == 0 {
+				continue
+			}
+			for _, ref := range bound[segs[0]] {
+				reads = append(reads, slices.Concat(ref, segs[1:]))
+			}
+		}
+	})
+	return reads
+}
+
+// boundRefs is, by name, the path of each reference the templates of nodes bind to it.
+func boundRefs(dir []string, nodes fence.NodeSet) map[string][][]string {
+	bound := map[string][][]string{}
+	eachTemplate(nodes, func(t *tree.Template) {
+		for _, tok := range t.Tokens() {
+			if tok.Kind != grammar.NameBind || !grammar.IsRef(tok.BoundRef) {
+				continue
+			}
+			if segs, err := load.RefSegments(tok.BoundRef, dir); err == nil {
+				bound[tok.Bound] = append(bound[tok.Bound], segs)
+			}
+		}
+	})
+	return bound
+}
+
+func eachTemplate(nodes fence.NodeSet, fn func(t *tree.Template)) {
+	_ = nodes(func(_ string, n tree.Node) error {
+		if t, isTemplate := n.(*tree.Template); isTemplate {
+			fn(t)
+		}
+		return nil
+	})
 }
 
 func unloadedPaths(dir []string, g *tree.Folder) []string {
