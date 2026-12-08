@@ -193,7 +193,7 @@ func TestParseFormatNamesUniqueForTheClauseSpelledDistinct(t *testing.T) {
 }
 
 func TestDistinctIsAWordOfAName(t *testing.T) {
-	for _, name := range []string{"a distinct b", "a distinct"} {
+	for _, name := range []string{"a distinct b", "a distinct", "a distinct b distinct 2"} {
 		if err := CheckIdentifier(name); err != nil {
 			t.Errorf("CheckIdentifier(%q) = %v, want nil", name, err)
 		}

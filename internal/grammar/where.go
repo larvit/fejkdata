@@ -183,7 +183,8 @@ func refuseClauseHead(body string, c clauses) error {
 }
 
 // cutDistinctCount cuts body around its first word distinct where a digit follows it, which is how
-// 0.9.0 spelled a unique clause. A name may hold the word, but not before a digit.
+// 0.9.0 spelled a unique clause. It reads the first only, as 0.9.0 did, so a name may hold a later
+// distinct before a digit.
 func cutDistinctCount(body string) (head, rest string, found bool) {
 	head, rest, found = cutWord(body, "distinct", false)
 	rest = strings.TrimLeft(rest, " ")
