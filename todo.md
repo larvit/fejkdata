@@ -23,7 +23,6 @@
 | 825 | 0.10.0 |  |  | **Let a child read its parent's `hidden` fields through `/run.<parent>`, though the parent writes no column for them.** | 3 | 2 | 2 | 5 | 4 | 1 by 3, 4 by 2 | 1.4 |
 | 819 | 0.10.0 |  |  | **Keep in a run's memory only the parent columns some child reads, so a million posts with long bodies don't hold gigabytes.** | 2 | 2 | 2 | 4 | 3 | 12 by 4 | 1.3 |
 | 467 | 0.10.0 |  | decision | **Render a record into one reused buffer, and write `CSVLine` into one buffer, so a row costs one allocation for its text.** | 2 | 1 | 2 | 3 | 3 | 12.3 by 3 | 0.9 |
-| 829 | 0.10.0 |  |  | **Order the README's builtins table so a reader finds a builtin by its name.** | 1 | 1 | 1 | 1 | 2 | 11 by 2 | 0.9 |
 | 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 | 467 | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
@@ -557,17 +556,6 @@ Touches:
 - `record.go`: `Record.csvLine`, `csvField`, `csvQuoted`, `literal` (small), `renderRecord`
 - `recordwriter.go`: `CSV.framing` (small), `RecordWriter.Write` (small)
 - `perf_test.go`: `TestNoRecordAllocRegression`
-
-### 829. Order the README's builtins table so a reader finds a builtin by its name.
-
-`README.md`'s builtins table, under `### Functions`, groups the rows by kind (sample, transform, derivation), loosely: `{ppsnumber()}`, a sample, sits among the derivations. Within a kind the rows follow no order, so a reader looking for one builtin scans the whole table. Found by the prose pass on item 671, as a nit on text that chunk didn't change.
-
-Sort the rows by the builtin's name, across the whole table: a reader looking a builtin up knows its name, not always its kind, and the Kind column still says the kind. Add a test in `readme_test.go` that fails where a row is out of order, so the next builtin's row lands in place.
-
-Touches:
-
-- `README.md`: `### Functions`
-- `readme_test.go`
 
 ### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
 
