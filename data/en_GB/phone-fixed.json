@@ -1,5 +1,7 @@
 {
   "format": "{.phone-fixed-prefix as a}{national}",
   "national": "{a.area} {a.subscriber}",
-  "international": "+44 {a.ndc} {a.subscriber}"
+  "international": "+44 {a.ndc} {a.subscriber}",
+  "e164": "+44{a.ndc-digits}{a.subscriber}",
+  "national-number": "{a.ndc-digits}{a.subscriber}"
 }

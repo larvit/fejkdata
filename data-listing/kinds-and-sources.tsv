@@ -49,12 +49,16 @@ da_DK.person.sex	real	Statistics Denmark's table FOLK1A
 da_DK.phone	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-fixed	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-fixed-prefix	valid	the Danish Overall Numbering Plan, Annex 1
+da_DK.phone-fixed.e164	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-fixed.international	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-fixed.national	valid	the Danish Overall Numbering Plan, Annex 1
+da_DK.phone-fixed.national-number	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-mobile	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-mobile-prefix	valid	the Danish Overall Numbering Plan, Annex 1
+da_DK.phone-mobile.e164	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-mobile.international	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.phone-mobile.national	valid	the Danish Overall Numbering Plan, Annex 1
+da_DK.phone-mobile.national-number	valid	the Danish Overall Numbering Plan, Annex 1
 da_DK.price	invented	hand-written
 da_DK.sentence	invented	a fixed pattern filled with the locale's words
 da_DK.sex	real	Statistics Denmark's table FOLK1A
@@ -104,12 +108,16 @@ de_DE.person.sex	real	Eurostat's table demo_pjan
 de_DE.phone	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-fixed	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-fixed-prefix	valid	the Bundesnetzagentur's number blocks and area codes
+de_DE.phone-fixed.e164	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-fixed.international	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-fixed.national	valid	the Bundesnetzagentur's number blocks and area codes
+de_DE.phone-fixed.national-number	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-mobile	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-mobile-prefix	valid	the Bundesnetzagentur's number blocks and area codes
+de_DE.phone-mobile.e164	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-mobile.international	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-mobile.national	valid	the Bundesnetzagentur's number blocks and area codes
+de_DE.phone-mobile.national-number	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.phone-subscriber	valid	the Bundesnetzagentur's number blocks and area codes
 de_DE.price	invented	hand-written
 de_DE.sentence	invented	a fixed pattern filled with the locale's words
@@ -158,12 +166,16 @@ en_GB.person.sex	real	the ONS's mid-2025 population estimates
 en_GB.phone	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-fixed	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-fixed-prefix	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-fixed.e164	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-fixed.international	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-fixed.national	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-fixed.national-number	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-mobile	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-mobile-prefix	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-mobile.e164	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-mobile.international	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.phone-mobile.national	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
+en_GB.phone-mobile.national-number	valid	Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction
 en_GB.sex	real	the ONS's mid-2025 population estimates
 en_GB.title	real	hand-written
 en_IE.first-name	real	the Central Statistics Office's counts of babies' first names, tables VSA50 and VSA60
@@ -203,11 +215,15 @@ en_US.phone	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.phone-area	real	NANPA's US area codes in service
 en_US.phone-exchange	valid	the codes NANPA may assign
 en_US.phone-fixed	valid	NANPA's US area codes in service; exchanges NANPA may assign
+en_US.phone-fixed.e164	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.phone-fixed.international	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.phone-fixed.national	valid	NANPA's US area codes in service; exchanges NANPA may assign
+en_US.phone-fixed.national-number	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.phone-mobile	valid	NANPA's US area codes in service; exchanges NANPA may assign
+en_US.phone-mobile.e164	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.phone-mobile.international	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.phone-mobile.national	valid	NANPA's US area codes in service; exchanges NANPA may assign
+en_US.phone-mobile.national-number	valid	NANPA's US area codes in service; exchanges NANPA may assign
 en_US.price	invented	hand-written
 en_US.routing	valid	hand-written, in the prefixes of the American Bankers Association's routing number system, with its check digit
 en_US.routing.prefix	real	the prefixes 01 to 12, 21 to 32 and 61 to 72 of the American Bankers Association's routing number system, without its 00 and 80
@@ -249,11 +265,15 @@ et_EE.person.prefix	real	hand-written
 et_EE.person.sex	real	Eurostat's table demo_pjan
 et_EE.phone	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.phone-fixed	valid	the Estonian numbering plan, regulation no. 25 of 2018
+et_EE.phone-fixed.e164	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.phone-fixed.international	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.phone-fixed.national	valid	the Estonian numbering plan, regulation no. 25 of 2018
+et_EE.phone-fixed.national-number	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.phone-mobile	valid	the Estonian numbering plan, regulation no. 25 of 2018
+et_EE.phone-mobile.e164	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.phone-mobile.international	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.phone-mobile.national	valid	the Estonian numbering plan, regulation no. 25 of 2018
+et_EE.phone-mobile.national-number	valid	the Estonian numbering plan, regulation no. 25 of 2018
 et_EE.price	invented	hand-written
 et_EE.sentence	invented	a fixed pattern filled with the locale's words
 et_EE.sex	real	Eurostat's table demo_pjan
@@ -297,13 +317,18 @@ fi_FI.person.sex	real	Statistics Finland's table 11rb
 fi_FI.phone	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-fixed	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-fixed-prefix	valid	Traficom's Regulation 32 V/2025 M
+fi_FI.phone-fixed.e164	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-fixed.international	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-fixed.national	valid	Traficom's Regulation 32 V/2025 M
+fi_FI.phone-fixed.national-number	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-mobile	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-mobile-prefix	valid	Traficom's Regulation 32 V/2025 M
+fi_FI.phone-mobile.e164	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-mobile.international	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-mobile.national	valid	Traficom's Regulation 32 V/2025 M
+fi_FI.phone-mobile.national-number	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.phone-subscriber	valid	Traficom's Regulation 32 V/2025 M
+fi_FI.phone-subscriber-length	valid	Traficom's Regulation 32 V/2025 M
 fi_FI.price	invented	hand-written
 fi_FI.sentence	invented	a fixed pattern filled with the locale's words
 fi_FI.sex	real	Statistics Finland's table 11rb
@@ -347,12 +372,16 @@ fr_FR.person.sex	real	Eurostat's table demo_pjan
 fr_FR.phone	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-fixed	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-fixed-prefix	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
+fr_FR.phone-fixed.e164	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-fixed.international	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-fixed.national	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
+fr_FR.phone-fixed.national-number	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-mobile	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-mobile-prefix	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
+fr_FR.phone-mobile.e164	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-mobile.international	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.phone-mobile.national	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
+fr_FR.phone-mobile.national-number	valid	Arcep's numbering plan: ranges it doesn't allot, for use in fiction
 fr_FR.price	invented	hand-written
 fr_FR.sentence	invented	a fixed pattern filled with the locale's words
 fr_FR.sex	real	Eurostat's table demo_pjan
@@ -612,12 +641,17 @@ lt_LT.person.sex	real	Eurostat's table demo_pjan
 lt_LT.phone	valid	the RRT's numbering plan of 2023
 lt_LT.phone-fixed	valid	the RRT's numbering plan of 2023
 lt_LT.phone-fixed-prefix	valid	the RRT's numbering plan of 2023
+lt_LT.phone-fixed.e164	valid	the RRT's numbering plan of 2023
 lt_LT.phone-fixed.international	valid	the RRT's numbering plan of 2023
 lt_LT.phone-fixed.national	valid	the RRT's numbering plan of 2023
+lt_LT.phone-fixed.national-number	valid	the RRT's numbering plan of 2023
 lt_LT.phone-mobile	valid	the RRT's numbering plan of 2023
 lt_LT.phone-mobile-prefix	valid	the RRT's numbering plan of 2023
+lt_LT.phone-mobile.e164	valid	the RRT's numbering plan of 2023
 lt_LT.phone-mobile.international	valid	the RRT's numbering plan of 2023
 lt_LT.phone-mobile.national	valid	the RRT's numbering plan of 2023
+lt_LT.phone-mobile.national-number	valid	the RRT's numbering plan of 2023
+lt_LT.phone-subscriber-length	valid	the RRT's numbering plan of 2023
 lt_LT.price	invented	hand-written
 lt_LT.sentence	invented	a fixed pattern filled with the locale's words
 lt_LT.sex	real	Eurostat's table demo_pjan
@@ -657,11 +691,15 @@ lv_LV.person.sex	real	Eurostat's table demo_pjan
 lv_LV.personas-kods	valid	the check digit; no test series is published
 lv_LV.phone	valid	Table 1 of the National Numbering Plan
 lv_LV.phone-fixed	valid	Table 1 of the National Numbering Plan
+lv_LV.phone-fixed.e164	valid	Table 1 of the National Numbering Plan
 lv_LV.phone-fixed.international	valid	Table 1 of the National Numbering Plan
 lv_LV.phone-fixed.national	valid	Table 1 of the National Numbering Plan
+lv_LV.phone-fixed.national-number	valid	Table 1 of the National Numbering Plan
 lv_LV.phone-mobile	valid	Table 1 of the National Numbering Plan
+lv_LV.phone-mobile.e164	valid	Table 1 of the National Numbering Plan
 lv_LV.phone-mobile.international	valid	Table 1 of the National Numbering Plan
 lv_LV.phone-mobile.national	valid	Table 1 of the National Numbering Plan
+lv_LV.phone-mobile.national-number	valid	Table 1 of the National Numbering Plan
 lv_LV.price	invented	hand-written
 lv_LV.sentence	invented	a fixed pattern filled with the locale's words
 lv_LV.sex	real	Eurostat's table demo_pjan
@@ -745,12 +783,16 @@ nb_NO.person.sex	real	Statistics Norway's StatBank table 07459
 nb_NO.phone	valid	Nkom's national numbering plan
 nb_NO.phone-fixed	valid	Nkom's national numbering plan
 nb_NO.phone-fixed-prefix	valid	Nkom's national numbering plan
+nb_NO.phone-fixed.e164	valid	Nkom's national numbering plan
 nb_NO.phone-fixed.international	valid	Nkom's national numbering plan
 nb_NO.phone-fixed.national	valid	Nkom's national numbering plan
+nb_NO.phone-fixed.national-number	valid	Nkom's national numbering plan
 nb_NO.phone-mobile	valid	Nkom's national numbering plan
 nb_NO.phone-mobile-prefix	valid	Nkom's national numbering plan
+nb_NO.phone-mobile.e164	valid	Nkom's national numbering plan
 nb_NO.phone-mobile.international	valid	Nkom's national numbering plan
 nb_NO.phone-mobile.national	valid	Nkom's national numbering plan
+nb_NO.phone-mobile.national-number	valid	Nkom's national numbering plan
 nb_NO.price	invented	hand-written
 nb_NO.sentence	invented	a fixed pattern filled with the locale's words
 nb_NO.sex	real	Statistics Norway's StatBank table 07459
@@ -797,11 +839,15 @@ nn_NO.person.prefix	real	hand-written
 nn_NO.person.sex	real	Statistics Norway's StatBank table 07459
 nn_NO.phone	valid	Nkom's national numbering plan
 nn_NO.phone-fixed	valid	Nkom's national numbering plan
+nn_NO.phone-fixed.e164	valid	Nkom's national numbering plan
 nn_NO.phone-fixed.international	valid	Nkom's national numbering plan
 nn_NO.phone-fixed.national	valid	Nkom's national numbering plan
+nn_NO.phone-fixed.national-number	valid	Nkom's national numbering plan
 nn_NO.phone-mobile	valid	Nkom's national numbering plan
+nn_NO.phone-mobile.e164	valid	Nkom's national numbering plan
 nn_NO.phone-mobile.international	valid	Nkom's national numbering plan
 nn_NO.phone-mobile.national	valid	Nkom's national numbering plan
+nn_NO.phone-mobile.national-number	valid	Nkom's national numbering plan
 nn_NO.price	invented	hand-written
 nn_NO.sentence	invented	a fixed pattern filled with the locale's words
 nn_NO.time	invented	hand-written
@@ -856,12 +902,17 @@ sv_SE.personnummer-invalid	invalid	an id of Skatteverket's test series, with a w
 sv_SE.phone	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-area	real	PTS's numbering plan of 2024-01-08
 sv_SE.phone-fixed	valid	PTS's numbering plan of 2024-01-08
+sv_SE.phone-fixed.e164	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-fixed.international	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-fixed.national	valid	PTS's numbering plan of 2024-01-08
+sv_SE.phone-fixed.national-number	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-mobile	valid	PTS's numbering plan of 2024-01-08
+sv_SE.phone-mobile.e164	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-mobile.international	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-mobile.national	valid	PTS's numbering plan of 2024-01-08
+sv_SE.phone-mobile.national-number	valid	PTS's numbering plan of 2024-01-08
 sv_SE.phone-subscriber	valid	PTS's numbering plan of 2024-01-08
+sv_SE.phone-subscriber-length	real	PTS's numbering plan of 2024-01-08
 sv_SE.plusgiro	valid	hand-written, with a Luhn check digit
 sv_SE.price	invented	hand-written
 sv_SE.samordningsnummer	valid	Skatteverket's test series

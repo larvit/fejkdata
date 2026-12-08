@@ -1,48 +1,48 @@
-area	name	ndc	subscriber
-05	Vilnius	5	2{int(0,7)}{digits(1)} {digits(4)}
-037	Kaunas	37	{digits(2)} {digits(4)}
-041	Šiauliai	41	{digits(2)} {digits(4)}
-045	Panevėžys	45	{int(4,5)}{digits(1)} {digits(4)}
-046	Klaipėda	46	{int(2,4)}{digits(1)} {digits(4)}
-0310	Varėna	310	{digits(5)}
-0313	Druskininkai	313	{digits(5)}
-0315	Alytus	315	{digits(5)}
-0318	Lazdijai	318	{digits(5)}
-0319	Prienai and Birštonas	319	{digits(5)}
-0340	Ukmergė	340	{digits(5)}
-0342	Vilkaviškis	342	{digits(5)}
-0343	Marijampolė	343	{digits(5)}
-0345	Šakiai	345	{digits(5)}
-0346	Kaišiadorys	346	{digits(5)}
-0347	Kėdainiai	347	{digits(5)}
-0349	Jonava	349	{digits(5)}
-0380	Šalčininkai	380	{digits(5)}
-0381	Anykščiai	381	{digits(5)}
-0382	Širvintos	382	{digits(5)}
-0383	Molėtai	383	{digits(5)}
-0385	Zarasai	385	{digits(5)}
-0386	Ignalina and Visaginas	386	{digits(5)}
-0387	Švenčionys	387	{digits(5)}
-0389	Utena	389	{digits(5)}
-0421	Pakruojis	421	{digits(5)}
-0422	Radviliškis	422	{digits(5)}
-0425	Akmenė	425	{digits(5)}
-0426	Joniškis	426	{digits(5)}
-0427	Kelmė	427	{digits(5)}
-0428	Raseiniai	428	{digits(5)}
-0440	Skuodas	440	{digits(5)}
-0441	Šilutė	441	{digits(5)}
-0443	Mažeikiai	443	{digits(5)}
-0444	Telšiai	444	{digits(5)}
-0445	Kretinga	445	{digits(5)}
-0446	Tauragė	446	{digits(5)}
-0447	Jurbarkas	447	{digits(5)}
-0448	Plungė	448	{digits(5)}
-0449	Šilalė	449	{digits(5)}
-0450	Biržai	450	{digits(5)}
-0451	Pasvalys	451	{digits(5)}
-0458	Rokiškis	458	{digits(5)}
-0459	Kupiškis	459	{digits(5)}
-0460	Palanga	460	{digits(5)}
-0469	Neringa	469	{digits(5)}
-0528	Trakai	528	{digits(5)}
+area	name	ndc	subscriber	subscriber-start	phone-subscriber-length
+05	Vilnius	5	2{int(0,7)}{digits(1)} {digits(4)}	2{int(0,7)}	7
+037	Kaunas	37	{digits(2)} {digits(4)}	{digits(1)}	6
+041	Šiauliai	41	{digits(2)} {digits(4)}	{digits(1)}	6
+045	Panevėžys	45	{int(4,5)}{digits(1)} {digits(4)}	{int(4,5)}	6
+046	Klaipėda	46	{int(2,4)}{digits(1)} {digits(4)}	{int(2,4)}	6
+0310	Varėna	310	{digits(5)}	{digits(1)}	5
+0313	Druskininkai	313	{digits(5)}	{digits(1)}	5
+0315	Alytus	315	{digits(5)}	{digits(1)}	5
+0318	Lazdijai	318	{digits(5)}	{digits(1)}	5
+0319	Prienai and Birštonas	319	{digits(5)}	{digits(1)}	5
+0340	Ukmergė	340	{digits(5)}	{digits(1)}	5
+0342	Vilkaviškis	342	{digits(5)}	{digits(1)}	5
+0343	Marijampolė	343	{digits(5)}	{digits(1)}	5
+0345	Šakiai	345	{digits(5)}	{digits(1)}	5
+0346	Kaišiadorys	346	{digits(5)}	{digits(1)}	5
+0347	Kėdainiai	347	{digits(5)}	{digits(1)}	5
+0349	Jonava	349	{digits(5)}	{digits(1)}	5
+0380	Šalčininkai	380	{digits(5)}	{digits(1)}	5
+0381	Anykščiai	381	{digits(5)}	{digits(1)}	5
+0382	Širvintos	382	{digits(5)}	{digits(1)}	5
+0383	Molėtai	383	{digits(5)}	{digits(1)}	5
+0385	Zarasai	385	{digits(5)}	{digits(1)}	5
+0386	Ignalina and Visaginas	386	{digits(5)}	{digits(1)}	5
+0387	Švenčionys	387	{digits(5)}	{digits(1)}	5
+0389	Utena	389	{digits(5)}	{digits(1)}	5
+0421	Pakruojis	421	{digits(5)}	{digits(1)}	5
+0422	Radviliškis	422	{digits(5)}	{digits(1)}	5
+0425	Akmenė	425	{digits(5)}	{digits(1)}	5
+0426	Joniškis	426	{digits(5)}	{digits(1)}	5
+0427	Kelmė	427	{digits(5)}	{digits(1)}	5
+0428	Raseiniai	428	{digits(5)}	{digits(1)}	5
+0440	Skuodas	440	{digits(5)}	{digits(1)}	5
+0441	Šilutė	441	{digits(5)}	{digits(1)}	5
+0443	Mažeikiai	443	{digits(5)}	{digits(1)}	5
+0444	Telšiai	444	{digits(5)}	{digits(1)}	5
+0445	Kretinga	445	{digits(5)}	{digits(1)}	5
+0446	Tauragė	446	{digits(5)}	{digits(1)}	5
+0447	Jurbarkas	447	{digits(5)}	{digits(1)}	5
+0448	Plungė	448	{digits(5)}	{digits(1)}	5
+0449	Šilalė	449	{digits(5)}	{digits(1)}	5
+0450	Biržai	450	{digits(5)}	{digits(1)}	5
+0451	Pasvalys	451	{digits(5)}	{digits(1)}	5
+0458	Rokiškis	458	{digits(5)}	{digits(1)}	5
+0459	Kupiškis	459	{digits(5)}	{digits(1)}	5
+0460	Palanga	460	{digits(5)}	{digits(1)}	5
+0469	Neringa	469	{digits(5)}	{digits(1)}	5
+0528	Trakai	528	{digits(5)}	{digits(1)}	5

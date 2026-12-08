@@ -1,6 +1,8 @@
 {
-  "format": "{number as n}{national}",
-  "hidden": { "number": "2{digits(1)} {digits(3)} {digits(3)}" },
-  "national": "{n}",
-  "international": "+371 {n}"
+  "format": "{first as a}{second as b}{third as c}{national}",
+  "hidden": { "first": "2{digits(1)}", "second": "{digits(3)}", "third": "{digits(3)}" },
+  "national": "{a} {b} {c}",
+  "international": "+371 {a} {b} {c}",
+  "e164": "+371{a}{b}{c}",
+  "national-number": "{a}{b}{c}"
 }

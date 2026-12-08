@@ -1,8 +1,8 @@
 {
-  "format": "{number as n}{national}",
+  "format": "{first as a}{second as b}{national}",
   "hidden": {
-    "number": {
-      "format": "{range}{digits(1)} {digits(4)}",
+    "first": {
+      "format": "{range}{digits(1)}",
       "range": [
         "32",
         "33",
@@ -14,8 +14,11 @@
         { "format": "7{int(1,9)}", "weight": 9 },
         "88"
       ]
-    }
+    },
+    "second": "{digits(4)}"
   },
-  "national": "{n}",
-  "international": "+372 {n}"
+  "national": "{a} {b}",
+  "international": "+372 {a} {b}",
+  "e164": "+372{a}{b}",
+  "national-number": "{a}{b}"
 }

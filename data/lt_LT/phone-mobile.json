@@ -1,5 +1,8 @@
 {
-  "format": "{.phone-mobile-prefix as a}{national}",
-  "national": "0 {a.ndc}{a.subscriber}",
-  "international": "+370 {a.ndc}{a.subscriber}"
+  "format": "{.phone-mobile-prefix as a}{first as b}{second as c}{national}",
+  "hidden": { "first": "{digits(2)}", "second": "{digits(5)}" },
+  "national": "0 {a.ndc}{b} {c}",
+  "international": "+370 {a.ndc}{b} {c}",
+  "e164": "+370{a.ndc}{b}{c}",
+  "national-number": "{a.ndc}{b}{c}"
 }

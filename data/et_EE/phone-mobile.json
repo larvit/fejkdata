@@ -1,6 +1,8 @@
 {
-  "format": "{number as n}{national}",
-  "hidden": { "number": "5{digits(3)} {digits(4)}" },
-  "national": "{n}",
-  "international": "+372 {n}"
+  "format": "{first as a}{second as b}{national}",
+  "hidden": { "first": "5{digits(3)}", "second": "{digits(4)}" },
+  "national": "{a} {b}",
+  "international": "+372 {a} {b}",
+  "e164": "+372{a}{b}",
+  "national-number": "{a}{b}"
 }

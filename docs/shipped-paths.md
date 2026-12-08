@@ -91,7 +91,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>da_DK</code>, 119 paths</summary>
+<summary><code>da_DK</code>, 125 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -148,16 +148,22 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `da_DK.person.prefix` | real | `dr. ` | hand-written |
 | `da_DK.person.sex` | real | `mand` | Statistics Denmark's table FOLK1A |
 | `da_DK.phone` | valid | `25 79 55 56` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone-fixed` | valid | `96 96 95 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-fixed` | valid | `43 21 69 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-fixed-prefix` | valid | `33 1` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-fixed-prefix.prefix` | valid | `33 1` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone-fixed.international` | valid | `+45 43 26 69 55` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone-fixed.national` | valid | `43 26 69 55` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone-mobile` | valid | `91 16 95 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-fixed-prefix.prefix-digits` | valid | `331` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-fixed.e164` | valid | `+4576696655` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-fixed.international` | valid | `+45 76 69 66 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-fixed.national` | valid | `76 69 66 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-fixed.national-number` | valid | `76696655` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-mobile` | valid | `25 31 69 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-mobile-prefix` | valid | `21 1` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone-mobile-prefix.prefix` | valid | `21 1` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone-mobile.international` | valid | `+45 25 36 69 55` | the Danish Overall Numbering Plan, Annex 1 |
-| `da_DK.phone-mobile.national` | valid | `25 36 69 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-mobile-prefix.prefix-digits` | valid | `211` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-mobile.e164` | valid | `+4557296655` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-mobile.international` | valid | `+45 57 29 66 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-mobile.national` | valid | `57 29 66 55` | the Danish Overall Numbering Plan, Annex 1 |
+| `da_DK.phone-mobile.national-number` | valid | `57296655` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone.block` | valid | `43 2` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone.international` | valid | `+45 91 16 95 55` | the Danish Overall Numbering Plan, Annex 1 |
 | `da_DK.phone.national` | valid | `91 16 95 55` | the Danish Overall Numbering Plan, Annex 1 |
@@ -251,7 +257,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>de_DE</code>, 114 paths</summary>
+<summary><code>de_DE</code>, 118 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -311,15 +317,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_DE.phone-fixed-prefix.name` | valid | `Menden Sauerland` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-fixed-prefix.ndc` | valid | `2373` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-fixed-prefix.subscriber` | valid | `8916695` | the Bundesnetzagentur's number blocks and area codes |
+| `de_DE.phone-fixed.e164` | valid | `+4966658669555` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-fixed.international` | valid | `+49 6665 8669555` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-fixed.national` | valid | `06665 8669555` | the Bundesnetzagentur's number blocks and area codes |
+| `de_DE.phone-fixed.national-number` | valid | `66658669555` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile` | valid | `015184 469555` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile-prefix` | valid | `01511` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile-prefix.area` | valid | `01511` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile-prefix.ndc` | valid | `1511` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile-prefix.subscriber` | valid | `8916695` | the Bundesnetzagentur's number blocks and area codes |
+| `de_DE.phone-mobile.e164` | valid | `+4915700866955` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile.international` | valid | `+49 15700 866955` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-mobile.national` | valid | `015700 866955` | the Bundesnetzagentur's number blocks and area codes |
+| `de_DE.phone-mobile.national-number` | valid | `15700866955` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-subscriber` | valid | `41916695` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-subscriber.digits-6` | valid | `661916` | the Bundesnetzagentur's number blocks and area codes |
 | `de_DE.phone-subscriber.digits-7` | valid | `6619166` | the Bundesnetzagentur's number blocks and area codes |
@@ -454,7 +464,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_GB</code>, 48 paths</summary>
+<summary><code>en_GB</code>, 53 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -478,16 +488,21 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_GB.phone-fixed-prefix` | valid | `0117 496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-fixed-prefix.area` | valid | `0117 496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-fixed-prefix.ndc` | valid | `117 496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed-prefix.ndc-digits` | valid | `117496` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-fixed-prefix.subscriber` | valid | `0619` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed.e164` | valid | `+441154960916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-fixed.international` | valid | `+44 115 496 0916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-fixed.national` | valid | `0115 496 0916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-fixed.national-number` | valid | `1154960916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile` | valid | `07700 900166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile-prefix` | valid | `07700` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile-prefix.area` | valid | `07700` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile-prefix.ndc` | valid | `7700` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile-prefix.subscriber` | valid | `900619` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile.e164` | valid | `+447700900916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile.international` | valid | `+44 7700 900916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone-mobile.national` | valid | `07700 900916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
+| `en_GB.phone-mobile.national-number` | valid | `7700900916` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone.international` | valid | `+44 28 9649 6166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.phone.national` | valid | `028 9649 6166` | Ofcom's numbers for drama: ranges it doesn't allot, for use in fiction |
 | `en_GB.sex` | real | `male` | the ONS's mid-2025 population estimates |
@@ -547,7 +562,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_US</code>, 108 paths</summary>
+<summary><code>en_US</code>, 112 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -596,11 +611,15 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.phone-area.area` | real | `214` | NANPA's US area codes in service |
 | `en_US.phone-exchange` | valid | `955` | the codes NANPA may assign |
 | `en_US.phone-fixed` | valid | `(727) 866-0557` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-fixed.e164` | valid | `+13207466805` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone-fixed.international` | valid | `+1 320 746 6805` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone-fixed.national` | valid | `(320) 746-6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-fixed.national-number` | valid | `3207466805` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone-mobile` | valid | `(719) 412-6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-mobile.e164` | valid | `+13207466805` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone-mobile.international` | valid | `+1 320 746 6805` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone-mobile.national` | valid | `(320) 746-6805` | NANPA's US area codes in service; exchanges NANPA may assign |
+| `en_US.phone-mobile.national-number` | valid | `3207466805` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone.area` | valid | `314` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone.exchange` | valid | `886` | NANPA's US area codes in service; exchanges NANPA may assign |
 | `en_US.phone.line` | valid | `6191` | NANPA's US area codes in service; exchanges NANPA may assign |
@@ -663,7 +682,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>et_EE</code>, 113 paths</summary>
+<summary><code>et_EE</code>, 117 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -721,15 +740,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `et_EE.person.last` | real | `Paal` | a language model's recall of names common in Estonia, not checked against a register |
 | `et_EE.person.prefix` | real | `dr ` | hand-written |
 | `et_EE.person.sex` | real | `naine` | Eurostat's table demo_pjan |
-| `et_EE.phone` | valid | `5191 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone-fixed` | valid | `681 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone-fixed.international` | valid | `+372 681 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone-fixed.national` | valid | `729 1669` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone-mobile` | valid | `5619 1669` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone-mobile.international` | valid | `+372 5619 1669` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone-mobile.national` | valid | `5061 9166` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone.international` | valid | `+372 5191 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
-| `et_EE.phone.national` | valid | `681 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone` | valid | `5916 9555` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-fixed` | valid | `616 9555` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-fixed.e164` | valid | `+3726816955` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-fixed.international` | valid | `+372 681 6955` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-fixed.national` | valid | `681 6955` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-fixed.national-number` | valid | `6816955` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-mobile` | valid | `5191 6955` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-mobile.e164` | valid | `+37256196695` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-mobile.international` | valid | `+372 5619 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-mobile.national` | valid | `5619 6695` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone-mobile.national-number` | valid | `56196695` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone.international` | valid | `+372 5916 9555` | the Estonian numbering plan, regulation no. 25 of 2018 |
+| `et_EE.phone.national` | valid | `616 9555` | the Estonian numbering plan, regulation no. 25 of 2018 |
 | `et_EE.price` | invented | `236,66 €` | hand-written |
 | `et_EE.sentence` | invented | `Kas see unevajadus on vabandatav?` | a fixed pattern filled with the locale's words |
 | `et_EE.sex` | real | `mees` | Eurostat's table demo_pjan |
@@ -784,7 +807,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fi_FI</code>, 123 paths</summary>
+<summary><code>fi_FI</code>, 143 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -824,9 +847,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.first-name.name` | real | `Vesa` | DVV's name statistics |
 | `fi_FI.first-name.sex` | real | `m` | DVV's name statistics |
 | `fi_FI.henkilotunnus` | valid | `160432-965X` | DVV's unissued individual numbers 900 to 999 |
-| `fi_FI.henkilotunnus-invalid` | invalid | `250887-9922` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
-| `fi_FI.henkilotunnus-invalid.breaks` | invalid | `a henkilötunnus ends in the check character of i…` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
-| `fi_FI.henkilotunnus-invalid.id` | invalid | `250887-9922` | an id with one of DVV's unissued individual numbers, with a wrong check character or one character short |
 | `fi_FI.henkilotunnus-issued` | valid | `160432-581J` | DVV's issued individual numbers 002 to 899 |
 | `fi_FI.henkilotunnus-issued.birth` | valid | `031250` | DVV's issued individual numbers 002 to 899 |
 | `fi_FI.henkilotunnus.birth` | valid | `031250` | DVV's unissued individual numbers 900 to 999 |
@@ -845,29 +865,52 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.person.last` | real | `Salo` | DVV's name statistics |
 | `fi_FI.person.prefix` | real | `tohtori ` | hand-written |
 | `fi_FI.person.sex` | real | `nainen` | Statistics Finland's table 11rb |
-| `fi_FI.phone` | valid | `05 5556 1680` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-fixed` | valid | `03 695 5561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone` | valid | `017 556 6805` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed` | valid | `09 855 6168` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-fixed-prefix` | valid | `02` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-fixed-prefix.area` | valid | `02` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-fixed-prefix.name` | valid | `Turku and Pori` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-fixed-prefix.ndc` | valid | `2` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-fixed-prefix.subscriber` | valid | `816 695` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-fixed.international` | valid | `+358 15 66 955` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-fixed.national` | valid | `015 66 955` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-mobile` | valid | `042 695 5561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed-prefix.phone-subscriber-length` | valid | `6-8` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed-prefix.subscriber` | valid | `366 555` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed.e164` | valid | `+3582695561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed.international` | valid | `+358 2 695 561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed.national` | valid | `02 695 561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-fixed.national-number` | valid | `2695561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile` | valid | `050 955 6168` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-mobile-prefix` | valid | `040` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-mobile-prefix.area` | valid | `040` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.phone-mobile-prefix.ndc` | valid | `40` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-mobile-prefix.subscriber` | valid | `916 695` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-mobile.international` | valid | `+358 450 66 955` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-mobile.national` | valid | `0450 66 955` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-subscriber` | valid | `2916 6955` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-subscriber.fixed-5-7` | valid | `61 916` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-subscriber.fixed-6-8` | valid | `619 166` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-subscriber.mobile-5-7` | valid | `71 916` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone-subscriber.mobile-6-8` | valid | `719 166` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone.international` | valid | `+358 3 695 5561` | Traficom's Regulation 32 V/2025 M |
-| `fi_FI.phone.national` | valid | `03 695 5561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile-prefix.phone-subscriber-length` | valid | `6-8` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile-prefix.subscriber` | valid | `266 555` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile.e164` | valid | `+35840695561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile.international` | valid | `+358 40 695 561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile.national` | valid | `040 695 561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-mobile.national-number` | valid | `40695561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber` | valid | `9166 5556` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length` | valid | `5-7` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.length` | valid | `5-7` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-fixed-prefix` | valid | `017` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-fixed-prefix.area` | valid | `017` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-fixed-prefix.name` | valid | `Kuopio` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-fixed-prefix.ndc` | valid | `17` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-fixed-prefix.phone-subscriber-length` | valid | `5-7` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-fixed-prefix.subscriber` | valid | `669 5561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-mobile-prefix` | valid | `0452` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-mobile-prefix.area` | valid | `0452` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-mobile-prefix.ndc` | valid | `452` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-mobile-prefix.phone-subscriber-length` | valid | `5-7` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber-length.phone-mobile-prefix.subscriber` | valid | `669 5561` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.fixed-5-7` | valid | `39 669` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.fixed-5-7.digits` | valid | `39669` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.fixed-6-8` | valid | `391 695` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.fixed-6-8.digits` | valid | `391695` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.mobile-5-7` | valid | `29 669` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.mobile-5-7.digits` | valid | `29669` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.mobile-6-8` | valid | `291 695` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone-subscriber.mobile-6-8.digits` | valid | `291695` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone.international` | valid | `+358 14 555 168` | Traficom's Regulation 32 V/2025 M |
+| `fi_FI.phone.national` | valid | `014 555 168` | Traficom's Regulation 32 V/2025 M |
 | `fi_FI.price` | invented | `236,66 €` | hand-written |
 | `fi_FI.sentence` | invented | `Onko tuo ranskalainen paljetti rähmäinen?` | a fixed pattern filled with the locale's words |
 | `fi_FI.sentence.adj` | invented | `hourupäinen` | a fixed pattern filled with the locale's words |
@@ -926,9 +969,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.address.region` | real | `Nouvelle-Aquitaine` | INSEE's populations file and the Base Adresse Nationale |
 | `fr_FR.address.street` | real | `Boulevard du Marechal Foch` | the Base Adresse Nationale |
 | `fr_FR.address.street-number` | invented | `7 bis` | invented house numbers |
-| `fr_FR.birth-country` | real | `108` | INSEE's Code officiel géographique of countries and territories |
-| `fr_FR.birth-country.code` | real | `108` | INSEE's Code officiel géographique of countries and territories |
-| `fr_FR.birth-country.name` | real | `Lituanie` | INSEE's Code officiel géographique of countries and territories |
 | `fr_FR.color` | real, valid | `Orange` | hand-written colour names, or a random hex code in two draws of three |
 | `fr_FR.company` | invented | `Easy World SAS` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.company-coined` | invented | `Visual` | words from INSEE's Sirene company names |
@@ -951,10 +991,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.company.snc` | invented | `Groupe Groupe SNC` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.company.snc.name` | invented | `Kurz` | legal-form weights and name shapes from INSEE's Sirene |
 | `fr_FR.date` | invented | `05/11/1971` | hand-written |
-| `fr_FR.department` | real | `04` | INSEE's department codes in a NIR, and 99 for a birth abroad |
-| `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR, and 99 for a birth abroad |
-| `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR, and 99 for a birth abroad |
-| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR, and 99 for a birth abroad |
+| `fr_FR.department` | real | `04` | INSEE's department codes in a NIR |
+| `fr_FR.department.code` | real | `04` | INSEE's department codes in a NIR |
+| `fr_FR.department.commune` | real | `916` | INSEE's department codes in a NIR |
+| `fr_FR.department.commune-code` | real | `04916` | INSEE's department codes in a NIR |
 | `fr_FR.email` | invented | `zenpanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.domain` | invented | `demo.example.net` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.local` | invented | `chatcool14` | the locale's names and hand-written words, at example domains |
@@ -971,10 +1011,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.month` | real | `janvier` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.code` | real | `1` | Unicode CLDR's stand-alone month names |
 | `fr_FR.month.name` | real | `janvier` | Unicode CLDR's stand-alone month names |
-| `fr_FR.nir` | valid | `149125602665730` | INSEE's key check; no test series is published |
-| `fr_FR.nir-invalid` | invalid | `121127713123251` | INSEE's example NIR, with a wrong key or one character short |
-| `fr_FR.nir-invalid.breaks` | invalid | `a NIR ends in its key, 97 less its first 13 digi…` | INSEE's example NIR, with a wrong key or one character short |
-| `fr_FR.nir-invalid.id` | invalid | `121127713123251` | INSEE's example NIR, with a wrong key or one character short |
+| `fr_FR.nir` | valid | `149125502665757` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body` | valid | `320465555780` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.birth` | valid | `5012` | INSEE's key check; no test series is published |
 | `fr_FR.nir.body.place` | valid | `69266` | INSEE's key check; no test series is published |
@@ -988,22 +1025,28 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.person.prefix` | real | `Dr ` | hand-written |
 | `fr_FR.person.sex` | real | `homme` | Eurostat's table demo_pjan |
 | `fr_FR.phone` | valid | `01 99 00 69 55` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone-fixed` | valid | `01 99 00 16 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-fixed` | valid | `01 99 00 16 95` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-fixed-prefix` | valid | `01 99 00` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-fixed-prefix.area` | valid | `01 99 00` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-fixed-prefix.ndc` | valid | `1 99 00` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-fixed-prefix.ndc-digits` | valid | `19900` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-fixed-prefix.subscriber` | valid | `61 91` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone-fixed.international` | valid | `+33 4 65 71 91 66` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone-fixed.national` | valid | `04 65 71 91 66` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone-mobile` | valid | `06 39 98 16 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-fixed.e164` | valid | `+33465719169` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-fixed.international` | valid | `+33 4 65 71 91 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-fixed.national` | valid | `04 65 71 91 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-fixed.national-number` | valid | `465719169` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-mobile` | valid | `06 39 98 16 95` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-mobile-prefix` | valid | `06 39 98` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-mobile-prefix.area` | valid | `06 39 98` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-mobile-prefix.ndc` | valid | `6 39 98` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-mobile-prefix.ndc-digits` | valid | `63998` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.phone-mobile-prefix.subscriber` | valid | `61 91` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone-mobile.international` | valid | `+33 6 39 98 91 66` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone-mobile.national` | valid | `06 39 98 91 66` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone.international` | valid | `+33 1 99 00 16 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
-| `fr_FR.phone.national` | valid | `01 99 00 16 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-mobile.e164` | valid | `+33639989169` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-mobile.international` | valid | `+33 6 39 98 91 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-mobile.national` | valid | `06 39 98 91 69` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone-mobile.national-number` | valid | `639989169` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone.international` | valid | `+33 1 99 00 16 95` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
+| `fr_FR.phone.national` | valid | `01 99 00 16 95` | Arcep's numbering plan: ranges it doesn't allot, for use in fiction |
 | `fr_FR.price` | invented | `236,66 €` | hand-written |
 | `fr_FR.sentence` | invented | `Peut-on tordre des tribulations mutuellement ?` | a fixed pattern filled with the locale's words |
 | `fr_FR.sex` | real | `homme` | Eurostat's table demo_pjan |
@@ -2130,7 +2173,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>lt_LT</code>, 120 paths</summary>
+<summary><code>lt_LT</code>, 135 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2186,24 +2229,39 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `lt_LT.person.last` | real | `Mockus` | a language model's recall of names common in Lithuania, not checked against a register |
 | `lt_LT.person.prefix` | real | `dr. ` | hand-written |
 | `lt_LT.person.sex` | real | `vyras` | Eurostat's table demo_pjan |
-| `lt_LT.phone` | valid | `0 315 69555` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone-fixed` | valid | `0 315 16695` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone` | valid | `0 441 95561` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed` | valid | `0 37 69 5561` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-fixed-prefix` | valid | `037` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-fixed-prefix.area` | valid | `037` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-fixed-prefix.name` | valid | `Kaunas` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-fixed-prefix.ndc` | valid | `37` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed-prefix.phone-subscriber-length` | valid | `6` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-fixed-prefix.subscriber` | valid | `61 9166` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone-fixed.international` | valid | `+370 441 91669` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone-fixed.national` | valid | `0 441 91669` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone-mobile` | valid | `0 616 69555` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed-prefix.subscriber-start` | valid | `6` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed.e164` | valid | `+37045465556` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed.international` | valid | `+370 45 46 5556` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed.national` | valid | `0 45 46 5556` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-fixed.national-number` | valid | `45465556` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-mobile` | valid | `0 616 95556` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-mobile-prefix` | valid | `06` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-mobile-prefix.area` | valid | `06` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-mobile-prefix.ndc` | valid | `6` | the RRT's numbering plan of 2023 |
 | `lt_LT.phone-mobile-prefix.subscriber` | valid | `61 91669` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone-mobile.international` | valid | `+370 691 66955` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone-mobile.national` | valid | `0 691 66955` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone.international` | valid | `+370 315 16695` | the RRT's numbering plan of 2023 |
-| `lt_LT.phone.national` | valid | `0 315 16695` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-mobile.e164` | valid | `+37069169555` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-mobile.international` | valid | `+370 691 69555` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-mobile.national` | valid | `0 691 69555` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-mobile.national-number` | valid | `69169555` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length` | valid | `5` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.length` | valid | `5` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix` | valid | `0443` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix.area` | valid | `0443` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix.name` | valid | `Mažeikiai` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix.ndc` | valid | `443` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix.phone-subscriber-length` | valid | `5` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix.subscriber` | valid | `19166` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone-subscriber-length.phone-fixed-prefix.subscriber-start` | valid | `1` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone.international` | valid | `+370 343 65556` | the RRT's numbering plan of 2023 |
+| `lt_LT.phone.national` | valid | `0 343 65556` | the RRT's numbering plan of 2023 |
 | `lt_LT.price` | invented | `236,66 €` | hand-written |
 | `lt_LT.sentence` | invented | `Ar tai yra vyskupas?` | a fixed pattern filled with the locale's words |
 | `lt_LT.sex` | real | `vyras` | Eurostat's table demo_pjan |
@@ -2258,7 +2316,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>lv_LV</code>, 107 paths</summary>
+<summary><code>lv_LV</code>, 111 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2316,15 +2374,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `lv_LV.person.sex` | real | `vīrietis` | Eurostat's table demo_pjan |
 | `lv_LV.personas-kods` | valid | `03125011517` | the check digit; no test series is published |
 | `lv_LV.personas-kods.birth` | valid | `19501203` | the check digit; no test series is published |
-| `lv_LV.phone` | valid | `21 916 695` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone-fixed` | valid | `66 191 669` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone-fixed.international` | valid | `+371 66 191 669` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone-fixed.national` | valid | `60 619 166` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone-mobile` | valid | `26 191 669` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone-mobile.international` | valid | `+371 26 191 669` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone-mobile.national` | valid | `20 619 166` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone.international` | valid | `+371 21 916 695` | Table 1 of the National Numbering Plan |
-| `lv_LV.phone.national` | valid | `66 191 669` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone` | valid | `29 669 556` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-fixed` | valid | `61 166 555` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-fixed.e164` | valid | `+37166916955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-fixed.international` | valid | `+371 66 916 955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-fixed.national` | valid | `66 916 955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-fixed.national-number` | valid | `66916955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-mobile` | valid | `21 166 555` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-mobile.e164` | valid | `+37126916955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-mobile.international` | valid | `+371 26 916 955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-mobile.national` | valid | `26 916 955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone-mobile.national-number` | valid | `26916955` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone.international` | valid | `+371 29 669 556` | Table 1 of the National Numbering Plan |
+| `lv_LV.phone.national` | valid | `61 166 555` | Table 1 of the National Numbering Plan |
 | `lv_LV.price` | invented | `236,66 €` | hand-written |
 | `lv_LV.sentence` | invented | `Vai veloturiādes var rekonstruktīvi pančkāties?` | a fixed pattern filled with the locale's words |
 | `lv_LV.sex` | real | `vīrietis` | Eurostat's table demo_pjan |
@@ -2373,7 +2435,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>misc</code>, 108 paths</summary>
+<summary><code>misc</code>, 100 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2385,10 +2447,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.coordinate.lat` | valid | `84.986513` | hand-written |
 | `misc.coordinate.lon` | valid | `169.973026` | hand-written |
 | `misc.creditcard` | valid | `341669555616804` | hand-written, with a Luhn check |
-| `misc.creditcard-invalid` | invalid | `378282246310006` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
-| `misc.creditcard-invalid.brand` | invalid | `amex` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
-| `misc.creditcard-invalid.breaks` | invalid | `a card number passes the Luhn check` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
-| `misc.creditcard-invalid.number` | invalid | `378282246310006` | Stripe's published test cards, each with a wrong Luhn check digit or 20 digits |
 | `misc.creditcard-test` | valid | `378282246310005` | Stripe's published test cards |
 | `misc.creditcard-test.brand` | valid | `amex` | Stripe's published test cards |
 | `misc.creditcard-test.number` | valid | `378282246310005` | Stripe's published test cards |
@@ -2415,10 +2473,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.httpstatus` | real | `101 Switching Protocols` | IANA's HTTP Status Code Registry |
 | `misc.httpstatus.code` | real | `101` | IANA's HTTP Status Code Registry |
 | `misc.httpstatus.reason` | real | `Switching Protocols` | IANA's HTTP Status Code Registry |
-| `misc.iban-invalid` | invalid | `BE63510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
-| `misc.iban-invalid.breaks` | invalid | `an IBAN passes the mod-97 check` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
-| `misc.iban-invalid.country` | invalid | `BE` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
-| `misc.iban-invalid.iban` | invalid | `BE63510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK, each with wrong check digits or one character short |
 | `misc.iban-test` | valid | `BE62510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
 | `misc.iban-test.country` | valid | `BE` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
 | `misc.iban-test.iban` | valid | `BE62510007547061` | Stripe's test IBANs, and Danske Bank's fictive example for DK |
@@ -2520,7 +2574,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nb_NO</code>, 130 paths</summary>
+<summary><code>nb_NO</code>, 133 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2568,9 +2622,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.first-name.name` | real | `Vilde` | Statistics Norway's StatBank table 10501 |
 | `nb_NO.first-name.sex` | real | `f` | Statistics Norway's StatBank table 10501 |
 | `nb_NO.fodselsnummer` | valid | `30910685526` | Skatteetaten's synthetic series |
-| `nb_NO.fodselsnummer-invalid` | invalid | `15915925738` | an id of Skatteetaten's synthetic series, with wrong check digits or one character short |
-| `nb_NO.fodselsnummer-invalid.breaks` | invalid | `a fødselsnummer ends in its two modulus 11 check…` | an id of Skatteetaten's synthetic series, with wrong check digits or one character short |
-| `nb_NO.fodselsnummer-invalid.id` | invalid | `15915925738` | an id of Skatteetaten's synthetic series, with wrong check digits or one character short |
 | `nb_NO.fodselsnummer.birth` | valid | `2582255` | Skatteetaten's synthetic series |
 | `nb_NO.individ` | valid | `0` | Skatteetaten's synthetic series |
 | `nb_NO.individ.digit` | valid | `0` | Skatteetaten's synthetic series |
@@ -2588,16 +2639,22 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.person.prefix` | real | `dr. ` | hand-written |
 | `nb_NO.person.sex` | real | `mann` | Statistics Norway's StatBank table 07459 |
 | `nb_NO.phone` | valid | `45 41 95 55` | Nkom's national numbering plan |
-| `nb_NO.phone-fixed` | valid | `75 71 69 55` | Nkom's national numbering plan |
+| `nb_NO.phone-fixed` | valid | `23 88 16 95` | Nkom's national numbering plan |
 | `nb_NO.phone-fixed-prefix` | valid | `21 95` | Nkom's national numbering plan |
 | `nb_NO.phone-fixed-prefix.prefix` | valid | `21 95` | Nkom's national numbering plan |
-| `nb_NO.phone-fixed.international` | valid | `+47 23 88 66 95` | Nkom's national numbering plan |
-| `nb_NO.phone-fixed.national` | valid | `23 88 66 95` | Nkom's national numbering plan |
-| `nb_NO.phone-mobile` | valid | `98 24 69 55` | Nkom's national numbering plan |
+| `nb_NO.phone-fixed-prefix.prefix-digits` | valid | `2195` | Nkom's national numbering plan |
+| `nb_NO.phone-fixed.e164` | valid | `+4767839169` | Nkom's national numbering plan |
+| `nb_NO.phone-fixed.international` | valid | `+47 67 83 91 69` | Nkom's national numbering plan |
+| `nb_NO.phone-fixed.national` | valid | `67 83 91 69` | Nkom's national numbering plan |
+| `nb_NO.phone-fixed.national-number` | valid | `67839169` | Nkom's national numbering plan |
+| `nb_NO.phone-mobile` | valid | `45 20 16 95` | Nkom's national numbering plan |
 | `nb_NO.phone-mobile-prefix` | valid | `40 47` | Nkom's national numbering plan |
 | `nb_NO.phone-mobile-prefix.prefix` | valid | `40 47` | Nkom's national numbering plan |
-| `nb_NO.phone-mobile.international` | valid | `+47 45 20 66 95` | Nkom's national numbering plan |
-| `nb_NO.phone-mobile.national` | valid | `45 20 66 95` | Nkom's national numbering plan |
+| `nb_NO.phone-mobile-prefix.prefix-digits` | valid | `4047` | Nkom's national numbering plan |
+| `nb_NO.phone-mobile.e164` | valid | `+4794449169` | Nkom's national numbering plan |
+| `nb_NO.phone-mobile.international` | valid | `+47 94 44 91 69` | Nkom's national numbering plan |
+| `nb_NO.phone-mobile.national` | valid | `94 44 91 69` | Nkom's national numbering plan |
+| `nb_NO.phone-mobile.national-number` | valid | `94449169` | Nkom's national numbering plan |
 | `nb_NO.phone.block` | valid | `23 88` | Nkom's national numbering plan |
 | `nb_NO.phone.international` | valid | `+47 98 24 69 55` | Nkom's national numbering plan |
 | `nb_NO.phone.national` | valid | `98 24 69 55` | Nkom's national numbering plan |
@@ -2697,7 +2754,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nn_NO</code>, 76 paths</summary>
+<summary><code>nn_NO</code>, 80 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2728,12 +2785,16 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nn_NO.person.prefix` | real | `dr. ` | hand-written |
 | `nn_NO.person.sex` | real | `mann` | Statistics Norway's StatBank table 07459 |
 | `nn_NO.phone` | valid | `93 84 55 56` | Nkom's national numbering plan |
-| `nn_NO.phone-fixed` | valid | `24 14 95 55` | Nkom's national numbering plan |
-| `nn_NO.phone-fixed.international` | valid | `+47 23 88 66 95` | Nkom's national numbering plan |
-| `nn_NO.phone-fixed.national` | valid | `23 88 66 95` | Nkom's national numbering plan |
-| `nn_NO.phone-mobile` | valid | `45 41 95 55` | Nkom's national numbering plan |
-| `nn_NO.phone-mobile.international` | valid | `+47 45 20 66 95` | Nkom's national numbering plan |
-| `nn_NO.phone-mobile.national` | valid | `45 20 66 95` | Nkom's national numbering plan |
+| `nn_NO.phone-fixed` | valid | `75 71 66 55` | Nkom's national numbering plan |
+| `nn_NO.phone-fixed.e164` | valid | `+4767839169` | Nkom's national numbering plan |
+| `nn_NO.phone-fixed.international` | valid | `+47 67 83 91 69` | Nkom's national numbering plan |
+| `nn_NO.phone-fixed.national` | valid | `67 83 91 69` | Nkom's national numbering plan |
+| `nn_NO.phone-fixed.national-number` | valid | `67839169` | Nkom's national numbering plan |
+| `nn_NO.phone-mobile` | valid | `98 24 66 55` | Nkom's national numbering plan |
+| `nn_NO.phone-mobile.e164` | valid | `+4794449169` | Nkom's national numbering plan |
+| `nn_NO.phone-mobile.international` | valid | `+47 94 44 91 69` | Nkom's national numbering plan |
+| `nn_NO.phone-mobile.national` | valid | `94 44 91 69` | Nkom's national numbering plan |
+| `nn_NO.phone-mobile.national-number` | valid | `94449169` | Nkom's national numbering plan |
 | `nn_NO.phone.international` | valid | `+47 98 24 69 55` | Nkom's national numbering plan |
 | `nn_NO.phone.national` | valid | `98 24 69 55` | Nkom's national numbering plan |
 | `nn_NO.price` | invented | `92,95 kr` | hand-written |
@@ -2781,7 +2842,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>sv_SE</code>, 191 paths</summary>
+<summary><code>sv_SE</code>, 205 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2876,34 +2937,48 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sv_SE.personnummer` | valid | `691109-2382` | Skatteverket's test series |
 | `sv_SE.personnummer-12` | valid | `195012032388` | Skatteverket's test series |
 | `sv_SE.personnummer-date` | valid | `501203-` | Skatteverket's test series |
-| `sv_SE.personnummer-invalid` | invalid | `120419-2396` | an id of Skatteverket's test series, with a wrong check digit or one character short |
-| `sv_SE.personnummer-invalid.breaks` | invalid | `a personnummer ends in its Luhn check digit` | an id of Skatteverket's test series, with a wrong check digit or one character short |
-| `sv_SE.personnummer-invalid.id` | invalid | `120419-2396` | an id of Skatteverket's test series, with a wrong check digit or one character short |
 | `sv_SE.personnummer.adult` | valid | `940215-2384` | Skatteverket's test series |
 | `sv_SE.personnummer.centenarian` | valid | `220727+2382` | Skatteverket's test series |
 | `sv_SE.personnummer.child` | valid | `200825-2385` | Skatteverket's test series |
 | `sv_SE.personnummer.number` | valid | `041213-2383` | Skatteverket's test series |
 | `sv_SE.personnummer.senior` | valid | `501203-2388` | Skatteverket's test series |
 | `sv_SE.personnummer.sex` | valid | `f` | Skatteverket's test series |
-| `sv_SE.phone` | valid | `0250-555 61` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone` | valid | `0583-556 68` | PTS's numbering plan of 2024-01-08 |
 | `sv_SE.phone-area` | real | `0141` | PTS's numbering plan of 2024-01-08 |
 | `sv_SE.phone-area.area` | real | `0141` | PTS's numbering plan of 2024-01-08 |
 | `sv_SE.phone-area.name` | real | `Motala` | PTS's numbering plan of 2024-01-08 |
 | `sv_SE.phone-area.ndc` | real | `141` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-area.subscriber` | real | `916 69` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-fixed` | valid | `0241-695 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-fixed.international` | valid | `+46 591 669 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-fixed.national` | valid | `0591-669 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-mobile` | valid | `070-166 95 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-mobile.international` | valid | `+46 76 916 69 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-mobile.national` | valid | `076-916 69 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-subscriber` | valid | `291 66` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-subscriber.digits-5-6` | valid | `719 16` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-subscriber.digits-5-7` | valid | `719 16` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-subscriber.digits-6-7` | valid | `71 91 66` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone-subscriber.digits-6-8` | valid | `71 91 66` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone.international` | valid | `+46 241 695 55` | PTS's numbering plan of 2024-01-08 |
-| `sv_SE.phone.national` | valid | `0241-695 55` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-area.phone-subscriber-length` | real | `5-6` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-area.subscriber` | real | `266 55` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-fixed` | valid | `011-95 56 68` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-fixed.e164` | valid | `+466369556` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-fixed.international` | valid | `+46 63 695 56` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-fixed.national` | valid | `063-695 56` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-fixed.national-number` | valid | `6369556` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-mobile` | valid | `070-166 55 61` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-mobile.e164` | valid | `+46769169556` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-mobile.international` | valid | `+46 76 916 95 56` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-mobile.national` | valid | `076-916 95 56` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-mobile.national-number` | valid | `769169556` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber` | valid | `916 95` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length` | real | `5-6` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.length` | real | `5-6` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.phone-area` | real | `0613` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.phone-area.area` | real | `0613` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.phone-area.name` | real | `Ullånger` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.phone-area.ndc` | real | `613` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.phone-area.phone-subscriber-length` | real | `5-6` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber-length.phone-area.subscriber` | real | `669 55` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-5-6` | valid | `291 69` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-5-6.digits` | valid | `29169` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-5-7` | valid | `291 69` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-5-7.digits` | valid | `29169` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-6-7` | valid | `29 66 55` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-6-7.digits` | valid | `296655` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-6-8` | valid | `29 66 55` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone-subscriber.digits-6-8.digits` | valid | `296655` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone.international` | valid | `+46 258 555 16` | PTS's numbering plan of 2024-01-08 |
+| `sv_SE.phone.national` | valid | `0258-555 16` | PTS's numbering plan of 2024-01-08 |
 | `sv_SE.plusgiro` | valid | `7-5` | hand-written, with a Luhn check digit |
 | `sv_SE.price` | invented | `236 kr` | hand-written |
 | `sv_SE.samordningsnummer` | valid | `321280-2387` | Skatteverket's test series |

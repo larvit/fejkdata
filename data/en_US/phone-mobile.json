@@ -6,5 +6,7 @@
     "line": "{digits(4)}"
   },
   "national": "({a}) {e}-{l}",
-  "international": "+1 {a} {e} {l}"
+  "international": "+1 {a} {e} {l}",
+  "e164": "+1{a}{e}{l}",
+  "national-number": "{a}{e}{l}"
 }

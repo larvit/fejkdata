@@ -5,7 +5,8 @@
 The plan is Annex 1 of Executive Order No. 1883 of 7 December 2020 on the Overall Danish Numbering
 Plan, in force from 21 December 2020. It calls each range of 8-digit numbers, by their first two
 digits, mainly mobile or mainly fixed. Its note (!) lists the three-digit prefixes that are mobile
-inside the fixed ranges. A row is a three-digit prefix, written as "34 2". A prefix with third digit 0
+inside the fixed ranges. A row is a three-digit prefix, written as "34 2" in `prefix` and as "342" in
+`prefix-digits`, which the forms of a number without spaces read. A prefix with third digit 0
 is kept for expansion, and the plan reserves 67, 68, 83-85, 94 and 95, gives 80 to freephone, 90 to
 premium rate services and 37 to 12-digit M2M numbers, so none of these is a row.
 """
@@ -46,6 +47,10 @@ def series() -> dict[str, set[int]]:
 	return {"mobile": both["mobile"] | note, "fixed": both["fixed"] - note}
 
 
+def row(prefix: int) -> dict[str, str]:
+	return {"prefix": f"{prefix // 10} {prefix % 10}", "prefix-digits": str(prefix)}
+
+
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 	parser.add_argument("--out-mobile", default=str(OUTPUTS["mobile"]))
@@ -53,7 +58,7 @@ def main() -> None:
 	args = parser.parse_args()
 	held = series()
 	for kind, out in (("mobile", args.out_mobile), ("fixed", args.out_fixed)):
-		tsv.write(out, ["prefix"], [{"prefix": f"{n // 10} {n % 10}"} for n in sorted(held[kind])])
+		tsv.write(out, ["prefix", "prefix-digits"], [row(n) for n in sorted(held[kind])])
 
 
 if __name__ == "__main__":

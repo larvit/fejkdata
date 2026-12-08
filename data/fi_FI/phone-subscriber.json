@@ -1,23 +1,71 @@
 {
   "format": "{mobile-6-8}",
   "fixed-5-7": [
-    "{int(2,8)}{digits(1)} {digits(3)}",
-    "{int(2,8)}{digits(2)} {digits(3)}",
-    "{int(2,8)}{digits(2)} {digits(4)}"
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(2,8)}{digits(1)}", "second": "{digits(3)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(2,8)}{digits(2)}", "second": "{digits(3)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(2,8)}{digits(2)}", "second": "{digits(4)}" },
+      "digits": "{a}{b}"
+    }
   ],
   "fixed-6-8": [
-    "{int(2,8)}{digits(2)} {digits(3)}",
-    "{int(2,8)}{digits(2)} {digits(4)}",
-    "{int(2,8)}{digits(3)} {digits(4)}"
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(2,8)}{digits(2)}", "second": "{digits(3)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(2,8)}{digits(2)}", "second": "{digits(4)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(2,8)}{digits(3)}", "second": "{digits(4)}" },
+      "digits": "{a}{b}"
+    }
   ],
   "mobile-5-7": [
-    "{int(1,9)}{digits(1)} {digits(3)}",
-    "{int(1,9)}{digits(2)} {digits(3)}",
-    "{int(1,9)}{digits(2)} {digits(4)}"
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(1,9)}{digits(1)}", "second": "{digits(3)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(1,9)}{digits(2)}", "second": "{digits(3)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(1,9)}{digits(2)}", "second": "{digits(4)}" },
+      "digits": "{a}{b}"
+    }
   ],
   "mobile-6-8": [
-    "{int(1,9)}{digits(2)} {digits(3)}",
-    "{int(1,9)}{digits(2)} {digits(4)}",
-    "{int(1,9)}{digits(3)} {digits(4)}"
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(1,9)}{digits(2)}", "second": "{digits(3)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(1,9)}{digits(2)}", "second": "{digits(4)}" },
+      "digits": "{a}{b}"
+    },
+    {
+      "format": "{first as a}{second as b}{a} {b}",
+      "hidden": { "first": "{int(1,9)}{digits(3)}", "second": "{digits(4)}" },
+      "digits": "{a}{b}"
+    }
   ]
 }

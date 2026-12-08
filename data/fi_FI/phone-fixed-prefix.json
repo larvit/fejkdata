@@ -1,1 +1,1 @@
-{ "format": "{area}", "rows": "phone-fixed-prefix.tsv", "key": "area" }
+{ "format": "{area}", "rows": "phone-fixed-prefix.tsv", "key": "area", "parent": "phone-subscriber-length" }

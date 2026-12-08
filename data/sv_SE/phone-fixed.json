@@ -1,5 +1,34 @@
-{
-  "format": "{.phone-area as a}{national}",
-  "national": "{a.area}-{a.subscriber}",
-  "international": "+46 {a.ndc} {a.subscriber}"
-}
+[
+  {
+    "format": "{.phone-subscriber-length[5-6].phone-area as a}{.phone-subscriber.digits-5-6 as s}{national}",
+    "weight": 243,
+    "national": "{a.area}-{s}",
+    "international": "+46 {a.ndc} {s}",
+    "e164": "+46{a.ndc}{s.digits}",
+    "national-number": "{a.ndc}{s.digits}"
+  },
+  {
+    "format": "{.phone-subscriber-length[5-7].phone-area as a}{.phone-subscriber.digits-5-7 as s}{national}",
+    "weight": 16,
+    "national": "{a.area}-{s}",
+    "international": "+46 {a.ndc} {s}",
+    "e164": "+46{a.ndc}{s.digits}",
+    "national-number": "{a.ndc}{s.digits}"
+  },
+  {
+    "format": "{.phone-subscriber-length[6-7].phone-area as a}{.phone-subscriber.digits-6-7 as s}{national}",
+    "weight": 4,
+    "national": "{a.area}-{s}",
+    "international": "+46 {a.ndc} {s}",
+    "e164": "+46{a.ndc}{s.digits}",
+    "national-number": "{a.ndc}{s.digits}"
+  },
+  {
+    "format": "{.phone-subscriber-length[6-8].phone-area as a}{.phone-subscriber.digits-6-8 as s}{national}",
+    "weight": 1,
+    "national": "{a.area}-{s}",
+    "international": "+46 {a.ndc} {s}",
+    "e164": "+46{a.ndc}{s.digits}",
+    "national-number": "{a.ndc}{s.digits}"
+  }
+]
