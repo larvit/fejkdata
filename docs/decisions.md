@@ -1269,3 +1269,17 @@ Rejected: a `subscriber-digits` cell beside `subscriber`. A row's two cells draw
 A bench of three readers picked `phone-subscriber-length`, its keys such as `5-7`, `prefix-digits`, `ndc-digits` and `subscriber-start`, each by a majority: a data author, a fixture author and a coding agent.
 
 Valid while no transform strips spaces from a value, a cell holds no fields, and a row's cells draw apart.
+
+## `unique` is the one word for "never the same value twice": in a token within one value, on a record column across a run's rows; the `.unique` paths go, and a minor before 1.0.0 may change what exists
+
+2026-12-08, Lilleman auf Larv.
+
+`distinct N` kept one render's members apart, and `email.unique` and `username.unique` kept a run's rows apart for two categories by a counter. Two words for one idea read as two features (goal 4), and a counter in every address reads as fake. So:
+
+- **One word, scoped by where it is written.** In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` did (`todo.md` item 835). On a record column, `"unique": true` keeps every row of the run different (`todo.md` item 834). No scope parameter: the place says it.
+- **A column's pool is counted at load.** A pool small enough to list is dealt in a seeded shuffle, so `--repeat` equal to its size prints every value once; a larger one is redrawn on a collision, seeded from the row number and the attempt, so the bytes don't depend on the CPUs (goal 9). A run asking for more than the pool allows is refused at load, and the error names `{seq()}` as the fix (goal 5.4).
+- **`email.unique` and `username.unique` go** (`todo.md` item 836). They never shipped in a release. The locales' `email` and `username` pools grow instead (`todo.md` items 837 and 838), so a million-row run can mark them `unique`.
+- **Before 1.0.0, a minor may change what exists**, listing each such change under Breaking, as semver allows for 0.y.z. Rejected: keeping `distinct` as a second spelling until 1.0.0, which leaves two words for one idea in every template a reader meets.
+- **`--repeat` stays.** A template's `repeat` composes one string, and a record's row count belongs to the command line, so one template serves ten rows and a million. Rejected: removing `--repeat` for a count in the template.
+
+Valid while fejkdata is below 1.0.0 and a run's rows are rendered by one process.
