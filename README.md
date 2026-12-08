@@ -43,7 +43,7 @@ What sets it apart:
    [Shipped data](#shipped-data) says which countries' ids come from a test series, and
    which checker refuses which.
 3. **CSV and SQL test data from one template.** The same JSON template prints one value or
-   a million rows of seed data. The formats are CSV, SQL `INSERT`s, PostgreSQL `COPY`, JSON
+   any number of rows of seed data. The formats are CSV, SQL `INSERT`s, PostgreSQL `COPY`, JSON
    and NDJSON. One binary carries the data. It has no dependencies and fetches nothing.
 4. **Errors that explain the fix.** A mistake in a template stops the run before the first
    row, with exit 2. The error says what is wrong, and many say how to fix it.
