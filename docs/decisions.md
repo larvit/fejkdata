@@ -269,7 +269,7 @@ A `--data-path` category replaces a shipped one without saying so, against goal 
 2026-09-02, Lilleman auf Larv; revised 2026-12-08.
 
 A repeat in a template, alone or nested, may ask for at most 1 048 576 renders. A count
-given outside a template has no cap but the largest int: the CLI's `--repeat` and `--emit`, the
+given outside a template takes any int from 0 up: the CLI's `--repeat` and `--emit`, the
 npm and Python packages' `repeat` option, and Go's `Emit.Count`. How large each render is
 stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
 loaded without complaint. A byte estimate would need every builtin to declare a width to
