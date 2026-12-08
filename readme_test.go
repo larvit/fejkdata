@@ -1167,11 +1167,18 @@ func TestReadmeMySQLLoadExample(t *testing.T) {
 }
 
 func TestReadmeBuiltinsTableListsEachBuiltinInNameOrder(t *testing.T) {
-	name := regexp.MustCompile("^\\| `\\{([a-z0-9]+)\\(")
+	row := regexp.MustCompile("^\\| (`\\{[a-z0-9]+\\(.*?) \\|")
+	name := regexp.MustCompile("`\\{([a-z0-9]+)\\(")
 	var names []string
 	for _, line := range strings.Split(readmeSection(t, readme(t), "### Functions"), "\n") {
-		if m := name.FindStringSubmatch(line); m != nil {
-			names = append(names, m[1])
+		if m := row.FindStringSubmatch(line); m != nil {
+			calls := name.FindAllStringSubmatch(m[1], -1)
+			for _, c := range calls[1:] {
+				if c[1] != calls[0][1] {
+					t.Errorf("the builtins table's row for %s also lists %s, want one builtin per row so each is found by its name", calls[0][1], c[1])
+				}
+			}
+			names = append(names, calls[0][1])
 		}
 	}
 	if len(names) < 40 {
