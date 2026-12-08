@@ -74,7 +74,7 @@ func TestNirRefusesTextBeforeItNotProvenThirteenCharactersOfANir(t *testing.T) {
 		`"{upper(13)}"`, `"{digits(12)}{born(0,99,'Jan6')}"`, `"{digits(9)}{born(0,99,'Jan6')}"`, `"{digits(9)}{born(0,99,'6-1')}"`, `"{digits(12)}{steuerid()}"`,
 		`["1211277131232","121127713123"]`, `["1211277131232","{digits(5)}3A{digits(6)}"]`,
 		`{"format":"{e}","e":"121127713123"}`, `{"format":"{e}","e":"1211277131232","repeat":0}`,
-		`{"format":"{e distinct 2 joined ''}","e":["1211277","1211278","1211279"]}`,
+		`{"format":"{e unique 2 joined ''}","e":["1211277","1211278","1211279"]}`,
 	} {
 		refused[`{"format":"{pre}{nir()}","pre":`+pre+`}`] = nirUnproven
 	}

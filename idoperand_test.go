@@ -26,19 +26,19 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 			`"19681328"`, `"19680532"`, `"20230229"`, `"{born(0,99,'2006-01-02')}"`, `"{born(0,99,'060102')}"`,
 			`"{date(2100-01-01,2100-12-31,'20060102')}"`, `"{date(1700-01-01,1799-12-31,'20060102')}"`,
 			`"{date(2090-01-01,2110-12-31,'20060102')}"`, `"{date(1799-12-31,1800-01-01,'20060102')}"`,
-			`{"format":"{e}","e":"21000101"}`, `{"format":"{e distinct 2 joined ','}","e":["19680528","19680529","19680530"]}`,
+			`{"format":"{e}","e":"21000101"}`, `{"format":"{e unique 2 joined ','}","e":["19680528","19680529","19680530"]}`,
 			`{"format":"{e where not '19680528' else 'zz'}","e":["19680528","19680529"]}`, `{"format":"{e}","e":["19680528","1968-05-28"]}`,
 			`"on {born(0,99,'20060102')}"`, `["{born(0,99,'20060102')}","{date(1990-01-01,1999-12-31,'2006-01-02')}"]`,
 		} {
 			refused[`{"format":"`+call+`","d":`+d+`,"x":"1"}`] = "is not proven a date written 20060102"
 		}
 		for _, fallback := range []string{"", " else 'zz'", " else '21000101'", " else w", " else j"} {
-			refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '-' as j}{e where not q`+fallback+` as d}`+call+`","f":"19680528","g":"1968-05-28","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
+			refused[`{"format":"{f as q}{g as w}{e unique 2 joined '-' as j}{e where not q`+fallback+` as d}`+call+`","f":"19680528","g":"1968-05-28","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
 		}
 		refused[`{"format":"{f as q}`+call+`{e where not q else 'zz' as d}","f":"19680528","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
 		refused[`{"format":"{f as q}{e where not q else d as d}`+call+`","f":"19680528","x":"1","e":["19680528","19680529"]}`] = "is not proven a date written 20060102"
 		for _, d := range []string{"n", "m"} {
-			refused[`{"format":"{e distinct 2 joined '-' as n}`+strings.ReplaceAll(call, "d)", d+")")+`","m":"{n}","x":"1","e":["19680528","19680529","19680530"]}`] = "is not proven a date written 20060102"
+			refused[`{"format":"{e unique 2 joined '-' as n}`+strings.ReplaceAll(call, "d)", d+")")+`","m":"{n}","x":"1","e":["19680528","19680529","19680530"]}`] = "is not proven a date written 20060102"
 		}
 	}
 	for tmpl, want := range refused {
@@ -145,15 +145,15 @@ func TestCprAndHetuRefuseTextBeforeThemNotProvenADate(t *testing.T) {
 		for _, pre := range []string{
 			`""`, `"07076"`, `"311368"`, `"19680528"`, `"310268"`, `"{digits(6)}"`, `"{born(0,99,'20060102')}"`, `"{born(0,99,'060102')}"`,
 			`"{date(1990-01-01,1999-12-31,'02-01-06')}"`, `["070761","0707"]`, `{"format":"{e}","e":"07076"}`,
-			`{"format":"{e distinct 2 joined ''}","e":["070761","070762","070763"]}`, `"{born(0,99,'020106')}{digits(1)}"`,
+			`{"format":"{e unique 2 joined ''}","e":["070761","070762","070763"]}`, `"{born(0,99,'020106')}{digits(1)}"`,
 			`{"format":"{e}","e":"070761","repeat":0}`,
 		} {
 			refused[`{"format":"{pre}`+call+`","pre":`+pre+`,"x":"1"}`] = "is not proven a date written 020106"
 		}
 		for _, fallback := range []string{"", " else 'zz'", " else '311368'", " else w", " else j"} {
-			refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '' as j}{e where not q`+fallback+` as d}{d}`+call+`","f":"070761","g":"0707","x":"1","e":["070761","070762"]}`] = "is not proven a date written 020106"
+			refused[`{"format":"{f as q}{g as w}{e unique 2 joined '' as j}{e where not q`+fallback+` as d}{d}`+call+`","f":"070761","g":"0707","x":"1","e":["070761","070762"]}`] = "is not proven a date written 020106"
 		}
-		refused[`{"format":"{e distinct 2 joined '' as n}{n}`+call+`","x":"1","e":["070761","070762","070763"]}`] = "joins several values"
+		refused[`{"format":"{e unique 2 joined '' as n}{n}`+call+`","x":"1","e":["070761","070762","070763"]}`] = "joins several values"
 		refused[`{"format":"`+call+`","x":"1"}`] = "is not proven a date written 020106"
 		refused[`{"format":"0707{yy}`+call+`","yy":"61","x":"1"}`] = "is not proven a date written 020106"
 		refused[`{"format":"070761{id}","id":{"format":"`+call+`","x":"1"}}`] = "is not proven a date written 020106"
@@ -203,14 +203,14 @@ func TestFnrRefusesTextBeforeItNotProvenSevenDigits(t *testing.T) {
 	for _, pre := range []string{
 		`""`, `"018180"`, `"01.81.80"`, `"{digits(6)}"`, `"{int(0,99)}{digits(5)}"`, `"{upper(7)}"`, `["0181804","018180"]`,
 		`{"format":"{e}","e":"018180"}`, `{"format":"{e}{digits(1)}","e":"01818"}`, `{"format":"{e}","e":"0181804","repeat":0}`,
-		`{"format":"{e distinct 2 joined ''}","e":["018","019","010"]}`,
+		`{"format":"{e unique 2 joined ''}","e":["018","019","010"]}`,
 	} {
 		refused[`{"format":"{pre}{fnr(x)}","pre":`+pre+`,"x":"1"}`] = "is not proven to hold 7 digits"
 	}
 	for _, fallback := range []string{"", " else 'zz'", " else '018180'", " else w", " else j"} {
-		refused[`{"format":"{f as q}{g as w}{e distinct 2 joined '' as j}{e where not q`+fallback+` as d}{d}{fnr(x)}","f":"0181804","g":"018180","x":"1","e":["0181804","0181805"]}`] = "is not proven to hold 7 digits"
+		refused[`{"format":"{f as q}{g as w}{e unique 2 joined '' as j}{e where not q`+fallback+` as d}{d}{fnr(x)}","f":"0181804","g":"018180","x":"1","e":["0181804","0181805"]}`] = "is not proven to hold 7 digits"
 	}
-	refused[`{"format":"{e distinct 2 joined '' as n}{n}{fnr(x)}","x":"1","e":["018","019","010"]}`] = "is not proven to hold 7 digits"
+	refused[`{"format":"{e unique 2 joined '' as n}{n}{fnr(x)}","x":"1","e":["018","019","010"]}`] = "is not proven to hold 7 digits"
 	refused[`{"format":"{fnr(x)}","x":"1"}`] = "is not proven to hold 7 digits"
 	refused[`{"format":"0181804{id}","id":{"format":"{fnr(x)}","x":"1"}}`] = "is not proven to hold 7 digits"
 	refused[`{"format":"{pre}{fnr(x)}{e as pre}","e":"018180","x":"1"}`] = "is not proven to hold 7 digits"
