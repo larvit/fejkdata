@@ -101,6 +101,27 @@ func TestRunRefusesAFlagTheObjectsOutputCannotTake(t *testing.T) {
 	}
 }
 
+func TestRunReadsAKeyInAnotherCaseAsAField(t *testing.T) {
+	for _, c := range []struct {
+		name, stdin string
+		args        []string
+		want        string
+	}{
+		{"-n", `{"format":"{Output} ","Output":"o"}`, []string{"-n", "3"}, "o o o "},
+		{"--separator", `{"format":"{Output}","Output":"o"}`, []string{"--separator", "|", "-n", "2"}, "o|o"},
+		{"a formatter's name", `{"format":"{OUTPUT}","OUTPUT":"csv"}`, []string{"--separator", "|", "-n", "2"}, "csv|csv"},
+		{"after the object's output", `{"format":"{Output} ","output":"text","Output":"o"}`, []string{"-n", "3"}, "o o o "},
+		{"--table", `{"format":"{Output}","output":"sql","Output":"o"}`, []string{"--table", "u", "-n", "2"}, "INSERT INTO \"u\" (\"Output\") VALUES ('o'),('o');\n"},
+		{"--format", `{"format":"{Output}","Output":"o"}`, []string{"--format", "csv", "-n", "2"}, "Output\no\no\n"},
+		{"repeat and separator", `{"format":"{Repeat}{Separator}","Repeat":"r","Separator":"s"}`, []string{"--separator", "|", "-n", "2"}, "rs|rs"},
+	} {
+		code, out, errb := runOut(c.stdin, append(c.args, "--no-shipped-data")...)
+		if code != 0 || out != c.want {
+			t.Errorf("%s: %s with %v = %d, %q, stderr %q; want %q", c.name, c.stdin, c.args, code, out, errb, c.want)
+		}
+	}
+}
+
 func TestRunIgnoresAnObjectsOwnSeparatorUnderARecordFormat(t *testing.T) {
 	for stdin, args := range map[string][]string{
 		`{"columns":{"id":"{seq()}"},"repeat":2,"separator":"|","output":"csv"}`: nil,
