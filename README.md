@@ -927,15 +927,15 @@ INSERT INTO "messages" ("id", "contact_id", "country") VALUES (1, 3, 'US'),(2, 2
 - **More of one country.** Add a column of weights to `locale.tsv` and name it in `locale.json`,
   as `"weight": "<column>"`. A locale of weight `3` is then drawn three times as often as one of
   weight `1`.
-- **Values that match.** A cell is drawn once per row, so `{l.person}` prints one name however
-  often the row reads it. Two cells are two draws, and a cell holds no fields: `{l.person.first}`
-  fails to load. For a postal code and its city, let a cell read a category of your own that
-  prints both. Save `"{/de_DE.address as a}{a.postal-code} {a.locality}"` as `crm/place-de.json`,
-  and the cell reads it as `{/place-de}`.
+- **Values that match.** A cell is drawn once for each contact, so `{l.person}` prints one name
+  however often that contact reads it. Two cells are two draws. A cell holds no fields, so
+  `{l.person.first}` fails to load. For a postal code and its city, let a cell read a category of
+  your own that prints both. Save `"{/de_DE.address as a}{a.postal-code} {a.locality}"` as
+  `crm/place-de.json`, and the cell reads it as `{/place-de}`.
 - **A child's own draw.** A child can't draw afresh from its parent's locale. A selector takes
   its key as written, so `{/locale[c.country]}` looks for a row whose key is the text
-  `c.country`, and fails to load. Put the value in a [`hidden`](#hidden) field of the parent
-  instead, and the child reads it there.
+  `c.country`, and fails to load. Draw what the child needs in a [`hidden`](#hidden) field of
+  the parent instead. Every child of that parent then reads the same value there.
 
 ## Library
 
