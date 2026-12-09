@@ -871,6 +871,66 @@ INSERT INTO "comments" ("id", "post_id") VALUES (1, 5),(2, 5),(3, 5),(4, 5),(5, 
 - **Beside a count per parent.** A template counted [per parent](#children-per-parent) reads
   each parent row in turn, whatever its weight.
 
+### A locale per row
+
+One template writes rows from many countries where it picks each row's locale from a
+[table](#table) of your own, one row per locale, whose cells read that locale's data. So a
+run needs no copy of a template per locale. Save `crm/locale.tsv` and `crm/locale.json`:
+
+```tsv
+code	person	city
+DE	{/de_DE.person}	{/de_DE.address.locality}
+SE	{/sv_SE.person}	{/sv_SE.address.locality}
+US	{/en_US.person}	{/en_US.address.locality}
+```
+
+```json
+{ "format": "{code}", "rows": "locale.tsv", "key": "code" }
+```
+
+Then save `crm/contacts.json`. Its `{/locale as l}` picks one row of the table for each
+contact, and every column reads that row, since a [name](#names) is one pick for all of a
+record's columns:
+
+```json
+{
+  "columns": {
+    "id": { "format": "{seq()}", "datatype": "integer" },
+    "name": "{/locale as l}{l.person}",
+    "country": "{l.code}",
+    "city": "{l.city}"
+  }
+}
+```
+
+And `crm/messages.json`, where each message reads the country its contact drew:
+
+```json
+{
+  "columns": {
+    "id": { "format": "{seq()}", "datatype": "integer" },
+    "contact_id": { "format": "{/run.contacts as c}{c.id}", "datatype": "integer" },
+    "country": "{c.country}"
+  }
+}
+```
+
+```sh
+fejkdata --seed 1 --today 2026-11-27 -d ./crm --format sql --emit contacts=3 --emit messages=4
+```
+
+```sql
+INSERT INTO "contacts" ("id", "name", "country", "city") VALUES (1, 'prof Diana Alinder', 'SE', 'Stockholm'),(2, 'Tanya Jansson', 'SE', 'Sundsvall'),(3, 'Paige Gambill', 'US', 'Brownsville');
+INSERT INTO "messages" ("id", "contact_id", "country") VALUES (1, 3, 'US'),(2, 2, 'SE'),(3, 1, 'SE'),(4, 3, 'US');
+```
+
+- **More of one country.** Give the table a `weight` column, and a locale of weight `3` is
+  drawn three times as often as one of weight `1`.
+- **What a child reads.** A child reads what its parent wrote, as text. To hand it a value of the
+  parent's locale that the parent doesn't write, put the value in a [`hidden`](#hidden) field of
+  the parent. A child can't draw from the locale's row itself: `{/locale[c.country]}` selects
+  the row whose key is the text `c.country`.
+
 ## Library
 
 ```sh
