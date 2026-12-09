@@ -355,7 +355,7 @@ these paths; a template reads one as `{/path}`.
 | `--out-dir D` | the folder `--emit` writes to, one file per template, named by the template and the `--format`, such as `customers.csv` (created where missing) |
 | `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format. Where stdin is a JSON object and no `--format` is given, it sets `null-text` in the object's `output` |
 | `--table T` | the INSERT or COPY target for `--format sql` or `pgcopy`, ignored under any other (default: a lone reference's final name, selectors left out, such as `users` for `{/users}`, else `records`); a dot puts the table in a schema, so `auth.users` writes `"auth"."users"`, and `auth.` is refused. Where stdin is a JSON object and no `--format` is given, it sets `table` in the object's `output`. Under `--emit`, `--table <template>=<target>` names one template's target (repeatable) |
-| `--list` | print every path, then exit; `--emit`, `--format`, `--null-text`, `--out-dir`, `--repeat`, `--separator` and `--table` have no effect here |
+| `--list` | print every path, then exit; `--emit`, `--format`, `--null-text`, `--out-dir`, `--print-template`, `--repeat`, `--separator` and `--table` have no effect here |
 | `--print-template` | print the template that stdin and the flags make, then exit without drawing ([Print the template](#print-the-template)); refused beside `--emit` |
 | `--version`, `-h`, `--help` | print, then exit |
 
