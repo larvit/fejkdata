@@ -393,14 +393,15 @@ printf '%s' '{/sv_SE.word}' | fejkdata -n 3 --separator ', ' --print-template
 {"format":"{/sv_SE.word}","repeat":3,"separator":", "}
 ```
 
-Each of these flags replaces what stdin wrote at its key: `-n` sets [`repeat`](#repeat) and
+Five flags each replace what stdin wrote at a key: `-n` sets [`repeat`](#repeat) and
 `--separator` sets `separator`. `--format` sets `output`, and `--table` and `--null-text` each
-set one setting inside it. Text on stdin that is not a JSON object becomes the `format`. A JSON
-array or `null` can't be a `format`, so it becomes a field named `stdin` that the format reads.
+set one setting inside it. Text on stdin that is not a JSON object becomes the `format`. In a
+text run, a JSON array or `null` can't be a `format`, so it becomes a field named `stdin` that
+the format reads.
 
-Save the printed template and pipe it back in without those flags: it renders the same bytes
-for one `--seed` and `--today`. `--seed`, `--today`, `-d` and `--no-shipped-data` don't set a
-key, so give them again.
+Save the printed template and pipe it back in without those five flags: it renders the same
+bytes for one `--seed` and `--today`. `--seed`, `--today`, `-d` and `--no-shipped-data` don't
+set a key, so give them again.
 
 `--print-template` doesn't load any data, so it doesn't check the template: it prints one that
 names a path no module ships, and the run that follows refuses it.
