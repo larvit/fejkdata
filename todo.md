@@ -94,6 +94,7 @@
 | 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 3 by 4 | 1.0 |
 | 497 | 0.11.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 3.2 by 2, code health by 2 | 1.0 |
 | 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 0.8 |
+| 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 4 by 5, 1 by 3 | 0.7 |
 | 847 | 0.12.0 |  | defect | **Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.** | 2 | 2 | 2 | 4 | 2 | 5.1 by 3 | 12.5 |
 | 806 | 0.12.0 |  |  | **Measure how many Swedish addresses in OpenStreetMap carry both a street and a postnummer, and file the item that pairs `geo.SE` from them where they cover the country.** | 2 | 2 | 2 | 4 | 5 | 3.1 by 4, 1 by 2 | 5.4 |
 | 683 | 0.12.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 2.1 by 3, 3 by 3 | 3.3 |
@@ -1753,6 +1754,20 @@ Touches:
 
 - `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
 - `docs/locales/fr_FR.md`: `## French companies` (small)
+
+### 01a2588e-7e79-748d-b1a9-f9f723e5e5fe. Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.
+
+Item 821 shipped "A locale per row": a table of one row per locale, whose cells read that locale's data, gives each parent row its locale, and a child reads the parent's columns and `hidden` fields as text. A child can't yet draw a value of its own from the parent's locale, such as a fresh sender name for each message of a contact, or a person of their company's country. Today `[c.country]` selects the row whose key is the text `c.country`, and fails to load with `no row of locale has key or name "c.country"`.
+
+A bench of four readers on 2026-12-09, seated as a bulk fixture author, a coding agent, a data author and a Python test author, picked `{/locale[c.country].person}` four to none over `{c..locale.person}` with a `"parent": "locale"` on the parent template. They read `..` on a `/run` row as plumbing they would never guess, and did not want a second declaration in the parent for data it already holds as a key.
+
+Open, for this item to settle:
+
+- A key may hold a dot and letters, so `[c.country]` reads two ways where a name `c` is bound. Goal 4.6 asks that the load fail and show each meaning. The data author asked for that refusal; the others asked only for a clear error where `c` is unbound.
+- Goal 5.4: the load must prove that every value the name can hold is a key of the table, as it proves a parent's date column for `adddays` by the field that wrote it. In the example, `contacts.country` is `{l.code}` with `l` bound to `/locale`, the key column of the same table.
+- Whether the name may be any name, or only a path through one bound to a `/run` row.
+
+`internal/engine/load/table.go`'s `routeThrough` and `internal/engine/render/path.go`'s `drawAcrossTables` are places the comprehension seats found hard: where this item changes one, it makes that place easier to read.
 
 ### 847. Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.
 
