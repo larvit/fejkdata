@@ -396,6 +396,16 @@
 
 ## Details
 
+### 01a258a1-be68-7255-b89e-f30f4ff80dfe. Lower the reading cost of the files a chunk reads most before its first commit.
+
+reading-cost printed `Rising:` in item 821's chunk: the median reading cost before a first commit was 103223 over the latest chunks against 76522 before them. Read most: `internal/engine/load/node.go` 5, `internal/runplan/runplan.go` 5, `run_test.go` 5, `README.md` 4, `run.go` 4, `cli/emit_test.go` 3, `internal/runplan/runplan_test.go` 3. `docs/reading-cost.md` holds the figures. The chunk that ships this runs `reading-cost --reset`. Which part of each file changes is not predictable before the chunk reads them.
+
+Touches:
+- `internal/engine/load/node.go`
+- `internal/runplan/runplan.go`
+- `run_test.go`
+- `run.go`
+
 ### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
 
 Chatwoot's contacts come from many countries, and Twenty's people follow their company's country. Both studies wrote one template per locale: 16 locale templates instead of 4 for Chatwoot, and 21 `--emit` flags and a `sed` script for Twenty. `{seq()}` counts per template, so each copy took its own id offset, and each copy multiplies the load cost item 818 removes.
