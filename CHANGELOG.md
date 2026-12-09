@@ -41,7 +41,7 @@ with its replacement, and each removed path, column or flag.
 - `email` in `da_DK`, `de_DE`, `en_US`, `et_EE`, `fi_FI`, `fr_FR`, `lt_LT`, `lv_LV`, `nb_NO`, `nn_NO` and `sv_SE`, written as a record, gains a column `unique` after `reserved`. Loading that record into a table without the column now fails.
 - `fr_FR.nir` draws people born abroad too: `fr_FR.department` gains a row `99`, whose `commune-code` is `99` and the last three digits of INSEE's code for a country or territory, drawn evenly from the new `fr_FR.birth-country`, such as `99104` for Sweden. Such a NIR is valid. The department is now one of 102 codes, so a seed draws other values from `fr_FR.department`, its `commune-code`, `fr_FR.nir` and its `body` than in 0.9.2.
 - `Emit` has a third field, `Per`, so a Go literal that lists its values without their names, as `Emit{"orders", 4}`, no longer compiles. Write `Emit{Template: "orders", Count: 4}`.
-- A JSON array alone on stdin now draws other values for a seed than 0.9.3 drew: the CLI runs it as the field `stdin` of the template `{"format":"{stdin}","stdin":[…]}`, which `--print-template` prints. The values it can draw are the same.
+- A JSON array of two or more items alone on stdin now draws other values for a seed than 0.9.3 drew, in a text run: the CLI runs it as the field `stdin` of the template `{"format":"{stdin}","stdin":[…]}`, which `--print-template` prints. The values it can draw are the same.
 
 ### Added
 
