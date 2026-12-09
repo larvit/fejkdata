@@ -56,7 +56,7 @@ func (in invocation) asObject(src input) string {
 	case strings.HasPrefix(trimmed, `"`):
 		return `{"format":` + trimmed + "}"
 	case !records && noFormat(trimmed):
-		return `{"format":"{stdin}","stdin":` + trimmed + "}"
+		return `{"format":"{stdin}","stdin":` + itemText(trimmed) + "}"
 	}
 	return `{"format":` + jsonText(src.template) + "}"
 }
@@ -64,6 +64,25 @@ func (in invocation) asObject(src input) string {
 // noFormat reports whether valid JSON is an array or null, which a "format" can't hold.
 func noFormat(trimmed string) bool {
 	return strings.HasPrefix(trimmed, "[") || trimmed == "null"
+}
+
+// itemText is a choice's item with each bare number and boolean, at any depth of arrays, written
+// as the string that spells it. Alone on stdin such an item is text, and so it stays: in a field,
+// Write refuses it as either text or a typed value.
+func itemText(item string) string {
+	switch {
+	case strings.HasPrefix(item, "["):
+		var items []json.RawMessage
+		_ = json.Unmarshal([]byte(item), &items) // an array within JSON that asObject found valid
+		texts := make([]string, len(items))
+		for i, nested := range items {
+			texts[i] = itemText(string(nested))
+		}
+		return "[" + strings.Join(texts, ",") + "]"
+	case strings.HasPrefix(item, `"`), strings.HasPrefix(item, "{"), item == "null":
+		return item
+	}
+	return jsonText(item)
 }
 
 // write writes template, the one in.template made of src, as the library's Write does. A lone

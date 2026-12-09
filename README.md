@@ -397,7 +397,8 @@ Five flags each replace what stdin wrote at a key: `-n` sets [`repeat`](#repeat)
 `--separator` sets `separator`. `--format` sets `output`, and `--table` and `--null-text` each
 set one setting inside it. Text on stdin that is not a JSON object becomes the `format`. In a
 text run, a JSON array or `null` can't be a `format`, so it becomes a field named `stdin` that
-the format reads.
+the format reads. A number or boolean in that array is printed as a string, as in `["1",
+"true"]`, since it is text there.
 
 Save the printed template and pipe it back in without those five flags: it renders the same
 bytes for one `--seed` and `--today`. `--seed`, `--today`, `-d` and `--no-shipped-data` don't
