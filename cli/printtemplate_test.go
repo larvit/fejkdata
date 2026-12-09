@@ -175,3 +175,10 @@ func TestReadmePrintTemplateExamplePrintsWhatItShows(t *testing.T) {
 		t.Errorf("%s = %d, %q, stderr %q; README shows %q", m[2], code, out, errb, m[3])
 	}
 }
+
+func TestListFailsWhereADataFolderIsMissing(t *testing.T) {
+	code, out, errb := runTerminal("--list", "-d", filepath.Join(t.TempDir(), "missing"))
+	if code != 1 || out != "" || !strings.Contains(errb, "missing") {
+		t.Errorf("run = %d, %q, stderr %q; want exit 1 naming the folder", code, out, errb)
+	}
+}
