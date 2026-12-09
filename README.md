@@ -1409,7 +1409,7 @@ to more than 1 048 576 renders along any path of nested repeats.
 
 The template being run is the one the CLI reads on its stdin, or the one Go's
 [`Generator.Write`](#library) is given. The `repeat` at its top is its row count. Those rows are
-streamed, so that limit doesn't hold for it: it takes any number below 4611686018427387904, which is 2^62.
+streamed, so that limit doesn't hold for it: it takes any number below 9007199254740992, which is 2^53.
 A [record](#records) may carry it too: `{ "columns": { "id": "{seq()}" }, "repeat": 2000000, "output": "csv" }`
 writes that many rows of csv. `-n` replaces it. Any other template is a value: one read by
 reference, one nested in another, or one given to Go's `NewTemplate`. Its `repeat` renders into
