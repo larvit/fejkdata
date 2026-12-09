@@ -291,6 +291,26 @@ func TestAPathThroughAChoiceOfReferencesNamesTheReferenceAndTheFix(t *testing.T)
 	}
 }
 
+func TestAPathOfTwoStepsThroughAChoiceOfReferencesNamesNoFieldThatWouldFailToo(t *testing.T) {
+	dir := writeData(t, map[string]string{
+		"who/de": `{ "format": "{name}", "name": "Hans", "home": { "format": "{city}", "city": "Bonn" } }`,
+		"who/se": `{ "format": "{name}", "name": "Sven", "home": { "format": "{city}", "city": "Umea" } }`,
+		"card":   `{ "format": "{w as l}{l.home.city}", "w": ["{/who.de}", "{/who.se}"] }`,
+	})
+	_, err := New(WithSeed(1), onTestDay, WithDataPath(dir))
+	if err == nil {
+		t.Fatal("New loaded a path of two steps through a choice of references")
+	}
+	for _, want := range []string{"{/who.de}", "is a reference", "a field that holds the value", "a table with a column that holds it"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("err = %v, want it to hold %q", err, want)
+		}
+	}
+	if strings.Contains(err.Error(), `"home"`) {
+		t.Errorf("err = %v, want no field or column named home, which a path of two steps cannot read either", err)
+	}
+}
+
 func TestANameReadTwiceInOneAlternationOrInARepeatLoads(t *testing.T) {
 	cases := []struct {
 		name  string
