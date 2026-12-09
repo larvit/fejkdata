@@ -3,7 +3,7 @@
 // load, as engine's pipeline calls them:
 //
 //  1. Compile builds each node with its syntax: Compile, CompileStruct and CompileCategory in
-//     node.go, a table in table.go, a record's columns in columns.go, an option's datatype in
+//     node.go, a template and its options in template.go, a table in table.go, a record's columns in columns.go, an option's datatype in
 //     datatype.go. format.go proves each
 //     token's grammar and field paths as it goes, with path.go walking a path.
 //  2. Bind gives each name its scope: bindNames in name.go, called by the compile.
