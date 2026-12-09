@@ -159,3 +159,19 @@ func TestRunRefusesARowCountAFloatNoLongerHoldsForTextToo(t *testing.T) {
 		t.Errorf("run = %d, %q, stderr %q; want exit 2 naming the count", code, out, errb)
 	}
 }
+
+func TestReadmePrintTemplateExamplePrintsWhatItShows(t *testing.T) {
+	readme, err := os.ReadFile(filepath.Join("..", "README.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, section, found := strings.Cut(string(readme), "\n### Print the template\n")
+	m := regexp.MustCompile("(?s)```sh\nprintf '%s' '([^']*)' \\| fejkdata( [^\n]*)\n```\n\n```text\n(.*?)```").FindStringSubmatch(section)
+	if !found || m == nil {
+		t.Fatal("README's Print the template lost its command or the text it prints")
+	}
+	code, out, errb := runOut(m[1], shellWords(m[2])...)
+	if code != 0 || out != m[3] {
+		t.Errorf("%s = %d, %q, stderr %q; README shows %q", m[2], code, out, errb, m[3])
+	}
+}
