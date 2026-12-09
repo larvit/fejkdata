@@ -15,9 +15,10 @@ import (
 // row as a record, as a RecordWriter of that format does.
 //
 // A template that is one reference from the root and nothing else, as {"format":"{/users}"}, is
-// the record that path names under a record format. "sql" and "pgcopy" with no table then write
-// to the path's last name, here users, and for any other template to records. A template that fails to load, or that is no
-// record under a record format, fails before anything is written.
+// the record that path names under a record format. With no table, "sql" and "pgcopy" write such
+// a template to the path's last name, here users, and any other template to records. A template
+// that fails to load, or that is no record under a record format, fails before anything is
+// written.
 func (f *Generator) Write(w io.Writer, template string) error {
 	f.mu.Lock()
 	run, err := engine.LoadRun(&f.root, template, "template")
@@ -66,8 +67,6 @@ func (f *Generator) recordSource(run engine.Run) (func() (*Record, error), error
 	return func() (*Record, error) { return t.Fake(), nil }, nil
 }
 
-// outputFormats builds the record format each "output" that writes records names, with its
-// settings and the table its rows go into.
 var outputFormats = map[string]func(settings map[string]string, table string) RecordFormat{
 	"csv":    func(settings map[string]string, _ string) RecordFormat { return CSV{NullText: settings["null-text"]} },
 	"json":   func(map[string]string, string) RecordFormat { return JSON{} },
@@ -86,7 +85,7 @@ func recordFormatOf(o engine.Output, reference string) (RecordFormat, error) {
 		return nil, fmt.Errorf("fejkdata: output %q writes no record", o.Formatter)
 	}
 	if null := o.Settings["null-text"]; null != "" && csvQuotes(null) {
-		return nil, fmt.Errorf(`fejkdata: output's "null-text" is %q, which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space`, null)
+		return nil, fmt.Errorf(`fejkdata: output's "null-text" is %q, which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space, and not \.`, null)
 	}
 	return format(o.Settings, tableOf(o, reference)), nil
 }
