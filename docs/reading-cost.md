@@ -4321,3 +4321,20 @@ Read most (opens and searches):
 - `cli/emit.go` 2
 - `internal/rows/rows.go` 2
 - `bench_test.go` 1
+
+## Reading cost, chunk 9ffa521ea1d2, finished 2026-12-09T02:24:13Z
+
+105133 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `cli/records.go` 6
+- `record.go` 5
+- `cli/cli_test.go` 4
+- `internal/engine/load/node.go` 4
+- `internal/engine/load/columns.go` 3
+- `recordwriter.go` 3
+- `cli/flags.go` 2
+- `internal/engine/record.go` 2
+- `cli/cli.go` 1
+- `cli/input.go` 1
