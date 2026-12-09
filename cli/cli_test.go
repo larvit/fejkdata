@@ -559,7 +559,7 @@ func TestRunRepeatStopsAtTheFirstFailedWrite(t *testing.T) {
 	done := make(chan int)
 	go func() {
 		var errb bytes.Buffer
-		done <- run("fejkdata", nil, []string{"--repeat", "9223372036854775807"}, machine(1, testDay), strings.NewReader("x"), refusingWriter{}, &errb)
+		done <- run("fejkdata", nil, []string{"--repeat", "9007199254740991"}, machine(1, testDay), strings.NewReader("x"), refusingWriter{}, &errb)
 	}()
 	select {
 	case code := <-done:
