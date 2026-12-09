@@ -2527,6 +2527,7 @@ recordwriter.go records: RecordWriter writes them framed as --format does, in th
 write.go        Write writes a template as its own repeat and output say
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /run.<template>; Emit names one, ErrRun marks a refusal
+runrows.go      runs: the rows of a template that a child reads, rendered into the table at /run.<template>
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName
 cli/            the fejkdata command, as the library call Main, or Execute over given streams, with its flag parsers and record drawer
 cmd/fejkdata/   the fejkdata binary: Main over every shipped module
