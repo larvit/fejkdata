@@ -227,13 +227,12 @@ func TestReadmeLinkedTemplatesExample(t *testing.T) {
 	}
 }
 
-// readmeRun is what a run of emits over files prints under --format sql, with seed 1.
 func readmeRun(t *testing.T, files map[string]string, emits []Emit) (string, error) {
 	t.Helper()
 	return readmeRunOver(t, writeData(t, files), emits)
 }
 
-// readmeRunOver is readmeRun over the data directory dir.
+// readmeRunOver is what a run of emits over the data directory dir prints under --format sql, with seed 1.
 func readmeRunOver(t *testing.T, dir string, emits []Emit) (string, error) {
 	t.Helper()
 	var got strings.Builder
