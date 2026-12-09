@@ -127,8 +127,9 @@ func TestReadmeExamplesLoadAndRender(t *testing.T) {
 		src := pages[name]
 		for _, at := range jsonBlock.FindAllStringSubmatchIndex(src, -1) {
 			body := src[at[2]:at[3]]
-			if strings.Contains(body, "{/run.") {
-				// Loads only in a run, which TestReadmeLinkedTemplatesExample writes.
+			if strings.Contains(body, "{/run.") || strings.Contains(body, "{/locale ") {
+				// Loads only in a run, which TestReadmeLinkedTemplatesExample writes, or beside
+				// the table it reads, which TestReadmeLocalePerRowExample writes.
 				continue
 			}
 			count++
@@ -229,6 +230,12 @@ func TestReadmeLinkedTemplatesExample(t *testing.T) {
 // readmeRun is what a run of emits over files prints under --format sql, with seed 1.
 func readmeRun(t *testing.T, files map[string]string, emits []Emit) (string, error) {
 	t.Helper()
+	return readmeRunOver(t, writeData(t, files), emits)
+}
+
+// readmeRunOver is readmeRun over the data directory dir.
+func readmeRunOver(t *testing.T, dir string, emits []Emit) (string, error) {
+	t.Helper()
 	var got strings.Builder
 	err := FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
 		for i := 0; i < e.Count; i++ {
@@ -245,11 +252,24 @@ func readmeRun(t *testing.T, files map[string]string, emits []Emit) (string, err
 		}
 		got.WriteString(";\n")
 		return nil
-	}, withShipped(), WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	}, withShipped(), WithDataPath(dir), WithSeed(1), onTestDay)
 	return got.String(), err
 }
 
 var sqlBlock = regexp.MustCompile("(?s)```sql\n(.*?)```")
+
+func TestReadmeLocalePerRowExample(t *testing.T) {
+	section := readmeSection(t, readme(t), "### A locale per row")
+	blocks, rows, want := jsonBlock.FindAllStringSubmatch(section, -1), tsvBlock.FindStringSubmatch(section), sqlBlock.FindStringSubmatch(section)
+	if len(blocks) != 3 || rows == nil || want == nil {
+		t.Fatalf("README lost the locale table, its rows, the two templates or what the run prints")
+	}
+	dir := writeFiles(t, map[string]string{"locale.tsv": rows[1], "locale.json": blocks[0][1], "contacts.json": blocks[1][1], "messages.json": blocks[2][1]})
+	emits := []Emit{{Template: "contacts", Count: 3}, {Template: "messages", Count: 4}}
+	if got, err := readmeRunOver(t, dir, emits); err != nil || got != want[1] {
+		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
+	}
+}
 
 func TestReadmeChildrenPerParentExample(t *testing.T) {
 	blocks := jsonBlock.FindAllStringSubmatch(readmeSection(t, readme(t), "### Linked templates"), -1)
