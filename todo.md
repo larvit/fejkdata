@@ -17,10 +17,9 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a258a1-be68-7255-b89e-f30f4ff80dfe | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 3 | code health by 5 | 9.7 |
-| 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 846 | 0.10.0 | 821, 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 846 | 0.10.0 | 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 842 | 0.10.0 |  | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
 | 844 | 0.10.0 | 842, 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
@@ -405,32 +404,6 @@ Touches:
 - `internal/runplan/runplan.go`
 - `run_test.go`
 - `run.go`
-
-### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
-
-Chatwoot's contacts come from many countries, and Twenty's people follow their company's country. Both studies wrote one template per locale: 16 locale templates instead of 4 for Chatwoot, and 21 `--emit` flags and a `sed` script for Twenty. `{seq()}` counts per template, so each copy took its own id offset, and each copy multiplies the load cost item 818 removes.
-
-Two forms the studies tried fail:
-
-- A name bound to a choice of references, `{w as L}` with `"w": ["{/who.de}", "{/who.us}"]`, then `{L.country}`: `no variant of this 2-way choice carries "country"`. That error is wrong, since both categories carry `country`: reword it whatever this item decides.
-- Choice items that bind the person themselves are refused, with a good error that names the fix.
-
-The studies proposed, without new grammar: let such a name read each referenced category's fields as one pick (Chatwoot), or let `/run` take a path relative to the reader's folder, so one child file serves every locale folder (Twenty). The decision against `if` stands, and the template language stays small (maintainer, 2026-12-03). Item 404 is near: it binds through an enclosing name in a choice item. A bench of users picks the spelling.
-
-What the item touches is not predictable until the bench picks the spelling: beyond the reworded error in `unreachableInChoice`, the list covers both forms the studies proposed, a name that reads through a choice of references and a `/run` path relative to the reader's folder, and names `internal/engine/load/path.go` whole.
-
-Touches:
-
-- `internal/engine/load/path.go`
-- `internal/engine/load/reference.go`: `RefSegments`
-- `internal/runplan/runplan.go`: `Plan.referenced`, `Plan.readRows`, `Plan.Files`
-- `internal/runplan/runplan_test.go`
-- `run.go`: `FakeRun` (small)
-- `run_test.go`
-- `name_test.go`
-- `reference_test.go`
-- `cli/emit_test.go`
-- `README.md`: `### Names` (small), `### Linked templates`
 
 ### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
 
