@@ -312,13 +312,38 @@ func carriedByAll(c *tree.Choice, rest []string) error {
 }
 
 // unreachableInChoice reports that a path cannot step through this choice, listing
-// what every variant does carry.
+// what every variant does carry. An item that only reads a reference carries no path, though the
+// category it reads may hold the field, so the error names that item and not a missing field.
 func unreachableInChoice(c *tree.Choice, want string) error {
+	if ref, found := referenceItem(c); found {
+		field, _, _ := strings.Cut(want, ".")
+		return fmt.Errorf("item {%s} of this %d-way choice is a reference, and a path reads only a field an item holds itself; give each item a field %q, or make the items rows of a table with a column %q", ref, len(c.Items()), field, field)
+	}
 	if len(c.Shared()) == 0 {
 		return fmt.Errorf("no variant of this %d-way choice carries %q", len(c.Items()), want)
 	}
 	offered := tree.SortedNames(c.Shared())
 	return fmt.Errorf("not every variant of this %d-way choice carries %q; all carry %v", len(c.Items()), want, offered)
+}
+
+// referenceItem is the reference that the first item of c holding nothing but one reads.
+func referenceItem(c *tree.Choice) (string, bool) {
+	for _, it := range c.Items() {
+		if ref, found := itemReference(it); found {
+			return ref, true
+		}
+	}
+	return "", false
+}
+
+// itemReference is the reference n reads, where n is a format of that one token and holds no field.
+func itemReference(n tree.Node) (string, bool) {
+	t, isTemplate := n.(*tree.Template)
+	if !isTemplate || len(t.Fields()) > 0 || len(t.Tokens()) != 1 {
+		return "", false
+	}
+	tok := t.Tokens()[0]
+	return tok.Body, tok.Kind == grammar.PathRead && len(tok.Arms) == 1 && grammar.IsRef(tok.Arms[0])
 }
 
 func provePath(n tree.Node, tail []string, head string, headSpans int) error {
