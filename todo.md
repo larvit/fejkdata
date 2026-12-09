@@ -17,11 +17,10 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 841 | 0.10.0 |  | decision | **Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.** | 3 | 2 | 2 | 5 | 5 | 4 by 3, 1 by 2 | 0.8 |
-| 817 | 0.10.0 |  |  | **Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.** | 3 | 2 | 2 | 5 | 6 | 1 by 5, 2 by 3 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 846 | 0.10.0 | 817, 821, 827, 841 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 846 | 0.10.0 | 821, 827, 841 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 840 | 0.10.0 |  | decision | **Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.** | 3 | 2 | 2 | 5 | 4 | 4 by 4, 12.3 by 1 | 1.2 |
 | 842 | 0.10.0 | 840, 841 | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
@@ -415,29 +414,6 @@ Touches:
 - `write.go`
 - `write_test.go`
 - `README.md`: `### Records`, `### Load into a database`
-
-### 817. Let a run give each parent row a set number of children, or weigh how often children pick each parent row, so every account gets 5 inboxes and a few posts draw most comments.
-
-Found by three real-world studies (Supabase, Chatwoot, Lemmy). `{/run.<parent> as p}` picks a parent row evenly, so:
-
-- Chatwoot needed exactly 5 inboxes per account and got them only by id arithmetic, `{calc(s / 5 + 0.4, 0)}`. With 12,000 contact_inboxes over 10,000 contacts, 3,004 contacts got none.
-- Lemmy's speed test needs skew: a real instance has many silent posts and a few with thousands of comments. Even picks gave every post about the same count. The workaround was copies of the post template per tier, with id ranges that every other template must match.
-- Supabase needed exactly one `auth.identities` row per user. It used `INSERT … SELECT` after the load, which suits a row derived whole from its parent.
-
-Keep it out of the template language, as the maintainer decided for sums and counts across rows (2026-12-03). The studies suggested two forms, both outside the grammar: a count per parent on `--emit`, such as `--emit inboxes=5/accounts`, and a parent column named as the weight its children pick by, as a table's `weight` option does, such as `"run-weight": "activity"`. A bench of users picks the spelling. Seeded output must stay the same for a given seed (goal 9). The README's "Linked templates" says how children spread today, and shows `INSERT … SELECT` for a row per parent.
-
-What the item touches is not predictable until the bench picks the spelling: the list covers both forms the studies suggested, a count per parent on `--emit` and a parent column as the weight, and names `cli/emit.go` and `internal/runplan/runplan.go` whole.
-
-Touches:
-
-- `cli/emit.go`
-- `cli/cli.go`: `usage` (small)
-- `cli/emit_test.go`
-- `run.go`: `Emit`, `FakeRun`, `runOf.generator` (small), `keepInto`
-- `run_test.go`
-- `internal/runplan/runplan.go`
-- `internal/runplan/runplan_test.go`
-- `README.md`: `## CLI` (small), `### Linked templates`, `### Linked templates in Go` (small)
 
 ### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
 
