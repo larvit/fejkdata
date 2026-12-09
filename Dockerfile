@@ -107,7 +107,7 @@ COPY --from=cli /fejkdata /fejkdata
 RUN cd /npm-package && FEJKDATA_CLI=/fejkdata bun test --timeout 60000 render.test.js && touch /tested
 
 # Deno imports the package over HTTP, as a browser does, and from disk.
-FROM denoland/deno:2.9.8 AS npm-package-deno
+FROM denoland/deno:2.9.9 AS npm-package-deno
 COPY --from=npm-package-built /npm-package/ /npm-package/
 RUN cd /npm-package && deno test --no-check --no-lock --allow-net --allow-read --allow-import load.deno.js && touch /tested
 
