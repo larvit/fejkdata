@@ -11,7 +11,7 @@ import (
 )
 
 // Run is a template as a run writes it. Only the template being run declares a run: on a template
-// read by reference "repeat" composes one string, under MaxRepeat, and "output" does nothing.
+// read by reference "repeat" composes one string, under MaxRepeat, and "output" is checked and then ignored.
 type Run struct {
 	Template  jsonvalue.Value // the template without its "repeat", "separator" and "output"
 	Repeat    int             // the rows to write, which MaxRepeat doesn't cap
@@ -37,8 +37,8 @@ var outputSettings = map[string][]string{
 	"tsv":    nil,
 }
 
-// maxRunRepeat is the first row count a run refuses. A JSON number is a float64, which holds no
-// whole number between 2^63-1024 and 2^63, where an int overflows, so the limit stands clear of it.
+// maxRunRepeat is the first row count a run refuses. A repeat is read as a float64, and one of
+// 2^63 doesn't convert to an int. 2^62 is a round limit well below that.
 const maxRunRepeat = 1 << 62
 
 // SplitRun reads v as the template a run writes, taking the run's keys off its top.
@@ -125,8 +125,8 @@ func settingsOf(name string, taken []string, held any) (map[string]string, error
 	return settings, nil
 }
 
-// outputIsAnOption ends the error for an "output" that names no formatter, which a field of
-// that name written before "output" was an option gets.
+// outputIsAnOption ends the error for an "output" that names no formatter. A template written
+// before "output" was an option, with a field of that name, gets that error.
 const outputIsAnOption = `output is an option, so a field cannot be named "output"`
 
 // outputParts splits a written "output" into its formatter's name and what the name holds: no

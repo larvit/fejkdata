@@ -1413,7 +1413,7 @@ streamed, so that limit doesn't hold for it: it takes any number below 461168601
 A [record](#records) may carry it too: `{ "columns": { "id": "{seq()}" }, "repeat": 2000000, "output": "csv" }`
 writes that many rows of csv. `-n` replaces it. Any other template is a value: one read by
 reference, one nested in another, or one given to Go's `NewTemplate`. Its `repeat` renders into
-one string, under the limit.
+one string, under the limit. A record given to Go's `NewRecordTemplate` refuses a `repeat`.
 
 ### Output
 
@@ -1427,13 +1427,13 @@ format, `csv`, `json`, `ndjson`, `pgcopy`, `sql` or `tsv`.
 Writes a header and three rows, e.g. `id,name`, `1,Bo`, `2,Ada`, `3,Ada`. A formatter's settings go in an object
 under its name: `{ "sql": { "table": "app.users" } }` and `{ "pgcopy": { "table": "app.users" } }`
 name the table, and `{ "csv": { "null-text": "NULL" } }` spells a [null](#null). A setting
-another formatter takes fails to load, and so does a `null-text` that csv would quote. A `separator` beside a record format does nothing. Without a `table`, `sql` and `pgcopy` write to `records`, or
+another formatter takes fails to load, and so does a `null-text` that csv would quote. A record format ignores a `separator`. Without a `table`, `sql` and `pgcopy` write to `records`, or
 to the last name of the path where the template is one reference, as `{ "format": "{/users}", "output": "sql" }` is.
 
 The CLI's `--format` replaces `output`, and `--table` and `--null-text` are its settings. Without
-`--format`, each of the two sets its setting in the template's own `output`. In Go,
-[`Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
-template being run does nothing. `output` is an option, so a field can't have that name.
+`--format`, each of the two sets its setting in the template's own `output`. Go's
+[`Generator.Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
+template being run is checked and then ignored. `output` is an option, so a field can't have that name.
 
 ### Datatype
 

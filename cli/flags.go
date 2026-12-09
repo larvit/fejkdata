@@ -283,7 +283,7 @@ func (in invocation) checkNullText(f recordFormat, records bool) error {
 	_ = w.Write([]string{in.nullText})
 	w.Flush()
 	if in.nullText != "" && b.String() != in.nullText+"\n" {
-		return fmt.Errorf("--null-text %q would be quoted in csv, and a quoted field loads as text; use one with no comma, quote, line break or leading space", in.nullText)
+		return fmt.Errorf("--null-text %q would be quoted in csv, and a quoted field loads as text; use one with no comma, quote, line break or leading space, and not \\.", in.nullText)
 	}
 	return nil
 }

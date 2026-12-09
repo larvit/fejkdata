@@ -45,7 +45,7 @@ func writeTemplate(f *fejkdata.Generator, template string, w io.Writer) error {
 }
 
 // overOutput is in with the format and settings of object's own "output", and whether the CLI
-// knows that format: text or a record format, holding an object of settings.
+// can read it: its formatter is text or a record format, alone or over an object of settings.
 func (in invocation) overOutput(object string) (invocation, bool) {
 	for name, settings := range namedOutput(object) {
 		_, records := recordFormats[name]
@@ -55,9 +55,9 @@ func (in invocation) overOutput(object string) (invocation, bool) {
 	return in, false
 }
 
-// namedOutput is object's "output" as the one formatter it names over the settings written for
-// it: text where the object has none, no settings under a bare name, and nothing where it is
-// neither a name nor an object with one key.
+// namedOutput maps the formatter that object's "output" names to the settings written for it:
+// text where the object has no "output", no settings under a bare name, and nil where the
+// "output" is neither a name nor an object with one key.
 func namedOutput(object string) map[string]map[string]json.RawMessage {
 	var top struct {
 		Output json.RawMessage `json:"output"`
