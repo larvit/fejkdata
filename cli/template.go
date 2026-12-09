@@ -20,7 +20,7 @@ func isObject(template string) bool {
 
 // template is the template the run writes: stdin's, as an object, after each given flag has
 // replaced the key it sets. An "output" the CLI can't read stays as written, for Write to refuse,
-// under the "repeat" and "separator" the flags set.
+// with the "repeat" and "separator" the flags set.
 func (in invocation) template(src input) (string, error) {
 	in.templateRead = true
 	object := src.template
@@ -68,7 +68,7 @@ func noFormat(trimmed string) bool {
 
 // write writes template, the one in.template made of src, as the library's Write does. A lone
 // reference under --format that draws no record is a runtime error until todo.md item 129, and
-// any other refusal of Write's is reported as misuse.
+// templateError says what any other refusal of Write's is.
 func (in invocation) write(f *fejkdata.Generator, src input, template string, w io.Writer) error {
 	out := &firstRefusal{w: w}
 	err := f.Write(out, template)

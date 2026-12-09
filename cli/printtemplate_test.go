@@ -175,7 +175,7 @@ func TestAnArrayOrNullUnderARecordFormatIsRefused(t *testing.T) {
 	}
 }
 
-func TestPrintTemplateKeepsTheFlagsOverAnOutputTheCLICannotRead(t *testing.T) {
+func TestPrintTemplateKeepsTheRepeatOverAnOutputTheCLICannotRead(t *testing.T) {
 	const want = `{"format":"x","output":"xml","repeat":3}` + "\n"
 	if code, out, _ := runOut(`{"format":"x","output":"xml"}`, "-n", "3", "--print-template"); code != 0 || out != want {
 		t.Errorf("run = %d, %q; want %q", code, out, want)
