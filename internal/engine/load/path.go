@@ -316,8 +316,7 @@ func carriedByAll(c *tree.Choice, rest []string) error {
 // category it reads may hold the field, so the error names that item and not a missing field.
 func unreachableInChoice(c *tree.Choice, want string) error {
 	if ref, found := referenceItem(c); found {
-		field, _, _ := strings.Cut(want, ".")
-		return fmt.Errorf("item {%s} of this %d-way choice is a reference, and a path reads only a field an item holds itself; give each item a field %q, or make the items rows of a table with a column %q", ref, len(c.Items()), field, field)
+		return fmt.Errorf("item {%s} of this %d-way choice is a reference, and a path reads only a field an item holds itself; %s", ref, len(c.Items()), fixForReferenceItems(want))
 	}
 	if len(c.Shared()) == 0 {
 		return fmt.Errorf("no variant of this %d-way choice carries %q", len(c.Items()), want)
@@ -326,7 +325,15 @@ func unreachableInChoice(c *tree.Choice, want string) error {
 	return fmt.Errorf("not every variant of this %d-way choice carries %q; all carry %v", len(c.Items()), want, offered)
 }
 
-// referenceItem is the reference that the first item of c holding nothing but one reads.
+// fixForReferenceItems names no field for a path of two steps or more: neither a field nor a
+// column is read that deep, so one named after the path's first step would fail too.
+func fixForReferenceItems(want string) string {
+	if strings.Contains(want, ".") {
+		return "give each item a field that holds the value, or make the items rows of a table with a column that holds it"
+	}
+	return fmt.Sprintf("give each item a field %q, or make the items rows of a table with a column %q", want, want)
+}
+
 func referenceItem(c *tree.Choice) (string, bool) {
 	for _, it := range c.Items() {
 		if ref, found := itemReference(it); found {
@@ -336,7 +343,6 @@ func referenceItem(c *tree.Choice) (string, bool) {
 	return "", false
 }
 
-// itemReference is the reference n reads, where n is a format of that one token and holds no field.
 func itemReference(n tree.Node) (string, bool) {
 	t, isTemplate := n.(*tree.Template)
 	if !isTemplate || len(t.Fields()) > 0 || len(t.Tokens()) != 1 {
