@@ -19,7 +19,8 @@ func isObject(template string) bool {
 }
 
 // template is the template the run writes: stdin's, as an object, after each given flag has
-// replaced the key it sets. An "output" the CLI can't read stays as written, for Write to refuse.
+// replaced the key it sets. An "output" the CLI can't read stays as written, for Write to refuse,
+// under the "repeat" and "separator" the flags set.
 func (in invocation) template(src input) (string, error) {
 	in.templateRead = true
 	object := src.template
@@ -28,7 +29,8 @@ func (in invocation) template(src input) (string, error) {
 	} else if !in.formatSet {
 		var known bool
 		if in, known = in.overOutput(object); !known {
-			return object, nil
+			in.tableSet, in.nullSet = false, false
+			return withKeys(object, in.keys()), nil
 		}
 	}
 	if err := in.checkRecordFlags(); err != nil {
@@ -41,8 +43,9 @@ func (in invocation) template(src input) (string, error) {
 // to set: text or a JSON string is the object's "format". A lone reference under a record format
 // is that reference alone, without the newline echo ends it with, so Write reads it as the record
 // the path names. A JSON array or null can't be a "format", so it is a field that the format
-// reads. Such a field draws other values for a seed than the array alone did, and every run wraps
-// it, so that a flag doesn't change what a seed draws.
+// reads. Every text run wraps it so, since the field draws other values for a seed than the array
+// alone would, and a flag must not change what a seed draws. Under a record format it stays the
+// text it is, which Write refuses for having no columns.
 func (in invocation) asObject(src input) string {
 	trimmed := strings.Trim(src.template, jsonSpace)
 	_, records := recordFormats[in.format]
@@ -52,15 +55,20 @@ func (in invocation) asObject(src input) string {
 	case !json.Valid([]byte(trimmed)):
 	case strings.HasPrefix(trimmed, `"`):
 		return `{"format":` + trimmed + "}"
-	case strings.HasPrefix(trimmed, "[") || trimmed == "null":
+	case !records && noFormat(trimmed):
 		return `{"format":"{stdin}","stdin":` + trimmed + "}"
 	}
 	return `{"format":` + jsonText(src.template) + "}"
 }
 
+// noFormat reports whether valid JSON is an array or null, which a "format" can't hold.
+func noFormat(trimmed string) bool {
+	return strings.HasPrefix(trimmed, "[") || trimmed == "null"
+}
+
 // write writes template, the one in.template made of src, as the library's Write does. A lone
 // reference under --format that draws no record is a runtime error until todo.md item 129, and
-// any other template that Write refuses is misuse.
+// any other refusal of Write's is reported as misuse.
 func (in invocation) write(f *fejkdata.Generator, src input, template string, w io.Writer) error {
 	out := &firstRefusal{w: w}
 	err := f.Write(out, template)

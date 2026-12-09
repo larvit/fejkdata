@@ -32,7 +32,7 @@ var flagDefs = []flagDef{
 	{"out-dir", "", true, func(in *invocation, v string) error { in.outDir, in.outDirSet = v, true; return nil }},
 	{"print-template", "", false, func(in *invocation, _ string) error { in.printTemplate = true; return nil }},
 	{"repeat", "n", true, func(in *invocation, v string) error {
-		n, err := ParseRepeat(v)
+		n, err := parseRowCount(v)
 		in.repeat, in.repeatSet = n, err == nil
 		return named("--repeat", err)
 	}},
@@ -80,12 +80,25 @@ func ParseToday(text string) (time.Time, error) {
 	return day, nil
 }
 
-// ParseRepeat reads a count of renders as --repeat and --emit do: any int from 0 up. --repeat
-// streams each render, so its count costs time, not memory.
+// ParseRepeat reads a count of renders as --emit does: any int from 0 up.
 func ParseRepeat(text string) (int, error) {
 	n, err := strconv.Atoi(text)
 	if err != nil || n < 0 {
 		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", math.MaxInt, text)
+	}
+	return n, nil
+}
+
+// maxRowCount is the largest "repeat" that Write takes at the top of a template: a JSON number
+// is read as a float64, which holds each whole number up to it exactly.
+const maxRowCount = 1<<53 - 1
+
+// parseRowCount reads --repeat, which sets the template's "repeat", so it takes the counts that
+// key does. The run streams each render, so the count costs time, not memory.
+func parseRowCount(text string) (int, error) {
+	n, err := strconv.Atoi(text)
+	if err != nil || n < 0 || n > maxRowCount {
+		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", maxRowCount, text)
 	}
 	return n, nil
 }

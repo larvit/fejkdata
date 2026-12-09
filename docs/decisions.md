@@ -272,10 +272,11 @@ A `--data-path` category replaces a shipped one without saying so, against goal 
 A repeat in a template, alone or nested, may ask for at most 1 048 576 renders along any
 one path. The `repeat` at the top of the template being run is outside that cap: it is the run's
 row count, streamed, and takes any whole number below 2^53, since a JSON number is read as a float64, which holds each of those exactly and rounds some above them to another count
-("Everything is a template"). `--repeat` over a JSON object on stdin sets that key, so it takes
-the same range there. A count given outside a template takes any whole number from 0 to
-9223372036854775807, Go's largest `int`: the CLI's `--repeat` and `--emit`, the npm and
-Python packages' `repeat` option, and Go's `Emit.Count`. How large each render is
+("Everything is a template"). `--repeat` sets that key whatever stdin holds, so it takes
+the same range, and so does the `repeat` option of the npm and Python packages' `render`, which
+sets `--repeat`. A count given outside a template takes any whole number from 0 to
+9223372036854775807, Go's largest `int`: the CLI's `--emit`, the npm package's `records`, and
+Go's `Emit.Count`. How large each render is
 stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
 loaded without complaint. A byte estimate would need every builtin to declare a width to
 fence a shape no data comes near, and the harm lands on the author who wrote it. Serves
