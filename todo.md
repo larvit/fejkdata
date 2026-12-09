@@ -1780,6 +1780,8 @@ Open, for this item to settle:
 
 `internal/engine/load/table.go`'s `routeThrough` and `internal/engine/render/path.go`'s `drawAcrossTables` are places the comprehension seats found hard: where this item changes one, it makes that place easier to read.
 
+Item 821's product-owner review asked for more than a child's draw: two columns of one pick from a locale's row, such as a first name, a last name and an email of one person, or a postal code and a city as separate columns. Today a cell holds no fields and binds no name, so the README tells the reader to print both from a category of their own in one cell. A selector that reads a name gives this too, as `{/locale[l.code].person as p}{p.first}`, where a cell that reads a reference can be stepped into; settle that with this item.
+
 ### 847. Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.
 
 Today a record whose `format` holds `{n unique 2 joined ',' as q}` beside an integer column `n` loads, and the column writes the joined members, such as `1,3`, bare where JSON or SQL wants one number. A binding to a where clause that may print its fallback or an empty text does the same. The column holds the binding's text, not what its field renders, so the type's proof of the field doesn't cover it. The item makes the load fail and name the column and the binding. `holdsItsField` in `internal/engine/sources.go` already tells such a column, so that a run's child proves it by its cells; a pull request's auto-reviewer and the stability pass found both on item 825's chunk. Scored L 2, E 2, I 2: one check in the load's column proof, and a wrong value in one unusual template.
