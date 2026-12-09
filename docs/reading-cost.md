@@ -4287,3 +4287,37 @@ Read most (opens and searches):
 - `docs/decisions.md` 1
 - `internal/engine/load/reference.go` 1
 - `record.go` 1
+
+## Reading cost, chunk 60b312dda46a, finished 2026-12-08T23:38:36Z
+
+65601 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/grammar/where_test.go` 4
+- `internal/grammar/where.go` 3
+- `unique_test.go` 3
+- `where_test.go` 3
+- `cli/cli_test.go` 2
+- `idoperand_test.go` 2
+- `internal/grammar/format.go` 2
+- `internal/grammar/identifier.go` 2
+- `README.md` 1
+- `builtins_test.go` 1
+
+## Reading cost, chunk 8defc1f26b22, finished 2026-12-09T01:51:19Z
+
+110516 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/load/node.go` 5
+- `internal/runplan/runplan.go` 5
+- `run_test.go` 5
+- `README.md` 4
+- `run.go` 4
+- `cli/emit_test.go` 3
+- `internal/runplan/runplan_test.go` 3
+- `cli/emit.go` 2
+- `internal/rows/rows.go` 2
+- `bench_test.go` 1
