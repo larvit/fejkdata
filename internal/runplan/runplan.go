@@ -42,7 +42,7 @@ type Plan struct {
 	// per is, by template with a Per, the template its Per names.
 	per map[string]string
 	// drawn is, by category, each template it draws a row of over all that template's rows, with no
-	// where clause and no distinct draw, as it renders, itself or through a category it references.
+	// where clause and no unique draw, as it renders, itself or through a category it references.
 	// Only such a draw reads the row a Per fixes. rows holds more: where orders draws a row of customers, and customers
 	// one of regions, rows lists regions under orders too, and drawn doesn't.
 	drawn map[string]map[string]bool

@@ -94,11 +94,11 @@ func FolderAt(root *tree.Folder, segs []string) (*tree.Folder, int) {
 func RefSpellings(toks []grammar.Token) []string { return spellings(toks, grammar.IsRef) }
 
 // WholeRefSpellings returns the reference spellings a format reads or binds with no where clause
-// and no distinct draw: each such read of a table draws one row over the whole table.
+// and no unique draw: each such read of a table draws one row over the whole table.
 func WholeRefSpellings(toks []grammar.Token) []string {
 	var whole []grammar.Token
 	for _, tok := range toks {
-		if tok.Where == nil && tok.Distinct == nil {
+		if tok.Where == nil && tok.Unique == nil {
 			whole = append(whole, tok)
 		}
 	}

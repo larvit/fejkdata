@@ -12,7 +12,7 @@ import (
 // CategoryReads is a category Compile compiles, and the path from the root of each reference its
 // templates spell, then of each linked table their paths step into. Named is the path from the root
 // of each read through a name bound to a reference, as nameReads gives it. Whole is those of Reads
-// that a template spells with no where clause and no distinct draw.
+// that a template spells with no where clause and no unique draw.
 type CategoryReads struct {
 	Path  string
 	Reads [][]string

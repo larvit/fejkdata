@@ -45,7 +45,7 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // the number that column holds, as a table's "weight" weighs its rows. An emit whose Per names its
 // parent instead writes Count records for each record of that parent, in the parent's order: its
 // record i, counted from 0, reads the parent's record i/Count wherever it reads the parent,
-// whatever the weight. A read with a where clause or a distinct draw still picks among all the
+// whatever the weight. A read with a where clause or a unique draw still picks among all the
 // parent's records.
 //
 // FakeRun calls write once per emit, with Count as the records to write in all: an emit of 5 per
