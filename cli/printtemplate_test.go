@@ -152,3 +152,10 @@ func TestReadmeCommandsRenderTheSameFromTheirPrintedTemplate(t *testing.T) {
 		}
 	}
 }
+
+func TestRunRefusesARowCountAFloatNoLongerHoldsForTextToo(t *testing.T) {
+	code, out, errb := runOut("x", "-n", "9007199254740992")
+	if code != 2 || out != "" || !strings.Contains(errb, "9007199254740992") {
+		t.Errorf("run = %d, %q, stderr %q; want exit 2 naming the count", code, out, errb)
+	}
+}
