@@ -819,13 +819,13 @@ func TestARecordsWeightNamesAColumnOrAHiddenField(t *testing.T) {
 
 func TestFakeRunAPersFakeReturnsAnErrorPastItsCount(t *testing.T) {
 	var past error
-	err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 1, Per: "customers"}}, func(e Emit, fake func() (*Record, error)) error {
+	err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 2, Per: "customers"}}, func(e Emit, fake func() (*Record, error)) error {
 		for i := 0; i <= e.Count && e.Template == "orders"; i++ {
 			_, past = fake()
 		}
 		return nil
 	}, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
-	if want := "orders holds 1 records for each of the 2 of customers"; err != nil || past == nil || !strings.Contains(past.Error(), want) {
+	if want := "orders holds 2 records for each of the 2 of customers"; err != nil || past == nil || !strings.Contains(past.Error(), want) {
 		t.Fatalf("FakeRun = %v, and the fake past its count = %v, want an error saying %q", err, past, want)
 	}
 }
