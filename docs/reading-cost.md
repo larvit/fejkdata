@@ -4338,3 +4338,22 @@ Read most (opens and searches):
 - `internal/engine/record.go` 2
 - `cli/cli.go` 1
 - `cli/input.go` 1
+
+## Reading cost, chunk d2d0d6fa9c49, finished 2026-12-09T07:08:57Z
+
+98788 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 10
+- `cli/cli.go` 5
+- `cli/flags.go` 4
+- `cli/template.go` 3
+- `write.go` 3
+- `cli/emit.go` 2
+- `cli/input.go` 2
+- `cli/records.go` 2
+- `cli/report.go` 2
+- `cli/template_test.go` 2
+
+## Reading cost reset, 2026-12-09T07:11:20Z
