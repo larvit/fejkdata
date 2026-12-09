@@ -530,14 +530,14 @@ func TestRunRepeatOfZeroStillRefusesAReferenceToNothing(t *testing.T) {
 	}
 }
 
-func TestRunRepeatRefusesACountBelowZeroOrPastAnInt(t *testing.T) {
+func TestRunRepeatRefusesACountBelowZeroOrPastItsRange(t *testing.T) {
 	for _, args := range [][]string{
 		{"--repeat", "9223372036854775808"},
 		{"-n", "-1"},
 	} {
 		t.Run(argsName(args), func(t *testing.T) {
 			code, out, errb := runOut("{/sv_SE.word}", args...)
-			if code != 2 || out != "" || !strings.Contains(errb, "an integer from 0 to 9223372036854775807") {
+			if code != 2 || out != "" || !strings.Contains(errb, "an integer from 0 to 9007199254740991") {
 				t.Errorf("run(%v) = %d, %q, %q, want misuse naming the range", args, code, out, errb)
 			}
 		})

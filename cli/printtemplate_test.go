@@ -109,7 +109,7 @@ func withoutKeyFlags(args []string) []string {
 
 // TestReadmeCommandsRenderTheSameFromTheirPrintedTemplate runs each command the README pipes a
 // template into, and then the template --print-template prints for it with none of the flags that
-// set a key. The data folders the README builds are readmeData's stand-ins: the test compares two
+// set a key. readmeData stands in for the data folders the README builds: the test compares two
 // runs over one folder, whatever it holds.
 func TestReadmeCommandsRenderTheSameFromTheirPrintedTemplate(t *testing.T) {
 	readme, err := os.ReadFile(filepath.Join("..", "README.md"))
@@ -153,10 +153,32 @@ func TestReadmeCommandsRenderTheSameFromTheirPrintedTemplate(t *testing.T) {
 	}
 }
 
-func TestRunRefusesARowCountAFloatNoLongerHoldsForTextToo(t *testing.T) {
-	code, out, errb := runOut("x", "-n", "9007199254740992")
-	if code != 2 || out != "" || !strings.Contains(errb, "9007199254740992") {
-		t.Errorf("run = %d, %q, stderr %q; want exit 2 naming the count", code, out, errb)
+func TestRepeatFlagRefusesACountFrom2To53WhateverStdinHolds(t *testing.T) {
+	const want = `--repeat needs an integer from 0 to 9007199254740991, got "9007199254740992"`
+	for _, args := range [][]string{
+		{"x", "-n", "9007199254740992"},
+		{"{sv_SE.address}", "-n", "9007199254740992", "--format", "csv"},
+		{`{"format":"x"}`, "-n", "9007199254740992"},
+	} {
+		code, out, errb := runOut(args[0], args[1:]...)
+		if code != 2 || out != "" || !strings.Contains(errb, want) {
+			t.Errorf("%q: run = %d, %q, stderr %q; want exit 2 and %q", args, code, out, errb, want)
+		}
+	}
+}
+
+func TestAnArrayOrNullUnderARecordFormatIsRefused(t *testing.T) {
+	for _, stdin := range []string{`["a","b"]`, "null"} {
+		if code, out, _ := runOut(stdin, "--format", "csv"); code != 2 || out != "" {
+			t.Errorf("%s under csv: run = %d, %q; want exit 2 and no output", stdin, code, out)
+		}
+	}
+}
+
+func TestPrintTemplateKeepsTheFlagsOverAnOutputTheCLICannotRead(t *testing.T) {
+	const want = `{"format":"x","output":"xml","repeat":3}` + "\n"
+	if code, out, _ := runOut(`{"format":"x","output":"xml"}`, "-n", "3", "--print-template"); code != 0 || out != want {
+		t.Errorf("run = %d, %q; want %q", code, out, want)
 	}
 }
 
