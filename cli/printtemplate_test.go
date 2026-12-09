@@ -66,6 +66,7 @@ func TestAnArrayOfNumbersAndBooleansOnStdinPrintsEachAsText(t *testing.T) {
 		`[1.50]`:             {"1.50"},
 		`[true]`:             {"true"},
 		`[[7]]`:              {"7"},
+		"[ 5 , [ 5 ] ]":      {"5"},
 		`[false,false]`:      {"false"},
 		`[[-2,-2],"-2"]`:     {"-2"},
 		`[null,null]`:        {""},
