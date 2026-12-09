@@ -347,7 +347,7 @@ these paths; a template reads one as `{/path}`.
 | `--no-shipped-data` | load only the `--data-path` directories |
 | `-s`, `--seed N` | same seed, date, data and versions: identical output (default: a random seed) |
 | `--today DAY` | the date to treat as today, as `YYYY-MM-DD` from year 1000 on; ages in [`{born(…)}`](#functions), and so in `sv_SE.personnummer` and `sv_SE.person`, count from it, as does `today` in a [`{date(…)}`](#dates-around-today) bound (default: the system's date, so those draws change as days pass); give it beside `--seed` to repeat a run's output on a later day |
-| `-n`, `--repeat N` | render the template N times (0 or more), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv`. It replaces the [`repeat`](#repeat) at the top of a JSON object on stdin |
+| `-n`, `--repeat N` | render the template N times (0 to 9007199254740991), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv`. It replaces the [`repeat`](#repeat) at the top of a JSON object on stdin |
 | `--separator S` | between repeated renders (default empty); refused with a record format, which has its own separators, whether `--format` names it or the `output` of a JSON object on stdin. It replaces the `separator` at the top of a JSON object on stdin |
 | `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array). It replaces the [`output`](#output) at the top of a JSON object on stdin |
 | `--emit T=N` | write `N` records of the category `T`, as one of a run's [linked templates](#linked-templates) (repeatable); needs a record `--format`, and is refused beside `--repeat` and a template on stdin |
@@ -383,7 +383,7 @@ template holding one from a quoted heredoc or a file. The rest of stdin's rules 
 ### Print the template
 
 `--print-template` prints the template that stdin and the flags make, as one JSON object, and
-draws nothing:
+doesn't draw anything:
 
 ```sh
 printf '%s' '{/sv_SE.word}' | fejkdata -n 3 --separator ', ' --print-template
@@ -393,12 +393,17 @@ printf '%s' '{/sv_SE.word}' | fejkdata -n 3 --separator ', ' --print-template
 {"format":"{/sv_SE.word}","repeat":3,"separator":", "}
 ```
 
-Each flag sets one key, and replaces what stdin wrote there: `-n` sets [`repeat`](#repeat),
-`--separator` sets `separator`, and `--format`, `--table` and `--null-text` set `output`. Stdin
-that is no JSON object becomes the `format`. A JSON array or `null` can't be a `format`, so it
-becomes a field named `stdin` that the format reads. Save the printed template, pipe it back in
-without those flags, and it renders the same bytes for one `--seed` and `--today`. `--seed`,
-`--today` and `-d` set no key, so give them again.
+Each of these flags replaces what stdin wrote at its key: `-n` sets [`repeat`](#repeat) and
+`--separator` sets `separator`. `--format` sets `output`, and `--table` and `--null-text` each
+set one setting inside it. Text on stdin that is not a JSON object becomes the `format`. A JSON
+array or `null` can't be a `format`, so it becomes a field named `stdin` that the format reads.
+
+Save the printed template and pipe it back in without those flags: it renders the same bytes
+for one `--seed` and `--today`. `--seed`, `--today`, `-d` and `--no-shipped-data` don't set a
+key, so give them again.
+
+`--print-template` doesn't load any data, so it doesn't check the template: it prints one that
+names a path no module ships, and the run that follows refuses it.
 
 ### For coding agents
 

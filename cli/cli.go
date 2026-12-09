@@ -107,10 +107,10 @@ that reads /run loads only under --emit.
                          exit: -n sets its repeat, --separator its separator, and --format, --table
                          and --null-text its output. Piped back in with no such flag, it renders the
                          same for one seed and day
-  -n, --repeat N         render the template N times, 0 or more (default 1); 0 prints nothing,
-                         [] under --format json, or the header under --format csv or tsv; where stdin
-                         is a JSON object, -n, --separator and --format replace the repeat, separator
-                         and output it holds
+  -n, --repeat N         render the template N times, 0 to 9007199254740991 (default 1); 0 prints
+                         nothing, [] under --format json, or the header under --format csv or tsv;
+                         where stdin is a JSON object, -n, --separator and --format replace the
+                         repeat, separator and output it holds
   -s, --seed N           same seed, date, data and versions: identical output (default: a random seed)
       --separator S      string between repeated renders (default empty); refused with a record
                          format, which has its own separators, whether --format names it or the
