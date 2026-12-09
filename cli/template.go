@@ -18,30 +18,59 @@ func isObject(template string) bool {
 	return strings.HasPrefix(trimmed, "{") && json.Valid([]byte(trimmed))
 }
 
-// writeObject writes the JSON object on stdin as the library's Write does, after each given
-// flag has replaced the key it sets. An "output" the CLI can't read stays as written, for Write
-// to refuse.
-func (in invocation) writeObject(f *fejkdata.Generator, object string, w io.Writer) error {
+// template is the template the run writes: stdin's, as an object, after each given flag has
+// replaced the key it sets. An "output" the CLI can't read stays as written, for Write to refuse.
+func (in invocation) template(src input) (string, error) {
 	in.templateRead = true
-	if !in.formatSet {
+	object := src.template
+	if !isObject(object) {
+		object = in.asObject(src)
+	} else if !in.formatSet {
 		var known bool
 		if in, known = in.overOutput(object); !known {
-			return writeTemplate(f, object, w)
+			return object, nil
 		}
 	}
 	if err := in.checkRecordFlags(); err != nil {
-		return flagError{err}
+		return "", flagError{err}
 	}
-	return writeTemplate(f, withKeys(object, in.keys()), w)
+	return withKeys(object, in.keys()), nil
 }
 
-func writeTemplate(f *fejkdata.Generator, template string, w io.Writer) error {
+// asObject is stdin that is no JSON object as the object that means the same, so a flag has a key
+// to set: text or a JSON string is the object's "format". A lone reference under a record format
+// is that reference alone, without the newline echo ends it with, so Write reads it as the record
+// the path names. A JSON array or null can't be a "format", so it is a field that the format
+// reads. Such a field draws other values for a seed than the array alone did, and every run wraps
+// it, so that a flag doesn't change what a seed draws.
+func (in invocation) asObject(src input) string {
+	trimmed := strings.Trim(src.template, jsonSpace)
+	_, records := recordFormats[in.format]
+	switch {
+	case records && src.record != "":
+		return `{"format":` + jsonText("{/"+src.record+"}") + "}"
+	case !json.Valid([]byte(trimmed)):
+	case strings.HasPrefix(trimmed, `"`):
+		return `{"format":` + trimmed + "}"
+	case strings.HasPrefix(trimmed, "[") || trimmed == "null":
+		return `{"format":"{stdin}","stdin":` + trimmed + "}"
+	}
+	return `{"format":` + jsonText(src.template) + "}"
+}
+
+// write writes template, the one in.template made of src, as the library's Write does. A lone
+// reference under --format that draws no record is a runtime error until todo.md item 129, and
+// any other template that Write refuses is misuse.
+func (in invocation) write(f *fejkdata.Generator, src input, template string, w io.Writer) error {
 	out := &firstRefusal{w: w}
 	err := f.Write(out, template)
-	if err == nil || out.err != nil {
+	switch {
+	case err == nil || out.err != nil:
 		return err
+	case src.record != "" && in.format != "text" && !isObject(src.template):
+		return drawnAlone(err)
 	}
-	return templateError(err)
+	return templateError(spacedReference(src.template, err))
 }
 
 // overOutput is in with the format and settings of object's own "output", and whether the CLI

@@ -71,20 +71,6 @@ func listNames(names []string) string {
 	return strings.Join(names[:len(names)-1], ", ") + " or " + names[len(names)-1]
 }
 
-// recordStream builds the record drawer for the input, plus the table --format sql or pgcopy
-// writes to.
-func (in invocation) recordStream(f *fejkdata.Generator, src input) (func() (*fejkdata.Record, error), string, error) {
-	record, err := src.drawer(f)
-	if err != nil {
-		return nil, "", err
-	}
-	table := in.table
-	if table == "" {
-		table = defaultTable(src.record)
-	}
-	return record, table, nil
-}
-
 // RecordDrawer draws template's records as --format does: the record a path names where
 // template is one reference from the root and nothing else, else template's own columns.
 func RecordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Record, error), error) {
@@ -103,14 +89,6 @@ func (src input) drawer(f *fejkdata.Generator) (func() (*fejkdata.Record, error)
 		return nil, templateError(spacedReference(src.template, err))
 	}
 	return func() (*fejkdata.Record, error) { return t.Fake(), nil }, nil
-}
-
-func (in invocation) writeRecords(f *fejkdata.Generator, src input, w io.Writer) error {
-	record, table, err := in.recordStream(f, src)
-	if err != nil {
-		return err
-	}
-	return writeRecords(record, in.repeat, in.recordFormat(table), w)
 }
 
 // recordFormat is --format with its options, writing to table where the format names one.
@@ -141,13 +119,4 @@ func writeRecords(record recordSource, n int, format fejkdata.RecordFormat, w io
 		}
 	}
 	return out.Close()
-}
-
-// defaultTable names the INSERT or COPY target when --table is absent: the path's final
-// name, or "records" when stdin is not a lone reference.
-func defaultTable(path string) string {
-	if path == "" {
-		return "records"
-	}
-	return fejkdata.PathName(path)
 }
