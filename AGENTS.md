@@ -156,7 +156,7 @@ In [docs/decisions.md](docs/decisions.md):
 - The npm package's API is `load({ data, files })` and the stateless `render`, `fake`, `records` and `paths`, with `isTemplate`, a `kind` on `FejkdataError`, ES modules only, and types that complete a shipped path
 - One `RecordWriter` frames every record format, and a format's options are fields of its value
 - A phone number's digit groups are drawn once, and each form joins them; a spaced code holds a digits-only twin column, and a table whose rows take subscribers of different lengths links to `phone-subscriber-length`
-- Everything is a template: a record declares its `columns`, and the template being run its row count by `repeat` and its formatter by `output`; a template is to declare the records one run writes together by `dataset` (item 846), with CLI flags only setting keys of it (item 842)
+- Everything is a template: a record declares its `columns`, and the template being run its row count by `repeat` and its formatter by `output`; each output flag of the CLI sets one key of it, and a template is to declare the records one run writes together by `dataset` (item 846)
 
 # Scoring run
 
