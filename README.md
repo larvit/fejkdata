@@ -873,9 +873,9 @@ INSERT INTO "comments" ("id", "post_id") VALUES (1, 5),(2, 5),(3, 5),(4, 5),(5, 
 
 ### A locale per row
 
-One template writes rows from many countries where it picks each row's locale from a
-[table](#table) of your own, one row per locale, whose cells read that locale's data. So a
-run needs no copy of a template per locale. Save `crm/locale.tsv` and `crm/locale.json`:
+One template can write rows from many countries, so a run needs no copy of it per locale. It
+picks each row's locale from a [table](#table) of your own. The table holds one row per locale,
+and its cells read that locale's data. Save `crm/locale.tsv` and `crm/locale.json`:
 
 ```tsv
 code	person	city
@@ -924,12 +924,18 @@ INSERT INTO "contacts" ("id", "name", "country", "city") VALUES (1, 'prof Diana 
 INSERT INTO "messages" ("id", "contact_id", "country") VALUES (1, 3, 'US'),(2, 2, 'SE'),(3, 1, 'SE'),(4, 3, 'US');
 ```
 
-- **More of one country.** Give the table a `weight` column, and a locale of weight `3` is
-  drawn three times as often as one of weight `1`.
-- **What a child reads.** A child reads what its parent wrote, as text. To hand it a value of the
-  parent's locale that the parent doesn't write, put the value in a [`hidden`](#hidden) field of
-  the parent. A child can't draw from the locale's row itself: `{/locale[c.country]}` selects
-  the row whose key is the text `c.country`.
+- **More of one country.** Add a column of weights to `locale.tsv` and name it in `locale.json`,
+  as `"weight": "<column>"`. A locale of weight `3` is then drawn three times as often as one of
+  weight `1`.
+- **Values that match.** A cell is drawn once per row, so `{l.person}` prints one name however
+  often the row reads it. Two cells are two draws, and a cell holds no fields: `{l.person.first}`
+  fails to load. For a postal code and its city, let a cell read a category of your own that
+  prints both. Save `"{/de_DE.address as a}{a.postal-code} {a.locality}"` as `crm/place-de.json`,
+  and the cell reads it as `{/place-de}`.
+- **A child's own draw.** A child can't draw afresh from its parent's locale. A selector takes
+  its key as written, so `{/locale[c.country]}` looks for a row whose key is the text
+  `c.country`, and fails to load. Put the value in a [`hidden`](#hidden) field of the parent
+  instead, and the child reads it there.
 
 ## Library
 
