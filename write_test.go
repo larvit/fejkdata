@@ -125,7 +125,7 @@ func TestWriteRefusesWhatItCannotWriteBeforeWritingAnything(t *testing.T) {
 		`{"format":"a","output":"xml"}`:                                `"xml"`,
 		`{"format":"{/nothing}"}`:                                      "nothing",
 		`{"format":"{output}","output":"some text"}`:                   `"some text"`,
-		`{"columns":{"id":null},"output":{"csv":{"null-text":"a,b"}}}`: `output's "null-text" is "a,b", which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space`,
+		`{"columns":{"id":null},"output":{"csv":{"null-text":"a,b"}}}`: `output's "null-text" is "a,b", which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space, and not \.`,
 	} {
 		var out strings.Builder
 		err := f.Write(&out, template)
