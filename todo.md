@@ -16,20 +16,18 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 841 | 0.10.0 |  | decision | **Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.** | 3 | 2 | 2 | 5 | 5 | 4 by 3, 1 by 2 | 0.8 |
 | 821 | 0.10.0 |  |  | **Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.** | 3 | 2 | 2 | 5 | 6 | 1 by 4, 4 by 3 | 0.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 846 | 0.10.0 | 821, 827, 841 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 846 | 0.10.0 | 821, 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
-| 840 | 0.10.0 |  | decision | **Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.** | 3 | 2 | 2 | 5 | 4 | 4 by 4, 12.3 by 1 | 1.2 |
-| 842 | 0.10.0 | 840, 841 | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
+| 842 | 0.10.0 |  | decision | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
 | 844 | 0.10.0 | 842, 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
 | 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
 | 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 1.4 |
-| 843 | 0.10.0 | 834, 840 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 1.1 |
+| 843 | 0.10.0 | 834 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 1.1 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 1.3 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
@@ -396,25 +394,6 @@
 
 ## Details
 
-### 841. Let a template declare its formatter with `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and add Go's `Generator.Write`, which writes a template's rows as its `output` says.
-
-csv, tsv, sql, pgcopy, json, ndjson and text are formatters: they frame and escape columns. `format` already holds a template's text, so the key is `output`, chosen by the maintainer on 2026-12-08.
-
-- `output` is a formatter's name, or a one-key object holding its settings: `{ "sql": { "table": "app.users" } }`, `{ "csv": { "null-text": "NULL" } }`. A setting of another formatter can't be written. The default is `"text"`.
-- `output` counts only at the top of the template being run, or on a `dataset` entry (item 846); on a category read by reference it does nothing.
-- `(*Generator).Write(w io.Writer, template string) error` honours `repeat` and `output`. `NewRecordWriter` and the format values stay.
-- `output` becomes a reserved field name. Breaking for a user's field so named; the changelog says so.
-
-Touches:
-
-- `internal/engine/load/node.go`: `readOptions`, `isOption` (small)
-- `internal/engine/load/output.go`
-- `internal/engine/load/output_test.go`
-- `recordwriter.go`: `RecordWriter`
-- `write.go`
-- `write_test.go`
-- `README.md`: `### Records`, `### Load into a database`
-
 ### 821. Let one template set draw each row's locale, so a contact and its children follow one country without a copy of every template per locale.
 
 Chatwoot's contacts come from many countries, and Twenty's people follow their company's country. Both studies wrote one template per locale: 16 locale templates instead of 4 for Chatwoot, and 21 `--emit` flags and a `sed` script for Twenty. `{seq()}` counts per template, so each copy took its own id offset, and each copy multiplies the load cost item 818 removes.
@@ -533,26 +512,6 @@ Touches:
 - `python-package/fejkdata/__init__.py`
 - `python-package/README.md`
 - `python-package/render_test.py`
-
-### 840. Let a record's `repeat` be its row count, streamed without the nested-repeat cap, and `-n` set it, so a template declares how many rows it writes.
-
-Today `repeat` on a record is refused, and only `--repeat` counts rows. Under "everything is a template", `{ "columns": {…}, "repeat": 1000 }` writes 1000 rows, and `-n 10` sets `repeat` to 10 over it, replacing the file's value (one rule, stated once).
-
-- A `format` that is one lone reference, as `{ "format": "{/users}", "repeat": 1000 }`, is the record it names, as stdin already reads `{/users}`.
-- The outermost `repeat` of the template being run streams uncapped, as `-n 2000000` does; `MaxRepeat` stays for nested repeats. A category read by reference that carries a record `repeat` stays refused: only the template being run declares the run.
-- Breaking: `-n` over a stdin text template with its own top-level `repeat` replaces it instead of nesting. The changelog names it.
-
-Touches:
-
-- `internal/engine/load/node.go`: `repeatOf`
-- `internal/engine/load/graph.go`: `MaxRepeat` (small)
-- `internal/engine/fence/repeat.go`
-- `record.go`: `RecordTemplate`, `Generator.NewRecordTemplate`
-- `cli/records.go`: `invocation.recordStream`, `writeRecords`
-- `cli/flags.go`: `ParseRepeat` (small), `invocation.checkFlags`
-- `cli/cli_test.go`
-- `record_test.go`
-- `README.md`: `### Repeat`, `### Records`
 
 ### 842. Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.
 
