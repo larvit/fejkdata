@@ -785,7 +785,7 @@ A run that can't work is refused with exit code 2 before any row is written:
 - a template reads its own rows, or two templates read each other's;
 - an `--emit` counts a template per row of itself, or of one that the run doesn't name;
 - an `--emit` counts a template per row of one that it doesn't read under `/run`, or reads
-  only with a `where` or a `distinct`;
+  only with a `where` or a `unique`;
 - an `--emit` ends in a slash with no template after it, as in `orders=2/`;
 - a count per row makes more records in all than `9223372036854775807`;
 - an `--emit` names no category, names one twice, or gives a count that isn't a whole number from `0` to `9223372036854775807`;
@@ -820,7 +820,7 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
 - **Which parent.** The children come in their parents' order: the first two orders belong
   to the first customer, the next two to the second. Every read of `/run.customers` in an
   order reads that customer, with a name or without one. Only a read with a `where` or a
-  `distinct` still picks among all the customers.
+  `unique` still picks among all the customers.
 - **One each.** `--emit profiles=1/users` writes exactly one profile for every user.
 - **Other parents.** The count fixes only the parent after the slash. For any other template
   that `orders` reads, each order still picks a row at random.
@@ -829,7 +829,7 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, '
   writes twelve lines, three for each of the four orders.
 - **The parent must be read.** The template before the slash reads the one after it
   under `/run`, as `orders` reads `{/run.customers as c}`. One such read must have no
-  `where` and no `distinct`. Otherwise the run is refused.
+  `where` and no `unique`. Otherwise the run is refused.
 
 ### Weighted parents
 

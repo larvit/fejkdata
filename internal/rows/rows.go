@@ -479,7 +479,7 @@ func (t *Table[O]) groupByParent() {
 }
 
 // Draw draws a row over the whole table, by weight where it has one. Where s fixes a row of the
-// table, Draw returns that row and draws nothing. A read with a where clause or a distinct draw
+// table, Draw returns that row and draws nothing. A read with a where clause or a unique draw
 // doesn't come here, so it picks among every row: a fixed row could fail the clause, and can't be
 // several rows.
 func (t *Table[O]) Draw(s *drawstate.State) int {

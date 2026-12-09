@@ -66,7 +66,7 @@ func (p Plan) perRefusal(e Emit, named map[string]Emit) error {
 	case !isNamed:
 		return fmt.Errorf("%s, and the run doesn't name %s", given(e), e.Per)
 	case !p.drawn[e.Template][e.Per]:
-		return fmt.Errorf("%s, and reads no row of %s without a where clause or a distinct draw; read one, as {/run.%s as p} does", given(e), e.Per, e.Per)
+		return fmt.Errorf("%s, and reads no row of %s without a where clause or a unique draw; read one, as {/run.%s as p} does", given(e), e.Per, e.Per)
 	}
 	return p.parentCycle(e, parent)
 }

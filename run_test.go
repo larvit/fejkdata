@@ -729,11 +729,11 @@ func TestFakeRunRefusesAPerItCannotFollow(t *testing.T) {
 	}
 }
 
-func TestFakeRunRefusesAPerWhoseEveryReadOfTheParentIsFilteredOrDistinct(t *testing.T) {
-	for _, read := range []string{"{/run.customers.id where not '9'}", "{/run.customers.id distinct 2 joined '+'}", "{/run.customers where not '9' as k}{k.id}"} {
+func TestFakeRunRefusesAPerWhoseEveryReadOfTheParentIsFilteredOrUnique(t *testing.T) {
+	for _, read := range []string{"{/run.customers.id where not '9'}", "{/run.customers.id unique 2 joined '+'}", "{/run.customers where not '9' as k}{k.id}"} {
 		data := map[string]string{"customers": `{ "columns": { "id": "{seq()}" } }`, "orders": `{ "columns": { "c": "` + read + `" } }`}
 		_, _, err := fakeRun(t, data, Emit{Template: "customers", Count: 3}, Emit{Template: "orders", Count: 2, Per: "customers"})
-		if want := "reads no row of customers without a where clause or a distinct draw"; !errors.Is(err, ErrRun) || !strings.Contains(err.Error(), want) {
+		if want := "reads no row of customers without a where clause or a unique draw"; !errors.Is(err, ErrRun) || !strings.Contains(err.Error(), want) {
 			t.Errorf("FakeRun with %s = %v, want an ErrRun saying %q", read, err, want)
 		}
 	}
