@@ -356,3 +356,34 @@ func TestRunEmitRefusesAPerOfATemplateTheRunDoesNotName(t *testing.T) {
 		t.Fatalf("run = %d, stdout %q, stderr %q, want 2 and the template that is missing", code, out, errb)
 	}
 }
+
+func TestRunEmitOneTemplateDrawsEachRowsLocaleFromATableAndAChildFollowsIt(t *testing.T) {
+	dir, out := writeDataFiles(t, map[string]string{
+		"locale.json":   `{ "format": "{code}", "rows": "locale.tsv", "key": "code" }`,
+		"locale.tsv":    "code\tperson\tcity\nDE\t{/de.name}\tKöln\nSE\t{/se.name}\tUmeå\n",
+		"de/name.json":  `["Hans", "Greta"]`,
+		"se/name.json":  `["Sven", "Karin"]`,
+		"contacts.json": `{ "columns": { "id": "{seq()}", "name": "{/locale as l}{l.person}", "country": "{l.code}", "city": "{l.city}" } }`,
+		"messages.json": `{ "columns": { "id": "{seq()}", "contact_id": "{/run.contacts as c}{c.id}", "country": "{c.country}" } }`,
+	}), t.TempDir()
+	if code, _, errb := runEmit(dir, "--seed", "1", "--format", "csv", "--out-dir", out, "--emit", "contacts=40", "--emit", "messages=80"); code != 0 {
+		t.Fatalf("run = %d, %q", code, errb)
+	}
+	names := map[string]string{"Hans": "DE", "Greta": "DE", "Sven": "SE", "Karin": "SE"}
+	cities := map[string]string{"DE": "Köln", "SE": "Umeå"}
+	country, seen := map[string]string{}, map[string]bool{}
+	for _, row := range csvFile(t, filepath.Join(out, "contacts.csv"))[1:] {
+		if names[row[1]] != row[2] || cities[row[2]] != row[3] {
+			t.Fatalf("contact %q, want a name and a city of its country", row)
+		}
+		country[row[0]], seen[row[2]] = row[2], true
+	}
+	if len(seen) != 2 {
+		t.Fatalf("contacts of %v, want both countries among 40", seen)
+	}
+	for _, row := range csvFile(t, filepath.Join(out, "messages.csv"))[1:] {
+		if country[row[1]] != row[2] {
+			t.Fatalf("message %q, want the country %q of its contact", row, country[row[1]])
+		}
+	}
+}

@@ -271,6 +271,26 @@ func TestNameErrors(t *testing.T) {
 	}
 }
 
+func TestAPathThroughAChoiceOfReferencesNamesTheReferenceAndTheFix(t *testing.T) {
+	dir := writeData(t, map[string]string{
+		"who/de": `{ "format": "{name}", "name": "Hans", "country": "DE" }`,
+		"who/se": `{ "format": "{name}", "name": "Sven", "country": "SE" }`,
+		"card":   `{ "format": "{w as l}{l.country}", "w": ["{/who.de}", "{/who.se}"] }`,
+	})
+	_, err := New(WithSeed(1), onTestDay, WithDataPath(dir))
+	if err == nil {
+		t.Fatal("New loaded a path through a choice of references")
+	}
+	for _, want := range []string{"{/who.de}", "is a reference", `a field "country"`, `a table with a column "country"`} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("err = %v, want it to hold %q", err, want)
+		}
+	}
+	if strings.Contains(err.Error(), "no variant") {
+		t.Errorf("err = %v, want no claim that no category carries the field", err)
+	}
+}
+
 func TestANameReadTwiceInOneAlternationOrInARepeatLoads(t *testing.T) {
 	cases := []struct {
 		name  string
