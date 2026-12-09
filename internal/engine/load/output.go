@@ -37,9 +37,9 @@ var outputSettings = map[string][]string{
 	"tsv":    nil,
 }
 
-// maxRunRepeat is the first row count a run refuses. A repeat is read as a float64, and one of
-// 2^63 doesn't convert to an int. 2^62 is a round limit well below that.
-const maxRunRepeat = 1 << 62
+// maxRunRepeat is the first row count a run refuses. A repeat is read as a float64, which holds
+// every whole number below 2^53 exactly and rounds some above it to another count.
+const maxRunRepeat = 1 << 53
 
 // SplitRun reads v as the template a run writes, taking the run's keys off its top.
 func SplitRun(v jsonvalue.Value) (Run, error) {
