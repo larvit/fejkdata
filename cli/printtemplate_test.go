@@ -85,6 +85,18 @@ func TestAnArrayOfNumbersAndBooleansOnStdinPrintsEachAsText(t *testing.T) {
 	}
 }
 
+func TestAnArrayOfNumbersOnStdinRendersUnderARepeatOfTwo(t *testing.T) {
+	flags := []string{"-n", "2", "--separator", ","}
+	code, out, errb := runOut(`[1,2]`, flags...)
+	if code != 0 || !slices.Contains([]string{"1,1", "1,2", "2,1", "2,2"}, out) {
+		t.Errorf("run = %d, %q, stderr %q; want exit 0 and two of 1 and 2", code, out, errb)
+	}
+	_, printed, _ := runOut(`[1,2]`, append([]string{"--print-template"}, flags...)...)
+	if _, again, _ := runOut(printed); again != out {
+		t.Errorf("the printed template %s renders %q, want %q", printed, again, out)
+	}
+}
+
 // readmeData holds a category for each path that a README command reads from ./mydata or ./gen.
 var readmeData = map[string]string{
 	"sql.json":     `{"format":"INSERT INTO users VALUES({name});","name":["'pixelfox'","'snork'"]}`,
