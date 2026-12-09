@@ -61,6 +61,29 @@ func TestAnArrayOnStdinDrawsTheSameWithAndWithoutAFlag(t *testing.T) {
 	}
 }
 
+func TestAnArrayOfNumbersAndBooleansOnStdinPrintsEachAsText(t *testing.T) {
+	for stdin, wants := range map[string][]string{
+		`[1.50]`:             {"1.50"},
+		`[true]`:             {"true"},
+		`[[7]]`:              {"7"},
+		`[false,false]`:      {"false"},
+		`[[-2,-2],"-2"]`:     {"-2"},
+		`[null,null]`:        {""},
+		`[{"format":"x"},3]`: {"x", "3"},
+	} {
+		for _, flags := range [][]string{nil, {"-n", "1"}} {
+			code, out, errb := runOut(stdin, flags...)
+			if code != 0 || !slices.Contains(wants, out) {
+				t.Errorf("%s under %q: run = %d, %q, stderr %q; want exit 0 and one of %q", stdin, flags, code, out, errb, wants)
+			}
+			_, printed, _ := runOut(stdin, append([]string{"--print-template"}, flags...)...)
+			if _, again, _ := runOut(printed); again != out {
+				t.Errorf("%s under %q: its printed template %s renders %q, want %q", stdin, flags, printed, again, out)
+			}
+		}
+	}
+}
+
 // readmeData holds a category for each path that a README command reads from ./mydata or ./gen.
 var readmeData = map[string]string{
 	"sql.json":     `{"format":"INSERT INTO users VALUES({name});","name":["'pixelfox'","'snork'"]}`,
