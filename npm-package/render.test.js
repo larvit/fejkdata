@@ -302,6 +302,10 @@ for (const [call, run] of Object.entries(leftOut)) {
 	});
 }
 
+test("a template refused for its own repeat is misuse, though it loads once a flag replaces that repeat", () => {
+	assert.throws(() => swedish.render('{"format":"x","repeat":-1}', OPTIONS), (error) => errorOf("misuse", 2)(error) && /repeat/.test(error.message) && !/load's data/.test(error.message));
+});
+
 test("a geo module that data leaves out is named whole", async () => {
 	const shared = await load({ data: ["misc"] });
 	assert.throws(() => shared.render("{/geo.SE.address.locality}", OPTIONS), (error) => errorOf("load", 2)(error) && error.message.endsWith('; add "geo.SE" to load\'s data'));
