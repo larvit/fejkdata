@@ -474,7 +474,8 @@ The maintainer chose the word on 2026-12-08, after a board of four readers seate
 
 Touches:
 
-- `internal/runplan/runplan.go`: `runCategories`, `Plan.referenced`, `Plan.readRows`, `Plan.spell`
+- `internal/runplan/runplan.go`: `runCategories`
+- `internal/runplan/needs.go`: `Plan.referenced`, `Plan.readRows`, `Plan.spell`
 - `internal/runplan/runplan_test.go`
 - `internal/engine/load/reference.go`
 - `internal/engine/load/dataset.go`
@@ -520,7 +521,7 @@ The maintainer asked for it on 2026-12-08: a pool of 1000 names drawn with `--re
 
 Touches:
 
-- `internal/engine/load/node.go`: `readOptions`, `isOption` (small), `optionPhrase` (small)
+- `internal/engine/load/template.go`: `readOptions`, `isOption` (small), `optionPhrase` (small)
 - `internal/engine/load/unique.go`
 - `internal/engine/load/unique_test.go`
 - `internal/engine/tree/node.go`: `Template` (small)
