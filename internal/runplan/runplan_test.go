@@ -1,6 +1,7 @@
 package runplan
 
 import (
+	"math"
 	"reflect"
 	"strings"
 	"testing"
@@ -206,5 +207,12 @@ func TestNewRefusesAPerWhoseTemplateReadsItsParentOnlyFilteredOrDistinct(t *test
 	_, err := New([]Emit{{Template: "customers", Count: 2}, {Template: "picks", Count: 2, Per: "customers"}}, data, nil)
 	if want := "picks is given 2 records per row of customers, and reads no row of customers without a where clause or a distinct draw"; err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("New = %v, want an error holding %q", err, want)
+	}
+}
+
+func TestNewTakesAPerWhoseCountInAllIsTheLargestCount(t *testing.T) {
+	p, err := New([]Emit{{Template: "customers", Count: 1}, {Template: "orders", Count: math.MaxInt, Per: "customers"}}, shop, nil)
+	if err != nil || p.Emits[1].Count != math.MaxInt {
+		t.Fatalf("New = %v, %v, want orders counted %d in all: that many is as many as a count can hold", p.Emits, err, math.MaxInt)
 	}
 }
