@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/csv"
+	"errors"
 	"fmt"
 	"math"
 	"strconv"
@@ -29,6 +30,7 @@ var flagDefs = []flagDef{
 	{"no-shipped-data", "", false, func(in *invocation, _ string) error { in.noShipped = true; return nil }},
 	{"null-text", "", true, func(in *invocation, v string) error { in.nullText, in.nullSet = v, true; return nil }},
 	{"out-dir", "", true, func(in *invocation, v string) error { in.outDir, in.outDirSet = v, true; return nil }},
+	{"print-template", "", false, func(in *invocation, _ string) error { in.printTemplate = true; return nil }},
 	{"repeat", "n", true, func(in *invocation, v string) error {
 		n, err := ParseRepeat(v)
 		in.repeat, in.repeatSet = n, err == nil
@@ -213,6 +215,9 @@ func setFlag(in *invocation, fl flagArg, argv []string, i int) (int, error) {
 func (in invocation) checkFlags() error {
 	if _, ok := recordFormats[in.format]; !ok && in.format != "text" {
 		return fmt.Errorf("--format takes %s, got %q", formatNames(), in.format)
+	}
+	if in.printTemplate && len(in.emits) > 0 && !in.list {
+		return errors.New("--print-template prints the one template a run writes, and --emit writes several; drop one of the two")
 	}
 	if err := in.checkEmitFlags(); err != nil {
 		return err

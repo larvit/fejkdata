@@ -5,7 +5,6 @@
 package cli
 
 import (
-	"bufio"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -103,6 +102,10 @@ that reads /run loads only under --emit.
                          JSON object and no --format is given, it sets null-text in the object's output
       --out-dir D        the folder --emit writes to, one file per template, named T.F for its --format
                          (created where missing); without it every template goes to stdout
+      --print-template   print the template that stdin and the flags make, as one JSON object, then
+                         exit: -n sets its repeat, --separator its separator, and --format, --table
+                         and --null-text its output. Piped back in with no such flag, it renders the
+                         same for one seed and day
   -n, --repeat N         render the template N times, 0 or more (default 1); 0 prints nothing,
                          [] under --format json, or the header under --format csv or tsv; where stdin
                          is a JSON object, -n, --separator and --format replace the repeat, separator
@@ -128,32 +131,33 @@ Exit codes: 0 success, 1 runtime error, 2 misuse.
 `
 
 type invocation struct {
-	args         []string
-	dirs         []string
-	emits        []fejkdata.Emit
-	format       string
-	formatSet    bool
-	help         bool
-	list         bool
-	noShipped    bool
-	nullSet      bool
-	nullText     string
-	outDir       string
-	outDirSet    bool
-	ownOutput    bool // format is a record format that the template's own "output" names
-	repeat       int
-	repeatSet    bool
-	seed         uint64
-	seeded       bool
-	separator    string
-	separatorSet bool
-	settings     map[string]json.RawMessage // what the template's own "output" holds for format
-	table        string
-	tableSet     bool
-	tables       []string
-	templateRead bool // stdin is read, so format is the run's
-	today        time.Time
-	version      bool
+	args          []string
+	dirs          []string
+	emits         []fejkdata.Emit
+	format        string
+	formatSet     bool
+	help          bool
+	list          bool
+	noShipped     bool
+	nullSet       bool
+	nullText      string
+	outDir        string
+	outDirSet     bool
+	printTemplate bool
+	ownOutput     bool // format is a record format that the template's own "output" names
+	repeat        int
+	repeatSet     bool
+	seed          uint64
+	seeded        bool
+	separator     string
+	separatorSet  bool
+	settings      map[string]json.RawMessage // what the template's own "output" holds for format
+	table         string
+	tableSet      bool
+	tables        []string
+	templateRead  bool // stdin is read, so format is the run's
+	today         time.Time
+	version       bool
 }
 
 // system holds what the machine gives where no flag does.
@@ -198,39 +202,6 @@ func (in invocation) options(modules []fs.FS, sys system) []fejkdata.Option {
 		today = sys.today
 	}
 	return append(opts, fejkdata.WithSeed(seed), fejkdata.WithToday(today))
-}
-
-// write streams the input's renders to w, repeat of them joined by the separator, and stops at
-// the first write w refuses: bufio keeps that error and returns it from every later write.
-func (in invocation) write(f *fejkdata.Generator, src input, w io.Writer) error {
-	if isObject(src.template) {
-		return in.writeObject(f, src.template, w)
-	}
-	in.templateRead = true
-	if err := in.checkRecordFlags(); err != nil {
-		return flagError{err}
-	}
-	if in.format != "text" {
-		return in.writeRecords(f, src, w)
-	}
-	return in.writeText(f, src.template, w)
-}
-
-func (in invocation) writeText(f *fejkdata.Generator, template string, w io.Writer) error {
-	t, err := f.NewTemplate(template)
-	if err != nil {
-		return templateError(err)
-	}
-	out := bufio.NewWriter(w)
-	for i := 0; i < in.repeat; i++ {
-		if i > 0 {
-			out.WriteString(in.separator)
-		}
-		if _, err := out.WriteString(t.Fake()); err != nil {
-			return err
-		}
-	}
-	return out.Flush()
 }
 
 // Main runs the command on the process's arguments and standard streams over modules, each
@@ -293,27 +264,41 @@ func execute(name string, modules []fs.FS, args []string, sys system, stdin io.R
 	return Outcome{}
 }
 
-// render reads stdin's template, loads the data and writes the renders. Under --list it reads no
-// stdin and writes the data's paths instead.
+// render reads stdin's template, sets on it the key of each given flag, loads the data and writes
+// the template. Under --print-template it prints the template and loads no data. Under --list it
+// reads no stdin and writes the data's paths instead.
 func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) error {
-	if len(in.emits) > 0 && !in.list {
+	switch {
+	case in.list:
+		return in.writeList(modules, sys, stdout)
+	case len(in.emits) > 0:
 		return in.emit(modules, sys, stdin, stdout)
 	}
-	var src input
-	if !in.list {
-		var err error
-		if src, err = readStdin(stdin, name); err != nil {
-			return err
-		}
+	src, err := readStdin(stdin, name)
+	if err != nil {
+		return err
+	}
+	template, err := in.template(src)
+	if err != nil {
+		return err
+	}
+	if in.printTemplate {
+		_, err := fmt.Fprintln(stdout, template)
+		return err
 	}
 	f, err := fejkdata.New(in.options(modules, sys)...)
 	if err != nil {
 		return err
 	}
-	if in.list {
-		return writeLines(stdout, f.List())
+	return in.write(f, src, template, stdout)
+}
+
+func (in invocation) writeList(modules []fs.FS, sys system, stdout io.Writer) error {
+	f, err := fejkdata.New(in.options(modules, sys)...)
+	if err != nil {
+		return err
 	}
-	return in.write(f, src, stdout)
+	return writeLines(stdout, f.List())
 }
 
 func writeLines(w io.Writer, lines []string) error {
