@@ -21,8 +21,7 @@
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
 | 846 | 0.10.0 | 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
-| 842 | 0.10.0 |  | owner | **Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.** | 3 | 2 | 3 | 6 | 5 | 4 by 3, 11 by 3 | 0.8 |
-| 844 | 0.10.0 | 842, 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
+| 844 | 0.10.0 | 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
 | 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
 | 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
@@ -498,25 +497,6 @@ Touches:
 - `python-package/fejkdata/__init__.py`
 - `python-package/README.md`
 - `python-package/render_test.py`
-
-### 842. Make every output flag set one key of the template the CLI runs, a flag replacing what the file wrote there, and add `--print-template`, which prints that template without drawing.
-
-Under "everything is a template", the CLI builds a template from stdin and the flags, then renders it with `Generator.Write`. `-n` sets `repeat`, `--separator` the top-level `separator`, `--format` `output`, `--null-text` `output.csv.null-text`, `--table` the sql or pgcopy `table`, `--emit E=N` `dataset.E.repeat` (item 846). `--seed`, `--today`, `-d`, `--out-dir` and `--list` set nothing: the caller supplies seed, date and data (goal 9.1), and the destination stays outside the template, as the maintainer chose on 2026-12-08.
-
-- Stdin that is not a JSON object is `{ "format": <it> }`, so `echo '{/sv_SE.email}' | fejkdata` is unchanged (goals 6, 6.2).
-- A flag replaces the key it sets, silently (goal 6.1). A flag that would change the template's shape is refused, naming both sides: `-n` beside `dataset`, `--emit` beside `columns`.
-- `--print-template` prints the template stdin and the flags make, then exits. A test renders each README example both ways, from its command and from its printed template, with one seed and day, and compares the bytes.
-
-Touches:
-
-- `cli/cli.go`: `invocation.write`, `invocation.render`, `help`
-- `cli/flags.go`: `setFlag`, `invocation.checkFlags`
-- `cli/build.go`
-- `cli/input.go`
-- `cli/template.go`
-- `cli/cli_test.go`
-- `readme_test.go`
-- `README.md`: `## CLI`
 
 ### 844. Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.
 
