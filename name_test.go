@@ -291,7 +291,7 @@ func TestAPathThroughAChoiceOfReferencesNamesTheReferenceAndTheFix(t *testing.T)
 	}
 }
 
-func TestAPathOfTwoStepsThroughAChoiceOfReferencesNamesNoFieldThatWouldFailToo(t *testing.T) {
+func TestAPathOfTwoStepsThroughAChoiceOfReferencesNamesNoField(t *testing.T) {
 	dir := writeData(t, map[string]string{
 		"who/de": `{ "format": "{name}", "name": "Hans", "home": { "format": "{city}", "city": "Bonn" } }`,
 		"who/se": `{ "format": "{name}", "name": "Sven", "home": { "format": "{city}", "city": "Umea" } }`,
@@ -307,7 +307,7 @@ func TestAPathOfTwoStepsThroughAChoiceOfReferencesNamesNoFieldThatWouldFailToo(t
 		}
 	}
 	if strings.Contains(err.Error(), `"home"`) {
-		t.Errorf("err = %v, want no field or column named home, which a path of two steps cannot read either", err)
+		t.Errorf("err = %v, want no field or column named home, which a reference or a cell there would not let the path step through", err)
 	}
 }
 

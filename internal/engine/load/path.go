@@ -325,8 +325,8 @@ func unreachableInChoice(c *tree.Choice, want string) error {
 	return fmt.Errorf("not every variant of this %d-way choice carries %q; all carry %v", len(c.Items()), want, offered)
 }
 
-// fixForReferenceItems names no field for a path of two steps or more: neither a field nor a
-// column is read that deep, so one named after the path's first step would fail too.
+// fixForReferenceItems names no field for a path of two steps or more: a field named after the
+// first step is read deeper only where it holds fields of its own, and a column's cell never is.
 func fixForReferenceItems(want string) string {
 	if strings.Contains(want, ".") {
 		return "give each item a field that holds the value, or make the items rows of a table with a column that holds it"
