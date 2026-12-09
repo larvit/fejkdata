@@ -59,18 +59,17 @@ func (in invocation) overOutput(object string) (invocation, bool) {
 // text where the object has no "output", no settings under a bare name, and nil where the
 // "output" is neither a name nor an object with one key.
 func namedOutput(object string) map[string]map[string]json.RawMessage {
-	var top struct {
-		Output json.RawMessage `json:"output"`
-	}
+	var top map[string]json.RawMessage
 	_ = json.Unmarshal([]byte(object), &top) // an object isObject found valid
+	output, written := top["output"]
 	var name string
 	var named map[string]map[string]json.RawMessage
 	switch {
-	case top.Output == nil:
+	case !written:
 		return map[string]map[string]json.RawMessage{"text": {}}
-	case json.Unmarshal(top.Output, &name) == nil:
+	case json.Unmarshal(output, &name) == nil:
 		return map[string]map[string]json.RawMessage{name: {}}
-	case json.Unmarshal(top.Output, &named) != nil || len(named) != 1:
+	case json.Unmarshal(output, &named) != nil || len(named) != 1:
 		return nil
 	}
 	return named
