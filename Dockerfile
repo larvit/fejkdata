@@ -39,7 +39,7 @@ FROM scratch AS vulnerability-report
 COPY --from=vulnerabilities /report.json /
 
 # The full image ships git, which patch_release's tests drive.
-FROM python:3.15.2 AS release-tooling
+FROM python:3.15.3 AS release-tooling
 COPY release-tooling/ /release-tooling/
 COPY .github/workflows/packages.yml /.github/workflows/packages.yml
 COPY renovate.json /renovate.json
@@ -47,7 +47,7 @@ COPY Dockerfile /Dockerfile
 COPY compose.yaml /compose.yaml
 RUN python3 -m unittest discover -s /release-tooling -p '*_test.py' && touch /tested
 
-FROM python:3.15.2-slim AS data-import
+FROM python:3.15.3-slim AS data-import
 COPY data-import/ /data-import/
 COPY data/ /data/
 RUN python3 -m unittest discover -s /data-import -p '*_test.py' && touch /tested
@@ -59,7 +59,7 @@ COPY . .
 RUN --mount=type=cache,target=/cache \
 	CGO_ENABLED=0 go build -o /fejkdata ./cmd/fejkdata
 
-FROM python:3.15.2-slim AS python-package
+FROM python:3.15.3-slim AS python-package
 COPY README.md /README.md
 COPY python-package/ /python-package/
 COPY testdata/shell_advice.json /testdata/shell_advice.json
@@ -127,7 +127,7 @@ COPY npm-package/package.json npm-package/index.d.ts npm-package/shipped-paths.d
 COPY npm-package/typecheck/ /npm-package/typecheck/
 RUN cd /npm-package && tsc --project typecheck && touch /tested
 
-FROM python:3.15.2-slim AS python-lint
+FROM python:3.15.3-slim AS python-lint
 COPY --from=ghcr.io/astral-sh/ruff:0.17.6-alpine /usr/local/bin/ruff /usr/local/bin/ruff
 RUN pip install --no-cache-dir mypy==2.4.1
 COPY data-import/ /python/data-import/
