@@ -233,7 +233,7 @@ jobs:
     if: ${{ needs.packages.outputs.npm == 'true' && contains(github.workflow_ref, '/test.yml@') }}
     runs-on: ubuntu-26.04
     # npm's trusted publishing needs npm 11.5.1 or later and Node 22.14 or later.
-    container: node:26.14.0-slim
+    container: node:26.15.0-slim
     environment:
       name: npm
       url: https://www.npmjs.com/package/@larvit/fejkdata
