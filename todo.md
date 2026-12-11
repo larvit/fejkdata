@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a258a1-be68-7255-b89e-f30f4ff80dfe | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 3 | code health by 5 | 9.7 |
 | 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
 | 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
 | 846 | 0.10.0 | 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
@@ -393,16 +392,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 01a258a1-be68-7255-b89e-f30f4ff80dfe. Lower the reading cost of the files a chunk reads most before its first commit.
-
-reading-cost printed `Rising:` in item 821's chunk: the median reading cost before a first commit was 103223 over the latest chunks against 76522 before them. Read most: `internal/engine/load/node.go` 5, `internal/runplan/runplan.go` 5, `run_test.go` 5, `README.md` 4, `run.go` 4, `cli/emit_test.go` 3, `internal/runplan/runplan_test.go` 3. `docs/reading-cost.md` holds the figures. The chunk that ships this runs `reading-cost --reset`. Which part of each file changes is not predictable before the chunk reads them.
-
-Touches:
-- `internal/engine/load/node.go`
-- `internal/runplan/runplan.go`
-- `run_test.go`
-- `run.go`
 
 ### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
 
