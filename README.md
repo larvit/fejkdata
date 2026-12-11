@@ -1509,6 +1509,11 @@ writes that many rows of csv. `-n` replaces it. Any other template is a value: o
 reference, one nested in another, or one given to Go's `NewTemplate`. Its `repeat` renders into
 one string, under the limit. A record given to Go's `NewRecordTemplate` refuses a `repeat`.
 
+The rows of the template being run are drawn on every CPU. Each row draws from the seed and its
+row number, so a seed writes the same bytes on one CPU and on sixteen, and what one row draws
+doesn't change the next row. Rows that count, with `{seq()}` or `tick`, are drawn on one CPU,
+in order. `GOMAXPROCS` sets how many CPUs a run uses, as for any Go program.
+
 ### Output
 
 The [template being run](#repeat) may name its formatter as `output`: `text`, the default, or a record
@@ -2525,6 +2530,7 @@ render.go       Fake
 record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their entry points
 recordwriter.go records: RecordWriter writes them framed as --format does, in the format a value such as CSV or SQL names
 write.go        Write writes a template as its own repeat and output say
+rowrun.go       the rows one Write writes: each seeded by the run's seed and its row number, drawn on every CPU
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /run.<template>; Emit names one, ErrRun marks a refusal
 runrows.go      runs: the rows of a template that a child reads, rendered into the table at /run.<template>
