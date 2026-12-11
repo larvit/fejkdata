@@ -54,7 +54,8 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // holds every column of that template's records. The emits come in the order given, save that a
 // parent moves ahead of its first child. opts are those of [New]. A template draws from the seed
 // and its own name, so its records stay the same whatever else the run names, and a {seq()} counts
-// within one template.
+// within one template. Each record draws from those and its number, so what one record draws
+// doesn't change the next.
 //
 // FakeRun loads the data once. A category that reads a template's rows loads when a template first
 // reaches it. Where no template of the run reaches such a category, FakeRun checks only that it

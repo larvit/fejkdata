@@ -61,6 +61,15 @@ func mix(z uint64) uint64 {
 // date, counters that start from 0, and buffers of its own. Seed it with SeedRow before a draw.
 func (s *State) Worker() *State { return seeded(0, s.today) }
 
+// Rows is a state that draws the rows of a run in row order: it has s's date and counts on s's
+// counters, and draws from a stream of its own, so the rows leave s's next draw where it was.
+// Seed it with SeedRow before a draw.
+func (s *State) Rows() *State {
+	rows := seeded(0, s.today)
+	rows.counters = s.counters
+	return rows
+}
+
 // Counted is whether a draw from s has called Seq. A row that counts must be drawn in row order
 // from the one state holding the run's counters, so a Worker that counted drew a row to discard.
 func (s *State) Counted() bool { return s.counted }
