@@ -128,7 +128,7 @@ COPY npm-package/typecheck/ /npm-package/typecheck/
 RUN cd /npm-package && tsc --project typecheck && touch /tested
 
 FROM python:3.15.3-slim AS python-lint
-COPY --from=ghcr.io/astral-sh/ruff:0.17.6-alpine /usr/local/bin/ruff /usr/local/bin/ruff
+COPY --from=ghcr.io/astral-sh/ruff:0.17.7-alpine /usr/local/bin/ruff /usr/local/bin/ruff
 RUN pip install --no-cache-dir mypy==2.4.1
 COPY data-import/ /python/data-import/
 COPY release-tooling/ /python/release-tooling/
