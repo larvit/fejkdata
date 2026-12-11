@@ -4357,3 +4357,20 @@ Read most (opens and searches):
 - `cli/template_test.go` 2
 
 ## Reading cost reset, 2026-12-09T07:11:20Z
+
+## Reading cost, chunk b04194068c10, finished 2026-12-11T21:36:03Z
+
+81551 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/load/node.go` 6
+- `internal/runplan/runplan.go` 4
+- `run.go` 4
+- `run_test.go` 4
+- `runload_test.go` 4
+- `runparent_test.go` 4
+- `README.md` 3
+- `todo.md` 3
+- `docs/reading-cost.md` 2
+- `internal/engine/load/template.go` 2
