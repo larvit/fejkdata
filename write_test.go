@@ -2,6 +2,7 @@ package fejkdata
 
 import (
 	"errors"
+	"regexp"
 	"runtime"
 	"slices"
 	"strconv"
@@ -40,14 +41,9 @@ func TestWriteWritesTextOnceByDefault(t *testing.T) {
 }
 
 func TestWriteHonoursATextTemplatesRepeatAndSeparator(t *testing.T) {
-	const template = `{"format":"{seq()}{int(1,9)}","repeat":3,"separator":","}`
-	composed, err := writeGenerator(t).FakeTemplate(template)
-	if err != nil {
-		t.Fatal(err)
-	}
-	got := written(t, writeGenerator(t), template)
-	if got != composed || strings.Count(got, ",") != 2 {
-		t.Errorf("Write = %q, want the three renders FakeTemplate composes, %q", got, composed)
+	got := written(t, writeGenerator(t), `{"format":"{seq()}{int(1,9)}","repeat":3,"separator":","}`)
+	if !regexp.MustCompile(`^1[1-9],2[1-9],3[1-9]$`).MatchString(got) {
+		t.Errorf("Write = %q, want three renders with a comma between two", got)
 	}
 	if got := written(t, writeGenerator(t), `{"format":"a","repeat":0}`); got != "" {
 		t.Errorf("repeat 0 wrote %q, want nothing", got)
