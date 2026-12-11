@@ -79,7 +79,7 @@ console.log(rows.split("\n").slice(0, 3).join(" | "));
 ```
 
 ```text
-first,last | Vinston,Larsson | Felix,Lind
+first,last | Maryam,Frimodig | Thomas,Nilimaa
 ```
 
 ## One value
@@ -182,8 +182,8 @@ for (const row of fejkdata.records(template, { seed: 1, today: "2026-01-15", rep
 ```
 
 ```text
-bigint 1n Kenneth Lind boolean true
-bigint 2n Ann-Charlott Wiklander boolean true
+bigint 1n Embla Renström boolean false
+bigint 2n Rebecca Rydell boolean false
 ```
 
 In TypeScript, a row's type follows the template's fields where the template is written
@@ -203,7 +203,7 @@ console.log(address["postal-code"], address.locality);
 
 ```text
 street street-number postal-code locality municipality region
-475 32 Öckerö
+117 85 Stockholm
 ```
 
 `JSON.stringify` and the snapshots of Node's test runner throw on a `bigint`. Turn it into a
@@ -231,7 +231,7 @@ console.log(fejkdata.paths().includes("en_US.person"));
 ```
 
 ```text
-Vinston plays for Red
+Maryam plays for Red
 false
 ```
 
