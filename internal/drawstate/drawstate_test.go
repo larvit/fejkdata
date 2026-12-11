@@ -72,3 +72,50 @@ func TestWeightedDrawsByWeight(t *testing.T) {
 		})
 	}
 }
+
+func TestSeedRowDrawsByTheRunsSeedAndTheRowAlone(t *testing.T) {
+	a, b := New(1, time.Time{}), New(2, time.Time{})
+	a.IntN(9)
+	a.SeedRow(7, 3)
+	b.SeedRow(7, 3)
+	if i, x, y := firstDrawThatDiffers(a, b, 50); i >= 0 {
+		t.Fatalf("row 3 of run 7 diverged at draw %d: %d != %d", i, x, y)
+	}
+	a.SeedRow(7, 3)
+	b.SeedRow(7, 4)
+	if i, _, _ := firstDrawThatDiffers(a, b, 50); i < 0 {
+		t.Fatal("rows 3 and 4 of run 7 drew identical sequences")
+	}
+	a.SeedRow(7, 3)
+	b.SeedRow(8, 3)
+	if i, _, _ := firstDrawThatDiffers(a, b, 50); i < 0 {
+		t.Fatal("row 3 of runs 7 and 8 drew identical sequences")
+	}
+}
+
+func TestRunSeedIsDrawnFromTheState(t *testing.T) {
+	a, b := New(42, time.Time{}), New(42, time.Time{})
+	first := a.RunSeed()
+	if first != b.RunSeed() {
+		t.Fatal("two states of seed 42 drew two run seeds")
+	}
+	if a.RunSeed() == first {
+		t.Fatal("a state drew one run seed twice")
+	}
+}
+
+func TestAWorkerKeepsTheDateAndSaysWhetherItCounted(t *testing.T) {
+	day := time.Date(2026, 3, 4, 0, 0, 0, 0, time.UTC)
+	s := New(1, day)
+	s.Seq("")
+	w := s.Worker()
+	if !w.Today().Equal(day) || w.Counted() {
+		t.Fatalf("worker: today %v, counted %v; want %v and false", w.Today(), w.Counted(), day)
+	}
+	if w.Seq(""); !w.Counted() {
+		t.Fatal("a worker that drew a {seq()} doesn't say it counted")
+	}
+	if got := s.Seq(""); got != 2 {
+		t.Fatalf("after a worker's {seq()}, the state's own counted %d, want 2", got)
+	}
+}

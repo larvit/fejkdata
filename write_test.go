@@ -2,6 +2,9 @@ package fejkdata
 
 import (
 	"errors"
+	"runtime"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -193,5 +196,79 @@ func TestRecordFormatOfRefusesANameThatWritesNoRecord(t *testing.T) {
 	format, err := recordFormatOf(engine.Output{Formatter: "pgcopy"}, "")
 	if want := (PGCopy{Table: "records"}); err != nil || format != want {
 		t.Errorf("recordFormatOf(pgcopy) = %#v, %v; want %#v", format, err, want)
+	}
+}
+
+// writtenOn is what a fresh generator writes for template with cpus CPUs to render on.
+func writtenOn(t *testing.T, cpus int, template string) string {
+	t.Helper()
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
+	return written(t, writeGenerator(t), template)
+}
+
+func TestWriteWritesTheSameBytesOnAnyNumberOfCPUs(t *testing.T) {
+	for _, template := range []string{
+		`{"format":"{int(1,1000000)} {upper(6)}","repeat":2500,"separator":"\n"}`,
+		`{"columns":{"a":"{int(1,1000000)}","b":"{upper(6)}"},"repeat":2500,"output":"csv"}`,
+		`{"columns":{"a":"{int(1,1000000)}","b":"{upper(6)}"},"repeat":2500,"output":"sql"}`,
+		`{"columns":{"a":"{int(1,1000000)}","b":"{upper(6)}"},"repeat":2500,"output":"json"}`,
+		`{"columns":{"id":"{seq()}","a":"{int(1,1000000)}"},"repeat":2500,"output":"csv"}`,
+		`{"format":"{/row}","repeat":2500,"output":"csv"}`,
+		`{"columns":{"a":"{int(1,9)}"},"repeat":0,"output":"csv"}`,
+	} {
+		one := writtenOn(t, 1, template)
+		for _, cpus := range []int{2, 8} {
+			if got := writtenOn(t, cpus, template); got != one {
+				t.Errorf("Write(%s) on %d CPUs wrote other bytes than on 1", template, cpus)
+			}
+		}
+	}
+}
+
+func TestWriteCountsASeqInRowOrderOnAnyNumberOfCPUs(t *testing.T) {
+	want := make([]string, 3000)
+	for i := range want {
+		want[i] = strconv.Itoa(i + 1)
+	}
+	for _, cpus := range []int{1, 8} {
+		if got := writtenOn(t, cpus, `{"format":"{seq()}","repeat":3000,"separator":","}`); got != strings.Join(want, ",") {
+			t.Errorf("on %d CPUs {seq()} didn't count 1 to 3000 in row order", cpus)
+		}
+		rare := writtenOn(t, cpus, `{"format":"{a}","a":["x","x","x","x","x","x","x","{seq()},"],"repeat":3000,"separator":""}`)
+		counted := strings.Split(strings.TrimSuffix(strings.ReplaceAll(rare, "x", ""), ","), ",")
+		if len(counted) < 100 || !slices.Equal(counted, want[:len(counted)]) {
+			t.Errorf("on %d CPUs a {seq()} that few rows reach counted %.60q, want 1, 2, 3 on in row order", cpus, strings.Join(counted, ","))
+		}
+	}
+}
+
+// A row draws from the run's seed and its row number alone, so what one row draws doesn't move
+// the next row's values.
+func TestWriteDrawsARowTheSameWhateverTheRowsBeforeItDrew(t *testing.T) {
+	first := func(last string) []string {
+		out := written(t, writeGenerator(t), `{"columns":{"a":"{int(1,1000000)}","z":"`+last+`"},"repeat":50,"output":"csv"}`)
+		var cells []string
+		for _, line := range strings.Split(strings.TrimSpace(out), "\n")[1:] {
+			cell, _, _ := strings.Cut(line, ",")
+			cells = append(cells, cell)
+		}
+		return cells
+	}
+	plain := first("x")
+	if len(plain) != 50 || plain[0] == plain[1] && plain[1] == plain[2] {
+		t.Fatalf("column a = %v, want 50 drawn values", plain)
+	}
+	for _, last := range []string{"{seq()}", "{int(1,9)}", "{upper(3)}{upper(3)}"} {
+		if got := first(last); !slices.Equal(got, plain) {
+			t.Errorf("beside a column %s, column a = %v, want it as beside a constant, %v", last, got, plain)
+		}
+	}
+}
+
+func TestWriteDrawsOtherRowsOnASecondCall(t *testing.T) {
+	f := writeGenerator(t)
+	const template = `{"format":"{int(1,1000000000)}","repeat":5,"separator":","}`
+	if a, b := written(t, f, template), written(t, f, template); a == b {
+		t.Errorf("two Writes of one generator both wrote %s, want the second to draw on", a)
 	}
 }
