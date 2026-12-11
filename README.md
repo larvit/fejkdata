@@ -993,6 +993,8 @@ s := r.JSON()                             // {"first":"Ada","last":"Lovelace"}
 r, err = f.FakeRecordTemplate(`{"format":"{x}","x":["a","b"]}`) // compile + render inline
 rt, err := f.NewRecordTemplate(`{"columns":{"id":{"format":"{seq(users)}","datatype":"integer"}}}`) // compile once
 r = rt.Fake()                             // render a row; loop this for bulk output
+next, err := f.FakeRows(`{"columns":{"id":"{seq()}"}}`) // the rows Write writes, one per call
+r, err = next()                           // row 1, then row 2: each draws from the seed and its number
 err = f.FakeStruct(&user)                 // fill a struct's fake:"…" tagged fields
 ok, err := fejkdata.IsTemplate(arg)       // an inline template by its shape, else a path
 ok = fejkdata.IsLonePath("users")         // true: {/users} is one reference and nothing else
@@ -1066,6 +1068,10 @@ writes anything where the template doesn't load.
 ```go
 return f.Write(os.Stdout, `{ "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 3, "output": "csv" }`)
 ```
+
+`Generator.FakeRows(template)` hands out the records that `Write` writes for a template under a
+record format, one per call and in row order, for a caller that sends each row somewhere itself.
+Call the function it returns once per row. It doesn't read the template's `repeat` or `output`.
 
 A record also serializes itself, without a trailing newline: `JSON()` (one object),
 `CSVHeader()`/`CSVLine()`, `TSVHeader()`/`TSVLine()`, `SQLInsert(table)` (one statement),
