@@ -18,7 +18,7 @@ print(fejkdata.render("{/sv_SE.person}", seed=1, today="2026-01-15"))
 ```
 
 ```text
-Felix Östberg
+Robert Strandberg
 ```
 
 `render` returns what the [fejkdata CLI](https://github.com/larvit/fejkdata#cli) prints
@@ -66,7 +66,7 @@ print(rows.splitlines()[:3])
 ```
 
 ```text
-['first,last', 'Vinston,Larsson', 'Felix,Lind']
+['first,last', 'Maryam,Frimodig', 'Thomas,Nilimaa']
 ```
 
 ```python
@@ -75,7 +75,7 @@ print(sql)
 ```
 
 ```text
-INSERT INTO "people" ("first", "last") VALUES ('Vinston', 'Larsson'),('Felix', 'Lind');
+INSERT INTO "people" ("first", "last") VALUES ('Maryam', 'Frimodig'),('Thomas', 'Nilimaa');
 
 ```
 
