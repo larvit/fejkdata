@@ -883,12 +883,12 @@ And `forum/comments.json`:
 ```
 
 ```sh
-fejkdata --seed 1 --today 2026-11-27 -d ./forum --format sql --emit posts=5 --emit comments=8
+fejkdata --seed 1 --today 2026-11-27 -d ./forum --format sql --emit posts=6 --emit comments=8
 ```
 
 ```sql
-INSERT INTO "posts" ("id", "title") VALUES (1, 'News'),(2, 'Hello'),(3, 'Hello'),(4, 'Hello'),(5, 'News');
-INSERT INTO "comments" ("id", "post_id") VALUES (1, 1),(2, 3),(3, 5),(4, 2),(5, 2),(6, 5),(7, 5),(8, 4);
+INSERT INTO "posts" ("id", "title") VALUES (1, 'News'),(2, 'Hello'),(3, 'Hello'),(4, 'Hello'),(5, 'News'),(6, 'News');
+INSERT INTO "comments" ("id", "post_id") VALUES (1, 6),(2, 6),(3, 6),(4, 6),(5, 6),(6, 6),(7, 6),(8, 6);
 ```
 
 - **The weights.** Each row's weight is a number of `0` or more, and a row of weight `0` gets
