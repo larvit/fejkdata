@@ -18,7 +18,7 @@ console.log(fejkdata.render("{/sv_SE.person}", { seed: 1, today: "2026-01-15" })
 ```
 
 ```text
-Felix Östberg
+Robert Strandberg
 ```
 
 `render` returns what the [fejkdata CLI](https://github.com/larvit/fejkdata#cli) prints

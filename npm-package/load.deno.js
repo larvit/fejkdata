@@ -9,15 +9,15 @@ Deno.test("the package loads over HTTP and renders", async () => {
 	const fejkdata = await load();
 	const person = fejkdata.render("{/sv_SE.person}", { seed: 1, today: "2026-01-15" });
 	await server.shutdown();
-	if (person !== "Felix Östberg") {
-		throw new Error(`seed 1 rendered ${person}, want Felix Östberg`);
+	if (person !== "Robert Strandberg") {
+		throw new Error(`seed 1 rendered ${person}, want Robert Strandberg`);
 	}
 });
 
 Deno.test("the package loads from disk and renders", async () => {
 	const { load } = await import("./index.js");
 	const person = (await load()).render("{/sv_SE.person}", { seed: 1, today: "2026-01-15" });
-	if (person !== "Felix Östberg") {
+	if (person !== "Robert Strandberg") {
 		throw new Error(`rendered ${person}`);
 	}
 });
