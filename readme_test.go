@@ -291,7 +291,7 @@ func TestReadmeWeightedParentsExample(t *testing.T) {
 		t.Fatalf("the section holds %d json blocks and sql block %q, want posts, comments and what the run prints", len(blocks), want)
 	}
 	files := map[string]string{"posts": blocks[0][1], "comments": blocks[1][1]}
-	emits := []Emit{{Template: "posts", Count: 5}, {Template: "comments", Count: 8}}
+	emits := []Emit{{Template: "posts", Count: 6}, {Template: "comments", Count: 8}}
 	if got, err := readmeRun(t, files, emits); err != nil || got != want[1] {
 		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
 	}
