@@ -145,10 +145,15 @@ func (w *RecordWriter) Write(r *Record) error {
 	if w.state == writerClosed {
 		return errWriterClosed
 	}
+	return w.writeLine(r, w.framing.line(r))
+}
+
+// writeLine writes line, the line of r that the format's framing makes, as the next record.
+func (w *RecordWriter) writeLine(r *Record, line string) error {
 	w.out.WriteString(w.before(r))
 	w.state = writerLined
 	w.lines++
-	_, err := w.out.WriteString(w.framing.line(r))
+	_, err := w.out.WriteString(line)
 	return err
 }
 

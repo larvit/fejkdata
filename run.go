@@ -155,15 +155,20 @@ func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) err
 // template draws them, read by a child or not, so its records stay the same whatever else the run
 // names.
 //
-// Each such function holds a draw state of its own, made from the seed and the template's name,
-// so a function called after its write returned still draws its own template's records.
+// Each such function holds a draw state of its own, and seeds it for each record from the seed,
+// the template's name and the record's number, as Write seeds a row. So a function called after
+// its write returned still draws its own template's records, and what one record draws doesn't
+// move the next record's values.
 func (r *runOf) records(template string, hidden bool) func() (*Record, error) {
-	state := drawstate.New(runplan.Seed(r.c.seed, template), r.c.today)
-	parent, each, drawn := r.plan.Per(template), r.plan.Each(template), 0
+	seed := runplan.Seed(r.c.seed, template)
+	state := drawstate.New(seed, r.c.today)
+	parent, each, drawn, row := r.plan.Per(template), r.plan.Each(template), 0, 0
 	parents := r.tableRows(parent)
 	return func() (*Record, error) {
 		r.mu.Lock()
 		defer r.mu.Unlock()
+		state.SeedRow(seed, row)
+		row++
 		if each > 0 {
 			if drawn/each >= parents {
 				return nil, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", template, each, parents, parent)

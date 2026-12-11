@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
 )
 
@@ -19,15 +20,21 @@ import (
 // a template to the path's last name, here users, and any other template to records. A template
 // that fails to load, or that is no record under a record format, fails before anything is
 // written.
+//
+// The rows are drawn on every CPU that runtime.GOMAXPROCS gives, and written to w from the
+// calling goroutine. A row draws from a seed made of the generator's next draw and the row's
+// number, so the bytes don't depend on the number of CPUs. Write holds the generator until it
+// returns: a call from another goroutine waits for it.
 func (f *Generator) Write(w io.Writer, template string) error {
 	f.mu.Lock()
+	defer f.mu.Unlock()
 	run, err := engine.LoadRun(&f.root, template, "template")
-	f.mu.Unlock()
 	if err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
+	rows := rowRun{state: f.drawState, seed: f.drawState.RunSeed(), count: run.Repeat}
 	if run.Output.Formatter == "text" {
-		return f.writeText(w, run)
+		return rows.writeText(w, run)
 	}
 	record, err := f.recordSource(run)
 	if err != nil {
@@ -37,34 +44,44 @@ func (f *Generator) Write(w io.Writer, template string) error {
 	if err != nil {
 		return err
 	}
-	return writeRecords(NewRecordWriter(w, format), record, run.Repeat)
+	return rows.writeRecords(NewRecordWriter(w, format), record)
 }
 
-func (f *Generator) writeText(w io.Writer, run engine.Run) error {
-	t := Template{g: f, template: run.Template}
-	out := bufio.NewWriter(w)
-	for i := 0; i < run.Repeat; i++ {
-		if i > 0 {
+func (rows rowRun) writeText(w io.Writer, run engine.Run) error {
+	out, written := bufio.NewWriter(w), 0
+	err := rows.write(func(s *drawstate.State) (row, error) {
+		return row{line: run.Template.Draw(s)}, nil
+	}, func(r row) error {
+		if written++; written > 1 {
 			out.WriteString(run.Separator)
 		}
-		if _, err := out.WriteString(t.Fake()); err != nil {
-			return err
-		}
+		_, err := out.WriteString(r.line)
+		return err
+	})
+	if err != nil {
+		return err
 	}
 	return out.Flush()
 }
 
-// recordSource draws run's records: the record its lone reference names, or else its own columns.
-func (f *Generator) recordSource(run engine.Run) (func() (*Record, error), error) {
+// recordSource draws run's records: the record its lone reference names, or else its own
+// columns. Write holds f.mu while it calls the function returned, on several goroutines at once:
+// LoadRun loaded what the reference reaches, so RecordAt only reads f.root.
+func (f *Generator) recordSource(run engine.Run) (func(*drawstate.State) (*Record, error), error) {
 	if run.Reference != "" {
-		return func() (*Record, error) { return f.FakeRecord(run.Reference) }, nil
+		return func(s *drawstate.State) (*Record, error) {
+			record, err := engine.RecordAt(s, &f.root, run.Reference)
+			if err != nil {
+				return nil, fmt.Errorf("fejkdata: %w", err)
+			}
+			return renderRecord(s, record), nil
+		}, nil
 	}
 	record, err := run.Template.Record()
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	t := &RecordTemplate{g: f, record: record}
-	return func() (*Record, error) { return t.Fake(), nil }, nil
+	return func(s *drawstate.State) (*Record, error) { return renderRecord(s, record), nil }, nil
 }
 
 var outputFormats = map[string]func(settings map[string]string, table string) RecordFormat{
@@ -100,11 +117,12 @@ func tableOf(o engine.Output, reference string) string {
 	return "records"
 }
 
-// writeRecords writes n records to out and closes it. For none it still draws one: a header's
-// columns come from it, and a lone reference to nothing fails as it would with records.
-func writeRecords(out *RecordWriter, record func() (*Record, error), n int) error {
-	if n == 0 {
-		r, err := record()
+// writeRecords writes rows' records to out and closes it. For none it still draws one: a
+// header's columns come from it, and a lone reference to nothing fails as it would with records.
+func (rows rowRun) writeRecords(out *RecordWriter, record func(*drawstate.State) (*Record, error)) error {
+	if rows.count == 0 {
+		rows.state.SeedRow(rows.seed, 0)
+		r, err := record(rows.state)
 		if err != nil {
 			return err
 		}
@@ -112,14 +130,15 @@ func writeRecords(out *RecordWriter, record func() (*Record, error), n int) erro
 			return err
 		}
 	}
-	for i := 0; i < n; i++ {
-		r, err := record()
+	err := rows.write(func(s *drawstate.State) (row, error) {
+		r, err := record(s)
 		if err != nil {
-			return err
+			return row{}, err
 		}
-		if err := out.Write(r); err != nil {
-			return err
-		}
+		return row{line: out.framing.line(r), record: r}, nil
+	}, func(r row) error { return out.writeLine(r.record, r.line) })
+	if err != nil {
+		return err
 	}
 	return out.Close()
 }

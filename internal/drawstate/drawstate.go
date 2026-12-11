@@ -10,8 +10,10 @@ import (
 
 // State is one generator's draw state, kept across its renders.
 type State struct {
+	pcg      *rand.PCG
 	rand     *rand.Rand
 	counters map[string]uint64
+	counted  bool
 	today    time.Time
 	// fixed is, by a table's path, the row every draw over that whole table returns; see FixRow.
 	fixed map[string]int
@@ -27,12 +29,41 @@ type State struct {
 // own location, stored as midnight UTC.
 func New(seed uint64, today time.Time) *State {
 	year, month, day := today.Date()
-	return &State{
-		rand:     rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)),
-		counters: map[string]uint64{},
-		today:    time.Date(year, month, day, 0, 0, 0, 0, time.UTC),
-	}
+	return seeded(seed, time.Date(year, month, day, 0, 0, 0, 0, time.UTC))
 }
+
+func seeded(seed uint64, today time.Time) *State {
+	pcg := rand.NewPCG(seed, seed^golden)
+	return &State{pcg: pcg, rand: rand.New(pcg), counters: map[string]uint64{}, today: today}
+}
+
+const golden = 0x9e3779b97f4a7c15
+
+// RunSeed draws the seed of one run of rows, which SeedRow takes.
+func (s *State) RunSeed() uint64 { return s.rand.Uint64() }
+
+// SeedRow makes s draw what row of the run seeded run draws, whatever s drew before. So a run's
+// rows can be drawn in any order, on any number of states, and one row's draws don't move the
+// next row's. The seed is SplitMix64's output number row from run (Steele, Lea and Flood, "Fast
+// Splittable Pseudorandom Number Generators", 2014), which gives two rows of a run two seeds.
+func (s *State) SeedRow(run uint64, row int) {
+	seed := mix(run + (uint64(row)+1)*golden)
+	s.pcg.Seed(seed, mix(seed))
+}
+
+func mix(z uint64) uint64 {
+	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9
+	z = (z ^ (z >> 27)) * 0x94d049bb133111eb
+	return z ^ (z >> 31)
+}
+
+// Worker is a state that draws rows of a run beside s, on a goroutine of its own: it has s's
+// date, counters that start from 0, and buffers of its own. Seed it with SeedRow before a draw.
+func (s *State) Worker() *State { return seeded(0, s.today) }
+
+// Counted is whether a draw from s has called Seq. A row that counts must be drawn in row order
+// from the one state holding the run's counters, so a Worker that counted drew a row to discard.
+func (s *State) Counted() bool { return s.counted }
 
 func (s *State) IntN(n int) int { return s.rand.IntN(n) }
 
@@ -52,6 +83,7 @@ func (s *State) Weighted(cum []float64) int {
 
 // Seq advances the counter {seq(key)} reads, or {seq()} for an empty key, and returns it.
 func (s *State) Seq(key string) uint64 {
+	s.counted = true
 	s.counters[key]++
 	return s.counters[key]
 }
