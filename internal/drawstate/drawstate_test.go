@@ -119,3 +119,20 @@ func TestAWorkerKeepsTheDateAndSaysWhetherItCounted(t *testing.T) {
 		t.Fatalf("after a worker's {seq()}, the state's own counted %d, want 2", got)
 	}
 }
+
+func TestRowsCountsOnAndLeavesTheStatesNextDraw(t *testing.T) {
+	s := New(42, time.Time{})
+	s.Seq("")
+	rows := s.Rows()
+	rows.SeedRow(7, 0)
+	rows.IntN(9)
+	if got := rows.Seq(""); got != 2 {
+		t.Fatalf("a {seq()} drawn for a row counted %d, want it to count on to 2", got)
+	}
+	if got := s.Seq(""); got != 3 {
+		t.Fatalf("after a row's {seq()}, the state's own counted %d, want 3", got)
+	}
+	if i, x, y := firstDrawThatDiffers(s, New(42, time.Time{}), 50); i >= 0 {
+		t.Fatalf("after drawing a row, seed 42 diverged at draw %d: %d != %d", i, x, y)
+	}
+}
