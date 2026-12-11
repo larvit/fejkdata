@@ -268,3 +268,45 @@ func TestWriteDrawsOtherRowsOnASecondCall(t *testing.T) {
 		t.Errorf("two Writes of one generator both wrote %s, want the second to draw on", a)
 	}
 }
+
+func TestWriteLeavesTheGeneratorsNextDrawTheSameOnAnyNumberOfCPUs(t *testing.T) {
+	next := func(cpus int, template string) string {
+		defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
+		f := writeGenerator(t)
+		written(t, f, template)
+		v, err := f.FakeTemplate("{int(1,1000000000)} {seq()}")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	for _, template := range []string{
+		`{"format":"{int(1,9)}","repeat":2500}`,
+		`{"format":"{seq()}{int(1,9)}","repeat":2500}`,
+	} {
+		if one, eight := next(1, template), next(8, template); one != eight {
+			t.Errorf("after Write(%s), the next draw is %q on 1 CPU and %q on 8", template, one, eight)
+		}
+	}
+}
+
+func TestFakeRowsRendersTheRecordsWriteWrites(t *testing.T) {
+	for _, template := range []string{
+		`{"columns":{"id":"{seq()}","a":"{int(1,1000000)}"},"repeat":5,"output":"ndjson"}`,
+		`{"format":"{/row}","repeat":5,"output":"ndjson"}`,
+	} {
+		lines := strings.Split(strings.TrimSpace(written(t, writeGenerator(t), template)), "\n")
+		fake, err := writeGenerator(t).FakeRows(template)
+		if err != nil {
+			t.Fatalf("FakeRows(%s): %v", template, err)
+		}
+		for i, line := range lines {
+			if r, err := fake(); err != nil || r.JSON() != line {
+				t.Fatalf("FakeRows(%s): record %d = %v, %v; want Write's row, %s", template, i+1, r, err, line)
+			}
+		}
+	}
+	if _, err := writeGenerator(t).FakeRows(`{"format":"no columns"}`); !errors.Is(err, ErrNoColumns) {
+		t.Errorf("FakeRows of a template with no columns = %v, want ErrNoColumns", err)
+	}
+}
