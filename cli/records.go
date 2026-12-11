@@ -71,24 +71,29 @@ func listNames(names []string) string {
 	return strings.Join(names[:len(names)-1], ", ") + " or " + names[len(names)-1]
 }
 
-// RecordDrawer draws template's records as --format does: the record a path names where
-// template is one reference from the root and nothing else, else template's own columns.
+// RecordDrawer draws the records that template writes under --format, one per call and in row
+// order: the record a path names where template is one reference from the root and nothing
+// else, else template's own columns.
 func RecordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Record, error), error) {
 	return parseInput(template).drawer(f)
 }
 
 func (src input) drawer(f *fejkdata.Generator) (func() (*fejkdata.Record, error), error) {
-	if src.record != "" {
-		return func() (*fejkdata.Record, error) {
-			r, err := f.FakeRecord(src.record)
-			return r, drawnAlone(err)
-		}, nil
+	if src.record == "" || isObject(src.template) {
+		draw, err := f.FakeRows(src.template)
+		if err != nil {
+			return nil, templateError(spacedReference(src.template, err))
+		}
+		return draw, nil
 	}
-	t, err := f.NewRecordTemplate(src.template)
+	draw, err := f.FakeRows(`{"format":` + jsonText("{/"+src.record+"}") + "}")
 	if err != nil {
-		return nil, templateError(spacedReference(src.template, err))
+		return nil, drawnAlone(err)
 	}
-	return func() (*fejkdata.Record, error) { return t.Fake(), nil }, nil
+	return func() (*fejkdata.Record, error) {
+		r, err := draw()
+		return r, drawnAlone(err)
+	}, nil
 }
 
 // recordFormat is --format with its options, writing to table where the format names one.

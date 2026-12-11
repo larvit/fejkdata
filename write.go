@@ -32,7 +32,7 @@ func (f *Generator) Write(w io.Writer, template string) error {
 	if err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
-	rows := rowRun{state: f.drawState, seed: f.drawState.RunSeed(), count: run.Repeat}
+	rows := rowRun{state: f.drawState.Rows(), seed: f.drawState.RunSeed(), count: run.Repeat}
 	if run.Output.Formatter == "text" {
 		return rows.writeText(w, run)
 	}
@@ -45,6 +45,31 @@ func (f *Generator) Write(w io.Writer, template string) error {
 		return err
 	}
 	return rows.writeRecords(NewRecordWriter(w, format), record)
+}
+
+// FakeRows draws the records Write writes for template under a record format, one per call and
+// in row order: record n is row n's, whatever the template's "repeat" and "output". It takes
+// the generator's next draw as Write does, so a generator of the same seed writes the same rows.
+// A template that is no record fails with ErrNoColumns.
+func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	run, err := engine.LoadRun(&f.root, template, "template")
+	if err != nil {
+		return nil, fmt.Errorf("fejkdata: %w", err)
+	}
+	record, err := f.recordSource(run)
+	if err != nil {
+		return nil, err
+	}
+	state, seed, row := f.drawState.Rows(), f.drawState.RunSeed(), 0
+	return func() (*Record, error) {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		state.SeedRow(seed, row)
+		row++
+		return record(state)
+	}, nil
 }
 
 func (rows rowRun) writeText(w io.Writer, run engine.Run) error {
