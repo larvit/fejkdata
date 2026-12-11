@@ -31,8 +31,8 @@ const rowBatch = 256
 // A row that calls {seq()} or tick must be drawn in row order, and only drawing a row tells
 // whether it does: a choice may reach the call in one row of a thousand. So the workers' rows
 // are written up to the first batch that counted, and every row from that batch on is drawn in
-// order from the generator's state. Each row draws from its own seed, so those rows are what
-// the workers would have drawn, with the right count.
+// order from rows.state, which counts on the generator's counters. Each row draws from its own
+// seed, so those rows are what the workers would have drawn, with the right count.
 func (rows rowRun) write(draw func(*drawstate.State) (row, error), put func(row) error) error {
 	first := 0
 	if workers := min(runtime.GOMAXPROCS(0), (rows.count+rowBatch-1)/rowBatch); workers > 1 {
