@@ -251,3 +251,25 @@ func TestFakeRunRefusesAOneColumnParentThatDrawsAnEmptyRow(t *testing.T) {
 		}
 	}
 }
+
+// A record draws from the template's seed and its row number alone, so what one record draws
+// doesn't move the next record's values.
+func TestFakeRunDrawsARecordTheSameWhateverTheRecordsBeforeItDrew(t *testing.T) {
+	first := func(last string) []string {
+		lines, _, err := fakeRun(t, map[string]string{"t": `{ "columns": { "a": "{int(1,1000000)}", "z": "` + last + `" } }`}, Emit{Template: "t", Count: 20})
+		if err != nil {
+			t.Fatal(err)
+		}
+		cells := make([]string, len(lines["t"]))
+		for i, line := range lines["t"] {
+			cells[i], _, _ = strings.Cut(line, ",")
+		}
+		return cells
+	}
+	plain := first("x")
+	for _, last := range []string{"{seq()}", "{int(1,9)}", "{upper(3)}{upper(3)}"} {
+		if got := first(last); len(got) != 20 || !slices.Equal(got, plain) {
+			t.Errorf("beside a column %s, column a = %v, want it as beside a constant, %v", last, got, plain)
+		}
+	}
+}
