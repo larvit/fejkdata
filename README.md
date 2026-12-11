@@ -239,9 +239,9 @@ print(fejkdata.render(person, seed=1, today="2026-01-15", repeat=3, format="csv"
 
 ```text
 first,last
-Vinston,Larsson
-Felix,Lind
-Klara,Lassfolk
+Maryam,Frimodig
+Thomas,Nilimaa
+Jan,Nordlund
 ```
 
 `fejkdata.paths()` returns every path the data offers, as `--list` prints them. The package carries
@@ -266,9 +266,9 @@ console.log(fejkdata.render(person, { seed: 1, today: "2026-01-15", repeat: 3, f
 
 ```text
 first,last
-Vinston,Larsson
-Felix,Lind
-Klara,Lassfolk
+Maryam,Frimodig
+Thomas,Nilimaa
+Jan,Nordlund
 ```
 
 The package is an ES module with TypeScript types, and doesn't depend on any other package.
