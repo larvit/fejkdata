@@ -756,8 +756,8 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
 ```
 
 ```sql
-INSERT INTO "customers" ("id", "name") VALUES (1, 'Ulrika Lundkvist'),(2, 'Hilde Eriksson');
-INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, 'Ulrika Lundkvist', '2026-05-16'),(2, 2, 'Hilde Eriksson', '2026-06-14'),(3, 1, 'Ulrika Lundkvist', '2026-06-04'),(4, 2, 'Hilde Eriksson', '2026-01-06');
+INSERT INTO "customers" ("id", "name") VALUES (1, 'Madina Mahmoud'),(2, 'Pia Grönqvist');
+INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 2, 'Pia Grönqvist', '2026-06-25'),(2, 1, 'Madina Mahmoud', '2026-01-16'),(3, 2, 'Pia Grönqvist', '2026-03-26'),(4, 2, 'Pia Grönqvist', '2026-02-28');
 ```
 
 - **Order.** A parent is written before its first child, so a foreign key always finds its
@@ -841,8 +841,8 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
 ```
 
 ```sql
-INSERT INTO "customers" ("id", "name") VALUES (1, 'Ulrika Lundkvist'),(2, 'Hilde Eriksson');
-INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, 'Ulrika Lundkvist', '2026-02-03'),(2, 1, 'Ulrika Lundkvist', '2026-01-21'),(3, 2, 'Hilde Eriksson', '2026-03-27'),(4, 2, 'Hilde Eriksson', '2026-06-04');
+INSERT INTO "customers" ("id", "name") VALUES (1, 'Madina Mahmoud'),(2, 'Pia Grönqvist');
+INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 1, 'Madina Mahmoud', '2026-06-07'),(2, 1, 'Madina Mahmoud', '2026-03-26'),(3, 2, 'Pia Grönqvist', '2026-06-11'),(4, 2, 'Pia Grönqvist', '2026-04-05');
 ```
 
 - **Which parent.** The children come in their parents' order: the first two orders belong
@@ -887,8 +887,8 @@ fejkdata --seed 1 --today 2026-11-27 -d ./forum --format sql --emit posts=5 --em
 ```
 
 ```sql
-INSERT INTO "posts" ("id", "title") VALUES (1, 'Help'),(2, 'News'),(3, 'News'),(4, 'Hello'),(5, 'News');
-INSERT INTO "comments" ("id", "post_id") VALUES (1, 5),(2, 5),(3, 5),(4, 5),(5, 5),(6, 5),(7, 5),(8, 5);
+INSERT INTO "posts" ("id", "title") VALUES (1, 'News'),(2, 'Hello'),(3, 'Hello'),(4, 'Hello'),(5, 'News');
+INSERT INTO "comments" ("id", "post_id") VALUES (1, 1),(2, 3),(3, 5),(4, 2),(5, 2),(6, 5),(7, 5),(8, 4);
 ```
 
 - **The weights.** Each row's weight is a number of `0` or more, and a row of weight `0` gets
@@ -948,8 +948,8 @@ fejkdata --seed 1 --today 2026-11-27 -d ./crm --format sql --emit contacts=3 --e
 ```
 
 ```sql
-INSERT INTO "contacts" ("id", "name", "country", "city") VALUES (1, 'prof Diana Alinder', 'SE', 'Stockholm'),(2, 'Tanya Jansson', 'SE', 'Sundsvall'),(3, 'Paige Gambill', 'US', 'Brownsville');
-INSERT INTO "messages" ("id", "contact_id", "country") VALUES (1, 3, 'US'),(2, 2, 'SE'),(3, 1, 'SE'),(4, 3, 'US');
+INSERT INTO "contacts" ("id", "name", "country", "city") VALUES (1, 'Tor Eriksson', 'SE', 'Göteborg'),(2, 'Tom Westerholm', 'SE', 'Rimbo'),(3, 'Frank Parkin', 'US', 'Mattoon');
+INSERT INTO "messages" ("id", "contact_id", "country") VALUES (1, 2, 'SE'),(2, 2, 'SE'),(3, 3, 'US'),(4, 3, 'US');
 ```
 
 - **More of one country.** Add a column of weights to `locale.tsv` and name it in `locale.json`,

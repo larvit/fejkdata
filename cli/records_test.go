@@ -379,7 +379,7 @@ func TestRunRecordRejectsARepeatOnACategoryReadByReference(t *testing.T) {
 	if code != 0 || strings.Count(out, "\n") != 3 || !strings.HasPrefix(out, `{"a":"`) {
 		t.Errorf("a repeating template on stdin = %d, %q, stderr %q; want its repeat as 3 records", code, out, errb)
 	}
-	if code, out, _ := runOut("{/rep}", "--seed", "1", "--data-path", dir); code != 0 || strings.TrimSpace(out) != "x-|x-|x-" {
+	if code, out, _ := runOut("{/rep}", "--seed", "1", "--data-path", dir); code != 0 || strings.TrimSpace(out) != "y-|x-|x-" {
 		t.Errorf("text view = %d, %q; want the repeat still composed", code, out)
 	}
 }
