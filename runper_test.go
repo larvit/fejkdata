@@ -84,7 +84,7 @@ func TestFakeRunAChildPicksAParentRowByTheColumnItsParentsWeightNames(t *testing
 }
 
 func TestFakeRunAPerReadsEachParentRowWhateverItsWeight(t *testing.T) {
-	lines, _, err := fakeRun(t, weighedCustomers, Emit{Template: "customers", Count: 20}, Emit{Template: "orders", Count: 1, Per: "customers"})
+	lines, _, err := fakeRun(t, weighedCustomers, Emit{Template: "customers", Count: 50}, Emit{Template: "orders", Count: 1, Per: "customers"})
 	if err != nil {
 		t.Fatal(err)
 	}
