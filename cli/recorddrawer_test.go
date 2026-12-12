@@ -34,4 +34,10 @@ func TestRecordDrawerDrawsALoneReferencesRecordAndATemplatesColumns(t *testing.T
 	if !errors.Is(err, fejkdata.ErrNoColumns) || !strings.Contains(err.Error(), "remove it to write the record pet") {
 		t.Errorf("RecordDrawer on a spaced lone reference = %v, want ErrNoColumns and the hint to remove the whitespace", err)
 	}
+	if _, err := RecordDrawer(f, `{"columns":{"id":"{seq()}"},"repeat":3}`); err == nil || !strings.Contains(err.Error(), "repeat") {
+		t.Errorf("RecordDrawer on a template with its own repeat = %v, want it to refuse the repeat, which it would not read", err)
+	}
+	if _, err := RecordDrawer(f, `{"format":"{/pet}","repeat":3}`); !errors.Is(err, fejkdata.ErrNoColumns) {
+		t.Errorf("RecordDrawer on an object whose format is a lone reference = %v, want ErrNoColumns", err)
+	}
 }
