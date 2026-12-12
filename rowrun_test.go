@@ -132,3 +132,18 @@ func TestARowReaderStoppedDrawsTheRowsItWouldHave(t *testing.T) {
 		t.Fatalf("a stopped reader drew %d rows on workers", got)
 	}
 }
+
+func TestARowReaderCountsOnPastTheLastRowOfARunThatFillsItsBatches(t *testing.T) {
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(8))
+	rows, draw, _ := countingRows(1+2*rowBatch, func(int) bool { return false })
+	reader := rows.reader(draw)
+	for i := range 1 + 2*rowBatch + 5 {
+		r, err := reader.read()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := strconv.Itoa(i) + ":" + strconv.Itoa(i+6); r.line != want {
+			t.Fatalf("row %d = %q, want %q", i, r.line, want)
+		}
+	}
+}
