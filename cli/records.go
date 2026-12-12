@@ -79,12 +79,12 @@ func RecordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Rec
 }
 
 func (src input) drawer(f *fejkdata.Generator) (func() (*fejkdata.Record, error), error) {
-	if src.record == "" || isObject(src.template) {
-		draw, err := f.FakeRows(src.template)
-		if err != nil {
+	if src.record == "" {
+		// NewRecordTemplate refuses what FakeRows doesn't read: the template's own "repeat".
+		if _, err := f.NewRecordTemplate(src.template); err != nil {
 			return nil, templateError(spacedReference(src.template, err))
 		}
-		return draw, nil
+		return f.FakeRows(src.template)
 	}
 	draw, err := f.FakeRows(`{"format":` + jsonText("{/"+src.record+"}") + "}")
 	if err != nil {
