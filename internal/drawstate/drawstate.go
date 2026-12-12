@@ -42,10 +42,10 @@ const golden = 0x9e3779b97f4a7c15
 // RunSeed draws the seed of one run of rows, which SeedRow takes.
 func (s *State) RunSeed() uint64 { return s.rand.Uint64() }
 
-// SeedRow makes s draw what row of the run seeded run draws, whatever s drew before. So a run's
-// rows can be drawn in any order, on any number of states, and one row's draws don't move the
-// next row's. The seed is SplitMix64's output number row from run (Steele, Lea and Flood, "Fast
-// Splittable Pseudorandom Number Generators", 2014), which gives two rows of a run two seeds.
+// SeedRow makes s draw one row of a run: the row numbered row, of the run whose seed is run,
+// whatever s drew before. So a run's rows can be drawn in any order, on any number of states,
+// and one row's draws don't move the next row's. The seed is output number row of SplitMix64
+// seeded with run, as java.util.SplittableRandom mixes it, so two rows of a run get two seeds.
 func (s *State) SeedRow(run uint64, row int) {
 	seed := mix(run + (uint64(row)+1)*golden)
 	s.pcg.Seed(seed, mix(seed))

@@ -252,8 +252,6 @@ func TestFakeRunRefusesAOneColumnParentThatDrawsAnEmptyRow(t *testing.T) {
 	}
 }
 
-// A record draws from the template's seed and its row number alone, so what one record draws
-// doesn't move the next record's values.
 func TestFakeRunDrawsARecordTheSameWhateverTheRecordsBeforeItDrew(t *testing.T) {
 	first := func(last string) []string {
 		lines, _, err := fakeRun(t, map[string]string{"t": `{ "columns": { "a": "{int(1,1000000)}", "z": "` + last + `" } }`}, Emit{Template: "t", Count: 20})
