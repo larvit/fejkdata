@@ -4374,3 +4374,20 @@ Read most (opens and searches):
 - `todo.md` 3
 - `docs/reading-cost.md` 2
 - `internal/engine/load/template.go` 2
+
+## Reading cost, chunk 4a2e4c481caf, finished 2026-12-12T01:03:47Z
+
+94762 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `cli/records.go` 4
+- `internal/drawstate/drawstate.go` 4
+- `record.go` 4
+- `run.go` 4
+- `write.go` 4
+- `internal/engine/lazy.go` 3
+- `README.md` 2
+- `cli/template.go` 2
+- `recordwriter.go` 2
+- `run_test.go` 2
