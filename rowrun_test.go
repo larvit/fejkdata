@@ -1,6 +1,7 @@
 package fejkdata
 
 import (
+	"errors"
 	"runtime"
 	"slices"
 	"strconv"
@@ -145,5 +146,60 @@ func TestARowReaderCountsOnPastTheLastRowOfARunThatFillsItsBatches(t *testing.T)
 		if want := strconv.Itoa(i) + ":" + strconv.Itoa(i+6); r.line != want {
 			t.Fatalf("row %d = %q, want %q", i, r.line, want)
 		}
+	}
+}
+
+// unevenRows is a run of 3000 rows on a state that already counted to 5. Each row prints its
+// number and the next {seq()}, but row 10 counts twice and row 20 not at all, so the first batch
+// counts as often as rows that count alike do.
+func unevenRows() (rowRun, func(*drawstate.State, int) (row, error)) {
+	rows := rowRun{state: drawstate.New(1, time.Time{}), seed: 9, count: 3000}
+	for range 5 {
+		rows.state.Seq("")
+	}
+	return rows, func(s *drawstate.State, i int) (row, error) {
+		line := strconv.Itoa(i)
+		if i != 20 {
+			line += ":" + strconv.FormatUint(s.Seq(""), 10)
+		}
+		if i == 10 {
+			s.Seq("")
+		}
+		return row{line: line}, nil
+	}
+}
+
+func TestARowReaderStoppedInsideABatchOfRowsThatCountApartCountsAsOneCPUDoes(t *testing.T) {
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(8))
+	rows, draw := unevenRows()
+	reader := rows.reader(draw)
+	for i := range 16 {
+		if i == 15 {
+			reader.stop()
+		}
+		r, err := reader.read()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if i == 15 && r.line != "15:22" {
+			t.Fatalf("row 15 = %q, want 15:22", r.line)
+		}
+	}
+}
+
+func TestAWriteThatFailsInsideABatchOfRowsThatCountApartLeavesTheCountOneCPUDoes(t *testing.T) {
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(8))
+	rows, draw := unevenRows()
+	failed := errors.New("full")
+	if err := rows.write(draw, func(r row) error {
+		if r.line == "15:22" {
+			return failed
+		}
+		return nil
+	}); err != failed {
+		t.Fatalf("write = %v, want %v", err, failed)
+	}
+	if got := rows.state.Seq(""); got != 23 {
+		t.Fatalf("the next count after a write that failed at row 15 = %d, want 23", got)
 	}
 }
