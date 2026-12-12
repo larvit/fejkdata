@@ -98,8 +98,8 @@ func (s *State) CountFrom(steps Steps, row int) {
 }
 
 // CountsAt is whether s holds the counters that CountFrom sets a Worker's to before row, and no
-// other. So a Worker that CountFrom set before one row, and that CountsAt after each row it drew,
-// moved the counters in every row as the first row did, and moved no other counter.
+// other. A Worker that CountFrom set before one row, and for which CountsAt held after each row
+// it drew, moved the counters in every row as the first row did, and moved no other counter.
 func (s *State) CountsAt(steps Steps, row int) bool {
 	if len(s.counters) != len(steps.by) {
 		return false
