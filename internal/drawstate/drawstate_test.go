@@ -104,19 +104,70 @@ func TestRunSeedIsDrawnFromTheState(t *testing.T) {
 	}
 }
 
-func TestAWorkerKeepsTheDateAndSaysWhetherItCounted(t *testing.T) {
+func TestAWorkerKeepsTheDateAndCountsApart(t *testing.T) {
 	day := time.Date(2026, 3, 4, 0, 0, 0, 0, time.UTC)
 	s := New(1, day)
 	s.Seq("")
 	w := s.Worker()
-	if !w.Today().Equal(day) || w.Counted() {
-		t.Fatalf("worker: today %v, counted %v; want %v and false", w.Today(), w.Counted(), day)
+	if !w.Today().Equal(day) {
+		t.Fatalf("worker: today %v, want %v", w.Today(), day)
 	}
-	if w.Seq(""); !w.Counted() {
-		t.Fatal("a worker that drew a {seq()} doesn't say it counted")
-	}
+	w.Seq("")
 	if got := s.Seq(""); got != 2 {
 		t.Fatalf("after a worker's {seq()}, the state's own counted %d, want 2", got)
+	}
+}
+
+// stepped is a state whose counters hold 3 and a 1, and the steps of a row that moved the first by 2 and b by 1.
+func stepped() (*State, Steps) {
+	s := New(1, time.Time{})
+	s.Seq("")
+	s.Seq("")
+	s.Seq("")
+	s.Seq("a")
+	before := s.Counts()
+	s.Seq("")
+	s.Seq("")
+	s.Seq("b")
+	return s, s.StepsSince(before)
+}
+
+func TestCountFromSetsEachCounterARowMovesToWhatItHoldsBeforeThatRow(t *testing.T) {
+	s, steps := stepped()
+	w := s.Worker()
+	w.CountFrom(steps, 10)
+	if blank, b := w.Seq(""), w.Seq("b"); blank != 24 || b != 11 {
+		t.Fatalf("row 10 counted %d and b %d, want 24 and 11: 3 and 0, plus ten rows of 2 and 1, plus 1", blank, b)
+	}
+	s.CountFrom(steps, 5)
+	if blank, a, b := s.Seq(""), s.Seq("a"), s.Seq("b"); blank != 14 || a != 2 || b != 6 {
+		t.Fatalf("row 5 counted %d, a %d and b %d, want 14, 2 and 6: a is a counter no row moves", blank, a, b)
+	}
+}
+
+func TestCountsAtSaysWhetherAWorkersRowsMovedTheCountersAsTheFirstRowDid(t *testing.T) {
+	s, steps := stepped()
+	row := func(w *State) {
+		w.Seq("")
+		w.Seq("")
+		w.Seq("b")
+	}
+	w := s.Worker()
+	w.CountFrom(steps, 10)
+	row(w)
+	row(w)
+	if !w.CountsAt(steps, 12) {
+		t.Fatal("two rows that counted as the first row did don't leave the counters at row 12")
+	}
+	if w.CountsAt(steps, 11) {
+		t.Fatal("the counters after two rows from row 10 are said to be those at row 11")
+	}
+	w.Seq("a")
+	if w.CountsAt(steps, 12) {
+		t.Fatal("a row that moved a counter the first row left alone is said to count as the first row did")
+	}
+	if none := s.Worker(); !none.CountsAt(Steps{}, 7) || none.Seq("") != 1 || none.CountsAt(Steps{}, 7) {
+		t.Fatal("where the first row moved no counter, a worker counts as it did until it counts")
 	}
 }
 
