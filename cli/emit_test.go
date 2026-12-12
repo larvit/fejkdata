@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -385,5 +386,32 @@ func TestRunEmitOneTemplateDrawsEachRowsLocaleFromATableAndAChildFollowsIt(t *te
 		if country[row[1]] != row[2] {
 			t.Fatalf("message %q, want the country %q of its contact", row, country[row[1]])
 		}
+	}
+}
+
+func TestRunEmitWritesTheSameFilesOnAnyNumberOfCPUs(t *testing.T) {
+	dir := emitDir(t)
+	files := func(cpus int) string {
+		defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
+		out := t.TempDir()
+		if code, _, stderr := runEmit(dir, "--emit", "customers=3000", "--emit", "orders=2/customers", "--format", "csv", "--out-dir", out, "--seed", "1"); code != 0 {
+			t.Fatalf("exit %d: %s", code, stderr)
+		}
+		var both strings.Builder
+		for _, name := range []string{"customers.csv", "orders.csv"} {
+			b, err := os.ReadFile(filepath.Join(out, name))
+			if err != nil {
+				t.Fatal(err)
+			}
+			both.Write(b)
+		}
+		return both.String()
+	}
+	one := files(1)
+	if !strings.Contains(one, "\n6000,3000,") {
+		t.Fatalf("on 1 CPU the last order isn't 6000 of customer 3000: %.80q", one[max(0, len(one)-80):])
+	}
+	if files(8) != one {
+		t.Error("--emit wrote other files on 8 CPUs than on 1")
 	}
 }
