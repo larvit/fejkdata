@@ -73,7 +73,7 @@ func (s *State) Rows() *State {
 
 // Steps is how the first row of a run moved the counters: from holds each counter before that
 // row, and by how far the row moved each one it moved. While every row moves them alike, a
-// counter holds from plus by times the row's number before a row, whatever state draws it.
+// counter holds from + by × i before row i, whatever state draws that row.
 type Steps struct{ from, by map[string]uint64 }
 
 // Counts is a copy of s's counters, for StepsSince to take after a row.
@@ -98,8 +98,8 @@ func (s *State) CountFrom(steps Steps, row int) {
 }
 
 // CountsAt is whether s holds the counters that CountFrom sets a Worker's to before row, and no
-// other. So a Worker that counted from one row to another drew rows that, taken together, moved
-// the counters as far as the first row did each, and moved no other counter.
+// other. So a Worker that CountFrom set before one row, and that CountsAt after each row it drew,
+// moved the counters in every row as the first row did, and moved no other counter.
 func (s *State) CountsAt(steps Steps, row int) bool {
 	if len(s.counters) != len(steps.by) {
 		return false

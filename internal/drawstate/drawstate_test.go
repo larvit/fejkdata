@@ -118,7 +118,8 @@ func TestAWorkerKeepsTheDateAndCountsApart(t *testing.T) {
 	}
 }
 
-// stepped is a state whose counters hold 3 and a 1, and the steps of a row that moved the first by 2 and b by 1.
+// stepped is a state that counted to 3, and its counter a to 1, then drew one row that moved the
+// first by 2 and b by 1. It returns the state and that row's steps.
 func stepped() (*State, Steps) {
 	s := New(1, time.Time{})
 	s.Seq("")
