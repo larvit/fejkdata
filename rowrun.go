@@ -57,11 +57,12 @@ func (rows rowRun) write(draw drawRow, put func(row) error) error {
 // of a thousand, is drawn again in order, with every row after it. So is a batch with a row that
 // failed, which then fails in its place.
 type rowReader struct {
-	rows  rowRun
-	draw  drawRow
-	next  int        // the row the next read returns
-	ahead *rowsAhead // the workers drawing ahead of next, or nil where rows.state draws
-	batch []row      // rows a worker drew that are still to read, from row next
+	rows    rowRun
+	draw    drawRow
+	next    int        // the row the next read returns
+	ahead   *rowsAhead // the workers drawing ahead of next, or nil where rows.state draws
+	batch   []row      // rows a worker drew that are still to read, from row next
+	stopped bool       // stop was called, so no read starts workers
 }
 
 func (rows rowRun) reader(draw drawRow) *rowReader { return &rowReader{rows: rows, draw: draw} }
@@ -88,7 +89,7 @@ func (r *rowReader) readFirst() (row, error) {
 	before := r.rows.state.Counts()
 	drawn, err := r.readInOrder()
 	workers := min(runtime.GOMAXPROCS(0), (r.rows.count-1+rowBatch-1)/rowBatch)
-	if err == nil && workers > 1 {
+	if err == nil && workers > 1 && !r.stopped {
 		r.ahead = r.rows.drawAhead(workers, r.draw, r.rows.state.StepsSince(before))
 	}
 	return drawn, err
@@ -101,8 +102,9 @@ func (r *rowReader) readInOrder() (row, error) {
 }
 
 // stop ends the workers, and sets rows.state to count on from the last row read. No worker
-// still draws when it returns.
+// draws once it returns, and every later read draws in order.
 func (r *rowReader) stop() {
+	r.stopped = true
 	if r.ahead == nil {
 		return
 	}
