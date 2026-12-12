@@ -203,3 +203,22 @@ func TestAWriteThatFailsInsideABatchOfRowsThatCountApartLeavesTheCountOneCPUDoes
 		t.Fatalf("the next count after a write that failed at row 15 = %d, want 23", got)
 	}
 }
+
+func TestARowReaderStoppedBeforeItsFirstRowDrawsOnNoWorker(t *testing.T) {
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(8))
+	rows, draw, onWorkers := countingRows(3000, func(int) bool { return false })
+	reader := rows.reader(draw)
+	reader.stop()
+	for i := range 3000 {
+		r, err := reader.read()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := strconv.Itoa(i) + ":" + strconv.Itoa(i+6); r.line != want {
+			t.Fatalf("row %d = %q, want %q", i, r.line, want)
+		}
+	}
+	if got := onWorkers.Load(); got != 0 {
+		t.Fatalf("a reader stopped before its first row drew %d rows on workers", got)
+	}
+}
