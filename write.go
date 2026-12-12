@@ -74,7 +74,7 @@ func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 
 func (rows rowRun) writeText(w io.Writer, run engine.Run) error {
 	out, written := bufio.NewWriter(w), 0
-	err := rows.write(func(s *drawstate.State) (row, error) {
+	err := rows.write(func(s *drawstate.State, _ int) (row, error) {
 		return row{line: run.Template.Draw(s)}, nil
 	}, func(r row) error {
 		if written++; written > 1 {
@@ -155,7 +155,7 @@ func (rows rowRun) writeRecords(out *RecordWriter, record func(*drawstate.State)
 			return err
 		}
 	}
-	err := rows.write(func(s *drawstate.State) (row, error) {
+	err := rows.write(func(s *drawstate.State, _ int) (row, error) {
 		r, err := record(s)
 		if err != nil {
 			return row{}, err

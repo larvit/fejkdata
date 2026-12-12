@@ -10,11 +10,11 @@ import (
 	"strings"
 )
 
-// addRows renders e's rows with fake and adds them to the data, as the table e's children read.
+// addRows renders e's rows and adds them to the data, as the table e's children read.
 // It tells that table which field of e's template wrote each column, and to weigh its rows by the
 // column that template's "weight" names. At count 0 the table weighs no row: it holds one record
 // that no child reads, whose weight may be 0.
-func (r *runOf) addRows(e Emit, fake func() (*Record, error)) error {
+func (r *runOf) addRows(e Emit) error {
 	weight, err := r.rowWeight(e.Template)
 	if err != nil {
 		return err
@@ -22,7 +22,7 @@ func (r *runOf) addRows(e Emit, fake func() (*Record, error)) error {
 	if e.Count == 0 {
 		weight = ""
 	}
-	tsv, err := r.rowsOf(e, fake, weight)
+	tsv, err := r.rowsOf(e, weight)
 	if err != nil {
 		return err
 	}
@@ -45,8 +45,6 @@ func tableError(template, weight string, err error) error {
 
 // rowWeight is the header cell of the column template's "weight" names, empty where it names none.
 func (r *runOf) rowWeight(template string) (string, error) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
 	record, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, template)
 	if err != nil {
 		return "", fmt.Errorf("fejkdata: %w", err)
@@ -54,17 +52,17 @@ func (r *runOf) rowWeight(template string) (string, error) {
 	return tsvCell(record.RowWeight()), nil
 }
 
-// rowsOf renders e's Count records with fake, as the TSV of the rows a child reads, under their
+// rowsOf renders e's Count records, as the TSV of the rows a child reads, under their
 // header. It keeps the columns the plan keeps, the first column too, since that is the table's
 // format, and the one whose header cell is weight, which the table weighs its rows by. A TSV holds
 // no row whose only cell is empty. Where the kept columns leave a record as one empty cell, rowsOf
 // renders the records again with every column.
-func (r *runOf) rowsOf(e Emit, fake func() (*Record, error), weight string) (string, error) {
-	tsv, err := rowsKeeping(e, fake, func(i int, name string) bool {
+func (r *runOf) rowsOf(e Emit, weight string) (string, error) {
+	tsv, err := r.rowsKeeping(e, func(i int, name string) bool {
 		return i == 0 || tsvCell(name) == weight || r.plan.Keeps(e.Template, tsvCell(name))
 	})
 	if errors.As(err, &emptyRowError{}) {
-		return rowsKeeping(e, r.records(e.Template, true), func(int, string) bool { return true })
+		return r.rowsKeeping(e, func(int, string) bool { return true })
 	}
 	return tsv, err
 }
@@ -81,10 +79,12 @@ func (e emptyRowError) Error() string {
 
 // rowsKeeping is rowsOf's TSV, holding each column for which keep, given its place and name,
 // returns true. A table can't be empty, so at count 0 it renders one record.
-func rowsKeeping(e Emit, fake func() (*Record, error), keep func(i int, name string) bool) (string, error) {
+func (r *runOf) rowsKeeping(e Emit, keep func(i int, name string) bool) (string, error) {
+	records := r.records(e.Template, max(e.Count, 1), true)
+	defer records.stop()
 	var tsv strings.Builder
 	for i := 0; i < max(e.Count, 1); i++ {
-		record, err := fake()
+		record, err := records.next()
 		if err != nil {
 			return "", err
 		}

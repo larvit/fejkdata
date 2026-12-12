@@ -55,7 +55,9 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // parent moves ahead of its first child. opts are those of [New]. A template draws from the seed
 // and its own name, so its records stay the same whatever else the run names, and a {seq()} counts
 // within one template. Each record draws from those and its number, so what one record draws
-// doesn't change the next.
+// doesn't change the next. FakeRun draws a template's records ahead of its fake, on every CPU that
+// runtime.GOMAXPROCS gives, until its write returns, and the records don't depend on the number of
+// CPUs.
 //
 // FakeRun loads the data once. A category that reads a template's rows loads when a template first
 // reaches it. Where no template of the run reaches such a category, FakeRun checks only that it
@@ -127,12 +129,11 @@ func categories(compiled []engine.CategoryReads) []runplan.Category {
 
 // runOf is a planned run, the config it draws with, and the data, loaded once for the whole run.
 // A category that reads a template's rows loads on the first render reaching it, after dryLoad has
-// added those rows.
+// added those rows. dryLoad makes that render of every template, one template at a time and
+// before the template's rows are drawn on workers, so every render after it only reads root.
 type runOf struct {
 	plan runplan.Plan
 	c    config
-	// mu guards root, which gains a category on the first render reaching it.
-	mu   sync.Mutex
 	root tree.Folder
 }
 
@@ -141,51 +142,77 @@ func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) err
 		return err
 	}
 	for _, planned := range r.plan.Emits {
-		e := Emit(planned)
-		if err := write(e, r.records(e.Template, false)); err != nil {
+		if err := r.written(Emit(planned), write); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// records returns a function that renders template's next record on each call, from its first.
+func (r *runOf) written(e Emit, write func(e Emit, fake func() (*Record, error)) error) error {
+	records := r.records(e.Template, e.Count, false)
+	defer records.stop()
+	return write(e, records.next)
+}
+
+// runRecords reads one template's records, from its first.
+type runRecords struct {
+	mu     sync.Mutex
+	reader *rowReader
+}
+
+func (rs *runRecords) next() (*Record, error) {
+	rs.mu.Lock()
+	defer rs.mu.Unlock()
+	drawn, err := rs.reader.read()
+	return drawn.record, err
+}
+
+// stop ends the drawing ahead of the last record read. next still reads the records after it.
+func (rs *runRecords) stop() {
+	rs.mu.Lock()
+	defer rs.mu.Unlock()
+	rs.reader.stop()
+}
+
+// records reads template's records, which are drawn on every CPU where count, the records its
+// caller is to read, is more than a batch. The caller stops it once it has read them.
 // It draws the template's hidden fields after its columns, and keeps them as columns only where
 // hidden is set: a child reads them in the rows dryLoad adds, and write doesn't get any. They are
 // drawn with hidden set or not, so dryLoad's records of a template are the ones write gets. Every
 // template draws them, read by a child or not, so its records stay the same whatever else the run
 // names.
 //
-// Each such function holds a draw state of its own, and seeds it for each record from the seed,
-// the template's name and the record's number, as Write seeds a row. So a function called after
-// its write returned still draws its own template's records, and what one record draws doesn't
-// move the next record's values.
-func (r *runOf) records(template string, hidden bool) func() (*Record, error) {
+// Each call holds a draw state of its own, with counters from 0, and seeds it for each record from
+// the seed, the template's name and the record's number, as Write seeds a row. So its next,
+// called after its write returned, still draws its own template's records, and what one record
+// draws doesn't move the next record's values.
+func (r *runOf) records(template string, count int, hidden bool) *runRecords {
 	seed := runplan.Seed(r.c.seed, template)
-	state := drawstate.New(seed, r.c.today)
-	parent, each, drawn, row := r.plan.Per(template), r.plan.Each(template), 0, 0
+	rows := rowRun{state: drawstate.New(seed, r.c.today), seed: seed, count: count}
+	return &runRecords{reader: rows.reader(r.drawer(template, hidden))}
+}
+
+// drawer draws record i of template, with its hidden fields as columns where hidden is set.
+func (r *runOf) drawer(template string, hidden bool) drawRow {
+	parent, each := r.plan.Per(template), r.plan.Each(template)
 	parents := r.tableRows(parent)
-	return func() (*Record, error) {
-		r.mu.Lock()
-		defer r.mu.Unlock()
-		state.SeedRow(seed, row)
-		row++
+	return func(s *drawstate.State, i int) (row, error) {
 		if each > 0 {
-			if drawn/each >= parents {
-				return nil, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", template, each, parents, parent)
+			if i/each >= parents {
+				return row{}, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", template, each, parents, parent)
 			}
-			state.FixRow(runplan.TablePath(parent), drawn/each)
-			drawn++
+			s.FixRow(runplan.TablePath(parent), i/each)
 		}
-		record, err := engine.RecordAt(state, &r.root, template)
+		record, err := engine.RecordAt(s, &r.root, template)
 		if err != nil {
-			return nil, fmt.Errorf("fejkdata: %w", err)
+			return row{}, fmt.Errorf("fejkdata: %w", err)
 		}
-		drawn := renderRecord(state, record.WithHidden())
+		drawn := renderRecord(s, record.WithHidden())
 		if !hidden {
 			drawn.columns = drawn.columns[:record.WrittenCount()]
 		}
-		return drawn, nil
+		return row{record: drawn}, nil
 	}
 }
 
@@ -206,14 +233,13 @@ func (r *runOf) tableRows(template string) int {
 func (r *runOf) dryLoad() error {
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
-		fake := r.records(e.Template, true)
 		if !r.plan.IsRead(e.Template) {
-			if _, err := fake(); err != nil {
+			if _, err := r.records(e.Template, 1, true).next(); err != nil {
 				return err
 			}
 			continue
 		}
-		if err := r.addRows(e, fake); err != nil {
+		if err := r.addRows(e); err != nil {
 			return err
 		}
 	}
