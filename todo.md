@@ -16,8 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 827 | 0.10.0 |  |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
-| 846 | 0.10.0 | 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
+| 846 | 0.10.0 |  | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 844 | 0.10.0 | 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
 | 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
@@ -391,23 +390,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 827. Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.
-
-Lemmy's study ran 2 min 13 s at 97% CPU on a 16-CPU machine, 40,000 rows a second; `--repeat` and `--emit` ran alike. Supabase's saw one CPU of sixteen busy. Item 469 makes `--repeat` parallel but keeps `{seq()}` and `--emit` serial, and every table with an id takes it from `{seq()}`, so 469 alone speeds none of them. Since 469 seeds each row from its row number, `{seq()}` is the row number plus one, known before the row renders. Templates that read nothing from each other may render side by side, each into its own file. The bytes must not depend on the number of CPUs (goal 9).
-
-Touches:
-
-- `run.go`: `FakeRun`, `runOf.fake`, `runOf.dryLoad`, `runOf.generator`, `keepInto`
-- `run_test.go`
-- `cli/emit.go`: `invocation.emit`, `invocation.writeTemplate`
-- `cli/emit_test.go`
-- `cli/records.go`: `writeRecords`
-- `internal/drawstate/drawstate.go`: `State`, `New` (small), `State.Seq`
-- `internal/drawstate/drawstate_test.go`
-- `internal/builtinfunc/builtins.go`: `seq` (small)
-- `builtins_test.go`
-- `README.md`: `### Linked templates` (small), `### Linked templates in Go`, `### Functions` (small)
 
 ### 846. Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.
 
