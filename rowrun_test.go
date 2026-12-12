@@ -37,8 +37,8 @@ func TestWriteDrawsOnWorkersOnlyARunOfMoreThanOneBatch(t *testing.T) {
 }
 
 // countingRows is a run of count rows on a state that already counted to 5, and a draw whose row
-// prints its number and the next {seq()}, twice in each row of twice. onWorkers counts the rows
-// drawn on another state than the run's.
+// prints its number and the next {seq()}, and one more {seq()} in each row that twice names.
+// onWorkers counts the rows drawn on another state than the run's.
 func countingRows(count int, twice func(i int) bool) (rows rowRun, draw func(*drawstate.State, int) (row, error), onWorkers *atomic.Int64) {
 	rows = rowRun{state: drawstate.New(1, time.Time{}), seed: 9, count: count}
 	for range 5 {
