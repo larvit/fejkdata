@@ -49,7 +49,7 @@ func (f *Generator) Write(w io.Writer, template string) error {
 
 // FakeRows draws the records Write writes for template under a record format, one per call and
 // in row order: record n is row n's, whatever the template's "repeat" and "output". It takes
-// the generator's next draw as Write does, so a generator of the same seed writes the same rows.
+// the generator's next draw as Write does, so Write on a generator of the same seed writes these records.
 // A template that is no record fails with ErrNoColumns.
 func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	f.mu.Lock()

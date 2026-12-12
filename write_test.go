@@ -238,8 +238,6 @@ func TestWriteCountsASeqInRowOrderOnAnyNumberOfCPUs(t *testing.T) {
 	}
 }
 
-// A row draws from the run's seed and its row number alone, so what one row draws doesn't move
-// the next row's values.
 func TestWriteDrawsARowTheSameWhateverTheRowsBeforeItDrew(t *testing.T) {
 	first := func(last string) []string {
 		out := written(t, writeGenerator(t), `{"columns":{"a":"{int(1,1000000)}","z":"`+last+`"},"repeat":50,"output":"csv"}`)

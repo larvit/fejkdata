@@ -10,7 +10,7 @@ import (
 // rowRun is the rows one Write writes. Row i draws from seed and i alone, as SeedRow seeds it, so
 // the rows are the same drawn in order from state or on every CPU from states of their own.
 type rowRun struct {
-	state *drawstate.State // the generator's, which holds the {seq()} counters
+	state *drawstate.State // draws the rows that count, on the generator's {seq()} counters
 	seed  uint64
 	count int
 }
@@ -26,7 +26,7 @@ type row struct {
 const rowBatch = 256
 
 // write draws each row with draw and hands it to put, in row order and on the calling goroutine.
-// A run of more than one batch draws on every CPU that runtime.GOMAXPROCS gives.
+// A run of more than one batch draws on a goroutine per batch, up to runtime.GOMAXPROCS of them.
 //
 // A row that calls {seq()} or tick must be drawn in row order, and only drawing a row tells
 // whether it does: a choice may reach the call in one row of a thousand. So the workers' rows
@@ -54,7 +54,6 @@ func (rows rowRun) write(draw func(*drawstate.State) (row, error), put func(row)
 	return nil
 }
 
-// drawnBatch is the rows a worker drew of one batch.
 type drawnBatch struct {
 	rows    []row
 	err     error // what drawing the row after rows returned
@@ -68,7 +67,7 @@ type batchJob struct {
 }
 
 // writeUncounted draws the batches on workers goroutines and puts their rows in row order. It
-// returns the row to go on from in row order: the first of the first batch that counted, or
+// returns the row to go on from: the first of the first batch that counted, or
 // rows.count where none did. No worker still draws when it returns.
 func (rows rowRun) writeUncounted(workers int, draw func(*drawstate.State) (row, error), put func(row) error) (int, error) {
 	jobs, ordered, stop := make(chan batchJob), make(chan batchJob, 2*workers), make(chan struct{})
@@ -103,7 +102,7 @@ func (rows rowRun) writeUncounted(workers int, draw func(*drawstate.State) (row,
 
 // handOut sends each batch of rows to ordered, where the writer takes them in row order, and to
 // jobs, where a worker takes it. ordered holds two batches per worker, so the workers draw at
-// most that far ahead of the writer. It stops handing out when stop closes.
+// most that far ahead of the writer.
 func (rows rowRun) handOut(jobs, ordered chan<- batchJob, stop <-chan struct{}) {
 	defer close(jobs)
 	defer close(ordered)
@@ -135,7 +134,6 @@ func (rows rowRun) drawBatch(s *drawstate.State, j batchJob, draw func(*drawstat
 	return b
 }
 
-// putBatch puts b's rows, then returns the error that ended its drawing, if any.
 func putBatch(b drawnBatch, put func(row) error) error {
 	for _, r := range b.rows {
 		if err := put(r); err != nil {
