@@ -7,10 +7,10 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 )
 
-// rowRun is the rows one Write writes. Row i draws from seed and i alone, as SeedRow seeds it, so
+// rowRun is the rows one Write writes, or the records of one template of a FakeRun. Row i draws from seed and i alone, as SeedRow seeds it, so
 // the rows are the same drawn in order from state or on every CPU from states of their own.
 type rowRun struct {
-	state *drawstate.State // draws the rows that count, on the generator's {seq()} counters
+	state *drawstate.State // draws the rows drawn in order, and holds the run's {seq()} counters
 	seed  uint64
 	count int
 }
@@ -21,93 +21,149 @@ type row struct {
 	record *Record
 }
 
+// drawRow draws row i of a run from s, which is seeded for that row.
+type drawRow func(s *drawstate.State, i int) (row, error)
+
 // rowBatch is the rows a worker draws at a time: enough that handing them over costs little
 // beside drawing them, and few enough that a run of some thousand rows still uses every CPU.
 const rowBatch = 256
 
 // write draws each row with draw and hands it to put, in row order and on the calling goroutine.
-// A run of more than one batch draws on a goroutine per batch, up to runtime.GOMAXPROCS of them.
-//
-// A row that calls {seq()} or tick must be drawn in row order, and only drawing a row tells
-// whether it does: a choice may reach the call in one row of a thousand. So the workers' rows
-// are written up to the first batch that counted, and every row from that batch on is drawn in
-// order from rows.state, which counts on the generator's counters. Each row draws from its own
-// seed, so those rows are what the workers would have drawn, with the right count.
-func (rows rowRun) write(draw func(*drawstate.State) (row, error), put func(row) error) error {
-	first := 0
-	if workers := min(runtime.GOMAXPROCS(0), (rows.count+rowBatch-1)/rowBatch); workers > 1 {
-		var err error
-		if first, err = rows.writeUncounted(workers, draw, put); err != nil {
-			return err
-		}
-	}
-	for i := first; i < rows.count; i++ {
-		rows.state.SeedRow(rows.seed, i)
-		r, err := draw(rows.state)
+func (rows rowRun) write(draw drawRow, put func(row) error) error {
+	r := rows.reader(draw)
+	defer r.stop()
+	for range rows.count {
+		drawn, err := r.read()
 		if err != nil {
 			return err
 		}
-		if err := put(r); err != nil {
+		if err := put(drawn); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-type drawnBatch struct {
-	rows    []row
-	err     error // what drawing the row after rows returned
-	counted bool  // whether the worker's state has counted, so the rows are to discard
+// rowReader reads a run's rows in row order, one per read. It draws the first row from
+// rows.state. Where more than one batch follows, it then draws the rows after it on a goroutine
+// per batch, up to runtime.GOMAXPROCS of them, until stop, the run's last row, or a batch to
+// draw again. From there it draws each row from rows.state, past the run's last row too.
+//
+// A row that calls {seq()} or tick reads a counter, which holds what the rows before it left.
+// A worker can't know that, so it counts as if every row moved the counters as the first row
+// did: drawState.Steps. A batch whose rows did move them so, taken together, holds the rows that
+// drawing in order gives. One whose rows didn't, as where a choice reaches a {seq()} in one row
+// of a thousand, is drawn again in order, with every row after it. So is a batch with a row that
+// failed, which then fails in its place.
+type rowReader struct {
+	rows  rowRun
+	draw  drawRow
+	next  int        // the row the next read returns
+	ahead *rowsAhead // the workers drawing ahead of next, or nil where rows.state draws
+	batch []row      // rows a worker drew that are still to read, from row next
 }
 
-// batchJob is a batch to draw, and where its worker leaves it.
+func (rows rowRun) reader(draw drawRow) *rowReader { return &rowReader{rows: rows, draw: draw} }
+
+func (r *rowReader) read() (row, error) {
+	if r.next == 0 {
+		return r.readFirst()
+	}
+	if len(r.batch) == 0 && r.ahead != nil {
+		if r.batch = r.ahead.batch(); r.batch == nil {
+			r.stop()
+		}
+	}
+	if len(r.batch) == 0 {
+		return r.readInOrder()
+	}
+	drawn := r.batch[0]
+	r.batch = r.batch[1:]
+	r.next++
+	return drawn, nil
+}
+
+// readFirst reads row 0 and sets the workers to draw the rows after it, counting by its steps.
+func (r *rowReader) readFirst() (row, error) {
+	before := r.rows.state.Counts()
+	drawn, err := r.readInOrder()
+	workers := min(runtime.GOMAXPROCS(0), (r.rows.count-1+rowBatch-1)/rowBatch)
+	if err == nil && workers > 1 {
+		r.ahead = r.rows.drawAhead(workers, r.draw, r.rows.state.StepsSince(before))
+	}
+	return drawn, err
+}
+
+func (r *rowReader) readInOrder() (row, error) {
+	r.rows.state.SeedRow(r.rows.seed, r.next)
+	r.next++
+	return r.draw(r.rows.state, r.next-1)
+}
+
+// stop ends the workers, and sets rows.state to count on from the last row read. No worker
+// still draws when it returns.
+func (r *rowReader) stop() {
+	if r.ahead == nil {
+		return
+	}
+	close(r.ahead.stop)
+	r.ahead.drawing.Wait()
+	r.rows.state.CountFrom(r.ahead.steps, r.next)
+	r.ahead, r.batch = nil, nil
+}
+
+// rowsAhead is the workers drawing a run's rows from row 1 on, and the batches they drew.
+type rowsAhead struct {
+	steps   drawstate.Steps
+	ordered chan batchJob // the batches in row order
+	stop    chan struct{}
+	drawing sync.WaitGroup
+}
+
+// batchJob is a batch to draw, and where its worker leaves it: its rows, or nil for a batch to
+// draw again in order.
 type batchJob struct {
 	first, count int
-	drawn        chan drawnBatch
+	drawn        chan []row
 }
 
-// writeUncounted draws the batches on workers goroutines and puts their rows in row order. It
-// returns the row to go on from: the first of the first batch that counted, or
-// rows.count where none did. No worker still draws when it returns.
-func (rows rowRun) writeUncounted(workers int, draw func(*drawstate.State) (row, error), put func(row) error) (int, error) {
-	jobs, ordered, stop := make(chan batchJob), make(chan batchJob, 2*workers), make(chan struct{})
-	var drawing sync.WaitGroup
-	defer drawing.Wait()
-	defer close(stop)
-	drawing.Add(workers + 1)
+func (rows rowRun) drawAhead(workers int, draw drawRow, steps drawstate.Steps) *rowsAhead {
+	a := &rowsAhead{steps: steps, ordered: make(chan batchJob, 2*workers), stop: make(chan struct{})}
+	jobs := make(chan batchJob)
+	a.drawing.Add(workers + 1)
 	for range workers {
 		go func() {
-			defer drawing.Done()
+			defer a.drawing.Done()
 			s := rows.state.Worker()
 			for j := range jobs {
-				j.drawn <- rows.drawBatch(s, j, draw)
+				j.drawn <- rows.drawBatch(s, j, draw, steps)
 			}
 		}()
 	}
 	go func() {
-		defer drawing.Done()
-		rows.handOut(jobs, ordered, stop)
+		defer a.drawing.Done()
+		rows.handOut(jobs, a.ordered, a.stop)
 	}()
-	for j := range ordered {
-		b := <-j.drawn
-		if b.counted {
-			return j.first, nil
-		}
-		if err := putBatch(b, put); err != nil {
-			return 0, err
-		}
-	}
-	return rows.count, nil
+	return a
 }
 
-// handOut sends each batch of rows to ordered, where the writer takes them in row order, and to
-// jobs, where a worker takes it. ordered holds two batches per worker, so the workers draw at
-// most that far ahead of the writer.
+// batch is the next batch in row order, or nil where none is left or it is one to draw again.
+func (a *rowsAhead) batch() []row {
+	j, more := <-a.ordered
+	if !more {
+		return nil
+	}
+	return <-j.drawn
+}
+
+// handOut sends each batch of rows after the first row to ordered, where the reader takes them in
+// row order, and to jobs, where a worker takes it. ordered holds two batches per worker, so the
+// workers draw at most that far ahead of the reader.
 func (rows rowRun) handOut(jobs, ordered chan<- batchJob, stop <-chan struct{}) {
 	defer close(jobs)
 	defer close(ordered)
-	for first := 0; first < rows.count; first += rowBatch {
-		j := batchJob{first: first, count: min(rowBatch, rows.count-first), drawn: make(chan drawnBatch, 1)}
+	for first := 1; first < rows.count; first += rowBatch {
+		j := batchJob{first: first, count: min(rowBatch, rows.count-first), drawn: make(chan []row, 1)}
 		select {
 		case ordered <- j:
 		case <-stop:
@@ -121,24 +177,20 @@ func (rows rowRun) handOut(jobs, ordered chan<- batchJob, stop <-chan struct{}) 
 	}
 }
 
-func (rows rowRun) drawBatch(s *drawstate.State, j batchJob, draw func(*drawstate.State) (row, error)) drawnBatch {
-	b := drawnBatch{rows: make([]row, 0, j.count)}
-	for i := j.first; i < j.first+j.count && b.err == nil; i++ {
+// drawBatch draws j's rows on s, or returns nil where they are to draw again in order.
+func (rows rowRun) drawBatch(s *drawstate.State, j batchJob, draw drawRow, steps drawstate.Steps) []row {
+	batch := make([]row, 0, j.count)
+	s.CountFrom(steps, j.first)
+	for i := j.first; i < j.first+j.count; i++ {
 		s.SeedRow(rows.seed, i)
-		var r row
-		if r, b.err = draw(s); b.err == nil {
-			b.rows = append(b.rows, r)
+		r, err := draw(s, i)
+		if err != nil {
+			return nil
 		}
+		batch = append(batch, r)
 	}
-	b.counted = s.Counted()
-	return b
-}
-
-func putBatch(b drawnBatch, put func(row) error) error {
-	for _, r := range b.rows {
-		if err := put(r); err != nil {
-			return err
-		}
+	if !s.CountsAt(steps, j.first+j.count) {
+		return nil
 	}
-	return b.err
+	return batch
 }

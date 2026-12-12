@@ -3,6 +3,7 @@
 package drawstate
 
 import (
+	"maps"
 	"math/rand/v2"
 	"sort"
 	"time"
@@ -13,7 +14,6 @@ type State struct {
 	pcg      *rand.PCG
 	rand     *rand.Rand
 	counters map[string]uint64
-	counted  bool
 	today    time.Time
 	// fixed is, by a table's path, the row every draw over that whole table returns; see FixRow.
 	fixed map[string]int
@@ -58,7 +58,8 @@ func mix(z uint64) uint64 {
 }
 
 // Worker is a state that draws rows of a run beside s, on a goroutine of its own: it has s's
-// date, counters that start from 0, and buffers of its own. Seed it with SeedRow before a draw.
+// date, counters of its own, which CountFrom sets, and buffers of its own. Seed it with SeedRow
+// before a draw.
 func (s *State) Worker() *State { return seeded(0, s.today) }
 
 // Rows is a state that draws the rows of a run in row order: it has s's date and counts on s's
@@ -70,9 +71,46 @@ func (s *State) Rows() *State {
 	return rows
 }
 
-// Counted is whether a draw from s has called Seq. A row that counts must be drawn in row order
-// from the one state holding the run's counters, so a Worker that counted drew a row to discard.
-func (s *State) Counted() bool { return s.counted }
+// Steps is how the first row of a run moved the counters: from holds each counter before that
+// row, and by how far the row moved each one it moved. While every row moves them alike, a
+// counter holds from plus by times the row's number before a row, whatever state draws it.
+type Steps struct{ from, by map[string]uint64 }
+
+// Counts is a copy of s's counters, for StepsSince to take after a row.
+func (s *State) Counts() map[string]uint64 { return maps.Clone(s.counters) }
+
+// StepsSince is the steps of the one row s drew since Counts returned before.
+func (s *State) StepsSince(before map[string]uint64) Steps {
+	by := map[string]uint64{}
+	for key, count := range s.counters {
+		if count != before[key] {
+			by[key] = count - before[key]
+		}
+	}
+	return Steps{from: before, by: by}
+}
+
+// CountFrom sets each counter that steps moves to what it holds before row, and leaves the others.
+func (s *State) CountFrom(steps Steps, row int) {
+	for key, by := range steps.by {
+		s.counters[key] = steps.from[key] + uint64(row)*by
+	}
+}
+
+// CountsAt is whether s holds the counters that CountFrom sets a Worker's to before row, and no
+// other. So a Worker that counted from one row to another drew rows that, taken together, moved
+// the counters as far as the first row did each, and moved no other counter.
+func (s *State) CountsAt(steps Steps, row int) bool {
+	if len(s.counters) != len(steps.by) {
+		return false
+	}
+	for key, by := range steps.by {
+		if s.counters[key] != steps.from[key]+uint64(row)*by {
+			return false
+		}
+	}
+	return true
+}
 
 func (s *State) IntN(n int) int { return s.rand.IntN(n) }
 
@@ -92,7 +130,6 @@ func (s *State) Weighted(cum []float64) int {
 
 // Seq advances the counter {seq(key)} reads, or {seq()} for an empty key, and returns it.
 func (s *State) Seq(key string) uint64 {
-	s.counted = true
 	s.counters[key]++
 	return s.counters[key]
 }
