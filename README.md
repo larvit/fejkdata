@@ -1518,7 +1518,8 @@ one string, under the limit. A record given to Go's `NewRecordTemplate` refuses 
 The rows of the template being run are drawn on every CPU. Each row draws from the seed and its
 row number, so a seed writes the same bytes on one CPU and on sixteen, and what one row draws
 doesn't change the next row. Rows that count, with `{seq()}` or `tick`, are drawn on one CPU,
-in order. `GOMAXPROCS` sets how many CPUs a run uses, as for any Go program.
+in order. The environment variable `GOMAXPROCS` sets how many CPUs a run uses, as for any Go
+program. The npm package draws on one.
 
 ### Output
 
