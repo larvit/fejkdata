@@ -51,8 +51,9 @@ func (rows rowRun) write(draw drawRow, put func(row) error) error {
 //
 // A row that calls {seq()} or tick reads a counter, which holds what the rows before it left.
 // A worker can't know that, so it counts as if every row moved the counters as the first row
-// did: drawState.Steps. A batch whose rows did move them so, taken together, holds the rows that
-// drawing in order gives. One whose rows didn't, as where a choice reaches a {seq()} in one row
+// did: drawstate.Steps. A batch whose every row did move them so holds the rows that drawing in
+// order gives, and the counters before any row of it are the ones CountFrom sets, so a reader may
+// stop inside it. A batch with a row that didn't, as where a choice reaches a {seq()} in one row
 // of a thousand, is drawn again in order, with every row after it. So is a batch with a row that
 // failed, which then fails in its place.
 type rowReader struct {
@@ -83,7 +84,6 @@ func (r *rowReader) read() (row, error) {
 	return drawn, nil
 }
 
-// readFirst reads row 0 and sets the workers to draw the rows after it, counting by its steps.
 func (r *rowReader) readFirst() (row, error) {
 	before := r.rows.state.Counts()
 	drawn, err := r.readInOrder()
@@ -177,20 +177,16 @@ func (rows rowRun) handOut(jobs, ordered chan<- batchJob, stop <-chan struct{}) 
 	}
 }
 
-// drawBatch draws j's rows on s, or returns nil where they are to draw again in order.
 func (rows rowRun) drawBatch(s *drawstate.State, j batchJob, draw drawRow, steps drawstate.Steps) []row {
 	batch := make([]row, 0, j.count)
 	s.CountFrom(steps, j.first)
 	for i := j.first; i < j.first+j.count; i++ {
 		s.SeedRow(rows.seed, i)
 		r, err := draw(s, i)
-		if err != nil {
+		if err != nil || !s.CountsAt(steps, i+1) {
 			return nil
 		}
 		batch = append(batch, r)
-	}
-	if !s.CountsAt(steps, j.first+j.count) {
-		return nil
 	}
 	return batch
 }
