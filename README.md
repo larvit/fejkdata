@@ -1141,8 +1141,8 @@ err := fejkdata.FakeRun(emits, func(e fejkdata.Emit, fake func() (*fejkdata.Reco
 }, fejkdata.WithDataFS(svse.Modules()...), fejkdata.WithDataPath("./shop"), fejkdata.WithSeed(1), fejkdata.WithToday(time.Now()))
 ```
 
-`FakeRun` calls the function once per template, parents first, and draws that template's
-records ahead of `fake` on every CPU until the function returns. A run it refuses before
+`FakeRun` calls the function once per template, parents first. Until the function returns, it
+draws that template's records on every CPU, before `fake` asks for them. A run it refuses before
 the first call gives an error matching `ErrRun`.
 
 `Emit{Template: "orders", Count: 2, Per: "customers"}` is `--emit orders=2/customers`
@@ -1519,9 +1519,9 @@ one string, under the limit. A record given to Go's `NewRecordTemplate` refuses 
 The rows of the template being run are drawn on every CPU, and so are the rows of each
 [`--emit`](#linked-templates) template. Each row draws from the seed and its
 row number, so a seed writes the same bytes on one CPU and on sixteen, and what one row draws
-doesn't change the next row. A `{seq()}` or `tick` still counts in row order. Where some rows
-count more often than the first row does, as when a choice reaches a `{seq()}` in one row of ten,
-the rows from the first such row's batch on are drawn on one CPU. The environment variable `GOMAXPROCS` sets how many CPUs a run uses, as for any Go
+doesn't change the next row. A `{seq()}` or `tick` still counts in row order. Where a row
+counts more or fewer times than the first row did, as when a choice reaches a `{seq()}` in one row of ten,
+the rows from around that row on are drawn on one CPU. The environment variable `GOMAXPROCS` sets how many CPUs a run uses, as for any Go
 program. The npm package draws on one.
 
 ### Output
