@@ -150,8 +150,8 @@ func TestARowReaderCountsOnPastTheLastRowOfARunThatFillsItsBatches(t *testing.T)
 }
 
 // unevenRows is a run of 3000 rows on a state that already counted to 5. Each row prints its
-// number and the next {seq()}, but row 10 counts twice and row 20 not at all, so the first batch
-// counts as often as rows that count alike do.
+// number and the next {seq()}, but row 10 counts twice and row 20 not at all, so the rows of
+// the first batch count 256 times in all, as 256 rows that each count once do.
 func unevenRows() (rowRun, func(*drawstate.State, int) (row, error)) {
 	rows := rowRun{state: drawstate.New(1, time.Time{}), seed: 9, count: 3000}
 	for range 5 {

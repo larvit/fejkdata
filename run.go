@@ -234,9 +234,9 @@ func (r *runOf) load(template string) error {
 	return nil
 }
 
-// dryLoad loads each template, then renders the rows of each template a child reads, and one
-// record of any other, so data that fails to load fails before the first record is written. It
-// adds those rows to the data, as the table their children read.
+// dryLoad takes one template at a time: it loads it, then renders its rows where a child reads
+// them, and one record of it otherwise, so data that fails to load fails before the first record
+// is written. It adds those rows to the data, as the table their children read.
 func (r *runOf) dryLoad() error {
 	for _, planned := range r.plan.Emits {
 		e := Emit(planned)
