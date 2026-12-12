@@ -16,8 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 469 | 0.10.0 |  | decision | **Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.** | 4 | 2 | 3 | 7 | 8 | 12.3 by 8 | 0.1 |
-| 827 | 0.10.0 | 469 |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
+| 827 | 0.10.0 |  |  | **Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.** | 4 | 2 | 3 | 7 | 6 | 12 by 5 | 0.4 |
 | 846 | 0.10.0 | 827 | decision | **Let a template declare the records one run writes together as a `dataset`, each with its own `repeat`, a later one reading an earlier one's rows at `/dataset.<name>` in place of `/run.<name>`, and build `--emit` and `FakeRun` on it.** | 4 | 2 | 3 | 7 | 7 | 4 by 4, 1 by 2 | 0.3 |
 | 845 | 0.10.0 | 846 | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 844 | 0.10.0 | 846 | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
@@ -316,7 +315,7 @@
 | 586 | 0.14.0 |  |  | **Add transforms that make a value messy: stray spaces, doubled spaces, a case flip, a typo and broken encoding.** | 2 | 1 | 2 | 3 | 5 | 1 by 4 | 0.8 |
 | 472 | 0.15.0 |  | question | **Decide how the shipped data is split into files and modules before it reaches the first size wall.** | 1 | 2 | 1 | 2 | 1 | 2 by 3 | 2.0 |
 | 471 | 0.15.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 2.9 |
-| 473 | 0.15.0 | 469 | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 12.3 by 3 | 1.6 |
+| 473 | 0.15.0 |  | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 12.3 by 3 | 1.6 |
 | 468 | 0.15.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 12.3 by 3 | 1.5 |
 | 465 | 0.15.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 12.2 by 8 | 0.2 |
 | 470 | 0.15.0 | 465 | decision | **Hold a parsed block of a table as its text and its row offsets, not one string per cell.** | 3 | 1 | 3 | 5 | 6 | 1 by 2 | 0.2 |
@@ -392,40 +391,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 0.2 |
 
 ## Details
-
-### 469. Render `--repeat` rows on every CPU, each row drawn from a seed derived from the run's seed and its row number, so the bytes don't depend on the number of CPUs.
-
-- A spike on 16 CPUs with the README's record ran at 68 to 82 thousand rows a second on 1 worker, 137 thousand on 2, 296 to 303 thousand on 4, 572 to 648 thousand on 8 and 677 to 853 thousand on 16. With items 466 to 468 that may reach about 0.9 million rows a second on 8 workers, an estimate never measured with all of them together.
-- It changes seeded output once, which the README's Versioning section allows in any release, a patch too. `{seq()}` and `--emit` keep one serial path, which seeds each row from the run's seed and its row number as the parallel path does, so adding `{seq()}` changes no other column's values.
-- It needs a public bulk API in the library, lazy loading that is safe across goroutines, and a test that the bytes are equal at 1, 2 and 8 workers.
-- It ships alone: its R is above 5.
-
-Two parts are not predictable. The bulk API's place in the library is open, so the list names `record.go` and `internal/engine/lazy.go` whole. Which pinned outputs a new seed per row changes is open too, so it names whole the three READMEs and the tests that pin seeded rows.
-
-Touches:
-
-- `fejkdata.go`: `Generator`
-- `record.go`
-- `inline.go`: `Template`, `Template.Fake`
-- `recordwriter.go`: `RecordWriter`
-- `run.go`: `runOf.generator`, `keepInto`
-- `run_test.go`
-- `cli/cli.go`: `invocation.write`
-- `cli/records.go`: `recordSource`, `invocation.recordStream`, `invocation.writeRecords`, `writeRecords`
-- `cli/cli_test.go`
-- `cli/records_test.go`
-- `cli/emit_test.go`
-- `internal/drawstate/drawstate.go`: `State`, `New`
-- `internal/drawstate/drawstate_test.go`
-- `internal/engine/lazy.go`
-- `internal/engine/entry.go`: `loadOn` (small), `loadCallerPath` (small)
-- `internal/rows/rows.go`: `Table` (small), `Table.builtLookup`
-- `format_stability_test.go`
-- `record_test.go`
-- `readme_go_test.go`: `readmeGoBlocks` (small)
-- `README.md`
-- `python-package/README.md`
-- `npm-package/README.md`
 
 ### 827. Render `--emit` rows and `{seq()}` on every CPU, `{seq()}` counted from the row number, so a linked run of ten million rows takes minutes, not twenty.
 
