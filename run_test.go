@@ -2,6 +2,8 @@ package fejkdata
 
 import (
 	"errors"
+	"fmt"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -268,6 +270,60 @@ func TestFakeRunDrawsARecordTheSameWhateverTheRecordsBeforeItDrew(t *testing.T) 
 	for _, last := range []string{"{seq()}", "{int(1,9)}", "{upper(3)}{upper(3)}"} {
 		if got := first(last); len(got) != 20 || !slices.Equal(got, plain) {
 			t.Errorf("beside a column %s, column a = %v, want it as beside a constant, %v", last, got, plain)
+		}
+	}
+}
+
+func TestFakeRunWritesTheSameRecordsOnAnyNumberOfCPUs(t *testing.T) {
+	run := func(cpus int) map[string][]string {
+		defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
+		lines, _, err := fakeRun(t, runData, Emit{Template: "customers", Count: 3000}, Emit{Template: "orders", Count: 2, Per: "customers"}, Emit{Template: "products", Count: 700}, Emit{Template: "line", Count: 5000})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return lines
+	}
+	one := run(1)
+	for i, line := range one["orders"] {
+		if want := fmt.Sprintf("%d,%d,", i+1, i/2+1); !strings.HasPrefix(line, want) {
+			t.Fatalf("order %d = %q, want it to start %q: its {seq()}, then the id of its customer", i, line, want)
+		}
+	}
+	if len(one["orders"]) != 6000 || len(one["line"]) != 5000 {
+		t.Fatalf("wrote %d orders and %d lines, want 6000 and 5000", len(one["orders"]), len(one["line"]))
+	}
+	for _, cpus := range []int{2, 8} {
+		got := run(cpus)
+		for template := range one {
+			if !slices.Equal(got[template], one[template]) {
+				t.Errorf("on %d CPUs %s holds other records than on 1", cpus, template)
+			}
+		}
+	}
+}
+
+func TestAFakeGoesOnCountingAfterItsWriteReturned(t *testing.T) {
+	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(8))
+	var later func() (*Record, error)
+	err := FakeRun([]Emit{{Template: "customers", Count: 3000}}, func(_ Emit, fake func() (*Record, error)) error {
+		for range 600 {
+			if _, err := fake(); err != nil {
+				return err
+			}
+		}
+		later = fake
+		return nil
+	}, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := 601; i < 3003; i++ {
+		r, err := later()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if id, _, _ := strings.Cut(r.CSVLine(), ","); id != fmt.Sprint(i) {
+			t.Fatalf("after its write returned, the fake's record %d holds id %s", i, id)
 		}
 	}
 }
