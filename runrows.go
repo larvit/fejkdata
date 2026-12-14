@@ -14,8 +14,8 @@ import (
 // It tells that table which field of e's template wrote each column, and to weigh its rows by the
 // column that template's "weight" names. At count 0 the table weighs no row: it holds one record
 // that no child reads, whose weight may be 0.
-func (r *runOf) addRows(e Emit) error {
-	weight, err := r.rowWeight(e.Template)
+func (r *runOf) addRows(e runplan.Emit) error {
+	weight, err := r.rowWeight(e.Category)
 	if err != nil {
 		return err
 	}
@@ -26,10 +26,10 @@ func (r *runOf) addRows(e Emit) error {
 	if err != nil {
 		return err
 	}
-	if err := engine.Add(&r.root, datafiles.Files(runplan.Table(e.Template, tsv, weight))); err != nil {
-		return tableError(e.Template, weight, err)
+	if err := engine.Add(&r.root, datafiles.Files(runplan.Table(e.Name, tsv, weight))); err != nil {
+		return tableError(e.Name, weight, err)
 	}
-	engine.WrittenBy(&r.root, runplan.TablePath(e.Template), e.Template)
+	engine.WrittenBy(&r.root, runplan.TablePath(e.Name), e.Category)
 	return nil
 }
 
@@ -43,9 +43,10 @@ func tableError(template, weight string, err error) error {
 	return fmt.Errorf("fejkdata: %s weighs its records by %s, which must hold a number of 0 or more in each and more than 0 in one; in the table of its records, line 2 is the first record: %w", template, weight, err)
 }
 
-// rowWeight is the header cell of the column template's "weight" names, empty where it names none.
-func (r *runOf) rowWeight(template string) (string, error) {
-	record, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, template)
+// rowWeight is the header cell of the column that the "weight" of the record at category names,
+// empty where it names none.
+func (r *runOf) rowWeight(category string) (string, error) {
+	record, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, category)
 	if err != nil {
 		return "", fmt.Errorf("fejkdata: %w", err)
 	}
@@ -57,9 +58,9 @@ func (r *runOf) rowWeight(template string) (string, error) {
 // format, and the one whose header cell is weight, which the table weighs its rows by. A TSV holds
 // no row whose only cell is empty. Where the kept columns leave a record as one empty cell, rowsOf
 // renders the records again with every column.
-func (r *runOf) rowsOf(e Emit, weight string) (string, error) {
+func (r *runOf) rowsOf(e runplan.Emit, weight string) (string, error) {
 	tsv, err := r.rowsKeeping(e, func(i int, name string) bool {
-		return i == 0 || tsvCell(name) == weight || r.plan.Keeps(e.Template, tsvCell(name))
+		return i == 0 || tsvCell(name) == weight || r.plan.Keeps(e.Name, tsvCell(name))
 	})
 	if errors.As(err, &emptyRowError{}) {
 		return r.rowsKeeping(e, func(int, string) bool { return true })
@@ -79,8 +80,8 @@ func (e emptyRowError) Error() string {
 
 // rowsKeeping is rowsOf's TSV, holding each column for which keep, given its place and name,
 // returns true. A table can't be empty, so at count 0 it renders one record.
-func (r *runOf) rowsKeeping(e Emit, keep func(i int, name string) bool) (string, error) {
-	records := r.records(e.Template, max(e.Count, 1), true)
+func (r *runOf) rowsKeeping(e runplan.Emit, keep func(i int, name string) bool) (string, error) {
+	records := r.records(e, max(e.Count, 1), true)
 	defer records.stop()
 	var tsv strings.Builder
 	for i := 0; i < max(e.Count, 1); i++ {
@@ -94,7 +95,7 @@ func (r *runOf) rowsKeeping(e Emit, keep func(i int, name string) bool) (string,
 		}
 		line := record.TSVLine()
 		if line == "" {
-			return "", emptyRowError{e.Template, i + 1}
+			return "", emptyRowError{e.Name, i + 1}
 		}
 		tsv.WriteString(line + "\n")
 	}

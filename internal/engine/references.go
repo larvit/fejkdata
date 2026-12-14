@@ -23,6 +23,11 @@ type CategoryReads struct {
 // References is what each compiled category of c references, and the path of each category an
 // index leaves unloaded.
 func (c Compiled) References() (compiled []CategoryReads, unloaded []string) {
+	return c.Reads(), unloadedPaths(nil, c.root)
+}
+
+// Reads is what each compiled category of c references.
+func (c Compiled) Reads() (compiled []CategoryReads) {
 	for _, s := range categorySites(c.root) {
 		nodes := siteNodes([]categorySite{s})
 		reads := spelledReads(s.dir, nodes, load.RefSpellings)
@@ -31,7 +36,7 @@ func (c Compiled) References() (compiled []CategoryReads, unloaded []string) {
 		}
 		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads, Named: nameReads(s.dir, nodes), Whole: spelledReads(s.dir, nodes, load.WholeRefSpellings)})
 	}
-	return compiled, unloadedPaths(nil, c.root)
+	return compiled
 }
 
 // spelledReads is the path of each reference the templates of nodes spell, as spellings lists

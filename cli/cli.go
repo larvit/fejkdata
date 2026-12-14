@@ -6,6 +6,7 @@ package cli
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -75,23 +76,29 @@ header), a COPY block, or INSERTs of up to 1000 rows, one per line. A tsv file i
 so a later run can draw from this run's records: it writes a brace doubled, and a tab
 or line break in a value as a space.
 
---emit writes several linked templates in one run, each a category of your own data
-written as a record: --emit customers=100 --emit orders=500 --format sql. A template
-reads the rows another one wrote through {/run.<template>}, so in orders,
-{/run.customers as c}{c.id} is the id of a customer the run wrote. A template that
-another one reads is written first, and each template's rows stay together.
---emit orders=5/customers writes 5 orders for each customer, in the customers' order.
-Each order's {/run.customers} then reads the customer it belongs to. Under
---format sql or pgcopy the last segment of a template's path is its INSERT or COPY
-target, unless --table <template>=<target> names another. Under json, ndjson, csv or
-tsv, more than one --emit needs --out-dir. --emit reads stdin to its end and refuses a
-template there. Keep a run's templates in a data directory of their own: a template
-that reads /run loads only under --emit.
+A template whose top holds a "dataset" writes several linked records in one run:
+{"output":"sql","dataset":{"customers":{"repeat":100,"columns":{"id":"{seq()}"}},
+"orders":{"repeat":5,"per":"customers","columns":{"customer_id":"{/dataset.customers}"}}}}
+Each entry is a record's template with a repeat of its own, written inline or as a format
+holding one reference to a category. An entry reads the rows another one wrote
+through {/dataset.<entry>}, so {/dataset.customers as c}{c.id} is the id of a customer
+this run wrote. An entry that another one reads is written first, and each entry's rows
+stay together. A "per" naming another entry makes the repeat a count for each of that
+entry's rows, in their order, and each {/dataset.customers} then reads the customer the
+order belongs to. Under sql or pgcopy the last segment of an entry's key is its INSERT or
+COPY target, unless its own output names a table. Under json, ndjson, csv or tsv, more
+than one entry needs --out-dir.
+
+--emit sets an entry's repeat from the command line, and with no template on stdin it
+makes the dataset: --emit customers=100 --emit orders=5/customers --format sql writes
+the categories customers and orders of your own data. A category that reads /dataset
+renders only as an entry of a dataset.
 
   -d, --data-path D      a data directory to layer over the shipped data (repeatable; last wins on a clash)
-      --emit T=N         write N records of the category T, a template of the run (repeatable); needs a
-                         record --format, and is refused beside --repeat and a template on stdin
-      --emit T=N/P       write N records of T for each record of the template P, which T reads
+      --emit E=N         set the repeat of the dataset's entry E to N (repeatable); where the dataset
+                         holds no E, E is the category of that name. Refused beside --repeat and
+                         beside a template on stdin that holds no dataset
+      --emit E=N/P       set the repeat of E to N for each record of the entry P, which E reads
       --format F         output form: text (default), json, ndjson, csv, tsv, pgcopy or sql
   -h, --help             print this help, then exit
       --list             list the paths the data offers, each written after {/ in a template, then exit;
@@ -101,12 +108,12 @@ that reads /run loads only under --emit.
       --null-text T      the text --format csv writes for a null column, with a value equal to it quoted
                          (default: an empty field); refused under any other format. Where stdin is a
                          JSON object and no --format is given, it sets null-text in the object's output
-      --out-dir D        the folder --emit writes to, one file per template, named T.F for its --format
-                         (created where missing); without it every template goes to stdout
+      --out-dir D        the folder a dataset's entries are written to, one file per entry, named E.F
+                         for its format (created where missing); without it every entry goes to stdout
       --print-template   print the template that stdin and the flags make, as one JSON object, then
-                         exit: -n sets its repeat, --separator its separator, and --format, --table
-                         and --null-text its output. Piped back in with no such flag, it renders the
-                         same for one seed and day
+                         exit: -n sets its repeat, --separator its separator, --format, --table
+                         and --null-text its output, and --emit its dataset. Piped back in with no
+                         such flag, it renders the same for one seed and day
   -n, --repeat N         render the template N times, 0 to 9007199254740991 (default 1); 0 prints
                          nothing, [] under --format json, or the header under --format csv or tsv;
                          where stdin is a JSON object, -n, --separator and --format replace the
@@ -118,9 +125,9 @@ that reads /run loads only under --emit.
       --table T          the INSERT or COPY target for --format sql or pgcopy, ignored under any other
                          (default: a lone reference's last segment, else records); auth.users is the
                          table users in the schema auth. Where stdin is a JSON object and no --format
-                         is given, it sets table in the object's output. Under --emit,
-                         --table <template>=<target> names one template's target (repeatable; default:
-                         the template's last segment)
+                         is given, it sets table in the object's output. Beside a dataset,
+                         --table <entry>=<target> names one entry's target (repeatable; default: the
+                         last segment of the entry's key)
       --today DAY        the date to treat as today, as YYYY-MM-DD (default: the system's date);
                          give it beside --seed to repeat a run's output on a later day
       --version          print the version, then exit
@@ -156,6 +163,7 @@ type invocation struct {
 	table         string
 	tableSet      bool
 	tables        []string
+	dataset       bool // the run writes a dataset, where --table names an entry's target
 	templateRead  bool // stdin is read, so format is the run's
 	today         time.Time
 	version       bool
@@ -272,13 +280,20 @@ func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.R
 	switch {
 	case in.list:
 		return in.writeList(modules, sys, stdout)
-	case len(in.emits) > 0:
-		return in.emit(modules, sys, stdin, stdout)
+	case len(in.emits) > 0 || in.outDirSet:
+		return in.renderDataset(modules, sys, stdin, stdout)
 	}
 	src, err := readStdin(stdin, name)
 	if err != nil {
 		return err
 	}
+	if declaresDataset(src.template) {
+		return in.writeDataset(modules, sys, src.template, stdout)
+	}
+	return in.renderTemplate(modules, sys, src, stdout)
+}
+
+func (in invocation) renderTemplate(modules []fs.FS, sys system, src input, stdout io.Writer) error {
 	template, err := in.template(src)
 	if err != nil {
 		return err
@@ -292,6 +307,26 @@ func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.R
 		return err
 	}
 	return in.write(f, src, template, stdout)
+}
+
+// renderDataset writes a dataset under a flag only a dataset takes, --emit or --out-dir. Under
+// --emit stdin may hold no template: the flags then name every entry.
+func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) error {
+	var template string
+	if stdin != nil {
+		raw, err := io.ReadAll(stdin)
+		if err != nil {
+			return inputError{fmt.Errorf("stdin cannot be read: %w", err)}
+		}
+		template = strings.Trim(string(raw), jsonSpace)
+	}
+	if template == "" && len(in.emits) > 0 || declaresDataset(template) {
+		return in.writeDataset(modules, sys, template, stdout)
+	}
+	if len(in.emits) > 0 {
+		return inputError{errors.New(`--emit sets the "repeat" of an entry of a "dataset", and the template on stdin declares none; send no template on stdin, or one whose top holds a "dataset"`)}
+	}
+	return inputError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
 }
 
 func (in invocation) writeList(modules []fs.FS, sys system, stdout io.Writer) error {

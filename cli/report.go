@@ -16,8 +16,8 @@ const (
 	// StageArguments is an argument the CLI refuses: a flag, alone or beside another, or an
 	// argument that is no flag.
 	StageArguments Stage = "arguments"
-	// StageTemplate is the template: none on stdin, a stdin that cannot be read, one sent beside
-	// --emit, one that does not compile, a run the library refuses, one with no columns under a
+	// StageTemplate is the template: none on stdin, a stdin that cannot be read, one with no dataset sent
+	// beside --emit, one that does not compile, a run the library refuses, one with no columns under a
 	// record format, or a lone reference that draws no record.
 	StageTemplate Stage = "template"
 	// StageLoad is data that fails to load.

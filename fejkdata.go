@@ -13,6 +13,7 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/runplan"
 )
 
 // MaxRepeat caps a template's repeat, and caps the renders nested repeats multiply to
@@ -32,6 +33,7 @@ type Generator struct {
 	drawState *drawstate.State
 	root      tree.Folder // the categories as the node a path walks from, owned here so a walk allocates none
 	structs   map[reflect.Type]structResult
+	c         config // what New was given, which WriteEach loads a run of its own from
 }
 
 type config struct {
@@ -114,17 +116,24 @@ func configOf(opts []Option) (config, error) {
 // WithDataFS() with no modules, New loads no data, and the generator renders templates
 // that read none. A source whose .fejkdata.json carries an index, as each shipped
 // module's does, loads each category on the first call reaching it. Data failing to
-// load, in New or on that first call, gives an error matching [ErrLoad].
+// load, in New or on that first call, gives an error matching [ErrLoad]. A category that reads
+// the rows of a dataset, at /dataset, loads on the first call reaching it too: only
+// [Generator.WriteEach] and [FakeRun] hold such rows, so any other call reaching it fails, and [Generator.List] leaves it out.
 func New(opts ...Option) (*Generator, error) {
 	c, err := configOf(opts)
 	if err != nil {
 		return nil, err
 	}
-	root, err := engine.Load(c.sources)
+	data, err := engine.Compile(c.sources)
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	return &Generator{drawState: drawstate.New(c.seed, c.today), root: root}, nil
+	readsRows := runplan.RowReaders(categories(data.Reads()))
+	root, err := data.LoadHolding(func(path string) bool { return readsRows[path] })
+	if err != nil {
+		return nil, fmt.Errorf("fejkdata: %w", err)
+	}
+	return &Generator{drawState: drawstate.New(c.seed, c.today), root: root, c: c}, nil
 }
 
 // List returns the sorted dotted paths Fake renders: each category and every field,

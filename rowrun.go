@@ -7,7 +7,7 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 )
 
-// rowRun is the rows one Write writes, or the records of one template of a FakeRun. Row i draws from seed and i alone, as SeedRow seeds it, so
+// rowRun is the rows one Write writes, or the records of one template of a run. Row i draws from seed and i alone, as SeedRow seeds it, so
 // the rows are the same drawn in order from state or on every CPU from states of their own.
 type rowRun struct {
 	state *drawstate.State // draws the rows drawn in order, and holds the run's {seq()} counters

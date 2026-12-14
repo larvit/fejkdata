@@ -229,11 +229,8 @@ func (in invocation) checkFlags() error {
 	if _, ok := recordFormats[in.format]; !ok && in.format != "text" {
 		return fmt.Errorf("--format takes %s, got %q", formatNames(), in.format)
 	}
-	if in.printTemplate && len(in.emits) > 0 && !in.list {
-		return errors.New("--print-template prints the one template a run writes, and --emit writes several; drop one of the two")
-	}
-	if err := in.checkEmitFlags(); err != nil {
-		return err
+	if in.outDirSet && in.outDir == "" && !in.list {
+		return errors.New("--out-dir names a folder, so it cannot be empty")
 	}
 	return in.checkRecordFlags()
 }
@@ -266,14 +263,14 @@ func (in invocation) formatName() string {
 // awaitsTemplate reports whether the run's format is still unknown: no --format names it, and
 // stdin, which may be an object with an "output" of its own, is not read yet.
 func (in invocation) awaitsTemplate() bool {
-	return !in.formatSet && !in.templateRead && len(in.emits) == 0
+	return !in.formatSet && !in.templateRead
 }
 
 // checkTable rejects a --table outside --emit that is empty or leaves a name beside a dot empty,
 // under a format that writes to a table. checkEmitFlags checks a --table under --emit.
 func (in invocation) checkTable(f recordFormat) error {
 	switch {
-	case in.list || !in.tableSet || f.target == "" || len(in.emits) > 0:
+	case in.list || !in.tableSet || f.target == "" || in.dataset || len(in.emits) > 0:
 		return nil
 	case in.table == "":
 		return fmt.Errorf("--table names the %s target, so it cannot be empty", f.target)

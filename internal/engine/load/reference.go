@@ -67,13 +67,26 @@ func ResolveCategory(root map[string]tree.Node, segments []string) (categorySegs
 		return nil, nil, nil, fmt.Errorf("%s is a folder, not a table, so it has no row to select", strings.Join(segments[:i], "."))
 	}
 	n, ok := g.Children()[segments[i]]
-	if !ok && i == 0 && segments[0] == "run" {
-		return nil, nil, nil, fmt.Errorf("%w: /run holds the rows of a run of linked templates, so this reference resolves only under --emit or in FakeRun", NoEntry{"run"})
+	if !ok && i == 0 {
+		return nil, nil, nil, noRootEntry(segments)
 	}
 	if !ok {
 		return nil, nil, nil, NoEntry{segments[i]}
 	}
 	return segments[:i+1], n, segments[i+1:], nil
+}
+
+// noRootEntry is the error for a path whose first name the root lacks. /dataset is the root name
+// a run keeps for the rows it wrote, so the error says where such a path resolves. /run was that
+// name through 0.9, so the error names the path's new spelling.
+func noRootEntry(segments []string) error {
+	switch segments[0] {
+	case "dataset":
+		return fmt.Errorf(`%w: /dataset reads the rows this run wrote of an entry of the template's "dataset", not a category, so this reference resolves only in a template with a dataset, or under --emit`, NoEntry{"dataset"})
+	case "run":
+		return fmt.Errorf("%w: the rows a run wrote are read at /dataset since 0.10.0, no longer at /run; write /%s", NoEntry{"run"}, strings.Join(append([]string{"dataset"}, segments[1:]...), "."))
+	}
+	return NoEntry{segments[0]}
 }
 
 // FolderAt is the deepest folder a path from root walks into, and the index of the first

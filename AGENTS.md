@@ -139,7 +139,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A unique draw is `unique N` after any `where` and before `as`; its members read `[1]` to `[N]`, and `joined 'sep'` prints them as one
 - `{reword(text,words)}` replaces each word of `text` with one drawn from the path `words`
 - A where clause also filters a call drawing from an alphabet, reads a name unquoted, and may end in `else` and a fallback
-- One run writes several linked templates through a repeated `--emit <template>=<count>`, and a template reads another's rows with `{/run.<template>}`
+- One run writes several linked templates through a repeated `--emit <template>=<count>`, and a template reads another's rows with `{/dataset.<template>}`
 - A table's parent column is read in one pass over its runs of equal cells, and a table larger than one block loads by block from a block index `go generate` writes
 - Bulk speed comes from fewer allocations, a higher GC target and rows rendered on every CPU, and a weighted draw stays a binary search over cumulative weights
 - The table of every shipped path is a page in `docs/` that the README links
@@ -156,7 +156,7 @@ In [docs/decisions.md](docs/decisions.md):
 - The npm package's API is `load({ data, files })` and the stateless `render`, `fake`, `records` and `paths`, with `isTemplate`, a `kind` on `FejkdataError`, ES modules only, and types that complete a shipped path
 - One `RecordWriter` frames every record format, and a format's options are fields of its value
 - A phone number's digit groups are drawn once, and each form joins them; a spaced code holds a digits-only twin column, and a table whose rows take subscribers of different lengths links to `phone-subscriber-length`
-- Everything is a template: a record declares its `columns`, and the template being run its row count by `repeat` and its formatter by `output`; each output flag of the CLI sets one key of it, and a template is to declare the records one run writes together by `dataset` (item 846)
+- Everything is a template: a record declares its `columns`, and the template being run its row count by `repeat` and its formatter by `output`; each output flag of the CLI sets one key of it, and a template declares the records one run writes together by `dataset`
 
 # Scoring run
 

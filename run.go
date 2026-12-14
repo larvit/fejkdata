@@ -21,8 +21,9 @@ type Emit struct {
 	Per      string
 }
 
-// ErrRun marks a run that [FakeRun] refuses before it loads the data: its emits, or what its
-// templates read of each other, can't make a run. FakeRun's doc lists each case.
+// ErrRun marks a run that [FakeRun] or [Generator.WriteEach] refuses before it loads the data:
+// its emits or its dataset, or what its templates read of each other, can't make a run. FakeRun's
+// doc lists each case.
 var ErrRun = errors.New("fejkdata: the run's templates cannot be written")
 
 type runError struct{ error }
@@ -32,8 +33,8 @@ func (runError) Is(target error) bool { return target == ErrRun }
 
 // FakeRun writes several linked templates in one run. A template is a category, rendered as
 // [Generator.FakeRecord] renders it. It reads the rows another template of the run wrote through
-// {/run.<template>}, a table of that template's columns whose format is its first column:
-// {/run.customers as c} keeps one customer, and {c.id} and {c.name} read that row. The template
+// {/dataset.<template>}, a table of that template's columns whose format is its first column:
+// {/dataset.customers as c} keeps one customer, and {c.id} and {c.name} read that row. The template
 // read is the parent, and the one reading it the child. A child reads a "hidden" field of its
 // parent the same way, as the column it would write, though the parent's records hold no column
 // for it. Every template of a run draws its hidden fields for each record, after its columns.
@@ -70,37 +71,39 @@ func (runError) Is(target error) bool { return target == ErrRun }
 //   - emits is empty, or an emit names no category, a category twice or a count below 0;
 //   - a template reads the rows of a template the run doesn't name;
 //   - a template draws afresh from another template the run writes, as {/customers} does;
-//     {/run.customers} reads the rows written instead;
+//     {/dataset.customers} reads the rows written instead;
 //   - a template with a count in all above 0 reads the rows of one with count 0;
 //   - a template reads its own rows, or two templates read each other's;
 //   - an emit's Per names its own template, or one the run doesn't name;
 //   - an emit's Per names a template that its own reads no row of;
 //   - an emit's count in all is more than an int holds;
-//   - the data holds a root entry named run.
+//   - the data holds a root entry named dataset.
 //
 // The error matches [ErrLoad] where the data fails to load, as it does where a child reads a column
 // its parent lacks or a parent's weight column holds a text that is no weight. It is the error of
 // [New] where opts are refused. After that, FakeRun returns the first error write returns, as it is.
 func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) error, opts ...Option) error {
-	r, err := newRun(emits, opts...)
+	c, err := configOf(opts)
 	if err != nil {
 		return err
 	}
-	return r.fake(write)
+	r, err := newRun(c, planned(emits))
+	if err != nil {
+		return err
+	}
+	return r.each(func(e runplan.Emit, records *runRecords) error {
+		return write(Emit{Template: e.Name, Count: e.Count, Per: e.Per}, records.next)
+	})
 }
 
-// newRun plans the run of emits and loads its data, returning any error of its options, plan or data.
-func newRun(emits []Emit, opts ...Option) (*runOf, error) {
-	c, err := configOf(opts)
-	if err != nil {
-		return nil, err
-	}
+// newRun plans the run of emits over c's data and loads it, returning any error of its plan or data.
+func newRun(c config, emits []runplan.Emit) (*runOf, error) {
 	data, err := engine.Compile(c.sources)
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
 	compiled, unloaded := data.References()
-	plan, err := runplan.New(planned(emits), categories(compiled), unloaded)
+	plan, err := runplan.New(emits, categories(compiled), unloaded)
 	if err != nil {
 		return nil, runError{fmt.Errorf("fejkdata: %w", err)}
 	}
@@ -108,13 +111,15 @@ func newRun(emits []Emit, opts ...Option) (*runOf, error) {
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	return &runOf{plan: plan, c: c, root: root}, nil
+	r := &runOf{plan: plan, c: c, root: root}
+	return r, r.dryLoad()
 }
 
+// planned is emits as entries of a run, each named by the category it renders.
 func planned(emits []Emit) []runplan.Emit {
 	out := make([]runplan.Emit, len(emits))
 	for i, e := range emits {
-		out[i] = runplan.Emit(e)
+		out[i] = runplan.Emit{Name: e.Template, Category: e.Template, Count: e.Count, Per: e.Per}
 	}
 	return out
 }
@@ -128,6 +133,7 @@ func categories(compiled []engine.CategoryReads) []runplan.Category {
 }
 
 // runOf is a planned run, the config it draws with, and the data, loaded once for the whole run.
+// A template below is an entry of the run: it has a name, and renders the record at its category.
 // A category that reads a template's rows loads when a template reaching it loads, after dryLoad
 // has added those rows. dryLoad loads every template before any of its records is drawn, so the
 // workers drawing them only read root.
@@ -137,22 +143,20 @@ type runOf struct {
 	root tree.Folder
 }
 
-func (r *runOf) fake(write func(e Emit, fake func() (*Record, error)) error) error {
-	if err := r.dryLoad(); err != nil {
-		return err
-	}
-	for _, planned := range r.plan.Emits {
-		if err := r.written(Emit(planned), write); err != nil {
+// each calls write for each template in the plan's order, with the reader of its records.
+func (r *runOf) each(write func(e runplan.Emit, records *runRecords) error) error {
+	for _, e := range r.plan.Emits {
+		if err := r.written(e, write); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (r *runOf) written(e Emit, write func(e Emit, fake func() (*Record, error)) error) error {
-	records := r.records(e.Template, e.Count, false)
+func (r *runOf) written(e runplan.Emit, write func(e runplan.Emit, records *runRecords) error) error {
+	records := r.records(e, e.Count, false)
 	defer records.stop()
-	return write(e, records.next)
+	return write(e, records)
 }
 
 // runRecords reads one template's records, from its first.
@@ -187,23 +191,23 @@ func (rs *runRecords) stop() {
 // the seed, the template's name and the record's number, as Write seeds a row. So its next,
 // called after its write returned, still draws its own template's records, and what one record
 // draws doesn't move the next record's values.
-func (r *runOf) records(template string, count int, hidden bool) *runRecords {
-	seed := runplan.Seed(r.c.seed, template)
+func (r *runOf) records(e runplan.Emit, count int, hidden bool) *runRecords {
+	seed := runplan.Seed(r.c.seed, e.Name)
 	rows := rowRun{state: drawstate.New(seed, r.c.today), seed: seed, count: count}
-	return &runRecords{reader: rows.reader(r.drawer(template, hidden))}
+	return &runRecords{reader: rows.reader(r.drawer(e, hidden))}
 }
 
-func (r *runOf) drawer(template string, hidden bool) drawRow {
-	parent, each := r.plan.Per(template), r.plan.Each(template)
+func (r *runOf) drawer(e runplan.Emit, hidden bool) drawRow {
+	parent, each := r.plan.Per(e.Name), r.plan.Each(e.Name)
 	parents := r.tableRows(parent)
 	return func(s *drawstate.State, i int) (row, error) {
 		if each > 0 {
 			if i/each >= parents {
-				return row{}, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", template, each, parents, parent)
+				return row{}, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", e.Name, each, parents, parent)
 			}
 			s.FixRow(runplan.TablePath(parent), i/each)
 		}
-		record, err := engine.RecordAt(s, &r.root, template)
+		record, err := engine.RecordAt(s, &r.root, e.Category)
 		if err != nil {
 			return row{}, fmt.Errorf("fejkdata: %w", err)
 		}
@@ -219,16 +223,16 @@ func (r *runOf) drawer(template string, hidden bool) drawRow {
 // 0, since a table can't be empty.
 func (r *runOf) tableRows(template string) int {
 	for _, e := range r.plan.Emits {
-		if e.Template == template {
+		if e.Name == template {
 			return max(e.Count, 1)
 		}
 	}
 	return 1
 }
 
-// load loads what template's records reach, so the workers that draw them only read root.
-func (r *runOf) load(template string) error {
-	if _, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, template); err != nil {
+// load loads what the records at category reach, so the workers that draw them only read root.
+func (r *runOf) load(category string) error {
+	if _, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, category); err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
 	return nil
@@ -238,13 +242,12 @@ func (r *runOf) load(template string) error {
 // them, and one record of it otherwise, so data that fails to load fails before the first record
 // is written. It adds those rows to the data, as the table their children read.
 func (r *runOf) dryLoad() error {
-	for _, planned := range r.plan.Emits {
-		e := Emit(planned)
-		if err := r.load(e.Template); err != nil {
+	for _, e := range r.plan.Emits {
+		if err := r.load(e.Category); err != nil {
 			return err
 		}
-		if !r.plan.IsRead(e.Template) {
-			if _, err := r.records(e.Template, 1, true).next(); err != nil {
+		if !r.plan.IsRead(e.Name) {
+			if _, err := r.records(e, 1, true).next(); err != nil {
 				return err
 			}
 			continue
