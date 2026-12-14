@@ -62,9 +62,24 @@ type Run struct {
 	Reference string
 }
 
+// Dataset is the records one run writes together, as a template's "dataset" declares them.
+type Dataset = load.Dataset
+
+// SplitDataset reads input as a template that declares a dataset. declared is false, with no
+// error, where it declares none.
+func SplitDataset(input string) (d Dataset, declared bool, err error) {
+	return load.SplitDataset(InputValue(input))
+}
+
 // LoadRun loads an inline template as LoadTemplate does, but as the template a run writes: its
 // top "repeat" is the run's row count, which MaxRepeat doesn't cap, and its "output" the formatter.
+//
+// It refuses a template that declares a "dataset": that one writes several records' rows, each to
+// a writer of its own, which no single Run holds.
 func LoadRun(root *tree.Folder, input, label string) (Run, error) {
+	if _, declared, _ := SplitDataset(input); declared {
+		return Run{}, loadError{fmt.Errorf(`%s declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach`, label)}
+	}
 	split, err := load.SplitRun(InputValue(input))
 	if err != nil {
 		return Run{}, err

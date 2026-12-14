@@ -227,6 +227,9 @@ func writeItem(b *bytes.Buffer, i int, item any) {
 	writeCompact(b, item)
 }
 
+// Without is o as a Value, without the fields that keys names.
+func (o Object) Without(keys ...string) Value { return Value{o}.Without(keys...) }
+
 // Without is v without the fields that keys names, where v is an object; any other v is
 // returned as it is.
 func (v Value) Without(keys ...string) Value {

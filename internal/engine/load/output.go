@@ -49,19 +49,27 @@ func SplitRun(v jsonvalue.Value) (Run, error) {
 	if !isObject {
 		return run, nil
 	}
-	repeat, written, err := repeatNumber(m)
-	if err != nil {
+	var err error
+	if run.Repeat, err = runRepeat(m); err != nil {
 		return run, err
 	}
-	if repeat >= maxRunRepeat {
-		return run, fmt.Errorf("repeat %v is more rows than a run can count", written)
-	}
-	run.Repeat = int(repeat)
 	if run.Separator, err = separatorOf(m); err != nil {
 		return run, err
 	}
 	run.Output, err = outputOf(m)
 	return run, err
+}
+
+// runRepeat reads m's "repeat" as a run's row count, 1 where m holds none.
+func runRepeat(m map[string]any) (int, error) {
+	repeat, written, err := repeatNumber(m)
+	if err != nil {
+		return 0, err
+	}
+	if repeat >= maxRunRepeat {
+		return 0, fmt.Errorf("repeat %v is more rows than a run can count", written)
+	}
+	return int(repeat), nil
 }
 
 // loneReference is the path v reads where v is one reference from the root and nothing else: as a

@@ -40,8 +40,9 @@
 //     `render.drawThroughChoices`, `render.renderEnv.drawRowOf`. Every {…} draws afresh, bar a read of a name.
 //   - expansion — one render of one format: `render.expand`.
 //   - template — the text that describes a value, compiled into a `tree.Template`. A record
-//     template is one whose JSON object gives a column per field. A run's template is neither: it
-//     is a category that holds a record, named by its path, as in `fejkdata.Emit` and --emit.
+//     template is one whose JSON object gives a column per field. A run's template is an entry
+//     of a dataset: a record's template written there, or a category that holds one, named by its
+//     path, as in `fejkdata.Emit` and --emit.
 //   - render — one walk of the tree from an entry point, sharing one `render.rewordFakes`:
 //     `Generator.Fake`, `FakeRecord`, `Template.Fake` and `RecordTemplate.Fake`
 //     start one each, and `FakeStruct` one per record.

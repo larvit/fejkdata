@@ -17,11 +17,11 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 		p.unnamed[c.Path] = map[string]bool{}
 		p.fresh[c.Path] = map[string]bool{}
 	}
-	named := templates(emits)
+	renders, writers := categoryOf(emits), writerOf(emits)
 	references := map[string]links{}
 	for _, c := range compiled {
-		references[c.Path] = p.referenced(c, named, isCategory)
-		p.drawWhole(c, named)
+		references[c.Path] = p.referenced(c, renders, writers, isCategory)
+		p.drawWhole(c, renders)
 	}
 	for spread := true; spread; {
 		spread = false
@@ -31,32 +31,42 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	}
 }
 
-func templates(emits []Emit) map[string]bool {
-	named := map[string]bool{}
+// categoryOf is, by name, the category each emit renders.
+func categoryOf(emits []Emit) map[string]string {
+	renders := map[string]string{}
 	for _, e := range emits {
-		named[e.Template] = true
+		renders[e.Name] = e.Category
 	}
-	return named
+	return renders
 }
 
-// readColumns fills columns from each path under /run that a category spells or reads through a
+// writerOf is, by category, the name of the emit that renders it.
+func writerOf(emits []Emit) map[string]string {
+	writers := map[string]string{}
+	for _, e := range emits {
+		writers[e.Category] = e.Name
+	}
+	return writers
+}
+
+// readColumns fills columns from each path under /dataset that a category spells or reads through a
 // name. Of the names, only one bound to a reference can read a row's columns, so these paths name
 // every column a template reads. Valid while no name bound to a field reads past that field: item
 // 821 may let one do so through a choice of references.
 func (p *Plan) readColumns(emits []Emit, compiled []Category) {
-	emitted := templates(emits)
+	emitted := categoryOf(emits)
 	for _, c := range compiled {
 		for _, segs := range slices.Concat(c.Reads, c.Named) {
-			if len(segs) > 0 && segs[0] == "run" {
+			if len(segs) > 0 && segs[0] == "dataset" {
 				p.readColumn(segs[1:], emitted)
 			}
 		}
 	}
 }
 
-// readColumn records which column of a template's rows the path /run.<rest> reads: the first
+// readColumn records which column of a template's rows the path /dataset.<rest> reads: the first
 // segment after the template's path that is no selector.
-func (p *Plan) readColumn(rest []string, emitted map[string]bool) {
+func (p *Plan) readColumn(rest []string, emitted map[string]string) {
 	template := longestPath(rest, emitted)
 	if template == "" {
 		return
@@ -74,25 +84,27 @@ func (p *Plan) readColumn(rest []string, emitted map[string]bool) {
 }
 
 // links is what a category reads: the categories it references, which render with it, and the
-// templates whose written rows it reads under /run, which don't.
+// categories of the templates whose written rows it reads under /dataset, which don't.
 type links struct {
 	categories []string
 	rowsOf     []string
 }
 
-// referenced is what c reads, as c spells it, and records c's own needs. named holds the templates
-// the run writes.
-func (p *Plan) referenced(c Category, named, isCategory map[string]bool) links {
+// referenced is what c reads, as c spells it, and records c's own needs. renders is the category
+// of each template the run writes, by its name, and writers the reverse.
+func (p *Plan) referenced(c Category, renders, writers map[string]string, isCategory map[string]bool) links {
 	var read links
 	for _, segs := range c.Reads {
-		if len(segs) > 0 && segs[0] == "run" {
-			read.rowsOf = append(read.rowsOf, p.readRows(c.Path, named, segs[1:])...)
+		if len(segs) > 0 && segs[0] == "dataset" {
+			for _, template := range p.readRows(c.Path, renders, segs[1:]) {
+				read.rowsOf = append(read.rowsOf, renders[template])
+			}
 			continue
 		}
-		if template := longestPath(segs, named); template != "" {
+		if category := longestPath(segs, writers); category != "" {
 			path := "/" + strings.Join(segs, ".")
 			p.spell(p.fresh, c.Path, path)
-			p.drawnFrom[path] = template
+			p.drawnFrom[path] = category
 		}
 		if category := longestPath(segs, isCategory); category != "" {
 			read.categories = append(read.categories, category)
@@ -102,9 +114,9 @@ func (p *Plan) referenced(c Category, named, isCategory map[string]bool) links {
 }
 
 // drawWhole records each template of named that c draws a row of over all its rows.
-func (p *Plan) drawWhole(c Category, named map[string]bool) {
+func (p *Plan) drawWhole(c Category, named map[string]string) {
 	for _, segs := range c.Whole {
-		if len(segs) == 0 || segs[0] != "run" {
+		if len(segs) == 0 || segs[0] != "dataset" {
 			continue
 		}
 		if template := longestPath(segs[1:], named); template != "" {
@@ -113,14 +125,14 @@ func (p *Plan) drawWhole(c Category, named map[string]bool) {
 	}
 }
 
-// readRows records that category reads /run.<rest>, and returns the template whose rows that reads,
+// readRows records that category reads /dataset.<rest>, and returns the template whose rows that reads,
 // if the run names it.
-func (p *Plan) readRows(category string, named map[string]bool, rest []string) []string {
+func (p *Plan) readRows(category string, named map[string]string, rest []string) []string {
 	if template := longestPath(rest, named); template != "" {
 		p.rows[category][template] = true
 		return []string{template}
 	}
-	p.spell(p.unnamed, category, "/run."+strings.Join(rest, "."))
+	p.spell(p.unnamed, category, "/dataset."+strings.Join(rest, "."))
 	return nil
 }
 
@@ -134,7 +146,7 @@ func (p *Plan) spell(needs map[string]map[string]bool, category, path string) {
 
 // inherit adds to category's needs those of what it reads, and reports whether it added any. rows
 // and unnamed follow both kinds of link. fresh and drawn follow only a referenced category: a
-// template read under /run isn't rendered, so its draws aren't made.
+// template read under /dataset isn't rendered, so its draws aren't made.
 func (p *Plan) inherit(category string, read links) bool {
 	added := false
 	for _, from := range slices.Concat(read.categories, read.rowsOf) {
@@ -158,10 +170,11 @@ func addAll(to, from map[string]bool) bool {
 	return added
 }
 
-// longestPath is the longest dot path in paths that segs starts with, "" where none is.
-func longestPath(segs []string, paths map[string]bool) string {
+// longestPath is the longest dot path among the keys of paths that segs starts with, "" where none is.
+func longestPath[V any](segs []string, paths map[string]V) string {
 	for i := len(segs); i > 0; i-- {
-		if p := strings.Join(segs[:i], "."); paths[p] {
+		p := strings.Join(segs[:i], ".")
+		if _, held := paths[p]; held {
 			return p
 		}
 	}

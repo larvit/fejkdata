@@ -12,7 +12,7 @@ import (
 func (p *Plan) countInAll(emits []Emit) ([]Emit, error) {
 	named := map[string]Emit{}
 	for _, e := range emits {
-		named[e.Template] = e
+		named[e.Name] = e
 	}
 	for _, e := range emits {
 		if err := p.perRefusal(e, named); err != nil {
@@ -23,7 +23,7 @@ func (p *Plan) countInAll(emits []Emit) ([]Emit, error) {
 	for i, e := range emits {
 		inAll[i] = e
 		if e.Per != "" {
-			p.each[e.Template], p.per[e.Template] = e.Count, e.Per
+			p.each[e.Name], p.per[e.Name] = e.Count, e.Per
 		}
 		total, err := inAllOf(e, named)
 		if err != nil {
@@ -50,7 +50,7 @@ func inAllOf(e Emit, named map[string]Emit) (int, error) {
 
 // given opens each error about e's Per.
 func given(e Emit) string {
-	return fmt.Sprintf("%s is given %d records per row of %s", e.Template, e.Count, e.Per)
+	return fmt.Sprintf("%s is given %d records per row of %s", e.Name, e.Count, e.Per)
 }
 
 // perRefusal is why the run can't give e its count per row of the template its Per names, nil
@@ -61,12 +61,12 @@ func (p Plan) perRefusal(e Emit, named map[string]Emit) error {
 	switch {
 	case e.Per == "":
 		return nil
-	case e.Per == e.Template:
+	case e.Per == e.Name:
 		return fmt.Errorf("%s, itself; a template counts per row of another", given(e))
 	case !isNamed:
 		return fmt.Errorf("%s, and the run doesn't name %s", given(e), e.Per)
-	case !p.drawn[e.Template][e.Per]:
-		return fmt.Errorf("%s, and reads no row of %s without a where clause or a unique draw; read one, as {/run.%s as p} does", given(e), e.Per, e.Per)
+	case !p.drawn[e.Category][e.Per]:
+		return fmt.Errorf("%s, and reads no row of %s without a where clause or a unique draw; read one, as {/dataset.%s as p} does", given(e), e.Per, e.Per)
 	}
 	return p.parentCycle(e, parent)
 }
