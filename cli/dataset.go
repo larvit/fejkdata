@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -71,7 +72,9 @@ func (o object) keys() []string {
 func (o object) text() string {
 	parts := make([]string, len(o))
 	for i, m := range o {
-		parts[i] = jsonText(m.key) + ":" + string(m.value)
+		var value bytes.Buffer
+		_ = json.Compact(&value, m.value) // objectOf decoded the value, so it is JSON
+		parts[i] = jsonText(m.key) + ":" + value.String()
 	}
 	return "{" + strings.Join(parts, ",") + "}"
 }
