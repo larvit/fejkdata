@@ -4391,3 +4391,20 @@ Read most (opens and searches):
 - `cli/template.go` 2
 - `recordwriter.go` 2
 - `run_test.go` 2
+
+## Reading cost, chunk abdb41b1354b, finished 2026-12-14T18:59:46Z
+
+87463 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 4
+- `run_test.go` 4
+- `internal/drawstate/drawstate.go` 3
+- `run.go` 3
+- `runrows.go` 3
+- `write.go` 3
+- `cli/emit.go` 2
+- `cli/records.go` 2
+- `internal/builtinfunc/builtins.go` 2
+- `internal/builtinfunc/tick.go` 2
