@@ -117,7 +117,7 @@ func BenchmarkRunChildren(b *testing.B) {
 	dir := tmpData(b, "parent", `{"columns":{"id":"{seq()}","address":"{/en_US.address}"}}`)
 	emits := []Emit{{Template: "parent", Count: 1}}
 	for _, child := range []string{"a", "b", "c", "d", "e", "f"} {
-		if err := os.WriteFile(filepath.Join(dir, child+".json"), []byte(`{"columns":{"parent":"{/run.parent.id}"}}`), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, child+".json"), []byte(`{"columns":{"parent":"{/dataset.parent.id}"}}`), 0o644); err != nil {
 			b.Fatal(err)
 		}
 		emits = append(emits, Emit{Template: child, Count: 1})

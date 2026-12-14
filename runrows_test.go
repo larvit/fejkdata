@@ -20,22 +20,23 @@ var lemmyPosts = `{
 // template wrote.
 func heldColumns(t *testing.T, files map[string]string, template string, emits ...Emit) []string {
 	t.Helper()
-	r, err := newRun(emits, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	c, err := configOf([]Option{WithDataPath(writeData(t, files)), WithSeed(1), onTestDay})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := r.dryLoad(); err != nil {
+	r, err := newRun(c, planned(emits))
+	if err != nil {
 		t.Fatal(err)
 	}
-	run := r.root.Children()["run"].(*tree.Folder)
+	run := r.root.Children()["dataset"].(*tree.Folder)
 	return run.Children()[template].(*tree.Table).Rows().Header()
 }
 
 func TestFakeRunHoldsOnlyTheFirstColumnAndTheColumnsAChildReadsOfItsParentsRows(t *testing.T) {
 	for child, want := range map[string][]string{
-		`{ "columns": { "post": "{/run.posts as p}{p.community_id}", "tier": "{p.tier}" } }`: {"id", "community_id", "tier"},
-		`{ "columns": { "post": "{/run.posts}", "path": "{/run.posts.path}" } }`:             {"id", "path"},
-		`{ "columns": { "post": "{/run.posts unique 2 as ps}{ps[2]}" } }`:                    {"id"},
+		`{ "columns": { "post": "{/dataset.posts as p}{p.community_id}", "tier": "{p.tier}" } }`: {"id", "community_id", "tier"},
+		`{ "columns": { "post": "{/dataset.posts}", "path": "{/dataset.posts.path}" } }`:         {"id", "path"},
+		`{ "columns": { "post": "{/dataset.posts unique 2 as ps}{ps[2]}" } }`:                    {"id"},
 	} {
 		files := map[string]string{"posts": lemmyPosts, "comments": child}
 		if got := heldColumns(t, files, "posts", Emit{Template: "posts", Count: 3}, Emit{Template: "comments", Count: 5}); !slices.Equal(got, want) {
@@ -47,7 +48,7 @@ func TestFakeRunHoldsOnlyTheFirstColumnAndTheColumnsAChildReadsOfItsParentsRows(
 func TestFakeRunHoldsAColumnWhoseNameHoldsATabByTheNameItsTableReads(t *testing.T) {
 	files := map[string]string{
 		"posts":    `{ "columns": { "id": "{seq()}", "x\ty": "payload", "body": "b" } }`,
-		"comments": `{ "columns": { "post": "{/run.posts.x y}" } }`,
+		"comments": `{ "columns": { "post": "{/dataset.posts.x y}" } }`,
 	}
 	if got, want := heldColumns(t, files, "posts", Emit{Template: "posts", Count: 2}, Emit{Template: "comments", Count: 2}), []string{"id", "x y"}; !slices.Equal(got, want) {
 		t.Errorf("the run holds %q of each post, want %q", got, want)
@@ -57,7 +58,7 @@ func TestFakeRunHoldsAColumnWhoseNameHoldsATabByTheNameItsTableReads(t *testing.
 func TestFakeRunHoldsEveryColumnOfAParentWhoseOnlyColumnAChildReadsMayBeEmpty(t *testing.T) {
 	files := map[string]string{
 		"posts":    `{ "columns": { "code": [null, ""], "body": "{upper(40)}" } }`,
-		"comments": `{ "columns": { "post": "{/run.posts}" } }`,
+		"comments": `{ "columns": { "post": "{/dataset.posts}" } }`,
 	}
 	if got, want := heldColumns(t, files, "posts", Emit{Template: "posts", Count: 3}, Emit{Template: "comments", Count: 5}), []string{"code", "body"}; !slices.Equal(got, want) {
 		t.Errorf("the run holds %v of each post, want %v", got, want)

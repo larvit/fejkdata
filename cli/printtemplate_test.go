@@ -46,13 +46,6 @@ func TestPrintTemplateRefusesAFlagTheTemplateCannotTake(t *testing.T) {
 	}
 }
 
-func TestPrintTemplateIsRefusedBesideEmit(t *testing.T) {
-	code, out, errb := runTerminal("--print-template", "--emit", "sv_SE.person=2", "--format", "csv")
-	if code != 2 || out != "" || !strings.Contains(errb, "--print-template") || !strings.Contains(errb, "--emit") {
-		t.Errorf("run = %d, %q, stderr %q; want exit 2 naming both flags", code, out, errb)
-	}
-}
-
 func TestAnArrayOnStdinDrawsTheSameWithAndWithoutAFlag(t *testing.T) {
 	_, plain, _ := runOut(`["a","b","c","d","e","f","g","h"]`)
 	_, flagged, _ := runOut(`["a","b","c","d","e","f","g","h"]`, "-n", "1")
@@ -134,7 +127,7 @@ func shellWords(flags string) []string {
 func withoutKeyFlags(args []string) []string {
 	var kept []string
 	for i := 0; i < len(args); i++ {
-		if slices.Contains([]string{"-n", "--repeat", "--separator", "--format", "--table", "--null-text"}, args[i]) {
+		if slices.Contains([]string{"-n", "--repeat", "--separator", "--format", "--table", "--null-text", "--emit"}, args[i]) {
 			i++
 			continue
 		}
@@ -186,6 +179,69 @@ func TestReadmeCommandsRenderTheSameFromTheirPrintedTemplate(t *testing.T) {
 		if again != code || printed != out {
 			t.Errorf("%s = %d, %q; its printed template %s = %d, %q", m[0], code, out, template, again, printed)
 		}
+	}
+}
+
+// readmeRunData holds a category for each template that a README command names with --emit,
+// standing in for ./shop, ./forum and ./crm.
+var readmeRunData = map[string]string{
+	"customers.json": `{"columns":{"id":"{seq()}","name":["Ada","Bo"]}}`,
+	"orders.json":    `{"columns":{"id":"{seq()}","customer_id":"{/dataset.customers.id}"}}`,
+	"posts.json":     `{"columns":{"id":"{seq()}"},"hidden":{"activity":["1","500"]},"weight":"activity"}`,
+	"comments.json":  `{"columns":{"id":"{seq()}","post_id":"{/dataset.posts.id}"}}`,
+	"contacts.json":  `{"columns":{"id":"{seq()}","country":["SE","US"]}}`,
+	"messages.json":  `{"columns":{"id":"{seq()}","country":"{/dataset.contacts as c}{c.country}"}}`,
+}
+
+var readmeEmitCommand = regexp.MustCompile(`(?m)^fejkdata( .*--emit .*)$`)
+
+func TestReadmeEmitCommandsRenderTheSameFromTheirPrintedTemplate(t *testing.T) {
+	readme, err := os.ReadFile(filepath.Join("..", "README.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := writeDataFiles(t, readmeRunData)
+	ran := 0
+	for _, m := range readmeEmitCommand.FindAllStringSubmatch(string(readme), -1) {
+		args := shellWords(m[1])
+		if slices.Contains(args, "--print-template") {
+			continue
+		}
+		ran++
+		for i, a := range args {
+			if a == "./shop" || a == "./forum" || a == "./crm" {
+				args[i] = dir
+			}
+		}
+		code, out, errb := runOut("", args...)
+		if code != 0 || out == "" {
+			t.Errorf("%s = exit %d, %q, stderr %q; want rows", m[0], code, out, errb)
+			continue
+		}
+		_, template, _ := runOut("", append(args, "--print-template")...)
+		again, printed, errb := runOut(strings.TrimSuffix(template, "\n"), withoutKeyFlags(args)...)
+		if again != 0 || printed != out {
+			t.Errorf("%s = %q; its printed template %s = %d, %q, stderr %q", m[0], out, template, again, printed, errb)
+		}
+	}
+	if ran < 4 {
+		t.Fatalf("README runs fejkdata with --emit %d times, want 4 or more", ran)
+	}
+}
+
+func TestReadmePrintTemplateEmitExamplePrintsWhatItShows(t *testing.T) {
+	readme, err := os.ReadFile(filepath.Join("..", "README.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, section, found := strings.Cut(string(readme), "\n### Print the template\n")
+	m := regexp.MustCompile("(?s)```sh\nfejkdata( [^\n]*--emit[^\n]*)\n```\n\n```text\n(.*?)```").FindStringSubmatch(section)
+	if !found || m == nil {
+		t.Fatal("README's Print the template lost its --emit command or the text it prints")
+	}
+	code, out, errb := runOut("", shellWords(m[1])...)
+	if code != 0 || out != m[2] {
+		t.Errorf("%s = %d, %q, stderr %q; README shows %q", m[1], code, out, errb, m[2])
 	}
 }
 

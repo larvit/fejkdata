@@ -13,7 +13,7 @@ var conversations = `{ "columns": { "opened": "{date(2025-01-01,2025-12-31,'2006
 func TestFakeRunAChildAddsDaysToADateColumnOfItsParentRow(t *testing.T) {
 	files := map[string]string{
 		"conv": conversations,
-		"msg":  `{ "columns": { "conv": "{/run.conv as c}{c.id}", "created": "{c.created}", "sent": "{adddays(c.created,3)}", "seats": { "format": "{calc(n + 1, 0)}", "n": "{c.seats}", "datatype": "integer" }, "of": "{c.seats}", "opened": "{c.opened}", "next": "{adddays(c.opened,1)}" } }`,
+		"msg":  `{ "columns": { "conv": "{/dataset.conv as c}{c.id}", "created": "{c.created}", "sent": "{adddays(c.created,3)}", "seats": { "format": "{calc(n + 1, 0)}", "n": "{c.seats}", "datatype": "integer" }, "of": "{c.seats}", "opened": "{c.opened}", "next": "{adddays(c.opened,1)}" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "conv", Count: 5}, Emit{Template: "msg", Count: 20})
 	if err != nil {
@@ -51,7 +51,7 @@ func TestFakeRunAChildsAddDaysFailsToLoadOverAParentColumnNotProvenADate(t *test
 		t.Run(name, func(t *testing.T) {
 			files := map[string]string{
 				"conv": `{ "columns": { "id": "{seq()}", "created": ` + created + ` } }`,
-				"msg":  `{ "columns": { "conv": "{/run.conv as c}{c.id}", "sent": "{adddays(c.created,3)}" } }`,
+				"msg":  `{ "columns": { "conv": "{/dataset.conv as c}{c.id}", "sent": "{adddays(c.created,3)}" } }`,
 			}
 			lines, _, err := fakeRun(t, files, Emit{Template: "conv", Count: 5}, Emit{Template: "msg", Count: 20})
 			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "c.created is not proven a date") || len(lines) != 0 {
@@ -70,7 +70,7 @@ func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentColumnNotProvenANumber(t *
 			files := map[string]string{
 				"zip":    `["11111", "22222", "33333", "44444", "55555", "abcde"]`,
 				"orders": `{ "columns": { "id": "{seq()}", "n": ` + n + ` } }`,
-				"lines":  `{ "columns": { "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
+				"lines":  `{ "columns": { "order": "{/dataset.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
 			}
 			lines, _, err := fakeRun(t, files, Emit{Template: "orders", Count: 1}, Emit{Template: "lines", Count: 3})
 			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), `operand "q"`) || len(lines) != 0 {
@@ -90,7 +90,7 @@ var hiddenContacts = `{
 func TestFakeRunAChildReadsAHiddenFieldOfItsParentThatWritesNoColumnForIt(t *testing.T) {
 	files := map[string]string{
 		"contacts": hiddenContacts,
-		"links":    `{ "columns": { "contact": "{/run.contacts as c}{c.id}", "inbox": "{c.inbox}", "code": "{c.code}", "due": "{c.due}", "after": "{adddays(c.due,3)}" } }`,
+		"links":    `{ "columns": { "contact": "{/dataset.contacts as c}{c.id}", "inbox": "{c.inbox}", "code": "{c.code}", "due": "{c.due}", "after": "{adddays(c.due,3)}" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "contacts", Count: 6}, Emit{Template: "links", Count: 30})
 	if err != nil {
@@ -127,7 +127,7 @@ func TestFakeRunAChildReadsAHiddenFieldOfItsParentThatWritesNoColumnForIt(t *tes
 func TestFakeRunKeepsATemplatesRowsWhetherOrNotAChildReadsItsHiddenFields(t *testing.T) {
 	files := map[string]string{
 		"contacts": hiddenContacts,
-		"links":    `{ "columns": { "contact": "{/run.contacts as c}{c.id}", "code": "{c.code}" } }`,
+		"links":    `{ "columns": { "contact": "{/dataset.contacts as c}{c.id}", "code": "{c.code}" } }`,
 	}
 	alone, _, err := fakeRun(t, files, Emit{Template: "contacts", Count: 6})
 	if err != nil {
@@ -145,7 +145,7 @@ func TestFakeRunKeepsATemplatesRowsWhetherOrNotAChildReadsItsHiddenFields(t *tes
 func TestFakeRunDrawsHiddenFieldsAfterTheColumnsInNameOrder(t *testing.T) {
 	files := map[string]string{
 		"p": `{ "columns": { "id": "{seq()}" }, "hidden": { "n": "{seq()}", "m": "{seq()}" } }`,
-		"k": `{ "columns": { "id": "{/run.p as p}{p.id}", "m": "{p.m}", "n": "{p.n}" } }`,
+		"k": `{ "columns": { "id": "{/dataset.p as p}{p.id}", "m": "{p.m}", "n": "{p.n}" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "p", Count: 3}, Emit{Template: "k", Count: 12})
 	if err != nil {
@@ -164,7 +164,7 @@ func TestFakeRunDrawsHiddenFieldsAfterTheColumnsInNameOrder(t *testing.T) {
 func TestFakeRunAOneColumnParentWithAHiddenFieldMayDrawAnEmptyColumn(t *testing.T) {
 	files := map[string]string{
 		"p": `{ "columns": { "note": "" }, "hidden": { "n": "{seq()}" } }`,
-		"k": `{ "columns": { "n": "{/run.p as p}{p.n}", "note": "{p.note}" } }`,
+		"k": `{ "columns": { "n": "{/dataset.p as p}{p.n}", "note": "{p.note}" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "p", Count: 2}, Emit{Template: "k", Count: 4})
 	if err != nil {
@@ -185,7 +185,7 @@ func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAJoinedUniqueD
 		t.Run(name, func(t *testing.T) {
 			files := map[string]string{
 				"orders": `{ "format": "{n unique 2 joined ',' as q}", "id": "{seq()}", ` + fields + ` }`,
-				"lines":  `{ "columns": { "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
+				"lines":  `{ "columns": { "order": "{/dataset.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
 			}
 			lines, _, err := fakeRun(t, files, Emit{Template: "orders", Count: 1}, Emit{Template: "lines", Count: 3})
 			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), `operand "q"`) || len(lines) != 0 {
@@ -204,7 +204,7 @@ func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAWhereClauseTh
 		t.Run(name, func(t *testing.T) {
 			files := map[string]string{
 				"orders": `{ ` + orders + `, "id": "{seq()}", "t": ["1", "2"] }`,
-				"lines":  `{ "columns": { "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
+				"lines":  `{ "columns": { "order": "{/dataset.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
 			}
 			lines, _, err := fakeRun(t, files, Emit{Template: "orders", Count: 6}, Emit{Template: "lines", Count: 6})
 			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), `operand "q"`) || len(lines) != 0 {
@@ -217,7 +217,7 @@ func TestFakeRunAChildsTypedCalcFailsToLoadOverAParentFieldBoundToAWhereClauseTh
 func TestFakeRunAChildsTypedCalcLoadsOverAParentFieldBoundToAWhereClauseThatNeverFallsBack(t *testing.T) {
 	files := map[string]string{
 		"orders": `{ "format": "{n where not '1' as q}", "id": "{seq()}", "n": ["1", "2"] }`,
-		"lines":  `{ "columns": { "order": "{/run.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
+		"lines":  `{ "columns": { "order": "{/dataset.orders as o}{o.id}", "c": { "format": "{calc(q*2,0)}", "q": "{o.n}", "datatype": "integer" } } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "orders", Count: 2}, Emit{Template: "lines", Count: 2})
 	if err != nil {

@@ -25,6 +25,7 @@ var readmeGoBlocks = []struct {
 	{marker: "fejkdata.NewRecordWriter(os.Stdout, fejkdata.CSV{})", prints: []string{"birthdate,first,last"}},
 	{marker: "f.Write(os.Stdout", prints: []string{"id,name\n1,"}},
 	{marker: "type Address struct", fill: "User"},
+	{marker: "f.WriteEach(", prints: []string{`INSERT INTO "customers"`, `INSERT INTO "orders"`}},
 	{marker: "fejkdata.FakeRun(", prints: []string{`INSERT INTO "customers"`, `INSERT INTO "orders"`}},
 	{marker: "cli.Main(", args: []string{"--version"}, prints: []string{"fejkdata"}},
 }
@@ -33,6 +34,7 @@ var (
 	readmeGoQualifiers = map[string]string{
 		"fejkdata": `"github.com/larvit/fejkdata"`,
 		"svse":     `svse "github.com/larvit/fejkdata/data/sv_SE"`,
+		"io":       `"io"`,
 		"os":       `"os"`,
 		"time":     `"time"`,
 		"log":      `"log"`,
@@ -124,8 +126,8 @@ func readmeGoLinkedTemplateFiles(t *testing.T) map[string]string {
 	t.Helper()
 	section := readmeSection(t, readme(t), "### Linked templates")
 	blocks := jsonBlock.FindAllStringSubmatch(section, -1)
-	if len(blocks) != 2 {
-		t.Fatalf("the Linked templates section holds %d json blocks, want customers and orders", len(blocks))
+	if len(blocks) != 3 {
+		t.Fatalf("the Linked templates section holds %d json blocks, want customers, orders and the dataset", len(blocks))
 	}
 	return map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
 }

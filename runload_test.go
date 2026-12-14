@@ -26,8 +26,8 @@ func TestFakeRunReadsACategoryThatReadsNoRowsOnceHoweverManyTemplatesTheRunNames
 	data := countedFS{fstest.MapFS{
 		"town.json":      {Data: []byte(`{ "format": "Lund" }`)},
 		"customers.json": {Data: []byte(`{ "columns": { "id": "{seq()}", "town": "{/town}" } }`)},
-		"orders.json":    {Data: []byte(`{ "columns": { "customer": "{/run.customers.id}" } }`)},
-		"visits.json":    {Data: []byte(`{ "columns": { "customer": "{/run.customers.town}" } }`)},
+		"orders.json":    {Data: []byte(`{ "columns": { "customer": "{/dataset.customers.id}" } }`)},
+		"visits.json":    {Data: []byte(`{ "columns": { "customer": "{/dataset.customers.town}" } }`)},
 	}, map[string]int{}}
 	var lines []string
 	err := FakeRun([]Emit{{Template: "customers", Count: 1}, {Template: "orders", Count: 1}, {Template: "visits", Count: 1}}, func(e Emit, fake func() (*Record, error)) error {
@@ -49,8 +49,8 @@ func TestFakeRunReadsACategoryThatReadsNoRowsOnceHoweverManyTemplatesTheRunNames
 func TestFakeRunLeavesUnloadedACategoryNoTemplateReachesThatReadsRows(t *testing.T) {
 	files := map[string]string{
 		"customers": runData["customers"],
-		"orders":    `{ "columns": { "c": "{/run.customers.id}" } }`,
-		"report":    `{ "format": "{/run.customers.nope}" }`,
+		"orders":    `{ "columns": { "c": "{/dataset.customers.id}" } }`,
+		"report":    `{ "format": "{/dataset.customers.nope}" }`,
 	}
 	if _, _, err := fakeRun(t, files, Emit{Template: "customers", Count: 1}, Emit{Template: "orders", Count: 1}); err != nil {
 		t.Errorf("FakeRun = %v, want no error for a category that reads rows and that no template reaches", err)
@@ -62,16 +62,16 @@ func TestFakeRunLoadsATableWhoseCellReadsRowsOnlyWhenATemplateReachesIt(t *testi
 		"customers": `{ "columns": { "id": "{seq()}", "name": ["Ada"] } }`,
 		"region":    `{ "format": "{name}", "rows": "region.tsv", "key": "code" }`,
 		"shop":      `{ "format": "{owner}", "rows": "shop.tsv", "parent": "region" }`,
-		"orders":    `{ "columns": { "customer": "{/run.customers.id}", "owner": "{/shop}" } }`,
+		"orders":    `{ "columns": { "customer": "{/dataset.customers.id}", "owner": "{/shop}" } }`,
 		"places":    `{ "columns": { "region": "{/region}" } }`,
-		"through":   `{ "columns": { "customer": "{/run.customers.id}", "owner": "{/region.shop.owner}" } }`,
-		"keyed":     `{ "columns": { "customer": "{/run.customers.id}", "shop": "{/region.shop.sid}" } }`,
-		"selected":  `{ "columns": { "customer": "{/run.customers.id}", "owner": "{/region[N].shop.owner}" } }`,
-		"named":     `{ "format": "{/region as r}", "customer": "{/run.customers.id}", "owner": "{r.shop.owner}" }`,
-		"back":      `{ "columns": { "customer": "{/run.customers.id}", "region": "{/region.shop..region.name}" } }`,
+		"through":   `{ "columns": { "customer": "{/dataset.customers.id}", "owner": "{/region.shop.owner}" } }`,
+		"keyed":     `{ "columns": { "customer": "{/dataset.customers.id}", "shop": "{/region.shop.sid}" } }`,
+		"selected":  `{ "columns": { "customer": "{/dataset.customers.id}", "owner": "{/region[N].shop.owner}" } }`,
+		"named":     `{ "format": "{/region as r}", "customer": "{/dataset.customers.id}", "owner": "{r.shop.owner}" }`,
+		"back":      `{ "columns": { "customer": "{/dataset.customers.id}", "region": "{/region.shop..region.name}" } }`,
 		"rowless":   `{ "columns": { "owner": "{/region.shop.owner}" } }`,
 	}
-	tables := map[string]string{"region.tsv": "code\tname\nN\tNorth\n", "shop.tsv": "region\tsid\towner\nN\ts1\t{/run.customers.name}\n"}
+	tables := map[string]string{"region.tsv": "code\tname\nN\tNorth\n", "shop.tsv": "region\tsid\towner\nN\ts1\t{/dataset.customers.name}\n"}
 	customer := Emit{Template: "customers", Count: 1}
 	for name, c := range map[string]struct {
 		emits []Emit
@@ -119,7 +119,7 @@ func TestFakeRunFailsToLoadATemplateOfAnIndexedSourceThatReadsRows(t *testing.T)
 	files := map[string]string{
 		".fejkdata": `{ "index": { "customers": { "paths": [] }, "orders": { "paths": [] } } }`,
 		"customers": `{ "columns": { "id": "{seq()}", "name": ["Ada"] } }`,
-		"orders":    `{ "columns": { "customer": "{/run.customers.id}" } }`,
+		"orders":    `{ "columns": { "customer": "{/dataset.customers.id}" } }`,
 	}
 	for name, emits := range map[string][]Emit{
 		"the parent named first": {{Template: "customers", Count: 1}, {Template: "orders", Count: 1}},
@@ -127,8 +127,8 @@ func TestFakeRunFailsToLoadATemplateOfAnIndexedSourceThatReadsRows(t *testing.T)
 	} {
 		t.Run(name, func(t *testing.T) {
 			lines, _, err := fakeRun(t, files, emits...)
-			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "{/run.customers.id}") || len(lines) != 0 {
-				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming {/run.customers.id} before any record", err, lines)
+			if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "{/dataset.customers.id}") || len(lines) != 0 {
+				t.Errorf("FakeRun = %v, after %v, want an ErrLoad naming {/dataset.customers.id} before any record", err, lines)
 			}
 		})
 	}

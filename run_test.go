@@ -11,9 +11,9 @@ import (
 
 var runData = map[string]string{
 	"customers": `{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo", "Cy", "Di", "Ed"] } }`,
-	"orders":    `{ "columns": { "id": "{seq()}", "customer_id": "{/run.customers as c}{c.id}", "customer": "{c.name}" } }`,
-	"line":      `{ "columns": { "order_id": "{/run.orders as o}{o.id}", "customer": "{o.customer}", "sku": "{/part}" } }`,
-	"part":      `{ "format": "{/run.products.sku}" }`,
+	"orders":    `{ "columns": { "id": "{seq()}", "customer_id": "{/dataset.customers as c}{c.id}", "customer": "{c.name}" } }`,
+	"line":      `{ "columns": { "order_id": "{/dataset.orders as o}{o.id}", "customer": "{o.customer}", "sku": "{/part}" } }`,
+	"part":      `{ "format": "{/dataset.products.sku}" }`,
 	"products":  `{ "columns": { "sku": "{upper(4)}" } }`,
 }
 
@@ -69,10 +69,10 @@ func TestFakeRunWritesParentsFirstAndAChildReadsItsParentsRows(t *testing.T) {
 
 func TestFakeRunRefusesARun(t *testing.T) {
 	cycle := map[string]string{
-		"a": `{ "columns": { "id": "{seq()}", "b": "{/run.b.id}" } }`,
+		"a": `{ "columns": { "id": "{seq()}", "b": "{/dataset.b.id}" } }`,
 		"b": `{ "columns": { "id": "{seq()}", "a": "{/helper}" } }`,
 		// b reads a's rows through a category of its own folder.
-		"helper": `{ "format": "{/run.a.id}" }`,
+		"helper": `{ "format": "{/dataset.a.id}" }`,
 	}
 	for _, c := range []struct {
 		name  string
@@ -80,18 +80,18 @@ func TestFakeRunRefusesARun(t *testing.T) {
 		emits []Emit
 		want  string
 	}{
-		{"a read template is not named", runData, []Emit{{Template: "orders", Count: 1}}, "orders reads /run.customers"},
-		{"a read template is not named, through another category", runData, []Emit{{Template: "line", Count: 1}, {Template: "orders", Count: 1}, {Template: "customers", Count: 1}}, "part reads /run.products.sku"},
+		{"a read template is not named", runData, []Emit{{Template: "orders", Count: 1}}, "orders reads /dataset.customers"},
+		{"a read template is not named, through another category", runData, []Emit{{Template: "line", Count: 1}, {Template: "orders", Count: 1}, {Template: "customers", Count: 1}}, "part reads /dataset.products.sku"},
 		{"a parent has count 0", runData, []Emit{{Template: "customers", Count: 0}, {Template: "orders", Count: 1}}, "orders reads the rows of customers, whose count is 0"},
 		{"a cycle", cycle, []Emit{{Template: "a", Count: 1}, {Template: "b", Count: 1}}, "a reads the rows of b, which reads the rows of a"},
 		{"a template draws afresh from another the run writes", map[string]string{
 			"customers": runData["customers"],
 			"people":    `{ "columns": { "customer_id": "{.customers as c}{c.id}" } }`,
-		}, []Emit{{Template: "customers", Count: 1}, {Template: "people", Count: 1}}, "people reads /customers afresh, though the run writes customers; read its written rows with /run.customers"},
-		{"a template reads itself", map[string]string{"a": `{ "columns": { "id": "{seq()}", "prev": "{/run.a.id}" } }`}, []Emit{{Template: "a", Count: 1}}, "a reads the rows of a"},
+		}, []Emit{{Template: "customers", Count: 1}, {Template: "people", Count: 1}}, "people reads /customers afresh, though the run writes customers; read its written rows with /dataset.customers"},
+		{"a template reads itself", map[string]string{"a": `{ "columns": { "id": "{seq()}", "prev": "{/dataset.a.id}" } }`}, []Emit{{Template: "a", Count: 1}}, "a reads the rows of a"},
 		{"a template is named twice", runData, []Emit{{Template: "customers", Count: 1}, {Template: "customers", Count: 1}}, "customers is named twice"},
-		{"a category is named run", map[string]string{"run": `{ "format": "x" }`, "a": `{ "columns": { "id": "1" } }`}, []Emit{{Template: "a", Count: 1}}, `"run"`},
-		{"a folder is named run", map[string]string{"run/x": `{ "format": "x" }`, "a": `{ "columns": { "id": "1" } }`}, []Emit{{Template: "a", Count: 1}}, `"run"`},
+		{"a category is named dataset", map[string]string{"dataset": `{ "format": "x" }`, "a": `{ "columns": { "id": "1" } }`}, []Emit{{Template: "a", Count: 1}}, `"dataset"`},
+		{"a folder is named dataset", map[string]string{"dataset/x": `{ "format": "x" }`, "a": `{ "columns": { "id": "1" } }`}, []Emit{{Template: "a", Count: 1}}, `"dataset"`},
 		{"a template is no category", runData, []Emit{{Template: "nope", Count: 1}}, "nope"},
 		{"no template", runData, nil, "no template"},
 		{"a count below 0", runData, []Emit{{Template: "customers", Count: -1}}, "-1"},
@@ -166,8 +166,8 @@ func TestFakeRunReturnsNewsErrorWhereAnOptionIsMissing(t *testing.T) {
 
 func TestFakeRunFailsBeforeTheFirstRecordWhereAChildDoesNotLoad(t *testing.T) {
 	for name, orders := range map[string]string{
-		"a column its parent lacks": `{ "columns": { "c": "{/run.customers.nope}" } }`,
-		"a reference to nothing":    `{ "columns": { "c": "{/run.customers.id}", "d": "{/nope}" } }`,
+		"a column its parent lacks": `{ "columns": { "c": "{/dataset.customers.nope}" } }`,
+		"a reference to nothing":    `{ "columns": { "c": "{/dataset.customers.id}", "d": "{/nope}" } }`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			files := map[string]string{"customers": runData["customers"], "orders": orders}
@@ -184,8 +184,8 @@ func TestFakeRunAChildDrawsFromEveryRowOfItsParent(t *testing.T) {
 		orders string
 		want   []string
 	}{
-		"unique 2":      {`{ "columns": { "n": "{/run.customers unique 2 joined ' '}" } }`, []string{"1 2", "1 3", "2 1", "2 3", "3 1", "3 2"}},
-		"where not '1'": {`{ "columns": { "n": "{/run.customers where not '1'}" } }`, []string{"2", "3"}},
+		"unique 2":      {`{ "columns": { "n": "{/dataset.customers unique 2 joined ' '}" } }`, []string{"1 2", "1 3", "2 1", "2 3", "3 1", "3 2"}},
+		"where not '1'": {`{ "columns": { "n": "{/dataset.customers where not '1'}" } }`, []string{"2", "3"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			files := map[string]string{"customers": runData["customers"], "orders": c.orders}
@@ -206,23 +206,11 @@ func TestFakeRunFailsBeforeTheFirstRecordWhereAParentsFieldDoesNotProveAChildsTy
 	files := map[string]string{
 		// ref is an integer in the first customer, and its field proves a number, not an integer.
 		"customers": `{ "columns": { "ref": { "format": "{calc(2 / k)}", "k": "{seq()}" } } }`,
-		"orders":    `{ "columns": { "ref": { "format": "{/run.customers.ref}", "datatype": "integer" } } }`,
+		"orders":    `{ "columns": { "ref": { "format": "{/dataset.customers.ref}", "datatype": "integer" } } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "customers", Count: 3}, Emit{Template: "orders", Count: 3})
 	if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "orders.ref: datatype integer") || len(lines) != 0 {
 		t.Errorf("FakeRun = %v, after %v, want an ErrLoad on ref before any record", err, lines)
-	}
-}
-
-func TestATemplateOfARunLoadedOutsideOneNamesTheRun(t *testing.T) {
-	_, err := New(WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
-	if !errors.Is(err, ErrLoad) {
-		t.Fatalf("New = %v, want an ErrLoad", err)
-	}
-	for _, want := range []string{"{/run.", "--emit", "FakeRun"} {
-		if !strings.Contains(err.Error(), want) {
-			t.Errorf("New = %v, want it to name %s", err, want)
-		}
 	}
 }
 
@@ -241,7 +229,7 @@ func TestFakeRunFailsBeforeTheFirstRecordWhereATemplateOfAnIndexedSourceDoesNotL
 func TestFakeRunRefusesAOneColumnParentThatDrawsAnEmptyRow(t *testing.T) {
 	files := map[string]string{
 		"customers": `{ "columns": { "name": [null] } }`,
-		"orders":    `{ "columns": { "customer": "{/run.customers.name}" } }`,
+		"orders":    `{ "columns": { "customer": "{/dataset.customers.name}" } }`,
 	}
 	lines, _, err := fakeRun(t, files, Emit{Template: "customers", Count: 2}, Emit{Template: "orders", Count: 1})
 	if err == nil || len(lines) != 0 {
