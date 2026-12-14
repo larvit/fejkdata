@@ -139,3 +139,11 @@ func TestPrintTemplateOverADatasetOnStdinPrintsEveryEntryWithoutItsWhitespace(t 
 		t.Errorf("run = %d, %q, stderr %q; want %q", code, out, errb, want)
 	}
 }
+
+func TestPrintTemplateSetsATableAloneOnAnEntryOfADatasetOnStdin(t *testing.T) {
+	const stdin = `{"dataset":{"customers":{"format":"{/customers}","repeat":2}},"output":{"sql":{}}}`
+	const want = `{"dataset":{"customers":{"format":"{/customers}","repeat":2,"output":{"sql":{"table":"shop.customers"}}}},"output":{"sql":{}}}` + "\n"
+	if code, out, errb := runOut(stdin, "--table", "customers=shop.customers", "--print-template"); code != 0 || out != want {
+		t.Errorf("run = %d, %q, stderr %q; want %q", code, out, errb, want)
+	}
+}
