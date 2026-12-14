@@ -131,3 +131,11 @@ func TestRunRefusesAnEntryKeyThatWouldLeaveOutDir(t *testing.T) {
 		t.Errorf("the run left %v in the folder above --out-dir (%v), want no file written", entries, err)
 	}
 }
+
+func TestPrintTemplateOverADatasetOnStdinPrintsEveryEntryWithoutItsWhitespace(t *testing.T) {
+	const stdin = `{ "dataset": { "customers": { "format": "{/customers}", "repeat": 2 } }, "output": { "sql": {} } }`
+	const want = `{"dataset":{"customers":{"format":"{/customers}","repeat":2},"orders":{"format":"{/orders}","repeat":3}},"output":{"sql":{}}}` + "\n"
+	if code, out, errb := runOut(stdin, "--emit", "orders=3", "--print-template"); code != 0 || out != want {
+		t.Errorf("run = %d, %q, stderr %q; want %q", code, out, errb, want)
+	}
+}
