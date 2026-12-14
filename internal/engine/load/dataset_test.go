@@ -54,6 +54,7 @@ func TestSplitDatasetRefuses(t *testing.T) {
 	for _, tc := range []struct{ template, want string }{
 		{`{"output":"csv","dataset":{"a":{"columns":{"id":"1"}}},"repeat":3}`, `"repeat" beside "dataset"`},
 		{`{"output":"csv","dataset":{"a":{"columns":{"id":"1"}}},"columns":{"id":"1"}}`, `"columns" beside "dataset"`},
+		{`{"format":"x","output":"csv","dataset":{"a":{"columns":{"id":"1"}}}}`, `"format" beside "dataset"`},
 		{`{"output":"csv","dataset":[]}`, "dataset takes an object"},
 		{`{"output":"csv","dataset":{}}`, "dataset holds no entry"},
 		{`{"output":"csv","dataset":{"a":"{/a}"}}`, `dataset's "a" takes an object`},
