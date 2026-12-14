@@ -1,0 +1,230 @@
+package fejkdata
+
+import (
+	"errors"
+	"io"
+	"slices"
+	"strings"
+	"testing"
+)
+
+// writeEach writes template over files and returns what each entry's writer got, and the entries
+// in the order opened.
+func writeEach(t *testing.T, files map[string]string, template string) (map[string]string, []string, error) {
+	t.Helper()
+	f, err := New(WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	written, order := map[string]*strings.Builder{}, []string{}
+	err = f.WriteEach(template, func(name string) (io.Writer, error) {
+		order = append(order, name)
+		written[name] = &strings.Builder{}
+		return written[name], nil
+	})
+	out := map[string]string{}
+	for name, b := range written {
+		out[name] = b.String()
+	}
+	return out, order, err
+}
+
+const shopDataset = `{ "output": "csv", "dataset": {
+	"orders":    { "repeat": 5, "columns": { "id": "{seq()}", "customer_id": "{/dataset.customers as c}{c.id}", "customer": "{c.name}" } },
+	"customers": { "repeat": 3, "columns": { "id": "{seq()}", "name": ["Ada", "Bo", "Cy"] } } } }`
+
+func TestWriteEachWritesEachInlineEntryAndALaterOneReadsAnEarlierOnesRows(t *testing.T) {
+	out, order, err := writeEach(t, nil, shopDataset)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(order, " "); got != "customers orders" {
+		t.Fatalf("opened %q, want customers ahead of orders, which reads its rows", got)
+	}
+	customers := strings.Split(strings.TrimSpace(out["customers"]), "\n")
+	orders := strings.Split(strings.TrimSpace(out["orders"]), "\n")
+	if len(customers) != 4 || customers[0] != "id,name" || len(orders) != 6 || orders[0] != "id,customer_id,customer" {
+		t.Fatalf("customers = %q and orders = %q, want a header over 3 and over 5 records", customers, orders)
+	}
+	for _, order := range orders[1:] {
+		if _, customer, _ := strings.Cut(order, ","); !slices.Contains(customers[1:], customer) {
+			t.Errorf("order %q names a customer outside %q", order, customers[1:])
+		}
+	}
+}
+
+func TestWriteEachNamesAnEntrysTableByItsKeyUnlessItsOutputNamesOne(t *testing.T) {
+	out, _, err := writeEach(t, map[string]string{"people": `{ "columns": { "id": "{seq()}" } }`}, `{ "output": "sql", "dataset": {
+		"buyers": { "format": "{/people}", "repeat": 2 },
+		"orders": { "output": { "sql": { "table": "app.orders" } }, "columns": { "buyer": "{/dataset.buyers.id}" } } } }`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(out["buyers"], `INSERT INTO "buyers" ("id") VALUES `) || !strings.Contains(out["buyers"], "('1'),('2')") {
+		t.Errorf("buyers = %q, want two rows inserted into buyers, the entry's key", out["buyers"])
+	}
+	if !strings.HasPrefix(out["orders"], `INSERT INTO "app"."orders" ("buyer") VALUES `) {
+		t.Errorf("orders = %q, want an insert into app.orders", out["orders"])
+	}
+}
+
+func TestWriteEachGivesEachRowOfThePerEntryItsRepeat(t *testing.T) {
+	out, _, err := writeEach(t, nil, `{ "output": "tsv", "dataset": {
+		"customers": { "repeat": 3, "columns": { "id": "{seq()}" } },
+		"orders":    { "repeat": 2, "per": "customers", "columns": { "customer_id": "{/dataset.customers as c}{c.id}" } } } }`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "customer_id\n1\n1\n2\n2\n3\n3\n"; out["orders"] != want {
+		t.Errorf("orders = %q, want %q", out["orders"], want)
+	}
+}
+
+func TestWriteEachWritesTheRecordsFakeRunDrawsForTheSameNames(t *testing.T) {
+	out, _, err := writeEach(t, runData, `{ "output": "csv", "dataset": {
+		"customers": { "format": "{/customers}", "repeat": 4 },
+		"orders":    { "format": "{/orders}", "repeat": 6 } } }`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines, _, err := fakeRun(t, runData, Emit{Template: "customers", Count: 4}, Emit{Template: "orders", Count: 6})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"customers", "orders"} {
+		_, records, _ := strings.Cut(out[name], "\n")
+		if want := strings.Join(lines[name], "\n") + "\n"; records != want {
+			t.Errorf("%s = %q, want FakeRun's %q", name, records, want)
+		}
+	}
+}
+
+func TestWriteEachWritesTheSameBytesOnEachCall(t *testing.T) {
+	f, err := New(WithDataFS(), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var calls [2]strings.Builder
+	for i := range calls {
+		if err := f.WriteEach(shopDataset, func(string) (io.Writer, error) { return &calls[i], nil }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if calls[0].String() != calls[1].String() || calls[0].Len() == 0 {
+		t.Errorf("two calls wrote %q and %q, want the same: an entry draws from the seed and its name", calls[0].String(), calls[1].String())
+	}
+}
+
+func TestWriteEachRefuses(t *testing.T) {
+	for _, tc := range []struct {
+		name, template string
+		files          map[string]string
+		is             error
+		want           []string
+	}{
+		{"a read of an entry the dataset lacks", `{ "output": "csv", "dataset": { "orders": { "columns": { "c": "{/dataset.customers.id}" } } } }`, nil, ErrRun,
+			[]string{"/dataset.customers.id", "names no entry of the dataset", "the rows this run wrote", "not a category"}},
+		{"data at the root name dataset", `{ "output": "csv", "dataset": { "a": { "columns": { "id": "1" } } } }`, map[string]string{"dataset/x": `{ "format": "x" }`}, ErrRun,
+			[]string{`"dataset"`, "rename it"}},
+		{"no dataset", `{ "output": "csv", "columns": { "id": "1" } }`, nil, ErrRun, []string{`declares no "dataset"`, "Write"}},
+		{"a repeat beside the dataset", `{ "output": "csv", "repeat": 2, "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, ErrRun, []string{`"repeat" beside "dataset"`}},
+		{"a per naming no entry", `{ "output": "csv", "dataset": { "a": { "per": "b", "columns": { "id": "1" } } } }`, nil, ErrRun, []string{"a is given 1 records per row of b"}},
+		{"an entry with no columns", `{ "output": "csv", "dataset": { "a": { "format": "x" } } }`, nil, ErrNoColumns, []string{"a"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			out, _, err := writeEach(t, tc.files, tc.template)
+			if !errors.Is(err, tc.is) {
+				t.Fatalf("WriteEach = %v, want an error matching %v", err, tc.is)
+			}
+			for _, want := range tc.want {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("WriteEach = %v, want it to hold %q", err, want)
+				}
+			}
+			if len(out) != 0 {
+				t.Errorf("WriteEach opened %v before it failed, want no writer opened", out)
+			}
+		})
+	}
+}
+
+func TestWriteEachReportsAMistakeInAnEntryWrittenInlineAsTheTemplates(t *testing.T) {
+	for _, tc := range []struct {
+		name, template string
+		want           []string
+	}{
+		{"a read under /run", `{ "output": "csv", "dataset": { "customers": { "columns": { "id": "1" } }, "orders": { "columns": { "c": "{/run.customers.id}" } } } }`,
+			[]string{"dataset.orders.c", "/dataset.customers.id", "no longer at /run"}},
+		{"a call left open", `{ "output": "csv", "dataset": { "app.orders": { "columns": { "c": "{upper(}" } } } }`, []string{`dataset.app.orders: field "c"`}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			out, _, err := writeEach(t, nil, tc.template)
+			if err == nil || errors.Is(err, ErrLoad) || len(out) != 0 {
+				t.Fatalf("WriteEach = %v after opening %v, want an error that is no ErrLoad, since no data failed to load, and no writer opened", err, out)
+			}
+			for _, want := range append(tc.want, "fejkdata: ") {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("WriteEach = %v, want it to hold %q", err, want)
+				}
+			}
+			if strings.Contains(err.Error(), "dataset entry") {
+				t.Errorf("WriteEach = %v, want the entry named as the template writes it", err)
+			}
+		})
+	}
+}
+
+func TestWriteEachReturnsWhatOpenReturns(t *testing.T) {
+	f, err := New(WithDataFS(), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	full := errors.New("disk full")
+	if err := f.WriteEach(shopDataset, func(string) (io.Writer, error) { return nil, full }); err != full {
+		t.Errorf("WriteEach = %v, want open's error as it is", err)
+	}
+}
+
+func TestWriteRefusesATemplateWithADataset(t *testing.T) {
+	f, err := New(WithDataFS(), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out strings.Builder
+	err = f.Write(&out, shopDataset)
+	if err == nil || !strings.Contains(err.Error(), "WriteEach") || out.Len() != 0 {
+		t.Errorf("Write = %v after writing %q, want an error naming WriteEach and nothing written", err, out.String())
+	}
+	if _, err := f.FakeRows(shopDataset); err == nil || !strings.Contains(err.Error(), "WriteEach") {
+		t.Errorf("FakeRows = %v, want an error naming WriteEach", err)
+	}
+}
+
+func TestNewLoadsDataThatReadsADatasetsRowsAndADrawOutsideOneNamesTheDataset(t *testing.T) {
+	f, err := New(WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatalf("New = %v, want a directory whose categories read /dataset to load", err)
+	}
+	if got, err := f.Fake("customers.name"); err != nil || got == "" {
+		t.Errorf("Fake(customers.name) = %q, %v; want a name: customers reads no written row", got, err)
+	}
+	if list := f.List(); !slices.Contains(list, "customers.name") || slices.Contains(list, "orders") {
+		t.Errorf("List = %v, want customers.name and no orders, which no call outside a dataset renders", list)
+	}
+	_, err = f.Fake("orders")
+	if !errors.Is(err, ErrLoad) {
+		t.Fatalf("Fake(orders) = %v, want an ErrLoad", err)
+	}
+	for _, want := range []string{"/dataset", "the rows this run wrote", "not a category", "--emit"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("Fake(orders) = %v, want it to hold %q", err, want)
+		}
+	}
+}
+
+func TestNewNamesTheDatasetPathOfAReadUnderRun(t *testing.T) {
+	_, err := New(WithDataPath(writeData(t, map[string]string{"orders": `{ "columns": { "c": "{/run.customers.id}" } }`})), WithSeed(1), onTestDay)
+	if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "no longer at /run; write /dataset.customers.id") {
+		t.Errorf("New = %v, want an ErrLoad naming /dataset.customers.id as the path to write", err)
+	}
+}

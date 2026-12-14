@@ -15,7 +15,7 @@ import (
 
 const (
 	emitCustomers = `{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo", "Cy", "Di", "Ed"] } }`
-	emitOrders    = `{ "columns": { "id": "{seq()}", "customer_id": "{/run.customers as c}{c.id}", "customer": "{c.name}" } }`
+	emitOrders    = `{ "columns": { "id": "{seq()}", "customer_id": "{/dataset.customers as c}{c.id}", "customer": "{c.name}" } }`
 	emitProducts  = `{ "columns": { "sku": "{upper(4)}" } }`
 )
 
@@ -106,10 +106,10 @@ func TestRunEmitChildReadsARowItsParentWrote(t *testing.T) {
 
 func TestRunEmitRefusedAtLoad(t *testing.T) {
 	cycle := writeDataFiles(t, map[string]string{
-		"a.json": `{ "columns": { "id": "{seq()}", "b": "{/run.b.id}" } }`,
-		"b.json": `{ "columns": { "id": "{seq()}", "a": "{/run.a.id}" } }`,
+		"a.json": `{ "columns": { "id": "{seq()}", "b": "{/dataset.b.id}" } }`,
+		"b.json": `{ "columns": { "id": "{seq()}", "a": "{/dataset.a.id}" } }`,
 	})
-	reserved := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "run.json": emitProducts})
+	reserved := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "dataset.json": emitProducts})
 	fresh := writeDataFiles(t, map[string]string{"customers.json": emitCustomers, "people.json": `{ "columns": { "customer_id": "{.customers as c}{c.id}" } }`})
 	dir := emitDir(t)
 	for _, c := range []struct {
@@ -118,11 +118,11 @@ func TestRunEmitRefusedAtLoad(t *testing.T) {
 		args []string
 		want []string
 	}{
-		{"a template another reads is not named", dir, []string{"--emit", "orders=3"}, []string{"orders", "customers", "--emit"}},
+		{"a template another reads is not named", dir, []string{"--emit", "orders=3"}, []string{"orders", "/dataset.customers", "no entry of the dataset"}},
 		{"a parent of count 0 under a child above 0", dir, []string{"--emit", "customers=0", "--emit", "orders=3"}, []string{"orders", "customers", "0"}},
 		{"a cycle", cycle, []string{"--emit", "a=1", "--emit", "b=1"}, []string{"a", "b", "cycle"}},
-		{"a fresh draw of a template the run writes", fresh, []string{"--emit", "customers=2", "--emit", "people=1"}, []string{"people", "/customers", "/run.customers"}},
-		{"a category named run", reserved, []string{"--emit", "customers=1"}, []string{"run"}},
+		{"a fresh draw of a template the run writes", fresh, []string{"--emit", "customers=2", "--emit", "people=1"}, []string{"people", "/customers", "/dataset.customers"}},
+		{"a category named dataset", reserved, []string{"--emit", "customers=1"}, []string{"dataset"}},
 		{"a template named twice", dir, []string{"--emit", "customers=1", "--emit", "customers=2"}, []string{"customers", "twice"}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -202,7 +202,7 @@ func TestRunEmitRefusedBesideOtherFlagsAndStdin(t *testing.T) {
 		want string
 	}{
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "t"}, "--table customers=<target>"},
-		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "=t"}, "--table =t names no template"},
+		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "=t"}, "--table =t names no entry"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers=a."}, "--table customers=a. leaves a name beside a dot empty"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "orders=t"}, "orders"},
 		{[]string{"--format", "sql", "--emit", "customers=1", "--table", "customers=a", "--table", "customers=b"}, "twice"},
@@ -276,7 +276,7 @@ func TestRunEmitUnrelatedTemplatesComeInFlagOrder(t *testing.T) {
 
 func TestHelpDescribesEmit(t *testing.T) {
 	_, out, _ := runTerminal("--help")
-	for _, want := range []string{"--emit T=N", "--emit T=N/P", "--out-dir D", "{/run."} {
+	for _, want := range []string{"--emit E=N", "--emit E=N/P", "--out-dir D", "{/dataset."} {
 		if !strings.Contains(out, want) {
 			t.Errorf("--help should mention %s", want)
 		}
@@ -304,7 +304,7 @@ func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
 func TestRunEmitChildReadsAHiddenFieldItsParentWritesNoColumnFor(t *testing.T) {
 	dir := writeDataFiles(t, map[string]string{
 		"contacts.json": `{ "format": "{inbox as i}", "hidden": { "inbox": ["a", "b", "c", "d"] }, "id": "{seq()}", "tag": "{i}" }`,
-		"links.json":    `{ "columns": { "contact": "{/run.contacts as c}{c.id}", "inbox": "{c.inbox}" } }`,
+		"links.json":    `{ "columns": { "contact": "{/dataset.contacts as c}{c.id}", "inbox": "{c.inbox}" } }`,
 	})
 	out := t.TempDir()
 	code, _, errb := runEmit(dir, "--format", "csv", "--out-dir", out, "--emit", "contacts=5", "--emit", "links=20")
@@ -365,7 +365,7 @@ func TestRunEmitOneTemplateDrawsEachRowsLocaleFromATableAndAChildFollowsIt(t *te
 		"de/name.json":  `["Hans", "Greta"]`,
 		"se/name.json":  `["Sven", "Karin"]`,
 		"contacts.json": `{ "columns": { "id": "{seq()}", "name": "{/locale as l}{l.person}", "country": "{l.code}", "city": "{l.city}" } }`,
-		"messages.json": `{ "columns": { "id": "{seq()}", "contact_id": "{/run.contacts as c}{c.id}", "country": "{c.country}" } }`,
+		"messages.json": `{ "columns": { "id": "{seq()}", "contact_id": "{/dataset.contacts as c}{c.id}", "country": "{c.country}" } }`,
 	}), t.TempDir()
 	if code, _, errb := runEmit(dir, "--seed", "1", "--format", "csv", "--out-dir", out, "--emit", "contacts=40", "--emit", "messages=80"); code != 0 {
 		t.Fatalf("run = %d, %q", code, errb)

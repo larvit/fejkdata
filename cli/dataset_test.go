@@ -1,0 +1,133 @@
+package cli
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+const shopDataset = `{ "output": "sql", "dataset": {
+	"customers": { "repeat": 2, "columns": { "id": "{seq()}", "name": ["Ada", "Bo", "Cy"] } },
+	"orders":    { "repeat": 3, "columns": { "id": "{seq()}", "customer_id": "{/dataset.customers as c}{c.id}" } } } }`
+
+func TestRunWritesEachEntryOfADatasetOnStdin(t *testing.T) {
+	code, out, errb := runOut(shopDataset, "--no-shipped-data", "--seed", "1")
+	if code != 0 || strings.Count(out, "\n") != 2 {
+		t.Fatalf("run = %d, %q, stderr %q; want one INSERT per entry", code, out, errb)
+	}
+	customers, orders, _ := strings.Cut(out, "\n")
+	if !strings.HasPrefix(customers, `INSERT INTO "customers" ("id", "name") VALUES ('1',`) || strings.Count(orders, "),(") != 2 || !strings.HasPrefix(orders, `INSERT INTO "orders" ("id", "customer_id") VALUES `) {
+		t.Errorf("run = %q, want 2 customers ahead of 3 orders, each in the table its key names", out)
+	}
+}
+
+func TestRunWritesADatasetsEntriesToFilesUnderOutDir(t *testing.T) {
+	out := t.TempDir()
+	code, stdout, errb := runOut(shopDataset, "--no-shipped-data", "--seed", "1", "--format", "csv", "--out-dir", out)
+	if code != 0 || stdout != "" {
+		t.Fatalf("run = %d, %q, stderr %q; want nothing on stdout", code, stdout, errb)
+	}
+	if rows := csvFile(t, filepath.Join(out, "orders.csv")); len(rows) != 4 || strings.Join(rows[0], ",") != "id,customer_id" {
+		t.Errorf("orders.csv = %v, want a header over 3 orders", rows)
+	}
+	if rows := csvFile(t, filepath.Join(out, "customers.csv")); len(rows) != 3 {
+		t.Errorf("customers.csv = %v, want a header over 2 customers", rows)
+	}
+}
+
+func TestPrintTemplatePrintsTheDatasetThatEmitAndTableMake(t *testing.T) {
+	for _, c := range []struct {
+		name, stdin string
+		args        []string
+		want        string
+	}{
+		{"--emit alone makes an entry per flag", "", []string{"--format", "sql", "--emit", "customers=2", "--emit", "orders=3/customers"},
+			`{"dataset":{"customers":{"format":"{/customers}","repeat":2},"orders":{"format":"{/orders}","repeat":3,"per":"customers"}},"output":{"sql":{}}}`},
+		{"--table sets one entry's table", "", []string{"--format", "sql", "--emit", "customers=2", "--table", "customers=app.people"},
+			`{"dataset":{"customers":{"format":"{/customers}","repeat":2,"output":{"sql":{"table":"app.people"}}}},"output":{"sql":{}}}`},
+		{"--table is left out under a format with no table", "", []string{"--format", "csv", "--emit", "customers=2", "--table", "customers=people"},
+			`{"dataset":{"customers":{"format":"{/customers}","repeat":2}},"output":{"csv":{}}}`},
+		{"--emit sets the repeat of an entry stdin holds, and adds one it lacks", `{"output":"sql","dataset":{"orders":{"repeat":1,"per":"customers","columns":{"c":"{/dataset.customers as c}{c.id}"}}}}`,
+			[]string{"--emit", "orders=4", "--emit", "customers=2"},
+			`{"output":"sql","dataset":{"orders":{"repeat":4,"per":"customers","columns":{"c":"{/dataset.customers as c}{c.id}"}},"customers":{"format":"{/customers}","repeat":2}}}`},
+		{"--table keeps the settings an entry's output holds", `{"output":{"csv":{"null-text":"NULL"}},"dataset":{"a":{"output":{"sql":{"table":"x"}},"columns":{"id":"1"}}}}`,
+			[]string{"--format", "sql", "--table", "a=y"},
+			`{"dataset":{"a":{"output":{"sql":{"table":"y"}},"columns":{"id":"1"}}},"output":{"sql":{}}}`},
+		{"a dataset with no flag stays as written", shopDataset, nil, shopDataset},
+	} {
+		code, out, errb := runOut(c.stdin, append([]string{"--print-template"}, c.args...)...)
+		if code != 0 || out != c.want+"\n" {
+			t.Errorf("%s: %v = %d, %q, stderr %q; want %q", c.name, c.args, code, out, errb, c.want)
+		}
+	}
+}
+
+func TestRunEmitWritesWhatItsPrintedTemplateWrites(t *testing.T) {
+	dir := emitDir(t)
+	flags := []string{"--format", "sql", "--emit", "customers=3", "--emit", "orders=2/customers", "--table", "orders=shop.orders"}
+	code, want, errb := runEmit(dir, flags...)
+	if code != 0 || !strings.Contains(want, `INSERT INTO "shop"."orders"`) {
+		t.Fatalf("run = %d, %q, stderr %q", code, want, errb)
+	}
+	_, template, _ := runEmit(dir, append(flags, "--print-template")...)
+	if code, out, errb := runOut(strings.TrimSuffix(template, "\n"), "--no-shipped-data", "-d", dir); code != 0 || out != want {
+		t.Errorf("the printed template %s = %d, %q, stderr %q; want the flags' %q", template, code, out, errb, want)
+	}
+}
+
+func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
+	record := `{ "columns": { "id": "{seq()}" } }`
+	for _, c := range []struct {
+		name, stdin string
+		args        []string
+		want        []string
+	}{
+		{"--repeat beside a dataset", shopDataset, []string{"-n", "3"}, []string{"--repeat", `"dataset"`, `"repeat"`}},
+		{"--emit beside a template with no dataset", record, []string{"--format", "sql", "--emit", "customers=1"}, []string{"--emit", "stdin", `"dataset"`}},
+		{"--out-dir beside a template with no dataset", record, []string{"--format", "csv", "--out-dir", "x"}, []string{"--out-dir", `"dataset"`, "--emit"}},
+		{"two entries in one csv stream", shopDataset, []string{"--format", "csv"}, []string{"--out-dir", "csv"}},
+		{"--table naming no entry", shopDataset, []string{"--table", "people=t"}, []string{"--table people=t", "customers"}},
+		{"--table with no entry before its target", shopDataset, []string{"--table", "t"}, []string{"--table customers=<target>"}},
+		{"--separator", shopDataset, []string{"--separator", ","}, []string{"--separator"}},
+		{"a dataset with no record format", `{ "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, []string{"--format", `"output"`}},
+		{"a read of an entry the dataset lacks", `{ "output": "sql", "dataset": { "orders": { "columns": { "c": "{/dataset.customers.id}" } } } }`, nil,
+			[]string{"/dataset.customers.id", "the rows this run wrote", "not a category"}},
+		{"a mistake in an entry written inline", `{ "output": "sql", "dataset": { "orders": { "columns": { "c": "{/run.customers.id}" } } } }`, nil,
+			[]string{"dataset.orders.c", "/dataset.customers.id"}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			code, out, errb := runOut(c.stdin, append([]string{"--no-shipped-data", "--seed", "1"}, c.args...)...)
+			if code != 2 || out != "" {
+				t.Fatalf("run = %d, stdout %q, stderr %q; want exit 2 and no output", code, out, errb)
+			}
+			for _, want := range c.want {
+				if !strings.Contains(errb, want) {
+					t.Errorf("stderr %q should say %q", errb, want)
+				}
+			}
+		})
+	}
+}
+
+func TestRunFailsOnADatasetEntryWithNoColumnsAsOnALoneReferenceWithNone(t *testing.T) {
+	code, out, errb := runOut(`{ "output": "sql", "dataset": { "a": { "format": "x" } } }`, "--no-shipped-data", "--seed", "1")
+	if code != 1 || out != "" || !strings.Contains(errb, "dataset.a has no fields") {
+		t.Errorf("run = %d, %q, stderr %q; want exit 1 naming dataset.a", code, out, errb)
+	}
+}
+
+func TestRunRefusesAnEntryKeyThatWouldLeaveOutDir(t *testing.T) {
+	parent := t.TempDir()
+	out := filepath.Join(parent, "out")
+	for _, key := range []string{"../escaped", "a/b", `a\\b`, ".."} {
+		code, _, errb := runOut(`{ "output": "csv", "dataset": { "`+key+`": { "columns": { "id": "1" } } } }`, "--no-shipped-data", "--seed", "1", "--out-dir", out)
+		if code != 2 || !strings.Contains(errb, "dataset") {
+			t.Errorf("an entry named %s = %d, stderr %q; want exit 2", key, code, errb)
+		}
+	}
+	entries, err := os.ReadDir(parent)
+	if err != nil || len(entries) != 0 {
+		t.Errorf("the run left %v in the folder above --out-dir (%v), want no file written", entries, err)
+	}
+}
