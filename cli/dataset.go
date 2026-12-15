@@ -125,7 +125,7 @@ func (in invocation) datasetTemplate(stdin string) (out invocation, template str
 // datasetOf is the object that top, stdin's template, holds under "dataset". refused is true where
 // WriteEach refuses the template as written, whose error then says what is wrong: a "dataset" that
 // is no object, which a field of that name needs another name, or a key beside it other than
-// "output". A key written twice is refused here, since the CLI would read the first and WriteEach
+// "output". A key written twice, in an entry too, is refused here, since the CLI would read the first and WriteEach
 // the last.
 func datasetOf(top object) (dataset object, refused bool, err error) {
 	written, declared := top.get("dataset")
@@ -136,8 +136,22 @@ func datasetOf(top object) (dataset object, refused bool, err error) {
 	if key := dataset.repeated(); key != "" {
 		return nil, false, fmt.Errorf("dataset holds %q twice; keep one", key)
 	}
+	if err := repeatedInEntry(dataset); err != nil {
+		return nil, false, err
+	}
 	beside := slices.ContainsFunc(top.keys(), func(k string) bool { return k != "dataset" && k != "output" })
 	return dataset, declared && (!isObject || beside), nil
+}
+
+// repeatedInEntry refuses a key that an entry of dataset holds twice.
+func repeatedInEntry(dataset object) error {
+	for _, m := range dataset {
+		entry, _ := objectOf(string(m.value))
+		if key := entry.repeated(); key != "" {
+			return fmt.Errorf("dataset's %q holds %q twice; keep one", m.key, key)
+		}
+	}
+	return nil
 }
 
 // withEntryFlags is dataset after each --emit and --table has set its entry's key.
