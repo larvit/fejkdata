@@ -66,8 +66,6 @@ func TestSplitDatasetRefuses(t *testing.T) {
 		{`{"format":"x","output":"csv","dataset":{"a":{"columns":{"id":"1"}}}}`, `"format" beside "dataset"`},
 		{`{"output":"csv","dataset":{}}`, "dataset holds no entry"},
 		{`{"output":"csv","dataset":{"a":"{/a}"}}`, `dataset's "a" takes an object`},
-		{`{"dataset":{"a":{"columns":{"id":"1"}}}}`, `a dataset writes records, so the template's "output" names one of csv, json, ndjson, pgcopy, sql or tsv`},
-		{`{"output":"text","dataset":{"a":{"columns":{"id":"1"}}}}`, `a dataset writes records`},
 		{`{"output":"sql","dataset":{"a":{"output":"csv","columns":{"id":"1"}}}}`, `dataset's "a" names the output "csv", and the template's is "sql"; an entry's output sets only that formatter's settings`},
 		{`{"output":"csv","dataset":{"a":{"output":{"csv":{"table":"t"}},"columns":{"id":"1"}}}}`, `dataset's "a": output's "csv" takes the setting "null-text", not "table"`},
 		{`{"output":"csv","dataset":{"a":{"repeat":"3","columns":{"id":"1"}}}}`, `dataset's "a": repeat must be a number`},
@@ -85,5 +83,26 @@ func TestSplitDatasetRefuses(t *testing.T) {
 		if _, _, err := splitDataset(t, tc.template); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("SplitDataset(%s) = %v, want an error holding %q", tc.template, err, tc.want)
 		}
+	}
+}
+
+func TestCheckWritesRefusesADatasetWithNoRecordFormatAheadOfAnEntrysOutput(t *testing.T) {
+	const want = `a dataset writes records, so the template's "output" names one of csv, json, ndjson, pgcopy, sql or tsv`
+	for _, template := range []string{
+		`{"dataset":{"a":{"columns":{"id":"1"}}}}`,
+		`{"output":"text","dataset":{"a":{"columns":{"id":"1"}}}}`,
+		`{"dataset":{"a":{"output":{"sql":{"table":"t"}},"columns":{"id":"1"}}}}`,
+	} {
+		d, _, err := splitDataset(t, template)
+		if err != nil {
+			t.Errorf("SplitDataset(%s) = %v, want a dataset whose records a run can draw", template, err)
+		}
+		if err := d.CheckWrites(); err == nil || err.Error() != want {
+			t.Errorf("CheckWrites of %s = %v, want %s", template, err, want)
+		}
+	}
+	d, _, err := splitDataset(t, `{"output":"csv","dataset":{"a":{"columns":{"id":"1"}}}}`)
+	if err != nil || d.CheckWrites() != nil {
+		t.Errorf("CheckWrites of a csv dataset = %v, %v, want none", err, d.CheckWrites())
 	}
 }
