@@ -26,8 +26,8 @@ type valueWalk struct {
 	finds *tree.LoadFinds
 	seen  map[tree.Node]bool // the nodes the walk is inside
 	out   []weightedText
-	// product lists a format of several reads too, as every combination of what they read: the
-	// walk of a unique column's values, where no draw has to be spread over the format's one read.
+	// product lists a format of several reads too, as every combination of what they read. It
+	// is set for the walk of a unique column's values.
 	product bool
 	limit   int // the most values the walk lists, maxDrawValues where 0
 }

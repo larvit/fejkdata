@@ -52,8 +52,9 @@ func (s *State) SeedRow(run uint64, row int) {
 }
 
 // SeedRedraw makes s draw row of the run again, as its attempt numbered attempt, from 1: a row
-// whose unique column printed an earlier row's value. The seed is SeedRow's of a run of its own
-// per attempt, so the bytes of a redrawn row depend on the run, the row and the attempt alone.
+// whose unique column printed an earlier row's value. Each attempt seeds the row as SeedRow
+// would in another run, so the bytes of a redrawn row depend on the run, the row and the
+// attempt alone.
 func (s *State) SeedRedraw(run uint64, row, attempt int) {
 	s.SeedRow(mix(run^uint64(attempt)*redrawStream), row)
 }

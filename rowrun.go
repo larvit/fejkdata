@@ -21,7 +21,7 @@ type rowRun struct {
 type row struct {
 	line   string
 	record *Record
-	unique []uint64 // what uniqueRows.place returned for the row
+	unique []uint64 // the hash of the row's value in each redrawn unique column
 }
 
 // drawRow draws row i of a run from s, which is seeded for that row.
@@ -86,9 +86,9 @@ func (r *rowReader) read() (row, error) {
 }
 
 // redraw draws row i again from rows.state, seeded for each attempt, until rows.unique admits
-// it. Each attempt starts from the counters before the row. The workers drew the rows after it
-// as if it moved the counters as the first row did: where the row drawn again moved them
-// otherwise, those rows are dropped, and drawn in order from the counters it left.
+// it. Each attempt starts from the counters before the row. The workers drew the later rows
+// as if every row moved the counters as the run's first row did. Where the redrawn row moved
+// them otherwise, the later rows are dropped, and drawn in order from the counters it left.
 func (r *rowReader) redraw(i int, c *redrawnColumn) (row, error) {
 	state := r.rows.state
 	if r.ahead != nil {
