@@ -440,6 +440,73 @@ for (const template of [{ format: "x" }, '{"format": "{/nope.x}", "a": "b"}', "{
 	});
 }
 
+const SHOP = {
+	dataset: {
+		orders: { columns: { id: { format: "{seq()}", datatype: "integer" }, customer: "{/dataset.customers.name}" }, per: "customers", repeat: 2 },
+		customers: { columns: { id: { format: "{seq()}", datatype: "integer" }, name: "{/sv_SE.person.first}" }, repeat: 3 },
+	},
+};
+
+test("records over a dataset gives each entry's rows by name, parents first", () => {
+	const drawn = fejkdata.records(SHOP, OPTIONS);
+	assert.deepEqual(Object.keys(drawn), ["customers", "orders"]);
+	assert.deepEqual(drawn.customers.map((row) => row.id), [1n, 2n, 3n]);
+	assert.deepEqual(drawn.orders.map((row) => row.id), [1n, 2n, 3n, 4n, 5n, 6n]);
+	assert.deepEqual([...new Set(drawn.orders.map((row) => row.customer))], [...new Set(drawn.customers.map((row) => row.name))]);
+	assert.deepEqual(fejkdata.records(JSON.stringify(SHOP), OPTIONS), drawn);
+});
+
+test("records over a dataset gives the rows render writes", () => {
+	const drawn = fejkdata.records(SHOP, OPTIONS);
+	const written = fejkdata.render(JSON.stringify({ ...SHOP, output: "sql" }), OPTIONS).trimEnd().split("\n");
+	const customers = written.filter((line) => line.startsWith('INSERT INTO "customers"'));
+	assert.equal(written.length, 9);
+	assert.deepEqual(customers.map((line) => line.match(/, '(.*)'\);$/)[1]), drawn.customers.map((row) => row.name));
+});
+
+test("records over a dataset keeps an entry of no rows and one named __proto__", () => {
+	const drawn = fejkdata.records('{"dataset":{"none":{"columns":{"a":"x"},"repeat":0},"__proto__":{"columns":{"b":"y"}}}}', OPTIONS);
+	assert.deepEqual(Object.entries(drawn), [["none", []], ["__proto__", [{ b: "y" }]]]);
+});
+
+test("records over a dataset refuses the repeat option, which counts one template's rows", () => {
+	assert.throws(() => fejkdata.records(SHOP, { ...OPTIONS, repeat: 2 }), (error) => errorOf("misuse", 2)(error) && /"repeat"/.test(error.message) && /entry/.test(error.message) && !/--/.test(error.message));
+});
+
+test("records over a dataset names an entry's mistake, as misuse", () => {
+	assert.throws(() => fejkdata.records({ dataset: { a: { columns: { id: "{nope}" } } } }, OPTIONS), (error) => errorOf("misuse", 2)(error) && /nope/.test(error.message));
+});
+
+test("the entries of a dataset share the 512 MB limit", () => {
+	const wide = { columns: { wide: "x".repeat(70000) }, repeat: 5000 };
+	assert.throws(() => fejkdata.records({ dataset: { a: wide, b: wide } }, OPTIONS), errorOf("limit", 1));
+});
+
+const FOREIGN = { dataset: { people: { columns: { name: "{/en_US.person.first}" } } } };
+for (const [call, run] of Object.entries({
+	records: () => swedish.records(FOREIGN, OPTIONS),
+	render: () => swedish.render(JSON.stringify({ ...FOREIGN, output: "sql" }), OPTIONS),
+})) {
+	test(`${call} of a dataset reading a module that data leaves out is a load error, naming the module to add`, () => {
+		assert.throws(run, (error) => errorOf("load", 2)(error) && error.message.endsWith('; add "en_US" to load\'s data'));
+	});
+}
+
+test("render of a dataset of several entries refuses csv, naming the formats one text can hold", () => {
+	assert.throws(() => fejkdata.render(JSON.stringify({ ...SHOP, output: "csv" }), OPTIONS), (error) => errorOf("misuse", 2)(error) && /sql or pgcopy/.test(error.message));
+});
+
+test("records reads a template's own repeat, and the option replaces it", () => {
+	const template = { ...TYPED, repeat: 3, output: "csv" };
+	assert.equal(fejkdata.records(template, OPTIONS).length, 3);
+	assert.equal(fejkdata.records(template, { ...OPTIONS, repeat: 2 }).length, 2);
+	assert.deepEqual(fejkdata.records(template, OPTIONS), fejkdata.records(TYPED, { ...OPTIONS, repeat: 3 }));
+});
+
+test("records refuses a template's own repeat that is no count, as misuse", () => {
+	assert.throws(() => fejkdata.records({ ...TYPED, repeat: -1 }, OPTIONS), (error) => errorOf("misuse", 2)(error) && /repeat/.test(error.message));
+});
+
 test("records refuses a template that fails on its first draw, though repeat is 0", () => {
 	assert.throws(() => fejkdata.records("{/sv_SE.color}", { ...OPTIONS, repeat: 0 }), errorOf("misuse", 2));
 });
