@@ -1,8 +1,8 @@
 //go:build js && wasm
 
 // Command wasm is fejkdata built to WebAssembly for the npm package. It hands index.js the
-// functions check, render, fake, records and paths, and reads only the library's public API and
-// the CLI's Execute, parsers and record drawer. Each function takes load's data and files first
+// functions check, render, fake, records and paths, and reads the library's public API, the
+// CLI's Execute, parsers and record drawer, and internal/fewrows. Each function takes load's data and files first
 // and doesn't keep anything after it returns, so the memory a load's files take is JavaScript's
 // to free.
 package main
@@ -80,7 +80,7 @@ func (b bridge) render(args []js.Value) any {
 	if errors.Is(run.Err, fejkdata.ErrReadRows) {
 		return b.failure(run.Err, nil) // the CLI, which has no such limit, would report a misuse
 	}
-	kind, note := b.renderKind(run, stdout.full, compiles(format, template))
+	kind, note := b.renderKind(run, stdout.full, b.overFewRows(template, func(template string) func([]fs.FS) error { return compiles(format, template) }))
 	return map[string]any{"error": run.Message() + note, "kind": kind, "exitCode": run.ExitCode}
 }
 
@@ -116,13 +116,11 @@ func given(flag string, option js.Value) []string {
 // compiles returns a check that the CLI takes template under the --format flag given, if any,
 // over the modules it is given. A dataset refuses --repeat, so its run starts and stops at its
 // first write, and any other template's is a run of no render.
-// fewRows keeps that quick.
 func compiles(format []string, template string) func([]fs.FS) error {
 	flags := append([]string{"--seed", "0", "--today", anyDay.Format(time.DateOnly)}, format...)
 	if objectTop(template)["dataset"] == nil {
 		flags = append(flags, "--repeat", "0")
 	}
-	template = fewRows(template)
 	return func(modules []fs.FS) error {
 		run := cli.Execute(flags, strings.NewReader(template), noWrite{}, modules...)
 		if run.Stage == cli.StageOutput {

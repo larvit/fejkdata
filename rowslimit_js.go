@@ -8,5 +8,5 @@ package fejkdata
 const maxReadRows = 1 << 29
 
 // ErrReadRows marks a run whose templates read more than 512 MB of each other's rows, counting
-// 32 bytes a cell beside its text. Only the WebAssembly build refuses such a run.
+// 64 bytes a cell beside its text. Only the js/wasm build refuses such a run.
 var ErrReadRows = errReadRows
