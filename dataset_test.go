@@ -127,6 +127,7 @@ func TestWriteEachRefuses(t *testing.T) {
 		{"data at the root name dataset", `{ "output": "csv", "dataset": { "a": { "columns": { "id": "1" } } } }`, map[string]string{"dataset/x": `{ "format": "x" }`}, ErrRun,
 			[]string{`"dataset"`, "rename it"}},
 		{"no dataset", `{ "output": "csv", "columns": { "id": "1" } }`, nil, ErrRun, []string{`declares no "dataset"`, "Write"}},
+		{"no output", `{ "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, ErrRun, []string{`the template's "output" names one of csv`}},
 		{"a repeat beside the dataset", `{ "output": "csv", "repeat": 2, "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, ErrRun, []string{`"repeat" beside "dataset"`}},
 		{"a per naming no entry", `{ "output": "csv", "dataset": { "a": { "per": "b", "columns": { "id": "1" } } } }`, nil, ErrRun, []string{"a is given 1 records per row of b"}},
 		{"an entry with no columns", `{ "output": "csv", "dataset": { "a": { "format": "x" } } }`, nil, ErrNoColumns, []string{"a"}},
@@ -243,8 +244,8 @@ func TestWriteRefusesATemplateWithADataset(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "WriteEach") || out.Len() != 0 {
 		t.Errorf("Write = %v after writing %q, want an error naming WriteEach and nothing written", err, out.String())
 	}
-	if _, err := f.FakeRows(shopDataset); err == nil || !strings.Contains(err.Error(), "WriteEach") {
-		t.Errorf("FakeRows = %v, want an error naming WriteEach", err)
+	if _, err := f.FakeRows(shopDataset); err == nil || !strings.Contains(err.Error(), "FakeRowsEach") {
+		t.Errorf("FakeRows = %v, want an error naming FakeRowsEach", err)
 	}
 }
 

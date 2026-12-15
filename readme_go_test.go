@@ -26,6 +26,7 @@ var readmeGoBlocks = []struct {
 	{marker: "f.Write(os.Stdout", prints: []string{"id,name\n1,"}},
 	{marker: "type Address struct", fill: "User"},
 	{marker: "f.WriteEach(", prints: []string{`INSERT INTO "customers"`, `INSERT INTO "orders"`}},
+	{marker: "f.FakeRowsEach(", prints: []string{`customers {"id":"1",`, `orders {"id":"1","customer":`}},
 	{marker: "fejkdata.FakeRun(", prints: []string{`INSERT INTO "customers"`, `INSERT INTO "orders"`}},
 	{marker: "cli.Main(", args: []string{"--version"}, prints: []string{"fejkdata"}},
 }
@@ -34,6 +35,7 @@ var (
 	readmeGoQualifiers = map[string]string{
 		"fejkdata": `"github.com/larvit/fejkdata"`,
 		"svse":     `svse "github.com/larvit/fejkdata/data/sv_SE"`,
+		"fmt":      `"fmt"`,
 		"io":       `"io"`,
 		"os":       `"os"`,
 		"time":     `"time"`,
