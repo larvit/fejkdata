@@ -171,12 +171,31 @@ func (w *valueWalk) walkTable(t *tree.Table, tail []string, weight float64, pre,
 		if parts, own := ownColumnReads(t, w.finds); own {
 			return w.walkRows(t, parts, weight, pre, suf)
 		}
+		if rowReads(t, w.finds) > 1 {
+			return fmt.Errorf("%q reads its row in more than one token beside other reads", t.FormatTemplate().Format())
+		}
 		return w.walk(t.FormatTemplate(), nil, weight, pre, suf)
 	}
 	if c, isColumn := t.FormatTemplate().Fields()[tail[0]].(*tree.TableColumn); isColumn && len(tail) == 1 {
 		return w.walk(c, nil, weight, pre, suf)
 	}
 	return fmt.Errorf("the path runs through a selector, a linked table or \"..\": %s of %s", grammar.JoinSegments(tail), t.Rows().Segment())
+}
+
+// rowReads counts the tokens of t's format that read one of t's columns by its name, and so print
+// the row being rendered. A walk of the format lists each such token over every row on its own:
+// right for one token, but two would pair the cells of different rows.
+func rowReads(t *tree.Table, l *tree.LoadFinds) int {
+	n := 0
+	for _, o := range l.Of(t.FormatTemplate()).Compiled().Ops() {
+		if slices.ContainsFunc(o.Alternatives(), func(a tree.Read) bool {
+			_, isColumn := t.FormatTemplate().Fields()[a.Head()].(*tree.TableColumn)
+			return isColumn
+		}) {
+			n++
+		}
+	}
+	return n
 }
 
 // rowPart is one piece of a row's text: fixed text, or the row's cell in column.
