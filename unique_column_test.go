@@ -332,6 +332,25 @@ func TestUniqueColumnRefusesAPoolItCannotCount(t *testing.T) {
 	}
 	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w}","w":["a","b"],"repeat":2,"unique":true}}}`)
 	wantRefusal(t, err, "unique", "repeat")
+	_, err = emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w unique 2 joined '-' as k}{uppercase(k)}","w":["a","b","c"],"unique":true}}}`)
+	wantRefusal(t, err, "unique", "joined")
+}
+
+func TestUniqueColumnRefusalNamesEachColumnItCannotCount(t *testing.T) {
+	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{` +
+		`"a":{"format":"{int(1,9)}","unique":true},` +
+		`"b":{"format":"{int(1,9)}","unique":true},` +
+		`"c":{"format":"{w}","w":["x"],"unique":true}}}`)
+	wantRefusal(t, err, `column "a"`, `column "b"`)
+	if strings.Contains(err.Error(), `column "c"`) {
+		t.Errorf("error %q names column c, whose values the load counts", err)
+	}
+	dir := writeData(t, map[string]string{
+		"one": `{"columns":{"a":{"format":"{int(1,9)}","unique":true}}}`,
+		"two": `{"columns":{"b":{"format":"{int(1,9)}","unique":true}}}`,
+	})
+	_, err = New(WithDataPath(dir), WithSeed(1), onTestDay)
+	wantRefusal(t, err, `one: column "a"`, `two: column "b"`)
 }
 
 func TestUniqueColumnWithASeqNeverRunsOut(t *testing.T) {
@@ -481,10 +500,12 @@ func TestUniqueColumnRefusalNamesEachColumnWithTooFewValues(t *testing.T) {
 	template := `{"columns":{` +
 		`"a":{"format":"{w}","w":["x","y"],"unique":true},` +
 		`"b":{"format":"{w}","w":["x","y","z"],"unique":true},` +
-		`"c":{"format":"{w}","w":["x","y","z","å"],"unique":true}},"repeat":4,"output":"csv"}`
+		`"c":{"format":"{w}","w":["x","y","z","å"],"unique":true},` +
+		`"d":{"format":"{w as k}{k}","w":["x","y"],"unique":true},` +
+		`"e":{"format":"{w as q}{q}","w":["x","y","z"],"unique":true}},"repeat":4,"output":"csv"}`
 	var out strings.Builder
 	err := emptyGenerator(1).Write(&out, template)
-	wantRefusal(t, err, `"a"`, `"b"`)
+	wantRefusal(t, err, `"a"`, `"b"`, `"d"`, `"e"`)
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("error %q does not match ErrTooManyRows", err)
 	}

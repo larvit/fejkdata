@@ -2,8 +2,10 @@ package fejkdata
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -155,5 +157,42 @@ func TestUniqueColumnPrintsOnlyTheRowsOfATableWhoseFormatReadsMore(t *testing.T)
 	err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 3))
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("3 rows of a table that prints 2 values: %v, want ErrTooManyRows", err)
+	}
+}
+
+func TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints(t *testing.T) {
+	dir := writeData(t, map[string]string{"t": `{"rows":"t.tsv","format":"{name}"}`})
+	if err := os.WriteFile(filepath.Join(dir, "t.tsv"), []byte("name\tcode\nAlfa\t1\nBeta\t2\nGamma\t3\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	counted := regexp.MustCompile(`prints (?:at most )?(\d+) values`)
+	for name, column := range map[string]string{
+		"a where clause's fallback":      `{"format":"{v as t}{w where not t else 'none' as k}{k}","v":["a","b"],"w":["a"]}`,
+		"a where clause's empty text":    `{"format":"{v as t}{w where not t as k}<{k}>","v":["a","b"],"w":["a"]}`,
+		"a fallback that reads a name":   `{"format":"{v as t}{f as e}{w where not t else e}","v":["a","b"],"w":["a"],"f":["x","y","z"]}`,
+		"a transform of a fallback":      `{"format":"{v as t}{w where not t else 'none' as k}{uppercase(k)}","v":["a","b"],"w":["a"]}`,
+		"a unique member's fallback":     `{"format":"{v as t}{w where not t else 'none' unique 1 as k}{k[1]}","v":["a","b"],"w":["a"]}`,
+		"a where clause":                 `{"format":"{w where length 2 as k}{k}","w":["a","bb","cc","ddd"]}`,
+		"a unique draw's members":        `{"format":"{w unique 2 as k}{k[1]}-{k[2]}","w":["a","b","c"]}`,
+		"a transform of a unique member": `{"format":"{w unique 2 as k}{uppercase(k[2])}","w":["a","b","c"]}`,
+		"a table row's columns":          `{"format":"{/t as r}{r.name}-{r.code}"}`,
+		"a table row read whole":         `{"format":"{/t as r}{r}"}`,
+		"a name read twice":              `{"format":"{w as k}{k}{k}","w":["a","b"]}`,
+		"a name bound to a filtered row": `{"format":"{/t where length 4 as r}{r}"}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir, WithSeed(7)), uniqueColumn(column, 2000)), "\n"), "\n")[1:]
+			slices.Sort(rows)
+			printed := slices.Compact(rows)
+			var out strings.Builder
+			err := newGenerator(t, dir).Write(&out, uniqueColumn(strings.TrimSuffix(column, "}")+`,"unique":true}`, 1<<20))
+			m := counted.FindStringSubmatch(fmt.Sprint(err))
+			if m == nil {
+				t.Fatalf("a unique run of %d rows: %v, want a refusal naming the count", 1<<20, err)
+			}
+			if count, _ := strconv.Atoi(m[1]); count < len(printed) {
+				t.Errorf("counts %d values, and a run prints %d: %q", count, len(printed), printed)
+			}
+		})
 	}
 }
