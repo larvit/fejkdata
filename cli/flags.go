@@ -80,7 +80,7 @@ func ParseToday(text string) (time.Time, error) {
 	return day, nil
 }
 
-// ParseRepeat reads a count of renders as --emit does: any int from 0 up.
+// ParseRepeat reads a count of renders given outside a template: any int from 0 up.
 func ParseRepeat(text string) (int, error) {
 	n, err := strconv.Atoi(text)
 	if err != nil || n < 0 {
