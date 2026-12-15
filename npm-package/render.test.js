@@ -481,6 +481,40 @@ test("the entries of a dataset share the 512 MB limit", () => {
 	assert.throws(() => fejkdata.records({ dataset: { a: wide, b: wide } }, OPTIONS), errorOf("limit", 1));
 });
 
+test("a parent whose rows pass 512 MB is refused as a limit before a child reads them, and the next call works", () => {
+	const template = {
+		output: "sql",
+		dataset: {
+			parents: { columns: { wide: "x".repeat(20000) }, repeat: 400000 },
+			children: { columns: { of: "{/dataset.parents.wide}" } },
+		},
+	};
+	const refusal = (error) => errorOf("limit", 1)(error) && /parents/.test(error.message) && /512 MB/.test(error.message);
+	assert.throws(() => fejkdata.records(template, OPTIONS), refusal);
+	assert.throws(() => fejkdata.render(JSON.stringify(template), OPTIONS), refusal);
+	assert.equal(fejkdata.records(TYPED, OPTIONS).length, 1);
+});
+
+test("naming the module a dataset misses doesn't render its parents' rows once per module", () => {
+	const dataset = (name) => ({
+		output: "sql",
+		dataset: {
+			parents: { columns: { id: "{seq()}" }, repeat: 200000 },
+			children: { columns: { name, of: "{/dataset.parents.id}" } },
+		},
+	});
+	const milliseconds = (run) => {
+		const start = performance.now();
+		run();
+		return performance.now() - start;
+	};
+	const drawn = milliseconds(() => swedish.records(dataset("x"), OPTIONS));
+	for (const call of [(t) => swedish.records(t, OPTIONS), (t) => swedish.render(JSON.stringify(t), OPTIONS)]) {
+		const refused = milliseconds(() => assert.throws(() => call(dataset("{/en_US.person.first}")), errorOf("load", 2)));
+		assert.ok(refused < 5 * drawn, `refused in ${refused} ms, drawn in ${drawn} ms`);
+	}
+});
+
 const FOREIGN = { dataset: { people: { columns: { name: "{/en_US.person.first}" } } } };
 for (const [call, run] of Object.entries({
 	records: () => swedish.records(FOREIGN, OPTIONS),
