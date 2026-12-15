@@ -291,10 +291,10 @@ func TestParseEmitTakesACountPastAMillion(t *testing.T) {
 }
 
 func TestParseEmitReadsItsCountAsRepeatDoes(t *testing.T) {
-	for _, count := range []string{"x", "-1", "9223372036854775808", "1.5"} {
+	for _, count := range []string{"x", "-1", "9007199254740992", "1.5"} {
 		t.Run(count, func(t *testing.T) {
 			_, err := parseEmit("a.b=" + count)
-			if want := fmt.Sprintf("--emit a.b needs an integer from 0 to 9223372036854775807, got %q", count); err == nil || err.Error() != want {
+			if want := fmt.Sprintf("--emit a.b needs an integer from 0 to 9007199254740991, got %q", count); err == nil || err.Error() != want {
 				t.Errorf("parseEmit(a.b=%s) = %v, want %q", count, err, want)
 			}
 		})
