@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/json"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -23,7 +24,6 @@ func readmeUnder(t *testing.T, heading string) string {
 	return regexp.MustCompile(`\n##+ `).Split(section, 2)[0]
 }
 
-// readmeShopJSON is the README's shop.json.
 func readmeShopJSON(t *testing.T) string {
 	t.Helper()
 	block := regexp.MustCompile("(?s)```json\n(.*?)```").FindStringSubmatch(readmeUnder(t, "### Linked templates"))
@@ -33,104 +33,105 @@ func readmeShopJSON(t *testing.T) string {
 	return block[1]
 }
 
-func TestReadmeShopCommandsPrintWhatTheReadmeShows(t *testing.T) {
-	written := readmeShopJSON(t)
+// readmeShopCategories is each entry of the README's shop.json as a category file, without its repeat.
+func readmeShopCategories(t *testing.T) map[string]string {
+	t.Helper()
 	var shop struct {
 		Dataset map[string]struct{ Columns json.RawMessage }
 	}
-	if err := json.Unmarshal([]byte(written), &shop); err != nil {
+	if err := json.Unmarshal([]byte(readmeShopJSON(t)), &shop); err != nil {
 		t.Fatal(err)
 	}
 	files := map[string]string{}
 	for name, entry := range shop.Dataset {
 		files[name+".json"] = `{"columns":` + string(entry.Columns) + `}`
 	}
-	dir := writeDataFiles(t, files)
-	for heading, commands := range map[string]int{"### Linked templates": 2, "### Children per parent": 1} {
-		section := readmeUnder(t, heading)
-		want := regexp.MustCompile("(?s)```sql\n(.*?)```").FindStringSubmatch(section)
-		lines := regexp.MustCompile(`(?m)^fejkdata .*$`).FindAllString(section, -1)
-		if want == nil || len(lines) != commands {
-			t.Fatalf("%q holds %d commands and sql block %q, want %d and what they print", heading, len(lines), want, commands)
-		}
-		for _, line := range lines {
-			t.Run(line, func(t *testing.T) {
-				command, piped := strings.CutSuffix(strings.ReplaceAll(line, "./shop", dir), " < shop.json")
-				args := strings.Fields(command)[1:]
-				run := func() (int, string, string) { return runTerminal(args...) }
-				if piped {
-					run = func() (int, string, string) { return runOut(written, args...) }
-				}
-				if code, out, errb := run(); code != 0 || out != want[1] {
-					t.Errorf("README's %q = %d, stderr %q,\n%s\nREADME prints\n%s", line, code, errb, out, want[1])
-				}
-			})
-		}
+	return files
+}
+
+type runner func(args ...string) (int, string, string)
+
+func pipedRunner(stdin string) runner {
+	return func(args ...string) (int, string, string) { return runOut(stdin, args...) }
+}
+
+func TestReadmeShopCommandsPrintWhatTheReadmeShows(t *testing.T) {
+	shop := pipedRunner(readmeShopJSON(t))
+	dir := writeDataFiles(t, readmeShopCategories(t))
+	for _, c := range []struct {
+		heading, command string
+		run              runner
+	}{
+		{"### Linked templates", "fejkdata --seed 1 --today 2026-11-27 < shop.json", shop},
+		{"### Linked templates", "fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 --emit orders=4", runTerminal},
+		{"### Children per parent", "fejkdata --seed 1 --today 2026-11-27 --emit orders=2/customers < shop.json", shop},
+	} {
+		t.Run(c.command, func(t *testing.T) {
+			section := readmeUnder(t, c.heading)
+			want := regexp.MustCompile("(?s)```sql\n(.*?)```").FindStringSubmatch(section)
+			if want == nil || !strings.Contains(section, "\n"+c.command+"\n") {
+				t.Fatalf("%q lost the command or what it prints", c.heading)
+			}
+			args := strings.Fields(strings.TrimSuffix(strings.ReplaceAll(c.command, "./shop", dir), " < shop.json"))[1:]
+			if code, out, errb := c.run(args...); code != 0 || out != want[1] {
+				t.Errorf("README's %q = %d, stderr %q,\n%s\nREADME prints\n%s", c.command, code, errb, out, want[1])
+			}
+		})
 	}
 }
 
 // flagKeys is the key column of the README's flag table, by the flag as the table spells it.
-func flagKeys(t *testing.T) map[string]string {
+func flagKeys(t *testing.T) map[string][]string {
 	t.Helper()
-	keys := map[string]string{}
+	keys := map[string][]string{}
 	for _, row := range regexp.MustCompile("(?m)^\\| (`-[^|]*?) \\| ([^|]*?) \\|").FindAllStringSubmatch(readmeUnder(t, "## CLI"), -1) {
-		if key := strings.Trim(row[2], "`"); strings.HasPrefix(row[2], "`") {
-			keys[row[1]] = key
+		for _, key := range regexp.MustCompile("`([^`]+)`").FindAllStringSubmatch(row[2], -1) {
+			keys[row[1]] = append(keys[row[1]], key[1])
 		}
 	}
 	return keys
 }
 
-func TestReadmeFlagTableNamesTheKeyEachFlagSets(t *testing.T) {
-	want := []struct {
-		flag, key string
-		args      []string
-		set       []string
-	}{
-		{"`-n`, `--repeat N`", "repeat", []string{"-n", "3"}, []string{"repeat"}},
-		{"`--separator S`", "separator", []string{"--separator", ","}, []string{"separator"}},
-		{"`--format F`", "output", []string{"--format", "csv"}, []string{"output"}},
-		{"`--emit T=N`", "dataset.T.repeat", []string{"--format", "sql", "--emit", "T=2"}, []string{"dataset.T.repeat"}},
-		{"`--emit T=N/P`", "dataset.T.per", []string{"--format", "sql", "--emit", "P=1", "--emit", "T=2/P"}, []string{"dataset.T.per"}},
-		{"`--null-text T`", "output.csv.null-text", []string{"--format", "csv", "--null-text", "-"}, []string{"output.csv.null-text"}},
-		{"`--table T`", "output.sql.table", []string{"--format", "sql", "--table", "t"}, []string{"output.sql.table"}},
+func holdsKey(t *testing.T, template, path string) bool {
+	t.Helper()
+	var at any
+	if err := json.Unmarshal([]byte(template), &at); err != nil {
+		t.Fatal(err)
 	}
-	keys := flagKeys(t)
-	var listed []string
-	for _, w := range want {
-		listed = append(listed, w.flag)
-		t.Run(w.flag, func(t *testing.T) {
-			if keys[w.flag] != w.key {
-				t.Errorf("README's flag table gives %s the key %q, want %q", w.flag, keys[w.flag], w.key)
-			}
-			args := append(slices.Clone(w.args), "--print-template")
-			// --emit refuses a template on stdin that declares no dataset.
-			run := func() (int, string, string) { return runOut("x", args...) }
-			if slices.Contains(args, "--emit") {
-				run = func() (int, string, string) { return runTerminal(args...) }
-			}
-			code, out, errb := run()
-			if code != 0 {
-				t.Fatalf("--print-template = %d, stderr %q", code, errb)
-			}
-			for _, path := range w.set {
-				var at any
-				if err := json.Unmarshal([]byte(out), &at); err != nil {
-					t.Fatal(err)
-				}
-				for _, name := range strings.Split(path, ".") {
-					object, _ := at.(map[string]any)
-					at = object[name]
-				}
-				if at == nil {
-					t.Errorf("%q does not set %s: %s", w.args, path, out)
-				}
+	for _, name := range strings.Split(path, ".") {
+		object, _ := at.(map[string]any)
+		at = object[name]
+	}
+	return at != nil
+}
+
+func TestReadmeFlagTableNamesTheKeyEachFlagSets(t *testing.T) {
+	// --emit refuses a template on stdin that declares no dataset, so it runs with none.
+	text := pipedRunner("x")
+	listed := map[string][]string{}
+	for _, c := range []struct {
+		flag, key string
+		run       runner
+		args      []string
+	}{
+		{"`-n`, `--repeat N`", "repeat", text, []string{"-n", "3"}},
+		{"`--separator S`", "separator", text, []string{"--separator", ","}},
+		{"`--format F`", "output", text, []string{"--format", "csv"}},
+		{"`--emit T=N`", "dataset.T.repeat", runTerminal, []string{"--format", "sql", "--emit", "T=2"}},
+		{"`--emit T=N/P`", "dataset.T.per", runTerminal, []string{"--format", "sql", "--emit", "P=1", "--emit", "T=2/P"}},
+		{"`--null-text T`", "output.csv.null-text", text, []string{"--format", "csv", "--null-text", "-"}},
+		{"`--table T`", "output.sql.table", text, []string{"--format", "sql", "--table", "t"}},
+		{"`--table T`", "output.pgcopy.table", text, []string{"--format", "pgcopy", "--table", "t"}},
+	} {
+		listed[c.flag] = append(listed[c.flag], c.key)
+		t.Run(c.flag+" "+c.key, func(t *testing.T) {
+			code, out, errb := c.run(append(c.args, "--print-template")...)
+			if code != 0 || !holdsKey(t, out, c.key) {
+				t.Errorf("%q = %d, stderr %q, does not set %s: %s", c.args, code, errb, c.key, out)
 			}
 		})
 	}
-	for flag := range keys {
-		if !slices.Contains(listed, flag) {
-			t.Errorf("README's flag table gives %s a key this test does not check", flag)
-		}
+	if keys := flagKeys(t); !maps.EqualFunc(keys, listed, slices.Equal) {
+		t.Errorf("README's flag table gives the keys %v, want %v", keys, listed)
 	}
 }
