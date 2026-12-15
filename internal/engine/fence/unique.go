@@ -1,6 +1,7 @@
 package fence
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"slices"
@@ -43,22 +44,23 @@ func newPoolCount() poolCount {
 // CountPool counts the values n can print.
 func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
 
-// checkUnique refuses a record's unique column whose values the load cannot count: a run could
-// neither say at load that it asks for more rows than the column has values, nor deal them.
+// checkUnique refuses each of a record's unique columns whose values the load cannot count: a run
+// could neither say at load that it asks for more rows than the column has values, nor deal them.
 func (p poolCount) checkUnique(label string, n tree.Node) error {
 	t, ok := n.(*tree.Template)
 	if !ok {
 		return nil
 	}
+	var refused []error
 	for _, c := range t.Columns() {
 		if field, isTemplate := c.Field().(*tree.Template); !isTemplate || !field.Unique() {
 			continue
 		}
 		if doubt := p.count(c.Field()).Doubt; doubt != "" {
-			return fmt.Errorf("%s: column %q: unique: %s, so the load cannot count the values the column prints; write the values out, or add {seq()} to the column's format, which makes every value new", label, c.Name(), doubt)
+			refused = append(refused, fmt.Errorf("%s: column %q: unique: %s, so the load cannot count the values the column prints; write the values out, or add {seq()} to the column's format, which makes every value new", label, c.Name(), doubt))
 		}
 	}
-	return nil
+	return errors.Join(refused...)
 }
 
 func (p poolCount) count(n tree.Node) Pool {
@@ -175,7 +177,7 @@ func (p poolCount) countOp(o tree.Op) Pool {
 		return Pool{Doubt: fmt.Sprintf("{%s} prints several members joined", tok.Body)}
 	}
 	if draw, filtered := o.Draw().(*tree.ValueDraw); filtered {
-		return countFiltered(draw)
+		return p.countFiltered(draw)
 	}
 	return p.sumReads(o.Alternatives())
 }
@@ -184,7 +186,7 @@ func (p poolCount) countOp(o tree.Op) Pool {
 func (p poolCount) sumReads(reads []tree.Read) Pool {
 	var total Pool
 	for _, a := range reads {
-		v := p.of(a).sum(a.Leaves())
+		v := p.countRead(a)
 		if v.Doubt != "" {
 			return v
 		}
@@ -193,18 +195,37 @@ func (p poolCount) sumReads(reads []tree.Read) Pool {
 	return total
 }
 
+// countRead counts what a prints: what its leaves print, or, where a reads a name bound to a
+// filtered draw, what that draw prints.
+func (p poolCount) countRead(a tree.Read) Pool {
+	switch {
+	case a.ReadsJoined():
+		return Pool{Doubt: fmt.Sprintf("{%s} prints several members joined", a.Spelling())}
+	case a.Kind() == tree.NamedRead && a.Named().Values() != nil:
+		return p.countFiltered(a.Named().Values())
+	}
+	return p.of(a).sum(a.Leaves())
+}
+
 // countFiltered counts what a where clause lets through: the values between its length's ends
-// where both are numbers, every value where a name sets one, and one more for a fallback.
-func countFiltered(d *tree.ValueDraw) Pool {
+// where both are numbers, every value where a name sets one, and what its fallback prints.
+func (p poolCount) countFiltered(d *tree.ValueDraw) Pool {
 	n := len(d.Index().Texts())
 	if d.Lo().Read() == nil && d.Hi().Read() == nil {
 		from, to := d.Index().Span(d.Lo().N(), d.Hi().N())
 		n = to - from
 	}
-	if d.MayFallBack() {
-		n++
+	if !d.MayFallBack() {
+		return Pool{Paths: float64(n)}
 	}
-	return Pool{Paths: float64(n)}
+	fallback := Pool{Paths: 1}
+	if r := d.Fallback().Read(); r != nil {
+		fallback = p.countRead(*r)
+	}
+	if fallback.Doubt != "" {
+		return fallback
+	}
+	return Pool{Paths: float64(n) + fallback.Paths}
 }
 
 // countCall counts a builtin call: a seq never repeats, a transform prints at most one text per
@@ -219,7 +240,7 @@ func (p poolCount) countCall(o tree.Op) Pool {
 	}
 	v := Pool{Paths: 1}
 	for _, a := range o.Operands() {
-		v = v.times(p.of(a).sum(a.Leaves()))
+		v = v.times(p.countRead(a))
 	}
 	return v
 }

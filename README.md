@@ -1795,7 +1795,8 @@ the values a [`where`](#filters) lets through. A column it can't count fails to 
 
 A `{seq()}` in the column's own `format` makes every value new. Such a column loads whatever
 else it holds, and a run never asks it for too many. A `{seq()}` in only some items of a choice
-doesn't do that.
+doesn't do that. A column whose `repeat` is 0 prints only an empty text, even with a `{seq()}`,
+so a run of 2 rows asks it for too many.
 
 How a run keeps the rows apart depends on the column:
 
