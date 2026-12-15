@@ -26,6 +26,14 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"foreign.json":  `{"rows":"plain.tsv","format":"{name} {/other.name}"}`,
 		"cells.json":    `{"rows":"cells.tsv","format":"{name} {code}"}`,
 		"cells.tsv":     "name\tcode\nAlfa\t1\n{/letters}\t{/letters}\nGamma\t3\n",
+		"unread.json":   `{"rows":"unread.tsv","format":"{name}"}`,
+		"unread.tsv":    "name\tcode\nAlfa\t{int(1,9)}\nBeta\t2\nGamma\t3\n",
+		"twice.json":    `{"rows":"twice.tsv","format":"{code}{code}"}`,
+		"twice.tsv":     "name\tcode\nAlfa\t{/letters}\nBeta\tZ\n",
+		"weighed.json":  `{"rows":"weighed.tsv","format":"{code}","weight":"w"}`,
+		"weighed.tsv":   "name\tcode\tw\nAlfa\t1\t1\nBeta\t2\t1\nGamma\t{int(1,9)}\t0\n",
+		"picked.json":   `{"rows":"picked.tsv","format":"{code}","key":"name","weight":"w"}`,
+		"picked.tsv":    "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
 			t.Fatal(err)
@@ -46,6 +54,11 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"a table whose format reads another table multiplies": {`{/foreign}`, ``, 6},
 		"a row's template cells multiply":                     {`{/cells}`, ``, 18},
 		"a column counts its own template cells only":         {`{/cells.code}`, ``, 6},
+		"a table counts only the columns its format reads":    {`{/unread}`, ``, 3},
+		"a template cell read twice draws twice":              {`{/twice}`, ``, 17},
+		"a table's row of weight 0 is never drawn":            {`{/weighed}`, ``, 2},
+		"a column's row of weight 0 is never drawn":           {`{/weighed.code}`, ``, 2},
+		"a selector counts a row of weight 0 too":             {`{/picked[Beta].code}`, ``, 5},
 	} {
 		t.Run(name, func(t *testing.T) {
 			pool, rows := c.want*90000, c.want*45000+1

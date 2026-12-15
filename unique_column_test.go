@@ -97,6 +97,8 @@ func TestUniqueColumnCountsThePool(t *testing.T) {
 		"an empty separator joins two paths into one text": {`{"format":"{a}{b}","a":["x","xx"],"b":["x","xx"],"unique":true}`, 3},
 		"a reference counts what it reaches":               {`{"format":"{/letters}{w}","w":["1","2"],"unique":true}`, 8},
 		"alternatives add up":                              {`{"format":"{a|b}","a":["x","y"],"b":["1","2","3"],"unique":true}`, 5},
+		"a repeat of 0 prints one empty text":              {`{"format":"{seq()}","repeat":0,"unique":true}`, 1},
+		"an item of weight 0 is never walked":              {`{"format":"{w}","w":["a","b",{"format":"{int(1,6)}","weight":0}],"unique":true}`, 2},
 	} {
 		t.Run(name, func(t *testing.T) {
 			f := newGenerator(t, writeData(t, map[string]string{"letters": `["a","b","c","d"]`}))
@@ -111,7 +113,7 @@ func TestUniqueColumnCountsThePool(t *testing.T) {
 			}
 			out.Reset()
 			err := f.Write(&out, uniqueColumn(c.column, c.pool+1))
-			wantRefusal(t, err, `"n"`, strconv.Itoa(c.pool), strconv.Itoa(c.pool+1))
+			wantRefusal(t, err, `"n"`, " "+strconv.Itoa(c.pool)+" ", strconv.Itoa(c.pool+1))
 			if out.Len() != 0 {
 				t.Errorf("wrote %q before the refusal, want nothing", out.String())
 			}
@@ -263,6 +265,30 @@ func TestARedrawLeavesTheGeneratorCountingOn(t *testing.T) {
 	}
 	if ids := strings.Fields(written(t, g, next))[1:]; !slices.Equal(ids, []string{"5001", "5002"}) {
 		t.Errorf("the write after 5 000 records of FakeRows with redraws writes ids %q, want 5001 and 5002", ids)
+	}
+}
+
+// Column n counts 600 paths but prints only A, so row 1 is spent. Seed 322 is one whose rows 0 to
+// 256 draw {seq()} and whose row 1 draws x on its last redraw: a change to the draws' seeding
+// moves it, and a search over seeds finds the next.
+func TestASpentRedrawLeavesTheSameCountersOnAnyNumberOfCPUs(t *testing.T) {
+	first := `{"columns":{"id":{"format":"{c}","c":[{"format":"{seq()}","weight":257},"x"]},"n":{"format":"{uppercase(w)}","w":[` +
+		strings.TrimSuffix(strings.Repeat(`"a",`, 600), ",") + `],"unique":true}},"repeat":300,"output":"csv"}`
+	next := `{"columns":{"id":"{seq()}"},"repeat":2,"output":"csv"}`
+	ids := map[int]string{}
+	for _, cpus := range []int{1, 4} {
+		func() {
+			defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
+			g := emptyGenerator(322)
+			var out strings.Builder
+			if err := g.Write(&out, first); !errors.Is(err, ErrTooManyRows) {
+				t.Fatalf("on %d CPUs, a run whose row 1 is spent returns %v, want ErrTooManyRows", cpus, err)
+			}
+			ids[cpus] = strings.Join(strings.Fields(written(t, g, next))[1:], " ")
+		}()
+	}
+	if ids[1] != ids[4] {
+		t.Errorf("the write after a spent row writes ids %q on 1 CPU and %q on 4, want the same", ids[1], ids[4])
 	}
 }
 
