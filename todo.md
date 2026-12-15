@@ -475,6 +475,7 @@ The maintainer chose on 2026-12-08: once item 834 ships, a column marked `unique
 - The README's paragraph on them and its `ids.json` example show `"unique": true` on an `email` and a `username` column instead, and the example for a second run into a loaded table keeps its `calc` offset over a `{seq()}`, which `unique` doesn't cover.
 - `data/locale_unique_test.go` tests item 834's column on each locale's `email` and `username` at a row count its pool allows, or goes where 834's tests cover that.
 - `docs/shipped-paths.md` loses the two paths' rows.
+- Item 834 reads `"unique"` as the option only where its value is `true` or `false`, since these two files hold a field named `unique`. Once they are gone, add `unique` to `isOption` in `internal/engine/load`, so a field of that name is refused as a `datatype` field is, and drop `takeUnique`'s test of the value's type and the README's sentence about it.
 
 Touches:
 
@@ -504,6 +505,7 @@ Touches:
 - `README.md`: `### Records`, `### Load into a database`
 - `docs/shipped-paths.md`
 - `CHANGELOG.md`: `## Unreleased` (small)
+- `internal/engine/load/unique.go`: `takeUnique` (small)
 
 ### 843. Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.
 
@@ -3805,7 +3807,7 @@ Off by default, since it changes the value. Follow OWASP's CSV injection advice.
 
 ### 588. Draw each row of a table exactly once, so a test run covers every odd value rather than some by chance.
 
-A distinct draw of N covers part of a table. A bench picks the spelling. The same seed may give the same order.
+A `unique N` draw covers part of a table. Since 0.10.0, a record column marked `"unique": true` that reads one column of a table, under a `repeat` equal to the count of its different texts, prints each text once, in an order the seed sets. What is left for this item: rows that share a text in that column are dealt as one value, and a read of a whole row, a linked row or a where clause is drawn again rather than dealt, so a run may ask for half the rows at most. Deal by row instead, or drop the item if the column covers the need. A bench picks any new spelling.
 
 ### 594. Give `misc.territory` every currency and calling code a territory uses, and add Kosovo and Antarctica.
 
