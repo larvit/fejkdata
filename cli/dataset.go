@@ -61,6 +61,18 @@ func (o object) with(key, value string) object {
 	return append(out, member{key, json.RawMessage(value)})
 }
 
+// repeated is the first key that o holds twice, or "".
+func (o object) repeated() string {
+	seen := map[string]bool{}
+	for _, m := range o {
+		if seen[m.key] {
+			return m.key
+		}
+		seen[m.key] = true
+	}
+	return ""
+}
+
 func (o object) keys() []string {
 	keys := make([]string, len(o))
 	for i, m := range o {
@@ -93,13 +105,15 @@ func declaresDataset(template string) bool {
 // own "output", and --format and --null-text set the top "output". entries are the dataset's
 // keys, and in holds the run's format.
 //
-// A "dataset" that is no object, or an "output" the CLI can't read, stays as written, for
-// WriteEach to refuse.
+// A template that datasetOf leaves to WriteEach, or an "output" the CLI can't read, stays as
+// written, for WriteEach to refuse.
 func (in invocation) datasetTemplate(stdin string) (out invocation, template string, entries []string, err error) {
 	top, _ := objectOf(stdin)
-	written, _ := top.get("dataset")
-	dataset, isObject := objectOf(written)
-	if in, err = in.overDataset(stdin); err != nil || (written != "" && !isObject) {
+	dataset, refused, err := datasetOf(top)
+	if err != nil || refused {
+		return in, stdin, nil, err
+	}
+	if in, err = in.overDataset(stdin); err != nil {
 		return in, stdin, nil, err
 	}
 	if dataset, err = in.withEntryFlags(dataset); err != nil || !in.setsDatasetKey() {
@@ -108,8 +122,29 @@ func (in invocation) datasetTemplate(stdin string) (out invocation, template str
 	return in, in.withOutput(top.with("dataset", dataset.text())).text(), dataset.keys(), nil
 }
 
+// datasetOf is the object that top, stdin's template, holds under "dataset". refused is true where
+// WriteEach refuses the template as written, whose error then says what is wrong: a "dataset" that
+// is no object, which a field of that name needs another name, or a key beside it other than
+// "output". A key written twice is refused here, since the CLI would read the first and WriteEach
+// the last.
+func datasetOf(top object) (dataset object, refused bool, err error) {
+	written, declared := top.get("dataset")
+	dataset, isObject := objectOf(written)
+	if key := top.repeated(); key != "" {
+		return nil, false, fmt.Errorf("the template holds %q twice; keep one", key)
+	}
+	if key := dataset.repeated(); key != "" {
+		return nil, false, fmt.Errorf("dataset holds %q twice; keep one", key)
+	}
+	beside := slices.ContainsFunc(top.keys(), func(k string) bool { return k != "dataset" && k != "output" })
+	return dataset, declared && (!isObject || beside), nil
+}
+
 // withEntryFlags is dataset after each --emit and --table has set its entry's key.
 func (in invocation) withEntryFlags(dataset object) (object, error) {
+	if err := in.checkEntryOutputs(dataset); err != nil {
+		return nil, err
+	}
 	dataset, err := in.withEmits(dataset)
 	if err != nil {
 		return nil, err
@@ -125,6 +160,26 @@ func (in invocation) withOutput(top object) object {
 	}
 	in.tableSet = false
 	return slices.DeleteFunc(top, func(m member) bool { return m.key == "output" }).with("output", in.output())
+}
+
+// checkEntryOutputs refuses an entry of dataset whose own "output" names another format than
+// --format, which sets the format of the whole run.
+func (in invocation) checkEntryOutputs(dataset object) error {
+	if !in.formatSet {
+		return nil
+	}
+	for _, m := range dataset {
+		entry, _ := objectOf(string(m.value))
+		if _, written := entry.get("output"); !written {
+			continue
+		}
+		for name := range namedOutput(string(m.value)) {
+			if name != in.format {
+				return fmt.Errorf(`--format %s sets the run's format, and dataset's %q names the output %q; drop --format, or that entry's "output"`, in.format, m.key, name)
+			}
+		}
+	}
+	return nil
 }
 
 func (in invocation) setsDatasetKey() bool {
@@ -144,11 +199,13 @@ func (in invocation) overDataset(stdin string) (invocation, error) {
 	_, records := recordFormats[in.format]
 	switch {
 	case in.repeatSet:
-		return in, errors.New(`--repeat counts one template's records, and each entry of a "dataset" holds its own "repeat"; drop --repeat, and set an entry's count with --emit <entry>=<count>`)
-	case !records:
-		return in, fmt.Errorf(`a dataset writes records, so it needs --format %s, or an "output" naming one of them at the template's top; a field of the template that is named "dataset" needs another name`, listNames(recordFormatNames()))
+		return in, flagError{errors.New(`--repeat counts one template's records, and each entry of a "dataset" holds its own "repeat"; drop --repeat, and set an entry's count with --emit <entry>=<count>`)}
+	case records:
+		return in, in.checkRecordFlags()
+	case stdin == "":
+		return in, flagError{fmt.Errorf("--emit writes records, so it needs --format %s", listNames(recordFormatNames()))}
 	}
-	return in, in.checkRecordFlags()
+	return in, fmt.Errorf(`a dataset writes records, so it needs --format %s, or an "output" naming one of them at the template's top`, listNames(recordFormatNames()))
 }
 
 func (in invocation) withEmits(dataset object) (object, error) {
@@ -229,7 +286,7 @@ func (in invocation) writeDataset(modules []fs.FS, sys system, stdin string, std
 		_, err := fmt.Fprintln(stdout, template)
 		return err
 	case len(entries) > 1 && recordFormats[in.format].target == "" && !in.outDirSet:
-		return inputError{fmt.Errorf("%s cannot hold more than one entry of a dataset in one stream; give --out-dir <folder>, which gets a file per entry", in.formatName())}
+		return streamError(stdin, fmt.Errorf("%s cannot hold more than one entry of a dataset in one stream; give --out-dir <folder>, which gets a file per entry", in.formatName()))
 	}
 	f, err := fejkdata.New(in.options(modules, sys)...)
 	if err != nil {
@@ -237,6 +294,15 @@ func (in invocation) writeDataset(modules []fs.FS, sys system, stdin string, std
 	}
 	out := entryWriters{in: in, create: sys.create, stdout: stdout}
 	return out.closed(f.WriteEach(template, out.open))
+}
+
+// streamError is err, a dataset's refusal of one stream for its entries, as the flags' alone where
+// stdin holds no template.
+func streamError(stdin string, err error) error {
+	if stdin == "" {
+		return flagError{err}
+	}
+	return inputError{err}
 }
 
 // entryWriters opens the writer of each entry of a dataset, and holds the files to close.

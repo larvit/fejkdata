@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"io"
 	"regexp"
-	"slices"
 	"strings"
 
 	"github.com/larvit/fejkdata/internal/datafiles"
@@ -59,11 +58,9 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 	if err != nil {
 		return err
 	}
-	c := f.c
-	c.sources = append(slices.Clone(c.sources), datafiles.Files(entries.inline))
-	r, err := newRun(c, entries.emits)
+	r, err := newRun(f.c, entries.emits, entries.inline)
 	if err != nil {
-		return asWritten(err)
+		return err
 	}
 	return r.each(func(e runplan.Emit, records *runRecords) error {
 		w, err := open(e.Name)
@@ -74,42 +71,58 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 	})
 }
 
-// entryPlace matches where an error names an entry written inline: its category's path, or the
+// entryPlace matches where the engine names an entry written inline: its category's path, or the
 // file the run keeps its template in.
 var entryPlace = regexp.MustCompile(regexp.QuoteMeta(runplan.EntryRoot) + `(/[^:"]*\.json|\.)`)
 
-// asWritten is a run's error with each entry written inline named as the template writes it,
-// dataset.<name>. Such an error is about the template, so it no longer matches ErrLoad.
-func asWritten(err error) error {
-	if !strings.Contains(err.Error(), runplan.EntryRoot) {
-		return err
-	}
-	text := entryPlace.ReplaceAllStringFunc(err.Error(), func(place string) string {
+// entryError is a mistake in an entry written inline: the template's, so it matches no ErrLoad. Its
+// text names each entry as the template writes it, dataset.<name>.
+type entryError struct{ error }
+
+func (e entryError) Error() string {
+	return entryPlace.ReplaceAllStringFunc(e.error.Error(), func(place string) string {
 		file := strings.TrimSuffix(strings.TrimPrefix(place, runplan.EntryRoot), ".json")
 		return "dataset" + strings.ReplaceAll(file, "/", ".")
 	})
-	return entryError{text: text, err: err}
 }
 
-type entryError struct {
-	text string
-	err  error
+func (e entryError) Is(target error) bool { return target != ErrLoad && errors.Is(e.error, target) }
+
+// entryMistake is err, the error of e's dry load, as e's mistake. An entry that makes no record
+// with a column is named by its key, and one with no field is told to give it columns: the
+// one-column record the engine names reads the entry's rows, not its template.
+func entryMistake(e runplan.Emit, err error) error {
+	var none engine.NoColumnsError
+	if !errors.As(err, &none) {
+		return entryError{err}
+	}
+	fix := ""
+	if none.Reason == engine.ErrNoColumns {
+		fix = fmt.Sprintf(`; give it "columns", as in {%q:{"columns":{"id":"{seq()}"}}}`, e.Name)
+	}
+	return entryError{fmt.Errorf("fejkdata: dataset's %q %w%s", e.Name, none.Reason, fix)}
 }
 
-func (e entryError) Error() string { return e.text }
-
-func (e entryError) Is(target error) bool { return target != ErrLoad && errors.Is(e.err, target) }
+// entryFiles is the source that holds inline, the template of each entry written inline by its
+// category.
+func entryFiles(inline map[string]string) datafiles.Source {
+	files := map[string]string{}
+	for category, template := range inline {
+		files[strings.ReplaceAll(category, ".", "/")+".json"] = template
+	}
+	return datafiles.Files(files)
+}
 
 // datasetEntries is a dataset as the run of its entries.
 type datasetEntries struct {
 	emits   []runplan.Emit
 	formats map[string]RecordFormat // by entry name
-	inline  map[string]string       // the template of each entry written inline, by its file's path
+	inline  map[string]string       // the template of each entry written inline, by its category
 }
 
 // entriesOf plans d's entries. An entry that is one reference renders the category it names, so
 // it is the emit FakeRun takes for that category. An entry written inline becomes a category of its
-// own under runplan.EntryRoot, in a source merged after the generator's.
+// own under runplan.EntryRoot, which the run merges after the generator's data.
 func entriesOf(d engine.Dataset) (datasetEntries, error) {
 	out := datasetEntries{formats: map[string]RecordFormat{}, inline: map[string]string{}}
 	for _, entry := range d.Entries {
@@ -120,7 +133,7 @@ func entriesOf(d engine.Dataset) (datasetEntries, error) {
 		category := entry.Reference
 		if category == "" {
 			category = runplan.EntryRoot + "." + entry.Name
-			out.inline[strings.ReplaceAll(category, ".", "/")+".json"] = jsonvalue.Compact(entry.Template.Any())
+			out.inline[category] = jsonvalue.Compact(entry.Template.Any())
 		}
 		out.formats[entry.Name] = format
 		out.emits = append(out.emits, runplan.Emit{Name: entry.Name, Category: category, Count: entry.Repeat, Per: entry.Per})

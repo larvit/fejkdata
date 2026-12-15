@@ -71,13 +71,13 @@ func misuse(name string, stage Stage, err error) Outcome {
 
 // failure is the outcome of a run that failed with err, in its render or in a write.
 func failure(name string, err error) Outcome {
-	var te inputError
-	if errors.As(err, &te) {
-		return misuse(name, StageTemplate, te.error)
-	}
 	var fe flagError
 	if errors.As(err, &fe) {
 		return misuse(name, StageArguments, fe.error)
+	}
+	var te inputError
+	if errors.As(err, &te) {
+		return misuse(name, StageTemplate, te.error)
 	}
 	out := Outcome{ExitCode: 1, Stage: StageOutput, Err: err, name: name}
 	var lone loneReferenceError

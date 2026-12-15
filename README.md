@@ -834,7 +834,8 @@ Add `--print-template` to see the template the flags make
   both write to `users`. To keep them apart, put each in a schema of its own:
   `--table eu.users=eu.users --table us.users=us.users`. That sets the `table` of each
   template's own `output`, as `"output": { "sql": { "table": "eu.users" } }` in its entry
-  does. An entry's `output` holds only settings of the run's format.
+  does. An entry's `output` holds only settings of the run's format. The `output` beside
+  `dataset` takes no `table`, since each template writes a table of its own.
   With more than one template, `csv`, `tsv`, `ndjson` and `json`
   need `--out-dir <folder>`, which gets one file per template: `customers.csv` and
   `orders.csv`. `--out-dir` works under `sql` and `pgcopy` too.
@@ -845,7 +846,9 @@ Add `--print-template` to see the template the flags make
 - **Stdin.** `--emit` reads stdin to its end, for a template with a `dataset`. So inside a
   `while read` loop give it `< /dev/null`.
 - **Its own directory.** A category that reads `/dataset` renders only as a template of a
-  run. `--list` leaves it out, and any other read of it fails and says so.
+  run. `--list` leaves it out, and any other read of it fails and says so. Where the data
+  itself holds a root category or folder named `dataset`, `/dataset` reads that data, and only
+  a run refuses it.
 
 A run that can't work is refused with exit code 2 before any row is written:
 
@@ -869,7 +872,13 @@ A run that can't work is refused with exit code 2 before any row is written:
 - `--emit` stands beside a template on stdin that declares no `dataset`;
 - `--out-dir` stands beside a template that declares no `dataset`;
 - the run names no record format, or `--format text`;
-- a key other than `output` stands beside `dataset`, or an entry's `output` names a format.
+- a key other than `output` stands beside `dataset`, or the template or its `dataset` holds
+  a key twice;
+- the `output` beside `dataset` sets a `table`, which belongs in an entry's own `output`;
+- an entry's `output` names another format than the run's, which `--format` or the `output`
+  beside `dataset` names;
+- an entry's name is another's followed by a dot, as `a` beside `a.b`, or holds a character
+  that a path can't spell, such as `|`, `{` or `"`.
 
 Data that fails to load stops the run with exit code 1, also before any row is written. A
 child that reads a column its parent doesn't have is one such failure. So is a read of
