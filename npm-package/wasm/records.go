@@ -6,12 +6,13 @@ import (
 	"encoding/json"
 	"errors"
 	"io/fs"
-	"strconv"
+	"sync"
 	"syscall/js"
 	"time"
 
 	"github.com/larvit/fejkdata"
 	"github.com/larvit/fejkdata/cli"
+	"github.com/larvit/fejkdata/internal/fewrows"
 )
 
 // records(seed, today, repeat, template) returns {names, types, values}: each column's name and
@@ -24,7 +25,7 @@ func (b bridge) records(args []js.Value) any {
 	if top := objectTop(template); top["dataset"] != nil {
 		entries, err := drawDataset(b.modules(), seed, today, repeat, template)
 		if err != nil {
-			return b.failure(err, datasetDraws(template))
+			return b.failure(err, b.overFewRows(template, datasetDraws))
 		}
 		return map[string]any{"entries": entries}
 	}
@@ -148,7 +149,6 @@ func drawDataset(modules []fs.FS, seed, today string, repeat js.Value, template 
 
 // datasetDraws returns a check that template's dataset loads over the modules it is given.
 func datasetDraws(template string) func([]fs.FS) error {
-	template = fewRows(template)
 	loaded := errors.New("loaded")
 	return func(modules []fs.FS) error {
 		f, err := generator(modules, "0", anyDay.Format(time.DateOnly))
@@ -163,35 +163,21 @@ func datasetDraws(template string) func([]fs.FS) error {
 	}
 }
 
-// mostRetryRows is the highest "repeat" an entry keeps in a retry. A load renders every row that
-// another entry reads, and addition loads once per shipped module. It is far above 1, since an
-// entry can need several rows, as "unique 3" does.
+// mostRetryRows is the highest "repeat" an entry keeps in a retry at first. A load renders every
+// row that another entry reads, and addition loads once per shipped module.
 const mostRetryRows = 1000
 
-// fewRows is template with the "repeat" of each of its dataset's entries at most mostRetryRows,
-// or template itself where it declares no dataset.
-func fewRows(template string) string {
-	top := objectTop(template)
-	entries := objectTop(string(top["dataset"]))
-	if entries == nil {
-		return template
-	}
-	for name, text := range entries {
-		entry := objectTop(string(text))
-		var repeat float64
-		if json.Unmarshal(entry["repeat"], &repeat) == nil && repeat > mostRetryRows {
-			entry["repeat"] = json.RawMessage(strconv.Itoa(mostRetryRows))
-			entries[name] = jsonOf(entry)
+// overFewRows is check of template with few rows an entry. Where those rows don't load over every
+// shipped module either, a child can need one further down, so it is check of template as it is.
+func (b bridge) overFewRows(template string, check func(template string) func([]fs.FS) error) func([]fs.FS) error {
+	chosen := sync.OnceValue(func() func([]fs.FS) error {
+		few := fewrows.Of(template, mostRetryRows)
+		if few != template && check(few)(b.every) == nil {
+			return check(few)
 		}
-	}
-	top["dataset"] = jsonOf(entries)
-	return string(jsonOf(top))
-}
-
-// jsonOf is object as JSON text. Its values came from JSON text, so it can't fail.
-func jsonOf(object map[string]json.RawMessage) json.RawMessage {
-	text, _ := json.Marshal(object)
-	return text
+		return check(template)
+	})
+	return func(modules []fs.FS) error { return chosen()(modules) }
 }
 
 func generator(modules []fs.FS, seed, today string) (*fejkdata.Generator, error) {

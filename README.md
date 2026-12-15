@@ -2651,6 +2651,7 @@ internal/engine/load/ compiling JSON into nodes, its formats into ops, binding n
 internal/engine/render/ drawing a compiled tree: choices, format strings, expansions, paths and table steps, named picks and the frames they render in, where and reword draws, and a record's columns
 internal/engine/tree/ the node types of the template tree, what a load found for them, and the methods every other package reads or sets a node through
 internal/fejktest/ what the root's tests and data/'s tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables
+internal/fewrows/ a template with fewer rows in each entry of its dataset, for the npm package to look up a missing module with
 internal/grammar/ how the template language is written: format tokens, where and unique clauses, paths and selectors, reference sigils, identifiers, calc syntax, and whether a string is a template or a path
 internal/invariant/ the one phrase every package panics with when an invariant breaks
 internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one input a template compiles from, and the kind an error names it by

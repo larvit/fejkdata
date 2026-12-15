@@ -287,7 +287,7 @@ template, an argument or the data. Its message says what is wrong, in the CLI's 
 - `"misuse"`: a mistake in the template, an argument or `load`'s options.
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
 - `"limit"`: the output passes 512 MB, or the rows that entries of a `dataset` read of each
-  other do, counting 32 bytes a cell beside its text.
+  other do, counting 64 bytes a cell beside its text.
 - `"other"`: anything else.
 
 A test reads `kind`, not `exitCode`. `exitCode` is 2 for misuse, and for a

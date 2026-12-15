@@ -1,0 +1,46 @@
+// Package fewrows lowers how many rows a dataset's entries hold. The npm package's WebAssembly,
+// npm-package/wasm, is its one caller. It is a package of its own since that one builds for
+// js/wasm alone, where go test doesn't run.
+package fewrows
+
+import (
+	"encoding/json"
+	"strconv"
+)
+
+// Of is template with the "repeat" of each of its dataset's entries at most most. It returns
+// template itself where no entry holds more.
+func Of(template string, most int) string {
+	top := objectOf([]byte(template))
+	entries := objectOf(top["dataset"])
+	lowered := false
+	for name, text := range entries {
+		entry := objectOf(text)
+		var repeat float64
+		if json.Unmarshal(entry["repeat"], &repeat) == nil && repeat > float64(most) {
+			entry["repeat"] = json.RawMessage(strconv.Itoa(most))
+			entries[name] = textOf(entry)
+			lowered = true
+		}
+	}
+	if !lowered {
+		return template
+	}
+	top["dataset"] = textOf(entries)
+	return string(textOf(top))
+}
+
+// objectOf is the object that text holds, or nil where it holds none.
+func objectOf(text []byte) map[string]json.RawMessage {
+	var object map[string]json.RawMessage
+	if json.Unmarshal(text, &object) != nil {
+		return nil
+	}
+	return object
+}
+
+// textOf is object as JSON text. Its values came from JSON text, so it can't fail.
+func textOf(object map[string]json.RawMessage) json.RawMessage {
+	text, _ := json.Marshal(object)
+	return text
+}

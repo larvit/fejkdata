@@ -108,7 +108,7 @@ func (r *runOf) rowsKeeping(e runplan.Emit, keep func(i int, name string) bool) 
 }
 
 // errReadRows is the error of a run whose templates read more than maxReadRows of each other's rows.
-var errReadRows = errors.New("the rows the templates read of each other pass 512 MB, counting 32 bytes a cell beside its text")
+var errReadRows = errors.New("the rows the templates read of each other pass 512 MB, counting 64 bytes a cell beside its text")
 
 // readSize is the size of the rows a run's templates read of each other, and the most it may be.
 type readSize struct{ total, most int }
@@ -120,7 +120,7 @@ func (s *readSize) add(line string, cells int) bool {
 }
 
 // readCellCost is what maxReadRows counts for a cell beside its text: the table indexes each one.
-const readCellCost = 32
+const readCellCost = 64
 
 func keeping(record *Record, keep func(i int, name string) bool) *Record {
 	kept := &Record{}

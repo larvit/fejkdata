@@ -27,6 +27,7 @@ var allowedImports = map[string][]string{
 	"internal/engine/render":      {"internal/avoid", "internal/drawstate", "internal/engine/tree", "internal/grammar", "internal/invariant"},
 	"internal/engine/tree":        {"internal/avoid", "internal/builtinfunc", "internal/datafiles", "internal/datatype", "internal/grammar", "internal/invariant", "internal/rows"},
 	"internal/fejktest":           nil,
+	"internal/fewrows":            nil,
 	"internal/grammar":            nil,
 	"internal/invariant":          nil,
 	"internal/jsonvalue":          nil,

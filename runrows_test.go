@@ -69,7 +69,7 @@ func TestFakeRunHoldsEveryColumnOfAParentWhoseOnlyColumnAChildReadsMayBeEmpty(t 
 }
 
 func TestReadSizeCountsEachRowsTextAndItsCellsUpToTheMost(t *testing.T) {
-	row := len("a\tbc") + 2*32
+	row := len("a\tbc") + 2*64
 	size := readSize{total: 10, most: 10 + 2*row}
 	for i := range 2 {
 		if !size.add("a\tbc", 2) {
