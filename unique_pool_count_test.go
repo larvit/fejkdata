@@ -1,6 +1,7 @@
 package fejkdata
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -35,6 +36,7 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"weighed.tsv":   "name\tcode\tw\nAlfa\t1\t1\nBeta\t2\t1\nGamma\t{int(1,9)}\t0\n",
 		"picked.json":   `{"rows":"picked.tsv","format":"{code}","key":"name","weight":"w"}`,
 		"picked.tsv":    "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
+		"self.json":     `{"rows":"plain.tsv","format":"{name}-{/self.name}"}`,
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
 			t.Fatal(err)
@@ -60,6 +62,8 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"a table's row of weight 0 is never drawn":            {`{/weighed}`, ``, 2},
 		"a column's row of weight 0 is never drawn":           {`{/weighed.code}`, ``, 2},
 		"a selector counts a row of weight 0 too":             {`{/picked[Beta].code}`, ``, 5},
+		"a format's read of its own table draws another row":  {`{/self}`, ``, 9},
+		"a name bound to a unique draw prints a member":       {`{/letters unique 2 as k}{k[1]}`, ``, 4},
 	} {
 		t.Run(name, func(t *testing.T) {
 			pool, rows := c.want*90000, c.want*45000+1
@@ -122,5 +126,34 @@ func TestUniqueColumnDealsATablesRowsOfWeightAbove0(t *testing.T) {
 		if !slices.Equal(rows, []string{"1", "2"}) {
 			t.Errorf("%s wrote %q, want 1 and 2, the rows of weight above 0", read, rows)
 		}
+	}
+}
+
+func TestUniqueColumnPrintsOnlyTheRowsOfATableWhoseFormatReadsMore(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"mixed.json": `{"rows":"mixed.tsv","format":"{name}-{code}{/x}"}`,
+		"mixed.tsv":  "name\tcode\nAlfa\t1\nBeta\t2\n",
+		"x.json":     `["1"]`,
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for seed := range uint64(20) {
+		var out strings.Builder
+		if err := newGenerator(t, dir, WithSeed(seed)).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 2)); err != nil {
+			t.Fatalf("seed %d: %v", seed, err)
+		}
+		rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
+		slices.Sort(rows)
+		if !slices.Equal(rows, []string{"Alfa-11", "Beta-21"}) {
+			t.Fatalf("seed %d wrote %q, want Alfa-11 and Beta-21, the two values the table prints", seed, rows)
+		}
+	}
+	var out strings.Builder
+	err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 3))
+	if !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("3 rows of a table that prints 2 values: %v, want ErrTooManyRows", err)
 	}
 }
