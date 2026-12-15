@@ -4408,3 +4408,20 @@ Read most (opens and searches):
 - `cli/records.go` 2
 - `internal/builtinfunc/builtins.go` 2
 - `internal/builtinfunc/tick.go` 2
+
+## Reading cost, chunk f0f45ba38d3e, finished 2026-12-15T03:27:52Z
+
+529124 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 31
+- `run.go` 12
+- `cli/emit_test.go` 11
+- `cli/emit.go` 10
+- `cli/cli.go` 9
+- `cli/printtemplate_test.go` 9
+- `docs/decisions.md` 9
+- `fejkdata.go` 9
+- `CHANGELOG.md` 7
+- `readme_go_test.go` 7
