@@ -5,19 +5,23 @@ package fewrows
 
 import (
 	"encoding/json"
+	"math"
 	"strconv"
 )
 
+// mostRepeat is the highest count a run takes, which internal/engine/load sets.
+const mostRepeat = 1<<53 - 1
+
 // Of is template with the "repeat" of each of its dataset's entries at most most. It returns
-// template itself where no entry holds more.
+// template itself where no entry holds more. A repeat that no run takes, such as 1001.5, stays, so
+// a load of the result still reports it.
 func Of(template string, most int) string {
 	top := objectOf([]byte(template))
 	entries := objectOf(top["dataset"])
 	lowered := false
 	for name, text := range entries {
 		entry := objectOf(text)
-		var repeat float64
-		if json.Unmarshal(entry["repeat"], &repeat) == nil && repeat > float64(most) {
+		if repeat := countOf(entry["repeat"]); repeat > float64(most) {
 			entry["repeat"] = json.RawMessage(strconv.Itoa(most))
 			entries[name] = textOf(entry)
 			lowered = true
@@ -28,6 +32,15 @@ func Of(template string, most int) string {
 	}
 	top["dataset"] = textOf(entries)
 	return string(textOf(top))
+}
+
+// countOf is the count that text holds, or 0 where a run takes no such count.
+func countOf(text json.RawMessage) float64 {
+	var count float64
+	if json.Unmarshal(text, &count) != nil || count != math.Trunc(count) || count > mostRepeat {
+		return 0
+	}
+	return count
 }
 
 // objectOf is the object that text holds, or nil where it holds none.
