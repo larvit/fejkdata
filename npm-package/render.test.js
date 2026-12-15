@@ -458,10 +458,9 @@ test("records over a dataset gives each entry's rows by name, parents first", ()
 
 test("records over a dataset gives the rows render writes", () => {
 	const drawn = fejkdata.records(SHOP, OPTIONS);
-	const written = fejkdata.render(JSON.stringify({ ...SHOP, output: "sql" }), OPTIONS).trimEnd().split("\n");
-	const customers = written.filter((line) => line.startsWith('INSERT INTO "customers"'));
-	assert.equal(written.length, 9);
-	assert.deepEqual(customers.map((line) => line.match(/, '(.*)'\);$/)[1]), drawn.customers.map((row) => row.name));
+	const written = fejkdata.render(JSON.stringify({ ...SHOP, output: "sql" }), OPTIONS);
+	const rows = [...written.matchAll(/\((\d+), ?'(.*?)'\)/g)].map(([, id, name]) => [BigInt(id), name]);
+	assert.deepEqual(rows, [...drawn.customers, ...drawn.orders].map((row) => [row.id, row.name ?? row.customer]));
 });
 
 test("records over a dataset keeps an entry of no rows and one named __proto__", () => {

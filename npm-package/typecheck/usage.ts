@@ -100,6 +100,31 @@ const fixedTemplate = {
 const fixedRows = fejkdata.records(fixedTemplate, day);
 expectSame<Same<typeof fixedRows, { id: bigint; name: string; member: boolean }[]>>();
 
+const shop = fejkdata.records({
+	output: "sql",
+	dataset: {
+		customers: { columns: { id: { format: "{seq()}", datatype: "integer" }, name: "x {int(1,2)}" }, repeat: 2 },
+		orders: { format: "", customer: "{/dataset.customers.name}", total: { format: "1", datatype: "number" }, per: "customers", output: { sql: { table: "t" } } },
+		addresses: "{/sv_SE.address}",
+		people: { format: "{/sv_SE.person}", repeat: 3 },
+	},
+}, day);
+expectSame<Same<typeof shop, {
+	customers: { id: bigint; name: string }[];
+	orders: { customer: ColumnValue; total: number }[];
+	addresses: Record<string, ColumnValue>[];
+	people: Record<string, ColumnValue>[];
+}>>();
+
+const ownRepeat = fejkdata.records({ columns: { id: { format: "{seq()}", datatype: "integer" } }, repeat: 3, output: "csv" }, day);
+expectSame<Same<typeof ownRepeat, { id: bigint }[]>>();
+
+const fieldsAndOutput = fejkdata.records({ format: "", per: "a b", repeat: 3, output: "csv" }, day);
+expectSame<Same<typeof fieldsAndOutput, { per: string }[]>>();
+
+const untyped: Record<string, unknown> = JSON.parse("{}");
+fejkdata.records(untyped, { ...day, repeat: 2 });
+
 const textRows = fejkdata.records('{"columns": {"id": "{uuid()}"}}', day);
 expectSame<Same<typeof textRows, Record<string, ColumnValue>[]>>();
 
@@ -113,6 +138,8 @@ void unshipped;
 fejkdata.fake(5, day);
 // @ts-expect-error: records takes no format
 fejkdata.records('{"columns": {"id": "{uuid()}"}}', { ...day, format: "csv" });
+// @ts-expect-error: each entry of a dataset holds its own repeat
+fejkdata.records({ dataset: { a: { columns: { id: "{uuid()}" } } } }, { ...day, repeat: 2 });
 // @ts-expect-error: fake takes no repeat
 fejkdata.fake("misc.uuid", { ...day, repeat: 2 });
 // @ts-expect-error: data is an array of module names
