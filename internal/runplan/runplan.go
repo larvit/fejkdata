@@ -1,5 +1,5 @@
-// Package runplan plans a run of linked templates: which template is written before which, which
-// categories wait for a template's rows, and the data files that hold those rows. It doesn't render anything.
+// Package runplan plans a run of linked entries: which entry is written before which, which
+// categories wait for an entry's rows, and the data files that hold those rows. It doesn't render anything.
 package runplan
 
 import (
@@ -37,31 +37,30 @@ type Category struct {
 type Plan struct {
 	// Emits is the run's emits in the order to write them, each Count its records in all.
 	Emits []Emit
-	// A template below is an entry, by its Name; a category is a path in the data.
-	// each is, by template with a Per, its records per row of the template Per names.
+	// each is, by entry with a Per, its records per row of the entry Per names.
 	each map[string]int
-	// per is, by template with a Per, the template its Per names.
+	// per is, by entry with a Per, the entry its Per names.
 	per map[string]string
-	// drawn is, by category, each template it draws a row of over all that template's rows, with no
+	// drawn is, by category, each entry it draws a row of over all that entry's rows, with no
 	// where clause and no unique draw, as it renders, itself or through a category it references.
 	// Only such a draw reads the row a Per fixes. rows holds more: where orders draws a row of customers, and customers
 	// one of regions, rows lists regions under orders too, and drawn doesn't.
 	drawn map[string]map[string]bool
-	// rows is, by category, each template whose rows it reads, itself or through what it references.
+	// rows is, by category, each entry whose rows it reads, itself or through what it references.
 	rows map[string]map[string]bool
 	// unnamed is, by category, each /dataset path it reads, itself or through what it references,
-	// that names no template of the run.
+	// that names no entry of the run.
 	unnamed map[string]map[string]bool
 	// fresh is, by category, each path outside /dataset it reads, itself or through what it
-	// references, that draws afresh from the category of a template of the run, such as /orders.total.
+	// references, that draws afresh from the category of an entry of the run, such as /orders.total.
 	fresh map[string]map[string]bool
 	// drawnFrom is, by path in fresh, the category it draws from.
 	drawnFrom map[string]string
-	// writer is, by category a template renders, that template.
+	// writer is, by category an entry renders, that entry.
 	writer map[string]string
-	// spelledBy is, by path in unnamed or fresh, the first category spelling it.
+	// spelledBy is, by path in unnamed or fresh, the first category spelling it, as spell names it.
 	spelledBy map[string]string
-	// columns is, by template, each column of its rows that a path under /dataset names.
+	// columns is, by entry, each column of its rows that a path under /dataset names.
 	columns map[string]map[string]bool
 }
 
@@ -71,7 +70,7 @@ func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
 	if err := checkEmits(emits, compiled, unloaded); err != nil {
 		return Plan{}, err
 	}
-	p := bare()
+	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}, columns: map[string]map[string]bool{}, each: map[string]int{}, per: map[string]string{}, drawn: map[string]map[string]bool{}}
 	p.writer = writerOf(emits)
 	p.readNeeds(emits, compiled)
 	p.readColumns(emits, compiled)
@@ -91,22 +90,41 @@ func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
 	return p, nil
 }
 
-func bare() Plan {
-	return Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}, columns: map[string]map[string]bool{}, each: map[string]int{}, per: map[string]string{}, drawn: map[string]map[string]bool{}}
-}
-
 // RowReaders holds each category of compiled that reads a path under /dataset, itself or through
-// what it reads. Such a category loads only in a run, once the rows it reads are written.
+// a category it references. Such a category loads only in a run, once the rows it reads are written.
 func RowReaders(compiled []Category) map[string]bool {
-	p := bare()
-	p.readNeeds(nil, compiled)
+	queue, referencedBy := rowReadsAndReferences(compiled)
 	readers := map[string]bool{}
-	for _, c := range compiled {
-		if p.ReadsRows(c.Path) {
-			readers[c.Path] = true
+	for len(queue) > 0 {
+		reader := queue[0]
+		queue = queue[1:]
+		if !readers[reader] {
+			readers[reader] = true
+			queue = append(queue, referencedBy[reader]...)
 		}
 	}
 	return readers
+}
+
+// rowReadsAndReferences is each category of compiled that spells a path under /dataset, and, by
+// category, each category that references it.
+func rowReadsAndReferences(compiled []Category) (rowReaders []string, referencedBy map[string][]string) {
+	isCategory := map[string]bool{}
+	for _, c := range compiled {
+		isCategory[c.Path] = true
+	}
+	referencedBy = map[string][]string{}
+	for _, c := range compiled {
+		for _, segs := range c.Reads {
+			switch read := longestPath(segs, isCategory); {
+			case len(segs) > 0 && segs[0] == "dataset":
+				rowReaders = append(rowReaders, c.Path)
+			case read != "":
+				referencedBy[read] = append(referencedBy[read], c.Path)
+			}
+		}
+	}
+	return rowReaders, referencedBy
 }
 
 // checkEmits refuses a run for what its emits name, whatever the templates read.
@@ -129,8 +147,8 @@ func checkEmits(emits []Emit, compiled []Category, unloaded []string) error {
 }
 
 // EntryRoot is the root name under which a run keeps the entries a dataset writes inline, each a
-// category at EntryRoot.<name>. The space keeps it apart from every path a reference spells, so no
-// template reads an entry as a category, and data at that root name is refused as "dataset" is.
+// category at EntryRoot.<name>, apart from the table of its rows at dataset.<name>. Data may hold
+// that root too: an entry written inline then stands in for the data's category at its path.
 const EntryRoot = "dataset entry"
 
 // runCategories is every category of the data by its path, refused where one sits at the root name "dataset".
@@ -155,35 +173,37 @@ func checkEmit(e Emit, categories, named map[string]bool, written map[string]str
 	case e.Count < 0:
 		return fmt.Errorf("template %s has count %d, and a count is 0 or more", e.Name, e.Count)
 	case named[e.Name]:
-		return fmt.Errorf("template %s is named twice", e.Name)
+		return fmt.Errorf("%s is named twice", e.Name)
+	case !categories[e.Category] && e.Name == e.Category:
+		return fmt.Errorf("%s is no category of the data", e.Category)
 	case !categories[e.Category]:
-		return fmt.Errorf("template %s is no category of the data", e.Category)
+		return fmt.Errorf("%s renders %s, which is no category of the data", e.Name, e.Category)
 	case written[e.Category] != "":
 		return fmt.Errorf("%s and %s both write %s, and a run writes a category once", written[e.Category], e.Name, e.Category)
 	}
 	return nil
 }
 
-// IsRead reports whether a template of the run reads template's rows.
-func (p Plan) IsRead(template string) bool {
-	for _, e := range p.Emits {
-		if p.rows[e.Category][template] {
+// IsRead reports whether an entry of the run reads e's rows.
+func (p Plan) IsRead(e Emit) bool {
+	for _, x := range p.Emits {
+		if p.rows[x.Category][e.Name] {
 			return true
 		}
 	}
 	return false
 }
 
-// Each is how many records template is given per row of the template its Per names: record i of
-// it, counted from 0, reads row i/Each of that one. It is 0 for a template with no Per.
-func (p Plan) Each(template string) int { return p.each[template] }
+// Each is how many records entry is given per row of the entry its Per names: record i of it,
+// counted from 0, reads row i/Each of that one. It is 0 for an entry with no Per.
+func (p Plan) Each(entry string) int { return p.each[entry] }
 
-// Per is the template whose rows template is counted per, empty where its emit names none.
-func (p Plan) Per(template string) string { return p.per[template] }
+// Per is the entry whose rows entry is counted per, empty where its emit names none.
+func (p Plan) Per(entry string) string { return p.per[entry] }
 
-// Keeps reports whether a path under /dataset reads the column of template's rows, so the run holds it.
-func (p Plan) Keeps(template, column string) bool {
-	return p.columns[template][column]
+// Keeps reports whether a path under /dataset reads the column of entry's rows, so the run holds it.
+func (p Plan) Keeps(entry, column string) bool {
+	return p.columns[entry][column]
 }
 
 // ReadsRows reports whether category reads a path under /dataset, itself or through what it reads: a
@@ -194,15 +214,15 @@ func (p Plan) ReadsRows(category string) bool {
 	return len(p.rows[category]) > 0 || len(p.unnamed[category]) > 0
 }
 
-// Table is the data files that give a run the rows template wrote: the category /dataset.<template>,
+// Table is the data files that give a run the rows entry wrote: the category /dataset.<entry>,
 // whose format is its first column. tsv holds those rows, under their header. weight is the header
 // cell of the column the table weighs its rows by, empty where a row is picked evenly.
-func Table(template, tsv, weight string) map[string]string {
+func Table(entry, tsv, weight string) map[string]string {
 	header, _, found := strings.Cut(tsv, "\n")
 	if !found {
-		panic(invariant.Broken("the rows of %s hold no header line", template))
+		panic(invariant.Broken("the rows of %s hold no header line", entry))
 	}
-	file := strings.ReplaceAll(TablePath(template), ".", "/")
+	file := strings.ReplaceAll(TablePath(entry), ".", "/")
 	firstColumn, _, _ := strings.Cut(header, "\t")
 	options := ""
 	if weight != "" {
@@ -215,13 +235,13 @@ func Table(template, tsv, weight string) map[string]string {
 	}
 }
 
-// TablePath is the category path of the table that holds the rows template wrote.
-func TablePath(template string) string { return "dataset." + template }
+// TablePath is the category path of the table that holds the rows entry wrote.
+func TablePath(entry string) string { return "dataset." + entry }
 
-// Seed is the seed template draws from in a run seeded with seed. Mixing in the template's name
-// keeps its records the same whatever else the run names; seeded output depends on this exact mix.
-func Seed(seed uint64, template string) uint64 {
+// Seed is the seed entry draws from in a run seeded with seed. Mixing in the entry's name keeps
+// its records the same whatever else the run names; seeded output depends on this exact mix.
+func Seed(seed uint64, entry string) uint64 {
 	h := fnv.New64a()
-	h.Write([]byte(template))
+	h.Write([]byte(entry))
 	return seed ^ h.Sum64()
 }

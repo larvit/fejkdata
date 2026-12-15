@@ -326,7 +326,7 @@ func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader,
 	if len(in.emits) > 0 {
 		return inputError{errors.New(`--emit sets the "repeat" of an entry of a "dataset", and the template on stdin declares none; send no template on stdin, or one whose top holds a "dataset"`)}
 	}
-	return inputError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
+	return flagError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
 }
 
 func (in invocation) writeList(modules []fs.FS, sys system, stdout io.Writer) error {

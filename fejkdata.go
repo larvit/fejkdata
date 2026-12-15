@@ -119,6 +119,8 @@ func configOf(opts []Option) (config, error) {
 // load, in New or on that first call, gives an error matching [ErrLoad]. A category that reads
 // the rows of a dataset, at /dataset, loads on the first call reaching it too: only
 // [Generator.WriteEach] and [FakeRun] hold such rows, so any other call reaching it fails, and [Generator.List] leaves it out.
+// Where the data itself holds a root category or folder named dataset, a read of /dataset reads
+// that data, so New loads such a category as any other.
 func New(opts ...Option) (*Generator, error) {
 	c, err := configOf(opts)
 	if err != nil {
@@ -128,7 +130,10 @@ func New(opts ...Option) (*Generator, error) {
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	readsRows := runplan.RowReaders(categories(data.Reads()))
+	var readsRows map[string]bool
+	if !data.HoldsRoot("dataset") {
+		readsRows = runplan.RowReaders(categories(data.Reads()))
+	}
 	root, err := data.LoadHolding(func(path string) bool { return readsRows[path] })
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)

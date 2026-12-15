@@ -87,7 +87,7 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	if err != nil {
 		return err
 	}
-	r, err := newRun(c, planned(emits))
+	r, err := newRun(c, planned(emits), nil)
 	if err != nil {
 		return err
 	}
@@ -96,23 +96,30 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	})
 }
 
-// newRun plans the run of emits over c's data and loads it, returning any error of its plan or data.
-func newRun(c config, emits []runplan.Emit) (*runOf, error) {
+// newRun plans the run of emits over c's data and inline, the template of each entry written
+// inline by its category, and loads it, returning any error of its plan or data. An error of
+// inline is the template's, and matches no ErrLoad.
+func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, error) {
 	data, err := engine.Compile(c.sources)
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
+	}
+	if err := data.Merge(entryFiles(inline)); err != nil {
+		return nil, entryError{fmt.Errorf("fejkdata: %w", err)}
 	}
 	compiled, unloaded := data.References()
 	plan, err := runplan.New(emits, categories(compiled), unloaded)
 	if err != nil {
 		return nil, runError{fmt.Errorf("fejkdata: %w", err)}
 	}
-	root, err := data.LoadHolding(plan.ReadsRows)
-	if err != nil {
+	r := &runOf{plan: plan, c: c, inline: inline}
+	if r.root, err = data.LoadHolding(r.held); err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	r := &runOf{plan: plan, c: c, root: root}
-	return r, r.dryLoad()
+	if err := r.dryLoad(); err != nil {
+		return nil, err
+	}
+	return r, nil
 }
 
 // planned is emits as entries of a run, each named by the category it renders.
@@ -133,17 +140,24 @@ func categories(compiled []engine.CategoryReads) []runplan.Category {
 }
 
 // runOf is a planned run, the config it draws with, and the data, loaded once for the whole run.
-// A template below is an entry of the run: it has a name, and renders the record at its category.
-// A category that reads a template's rows loads when a template reaching it loads, after dryLoad
-// has added those rows. dryLoad loads every template before any of its records is drawn, so the
-// workers drawing them only read root.
+// A category that reads an entry's rows loads when an entry reaching it loads, after dryLoad has
+// added those rows, and so does an entry written inline, so that dryLoad tells its mistakes from
+// the data's. dryLoad loads every entry before any of its records is drawn, so the workers drawing
+// them only read root.
 type runOf struct {
-	plan runplan.Plan
-	c    config
-	root tree.Folder
+	plan   runplan.Plan
+	c      config
+	root   tree.Folder
+	inline map[string]string // the template of each entry written inline, by its category
 }
 
-// each calls write for each template in the plan's order, with the reader of its records.
+// held reports whether the load of the run's data holds back the category at path.
+func (r *runOf) held(path string) bool {
+	_, written := r.inline[path]
+	return written || r.plan.ReadsRows(path)
+}
+
+// each calls write for each entry in the plan's order, with the reader of its records.
 func (r *runOf) each(write func(e runplan.Emit, records *runRecords) error) error {
 	for _, e := range r.plan.Emits {
 		if err := r.written(e, write); err != nil {
@@ -159,7 +173,7 @@ func (r *runOf) written(e runplan.Emit, write func(e runplan.Emit, records *runR
 	return write(e, records)
 }
 
-// runRecords reads one template's records, from its first.
+// runRecords reads one entry's records, from its first.
 type runRecords struct {
 	mu     sync.Mutex
 	reader *rowReader
@@ -179,18 +193,17 @@ func (rs *runRecords) stop() {
 	rs.reader.stop()
 }
 
-// records reads template's records, which are drawn on every CPU where count, the records its
-// caller is to read, is more than one batch after the first record. The caller stops it once it has read them.
-// It draws the template's hidden fields after its columns, and keeps them as columns only where
-// hidden is set: a child reads them in the rows dryLoad adds, and write doesn't get any. They are
-// drawn with hidden set or not, so dryLoad's records of a template are the ones write gets. Every
-// template draws them, read by a child or not, so its records stay the same whatever else the run
-// names.
+// records reads e's records, which are drawn on every CPU where count, the records its caller is
+// to read, is more than one batch after the first record. The caller stops it once it has read them.
+// It draws e's hidden fields after its columns, and keeps them as columns only where hidden is
+// set: a child reads them in the rows dryLoad adds, and write doesn't get any. They are drawn with
+// hidden set or not, so dryLoad's records of an entry are the ones write gets. Every entry draws
+// them, read by a child or not, so its records stay the same whatever else the run names.
 //
 // Each call holds a draw state of its own, with counters from 0, and seeds it for each record from
-// the seed, the template's name and the record's number, as Write seeds a row. So its next,
-// called after its write returned, still draws its own template's records, and what one record
-// draws doesn't move the next record's values.
+// the seed, the entry's name and the record's number, as Write seeds a row. So its next, called
+// after its write returned, still draws its own entry's records, and what one record draws doesn't
+// move the next record's values.
 func (r *runOf) records(e runplan.Emit, count int, hidden bool) *runRecords {
 	seed := runplan.Seed(r.c.seed, e.Name)
 	rows := rowRun{state: drawstate.New(seed, r.c.today), seed: seed, count: count}
@@ -219,42 +232,49 @@ func (r *runOf) drawer(e runplan.Emit, hidden bool) drawRow {
 	}
 }
 
-// tableRows is the rows that the table of template's records holds: its count in all, or 1 at count
+// tableRows is the rows that the table of entry's records holds: its count in all, or 1 at count
 // 0, since a table can't be empty.
-func (r *runOf) tableRows(template string) int {
+func (r *runOf) tableRows(entry string) int {
 	for _, e := range r.plan.Emits {
-		if e.Name == template {
+		if e.Name == entry {
 			return max(e.Count, 1)
 		}
 	}
 	return 1
 }
 
-// load loads what the records at category reach, so the workers that draw them only read root.
-func (r *runOf) load(category string) error {
-	if _, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, category); err != nil {
+// load loads what e's records reach, so the workers that draw them only read root.
+func (r *runOf) load(e runplan.Emit) error {
+	if _, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, e.Category); err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
 	return nil
 }
 
-// dryLoad takes one template at a time: it loads it, then renders its rows where a child reads
-// them, and one record of it otherwise, so data that fails to load fails before the first record
-// is written. It adds those rows to the data, as the table their children read.
+// dryLoad takes one entry at a time, so data that fails to load fails before the first record is
+// written, and a mistake in an entry written inline is reported as that entry's.
 func (r *runOf) dryLoad() error {
 	for _, e := range r.plan.Emits {
-		if err := r.load(e.Category); err != nil {
-			return err
+		err := r.dryLoaded(e)
+		if _, written := r.inline[e.Category]; written && err != nil {
+			return entryMistake(e, err)
 		}
-		if !r.plan.IsRead(e.Name) {
-			if _, err := r.records(e, 1, true).next(); err != nil {
-				return err
-			}
-			continue
-		}
-		if err := r.addRows(e); err != nil {
+		if err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// dryLoaded loads e, then renders its rows where a child reads them, and one record of it
+// otherwise. It adds those rows to the data, as the table e's children read.
+func (r *runOf) dryLoaded(e runplan.Emit) error {
+	if err := r.load(e); err != nil {
+		return err
+	}
+	if r.plan.IsRead(e) {
+		return r.addRows(e)
+	}
+	_, err := r.records(e, 1, true).next()
+	return err
 }

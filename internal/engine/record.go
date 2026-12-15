@@ -96,12 +96,9 @@ func RecordAt(s *drawstate.State, root *tree.Folder, path string) (Record, error
 // recordAtNode is the record n makes in row, or an error naming path.
 func recordAtNode(path string, segments []string, n tree.Node, row render.Row) (Record, error) {
 	record, err := recordOf(n)
-	if err == holdsOnlyHidden {
-		err = holdsOnlyHiddenInData
-	}
 	if errors.Is(err, ErrNoColumns) {
 		ns := grammar.IdentifierSegments(segments)
-		return Record{}, fmt.Errorf(`%s %w; render it as a column of one: {"columns":{"%s":"{/%s}"}}`, path, err, ns[len(ns)-1], path)
+		return Record{}, NoColumnsError{Path: path, Reason: err, leaf: ns[len(ns)-1]}
 	}
 	if err != nil {
 		return Record{}, fmt.Errorf("%s %w", path, err)
@@ -128,9 +125,27 @@ func tableRecord(s *drawstate.State, t *tree.Table, tail []string) (tree.Node, r
 }
 
 // ErrNoColumns matches the error for a record with no fields, naming a choice or holding every
-// field in "hidden". RecordAt's error also names the one-column record to write instead, for a
-// category.
+// field in "hidden". RecordAt's error is then a NoColumnsError.
 var ErrNoColumns = errors.New("has no fields, so no columns")
+
+// NoColumnsError is RecordAt's error for the category at Path, which makes no record with a
+// column. Reason says why, and matches ErrNoColumns. Its text also names the one-column record to
+// write instead.
+type NoColumnsError struct {
+	Path   string
+	Reason error
+	leaf   string
+}
+
+func (e NoColumnsError) Error() string {
+	reason := e.Reason
+	if reason == holdsOnlyHidden {
+		reason = holdsOnlyHiddenInData
+	}
+	return fmt.Sprintf(`%s %s; render it as a column of one: {"columns":{"%s":"{/%s}"}}`, e.Path, reason, e.leaf, e.Path)
+}
+
+func (e NoColumnsError) Unwrap() error { return e.Reason }
 
 // noColumnsError keeps its own message and matches ErrNoColumns.
 type noColumnsError string
@@ -143,7 +158,8 @@ const (
 	namesAChoice    = noColumnsError("names a choice, not a template; a record is a template whose fields are its columns")
 	holdsOnlyHidden = noColumnsError(`holds every field in "hidden", which writes no column; move one out of "hidden"`)
 
-	// holdsOnlyHiddenInData is holdsOnlyHidden for a category, whose data a caller can't edit.
+	// holdsOnlyHiddenInData is holdsOnlyHidden as NoColumnsError names it: a caller can't edit the
+	// category's data.
 	holdsOnlyHiddenInData = noColumnsError(`holds every field in "hidden", which writes no column`)
 )
 

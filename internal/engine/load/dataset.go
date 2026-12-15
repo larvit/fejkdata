@@ -39,10 +39,14 @@ func SplitDataset(v jsonvalue.Value) (d Dataset, declared bool, err error) {
 	if !isObject || !slices.Contains(top.Keys, "dataset") {
 		return Dataset{}, false, nil
 	}
+	entries, isObject := top.Fields["dataset"].(jsonvalue.Object)
+	if !isObject {
+		return Dataset{}, true, fmt.Errorf(`a field of the template being run that is named "dataset" needs another name: "dataset" declares the records a run writes, as an object of entries such as {"customers":{"repeat":100,"columns":{"id":"{seq()}"}}}, not %s`, jsonvalue.Kind(top.Fields["dataset"]))
+	}
 	if d.Output, err = datasetOutput(top); err != nil {
 		return Dataset{}, true, err
 	}
-	d.Entries, err = datasetEntries(top.Fields["dataset"], d.Output)
+	d.Entries, err = datasetEntries(entries, d.Output)
 	return d, true, err
 }
 
@@ -52,20 +56,21 @@ func datasetOutput(top jsonvalue.Object) (Output, error) {
 		return Output{}, fmt.Errorf(`the template holds %q beside "dataset", which takes only "output" beside it: each entry of a dataset holds its own "repeat" and columns, and a field of the template being run that is named "dataset" needs another name`, top.Keys[i])
 	}
 	output, err := outputOf(top.Fields)
-	if err == nil && output.Formatter == "text" {
+	switch {
+	case err != nil:
+		return Output{}, err
+	case output.Formatter == "text":
 		return Output{}, fmt.Errorf(`a dataset writes records, so the template's "output" names one of %s`, recordFormatterNames())
+	case output.Settings["table"] != "":
+		return Output{}, fmt.Errorf(`the template's "output" sets "table" for every entry, and each entry writes a table of its own; set "table" in an entry's own "output", as in {"customers":{"output":{%q:{"table":"app.customers"}}}}`, output.Formatter)
 	}
-	return output, err
+	return output, nil
 }
 
-// datasetEntries reads written, what a template holds under "dataset", as the entries of a
-// dataset whose output is of.
-func datasetEntries(written any, of Output) ([]DatasetEntry, error) {
-	entries, isObject := written.(jsonvalue.Object)
-	switch {
-	case !isObject:
-		return nil, fmt.Errorf(`dataset takes an object of entries, as in {"customers":{"repeat":100,"columns":{"id":"{seq()}"}}}, not %s`, jsonvalue.Kind(written))
-	case len(entries.Keys) == 0:
+// datasetEntries reads entries, the object a template holds under "dataset", as the entries of
+// a dataset whose output is of.
+func datasetEntries(entries jsonvalue.Object, of Output) ([]DatasetEntry, error) {
+	if len(entries.Keys) == 0 {
 		return nil, fmt.Errorf("dataset holds no entry, so the run has no record to write")
 	}
 	out := make([]DatasetEntry, 0, len(entries.Keys))
@@ -76,7 +81,20 @@ func datasetEntries(written any, of Output) ([]DatasetEntry, error) {
 		}
 		out = append(out, entry)
 	}
-	return out, nil
+	return out, checkEntryPrefixes(entries.Keys)
+}
+
+// checkEntryPrefixes refuses an entry whose name is another's followed by a dot: a read of
+// /dataset.a.b could then be the column b of a's rows or the rows of a.b.
+func checkEntryPrefixes(names []string) error {
+	for _, name := range names {
+		for _, other := range names {
+			if strings.HasPrefix(other, name+".") {
+				return fmt.Errorf("dataset holds the entries %q and %q, and a read of /dataset.%s can't tell them apart; rename one", name, other, other)
+			}
+		}
+	}
+	return nil
 }
 
 func recordFormatterNames() string {
@@ -86,8 +104,8 @@ func recordFormatterNames() string {
 // datasetEntry reads written, what the dataset holds under name, as an entry of a dataset whose
 // output is of.
 func datasetEntry(name string, written any, of Output) (DatasetEntry, error) {
-	if !isEntryName(name) {
-		return DatasetEntry{}, fmt.Errorf("dataset's entry %q is no name that a read can spell, as {/dataset.customers} spells customers; name it without a slash, a space or a bracket, and with a name on each side of a dot", name)
+	if err := checkEntryName(name); err != nil {
+		return DatasetEntry{}, err
 	}
 	object, isObject := written.(jsonvalue.Object)
 	if !isObject {
@@ -108,10 +126,20 @@ func datasetEntry(name string, written any, of Output) (DatasetEntry, error) {
 	return e, nil
 }
 
-// isEntryName reports whether name is dot-separated names that a path can spell after /dataset.
-// and that name a file: the CLI writes an entry to a file of its name.
-func isEntryName(name string) bool {
-	return !slices.Contains(strings.Split(name, "."), "") && !strings.ContainsAny(name, `/\[] `) && grammar.IsLonePath(name)
+// checkEntryName refuses a name that is not dot-separated names that a path can spell after
+// /dataset. and that name a file: the CLI writes an entry to a file of its name. Each of those
+// names is held to the rule of a category's name too, since an entry written inline becomes one.
+func checkEntryName(name string) error {
+	segments := strings.Split(name, ".")
+	if slices.Contains(segments, "") || strings.ContainsAny(name, `/\[] `) || !grammar.IsLonePath(name) {
+		return fmt.Errorf("dataset's entry %q is no name that a read can spell, as {/dataset.customers} spells customers; name it without a slash, a space or a bracket, and with a name on each side of a dot", name)
+	}
+	for _, segment := range segments {
+		if err := grammar.CheckIdentifier(segment); err != nil {
+			return fmt.Errorf("dataset's entry %q: %w", name, err)
+		}
+	}
+	return nil
 }
 
 func perOf(m map[string]any) (string, error) {

@@ -24,7 +24,7 @@ func heldColumns(t *testing.T, files map[string]string, template string, emits .
 	if err != nil {
 		t.Fatal(err)
 	}
-	r, err := newRun(c, planned(emits))
+	r, err := newRun(c, planned(emits), nil)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -33,14 +33,14 @@ func (r *runOf) addRows(e runplan.Emit) error {
 	return nil
 }
 
-// tableError is the error of a run for err, which the table of template's records failed to load
-// with. That table's file is one the run made, so where the template weighs its rows, tableError
-// names the template and its weight column, and says which record a line of the table is.
-func tableError(template, weight string, err error) error {
+// tableError is the error of a run for err, which the table of entry's records failed to load
+// with. That table's file is one the run made, so where the entry weighs its rows, tableError
+// names the entry and its weight column, and says which record a line of the table is.
+func tableError(entry, weight string, err error) error {
 	if weight == "" {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
-	return fmt.Errorf("fejkdata: %s weighs its records by %s, which must hold a number of 0 or more in each and more than 0 in one; in the table of its records, line 2 is the first record: %w", template, weight, err)
+	return fmt.Errorf("fejkdata: %s weighs its records by %s, which must hold a number of 0 or more in each and more than 0 in one; in the table of its records, line 2 is the first record: %w", entry, weight, err)
 }
 
 // rowWeight is the header cell of the column that the "weight" of the record at category names,

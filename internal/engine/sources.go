@@ -48,15 +48,30 @@ type Compiled struct {
 func Compile(sources []datafiles.Source) (Compiled, error) {
 	c := Compiled{root: tree.NewFolder(), finds: tree.NewLoadFinds(), from: map[tree.Node]datafiles.Source{}}
 	for _, src := range sources {
-		m, err := src.Manifest()
-		if err != nil {
-			return Compiled{}, loadError{err}
-		}
-		if err := c.addSource(src.Mounted(m.Namespace), m); err != nil {
-			return Compiled{}, loadError{err}
+		if err := c.Merge(src); err != nil {
+			return Compiled{}, err
 		}
 	}
 	return c, nil
+}
+
+// Merge reads src into c after the sources c holds, src winning a clash. Its error matches ErrLoad.
+func (c Compiled) Merge(src datafiles.Source) error {
+	m, err := src.Manifest()
+	if err != nil {
+		return loadError{err}
+	}
+	if err := c.addSource(src.Mounted(m.Namespace), m); err != nil {
+		return loadError{err}
+	}
+	return nil
+}
+
+// HoldsRoot reports whether c holds a category or folder of that name at its root.
+func (c Compiled) HoldsRoot(name string) bool {
+	_, compiled := c.root.Children()[name]
+	_, unloaded := c.root.Unloaded()[name]
+	return compiled || unloaded
 }
 
 func (c Compiled) addSource(src datafiles.Source, m datafiles.Manifest) error {

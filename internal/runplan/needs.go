@@ -136,11 +136,16 @@ func (p *Plan) readRows(category string, named map[string]string, rest []string)
 	return nil
 }
 
-// spell records in needs that category reads path, and in spelledBy who spelled path first.
+// spell records in needs that category reads path, and in spelledBy who spelled path first, as
+// an error names it: an entry written inline by the place the template writes it, dataset.<name>.
 func (p *Plan) spell(needs map[string]map[string]bool, category, path string) {
 	needs[category][path] = true
 	if _, spelled := p.spelledBy[path]; !spelled {
+		name, inline := strings.CutPrefix(category, EntryRoot+".")
 		p.spelledBy[path] = category
+		if inline {
+			p.spelledBy[path] = "dataset." + name
+		}
 	}
 }
 
