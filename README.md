@@ -828,9 +828,9 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
   `--list` leaves it out, and any other read of it fails. Where the data itself holds a root
   category or folder named `dataset`, `/dataset` reads that data, and a run is refused.
 
-A run that can't work is refused with exit code 2 before any row is written, and the error
-says why. Data that fails to load, such as a child reading a column its parent doesn't have,
-stops the run with exit code 1. The run holds in memory every row that a child may read, but
+A run that can't work, such as a `shop.json` whose child reads a column its parent doesn't
+have, is refused with exit code 2 before any row is written, and the error says why. A
+category of your data that fails to load stops the run with exit code 1. The run holds in memory every row that a child may read, but
 of each only the first column, the `weight` column and the columns a child reads. Where that
 leaves a row as one empty cell, it keeps all that template's columns. A million orders kept
 with two columns take about 50 MB.
