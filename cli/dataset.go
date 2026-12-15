@@ -25,7 +25,8 @@ type member struct {
 // that order, and a dataset's entries are written in theirs.
 type object []member
 
-// objectOf reads text as a JSON object. isObject is false where it is any other value.
+// objectOf reads text as a JSON object. isObject is false where it is any other value, or holds
+// text after the object.
 func objectOf(text string) (o object, isObject bool) {
 	d := json.NewDecoder(strings.NewReader(text))
 	d.UseNumber()
@@ -39,6 +40,12 @@ func objectOf(text string) (o object, isObject bool) {
 			return nil, false
 		}
 		o = append(o, member{key.(string), value})
+	}
+	if _, err := d.Token(); err != nil {
+		return nil, false
+	}
+	if _, err := d.Token(); err != io.EOF {
+		return nil, false
 	}
 	return o, true
 }
@@ -325,7 +332,7 @@ type entryWriters struct {
 	create func(folder, name string) (io.WriteCloser, error)
 	stdout io.Writer
 	opened bool
-	files  []io.Closer
+	file   io.Closer // the entry being written, where --out-dir gives each its own
 }
 
 func (w *entryWriters) open(name string) (io.Writer, error) {
@@ -333,20 +340,33 @@ func (w *entryWriters) open(name string) (io.Writer, error) {
 	if !w.in.outDirSet {
 		return w.stdout, nil
 	}
+	if err := w.closeFile(); err != nil {
+		return nil, err
+	}
 	file, err := w.create(w.in.outDir, name+"."+w.in.format)
 	if err != nil {
 		return nil, err
 	}
-	w.files = append(w.files, file)
+	w.file = file
 	return file, nil
 }
 
-// closed closes the files and returns err, the error WriteEach returned, with any error of a
-// close. A dataset the library refuses is misuse, and so is a mistake in an entry written inline.
-func (w *entryWriters) closed(err error) error {
-	for _, file := range w.files {
-		err = errors.Join(err, file.Close())
+// closeFile closes the file of the entry written last. WriteEach finishes an entry before it opens
+// the next, so one file is open at a time, however many entries the dataset holds.
+func (w *entryWriters) closeFile() error {
+	if w.file == nil {
+		return nil
 	}
+	file := w.file
+	w.file = nil
+	return file.Close()
+}
+
+// closed closes the last file and returns err, the error WriteEach returned, with any error of
+// that close. A dataset the library refuses is misuse, and so is a mistake in an entry written
+// inline.
+func (w *entryWriters) closed(err error) error {
+	err = errors.Join(err, w.closeFile())
 	if errors.Is(err, fejkdata.ErrRun) || !w.opened && isEntryMistake(err) {
 		return inputError{err}
 	}
