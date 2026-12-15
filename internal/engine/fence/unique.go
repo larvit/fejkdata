@@ -124,8 +124,6 @@ func (a Pool) times(b Pool) Pool {
 		return a
 	case b.Doubt != "":
 		return b
-	case a.Paths == 0 || b.Paths == 0:
-		return Pool{}
 	}
 	return Pool{Paths: a.Paths * b.Paths}
 }
@@ -165,7 +163,7 @@ func countFiltered(d *tree.ValueDraw) Pool {
 		from, to := d.Index().Span(d.Lo().N(), d.Hi().N())
 		n = to - from
 	}
-	if d.MayFallBack() || n == 0 {
+	if d.MayFallBack() {
 		n++
 	}
 	return Pool{Paths: float64(n)}
@@ -211,7 +209,7 @@ func readsOwnColumns(t *tree.Table) bool {
 		if o.Token().Kind == grammar.LiteralRun {
 			continue
 		}
-		if o.Token().Kind != grammar.PathRead || o.Draw() != nil || !ownColumns(t, o.AlternativeLeaves()) {
+		if o.Token().Kind != grammar.PathRead || !ownColumns(t, o.AlternativeLeaves()) {
 			return false
 		}
 	}
