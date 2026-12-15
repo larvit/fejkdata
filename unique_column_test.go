@@ -405,17 +405,11 @@ func TestABooleanUniqueOutsideAColumnNamesTheFieldsFix(t *testing.T) {
 	}
 }
 
-func TestUniqueColumnTakesANullInAnyNumberOfRowsAndAnEmptyTextInOne(t *testing.T) {
-	u := &uniqueRows{redrawn: []*redrawnColumn{{}}}
-	null, empty := []uint64{valueHash(Column{Null: true})}, []uint64{valueHash(Column{})}
-	if u.admit(null) != nil || u.admit(null) != nil {
-		t.Error("a second null row was not admitted")
-	}
-	if u.admit(empty) != nil {
-		t.Error("the first empty text was not admitted")
-	}
-	if u.admit(empty) == nil {
-		t.Error("a second empty text was admitted")
+func TestUniqueColumnPrintsANullItemAsAnEmptyTextInOneRow(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{w}","w":["a","b","c",null,null,null,null,null],"unique":true}`, 4))
+	wantAllDifferent(t, rows)
+	if len(rows) != 4 {
+		t.Errorf("wrote %d rows, want 4", len(rows))
 	}
 }
 

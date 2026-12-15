@@ -77,6 +77,15 @@ class Render(unittest.TestCase):
 	def test_a_separator_that_looks_like_a_flag_is_a_value(self) -> None:
 		self.assertEqual(fejkdata.render("x", seed=1, today=DAY, repeat=2, separator="--"), "x--x")
 
+	def test_a_unique_column_prints_each_value_once_and_refuses_a_row_too_many(self) -> None:
+		template = '{"columns": {"code": {"format": "{letter}{digit}", "letter": ["A", "B"], "digit": ["1", "2", "3"], "unique": true}}}'
+		written = fejkdata.render(template, seed=1, today=DAY, repeat=6, format="csv")
+		self.assertEqual(sorted(written.split()), ["A1", "A2", "A3", "B1", "B2", "B3", "code"])
+		with self.assertRaises(fejkdata.FejkdataError) as raised:
+			fejkdata.render(template, seed=1, today=DAY, repeat=7, format="csv")
+		self.assertEqual(raised.exception.returncode, 2)
+		self.assertIn("{seq()}", str(raised.exception))
+
 	def test_an_empty_table_is_passed_and_the_cli_refuses_it(self) -> None:
 		with self.assertRaises(fejkdata.FejkdataError) as raised:
 			fejkdata.render('{"columns": {"code": "x"}}', seed=1, today=DAY, format="sql", table="")

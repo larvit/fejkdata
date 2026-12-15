@@ -125,6 +125,16 @@ test("an output longer than a JavaScript string holds is refused, each time, and
 	assert.equal(fejkdata.render("{/misc.territory[SE].alpha2}", { seed: 1, today: DAY }), "SE");
 });
 
+test("a unique column prints each value once, and a row too many is misuse", () => {
+	const template = '{"columns":{"code":{"format":"{letter}{digit}","letter":["A","B"],"digit":["1","2","3"],"unique":true}}}';
+	const written = fejkdata.render(template, { seed: 1, today: DAY, repeat: 6, format: "csv" });
+	assert.deepEqual(written.split("\n").filter(Boolean).sort(), ["A1", "A2", "A3", "B1", "B2", "B3", "code"]);
+	assert.throws(
+		() => fejkdata.render(template, { seed: 1, today: DAY, repeat: 7, format: "csv" }),
+		(error) => error instanceof FejkdataError && error.exitCode === 2 && /\{seq\(\)\}/.test(error.message),
+	);
+});
+
 test("an error leaves out the CLI's advice about a shell", () => {
 	assert.throws(
 		() => fejkdata.render("{/sv_SE.personnummer-12}", { seed: 1, today: DAY, format: "csv" }),

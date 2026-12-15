@@ -96,7 +96,8 @@ const redraws = 100
 const seqFix = "add {seq()} to the column's format, which makes every value new"
 
 // ErrTooManyRows marks a run that asks a unique column for more rows than the column has
-// values for. The run stops before it writes anything.
+// values for. Such a run stops before it writes anything, save where a row drawn again finds
+// no new value: that stops the run at the row.
 var ErrTooManyRows = errors.New("fejkdata: a unique column has too few values for the run's rows")
 
 type tooManyRows struct{ error }
@@ -172,14 +173,12 @@ func (u *uniqueRows) admit(keys []uint64) *redrawnColumn {
 		return nil
 	}
 	for j, c := range u.redrawn {
-		if keys[j] != nullKey && c.seen.has(keys[j]) {
+		if c.seen.has(keys[j]) {
 			return c
 		}
 	}
 	for j, c := range u.redrawn {
-		if keys[j] != nullKey {
-			c.seen.add(keys[j])
-		}
+		c.seen.add(keys[j])
 	}
 	return nil
 }
@@ -213,24 +212,18 @@ func (d dealOrder) Swap(i, j int) {
 	d.rings[i], d.rings[j] = d.rings[j], d.rings[i]
 }
 
-// nullKey is the key of a null. A null is no value, so any number of rows may print one, as a
-// database's unique index takes any number of NULLs.
-const nullKey = 0
-
-// valueHash is nullKey for a null, and the FNV-1a hash of any other c's text. It is the same
-// in every process, so a run's bytes don't depend on a hash's seed.
+// valueHash is the FNV-1a hash of c's text. It is the same in every process, so a run's bytes
+// don't depend on a hash's seed. A null item that a unique column reads arrives as an empty
+// text, so c is never a null here.
 func valueHash(c Column) uint64 {
-	if c.Null {
-		return nullKey
-	}
 	h := uint64(14695981039346656037)
 	for i := 0; i < len(c.Value); i++ {
 		h = (h ^ uint64(c.Value[i])) * 1099511628211
 	}
-	return max(h, nullKey+1)
+	return h
 }
 
 // spent is the error of row i, which printed an earlier row's value in c in every redraw.
 func (c *redrawnColumn) spent(i int) error {
-	return fmt.Errorf("fejkdata: column %q is unique, and row %d printed a value of an earlier row in each of %d draws: the values no row has printed are too few, or too unlikely, for a draw to find one; ask for fewer rows, or %s", c.Name, i+1, redraws+1, seqFix)
+	return tooManyRows{fmt.Errorf("fejkdata: column %q is unique, and row %d printed a value of an earlier row in each of %d draws: the values no row has printed are too few, or too unlikely, for a draw to find one; ask for fewer rows, or %s", c.Name, i+1, redraws+1, seqFix)}
 }
