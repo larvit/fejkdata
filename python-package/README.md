@@ -44,7 +44,8 @@ no_shipped_data=False, separator=None, null_text=None)` returns a `str`.
 - `table` is the table `"sql"` and `"pgcopy"` write to. A dot puts it in a schema, so
   `"auth.users"` writes `"auth"."users"`. Without `table`, `{/sv_SE.person}` writes
   to the table `person`, its last segment without any `[…]` selector, and any other record
-  to `records`. Any other format ignores `table`.
+  to `records`. An entry of a [`dataset`](#linked-rows) writes to the table it is named after.
+  Any other format ignores `table`.
 - `data_path` is a folder of your own categories, as a string or a `pathlib.Path`, or a list
   of them. The folders layer over the shipped data, and the last one wins on a clash.
 - `no_shipped_data=True` loads only the `data_path` folders.
@@ -79,9 +80,12 @@ INSERT INTO "people" ("first", "last") VALUES ('Maryam', 'Frimodig'),('Thomas', 
 
 ```
 
-A template can also declare several record templates under `dataset`, where one reads the rows
-of another. Each entry sets its own `repeat`. Give `sql` or `pgcopy` where there are several
-entries, since `csv` and the other formats can't tell the entries' rows apart:
+### Linked rows
+
+A template can hold several record templates under the key `dataset`. Each one is an entry,
+and an entry can read the rows of another. Each entry sets its own `repeat`, so the `repeat`
+argument is refused. Several entries need `sql` or `pgcopy`, since the other formats can't
+tell the entries' rows apart:
 
 ```python
 shop = {
