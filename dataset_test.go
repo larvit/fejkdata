@@ -141,6 +141,9 @@ func TestWriteEachRefuses(t *testing.T) {
 					t.Errorf("WriteEach = %v, want it to hold %q", err, want)
 				}
 			}
+			if strings.Contains(err.Error(), "dataset entry") {
+				t.Errorf("WriteEach = %v, want each entry named as the template writes it", err)
+			}
 			if len(out) != 0 {
 				t.Errorf("WriteEach opened %v before it failed, want no writer opened", out)
 			}
