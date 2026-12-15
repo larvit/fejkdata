@@ -107,7 +107,7 @@ func (r *rowReader) redraw(i int, c *redrawnColumn) (row, error) {
 			return drawn, nil
 		}
 	}
-	return row{}, c.spent(i)
+	return row{}, r.rows.unique.spent(c, i)
 }
 
 // keepAhead ends the workers where rows.state, after row i, doesn't count as their rows do.

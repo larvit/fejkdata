@@ -17,6 +17,7 @@ import (
 // prints an earlier row's value is drawn again whole, by the run's rowReader.
 type uniqueRows struct {
 	seed    uint64
+	entry   string // the emit or dataset entry the rows are, which an error names; "" under Write and FakeRows
 	dealt   []*dealtColumn
 	redrawn []*redrawnColumn
 }
@@ -96,8 +97,9 @@ const redraws = 100
 const seqFix = "add {seq()} to the column's format, which makes every value new"
 
 // ErrTooManyRows marks a run that asks a unique column for more rows than the column has
-// values for. Such a run stops before it writes anything, save where a row drawn again finds
-// no new value: that stops the run at the row.
+// values for. A run of a known row count stops before it writes anything. Any other run, such
+// as FakeRows draws, stops at the row that has no value left. So does a run where a row drawn
+// again finds no new value.
 var ErrTooManyRows = errors.New("fejkdata: a unique column has too few values for the run's rows")
 
 type tooManyRows struct{ error }
@@ -105,8 +107,8 @@ type tooManyRows struct{ error }
 func (tooManyRows) Is(target error) bool { return target == ErrTooManyRows }
 
 // newUniqueRows is nil for a record with no unique column.
-func newUniqueRows(record engine.Record, seed uint64) *uniqueRows {
-	u := &uniqueRows{seed: seed}
+func newUniqueRows(record engine.Record, seed uint64, entry string) *uniqueRows {
+	u := &uniqueRows{seed: seed, entry: entry}
 	for _, c := range record.UniqueColumns() {
 		if c.Values != nil {
 			u.dealt = append(u.dealt, &dealtColumn{UniqueColumn: c})
@@ -142,7 +144,15 @@ func (u *uniqueRows) refuse(rows int) error {
 	if short == nil {
 		return nil
 	}
-	return tooManyRows{errors.Join(short...)}
+	return u.tooMany(errors.Join(short...))
+}
+
+// tooMany is err, which matches ErrTooManyRows and names the rows' entry where they have one.
+func (u *uniqueRows) tooMany(err error) error {
+	if u.entry == "" {
+		return tooManyRows{fmt.Errorf("fejkdata: %w", err)}
+	}
+	return tooManyRows{fmt.Errorf("fejkdata: %s: %w", u.entry, err)}
 }
 
 // place gives r, row i's record, its value in each dealt column, and returns the hash of its
@@ -154,7 +164,7 @@ func (u *uniqueRows) place(r *Record, i int) ([]uint64, error) {
 	for _, c := range u.dealt {
 		order := c.dealing(u.seed)
 		if i >= len(order) {
-			return nil, fmt.Errorf("fejkdata: column %q is unique and prints %d values, so it has none left for row %d; %s", c.Name, len(order), i+1, seqFix)
+			return nil, u.tooMany(fmt.Errorf("column %q is unique and prints %d values, so it has none left for row %d; %s", c.Name, len(order), i+1, seqFix))
 		}
 		r.columns[c.Index].Value = order[i]
 	}
@@ -224,6 +234,6 @@ func valueHash(c Column) uint64 {
 }
 
 // spent is the error of row i, which printed an earlier row's value in c in every redraw.
-func (c *redrawnColumn) spent(i int) error {
-	return tooManyRows{fmt.Errorf("fejkdata: column %q is unique, and row %d printed a value of an earlier row in each of %d draws: the values no row has printed are too few, or too unlikely, for a draw to find one; ask for fewer rows, or %s", c.Name, i+1, redraws+1, seqFix)}
+func (u *uniqueRows) spent(c *redrawnColumn, i int) error {
+	return u.tooMany(fmt.Errorf("column %q is unique, and row %d printed a value of an earlier row in each of %d draws: the values no row has printed are too few, or too unlikely, for a draw to find one; ask for fewer rows, or %s", c.Name, i+1, redraws+1, seqFix))
 }

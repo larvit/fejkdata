@@ -224,7 +224,7 @@ func (r *runOf) unique(e runplan.Emit, seed uint64) *uniqueRows {
 	if err != nil {
 		return nil
 	}
-	return newUniqueRows(record, seed)
+	return newUniqueRows(record, seed, e.Name)
 }
 
 func (r *runOf) drawer(e runplan.Emit, hidden bool, unique *uniqueRows) drawRow {
@@ -307,7 +307,7 @@ func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 		return inline && (errors.As(err, &none) || strings.Contains(err.Error(), runplan.EntryRoot)), err
 	}
 	if err := r.unique(e, 0).refuse(e.Count); err != nil {
-		return inline, fmt.Errorf("fejkdata: %s: %w", e.Name, err)
+		return inline, err
 	}
 	if r.plan.IsRead(e) {
 		err := r.addRows(e)

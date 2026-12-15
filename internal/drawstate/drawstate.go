@@ -70,7 +70,11 @@ func DealRand(run uint64, column int) *rand.Rand {
 }
 
 // Restore sets s's counters to counts, a copy Counts returned: the row drawn since is drawn again.
-func (s *State) Restore(counts map[string]uint64) { s.counters = maps.Clone(counts) }
+// It refills the map in place, since the generator that Rows hands it to counts on in it.
+func (s *State) Restore(counts map[string]uint64) {
+	clear(s.counters)
+	maps.Copy(s.counters, counts)
+}
 
 func mix(z uint64) uint64 {
 	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9

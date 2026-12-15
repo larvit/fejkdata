@@ -3,6 +3,7 @@ package fence
 import (
 	"fmt"
 	"math"
+	"slices"
 
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -227,10 +228,12 @@ func ownColumns(t *tree.Table, leaves []tree.Node) bool {
 }
 
 // countCells counts the rows of t, each times what its template cells in the columns counted print.
+// It walks the cells in order, so every load returns the doubt of the first row that has one.
 func (p *poolCount) countCells(t *tree.Table, counted func(col int) bool) Pool {
 	width := len(t.Rows().Header())
+	cells := t.CellTemplates()
 	extra := map[int]Pool{}
-	for at, cell := range t.CellTemplates() {
+	for _, at := range sortedKeys(cells) {
 		row, col := at/width, at%width
 		if !counted(col) {
 			continue
@@ -239,16 +242,26 @@ func (p *poolCount) countCells(t *tree.Table, counted func(col int) bool) Pool {
 		if !seen {
 			v = Pool{Paths: 1}
 		}
-		extra[row] = v.times(p.count(cell))
+		extra[row] = v.times(p.count(cells[at]))
 	}
 	total := Pool{Paths: float64(t.Rows().Len() - len(extra))}
-	for _, v := range extra {
+	for _, row := range sortedKeys(extra) {
+		v := extra[row]
 		if v.Doubt != "" {
 			return v
 		}
 		total.Paths += v.Paths
 	}
 	return total
+}
+
+func sortedKeys[V any](m map[int]V) []int {
+	keys := make([]int, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	return keys
 }
 
 // endless is true of a pool a seq makes: counted, and never spent.
