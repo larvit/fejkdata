@@ -156,6 +156,8 @@ func TestWriteEachReportsAMistakeInAnEntryWrittenInlineAsTheTemplates(t *testing
 		{"a read under /run", `{ "output": "csv", "dataset": { "customers": { "columns": { "id": "1" } }, "orders": { "columns": { "c": "{/run.customers.id}" } } } }`,
 			[]string{"dataset.orders.c", "/dataset.customers.id", "no longer at /run"}},
 		{"a call left open", `{ "output": "csv", "dataset": { "app.orders": { "columns": { "c": "{upper(}" } } } }`, []string{`dataset.app.orders: field "c"`}},
+		{"a weight that is no number", `{ "output": "csv", "dataset": { "p": { "repeat": 2, "weight": "w", "columns": { "id": "{seq()}", "w": "abc" } }, "q": { "repeat": 2, "columns": { "x": "{/dataset.p.id}" } } } }`,
+			[]string{"p weighs its records by w", `weight "abc"`}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			out, _, err := writeEach(t, nil, tc.template)
@@ -171,6 +173,44 @@ func TestWriteEachReportsAMistakeInAnEntryWrittenInlineAsTheTemplates(t *testing
 				t.Errorf("WriteEach = %v, want the entry named as the template writes it", err)
 			}
 		})
+	}
+}
+
+func TestWriteEachTellsAnEntryWrittenInlineWithNoFieldsToGiveItColumns(t *testing.T) {
+	_, _, err := writeEach(t, nil, `{ "output": "csv", "dataset": { "o": { "repeat": 1, "format": "abc" } } }`)
+	if !errors.Is(err, ErrNoColumns) || errors.Is(err, ErrLoad) {
+		t.Fatalf("WriteEach = %v, want an ErrNoColumns that is no ErrLoad", err)
+	}
+	for _, want := range []string{`dataset's "o"`, `{"o":{"columns":`} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("WriteEach = %v, want it to hold %q", err, want)
+		}
+	}
+	for _, banned := range []string{"{/dataset.o}", "dataset entry"} {
+		if strings.Contains(err.Error(), banned) {
+			t.Errorf("WriteEach = %v, want no %q, which reads the entry's rows rather than gives it columns", err, banned)
+		}
+	}
+}
+
+func TestWriteEachNamesAnEntryThatRendersNoCategoryAndTheCategory(t *testing.T) {
+	_, _, err := writeEach(t, runData, `{ "output": "csv", "dataset": { "ids": { "format": "{/customers.id}" } } }`)
+	if err == nil || !strings.Contains(err.Error(), `ids renders customers.id`) || strings.Contains(err.Error(), "template ") {
+		t.Errorf("WriteEach = %v, want it to name the entry ids and what it renders, and no template", err)
+	}
+}
+
+func TestNewLoadsAndListsDataHoldingADatasetRootAsAnyOtherData(t *testing.T) {
+	f, err := New(WithDataPath(writeData(t, map[string]string{"dataset/names": `["Bo"]`, "greet": `"hi {/dataset.names}"`})), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatalf("New = %v, want data whose own dataset folder a category reads to load", err)
+	}
+	if list := f.List(); !slices.Contains(list, "greet") {
+		t.Errorf("List = %v, want greet, which reads the data's own dataset folder", list)
+	}
+	_, err = New(WithDataPath(writeData(t, map[string]string{"dataset/names": `["Bo"]`, "greet": `"hi {/dataset.nope}"`})), WithSeed(1), onTestDay)
+	if !errors.Is(err, ErrLoad) {
+		t.Errorf("New = %v, want an ErrLoad for a read of a path the data's own dataset folder lacks", err)
 	}
 }
 

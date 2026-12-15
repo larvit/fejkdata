@@ -91,6 +91,10 @@ func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
 		{"--table with no entry before its target", shopDataset, []string{"--table", "t"}, []string{"--table customers=<target>"}},
 		{"--separator", shopDataset, []string{"--separator", ","}, []string{"--separator"}},
 		{"a dataset with no record format", `{ "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, []string{"--format", `"output"`}},
+		{"a dataset written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } } }, "dataset": [] }`, nil, []string{`"dataset" twice`}},
+		{"an entry written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } }, "a": { "columns": { "id": "2" } } } }`, []string{"--emit", "a=2"}, []string{`"a" twice`}},
+		{"--format beside an entry's output of another format", `{ "output": "sql", "dataset": { "orders": { "output": { "sql": { "table": "t" } }, "columns": { "id": "1" } } } }`, []string{"--format", "csv"},
+			[]string{"--format csv", `"orders"`, `"output"`}},
 		{"a read of an entry the dataset lacks", `{ "output": "sql", "dataset": { "orders": { "columns": { "c": "{/dataset.customers.id}" } } } }`, nil,
 			[]string{"/dataset.customers.id", "the rows this run wrote", "not a category"}},
 		{"a mistake in an entry written inline", `{ "output": "sql", "dataset": { "orders": { "columns": { "c": "{/run.customers.id}" } } } }`, nil,
@@ -112,8 +116,15 @@ func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
 
 func TestRunFailsOnADatasetEntryWithNoColumnsAsOnALoneReferenceWithNone(t *testing.T) {
 	code, out, errb := runOut(`{ "output": "sql", "dataset": { "a": { "format": "x" } } }`, "--no-shipped-data", "--seed", "1")
-	if code != 1 || out != "" || !strings.Contains(errb, "dataset.a has no fields") {
-		t.Errorf("run = %d, %q, stderr %q; want exit 1 naming dataset.a", code, out, errb)
+	if code != 1 || out != "" || !strings.Contains(errb, `dataset's "a" has no fields`) {
+		t.Errorf("run = %d, %q, stderr %q; want exit 1 naming the entry a", code, out, errb)
+	}
+}
+
+func TestRunLeadsWithTheFieldNamedDatasetWhereItHoldsNoEntries(t *testing.T) {
+	code, out, errb := runOut(`{"format":"{dataset}","dataset":["a","b"]}`, "--no-shipped-data", "--seed", "1")
+	if code != 2 || out != "" || !strings.HasPrefix(errb, `fejkdata: a field of the template being run that is named "dataset" needs another name`) || strings.Contains(errb, "--format") {
+		t.Errorf("run = %d, %q, stderr %q; want exit 2 leading with the field named dataset, and no --format", code, out, errb)
 	}
 }
 
