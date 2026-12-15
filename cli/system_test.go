@@ -46,3 +46,25 @@ func TestAnOperandIsAFileWhereTheSystemSaysSo(t *testing.T) {
 		t.Errorf("run = %d, stderr %q, want 2 naming %q", code, errb.String(), want)
 	}
 }
+
+func TestOutDirClosesAnEntrysFileBeforeItCreatesTheNext(t *testing.T) {
+	var files []*memoryFile
+	sys := machine(1, testDay)
+	sys.create = func(_, name string) (io.WriteCloser, error) {
+		for _, earlier := range files {
+			if !earlier.closed {
+				t.Errorf("%s is created while an earlier entry's file is open", name)
+			}
+		}
+		files = append(files, &memoryFile{})
+		return files[len(files)-1], nil
+	}
+	stdin := `{ "output": "csv", "dataset": { "a": { "columns": { "x": "1" } }, "b": { "columns": { "x": "2" } }, "c": { "columns": { "x": "3" } } } }`
+	var out, errb bytes.Buffer
+
+	code := run("fejkdata", nil, []string{"--no-shipped-data", "--out-dir", "nowhere"}, sys, strings.NewReader(stdin), &out, &errb)
+
+	if code != 0 || len(files) != 3 || !files[2].closed {
+		t.Errorf("run = %d, %d files, stderr %q; want 0 and three files, the last closed", code, len(files), errb.String())
+	}
+}
