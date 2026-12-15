@@ -589,7 +589,7 @@ function runBlocks(markdown) {
 }
 
 test("the package's README prints what its text blocks show", () => {
-	assert.equal(runBlocks(readFileSync(new URL("./README.md", import.meta.url), "utf8")), 9);
+	assert.equal(runBlocks(readFileSync(new URL("./README.md", import.meta.url), "utf8")), 10);
 });
 
 test("the repository's README prints what its text blocks show", () => {

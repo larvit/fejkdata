@@ -255,7 +255,7 @@ class ReadmeExamples(unittest.TestCase):
 
 	def test_the_package_s_readme(self) -> None:
 		readme = pathlib.Path(__file__).with_name("README.md").read_text(encoding="utf-8")
-		self.assertEqual(self.run_blocks(readme), 4)
+		self.assertEqual(self.run_blocks(readme), 5)
 
 	def test_the_repository_s_readme(self) -> None:
 		readme = pathlib.Path(__file__).parent.with_name("README.md").read_text(encoding="utf-8")
