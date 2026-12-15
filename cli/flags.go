@@ -93,8 +93,8 @@ func ParseRepeat(text string) (int, error) {
 // is read as a float64, which holds each whole number up to it exactly.
 const maxRowCount = 1<<53 - 1
 
-// parseRowCount reads --repeat, which sets the template's "repeat", so it takes the counts that
-// key does. The run streams each render, so the count costs time, not memory.
+// parseRowCount reads the count of --repeat or --emit, which sets a "repeat", so it takes the
+// counts that key does. The run streams each render, so the count costs time, not memory.
 func parseRowCount(text string) (int, error) {
 	n, err := strconv.Atoi(text)
 	if err != nil || n < 0 || n > maxRowCount {
@@ -266,8 +266,8 @@ func (in invocation) awaitsTemplate() bool {
 	return !in.formatSet && !in.templateRead
 }
 
-// checkTable rejects a --table outside --emit that is empty or leaves a name beside a dot empty,
-// under a format that writes to a table. checkEmitFlags checks a --table under --emit.
+// checkTable rejects a --table that is empty or leaves a name beside a dot empty, under a format
+// that writes to a table. entryTable checks a --table beside a dataset or --emit.
 func (in invocation) checkTable(f recordFormat) error {
 	switch {
 	case in.list || !in.tableSet || f.target == "" || in.dataset || len(in.emits) > 0:
