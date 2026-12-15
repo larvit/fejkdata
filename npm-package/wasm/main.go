@@ -9,7 +9,6 @@ package main
 
 import (
 	"errors"
-	"io"
 	"io/fs"
 	"strings"
 	"syscall/js"
@@ -112,13 +111,26 @@ func given(flag string, option js.Value) []string {
 }
 
 // compiles returns a check that the CLI takes template under the --format flag given, if any,
-// over the modules it is given: a run of no render.
+// over the modules it is given. A dataset refuses --repeat, so its run starts and stops at its
+// first write, and any other template's is a run of no render.
 func compiles(format []string, template string) func([]fs.FS) error {
-	flags := append([]string{"--seed", "0", "--today", anyDay.Format(time.DateOnly), "--repeat", "0"}, format...)
+	flags := append([]string{"--seed", "0", "--today", anyDay.Format(time.DateOnly)}, format...)
+	if objectTop(template)["dataset"] == nil {
+		flags = append(flags, "--repeat", "0")
+	}
 	return func(modules []fs.FS) error {
-		return cli.Execute(flags, strings.NewReader(template), io.Discard, modules...).Err
+		run := cli.Execute(flags, strings.NewReader(template), noWrite{}, modules...)
+		if run.Stage == cli.StageOutput {
+			return nil
+		}
+		return run.Err
 	}
 }
+
+// noWrite refuses every write, so that a run stops once it has loaded.
+type noWrite struct{}
+
+func (noWrite) Write([]byte) (int, error) { return 0, errors.New("no output is kept") }
 
 // maxOutput is the shortest string limit among the JavaScript engines, V8's, in UTF-16 units. A
 // text holds at least as many UTF-8 bytes as UTF-16 units, so a text within it in bytes fits.

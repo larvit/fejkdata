@@ -136,12 +136,16 @@ function fake(run, path, options) {
 const READ = { integer: BigInt, number: Number, boolean: (text) => text === "true", string: String };
 
 function records(run, template, options) {
-	const { seed, today, repeat = 1 } = drawOptions(options);
+	const { seed, today, repeat } = drawOptions(options);
 	const text = typeof template === "object" && template !== null ? JSON.stringify(template) : template;
 	if (typeof text !== "string") {
 		throw new TypeError("fejkdata: a record template is JSON text or an object");
 	}
-	const { names, types, values } = answer(run(...drawArguments(seed, today), String(repeat), text));
+	const drawn = answer(run(...drawArguments(seed, today), given(repeat), text));
+	return drawn.entries ? Object.fromEntries(drawn.entries.map((entry) => [entry.name, rowsOf(entry)])) : rowsOf(drawn);
+}
+
+function rowsOf({ names, types, values }) {
 	const reads = types.map((type) => READ[type]);
 	const rows = [];
 	for (let i = 0; i < values.length; i += names.length) {

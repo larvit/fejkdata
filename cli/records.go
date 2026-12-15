@@ -63,18 +63,19 @@ func listNames(names []string) string {
 
 // RecordDrawer draws the records that template writes under --format, one per call and in row
 // order: the record a path names where template is one reference from the root and nothing
-// else, else template's own columns.
+// else, else template's own columns. It draws past the template's own "repeat", which its caller
+// reads to count the records.
 func RecordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Record, error), error) {
 	return parseInput(template).drawer(f)
 }
 
 func (src input) drawer(f *fejkdata.Generator) (func() (*fejkdata.Record, error), error) {
 	if src.record == "" {
-		// NewRecordTemplate refuses what FakeRows doesn't read: the template's own "repeat".
-		if _, err := f.NewRecordTemplate(src.template); err != nil {
+		draw, err := f.FakeRows(src.template)
+		if err != nil {
 			return nil, templateError(spacedReference(src.template, err))
 		}
-		return f.FakeRows(src.template)
+		return draw, nil
 	}
 	draw, err := f.FakeRows(`{"format":` + jsonText("{/"+src.record+"}") + "}")
 	if err != nil {

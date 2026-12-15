@@ -79,6 +79,27 @@ INSERT INTO "people" ("first", "last") VALUES ('Maryam', 'Frimodig'),('Thomas', 
 
 ```
 
+A template can also declare several record templates under `dataset`, where one reads the rows
+of another. Each entry sets its own `repeat`. Give `sql` or `pgcopy` where there are several
+entries, since `csv` and the other formats can't tell the entries' rows apart:
+
+```python
+shop = {
+    "dataset": {
+        "customers": {"columns": {"id": "{seq()}", "name": "{/sv_SE.person.first}"}, "repeat": 2},
+        "orders": {"columns": {"id": "{seq()}", "customer": "{/dataset.customers.id}"}, "repeat": 3},
+    },
+    "output": "sql",
+}
+print(fejkdata.render(json.dumps(shop), seed=1, today="2026-01-15"))
+```
+
+```text
+INSERT INTO "customers" ("id", "name") VALUES ('1', 'Claudia'),('2', 'Catrin');
+INSERT INTO "orders" ("id", "customer") VALUES ('1', '2'),('2', '1'),('3', '2');
+
+```
+
 ## Paths
 
 `paths(*, data_path=None, no_shipped_data=False)` returns every path the data offers, as a

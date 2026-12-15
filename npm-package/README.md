@@ -152,7 +152,8 @@ Hej {/sv_SE.first-name} true
 ## Rows as objects
 
 `records(template, { seed, today, repeat })` draws rows of a record template. The template
-is JSON text or an object. A lone reference such as `"{/sv_SE.address}"` is allowed too,
+is JSON text or an object. Without the `repeat` option, an object keeps the `repeat` at its
+top, and any other template draws one row. A lone reference such as `"{/sv_SE.address}"` is allowed too,
 and draws that path's record. Each row is an object with a key per column, in the template's
 order. JavaScript puts a key that is a whole number, such as `"2"`, before the others.
 
@@ -208,6 +209,40 @@ street street-number postal-code locality municipality region
 
 `JSON.stringify` and the snapshots of Node's test runner throw on a `bigint`. Turn it into a
 string first, such as with `String(row.id)`.
+
+### Linked rows
+
+A template can declare several record templates under `dataset`, where one reads the rows of
+another. `records` then returns an object with each entry's rows under its name. Each entry
+sets its own `repeat`, so the `repeat` option is refused.
+
+```js
+import { load } from "@larvit/fejkdata";
+
+const fejkdata = await load();
+const { customers, orders } = fejkdata.records({
+	dataset: {
+		customers: { columns: { id: "{seq()}", name: "{/sv_SE.person.first}" }, repeat: 2 },
+		orders: { columns: { id: "{seq()}", customer: "{/dataset.customers.id}" }, repeat: 3 },
+	},
+}, { seed: 1, today: "2026-01-15" });
+console.log(JSON.stringify(customers));
+console.log(JSON.stringify(orders));
+```
+
+```text
+[{"id":"1","name":"Claudia"},{"id":"2","name":"Catrin"}]
+[{"id":"1","customer":"2"},{"id":"2","customer":"1"},{"id":"3","customer":"2"}]
+```
+
+Every `customer` is the `id` of one of the customers. The README says what an entry can hold
+under [Linked templates](https://github.com/larvit/fejkdata#linked-templates).
+
+`render` writes such a template too. Give it `sql` or `pgcopy` where it has several entries,
+since `csv` and the other formats can't tell the entries' rows apart.
+
+In TypeScript, pass such a template as an object. JSON text is always typed as a list of
+rows.
 
 ## Your own data
 
