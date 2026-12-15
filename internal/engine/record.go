@@ -196,19 +196,19 @@ type UniqueColumn struct {
 	Paths float64
 	// Values is every text the column prints, each once, and Odds the odds of a draw printing
 	// each. Both are nil where the pool is not listed: it counts more than ListedPool paths, or
-	// draws through a clause or a name, whose values no walk lists.
+	// draws through a builtin call, a clause or a name, whose values no walk lists.
 	Values []string
 	Odds   []float64
 }
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
-// run deals them rather than draws each row again on a collision. Listing and dealing 65 536
-// values measured about 95 ms under the race detector and 25 MB while it ran, so a load stays
-// quick; valid while that holds.
+// run deals them rather than draws each row again on a collision. The limit keeps the list
+// small beside the run that asks for it; no benchmark in the repository measures it.
 const ListedPool = 1 << 16
 
 // UniqueColumns is r's unique columns, each with its pool counted and, where small, listed.
-// A run calls it once: the list serves only the run's draws, so no load builds it.
+// The list serves only a run's draws, so no load of data builds it: a run builds it as it
+// starts, and NewRecordTemplate to name the column it refuses.
 func (r Record) UniqueColumns() []UniqueColumn {
 	var unique []UniqueColumn
 	for i, c := range r.template.Columns() {
