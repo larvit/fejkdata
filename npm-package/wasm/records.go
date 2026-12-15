@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io/fs"
+	"strconv"
 	"syscall/js"
 	"time"
 
@@ -147,6 +148,7 @@ func drawDataset(modules []fs.FS, seed, today string, repeat js.Value, template 
 
 // datasetDraws returns a check that template's dataset loads over the modules it is given.
 func datasetDraws(template string) func([]fs.FS) error {
+	template = fewRows(template)
 	loaded := errors.New("loaded")
 	return func(modules []fs.FS) error {
 		f, err := generator(modules, "0", anyDay.Format(time.DateOnly))
@@ -159,6 +161,37 @@ func datasetDraws(template string) func([]fs.FS) error {
 		}
 		return err
 	}
+}
+
+// mostRetryRows is the highest "repeat" an entry keeps in a retry. A load renders every row that
+// another entry reads, and addition loads once per shipped module. It is far above 1, since an
+// entry can need several rows, as "unique 3" does.
+const mostRetryRows = 1000
+
+// fewRows is template with the "repeat" of each of its dataset's entries at most mostRetryRows,
+// or template itself where it declares no dataset.
+func fewRows(template string) string {
+	top := objectTop(template)
+	entries := objectTop(string(top["dataset"]))
+	if entries == nil {
+		return template
+	}
+	for name, text := range entries {
+		entry := objectTop(string(text))
+		var repeat float64
+		if json.Unmarshal(entry["repeat"], &repeat) == nil && repeat > mostRetryRows {
+			entry["repeat"] = json.RawMessage(strconv.Itoa(mostRetryRows))
+			entries[name] = jsonOf(entry)
+		}
+	}
+	top["dataset"] = jsonOf(entries)
+	return string(jsonOf(top))
+}
+
+// jsonOf is object as JSON text. Its values came from JSON text, so it can't fail.
+func jsonOf(object map[string]json.RawMessage) json.RawMessage {
+	text, _ := json.Marshal(object)
+	return text
 }
 
 func generator(modules []fs.FS, seed, today string) (*fejkdata.Generator, error) {
@@ -192,7 +225,6 @@ type table struct {
 
 const cellCost = 32
 
-// draw adds t.rows records from next.
 func (t *table) draw(next func() (*fejkdata.Record, error)) error {
 	for range t.rows {
 		r, err := next()

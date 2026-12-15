@@ -152,9 +152,9 @@ Hej {/sv_SE.first-name} true
 ## Rows as objects
 
 `records(template, { seed, today, repeat })` draws rows of a record template. The template
-is JSON text or an object. Without the `repeat` option, an object keeps the `repeat` at its
-top, and any other template draws one row. A lone reference such as `"{/sv_SE.address}"` is allowed too,
-and draws that path's record. Each row is an object with a key per column, in the template's
+is an object, the same object as JSON text, or a lone reference such as
+`"{/sv_SE.address}"`, which draws that path's record. Without the `repeat` option, the
+`repeat` at the object's top counts the rows. With neither, you get one row. Each row is an object with a key per column, in the template's
 order. JavaScript puts a key that is a whole number, such as `"2"`, before the others.
 
 A column's `datatype` sets its type in a row:
@@ -212,9 +212,10 @@ string first, such as with `String(row.id)`.
 
 ### Linked rows
 
-A template can declare several record templates under `dataset`, where one reads the rows of
-another. `records` then returns an object with each entry's rows under its name. Each entry
-sets its own `repeat`, so the `repeat` option is refused.
+A template can hold several record templates under the key `dataset`. Each one is an entry,
+and an entry can read the rows of another. `records` then returns an object with a key per
+entry, which holds that entry's rows. Each entry sets its own `repeat`, so the `repeat`
+option is refused.
 
 ```js
 import { load } from "@larvit/fejkdata";
@@ -235,11 +236,12 @@ console.log(JSON.stringify(orders));
 [{"id":"1","customer":"2"},{"id":"2","customer":"1"},{"id":"3","customer":"2"}]
 ```
 
-Every `customer` is the `id` of one of the customers. The README says what an entry can hold
-under [Linked templates](https://github.com/larvit/fejkdata#linked-templates).
+Every `customer` is the `id` of one of the customers. [Linked templates](https://github.com/larvit/fejkdata#linked-templates)
+in fejkdata's main README says what an entry can hold.
 
-`render` writes such a template too. Give it `sql` or `pgcopy` where it has several entries,
-since `csv` and the other formats can't tell the entries' rows apart.
+`render` writes such a template too. It needs a record format, such as `csv`, as the
+`format` option or the template's `output`. Several entries need `sql` or `pgcopy`, since the
+other formats can't tell the entries' rows apart.
 
 In TypeScript, pass such a template as an object. JSON text is always typed as a list of
 rows.
@@ -284,7 +286,8 @@ template, an argument or the data. Its message says what is wrong, in the CLI's 
 
 - `"misuse"`: a mistake in the template, an argument or `load`'s options.
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
-- `"limit"`: the output passes 512 MB.
+- `"limit"`: the output passes 512 MB, or the rows that entries of a `dataset` read of each
+  other do, counting 32 bytes a cell beside its text.
 - `"other"`: anything else.
 
 A test reads `kind`, not `exitCode`. `exitCode` is 2 for misuse, and for a
