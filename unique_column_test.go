@@ -345,6 +345,14 @@ func TestNewRecordTemplateRefusesAUniqueColumn(t *testing.T) {
 	}
 }
 
+func TestNewRecordTemplateNamesEachUniqueColumn(t *testing.T) {
+	template := `{"columns":{"m":{"format":"{w}","w":["a","b"],"unique":true},"n":{"format":"{w}","w":["c","d"],"unique":true}}}`
+	_, err := emptyGenerator(1).NewRecordTemplate(template)
+	if err == nil || !strings.Contains(err.Error(), `"m"`) || !strings.Contains(err.Error(), `"n"`) {
+		t.Errorf("NewRecordTemplate = %v, want an error naming both unique columns", err)
+	}
+}
+
 func TestFakeRunKeepsEachTemplatesUniqueColumnOnItsOwn(t *testing.T) {
 	files := map[string]string{
 		"first":  `{"columns":{"n":{"format":"{/pool}","unique":true}}}`,
