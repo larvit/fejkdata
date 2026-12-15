@@ -22,8 +22,8 @@ func TestNewWritesAParentBeforeItsFirstChild(t *testing.T) {
 	if want := []Emit{{Name: "customers", Category: "customers", Count: 2}, {Name: "orders", Category: "orders", Count: 4}}; !reflect.DeepEqual(p.Emits, want) {
 		t.Errorf("Emits = %v, want %v", p.Emits, want)
 	}
-	if !p.IsRead("customers") || p.IsRead("orders") {
-		t.Errorf("IsRead(customers) = %v and IsRead(orders) = %v, want true and false", p.IsRead("customers"), p.IsRead("orders"))
+	if !p.IsRead(p.Emits[0]) || p.IsRead(p.Emits[1]) {
+		t.Errorf("IsRead(customers) = %v and IsRead(orders) = %v, want true and false", p.IsRead(p.Emits[0]), p.IsRead(p.Emits[1]))
 	}
 }
 
@@ -228,8 +228,8 @@ func TestNewReadsAnEntryByItsNameAndRendersItsCategory(t *testing.T) {
 	if !reflect.DeepEqual(p.Emits, want) {
 		t.Errorf("Emits = %v, want %v", p.Emits, want)
 	}
-	if !p.IsRead("buyers") || p.IsRead("people") || p.Per("orders") != "buyers" || p.Each("orders") != 2 || !p.Keeps("buyers", "id") {
-		t.Errorf("the plan reads buyers by its category, not its name: IsRead(buyers) = %v, Per(orders) = %q, Each(orders) = %d, Keeps(buyers, id) = %v", p.IsRead("buyers"), p.Per("orders"), p.Each("orders"), p.Keeps("buyers", "id"))
+	if !p.IsRead(p.Emits[0]) || p.IsRead(p.Emits[1]) || p.Per("orders") != "buyers" || p.Each("orders") != 2 || !p.Keeps("buyers", "id") {
+		t.Errorf("the plan reads buyers by its category, not its name: IsRead(buyers) = %v, Per(orders) = %q, Each(orders) = %d, Keeps(buyers, id) = %v", p.IsRead(p.Emits[0]), p.Per("orders"), p.Each("orders"), p.Keeps("buyers", "id"))
 	}
 }
 
@@ -245,6 +245,13 @@ func TestNewRefusesTwoEntriesOfOneCategory(t *testing.T) {
 	_, err := New([]Emit{{Name: "a", Category: "customers", Count: 1}, {Name: "b", Category: "customers", Count: 1}}, shop, nil)
 	if want := "a and b both write customers, and a run writes a category once"; err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("New = %v, want an error holding %q", err, want)
+	}
+}
+
+func TestNewNamesAnEntryThatRendersNoCategoryAndWhatItRenders(t *testing.T) {
+	_, err := New([]Emit{{Name: "ids", Category: "customers.id", Count: 1}}, shop, nil)
+	if want := "ids renders customers.id, which is no category of the data"; err == nil || !strings.Contains(err.Error(), want) || strings.Contains(err.Error(), "template") {
+		t.Errorf("New = %v, want an error holding %q and no template", err, want)
 	}
 }
 
