@@ -1,6 +1,7 @@
 package load
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -23,6 +24,8 @@ type Dataset struct {
 // both ahead of a "repeat" holding "5/customers" and a "per" holding {"customers": 5}. "per" won
 // the tie: three of the four named a misspelt forEach or for_each as the likeliest mistake with
 // the other, and the CLI's --emit orders=5/customers already reads as five per customer.
+// Valid while --emit spells that count as orders=5/customers, and no later bench of that
+// audience ranks another key first.
 type DatasetEntry struct {
 	Name      string          // the entry's key: the name a read under /dataset spells
 	Repeat    int             // its records, in all or per row of the entry Per names
@@ -50,7 +53,6 @@ func SplitDataset(v jsonvalue.Value) (d Dataset, declared bool, err error) {
 	return d, true, err
 }
 
-// datasetOutput is the formatter that top, a template declaring a dataset, names for its entries.
 func datasetOutput(top jsonvalue.Object) (Output, error) {
 	if i := slices.IndexFunc(top.Keys, func(k string) bool { return k != "dataset" && k != "output" }); i >= 0 {
 		return Output{}, fmt.Errorf(`the template holds %q beside "dataset", which takes only "output" beside it: each entry of a dataset holds its own "repeat" and columns, and a field of the template being run that is named "dataset" needs another name`, top.Keys[i])
@@ -67,21 +69,18 @@ func datasetOutput(top jsonvalue.Object) (Output, error) {
 	return output, nil
 }
 
-// datasetEntries reads entries, the object a template holds under "dataset", as the entries of
-// a dataset whose output is of.
 func datasetEntries(entries jsonvalue.Object, of Output) ([]DatasetEntry, error) {
 	if len(entries.Keys) == 0 {
 		return nil, fmt.Errorf("dataset holds no entry, so the run has no record to write")
 	}
 	out := make([]DatasetEntry, 0, len(entries.Keys))
+	var errs []error
 	for _, name := range entries.Keys {
 		entry, err := datasetEntry(name, entries.Fields[name], of)
-		if err != nil {
-			return nil, err
-		}
+		errs = append(errs, err)
 		out = append(out, entry)
 	}
-	return out, checkEntryPrefixes(entries.Keys)
+	return out, errors.Join(append(errs, checkEntryPrefixes(entries.Keys))...)
 }
 
 // checkEntryPrefixes refuses an entry whose name is another's followed by a dot: a read of
@@ -101,8 +100,6 @@ func recordFormatterNames() string {
 	return strings.Replace(formatterNames(), ", text", "", 1)
 }
 
-// datasetEntry reads written, what the dataset holds under name, as an entry of a dataset whose
-// output is of.
 func datasetEntry(name string, written any, of Output) (DatasetEntry, error) {
 	if err := checkEntryName(name); err != nil {
 		return DatasetEntry{}, err
@@ -113,17 +110,15 @@ func datasetEntry(name string, written any, of Output) (DatasetEntry, error) {
 	}
 	e := DatasetEntry{Name: name, Template: object.Without("repeat", "per", "output")}
 	e.Reference = loneReference(e.Template.Any())
-	var err error
-	if e.Repeat, err = runRepeat(object.Fields); err != nil {
-		return DatasetEntry{}, fmt.Errorf("dataset's %q: %w", name, err)
+	var repeat, per, output error
+	if e.Repeat, repeat = runRepeat(object.Fields); repeat != nil {
+		repeat = fmt.Errorf("dataset's %q: %w", name, repeat)
 	}
-	if e.Per, err = perOf(object.Fields); err != nil {
-		return DatasetEntry{}, fmt.Errorf("dataset's %q: %w", name, err)
+	if e.Per, per = perOf(object.Fields); per != nil {
+		per = fmt.Errorf("dataset's %q: %w", name, per)
 	}
-	if e.Output, err = entryOutput(name, object.Fields, of); err != nil {
-		return DatasetEntry{}, err
-	}
-	return e, nil
+	e.Output, output = entryOutput(name, object.Fields, of)
+	return e, errors.Join(repeat, per, output)
 }
 
 // checkEntryName refuses a name that is not dot-separated names that a path can spell after

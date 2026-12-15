@@ -48,7 +48,8 @@ import (
 //   - [ErrLoad] where the data fails to load.
 //
 // A mistake in an entry written inline is the template's, as [Generator.Write] has it, and
-// matches no ErrLoad. After that WriteEach returns the first error of open or of a write, as it
+// matches no ErrLoad. WriteEach reports the mistake of each such entry at once, save an entry that
+// needs the rows of a mistaken one. After that WriteEach returns the first error of open or of a write, as it
 // is.
 func (f *Generator) WriteEach(template string, open func(name string) (io.Writer, error)) error {
 	d, declared, err := engine.SplitDataset(template)
@@ -76,8 +77,9 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 }
 
 // entryPlace matches where the engine names an entry written inline: its category's path, or the
-// file the run keeps its template in.
-var entryPlace = regexp.MustCompile(regexp.QuoteMeta(runplan.EntryRoot) + `(/[^:"]*\.json|\.)`)
+// file the run keeps its template in. A file's name runs to the last .json before a space, which
+// no entry's name holds.
+var entryPlace = regexp.MustCompile(regexp.QuoteMeta(runplan.EntryRoot) + `(/[^ \n]*\.json|\.)`)
 
 // entryError is a mistake in an entry written inline: the template's, so it matches no ErrLoad. Its
 // text names each entry as the template writes it, dataset.<name>.
@@ -91,6 +93,30 @@ func (e entryError) Error() string {
 }
 
 func (e entryError) Is(target error) bool { return target != ErrLoad && errors.Is(e.error, target) }
+
+// entryMistakes is the mistakes of several entries written inline, as one error under one
+// "fejkdata: " prefix.
+type entryMistakes []error
+
+func (m entryMistakes) asError() error {
+	switch len(m) {
+	case 0:
+		return nil
+	case 1:
+		return m[0]
+	}
+	return m
+}
+
+func (m entryMistakes) Error() string {
+	lines := make([]string, len(m))
+	for i, mistake := range m {
+		lines[i] = strings.TrimPrefix(mistake.Error(), "fejkdata: ")
+	}
+	return "fejkdata: " + strings.Join(lines, "\n")
+}
+
+func (m entryMistakes) Unwrap() []error { return m }
 
 // entryMistake is err, the error of e's dry load, as e's mistake. Where the entry has no columns,
 // the error names the entry by its key, and tells one with no field to give it "columns". The

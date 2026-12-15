@@ -10,7 +10,8 @@ import (
 )
 
 // CategoryReads is a category Compile compiles, and the path from the root of each reference its
-// templates spell, then of each linked table their paths step into. Named is the path from the root
+// templates spell, then of each linked table their paths step into, then of the table its
+// "parent" names, whose rows its load reads. Named is the path from the root
 // of each read through a name bound to a reference, as nameReads gives it. Whole is those of Reads
 // that a template spells with no where clause and no unique draw.
 type CategoryReads struct {
@@ -33,6 +34,9 @@ func (c Compiled) Reads() (compiled []CategoryReads) {
 		reads := spelledReads(s.dir, nodes, load.RefSpellings)
 		for _, linked := range steppedInto(c.root, s.dir, nodes, reads) {
 			reads = append(reads, append(slices.Clip(linked.dir), linked.name))
+		}
+		if parent := parentOf(s.n); parent != "" {
+			reads = append(reads, append(slices.Clip(s.dir), parent))
 		}
 		compiled = append(compiled, CategoryReads{Path: s.path, Reads: reads, Named: nameReads(s.dir, nodes), Whole: spelledReads(s.dir, nodes, load.WholeRefSpellings)})
 	}
