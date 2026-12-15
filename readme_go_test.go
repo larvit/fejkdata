@@ -122,12 +122,6 @@ func readmeGoSources(t *testing.T) []string {
 	return blocks
 }
 
-func readmeGoLinkedTemplateFiles(t *testing.T) map[string]string {
-	t.Helper()
-	_, categories := readmeShop(t)
-	return categories
-}
-
 func readmeGoModule(t *testing.T) string {
 	t.Helper()
 	root, err := filepath.Abs(packageDir(t).Dir)
@@ -141,7 +135,7 @@ func readmeGoModule(t *testing.T) string {
 			t.Fatal(err)
 		}
 	}
-	for name, content := range readmeGoLinkedTemplateFiles(t) {
+	for name, content := range readmeShop(t) {
 		if err := os.MkdirAll(filepath.Join(dir, "shop"), 0o755); err != nil {
 			t.Fatal(err)
 		}
