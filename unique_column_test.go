@@ -204,6 +204,9 @@ func TestUniqueColumnStopsAtARowNoRedrawMakesDifferent(t *testing.T) {
 	var out strings.Builder
 	err := emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","1","1","1"]`), 4))
 	wantRefusal(t, err, `"n"`, "row 3")
+	if !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want the stop to match it", err)
+	}
 	if rows := strings.Count(out.String(), "\n") - 1; rows > 2 {
 		t.Errorf("wrote %d rows before the error, want no more than the 2 that differ", rows)
 	}
