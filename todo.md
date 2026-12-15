@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 845 | 0.10.0 |  | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
-| 844 | 0.10.0 |  | decision | **Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.** | 2 | 1 | 1 | 2 | 3 | 11 by 4, 4 by 2 | 2.1 |
 | 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
 | 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
@@ -402,14 +401,6 @@ Touches:
 - `python-package/fejkdata/__init__.py`
 - `python-package/README.md`
 - `python-package/render_test.py`
-
-### 844. Rewrite the README around "everything is a template": an Output heading under Data format, the CLI's flag table as the template key each flag sets, and Linked templates as one file with `dataset`.
-
-Items 839 to 842 and 846 each document their own key. This item reorders the README so it states the principle once at the top of Data format: a template declares the output, and flags only generate parts of it. Each formatter's settings are documented once (goal 11.3), and the CLI's flag table becomes the mapping from flag to key, which `--print-template` shows. Goal 4's counter-signal, the Data format section growing faster than what ships, is checked: the flag table and the linked-templates section should shrink.
-
-Touches:
-
-- `README.md`: `## CLI`, `### Records`, `### Linked templates`, `### Load into a database`, `### Repeat`
 
 ### 834. Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.
 
