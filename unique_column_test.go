@@ -1,0 +1,427 @@
+package fejkdata
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+)
+
+// wordList is a JSON array of n different words, each prefix and a number.
+func wordList(prefix string, n int) string {
+	words := make([]string, n)
+	for i := range words {
+		words[i] = strconv.Quote(prefix + strconv.Itoa(i))
+	}
+	return "[" + strings.Join(words, ",") + "]"
+}
+
+// uniqueColumn is a csv run of repeat rows of one column n, which column spells.
+func uniqueColumn(column string, repeat int) string {
+	return fmt.Sprintf(`{"columns":{"n":%s},"repeat":%d,"output":"csv"}`, column, repeat)
+}
+
+// rowsWritten is the lines Write writes for template after the header, by a generator of seed.
+func rowsWritten(t *testing.T, seed uint64, template string) []string {
+	t.Helper()
+	lines := strings.Split(strings.TrimSuffix(written(t, emptyGenerator(seed), template), "\n"), "\n")
+	return lines[1:]
+}
+
+func wantAllDifferent(t *testing.T, rows []string) {
+	t.Helper()
+	seen := map[string]int{}
+	for i, r := range rows {
+		if first, dup := seen[r]; dup {
+			t.Fatalf("rows %d and %d both hold %q, want every row different", first, i, r)
+		}
+		seen[r] = i
+	}
+}
+
+// wantRefusal wants err to name each of parts, {seq()} among them as the fix.
+func wantRefusal(t *testing.T, err error, parts ...string) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("no error, want one naming %q", parts)
+	}
+	for _, part := range append(parts, "{seq()}") {
+		if !strings.Contains(err.Error(), part) {
+			t.Errorf("error %q does not name %q", err, part)
+		}
+	}
+}
+
+func TestUniqueColumnDealsEveryValueOfASmallPoolOnce(t *testing.T) {
+	template := uniqueColumn(`{"format":"{w}","w":`+wordList("name", 1000)+`,"unique":true}`, 1000)
+	var want []string
+	for i := range 1000 {
+		want = append(want, "name"+strconv.Itoa(i))
+	}
+	slices.Sort(want)
+	orders := map[string]bool{}
+	for seed := uint64(1); seed <= 3; seed++ {
+		rows := rowsWritten(t, seed, template)
+		orders[strings.Join(rows, ",")] = true
+		if slices.IsSorted(rows) {
+			t.Errorf("seed %d writes the pool in sorted order, want a shuffle", seed)
+		}
+		slices.Sort(rows)
+		if !slices.Equal(rows, want) {
+			t.Errorf("seed %d writes %d rows that are not the pool's 1000 values, each once", seed, len(rows))
+		}
+	}
+	if len(orders) != 3 {
+		t.Errorf("3 seeds deal %d orders, want one each", len(orders))
+	}
+	if again := rowsWritten(t, 1, template); !orders[strings.Join(again, ",")] {
+		t.Error("seed 1 deals another order on its second run, want the same")
+	}
+}
+
+func TestUniqueColumnCountsThePool(t *testing.T) {
+	for name, c := range map[string]struct {
+		column string
+		pool   int
+	}{
+		"a choice adds its members":                        {`{"format":"{w}","w":["a","b","c"],"unique":true}`, 3},
+		"a weight of 0 is left out":                        {`{"format":"{w}","w":["a","b",{"format":"c","weight":0}],"unique":true}`, 2},
+		"a format multiplies its tokens":                   {`{"format":"{a}-{b}","a":["x","y"],"b":["1","2","3"],"unique":true}`, 6},
+		"one text on two paths counts once":                {`{"format":"{w}","w":["a","a","b"],"unique":true}`, 2},
+		"an empty separator joins two paths into one text": {`{"format":"{a}{b}","a":["x","xx"],"b":["x","xx"],"unique":true}`, 3},
+		"a reference counts what it reaches":               {`{"format":"{/letters}{w}","w":["1","2"],"unique":true}`, 8},
+		"alternatives add up":                              {`{"format":"{a|b}","a":["x","y"],"b":["1","2","3"],"unique":true}`, 5},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newGenerator(t, writeData(t, map[string]string{"letters": `["a","b","c","d"]`}))
+			var out strings.Builder
+			if err := f.Write(&out, uniqueColumn(c.column, c.pool)); err != nil {
+				t.Fatalf("%d rows of a pool of %d: %v", c.pool, c.pool, err)
+			}
+			rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
+			wantAllDifferent(t, rows)
+			if len(rows) != c.pool {
+				t.Errorf("wrote %d rows, want %d", len(rows), c.pool)
+			}
+			out.Reset()
+			err := f.Write(&out, uniqueColumn(c.column, c.pool+1))
+			wantRefusal(t, err, `"n"`, strconv.Itoa(c.pool), strconv.Itoa(c.pool+1))
+			if out.Len() != 0 {
+				t.Errorf("wrote %q before the refusal, want nothing", out.String())
+			}
+		})
+	}
+}
+
+func TestUniqueColumnDealsByWeight(t *testing.T) {
+	template := uniqueColumn(`{"format":"{w}","w":[{"format":"often","weight":50},"seldom"],"unique":true}`, 2)
+	first := map[string]int{}
+	for seed := uint64(1); seed <= 100; seed++ {
+		rows := rowsWritten(t, seed, template)
+		wantAllDifferent(t, rows)
+		first[rows[0]]++
+	}
+	if first["often"] < 85 || first["seldom"] == 0 {
+		t.Errorf("first rows = %v, want often about 98 times of 100 and seldom at least once", first)
+	}
+}
+
+// largePool is a column of 90 000 values, too many to list.
+func largePool(unique bool) string {
+	return `{"format":"{a}{b}","a":` + wordList("a", 300) + `,"b":` + wordList("b", 300) + `,"unique":` + strconv.FormatBool(unique) + `}`
+}
+
+func TestUniqueColumnRedrawsALargePool(t *testing.T) {
+	plain := rowsWritten(t, 1, uniqueColumn(largePool(false), 20000))
+	if seen := map[string]bool{}; !slices.ContainsFunc(plain, func(r string) bool { dup := seen[r]; seen[r] = true; return dup }) {
+		t.Fatal("20 000 draws of 90 000 values hold no repeat, so this test proves nothing")
+	}
+	rows := rowsWritten(t, 1, uniqueColumn(largePool(true), 20000))
+	wantAllDifferent(t, rows)
+	if len(rows) != 20000 {
+		t.Errorf("wrote %d rows, want 20000", len(rows))
+	}
+	same := 0
+	for i := range rows {
+		if rows[i] == plain[i] {
+			same++
+		}
+	}
+	if same < 15000 {
+		t.Errorf("%d of 20 000 rows hold what they hold without unique, want every row that repeats no earlier one", same)
+	}
+}
+
+func TestUniqueColumnWritesTheSameBytesOnAnyNumberOfCPUs(t *testing.T) {
+	for _, template := range []string{
+		uniqueColumn(largePool(true), 20000),
+		`{"columns":{"id":"{seq()}","n":` + largePool(true) + `},"repeat":20000,"output":"csv"}`,
+		uniqueColumn(`{"format":"{w}","w":`+wordList("name", 3000)+`,"unique":true}`, 3000),
+	} {
+		one := writtenOn(t, 1, template)
+		if four := writtenOn(t, 4, template); four != one {
+			t.Errorf("4 CPUs write other bytes than 1 for %.60s…", template)
+		}
+	}
+}
+
+func TestUniqueColumnKeepsCountersInStepAcrossARedraw(t *testing.T) {
+	lines := strings.Split(strings.TrimSuffix(writtenOn(t, 4, `{"columns":{"id":"{seq()}","n":`+largePool(true)+`},"repeat":20000,"output":"csv"}`), "\n"), "\n")[1:]
+	for i, line := range lines {
+		if id, _, _ := strings.Cut(line, ","); id != strconv.Itoa(i+1) {
+			t.Fatalf("row %d holds id %s, want %d", i, id, i+1)
+		}
+	}
+}
+
+func TestUniqueColumnRefusesMoreRowsThanHalfALargePool(t *testing.T) {
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, uniqueColumn(largePool(true), 45001))
+	wantRefusal(t, err, `"n"`, "90000", "45001")
+	if out.Len() != 0 {
+		t.Errorf("wrote %q before the refusal, want nothing", out.String())
+	}
+}
+
+// filtered is a column whose where clause keeps a and b, so it is counted and never listed: its
+// pool is 2 × v's members.
+func filtered(v string) string {
+	return `{"format":"{w where length 1}{v}","w":["a","b","cc"],"v":` + v + `,"unique":true}`
+}
+
+func TestUniqueColumnCountsWhatAWhereClausePasses(t *testing.T) {
+	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(filtered(`["1","2"]`), 2)))
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","2"]`), 3)), `"n"`, "4", "3")
+}
+
+func TestUniqueColumnStopsAtARowNoRedrawMakesDifferent(t *testing.T) {
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","1","1","1"]`), 4))
+	wantRefusal(t, err, `"n"`, "row 3")
+	if rows := strings.Count(out.String(), "\n") - 1; rows > 2 {
+		t.Errorf("wrote %d rows before the error, want no more than the 2 that differ", rows)
+	}
+}
+
+func TestUniqueColumnRefusesAPoolItCannotCount(t *testing.T) {
+	for _, token := range []string{"{float(0,1,2)}", "{date(2000-01-01,2000-12-31,'2006-01-02')}", "{calc(1+1)}", "{int(1,6)}"} {
+		_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"x` + token + `","unique":true}}}`)
+		wantRefusal(t, err, "unique", token)
+	}
+	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w}","w":["a","b"],"repeat":2,"unique":true}}}`)
+	wantRefusal(t, err, "unique", "repeat")
+}
+
+func TestUniqueColumnWithASeqNeverRunsOut(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{w}{seq()}","w":["","1"],"unique":true}`, 300))
+	wantAllDifferent(t, rows)
+	if len(rows) != 300 {
+		t.Errorf("wrote %d rows, want 300", len(rows))
+	}
+}
+
+func TestUniqueIsAnOptionOfARecordColumnOnly(t *testing.T) {
+	for name, template := range map[string]string{
+		"on a field under a column":  `{"columns":{"n":{"format":"{w}","w":{"format":"a","unique":true}}}}`,
+		"on an item of a choice":     `{"columns":{"n":[{"format":"a","unique":true},"b"]}}`,
+		"on the record":              `{"columns":{"n":"a"},"unique":true}`,
+		"on a template of no record": `{"format":"{w}","w":["a"],"repeat":2,"unique":true}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, err := emptyGenerator(1).NewTemplate(template)
+			if err == nil || !strings.Contains(err.Error(), "unique") || !strings.Contains(err.Error(), "column") {
+				t.Errorf("NewTemplate = %v, want an error saying unique marks a record's column", err)
+			}
+		})
+	}
+	if rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{w}","w":["a"],"unique":false}`, 3)); !slices.Equal(rows, []string{"a", "a", "a"}) {
+		t.Errorf("unique false writes %q, want a three times", rows)
+	}
+}
+
+func TestUniqueColumnRedrawsTheWholeRow(t *testing.T) {
+	dir := writeData(t, map[string]string{"pair": `[` +
+		`{"columns":{"low":"a","high":"A"}},{"columns":{"low":"b","high":"B"}},{"columns":{"low":"c","high":"C"}},` +
+		`{"columns":{"low":"d","high":"D"}},{"columns":{"low":"e","high":"E"}},{"columns":{"low":"f","high":"F"}}]`})
+	template := `{"columns":{"high":"{p.high}","low":{"format":"{p.low}","unique":true}},"hidden":{"bound":"{/pair as p}"},"repeat":3,"output":"csv"}`
+	for seed := uint64(1); seed <= 20; seed++ {
+		out := written(t, newGenerator(t, dir, WithSeed(seed), onTestDay), template)
+		rows := strings.Split(strings.TrimSuffix(out, "\n"), "\n")[1:]
+		wantAllDifferent(t, rows)
+		for _, r := range rows {
+			if high, low, _ := strings.Cut(r, ","); strings.ToLower(high) != low {
+				t.Fatalf("seed %d writes %q, want both columns of one pair", seed, r)
+			}
+		}
+	}
+}
+
+func TestFakeRowsKeepsAUniqueColumnApartAndSaysWhenThePoolIsSpent(t *testing.T) {
+	template := `{"columns":{"n":{"format":"{w}","w":["a","b","c"],"unique":true}}}`
+	next, err := emptyGenerator(1).FakeRows(template)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for range 3 {
+		r, err := next()
+		if err != nil {
+			t.Fatal(err)
+		}
+		got = append(got, r.Columns()[0].Value)
+	}
+	if want := rowsWritten(t, 1, strings.TrimSuffix(template, "}")+`,"repeat":3,"output":"csv"}`); !slices.Equal(got, want) {
+		t.Errorf("FakeRows draws %q, want the rows Write writes, %q", got, want)
+	}
+	_, err = next()
+	wantRefusal(t, err, `"n"`, "3", "row 4")
+}
+
+func TestNewRecordTemplateRefusesAUniqueColumn(t *testing.T) {
+	template := `{"columns":{"n":{"format":"{w}","w":["a","b"],"unique":true}}}`
+	_, err := emptyGenerator(1).NewRecordTemplate(template)
+	if err == nil || !strings.Contains(err.Error(), "FakeRows") || !strings.Contains(err.Error(), `"n"`) {
+		t.Errorf("NewRecordTemplate = %v, want an error naming the column and FakeRows", err)
+	}
+	if _, err := emptyGenerator(1).FakeRecordTemplate(template); err != nil {
+		t.Errorf("FakeRecordTemplate: %v, want one record, which no other can repeat", err)
+	}
+}
+
+func TestFakeRunKeepsEachTemplatesUniqueColumnOnItsOwn(t *testing.T) {
+	files := map[string]string{
+		"first":  `{"columns":{"n":{"format":"{/pool}","unique":true}}}`,
+		"second": `{"columns":{"n":{"format":"{/pool}","unique":true}}}`,
+		"pool":   `["a","b","c"]`,
+	}
+	lines, _, err := fakeRun(t, files, Emit{Template: "first", Count: 3}, Emit{Template: "second", Count: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"first", "second"} {
+		rows := slices.Clone(lines[name])
+		slices.Sort(rows)
+		if strings.Join(rows, ",") != "a,b,c" {
+			t.Errorf("%s holds %q, want a, b and c, each once", name, lines[name])
+		}
+	}
+	wrote := false
+	err = FakeRun([]Emit{{Template: "first", Count: 2}, {Template: "second", Count: 4}}, func(Emit, func() (*Record, error)) error {
+		wrote = true
+		return nil
+	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	wantRefusal(t, err, "second", `"n"`, "3", "4")
+	if wrote || errors.Is(err, ErrLoad) {
+		t.Errorf("wrote = %v and the error is %v, want the run refused before the first write, as no failed load of data", wrote, err)
+	}
+}
+
+func TestUniqueColumnRefusalNamesEachColumnWithTooFewValues(t *testing.T) {
+	template := `{"columns":{` +
+		`"a":{"format":"{w}","w":["x","y"],"unique":true},` +
+		`"b":{"format":"{w}","w":["x","y","z"],"unique":true},` +
+		`"c":{"format":"{w}","w":["x","y","z","å"],"unique":true}},"repeat":4,"output":"csv"}`
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, template)
+	wantRefusal(t, err, `"a"`, `"b"`)
+	if strings.Contains(err.Error(), `"c"`) {
+		t.Errorf("error %q names column c, which holds a value for each row", err)
+	}
+}
+
+func TestUniqueColumnOfARecordThatALoneReferenceNames(t *testing.T) {
+	dir := writeData(t, map[string]string{"row": `{"columns":{"n":{"format":"{w}","w":["a","b","c"],"unique":true}}}`})
+	rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir), `{"format":"{/row}","repeat":3,"output":"csv"}`), "\n"), "\n")[1:]
+	slices.Sort(rows)
+	if !slices.Equal(rows, []string{"a", "b", "c"}) {
+		t.Errorf("wrote %q, want each of a, b and c once", rows)
+	}
+	var out strings.Builder
+	err := newGenerator(t, dir).Write(&out, `{"format":"{/row}","repeat":4,"output":"csv"}`)
+	wantRefusal(t, err, `"n"`, "3", "4")
+}
+
+func TestUniqueColumnCountsATableColumnAndATransform(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"city.json": `{"rows":"city.tsv","format":"{name}"}`,
+		"city.tsv":  "name\tcode\nAlfa\t1\nBeta\t2\nGamma\t3\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, column := range []string{`{/city.name}`, `{/city}`, `{uppercase(/city.name)}`} {
+		template := func(repeat int) string {
+			return uniqueColumn(`{"format":"`+column+`","unique":true}`, repeat)
+		}
+		rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir), template(1)), "\n"), "\n")[1:]
+		if len(rows) != 1 {
+			t.Errorf("%s: wrote %q, want one row", column, rows)
+		}
+		var out strings.Builder
+		err := newGenerator(t, dir).Write(&out, template(4))
+		wantRefusal(t, err, `"n"`, "3", "4")
+	}
+}
+
+func TestUniqueIsRefusedOnAHiddenField(t *testing.T) {
+	_, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":"a"},"hidden":{"h":{"format":"a","unique":true}}}`)
+	if err == nil || !strings.Contains(err.Error(), "unique") || !strings.Contains(err.Error(), "hidden") {
+		t.Errorf("NewTemplate = %v, want an error saying a hidden field takes no unique", err)
+	}
+}
+
+func TestAFieldNamedUniqueStaysAField(t *testing.T) {
+	got, err := emptyGenerator(1).FakeTemplate(`{"format":"{unique}","unique":"kept"}`)
+	if err != nil || got != "kept" {
+		t.Errorf("FakeTemplate = %q, %v; want the field named unique rendered", got, err)
+	}
+}
+
+func TestHashSetHoldsWhatWasAdded(t *testing.T) {
+	var s hashSet
+	if s.has(0) || s.has(7) {
+		t.Fatal("an empty set holds a hash")
+	}
+	for h := uint64(0); h < 5000; h += 2 {
+		s.add(h * 0x9e3779b97f4a7c15)
+		s.add(h * 0x9e3779b97f4a7c15)
+	}
+	for h := uint64(0); h < 5000; h++ {
+		if s.has(h*0x9e3779b97f4a7c15) != (h%2 == 0) {
+			t.Fatalf("has(%d) = %v after adding the even ones", h, h%2 != 0)
+		}
+	}
+	if s.held != 2499 || len(s.slots) != 4096 {
+		t.Errorf("the set holds %d hashes in %d slots, want 2499 in 4096: at most three slots in four full, each hash once", s.held, len(s.slots))
+	}
+}
+
+func TestReadmeUniqueExample(t *testing.T) {
+	section := readme(t)
+	section = section[strings.Index(section, "\n### Unique\n"):]
+	template := jsonBlock.FindStringSubmatch(section)
+	text := regexp.MustCompile("(?s)```text\n(.*?)```").FindAllStringSubmatch(section, 2)
+	if template == nil || len(text) < 2 {
+		t.Fatal("README lost the Unique example")
+	}
+	run := func(repeat int) (string, error) {
+		var out strings.Builder
+		entry := fmt.Sprintf(`{"repeat":%d,"output":"csv",`, repeat) + strings.TrimPrefix(strings.TrimSpace(template[1]), "{")
+		err := emptyGenerator(1).Write(&out, entry)
+		return out.String(), err
+	}
+	if got, err := run(6); err != nil || got != text[0][1] {
+		t.Fatalf("six rows = %q, %v, want what the README prints, %q", got, err, text[0][1])
+	}
+	if got, err := run(7); err == nil || got != "" || err.Error()+"\n" != text[1][1] {
+		t.Fatalf("seven rows = %q, %v, want nothing and the README's refusal, %q", got, err, text[1][1])
+	}
+}

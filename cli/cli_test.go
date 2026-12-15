@@ -807,3 +807,14 @@ func TestHelpOpensWithTheCommandsPeopleRunMost(t *testing.T) {
 		})
 	}
 }
+
+func TestAUniqueColumnWithFewerValuesThanRowsIsMisuse(t *testing.T) {
+	template := `{"columns":{"n":{"format":"{w}","w":["a","b","c"],"unique":true}}}`
+	code, out, errb := runOut(template, "--repeat", "4", "--format", "csv")
+	if code != 2 || out != "" || !strings.Contains(errb, `"n"`) || !strings.Contains(errb, "{seq()}") {
+		t.Errorf("4 rows of a unique column of 3 values = %d, %q, %q; want exit 2, nothing written, and the column and {seq()} named", code, out, errb)
+	}
+	if code, out, errb := runOut(template, "--repeat", "3", "--format", "csv"); code != 0 || strings.Count(out, "\n") != 4 {
+		t.Errorf("3 rows of a unique column of 3 values = %d, %q, %q; want a header and 3 rows", code, out, errb)
+	}
+}
