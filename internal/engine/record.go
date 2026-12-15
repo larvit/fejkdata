@@ -202,8 +202,9 @@ type UniqueColumn struct {
 }
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
-// run deals them rather than draws each row again on a collision. The limit keeps the list
-// small beside the run that asks for it; no benchmark in the repository measures it.
+// run deals them rather than draws each row again on a collision. The limit is a
+// choice no benchmark in the repository measures: a run builds the list before its first row,
+// so a longer list delays that row and holds more memory.
 const ListedPool = 1 << 16
 
 // UniqueColumns is r's unique columns, each with its pool counted and, where small, listed.
