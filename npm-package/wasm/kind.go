@@ -35,8 +35,8 @@ func (b bridge) failure(err error, retry func([]fs.FS) error) map[string]any {
 	return map[string]any{"error": err.Error() + note, "kind": kind, "exitCode": exitCode}
 }
 
-// kindOf is the kind of err, and a note to add to its message: limit where the rows a template
-// reads pass the memory, load where the data fails to load,
+// kindOf is the kind of err, and a note to add to its message: limit where the rows a
+// dataset's entries read of each other pass 512 MB, load where the data fails to load,
 // or where retry fails over the modules data chose and passes once every shipped module is
 // loaded, else misuse. A retry that passes over the chosen modules replaced what failed, as
 // --repeat replaces a template's own repeat.
