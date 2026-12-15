@@ -106,7 +106,7 @@ func holdsKey(t *testing.T, template, path string) bool {
 }
 
 func TestReadmeFlagTableNamesTheKeyEachFlagSets(t *testing.T) {
-	// --emit refuses a template on stdin that declares no dataset, so it runs with none.
+	// The --emit cases run with no stdin, since --emit refuses a template there that declares no dataset.
 	text := pipedRunner("x")
 	listed := map[string][]string{}
 	for _, c := range []struct {

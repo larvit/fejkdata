@@ -341,7 +341,7 @@ inside one: each dot segment descends one level — folders, then the category (
 file), then fields — and `[SE]` after a [table](#table) selects its row. `--list` prints
 these paths; a template reads one as `{/path}`.
 
-A flag's key is what it writes in the [template](#data-format), replacing stdin's value there.
+A flag's key is where it writes in the [template](#data-format), replacing stdin's value there.
 [`--print-template`](#print-the-template) shows the result.
 
 | Flag | Key it sets | |
@@ -780,7 +780,7 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
 ```
 
 - **Entries.** A key of `dataset` is the name a read under `/dataset` spells, and the
-  template's file name. Its last segment is the template's table. An entry with no `repeat`
+  template's file name. An entry with no `repeat`
   writes one row, and a `repeat` of `0` writes what [`--repeat 0`](#repeat) does. `dataset`
   means this only at the top of the template you run: in a category it is a field like any
   other.
@@ -826,30 +826,36 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
   category or folder named `dataset`, `/dataset` reads that data, and a run is refused.
 
 A run that can't work is refused with exit code 2 before any row is written, and the error
-says why:
+says why. Besides what the bullets above rule out, a run is refused where the template has one
+of these faults:
 
-- a template reads the rows of one that the run doesn't name, or its own rows, or two
-  templates read each other's;
+- a template reads the rows of one that the run doesn't name;
+- a template reads its own rows, directly or through others;
 - a template reads another of the run by a path outside `/dataset`, such as `{.customers}`,
   since that draws a new customer;
-- a child in an entry reads a column its parent doesn't have;
-- a child that writes a row has a parent with count `0`. A child counted per row of such a
-  parent writes no row, so it isn't refused;
+- a child written inline in the `dataset` reads a column its parent doesn't have;
+- a template that writes rows reads one whose count is `0`. A child counted per row of such a
+  parent writes no rows, so it isn't refused;
 - a template is counted per row of itself, or of one that the run doesn't name;
-- an `--emit` ends in a slash with no template after it, as in `orders=2/`, names no template
-  or names one twice, or gives a count that isn't a whole number from `0` to
-  `9007199254740991`, the most a `repeat` takes;
 - a count per row makes more records in all than `9223372036854775807`;
-- a `--table` beside a `dataset` isn't `<template>=<target>` for a template the run names,
-  names one template's target twice, or leaves a name beside a dot empty, as in `auth.`;
-- `--repeat` stands beside a `dataset`, whose entries each hold their own `repeat`;
-- `--emit` stands beside a template on stdin that declares no `dataset`, or `--out-dir`
-  beside one that declares none;
-- the run names no record format, or `--format text`;
-- a key other than `output` stands beside `dataset`, or the template or its `dataset` holds
-  a key twice;
 - an entry's name is another's followed by a dot, as `a.b` beside `a`, or holds a character
-  that a path can't spell, such as `|`, `{` or `"`.
+  that a path can't spell, such as `|`, `{` or `"`;
+- a key other than `output` stands beside `dataset`, or the template or its `dataset` holds
+  a key twice.
+
+Or where the command has one of these:
+
+- no record format, or `--format text`;
+- an `--emit` that ends in a slash with no template after it, as in `orders=2/`, that names no
+  template, or that gives a count that isn't a whole number from `0` to `9007199254740991`,
+  the most a `repeat` takes;
+- two `--emit` flags that name one template;
+- a `--table` beside a `dataset` that isn't `<template>=<target>` for a template the run names,
+  that names one template's target twice, or that leaves a name beside a dot empty, as in
+  `auth.`;
+- `--repeat` beside a `dataset`, whose entries each hold their own `repeat`;
+- `--emit` beside a template on stdin that declares no `dataset`, or `--out-dir` beside one
+  that declares none.
 
 A category of your data that fails to load, such as one reading a column its parent doesn't
 have, stops the run with exit code 1, also before any row is written.
@@ -857,9 +863,6 @@ have, stops the run with exit code 1, also before any row is written.
 The run holds in memory every row that a child may read. Of each row it keeps only the first
 column, the column its template's `weight` names and the columns a child reads. Where that
 leaves any row of a template as one empty cell, it keeps every column of that template's rows.
-A run that keeps two short columns of a million orders takes about 120 MB of memory, however
-many other columns the orders write.
-
 ### Children per parent
 
 A `per` beside a template's `repeat` names a parent, and the `repeat` then counts rows for
@@ -1601,7 +1604,7 @@ to the last name of the path, selectors left out, where the template is one refe
 `auth.users` writes `"auth"."users"`, and `auth.` is refused.
 
 The CLI's `--table` and `--null-text` set their setting in the template's `output`, or in the
-one `--format` names. `--table` is ignored unless that format is `sql` or `pgcopy`. Go's
+one `--format` names. `--table` is ignored unless the run's format is `sql` or `pgcopy`. Go's
 [`Generator.Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
 template being run is checked and then ignored. `output` is an option, so a field can't have that name.
 
@@ -1690,7 +1693,7 @@ datatypes. A read through a name keeps the null too ([Datatype](#datatype)).
 To load `csv` into MySQL, add `--null-text NULL` and load with `ESCAPED BY ''` ([CSV into MySQL](#csv-into-mysql)). With `FIELDS OPTIONALLY ENCLOSED BY '"'`, `LOAD DATA` reads an
 empty field as an empty string and an unquoted `NULL` as null, so `csv` writes a null as `NULL`, and a value equal to
 it as `"NULL"`, which loads as text. Don't use `\N`: MySQL reads it as null only under its default escaping, which also
-turns the value `b\c` into `bc`. Any other format refuses `--null-text`, and the text must be one `csv` leaves unquoted.
+turns the value `b\c` into `bc`. A format other than `csv` refuses `--null-text`, and the text must be one `csv` leaves unquoted.
 
 ### Hidden
 
