@@ -54,7 +54,7 @@ func SplitDataset(v jsonvalue.Value) (d Dataset, declared bool, err error) {
 }
 
 // CheckWrites refuses a dataset whose "output" names no record format. Only a run that writes d
-// needs one: a run that hands out its records reads no "output".
+// needs one: a run that hands out its records takes a dataset without it.
 func (d Dataset) CheckWrites() error {
 	if d.Output.Formatter == "text" {
 		return fmt.Errorf(`a dataset writes records, so the template's "output" names one of %s`, recordFormatterNames())
@@ -166,7 +166,7 @@ func entryOutput(name string, m map[string]any, of Output) (Output, error) {
 	if err != nil {
 		return Output{}, fmt.Errorf("dataset's %q: %w", name, err)
 	}
-	if of.Formatter == "text" { // CheckWrites refuses it where the run writes, and no other run reads an output
+	if of.Formatter == "text" { // CheckWrites refuses it where the run writes
 		return own, nil
 	}
 	if own.Formatter != of.Formatter {

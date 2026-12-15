@@ -63,8 +63,8 @@ func listNames(names []string) string {
 
 // RecordDrawer draws the records that template writes under --format, one per call and in row
 // order: the record a path names where template is one reference from the root and nothing
-// else, else template's own columns. It draws past the template's own "repeat", which its caller
-// reads to count the records.
+// else, else template's own columns. The template's own "repeat" doesn't stop it: the
+// caller counts the records.
 func RecordDrawer(f *fejkdata.Generator, template string) (func() (*fejkdata.Record, error), error) {
 	return parseInput(template).drawer(f)
 }

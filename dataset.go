@@ -70,16 +70,17 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 }
 
 // FakeRowsEach draws the records of each entry of template's "dataset": those [Generator.WriteEach]
-// writes, entry by entry in the same order. It calls each once per entry, with the entry's name,
-// the records it holds in all, so 500 for a "repeat" of 5 per row of an entry of 100, and a
-// function that returns its next record. That function returns a record past rows too, save in an
-// entry with a "per". The template needs no "output", and one it names changes no record.
+// writes, entry by entry in the same order. It calls each once per entry. name is the entry's name.
+// rows is how many records the entry holds in all, such as 500 for a "repeat" of 5 per row of an
+// entry of 100. fake returns the entry's next record. It goes on past rows, save in an entry with
+// a "per", where it then fails. The template needs no "output", and one it names changes no record.
 //
 // FakeRowsEach returns the errors WriteEach does before its first open, save one for the
 // "output" that WriteEach needs. After that it returns the first error each returns, as it is.
 //
 // A bench of four readers seated as the README's Go audience all ranked this name first, over
 // FakeDataset, FakeEach and EachRows: it is to FakeRows what WriteEach is to Write.
+// Valid while those names stay, and no later bench of that audience ranks another first.
 func (f *Generator) FakeRowsEach(template string, each func(name string, rows int, fake func() (*Record, error)) error) error {
 	d, err := splitDataset(template, "FakeRowsEach has no entry to draw; FakeRows draws the records of a template without one")
 	if err != nil {
