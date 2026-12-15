@@ -19,6 +19,7 @@ func TestRecordDrawerDrawsALoneReferencesRecordAndATemplatesColumns(t *testing.T
 		"{/pet}\n":                               "name",
 		`"{/pet}"`:                               "name",
 		`{"format":"{dog}","dog":"{/pet.name}"}`: "dog",
+		`{"format":"{/pet}","repeat":3}`:         "name",
 	} {
 		draw, err := RecordDrawer(f, template)
 		if err != nil {
@@ -36,8 +37,5 @@ func TestRecordDrawerDrawsALoneReferencesRecordAndATemplatesColumns(t *testing.T
 	}
 	if _, err := RecordDrawer(f, `{"columns":{"id":"{seq()}"},"repeat":3}`); err != nil {
 		t.Errorf("RecordDrawer on a template with its own repeat = %v, want a drawer, whose caller counts the rows", err)
-	}
-	if _, err := RecordDrawer(f, `{"format":"{/pet}","repeat":3}`); !errors.Is(err, fejkdata.ErrNoColumns) {
-		t.Errorf("RecordDrawer on an object whose format is a lone reference = %v, want ErrNoColumns", err)
 	}
 }
