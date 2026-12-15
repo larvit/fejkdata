@@ -42,8 +42,10 @@ def render(
 	"""Renders template as `fejkdata --seed … --today …` does, and returns what it prints.
 
 	today is a date, or a string such as 2026-01-15. repeat, format, table, data_path, separator and null_text pass the CLI flag
-	of their name unless they are None, and no_shipped_data passes its flag when True. Without repeat or format, JSON text that
-	is an object keeps its own "repeat", "output" and "dataset", and any other template renders once as text. data_path takes a folder or several, the last winning
+	of their name unless they are None, and no_shipped_data passes its flag when True. Without repeat, JSON text
+	that is an object keeps the "repeat" at its top, and any other template renders once. Without format, such an object keeps its
+	"output", and any other template renders as text. A template that declares a "dataset" refuses repeat, since each of its
+	entries holds its own. data_path takes a folder or several, the last winning
 	on a clash. A render the CLI refuses raises FejkdataError.
 	"""
 	day = today if isinstance(today, str) else today.strftime("%Y-%m-%d")

@@ -220,7 +220,7 @@ func (in invocation) overDataset(stdin string) (invocation, error) {
 	_, records := recordFormats[in.format]
 	switch {
 	case in.repeatSet:
-		return in, flagError{errors.New(`--repeat counts one template's records, and each entry of a "dataset" holds its own "repeat"; drop --repeat, and set an entry's count with --emit <entry>=<count>`)}
+		return in, flagError{errors.New(`--repeat counts one template's records, and each entry of a "dataset" holds its own "repeat"; drop --repeat, and set an entry's count with its "repeat", or with --emit <entry>=<count>`)}
 	case records:
 		return in, in.checkRecordFlags()
 	case stdin == "":
