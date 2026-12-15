@@ -130,6 +130,8 @@ func TestWriteEachRefuses(t *testing.T) {
 		{"a repeat beside the dataset", `{ "output": "csv", "repeat": 2, "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, ErrRun, []string{`"repeat" beside "dataset"`}},
 		{"a per naming no entry", `{ "output": "csv", "dataset": { "a": { "per": "b", "columns": { "id": "1" } } } }`, nil, ErrRun, []string{"a is given 1 records per row of b"}},
 		{"an entry with no columns", `{ "output": "csv", "dataset": { "a": { "format": "x" } } }`, nil, ErrNoColumns, []string{"a"}},
+		{"two entries with a mistake each", `{ "output": "csv", "dataset": { "a": { "repeat": "x", "columns": { "id": "1" } }, "b": { "per": 2, "columns": { "id": "1" } } } }`, nil, ErrRun,
+			[]string{`dataset's "a"`, `dataset's "b"`}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			out, _, err := writeEach(t, tc.files, tc.template)
@@ -159,6 +161,9 @@ func TestWriteEachReportsAMistakeInAnEntryWrittenInlineAsTheTemplates(t *testing
 		{"a read under /run", `{ "output": "csv", "dataset": { "customers": { "columns": { "id": "1" } }, "orders": { "columns": { "c": "{/run.customers.id}" } } } }`,
 			[]string{"dataset.orders.c", "/dataset.customers.id", "no longer at /run"}},
 		{"a call left open", `{ "output": "csv", "dataset": { "app.orders": { "columns": { "c": "{upper(}" } } } }`, []string{`dataset.app.orders: field "c"`}},
+		{"a call left open in an entry named with a colon", `{ "output": "csv", "dataset": { "a:b": { "columns": { "c": "{upper(}" } } } }`, []string{`dataset.a:b: field "c"`}},
+		{"a mistake in each of two entries", `{ "output": "csv", "dataset": { "a": { "columns": { "c": "{/nopeA}" } }, "b": { "columns": { "c": "{/nopeB}" } }, "c": { "columns": { "c": "{/dataset.a.c}" } } } }`,
+			[]string{"dataset.a.c", `"nopeA"`, "dataset.b.c", `"nopeB"`}},
 		{"a weight that is no number", `{ "output": "csv", "dataset": { "p": { "repeat": 2, "weight": "w", "columns": { "id": "{seq()}", "w": "abc" } }, "q": { "repeat": 2, "columns": { "x": "{/dataset.p.id}" } } } }`,
 			[]string{"p weighs its records by w", `weight "abc"`}},
 	} {
@@ -269,5 +274,62 @@ func TestNewNamesTheDatasetPathOfAReadUnderRun(t *testing.T) {
 	_, err := New(WithDataPath(writeData(t, map[string]string{"orders": `{ "columns": { "c": "{/run.customers.id}" } }`})), WithSeed(1), onTestDay)
 	if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "no longer at /run; write /dataset.customers.id") {
 		t.Errorf("New = %v, want an ErrLoad naming /dataset.customers.id as the path to write", err)
+	}
+}
+
+func TestWriteEachReportsEachEntrysMistakeOnceUnderOnePrefix(t *testing.T) {
+	_, _, err := writeEach(t, nil, `{ "output": "csv", "dataset": { "a": { "columns": { "c": "{/nopeA}" } }, "b": { "columns": { "c": "{/dataset.a.c}" } }, "c": { "columns": { "c": "{/nopeC}" } } } }`)
+	if err == nil {
+		t.Fatal("WriteEach = nil, want the mistakes of a and c")
+	}
+	if text := err.Error(); strings.Count(text, "fejkdata: ") != 1 || strings.Count(text, "\n") != 1 || strings.Contains(text, "dataset.b") {
+		t.Errorf("WriteEach = %q, want one line for a and one for c under one prefix, and none for b, which reads the rows a never wrote", text)
+	}
+}
+
+func TestWriteEachReportsAMistakeInAnEntryAsTheTemplatesWhereDataReadsTheEntrysCategory(t *testing.T) {
+	files := map[string]string{"dataset entry/a": `{ "columns": { "id": "1" } }`, "helper": `"{/dataset entry.a}"`}
+	out, _, err := writeEach(t, files, `{ "output": "csv", "dataset": { "a": { "columns": { "c": "{/nope}" } } } }`)
+	if err == nil || errors.Is(err, ErrLoad) || len(out) != 0 || !strings.Contains(err.Error(), "dataset.a.c") {
+		t.Errorf("WriteEach = %v after opening %v, want the mistake of dataset.a.c, which is no ErrLoad, and no writer opened", err, out)
+	}
+}
+
+func TestWriteEachReportsDataThatFailsToLoadThroughAnEntryWrittenInlineAsAnErrLoad(t *testing.T) {
+	files := map[string]string{"orders": `{ "columns": { "cid": "{/dataset.customers as c}{c.nosuch}" } }`}
+	out, _, err := writeEach(t, files, `{ "output": "csv", "dataset": { "customers": { "columns": { "id": "{seq()}" } }, "o": { "columns": { "x": "{/orders.cid}" } } } }`)
+	if !errors.Is(err, ErrLoad) || len(out) != 0 || !strings.Contains(err.Error(), "orders.cid") {
+		t.Errorf("WriteEach = %v after opening %v, want an ErrLoad naming orders.cid, the data's category, and no writer opened", err, out)
+	}
+}
+
+func TestNewHoldsBackATableWhoseParentReadsADatasetsRows(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"region.json":       `{"format":"{name}","rows":"region.tsv","key":"code","name":"name"}`,
+		"region.tsv":        "code\tname\tcustomer\n01\tStockholm\t{/dataset.customers.id}\n12\tSkåne\t{/dataset.customers.id}\n",
+		"municipality.json": `{"format":"{name}","rows":"municipality.tsv","key":"code","name":"name","parent":"region"}`,
+		"municipality.tsv":  "code\tname\tregion\n0180\tSolna\t01\n1280\tMalmö\t12\n",
+		"plain.json":        `"x"`,
+	})
+	f, err := New(WithDataPath(dir), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatalf("New = %v, want the data to load: municipality loads with region, which reads the rows of a dataset", err)
+	}
+	if got, err := f.Fake("plain"); err != nil || got != "x" {
+		t.Errorf("Fake(plain) = %q, %v; want x", got, err)
+	}
+	if _, err := f.Fake("municipality"); !errors.Is(err, ErrLoad) {
+		t.Errorf("Fake(municipality) = %v, want an ErrLoad: its parent reads rows no run wrote", err)
+	}
+}
+
+func TestWriteNamesTheFixOfAFieldNamedDataset(t *testing.T) {
+	f, err := New(WithDataPath(writeData(t, nil)), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = f.Write(io.Discard, `{"format":"{dataset}","dataset":["a","b"]}`)
+	if err == nil || !strings.Contains(err.Error(), "needs another name") || strings.Contains(err.Error(), "WriteEach") {
+		t.Errorf("Write = %v, want the field named dataset told to take another name, and no WriteEach, which refuses the template too", err)
 	}
 }
