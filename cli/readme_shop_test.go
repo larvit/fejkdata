@@ -23,16 +23,22 @@ func readmeUnder(t *testing.T, heading string) string {
 	return regexp.MustCompile(`\n##+ `).Split(section, 2)[0]
 }
 
-func TestReadmeShopCommandsPrintWhatTheReadmeShows(t *testing.T) {
-	linked := readmeUnder(t, "### Linked templates")
-	block := regexp.MustCompile("(?s)```json\n(.*?)```").FindStringSubmatch(linked)
+// readmeShopJSON is the README's shop.json.
+func readmeShopJSON(t *testing.T) string {
+	t.Helper()
+	block := regexp.MustCompile("(?s)```json\n(.*?)```").FindStringSubmatch(readmeUnder(t, "### Linked templates"))
 	if block == nil {
 		t.Fatal("README lost shop.json")
 	}
+	return block[1]
+}
+
+func TestReadmeShopCommandsPrintWhatTheReadmeShows(t *testing.T) {
+	written := readmeShopJSON(t)
 	var shop struct {
 		Dataset map[string]struct{ Columns json.RawMessage }
 	}
-	if err := json.Unmarshal([]byte(block[1]), &shop); err != nil {
+	if err := json.Unmarshal([]byte(written), &shop); err != nil {
 		t.Fatal(err)
 	}
 	files := map[string]string{}
@@ -53,7 +59,7 @@ func TestReadmeShopCommandsPrintWhatTheReadmeShows(t *testing.T) {
 				args := strings.Fields(command)[1:]
 				run := func() (int, string, string) { return runTerminal(args...) }
 				if piped {
-					run = func() (int, string, string) { return runOut(block[1], args...) }
+					run = func() (int, string, string) { return runOut(written, args...) }
 				}
 				if code, out, errb := run(); code != 0 || out != want[1] {
 					t.Errorf("README's %q = %d, stderr %q,\n%s\nREADME prints\n%s", line, code, errb, out, want[1])
