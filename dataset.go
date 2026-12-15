@@ -23,8 +23,9 @@ import (
 // An entry is a record's template, written inline or as one reference to a category, such as
 // {"format":"{/customers}"}. Its key is its name: the name open gets, the name another entry reads
 // its rows by at /dataset.<name>, and the table a format names where the entry's own "output" names
-// none, by the key's last segment. Its "repeat" is its records, 1 where it holds none, and its
-// "per" names the entry it writes that many records for each record of. An entry's "output" names
+// none, by the key's last segment. Its "repeat" is its records, 1 where it holds none. Its
+// "per" names another entry, and its "repeat" then counts records for each record of that entry.
+// An entry's "output" names
 // the dataset's formatter and sets its settings for that entry alone.
 //
 // WriteEach calls open once per entry, just before that entry's first record, and writes the
@@ -37,15 +38,18 @@ import (
 // An entry draws from the generator's seed and its own name, never from the generator's next
 // draw: every call writes the same records, and a call moves no other call's values. WriteEach
 // loads the data anew for its run, from the options [New] got, so the generator's own data holds
-// no row of a dataset afterwards. That costs a load per call, which a run of several tables
-// dwarfs, and keeps a dataset's rows out of a generator that concurrent calls share.
+// no row of a dataset afterwards. That costs a load per call, and keeps a dataset's rows out of a
+// generator that concurrent calls share.
 //
-// WriteEach returns an error before the first open where template declares no dataset, where the
-// dataset or an entry is malformed, in each case FakeRun lists, and where an entry is no record
-// or fails to load. The first three kinds match [ErrRun], and an entry that is no record
-// [ErrNoColumns]. Data that fails to load matches [ErrLoad]; a mistake in an entry written inline
-// is the template's, as [Generator.Write] has it, and matches no ErrLoad. After that WriteEach
-// returns the first error of open or of a write, as it is.
+// WriteEach returns an error before the first open, which matches:
+//   - [ErrRun] where template declares no dataset, where the dataset or an entry is malformed, and
+//     in each case FakeRun lists;
+//   - [ErrNoColumns] where an entry is no record;
+//   - [ErrLoad] where the data fails to load.
+//
+// A mistake in an entry written inline is the template's, as [Generator.Write] has it, and
+// matches no ErrLoad. After that WriteEach returns the first error of open or of a write, as it
+// is.
 func (f *Generator) WriteEach(template string, open func(name string) (io.Writer, error)) error {
 	d, declared, err := engine.SplitDataset(template)
 	switch {

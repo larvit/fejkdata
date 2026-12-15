@@ -103,7 +103,7 @@ func declaresDataset(template string) bool {
 // and its "per" where a parent follows a slash, making the entry a reference to the category of
 // its name where the dataset holds none. --table <entry>=<target> sets the table in the entry's
 // own "output", and --format and --null-text set the top "output". entries are the dataset's
-// keys, and in holds the run's format.
+// keys, and out is in with the run's format.
 //
 // A template that datasetOf leaves to WriteEach, or an "output" the CLI can't read, stays as
 // written, for WriteEach to refuse.

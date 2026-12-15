@@ -33,8 +33,8 @@ func TestNewRefusesARun(t *testing.T) {
 		want  string
 	}{
 		{nil, "the run names no template"},
-		{[]Emit{{Name: "orders", Category: "orders", Count: 1}}, "orders reads /dataset.customers.id, which names no entry of the dataset; /dataset reads the rows this run wrote of an entry, not a category"},
-		{[]Emit{{Name: "lines", Category: "lines", Count: 1}}, "orders reads /dataset.customers.id, which names no entry of the dataset; /dataset reads the rows this run wrote of an entry, not a category"},
+		{[]Emit{{Name: "orders", Category: "orders", Count: 1}}, "orders reads /dataset.customers.id, which names no entry of the dataset; /dataset.<name> reads the rows this run wrote for the entry <name>, not a category"},
+		{[]Emit{{Name: "lines", Category: "lines", Count: 1}}, "orders reads /dataset.customers.id, which names no entry of the dataset; /dataset.<name> reads the rows this run wrote for the entry <name>, not a category"},
 		{[]Emit{{Name: "customers", Category: "customers", Count: 0}, {Name: "orders", Category: "orders", Count: 1}}, "orders reads the rows of customers, whose count is 0"},
 	} {
 		if _, err := New(tc.emits, shop, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
@@ -124,7 +124,7 @@ func TestNewFollowsAChainOfReferencesToTheRowsItReads(t *testing.T) {
 	if want := []Emit{{Name: "customers", Category: "customers", Count: 1}, {Name: "a", Category: "a", Count: 1}}; !reflect.DeepEqual(p.Emits, want) {
 		t.Errorf("Emits = %v, want %v", p.Emits, want)
 	}
-	want := "reads /dataset.customers.id, which names no entry of the dataset; /dataset reads the rows this run wrote of an entry, not a category"
+	want := "reads /dataset.customers.id, which names no entry of the dataset; /dataset.<name> reads the rows this run wrote for the entry <name>, not a category"
 	if _, err := New([]Emit{{Name: "a", Category: "a", Count: 1}}, chain, nil); err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("New(a alone) = %v, want an error holding %q", err, want)
 	}
