@@ -1020,7 +1020,7 @@ values it leads to, and a uuid's counts already exceed 2^64.
 - Adding a template to a run doesn't change the rows another template draws under the same `--seed`: each template draws from the seed and its own path.
 - Each template's rows come out together, parents first, so a SQL load never sees a dangling key.
 
-The library's `FakeRun` and `Generator.WriteEach` are the run, since the CLI reads only the library's public API. A run loads the data once, after the load `New` makes for the CLI, holding back each category that reads a template's rows until a template first reaches it, and adds each parent's rows to the data as a table at `/dataset.<template>`, parents first. So the engine draws a parent's row as it draws any table's, and a run adds one way to draw: for a template counted per row of its parent, it fixes the parent's row before each record. Before the first row it renders each parent's rows and one record of every other template, which loads every template, and is how a load error comes ahead of any output.
+The library's `FakeRun`, `Generator.WriteEach` and `Generator.FakeRowsEach` are the run, since the CLI reads only the library's public API. A run loads the data once, after the load `New` makes for the CLI, holding back each category that reads a template's rows until a template first reaches it, and adds each parent's rows to the data as a table at `/dataset.<template>`, parents first. So the engine draws a parent's row as it draws any table's, and a run adds one way to draw: for a template counted per row of its parent, it fixes the parent's row before each record. Before the first row it renders each parent's rows and one record of every other template, which loads every template, and is how a load error comes ahead of any output.
 
 Five limits follow, and each is accepted:
 
@@ -1202,12 +1202,12 @@ A panel of five fresh readers picked each spelling over two rounds, seated as a 
 const fejkdata = await load({ data: ["sv_SE", "misc"], files: { "mydata/users.json": "…" } }); // both optional
 fejkdata.render(template, { seed, today, repeat, format });  // text, as render is today
 fejkdata.fake("sv_SE.address.postal-code", { seed, today }); // one value, as Go's Fake draws it
-fejkdata.records(template, { seed, today, repeat });         // template: JSON text or an object; rows as plain objects
+fejkdata.records(template, { seed, today, repeat });         // template: JSON text or an object; rows as plain objects, by entry for a dataset
 fejkdata.paths();                                            // string[], what `fejkdata --list` prints for the same data
 isTemplate(text);                                            // a package export: needs no load
 ```
 
-- **The calls follow Go's.** `render` is `FakeTemplate` with `repeat` and `format`, `fake` is `Fake`, `records` is `FakeRecordTemplate`, `paths` is `List` and `isTemplate` is `IsTemplate`, so the same call means the same in both. A `fake` that takes a path and an `isTemplate` are a second spelling beside the template, against goal 4.9, as Go's are today, and item 129 ends the path spelling in both at once.
+- **The calls follow Go's.** `render` is `FakeTemplate` with `repeat` and `format`, `fake` is `Fake`, `records` is `FakeRows`, or `FakeRowsEach` where the template declares a `dataset`, `paths` is `List` and `isTemplate` is `IsTemplate`, so the same call means the same in both. A `fake` that takes a path and an `isTemplate` are a second spelling beside the template, against goal 4.9, as Go's are today, and item 129 ends the path spelling in both at once.
 - **Stateless calls, not a generator** (3 of 5). A generator that draws the next value makes a value depend on the tests that ran before it and on parallel workers. A generator is additive, so it waits for a user who asks.
 - **Data at load.** `data` names shipped modules, and naming one loads the modules it reads, goal 8.2. `files` layers over the shipped data as `WithDataFS` does, so it replaces a shipped path of the same name without saying so, against goal 8.3, until `todo.md` item 181 ends it. A folder option was refused by 5 of 5, since it throws in a browser.
 - **Records.** Every `integer` column is a `bigint` (4 of 5): a column's type never depends on its value, and a value above 2^53 stays exact. So `records` reads the library's columns or parses the CLI's text exactly, never through `JSON.parse`.
@@ -1307,6 +1307,6 @@ The founding principle: one declarative language describes every output, and the
 - **Formatter, not format.** csv, sql and the rest frame and escape columns; `format` already holds a template's text, so the key is `output`.
 - **Names.** `dataset`, by a board of four readers seated as the audience, 3 to 1 over `records`, with `related`, `linked`, `entities` and `collections` behind: `related` read as ORM relation settings, `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. "Data" already means the category files a template reads (`--data-path`), so the docs and the error for an undeclared `/dataset.<name>` say it reads the rows this run wrote.
 - **A dataset.** Only the template being run declares one, beside nothing but `output`: an entry holds its own `repeat`, and the top's `output` names the one formatter of the run. An entry is a record written in place or one reference to a category, so a run needs no data directory and a folder of templates still works. Its key is the name its rows are read by, and its table and file name. `--emit T=N` sets `dataset.T.repeat`, `--emit T=N/P` the `per` beside it, and `--table T=target` the `table` of that entry's `output`; an entry the dataset lacks is added as `{ "format": "{/T}" }`. `Generator.WriteEach` writes a dataset to a writer per entry that the caller opens, since a template names no file. `FakeRun` and `Emit` stay beside it until `todo.md` item 129.
-- **Follow-ups:** a `unique` column refused at load from the declared row count (`todo.md` item 843), and the npm and Python packages (`todo.md` item 845).
+- **Follow-up:** a `unique` column refused at load from the declared row count (`todo.md` item 843).
 
 Breaking changes are allowed before 1.0.0 by the decision above. Valid while fejkdata is below 1.0.0.

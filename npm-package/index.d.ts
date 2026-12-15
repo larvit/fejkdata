@@ -26,7 +26,7 @@ export interface RecordsOptions {
 	seed: number | bigint;
 	/** The day ages and dates count from: a string such as "2026-01-15", or a Date, whose UTC day is read. */
 	today: string | Date;
-	/** How many rows to draw. It defaults to 1. */
+	/** How many rows to draw. Without it, a JSON object keeps the "repeat" at its top, and any other template draws one row. A template that declares a "dataset" refuses it: each entry holds its own "repeat". */
 	repeat?: number;
 }
 
@@ -41,7 +41,7 @@ export interface LoadOptions {
 	files?: Readonly<Record<string, string | Uint8Array>>;
 }
 
-type OptionKey = "columns" | "datatype" | "format" | "hidden" | "repeat" | "separator" | "weight";
+type OptionKey = "columns" | "datatype" | "format" | "hidden" | "output" | "repeat" | "separator" | "weight";
 
 type LoneReference<S extends string> = S extends `{${infer Inner}}`
 	? Inner extends `${string}${"{" | "}" | " " | "|" | "(" | ","}${string}` ? false : true
@@ -59,10 +59,20 @@ type ColumnOf<F> = F extends null ? null
 	: F extends number | boolean ? string
 	: ColumnValue;
 
-/** A row of records drawn from the object template T: a key per column, which is a key of its `columns`, or else a field beside its `format`. */
-export type RecordRow<T> = T extends { columns: infer C }
+type AnyRow = Record<string, ColumnValue>;
+
+type RowWithout<T, Option extends string> = T extends { columns: infer C }
 	? { -readonly [K in keyof C & string]: ColumnOf<C[K]> }
-	: { -readonly [K in Exclude<keyof T, OptionKey> & string]: ColumnOf<T[K]> };
+	: [Exclude<keyof T, Option>] extends [never] ? AnyRow
+	: { -readonly [K in Exclude<keyof T, Option> & string]: ColumnOf<T[K]> };
+
+/** A row of records drawn from the object template T: a key per column, which is a key of its `columns`, or else a field beside its `format`. Any key may be there where T only references a record. */
+export type RecordRow<T> = RowWithout<T, OptionKey>;
+
+/** The rows records draws for each entry of the dataset D, by the entry's name. */
+export type DatasetRows<D> = {
+	-readonly [K in keyof D & string]: (D[K] extends string ? AnyRow : RowWithout<D[K], OptionKey | "per">)[];
+};
 
 export interface Fejkdata {
 	/**
@@ -75,9 +85,13 @@ export interface Fejkdata {
 	/**
 	 * Draws rows from a record template, given as JSON text or an object. A row is an object with a key per column, in the template's order, save that JavaScript puts a key that is a whole number, such as "2", first.
 	 * An integer column is a bigint, a number column a number, a boolean column a boolean, and any other a string. A null is null.
+	 * For a template that declares a "dataset" it returns an object of each entry's rows by the entry's name, parents first. Pass that template as an object: the type of JSON text can't tell that it declares one.
 	 */
 	records(template: string, options: RecordsOptions): Record<string, ColumnValue>[];
-	records<const T extends { readonly [key: string]: unknown }>(template: T, options: RecordsOptions): RecordRow<T>[];
+	records<const T extends { readonly [key: string]: unknown }>(
+		template: T,
+		options: T extends { dataset: unknown } ? FakeOptions : RecordsOptions,
+	): T extends { dataset: infer D } ? DatasetRows<D> : RecordRow<T>[];
 	/** Every path the loaded data holds, as `fejkdata --list` prints them. */
 	paths(): string[];
 }

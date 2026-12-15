@@ -3,6 +3,8 @@
 package main
 
 import (
+	"encoding/json"
+	"errors"
 	"io/fs"
 	"syscall/js"
 	"time"
@@ -12,15 +14,33 @@ import (
 )
 
 // records(seed, today, repeat, template) returns {names, types, values}: each column's name and
-// datatype, and every row's values in turn, a null as null. It returns {error, kind, exitCode}
-// where it fails.
+// datatype, and every row's values in turn, a null as null. For a template that declares a
+// dataset it returns {entries}, one such object per entry, parents first, with the entry's name.
+// It returns {error, kind, exitCode} where it fails.
 func (b bridge) records(args []js.Value) any {
-	seed, today, repeat, template := args[0].String(), args[1].String(), args[2].String(), args[3].String()
+	seed, today, template := args[0].String(), args[1].String(), args[3].String()
+	repeat := args[2]
+	if top := objectTop(template); top["dataset"] != nil {
+		entries, err := drawDataset(b.modules(), seed, today, repeat, template)
+		if err != nil {
+			return b.failure(err, datasetDraws(template))
+		}
+		return map[string]any{"entries": entries}
+	}
 	rows, err := drawRecords(b.modules(), seed, today, repeat, template)
 	if err != nil {
 		return b.failure(err, compiles([]string{"--format", "json"}, template))
 	}
 	return rows.js()
+}
+
+// objectTop is the keys at the top of template, or nil where it isn't a JSON object.
+func objectTop(template string) map[string]json.RawMessage {
+	var top map[string]json.RawMessage
+	if json.Unmarshal([]byte(template), &top) != nil {
+		return nil
+	}
+	return top
 }
 
 // fake(seed, today, path) returns {value}, what the library's Fake draws for path, or {error,
@@ -38,11 +58,7 @@ func (b bridge) fake(args []js.Value) any {
 }
 
 func fakeValue(modules []fs.FS, seedText, todayText, path string) (string, error) {
-	options, err := drawSettings(seedText, todayText)
-	if err != nil {
-		return "", err
-	}
-	f, err := fejkdata.New(append(options, fejkdata.WithDataFS(modules...))...)
+	f, err := generator(modules, seedText, todayText)
 	if err != nil {
 		return "", err
 	}
@@ -65,16 +81,8 @@ func (b bridge) paths([]js.Value) any {
 // anyDay is the day a call that draws nothing gives New.
 var anyDay = time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
-func drawRecords(modules []fs.FS, seedText, todayText, repeatText, template string) (*table, error) {
-	options, err := drawSettings(seedText, todayText)
-	if err != nil {
-		return nil, err
-	}
-	repeat, err := cli.ParseRepeat(repeatText)
-	if err != nil {
-		return nil, misuse("fejkdata: repeat %v", err)
-	}
-	f, err := fejkdata.New(append(options, fejkdata.WithDataFS(modules...))...)
+func drawRecords(modules []fs.FS, seed, today string, repeatOption js.Value, template string) (*table, error) {
+	f, err := generator(modules, seed, today)
 	if err != nil {
 		return nil, err
 	}
@@ -82,25 +90,83 @@ func drawRecords(modules []fs.FS, seedText, todayText, repeatText, template stri
 	if err != nil {
 		return nil, err
 	}
+	repeat, err := rowCount(repeatOption, template)
+	if err != nil {
+		return nil, err
+	}
 	if repeat == 0 {
 		_, err := draw()
 		return &table{}, err
 	}
-	return drawRows(draw, repeat)
+	rows := &table{rows: repeat}
+	return rows, rows.draw(draw)
 }
 
-func drawRows(draw func() (*fejkdata.Record, error), repeat int) (*table, error) {
-	rows := table{rows: repeat}
-	for range repeat {
-		r, err := draw()
+// rowCount is the repeat option, or without one the "repeat" at the top of template, which
+// RecordDrawer has checked, or 1.
+func rowCount(option js.Value, template string) (int, error) {
+	if !option.IsUndefined() {
+		repeat, err := cli.ParseRepeat(option.String())
 		if err != nil {
-			return nil, err
+			return 0, misuse("fejkdata: repeat %v", err)
 		}
-		if err := rows.add(r.Columns()); err != nil {
-			return nil, err
-		}
+		return repeat, nil
 	}
-	return &rows, nil
+	own := objectTop(template)["repeat"]
+	if own == nil {
+		return 1, nil
+	}
+	var repeat float64
+	err := json.Unmarshal(own, &repeat)
+	return int(repeat), err
+}
+
+// drawDataset draws every entry of template's dataset. The entries share maxOutput.
+func drawDataset(modules []fs.FS, seed, today string, repeat js.Value, template string) ([]any, error) {
+	if !repeat.IsUndefined() {
+		return nil, misuse(`fejkdata: the repeat option counts one template's rows, and each entry of a "dataset" holds its own "repeat"; leave the option out, and set "repeat" in the entry`)
+	}
+	f, err := generator(modules, seed, today)
+	if err != nil {
+		return nil, err
+	}
+	entries, size := []any{}, 0
+	err = f.FakeRowsEach(template, func(name string, count int, next func() (*fejkdata.Record, error)) error {
+		rows := table{rows: count, size: size}
+		if err := rows.draw(next); err != nil {
+			return err
+		}
+		size = rows.size
+		entry := rows.js()
+		entry["name"] = name
+		entries = append(entries, entry)
+		return nil
+	})
+	return entries, err
+}
+
+// datasetDraws returns a check that template's dataset loads over the modules it is given.
+func datasetDraws(template string) func([]fs.FS) error {
+	loaded := errors.New("loaded")
+	return func(modules []fs.FS) error {
+		f, err := generator(modules, "0", anyDay.Format(time.DateOnly))
+		if err != nil {
+			return err
+		}
+		err = f.FakeRowsEach(template, func(string, int, func() (*fejkdata.Record, error)) error { return loaded })
+		if errors.Is(err, loaded) {
+			return nil
+		}
+		return err
+	}
+}
+
+func generator(modules []fs.FS, seed, today string) (*fejkdata.Generator, error) {
+	options, err := drawSettings(seed, today)
+	if err != nil {
+		return nil, err
+	}
+	return fejkdata.New(append(options, fejkdata.WithDataFS(modules...))...)
 }
 
 // drawSettings reads seed and today as the CLI reads its flags of those names.
@@ -117,13 +183,28 @@ func drawSettings(seedText, todayText string) ([]fejkdata.Option, error) {
 }
 
 // table holds the rows records returns, as their column names and datatypes and every value in
-// turn. size counts their text, and cellCost for each cell.
+// turn. size counts their text, and cellCost for each cell, on top of what the dataset's earlier
+// entries take.
 type table struct {
 	names, types, values []any
 	size, rows           int
 }
 
 const cellCost = 32
+
+// draw adds t.rows records from next.
+func (t *table) draw(next func() (*fejkdata.Record, error)) error {
+	for range t.rows {
+		r, err := next()
+		if err != nil {
+			return err
+		}
+		if err := t.add(r.Columns()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
 
 func (t *table) add(columns []fejkdata.Column) error {
 	if t.names == nil {
