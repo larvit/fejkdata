@@ -162,10 +162,11 @@ func TestPrintTemplateSetsATableAloneOnAnEntryOfADatasetOnStdin(t *testing.T) {
 
 func TestADatasetFollowedByOtherTextOnStdinIsNoDatasetForAFlagToSet(t *testing.T) {
 	stdin := `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } } } } trailing`
-	for _, args := range [][]string{{"--format", "sql"}, {"--format", "sql", "--print-template"}} {
-		code, out, errb := runOut(stdin, append([]string{"--no-shipped-data"}, args...)...)
-		if code == 0 || out != "" || errb == "" {
-			t.Errorf("%v: run = %d, stdout %q, stderr %q; want a refusal, and nothing written without the text after the object", args, code, out, errb)
-		}
+	if code, out, errb := runOut(stdin, "--no-shipped-data", "--format", "sql"); code == 0 || out != "" || errb == "" {
+		t.Errorf("run = %d, stdout %q, stderr %q; want a refusal, and no record of a dataset", code, out, errb)
+	}
+	_, out, _ := runOut(stdin, "--no-shipped-data", "--format", "sql", "--print-template")
+	if strings.Contains(out, `"dataset":`) || !strings.Contains(out, "trailing") {
+		t.Errorf("--print-template printed %q; want stdin as a format string, with the text after the object", out)
 	}
 }
