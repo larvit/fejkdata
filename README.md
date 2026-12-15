@@ -538,7 +538,8 @@ file and names the line, but `psql` cuts a raw NUL off, so a `sql` file fails on
 into PostgreSQL ([Decisions](docs/decisions.md#pgcopy-escapes-a-nul-and-csv-sql-and-tsv-write-it-as-it-is)).
 
 A statement fails whole: one row a constraint refuses loses its whole statement, up to 1000 rows.
-A shipped category may repeat a value. `{seq()}` counts 1, 2, 3 through a run. The locales with
+A shipped category may repeat a value. A column marked [`"unique": true`](#unique) never
+repeats one within a run. `{seq()}` counts 1, 2, 3 through a run. The locales with
 an `email`, such as `sv_SE`, also ship `email.unique` and `username.unique`. Each adds such a count
 to the locale's email or username: before the `@`, as in `anna.larsson.4127@example.se`, or at the
 end. They never repeat within one template's rows, so they load into a column with a unique
@@ -1744,6 +1745,76 @@ A field is in `hidden` or outside it, never both, and an option name can't be a 
 `hidden`. In a run of [linked templates](#linked-templates), a child reads its parent's hidden
 fields too. A record holding every field in `hidden` has no column and fails with `ErrNoColumns`.
 
+### Unique
+
+`"unique": true` on a column of a [record](#records) makes every row of a run print a different
+value in that column. Save `codes.json`:
+
+```json
+{
+  "columns": {
+    "id": "{seq()}",
+    "code": { "format": "{letter}{digit}", "letter": ["A", "B"], "digit": ["1", "2", "3"], "unique": true }
+  }
+}
+```
+
+`fejkdata --seed 1 --format csv --repeat 6 < codes.json` prints each of the six codes once:
+
+```text
+id,code
+1,B2
+2,B3
+3,A1
+4,A3
+5,A2
+6,B1
+```
+
+A seventh row has no code left, so `--repeat 7` exits 2 before it writes anything:
+
+```text
+fejkdata: column "code" is unique and prints 6 values, and the run asks for 7 rows; ask for fewer, or add {seq()} to the column, which makes every value new
+```
+
+The load counts the values the column can print. It adds up the items of a choice, without an
+item of weight 0. It multiplies the tokens of a format. It counts the rows a reference reaches and
+the values a [`where`](#filters) lets through. A column it can't count fails to load:
+
+- one that draws from a range, as `{int()}`, `{float()}` and `{date()}` do;
+- one that computes with `{calc()}`;
+- one that carries a `repeat`, or draws [`unique N`](#unique-draws) values joined.
+
+A `{seq()}` in the column makes every value new, so a run never asks such a column for too many.
+
+How a run keeps the rows apart depends on the column:
+
+- **Dealt.** A column of up to 65 536 values, with no `where`, [name](#names) or function in it,
+  has its values listed, each text once. The run deals them in a shuffled order that the seed
+  sets. A value of a higher weight tends to come earlier. A run of as many rows as values prints
+  every value once.
+- **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
+  earlier row printed is drawn again, the whole row, so its other columns still match it. Such a
+  run may ask for half the counted values at most, so a new draw soon finds a free one. The count
+  is of the ways to draw a value, and two ways may print the same text. A row that finds no free
+  value in 100 draws stops the run, with an error naming the row.
+
+For a column drawn again, the run keeps a 64-bit hash of each value printed. That takes 11 to 22
+bytes a row, so at most 220 MB for ten million rows. A dealt column keeps only its list.
+
+The values differ within one template's rows in one run. That holds under `--repeat`, for each
+of a run's [linked templates](#linked-templates) on its own, in the library's `Write` and
+`FakeRows`, and in the `repeat` of the Python and npm packages. The bytes stay the same on any
+number of CPUs. Two runs may print the same value: where a second run loads into the same table,
+add a `{seq()}` to the column and start it at an offset, as
+[Load into a database](#load-into-a-database) shows.
+
+`unique` goes on a column directly under `columns`, in the record a run writes. It is refused on
+a [hidden](#hidden) field, on an item of a choice, on a field under a column and on the record
+itself. A path into such a record, as `{/codes.code}`, draws the column as it is without `unique`,
+and so does a lone `FakeRecord`. `NewRecordTemplate` refuses a record with a unique column, since
+its `Fake` returns no error to say that a column has no value left: draw the rows with `FakeRows`.
+
 ### Table
 
 A table is a category whose rows come from a TSV beside its JSON file: the header
@@ -1872,10 +1943,13 @@ reference, `..` is the folder above ([References](#references)).
 
 ### Options and fields
 
-`format`, `columns`, `weight`, `repeat`, `separator`, `output`, `datatype` and `hidden` are the only options, and
+`format`, `columns`, `weight`, `repeat`, `separator`, `output`, `datatype`, `hidden` and `unique` are the only options, and
 `let`, the old name of `hidden`, is refused; **any other key is a field** (see [Decisions](docs/decisions.md#options-and-fields-share-one-namespace)), and `rows` makes a category
 a [table](#table), so no template carries a field of that name. `hidden` holds fields that write
 no [column](#hidden). A [name](#names) shares the namespace too.
+
+[`unique`](#unique) is the option only where it holds `true` or `false`. With any other value it is
+still a field, as in the shipped `email.unique`. Don't name a new field so: the name is reserved.
 
 The template being run holds one more: its `dataset` lists the
 [linked templates](#linked-templates) of one run, so a field of that template can't be named
@@ -2631,6 +2705,7 @@ record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their ent
 recordwriter.go records: RecordWriter writes them framed as --format does, in the format a value such as CSV or SQL names
 write.go        Write writes a template as its own repeat and output say
 rowrun.go       the rows of one Write or of one template of a run: each seeded by the run's seed and its row number, drawn on every CPU
+uniquerows.go   a run's unique columns: the values a small one deals, the hashes a larger one has printed, and the refusal of a run that asks for too many
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /dataset.<template>; Emit names one, ErrRun marks a refusal
 dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own, and FakeRowsEach draws the dataset's records

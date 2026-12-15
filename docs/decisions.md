@@ -859,19 +859,6 @@ Landing the read on `r`'s pick would make two names share draws. Moving the data
 down only moves the disagreement to the new level, and leaves users' categories with it.
 Valid while each name keeps its own pick.
 
-## No column is declared unique; `{seq()}` makes a column unique
-
-2026-11-08, the maintainer. Goals 5.4 and 12.1.
-
-A bulk fixture author asked for a column that redraws on a repeat, so a `UNIQUE` column loads.
-Its values can run out, and in the library no run length is known at load, so running out would
-be an error mid-render, which goal 5.4 rules out. Remembering every value drawn makes a render's
-cost grow with the run, not with the data it reaches, against goal 12.1. Printing a repeat would
-break the promise. Faker's `unique` raises after 1000 tries, which is the error mid-render ruled out
-here. A column is unique by construction when the count is all it draws, such as `T-{seq(c)}`,
-or when it ends in a `.` and the count, such as `{/sv_SE.username}.{seq(c)}`.
-Valid while goals 5.4 and 12.1 hold.
-
 ## The project takes open licences, share-alike ones included
 
 2026-11-19, the maintainer: "we want to use open licenses in general". Serves goal 3.2. A source under an open
@@ -1287,6 +1274,7 @@ Valid while no transform strips spaces from a value, a cell holds no fields, and
 
 - **One word, scoped by where it is written.** In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` did in 0.9.0. On a record column, `"unique": true` keeps every row of the run different (`todo.md` item 834). No scope parameter: the place says it.
 - **A column's pool is counted at load.** A pool small enough to list is dealt in a seeded shuffle, so `--repeat` equal to its size prints every value once; a larger one is redrawn on a collision, seeded from the row number and the attempt, so the bytes don't depend on the CPUs (goal 9). A run asking for more than the pool allows is refused at load, and the error names `{seq()}` as the fix (goal 5.4).
+- **This ends "No column is declared unique; `{seq()}` makes a column unique"** (2026-11-08). That entry refused the column for two reasons. Running out would be an error mid-render: a run now knows its row count before its first row, so it is refused at load, and a draw that knows no count, `NewRecordTemplate`'s, refuses a unique column. Remembering every value makes a run's cost grow with the run (goal 12.1): a dealt column remembers nothing per row, and a redrawn one keeps a 64-bit hash per row, a bound the README states. `{seq()}` still makes a column unique by construction, at no cost.
 - **`email.unique` and `username.unique` go** (`todo.md` item 836). They never shipped in a release. The locales' `email` and `username` pools grow instead (`todo.md` items 837 and 838), so a million-row run can mark them `unique`.
 - **Before 1.0.0, a minor may change what exists**, listing each such change under Breaking, as semver allows for 0.y.z. Rejected: keeping `distinct` as a second spelling until 1.0.0, which leaves two words for one idea in every template a reader meets.
 - **`--repeat` stays.** A template's `repeat` composes one string, and a record's row count belongs to the command line, so one template serves ten rows and a million. Rejected: removing `--repeat` for a count in the template.

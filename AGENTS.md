@@ -137,7 +137,6 @@ In [docs/decisions.md](docs/decisions.md):
 - A pull request that changes a workflow or what a release packages runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 - CI keeps Go's build and module caches between `main`'s runs, and a pull request's build starts from them
 - `{n.w}` is refused beside a read of `n` that reads `w` through a name of `n`'s category
-- No column is declared unique; `{seq()}` makes a column unique
 - A `hidden` field writes no column and is left out of the listing
 - No database or HTTP sink is built in
 - A date offset is `adddays(d,n)`, and its `d` reads `date` or `born` calls in one layout that reads back
@@ -162,6 +161,7 @@ In [docs/decisions.md](docs/decisions.md):
 - The npm package's API is `load({ data, files })` and the stateless `render`, `fake`, `records` and `paths`, with `isTemplate`, a `kind` on `FejkdataError`, ES modules only, and types that complete a shipped path
 - One `RecordWriter` frames every record format, and a format's options are fields of its value
 - A phone number's digit groups are drawn once, and each form joins them; a spaced code holds a digits-only twin column, and a table whose rows take subscribers of different lengths links to `phone-subscriber-length`
+- `unique` is the one word for "never the same value twice": in a token within one value, on a record column across a run's rows; the `.unique` paths go, and a minor before 1.0.0 may change what exists
 - Everything is a template: a record declares its `columns`, and the template being run its row count by `repeat` and its formatter by `output`; each output flag of the CLI sets one key of it, and a template declares the records one run writes together by `dataset`
 
 # Scoring run
