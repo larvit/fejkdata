@@ -333,3 +333,111 @@ func TestWriteNamesTheFixOfAFieldNamedDataset(t *testing.T) {
 		t.Errorf("Write = %v, want the field named dataset told to take another name, and no WriteEach, which refuses the template too", err)
 	}
 }
+
+// drawnEntry is what FakeRowsEach handed for one entry: its rows as CSV, under their header.
+type drawnEntry struct {
+	name string
+	rows int
+	csv  string
+}
+
+// fakeRowsEach draws template's entries as CSV, in the order FakeRowsEach hands them.
+func fakeRowsEach(t *testing.T, template string) ([]drawnEntry, error) {
+	t.Helper()
+	f, err := New(WithDataFS(), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var entries []drawnEntry
+	err = f.FakeRowsEach(template, func(name string, rows int, fake func() (*Record, error)) error {
+		var out strings.Builder
+		for n := range rows {
+			r, err := fake()
+			if err != nil {
+				return err
+			}
+			if n == 0 {
+				out.WriteString(r.CSVHeader() + "\n")
+			}
+			out.WriteString(r.CSVLine() + "\n")
+		}
+		entries = append(entries, drawnEntry{name, rows, out.String()})
+		return nil
+	})
+	return entries, err
+}
+
+func TestFakeRowsEachDrawsTheRecordsWriteEachWritesInItsOrder(t *testing.T) {
+	const template = `{ "output": "csv", "dataset": {
+		"orders":    { "repeat": 2, "per": "customers", "columns": { "id": "{seq()}", "customer": "{/dataset.customers as c}{c.name}" } },
+		"customers": { "repeat": 3, "columns": { "id": "{seq()}", "name": ["Ada", "Bo", "Cy"] } } } }`
+	written, order, err := writeEach(t, nil, template)
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := fakeRowsEach(t, template)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var names []string
+	for _, e := range entries {
+		names = append(names, e.name)
+		if e.csv != written[e.name] {
+			t.Errorf("FakeRowsEach drew %q for %s, want what WriteEach wrote, %q", e.csv, e.name, written[e.name])
+		}
+	}
+	if !slices.Equal(names, order) || len(entries) != 2 || entries[0].rows != 3 || entries[1].rows != 6 {
+		t.Errorf("FakeRowsEach handed %v, want customers with 3 rows and then orders with 6", entries)
+	}
+}
+
+func TestFakeRowsEachHandsAnEntryOfNoRows(t *testing.T) {
+	entries, err := fakeRowsEach(t, `{ "dataset": { "a": { "repeat": 0, "columns": { "id": "1" } } } }`)
+	if err != nil || len(entries) != 1 || entries[0] != (drawnEntry{name: "a"}) {
+		t.Errorf("FakeRowsEach = %v, %v, want a with no rows", entries, err)
+	}
+}
+
+func TestFakeRowsEachRefuses(t *testing.T) {
+	for _, tc := range []struct {
+		name, template string
+		is             error
+		want           []string
+	}{
+		{"no dataset", `{ "columns": { "id": "1" } }`, ErrRun, []string{`declares no "dataset"`, "FakeRows draws"}},
+		{"a repeat beside the dataset", `{ "repeat": 2, "dataset": { "a": { "columns": { "id": "1" } } } }`, ErrRun, []string{`"repeat" beside "dataset"`}},
+		{"an entry with no columns", `{ "dataset": { "a": { "format": "x" } } }`, ErrNoColumns, []string{"a"}},
+		{"two entries with a mistake each", `{ "dataset": { "a": { "repeat": "x", "columns": { "id": "1" } }, "b": { "per": 2, "columns": { "id": "1" } } } }`, ErrRun,
+			[]string{`dataset's "a"`, `dataset's "b"`}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			entries, err := fakeRowsEach(t, tc.template)
+			if !errors.Is(err, tc.is) {
+				t.Fatalf("FakeRowsEach = %v, want an error matching %v", err, tc.is)
+			}
+			for _, want := range tc.want {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("FakeRowsEach = %v, want it to hold %q", err, want)
+				}
+			}
+			if len(entries) != 0 {
+				t.Errorf("FakeRowsEach handed %v before it failed, want no entry", entries)
+			}
+		})
+	}
+}
+
+func TestFakeRowsEachReturnsWhatEachReturnsAndStops(t *testing.T) {
+	f, err := New(WithDataFS(), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	full, calls := errors.New("enough"), 0
+	err = f.FakeRowsEach(shopDataset, func(string, int, func() (*Record, error)) error {
+		calls++
+		return full
+	})
+	if err != full || calls != 1 {
+		t.Errorf("FakeRowsEach = %v after %d calls, want each's error as it is after one", err, calls)
+	}
+}
