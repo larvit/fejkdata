@@ -4,5 +4,5 @@ package fejkdata
 
 import "math"
 
-// maxReadRows sets no limit: only the WebAssembly build's memory ends at 4 GB.
+// maxReadRows sets no limit: only the js/wasm build, which the npm package ships, has one.
 const maxReadRows = math.MaxInt
