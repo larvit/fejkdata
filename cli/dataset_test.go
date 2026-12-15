@@ -159,3 +159,13 @@ func TestPrintTemplateSetsATableAloneOnAnEntryOfADatasetOnStdin(t *testing.T) {
 		t.Errorf("run = %d, %q, stderr %q; want %q", code, out, errb, want)
 	}
 }
+
+func TestADatasetFollowedByOtherTextOnStdinIsNoDatasetForAFlagToSet(t *testing.T) {
+	stdin := `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } } } } trailing`
+	for _, args := range [][]string{{"--format", "sql"}, {"--format", "sql", "--print-template"}} {
+		code, out, errb := runOut(stdin, append([]string{"--no-shipped-data"}, args...)...)
+		if code == 0 || out != "" || errb == "" {
+			t.Errorf("%v: run = %d, stdout %q, stderr %q; want a refusal, and nothing written without the text after the object", args, code, out, errb)
+		}
+	}
+}
