@@ -8,7 +8,7 @@ import (
 // refusal is why the run can't write e, nil where it can.
 func (p Plan) refusal(e Emit, emits []Emit) error {
 	if unnamed := sorted(p.unnamed[e.Category]); len(unnamed) > 0 {
-		return fmt.Errorf("%s reads %s, which names no entry of the dataset; /dataset reads the rows this run wrote of an entry, not a category", p.spelledBy[unnamed[0]], unnamed[0])
+		return fmt.Errorf("%s reads %s, which names no entry of the dataset; /dataset.<name> reads the rows this run wrote for the entry <name>, not a category", p.spelledBy[unnamed[0]], unnamed[0])
 	}
 	if err := p.freshRefusal(e); err != nil {
 		return err

@@ -82,7 +82,7 @@ func ResolveCategory(root map[string]tree.Node, segments []string) (categorySegs
 func noRootEntry(segments []string) error {
 	switch segments[0] {
 	case "dataset":
-		return fmt.Errorf(`%w: /dataset reads the rows this run wrote of an entry of the template's "dataset", not a category, so this reference resolves only in a template with a dataset, or under --emit`, NoEntry{"dataset"})
+		return fmt.Errorf(`%w: /dataset.<name> reads the rows this run wrote for the entry <name> of a template's "dataset", not a category, so this reference resolves only in a template that declares a dataset, or under --emit`, NoEntry{"dataset"})
 	case "run":
 		return fmt.Errorf("%w: the rows a run wrote are read at /dataset since 0.10.0, no longer at /run; write /%s", NoEntry{"run"}, strings.Join(append([]string{"dataset"}, segments[1:]...), "."))
 	}
