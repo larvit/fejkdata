@@ -127,6 +127,8 @@ func (t *Template) Tokens() []grammar.Token { return t.syntax.Tokens }
 
 func (t *Template) Unbound() []UnboundRead { return t.syntax.Unbound }
 
+func (t *Template) Unique() bool { return t.syntax.Unique }
+
 // TemplateSyntax is what a template compiles from: a JSON string, a JSON object or a table's
 // row format.
 type TemplateSyntax struct {
@@ -142,6 +144,7 @@ type TemplateSyntax struct {
 	FromString bool               // written as a JSON string rather than an object
 	IsRecord   bool               // compiled at the top or as a column without a repeat, so its fields are columns
 	Unbound    []UnboundRead      // the heads its tokens read that no field holds
+	Unique     bool               // a record's column that carries "unique": no two rows of a run hold one value
 }
 
 // NewTemplate is the template s spells. Where s lists no Written, its fields outside "hidden" are

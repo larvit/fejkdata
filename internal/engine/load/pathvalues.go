@@ -26,6 +26,10 @@ type valueWalk struct {
 	finds *tree.LoadFinds
 	seen  map[tree.Node]bool // the nodes the walk is inside
 	out   []weightedText
+	// product lists a format of several reads too, as every combination of what they read: the
+	// walk of a unique column's values, where no draw has to be spread over the format's one read.
+	product bool
+	limit   int // the most values the walk lists, maxDrawValues where 0
 }
 
 // walk lists the values of the path tail into n, each with weight times its odds, written
@@ -83,6 +87,14 @@ func (w *valueWalk) walkTemplate(t *tree.Template, weight float64, pre, suf stri
 	if lit, fixed := t.FixedText(); fixed {
 		return w.emit(pre+lit+suf, weight)
 	}
+	if w.product {
+		return w.walkProduct(t, weight, pre, suf)
+	}
+	return w.walkOneOp(t, weight, pre, suf)
+}
+
+// walkOneOp lists t's format around the one op that reads.
+func (w *valueWalk) walkOneOp(t *tree.Template, weight float64, pre, suf string) error {
 	before, op, after, err := oneOp(t, w.finds)
 	if err != nil {
 		return err
@@ -226,11 +238,18 @@ func (w *valueWalk) emit(text string, weight float64) error {
 	if weight == 0 {
 		return nil
 	}
-	if len(w.out) == maxDrawValues {
-		return fmt.Errorf("the path renders more than %d values", maxDrawValues)
+	if len(w.out) == w.most() {
+		return fmt.Errorf("the path renders more than %d values", w.most())
 	}
 	w.out = append(w.out, weightedText{text, weight})
 	return nil
+}
+
+func (w *valueWalk) most() int {
+	if w.limit == 0 {
+		return maxDrawValues
+	}
+	return w.limit
 }
 
 func newLengthIndex(values []weightedText) tree.LengthIndex {

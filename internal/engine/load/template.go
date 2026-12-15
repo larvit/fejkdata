@@ -15,7 +15,8 @@ func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
 	if _, isTable := o.Fields["rows"]; isTable {
 		return nil, fmt.Errorf("rows names a TSV beside a category's file, so only a category is a table; an inline template has no file beside it")
 	}
-	o, err := besideOptions(o)
+	_, isRecord := o.Fields["columns"]
+	o, unique, err := withoutUnique(o, pos)
 	if err != nil {
 		return nil, err
 	}
@@ -24,10 +25,7 @@ func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
 	if err != nil {
 		return nil, err
 	}
-	fieldPos := inFormat
-	if opts.repeat == 1 {
-		fieldPos = pos.fieldPosition()
-	}
+	fieldPos := pos.fieldsOf(opts.repeat, isRecord)
 	fields, hiddens, err := compileFields(m, fieldPos)
 	if err != nil {
 		return nil, err
@@ -36,7 +34,7 @@ func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
 	if err != nil {
 		return nil, err
 	}
-	return tree.NewTemplate(tree.TemplateSyntax{Format: opts.format, Tokens: toks, Fields: fields, Written: writtenFields(o.Keys), Hiddens: hiddens, Repeat: opts.repeat, RowWeight: opts.rowWeight, Separator: opts.separator, DataType: opts.datatype, IsRecord: fieldPos.column(), Unbound: unbound}), nil
+	return tree.NewTemplate(tree.TemplateSyntax{Format: opts.format, Tokens: toks, Fields: fields, Written: writtenFields(o.Keys), Hiddens: hiddens, Repeat: opts.repeat, RowWeight: opts.rowWeight, Separator: opts.separator, DataType: opts.datatype, IsRecord: fieldPos.column(), Unbound: unbound, Unique: unique}), nil
 }
 
 // writtenFields is the keys of a template object that name a field, not an option, in the order written.
@@ -98,6 +96,8 @@ func separatorOf(m map[string]any) (string, error) {
 
 // compileFields compiles the fields beside the options, and those the "hidden" option holds, which
 // it also names in hiddens. A key of hidden that is an option name fails, as a field cannot take it.
+// Where pos takes "unique", the fields beside the options are a record's written columns, and
+// each may carry it; a hidden field may not.
 func compileFields(m map[string]any, pos position) (fields map[string]tree.Node, hiddens map[string]bool, err error) {
 	if _, old := m["let"]; old {
 		return nil, nil, errors.New("the option let is now named hidden")
@@ -114,6 +114,7 @@ func compileFields(m map[string]any, pos position) (fields map[string]tree.Node,
 	if !ok {
 		return nil, nil, fmt.Errorf("hidden is an option and takes an object of fields, not %s; a field cannot be named \"hidden\"", jsonvalue.Kind(hidden))
 	}
+	pos.takesUnique = false
 	if err := compileFieldsInto(fields, held, pos, false); err != nil {
 		return nil, nil, err
 	}

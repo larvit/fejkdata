@@ -51,6 +51,26 @@ func (s *State) SeedRow(run uint64, row int) {
 	s.pcg.Seed(seed, mix(seed))
 }
 
+// SeedRedraw makes s draw row of the run again, as its attempt numbered attempt, from 1: a row
+// whose unique column printed an earlier row's value. The seed is SeedRow's of a run of its own
+// per attempt, so the bytes of a redrawn row depend on the run, the row and the attempt alone.
+func (s *State) SeedRedraw(run uint64, row, attempt int) {
+	s.SeedRow(mix(run^uint64(attempt)*redrawStream), row)
+}
+
+// redrawStream is odd, so each attempt gives SeedRedraw another run seed.
+const redrawStream = 0xd1342543de82ef95
+
+// DealRand draws the order a run deals the values of its column numbered column in: seeded from
+// the run and the column, whatever any row drew.
+func DealRand(run uint64, column int) *rand.Rand {
+	seed := mix(run ^ (uint64(column)+1)*redrawStream)
+	return rand.New(rand.NewPCG(seed, mix(seed)))
+}
+
+// Restore sets s's counters to counts, a copy Counts returned: the row drawn since is drawn again.
+func (s *State) Restore(counts map[string]uint64) { s.counters = maps.Clone(counts) }
+
 func mix(z uint64) uint64 {
 	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9
 	z = (z ^ (z >> 27)) * 0x94d049bb133111eb

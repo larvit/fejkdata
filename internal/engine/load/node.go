@@ -57,6 +57,8 @@ type position struct {
 	place place
 	// typedByGo is a struct's tags or a column of them: a Go field's type sets the datatype.
 	typedByGo bool
+	// takesUnique is a written column of a record: the one template that may carry "unique".
+	takesUnique bool
 }
 
 type place uint8
@@ -93,6 +95,17 @@ func (p position) fieldPosition() position {
 		return position{place: placeUnderColumn}
 	}
 	return inFormat
+}
+
+// fieldsOf is the position of the fields of a template at p with this repeat: a value a format
+// renders under a repeat, else fieldPosition. The written columns of a record take "unique".
+func (p position) fieldsOf(repeat int, isRecord bool) position {
+	if repeat != 1 {
+		return inFormat
+	}
+	fields := p.fieldPosition()
+	fields.takesUnique = isRecord && fields.place == placeColumn
+	return fields
 }
 
 // bareCouldBeTyped reports a position where a bare JSON number or boolean could be text or a
@@ -178,6 +191,7 @@ func PrintedOp(ops []tree.Op) (printed tree.Op, ok bool) {
 }
 
 func compileChoice(items []any, pos position) (tree.Node, error) {
+	pos.takesUnique = false
 	switch len(items) {
 	case 0:
 		return nil, fmt.Errorf("empty choice")
