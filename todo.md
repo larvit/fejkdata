@@ -21,6 +21,7 @@
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 1.4 |
 | 843 | 0.10.0 | 834 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 1.1 |
+| 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 0.8 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 1.3 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
@@ -502,10 +503,11 @@ Touches:
 - `data/sv_SE/email.json`: `unique` (small)
 - `data/sv_SE/username.json`: `unique` (small)
 - `data/locale_unique_test.go`
-- `README.md`: `### Records`, `### Load into a database`
+- `README.md`: `### Records`, `### Load into a database`, `### Options and fields`
 - `docs/shipped-paths.md`
 - `CHANGELOG.md`: `## Unreleased` (small)
 - `internal/engine/load/unique.go`: `takeUnique` (small)
+- `internal/engine/load/template.go`: `isOption` (small)
 
 ### 843. Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.
 
@@ -516,6 +518,20 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/unique_test.go`
 - `record.go`: `Generator.NewRecordTemplate` (small)
+
+### 01a278fa-ccd9-7262-930e-7c3a9f0ef416. Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.
+
+A product-owner review of the unique column found it on 2026-12-15. A column that is drawn again, not dealt, is admitted at half its counted values, a count that ignores weights. Where a few values hold nearly all the weight, most draws repeat one once those are printed, and a row that finds no new value in 101 draws stops the run after rows are written, against goal 5.4. Case: `{"columns":{"n":{"format":"{w where length 1}","w":[{"format":"a","weight":1000000},"b","c","d"],"unique":true}}}` under `--repeat 2` stops at row 2. A column reading a locale's weighted names is drawn again too, so a long run of unique emails can stop late. The README's "Unique" section and the error say so until this ships.
+
+Either draw the column among its unprinted values after a few failed redraws, or count at load what the weights can supply in the redraw budget and refuse there. Then the decision "`unique` is the one word for ..." loses its sentence about the mid-run stop.
+
+Touches:
+
+- `uniquerows.go`: `refuse`, `spent`
+- `rowrun.go`: `redraw`
+- `README.md`: `### Unique` (small)
+- `docs/decisions.md`
+- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 

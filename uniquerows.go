@@ -35,8 +35,9 @@ type redrawnColumn struct {
 }
 
 // hashSet is a set of 64-bit hashes, kept in a table of 8 bytes a slot that is at most three
-// quarters full and doubles when it would pass that: 11 to 22 bytes a hash, where a Go map
-// measured 37.
+// quarters full and doubles when it would pass that: 11 to 22 bytes a hash, and 32 while it
+// copies into the doubled table. A Go map keeps more than
+// the eight bytes of each key, which is why the set is not one.
 type hashSet struct {
 	slots []uint64 // a power of two of them; 0 is an empty slot
 	held  int
@@ -92,7 +93,15 @@ func (s *hashSet) grow() {
 // often prints far fewer values than paths.
 const redraws = 100
 
-const seqFix = "add {seq()} to the column, which makes every value new"
+const seqFix = "add {seq()} to the column's format, which makes every value new"
+
+// ErrTooManyRows marks a run that asks a unique column for more rows than the column has
+// values for. The run stops before it writes anything.
+var ErrTooManyRows = errors.New("fejkdata: a unique column has too few values for the run's rows")
+
+type tooManyRows struct{ error }
+
+func (tooManyRows) Is(target error) bool { return target == ErrTooManyRows }
 
 // newUniqueRows is nil for a record with no unique column.
 func newUniqueRows(record engine.Record, seed uint64) *uniqueRows {
@@ -129,7 +138,10 @@ func (u *uniqueRows) refuse(rows int) error {
 				c.Name, strconv.FormatFloat(c.Paths, 'f', 0, 64), rows, seqFix))
 		}
 	}
-	return errors.Join(short...)
+	if short == nil {
+		return nil
+	}
+	return tooManyRows{errors.Join(short...)}
 }
 
 // place gives r, row i's record, its value in each dealt column, and returns the hash of its
@@ -160,12 +172,14 @@ func (u *uniqueRows) admit(keys []uint64) *redrawnColumn {
 		return nil
 	}
 	for j, c := range u.redrawn {
-		if c.seen.has(keys[j]) {
+		if keys[j] != nullKey && c.seen.has(keys[j]) {
 			return c
 		}
 	}
 	for j, c := range u.redrawn {
-		c.seen.add(keys[j])
+		if keys[j] != nullKey {
+			c.seen.add(keys[j])
+		}
 	}
 	return nil
 }
@@ -199,20 +213,24 @@ func (d dealOrder) Swap(i, j int) {
 	d.rings[i], d.rings[j] = d.rings[j], d.rings[i]
 }
 
-// valueHash is the FNV-1a hash of c's text, and of a null one value of its own. It is the
-// same in every process, so a run's bytes don't depend on a hash's seed.
+// nullKey is the key of a null. A null is no value, so any number of rows may print one, as a
+// database's unique index takes any number of NULLs.
+const nullKey = 0
+
+// valueHash is nullKey for a null, and the FNV-1a hash of any other c's text. It is the same
+// in every process, so a run's bytes don't depend on a hash's seed.
 func valueHash(c Column) uint64 {
 	if c.Null {
-		return 0
+		return nullKey
 	}
 	h := uint64(14695981039346656037)
 	for i := 0; i < len(c.Value); i++ {
 		h = (h ^ uint64(c.Value[i])) * 1099511628211
 	}
-	return h
+	return max(h, nullKey+1)
 }
 
 // spent is the error of row i, which printed an earlier row's value in c in every redraw.
 func (c *redrawnColumn) spent(i int) error {
-	return fmt.Errorf("fejkdata: column %q is unique, and row %d printed a value of an earlier row in each of %d draws, so the column prints too few values for the run; %s", c.Name, i+1, redraws+1, seqFix)
+	return fmt.Errorf("fejkdata: column %q is unique, and row %d printed a value of an earlier row in each of %d draws: the values no row has printed are too few, or too unlikely, for a draw to find one; ask for fewer rows, or %s", c.Name, i+1, redraws+1, seqFix)
 }

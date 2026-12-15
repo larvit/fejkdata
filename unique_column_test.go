@@ -394,27 +394,25 @@ func TestUniqueIsRefusedOnAHiddenField(t *testing.T) {
 func TestABooleanUniqueOutsideAColumnNamesTheFieldsFix(t *testing.T) {
 	for _, value := range []string{"true", "false"} {
 		_, err := emptyGenerator(1).NewTemplate(`{"format":"{unique}","unique":` + value + `}`)
-		wantRefusal(t, err, `"unique"`, "column", "another name", `"`+value+`"`)
+		for _, part := range []string{`"unique": ` + value, "column", "another name", `the string "` + value + `"`} {
+			if err == nil || !strings.Contains(err.Error(), part) {
+				t.Errorf("error %v does not name %q", err, part)
+			}
+		}
 	}
 }
 
-func TestUniqueColumnPrintsANullInAnyNumberOfRows(t *testing.T) {
-	template := uniqueColumn(`{"format":"{w}","w":["a","b",null,null,null,null,null,null]}`, 4)
-	template = strings.Replace(template, `null]}`, `null],"unique":true}`, 1)
-	most := 0
-	for seed := uint64(1); seed <= 8; seed++ {
-		rows := rowsWritten(t, seed, template)
-		var texts []string
-		for _, row := range rows {
-			if row != "" {
-				texts = append(texts, row)
-			}
-		}
-		wantAllDifferent(t, texts)
-		most = max(most, 4-len(texts))
+func TestUniqueColumnTakesANullInAnyNumberOfRowsAndAnEmptyTextInOne(t *testing.T) {
+	u := &uniqueRows{redrawn: []*redrawnColumn{{}}}
+	null, empty := []uint64{valueHash(Column{Null: true})}, []uint64{valueHash(Column{})}
+	if u.admit(null) != nil || u.admit(null) != nil {
+		t.Error("a second null row was not admitted")
 	}
-	if most < 2 {
-		t.Errorf("no seed of 8 printed a null in two rows; the most was %d", most)
+	if u.admit(empty) != nil {
+		t.Error("the first empty text was not admitted")
+	}
+	if u.admit(empty) == nil {
+		t.Error("a second empty text was admitted")
 	}
 }
 

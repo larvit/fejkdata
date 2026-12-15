@@ -43,7 +43,7 @@ func (p *poolCount) checkUnique(label string, n tree.Node) error {
 			continue
 		}
 		if doubt := p.count(c.Field()).Doubt; doubt != "" {
-			return fmt.Errorf("%s: column %q: unique: %s, so the load cannot count the values the column prints; write the values out, or add {seq()} to the column, which makes every value new", label, c.Name(), doubt)
+			return fmt.Errorf("%s: column %q: unique: %s, so the load cannot count the values the column prints; write the values out, or add {seq()} to the column's format, which makes every value new", label, c.Name(), doubt)
 		}
 	}
 	return nil
@@ -130,12 +130,12 @@ func (a Pool) times(b Pool) Pool {
 }
 
 func (p *poolCount) countTemplate(t *tree.Template) Pool {
-	if t.Repeat() != 1 {
-		return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
-	}
 	v := Pool{Paths: 1}
 	for _, o := range t.Compiled().Ops() {
 		v = v.times(p.countOp(o))
+	}
+	if t.Repeat() != 1 && !v.endless() {
+		return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
 	}
 	return v
 }
