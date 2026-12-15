@@ -67,3 +67,19 @@ func TestFakeRunHoldsEveryColumnOfAParentWhoseOnlyColumnAChildReadsMayBeEmpty(t 
 		t.Errorf("FakeRun = %v, want the run written", err)
 	}
 }
+
+func TestReadSizeCountsEachRowsTextAndItsCellsUpToTheMost(t *testing.T) {
+	row := len("a\tbc") + 2*32
+	size := readSize{total: 10, most: 10 + 2*row}
+	for i := range 2 {
+		if !size.add("a\tbc", 2) {
+			t.Fatalf("row %d is refused at %d of %d", i+1, size.total, size.most)
+		}
+	}
+	if size.total != size.most {
+		t.Errorf("two rows bring the size to %d, want %d", size.total, size.most)
+	}
+	if size.add("", 1) {
+		t.Errorf("a row past the most is taken, at %d of %d", size.total, size.most)
+	}
+}
