@@ -113,9 +113,12 @@ func (p *poolCount) sum(nodes []tree.Node) Pool {
 	return total
 }
 
-// times counts a and b printed side by side. No values beside any number is still no values.
+// times counts a and b printed side by side. No values beside any number is still no values,
+// and a seq beside text the load cannot count still makes every value new.
 func (a Pool) times(b Pool) Pool {
 	switch {
+	case a.endless() || b.endless():
+		return Pool{Paths: math.Inf(1)}
 	case a.Doubt != "":
 		return a
 	case b.Doubt != "":
@@ -246,4 +249,9 @@ func (p *poolCount) countCells(t *tree.Table, counted func(col int) bool) Pool {
 		total.Paths += v.Paths
 	}
 	return total
+}
+
+// endless is true of a pool a seq makes: counted, and never spent.
+func (a Pool) endless() bool {
+	return a.Doubt == "" && math.IsInf(a.Paths, 1)
 }
