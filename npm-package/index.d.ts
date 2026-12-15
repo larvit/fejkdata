@@ -69,9 +69,9 @@ type RowWithout<T, Option extends string> = T extends { columns: infer C }
 /** A row of records drawn from the object template T: a key per column, which is a key of its `columns`, or else a field beside its `format`. Any key may be there where T only references a record. */
 export type RecordRow<T> = RowWithout<T, OptionKey>;
 
-/** The rows records draws for each entry of the dataset D, by the entry's name. */
+/** What records returns for the dataset D: a key per entry, holding that entry's rows. */
 export type DatasetRows<D> = {
-	-readonly [K in keyof D & string]: (D[K] extends string ? AnyRow : RowWithout<D[K], OptionKey | "per">)[];
+	-readonly [K in keyof D & string]: RowWithout<D[K], OptionKey | "per">[];
 };
 
 export interface Fejkdata {
@@ -85,7 +85,7 @@ export interface Fejkdata {
 	/**
 	 * Draws rows from a record template, given as JSON text or an object. A row is an object with a key per column, in the template's order, save that JavaScript puts a key that is a whole number, such as "2", first.
 	 * An integer column is a bigint, a number column a number, a boolean column a boolean, and any other a string. A null is null.
-	 * For a template that declares a "dataset" it returns an object of each entry's rows by the entry's name, parents first. Pass that template as an object: the type of JSON text can't tell that it declares one.
+	 * For a template that declares a "dataset" it returns an object of each entry's rows by the entry's name. Pass that template as an object: the type of JSON text can't tell that it declares one.
 	 */
 	records(template: string, options: RecordsOptions): Record<string, ColumnValue>[];
 	records<const T extends { readonly [key: string]: unknown }>(

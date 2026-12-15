@@ -35,7 +35,8 @@ func (b bridge) failure(err error, retry func([]fs.FS) error) map[string]any {
 	return map[string]any{"error": err.Error() + note, "kind": kind, "exitCode": exitCode}
 }
 
-// kindOf is the kind of err, and a note to add to its message: load where the data fails to load,
+// kindOf is the kind of err, and a note to add to its message: limit where the rows a template
+// reads pass the memory, load where the data fails to load,
 // or where retry fails over the modules data chose and passes once every shipped module is
 // loaded, else misuse. A retry that passes over the chosen modules replaced what failed, as
 // --repeat replaces a template's own repeat.
@@ -44,6 +45,8 @@ func (b bridge) kindOf(err error, retry func([]fs.FS) error) (string, string) {
 	switch {
 	case errors.As(err, &known):
 		return known.kind, ""
+	case errors.Is(err, fejkdata.ErrReadRows):
+		return "limit", ""
 	case errors.Is(err, fejkdata.ErrLoad):
 		return "load", ""
 	case b.every != nil && retry(b.modules()) != nil && retry(b.every) == nil:

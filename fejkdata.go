@@ -33,7 +33,7 @@ type Generator struct {
 	drawState *drawstate.State
 	root      tree.Folder // the categories as the node a path walks from, owned here so a walk allocates none
 	structs   map[reflect.Type]structResult
-	c         config // what New was given, which WriteEach loads a run of its own from
+	c         config // what New was given, which WriteEach and FakeRowsEach load a run of its own from
 }
 
 type config struct {
@@ -118,7 +118,7 @@ func configOf(opts []Option) (config, error) {
 // module's does, loads each category on the first call reaching it. Data failing to
 // load, in New or on that first call, gives an error matching [ErrLoad]. A category that reads
 // the rows of a dataset, at /dataset, loads on the first call reaching it too: only
-// [Generator.WriteEach] and [FakeRun] hold such rows, so any other call reaching it fails, and [Generator.List] leaves it out.
+// [Generator.WriteEach], [Generator.FakeRowsEach] and [FakeRun] hold such rows, so any other call reaching it fails, and [Generator.List] leaves it out.
 // Where the data itself holds a root category or folder named dataset, a read of /dataset reads
 // that data, so New loads such a category as any other.
 func New(opts ...Option) (*Generator, error) {

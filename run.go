@@ -22,8 +22,8 @@ type Emit struct {
 	Per      string
 }
 
-// ErrRun marks a run that [FakeRun] or [Generator.WriteEach] refuses before it loads the data:
-// its emits or its dataset, or what its templates read of each other, can't make a run. FakeRun's
+// ErrRun marks a run that [FakeRun], [Generator.WriteEach] or [Generator.FakeRowsEach] refuses
+// before it loads the data: its emits or its dataset, or what its templates read of each other, can't make a run. FakeRun's
 // doc lists each case.
 var ErrRun = errors.New("fejkdata: the run's templates cannot be written")
 
@@ -150,6 +150,7 @@ type runOf struct {
 	c      config
 	root   tree.Folder
 	inline map[string]string // the template of each entry written inline, by its category
+	read   int               // the size of the rows added for other entries to read, as maxReadRows counts it
 }
 
 // held reports whether the load of the run's data holds back the category at path: an entry
@@ -283,8 +284,8 @@ func (r *runOf) dryLoad() error {
 
 // dryLoaded loads e, then renders its rows where a child reads them, and one record of it
 // otherwise. It adds those rows to the data, as the table e's children read. mistake reports
-// whether its error is one in e's own template, written inline: any but that of data which e
-// reaches and which fails to load, whose text names no entry written inline.
+// whether its error is one in e's own template, written inline: any but errReadRows, and that of
+// data which e reaches and which fails to load, whose text names no entry written inline.
 func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 	inline := r.isInline(e.Category)
 	if err := r.load(e); err != nil {
@@ -292,7 +293,8 @@ func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 		return inline && (errors.As(err, &none) || strings.Contains(err.Error(), runplan.EntryRoot)), err
 	}
 	if r.plan.IsRead(e) {
-		return inline, r.addRows(e)
+		err := r.addRows(e)
+		return inline && !errors.Is(err, errReadRows), err
 	}
 	_, err = r.records(e, 1, true).next()
 	return inline, err

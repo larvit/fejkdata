@@ -84,6 +84,7 @@ func (r *runOf) rowsKeeping(e runplan.Emit, keep func(i int, name string) bool) 
 	records := r.records(e, max(e.Count, 1), true)
 	defer records.stop()
 	var tsv strings.Builder
+	size := r.read
 	for i := 0; i < max(e.Count, 1); i++ {
 		record, err := records.next()
 		if err != nil {
@@ -97,10 +98,21 @@ func (r *runOf) rowsKeeping(e runplan.Emit, keep func(i int, name string) bool) 
 		if line == "" {
 			return "", emptyRowError{e.Name, i + 1}
 		}
+		size += len(line) + readCellCost*len(record.columns)
+		if size > maxReadRows {
+			return "", fmt.Errorf("fejkdata: %w, reached in %s; give it fewer rows, or shorter values in the columns they read", errReadRows, e.Name)
+		}
 		tsv.WriteString(line + "\n")
 	}
+	r.read = size
 	return tsv.String(), nil
 }
+
+// errReadRows is the error of a run whose templates read more than maxReadRows of each other's rows.
+var errReadRows = errors.New("the rows the templates read of each other pass 512 MB, counting 32 bytes a cell beside its text")
+
+// readCellCost is what maxReadRows counts for a cell beside its text: the table indexes each one.
+const readCellCost = 32
 
 func keeping(record *Record, keep func(i int, name string) bool) *Record {
 	kept := &Record{}

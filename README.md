@@ -1180,7 +1180,7 @@ loads the generator's data again, so make one call for a run, not one per row.
 `Generator.FakeRowsEach(template, each)` hands out the records instead, for a caller that
 sends each row somewhere itself. It calls `each` once per entry, parents first, with the
 entry's name, its number of rows and a function that returns the next record. The template
-needs no `output`:
+needs no `output`. It fails as `WriteEach` does, and loads the data again on each call too:
 
 ```go
 return f.FakeRowsEach(`{ "dataset": {
@@ -2633,8 +2633,9 @@ write.go        Write writes a template as its own repeat and output say
 rowrun.go       the rows of one Write or of one template of a run: each seeded by the run's seed and its row number, drawn on every CPU
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /dataset.<template>; Emit names one, ErrRun marks a refusal
-dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own, and FakeRowsEach draws its records
+dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own, and FakeRowsEach draws the dataset's records
 runrows.go      runs: the rows of a template that a child reads, rendered into the table at /dataset.<template>
+rowslimit.go    runs: the most such rows take, which only the WebAssembly build's rowslimit_js.go sets, at 512 MB
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName
 cli/            the fejkdata command, as the library call Main, or Execute over given streams, with its flag parsers and record drawer
 cmd/fejkdata/   the fejkdata binary: Main over every shipped module
