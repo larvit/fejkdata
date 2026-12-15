@@ -132,6 +132,64 @@ func TestUniqueColumnDealsByWeight(t *testing.T) {
 	}
 }
 
+func TestUniqueColumnAddsTheWeightsOfOneTextOnSeveralPaths(t *testing.T) {
+	template := uniqueColumn(`{"format":"{w}","w":[`+strings.Repeat(`"often",`, 50)+`"seldom"],"unique":true}`, 2)
+	often := 0
+	for seed := uint64(1); seed <= 100; seed++ {
+		if rowsWritten(t, seed, template)[0] == "often" {
+			often++
+		}
+	}
+	if often < 85 {
+		t.Errorf("often came first %d times of 100, want about 98, as its 50 items weigh together", often)
+	}
+}
+
+func TestUniqueColumnSharesAnItemsWeightAmongItsAlternatives(t *testing.T) {
+	item := `{"format":"{a|b|c|d|e|f|g|h}","a":"1","b":"2","c":"3","d":"4","e":"5","f":"6","g":"7","h":"8"}`
+	template := uniqueColumn(`{"format":"{w}","w":["x",`+item+`],"unique":true}`, 2)
+	first := 0
+	for seed := uint64(1); seed <= 100; seed++ {
+		if rowsWritten(t, seed, template)[0] == "x" {
+			first++
+		}
+	}
+	if first < 35 {
+		t.Errorf("x came first %d times of 100, want about 50: it weighs as much as the other item's eight alternatives together", first)
+	}
+}
+
+func TestUniqueColumnDrawsARepeatedNameAsOneValue(t *testing.T) {
+	template := uniqueColumn(`{"format":"{v as t}{t}{t}","v":["cat","dog"],"unique":true}`, 2)
+	for seed := uint64(1); seed <= 20; seed++ {
+		rows := rowsWritten(t, seed, template)
+		slices.Sort(rows)
+		if !slices.Equal(rows, []string{"catcat", "dogdog"}) {
+			t.Fatalf("seed %d wrote %q, want catcat and dogdog, as both reads of t print one draw", seed, rows)
+		}
+	}
+}
+
+// Seed 244 is one whose second row repeats the first through 99 redraws and differs on the 100th,
+// the last: a change to the draws' seeding moves it, and a search over seeds finds the next.
+func TestUniqueColumnAdmitsARowOnItsLastRedraw(t *testing.T) {
+	template := uniqueColumn(`{"format":"{w where length 1}","w":[{"format":"a","weight":297},"b","c","d"],"unique":true}`, 2)
+	rows := rowsWritten(t, 244, template)
+	wantAllDifferent(t, rows)
+	if len(rows) != 2 {
+		t.Errorf("wrote %q, want two rows", rows)
+	}
+}
+
+func TestUniqueColumnDealsAPoolOfExactlyTheListedLimit(t *testing.T) {
+	column := `{"format":"{a}{b}","a":` + wordList("a", 256) + `,"b":` + wordList("b", 256) + `,"unique":true}`
+	rows := rowsWritten(t, 1, uniqueColumn(column, 65536))
+	wantAllDifferent(t, rows)
+	if len(rows) != 65536 {
+		t.Errorf("wrote %d rows, want all 65536 values of the pool, which a dealt column gives", len(rows))
+	}
+}
+
 // largePool is a column of 90 000 values, too many to list.
 func largePool(unique bool) string {
 	return `{"format":"{a}{b}","a":` + wordList("a", 300) + `,"b":` + wordList("b", 300) + `,"unique":` + strconv.FormatBool(unique) + `}`
@@ -232,7 +290,7 @@ func TestUniqueColumnCountsWhatAWhereClausePasses(t *testing.T) {
 func TestUniqueColumnStopsAtARowNoRedrawMakesDifferent(t *testing.T) {
 	var out strings.Builder
 	err := emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","1","1","1"]`), 4))
-	wantRefusal(t, err, `"n"`, "row 3")
+	wantRefusal(t, err, `"n"`, "row 3", "each of 101 draws")
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want the stop to match it", err)
 	}
@@ -546,4 +604,35 @@ func TestReadmeUniqueExample(t *testing.T) {
 	if got, err := run(7); err == nil || got != "" || err.Error()+"\n" != text[1][1] {
 		t.Fatalf("seven rows = %q, %v, want nothing and the README's refusal, %q", got, err, text[1][1])
 	}
+}
+
+func TestHashSetDoublesOnlyPastThreeSlotsInFour(t *testing.T) {
+	var s hashSet
+	for h := uint64(1); h <= 12; h++ {
+		s.add(h)
+	}
+	if len(s.slots) != 16 {
+		t.Errorf("12 hashes take %d slots, want 16: three in four full is not past it", len(s.slots))
+	}
+	s.add(13)
+	if len(s.slots) != 32 {
+		t.Errorf("13 hashes take %d slots, want 32", len(s.slots))
+	}
+}
+
+func TestADealtAndARedrawnUniqueColumnShareARecord(t *testing.T) {
+	template := func(repeat int) string {
+		return fmt.Sprintf(`{"columns":{"few":{"format":"{w}","w":["a","b","c"],"unique":true},"many":%s},"repeat":%d,"output":"csv"}`, largePool(true), repeat)
+	}
+	rows := rowsWritten(t, 1, template(3))
+	few, many := map[string]bool{}, map[string]bool{}
+	for _, row := range rows {
+		cells := strings.Split(row, ",")
+		few[cells[0]], many[cells[1]] = true, true
+	}
+	if len(few) != 3 || len(many) != 3 {
+		t.Errorf("wrote %q, want three different values in each column", rows)
+	}
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, template(4)), `"few"`, "3", "4")
 }

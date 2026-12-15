@@ -1,0 +1,88 @@
+package fejkdata
+
+import (
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"testing"
+)
+
+// besideALargePool is a unique column that prints read before largePool's 90 000 values, so the
+// load counts it without listing it and its refusal names the count.
+func besideALargePool(read, fields string) string {
+	return `{"format":"` + read + `{a}{b}","a":` + wordList("a", 300) + `,"b":` + wordList("b", 300) + fields + `,"unique":true}`
+}
+
+func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"letters.json":  `["a","b","c","d"]`,
+		"plain.json":    `{"rows":"plain.tsv","format":"{name} {code}"}`,
+		"plain.tsv":     "name\tcode\nAlfa\t1\nBeta\t2\nGamma\t3\n",
+		"other.json":    `{"rows":"other.tsv","format":"{name}"}`,
+		"other.tsv":     "name\nX\nY\n",
+		"lettered.json": `{"rows":"plain.tsv","format":"{name} {/letters}"}`,
+		"foreign.json":  `{"rows":"plain.tsv","format":"{name} {/other.name}"}`,
+		"cells.json":    `{"rows":"cells.tsv","format":"{name} {code}"}`,
+		"cells.tsv":     "name\tcode\nAlfa\t1\n{/letters}\t{/letters}\nGamma\t3\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, c := range map[string]struct {
+		read, fields string
+		want         int
+	}{
+		"an item of weight 0 is left out":                     {`{w}`, `,"w":["x","y",{"format":"z","weight":0}]`, 2},
+		"a length counts the values between its ends":         {`{w where length 2}`, `,"w":["a","b","cc","ddd"]`, 1},
+		"a length that reads a name counts every value":       {`{n as k}{w where length 2 to k}`, `,"n":["3"],"w":["a","bb","ccc"]`, 3},
+		"a fallback counts as one more":                       {`{v as t}{w where not t else 'none'}`, `,"v":["cat","dog"],"w":["cat","emu","bird"]`, 4},
+		"a read of a name counts its values":                  {`{v as t}{t}`, `,"v":["cat","dog"]`, 2},
+		"a not clause drops a value":                          {`{w where not 'cat'}`, `,"w":["cat","emu","bird"]`, 2},
+		"a table whose format reads its columns counts rows":  {`{/plain}`, ``, 3},
+		"a table whose format reads a category multiplies":    {`{/lettered}`, ``, 12},
+		"a table whose format reads another table multiplies": {`{/foreign}`, ``, 6},
+		"a row's template cells multiply":                     {`{/cells}`, ``, 18},
+		"a column counts its own template cells only":         {`{/cells.code}`, ``, 6},
+	} {
+		t.Run(name, func(t *testing.T) {
+			pool, rows := c.want*90000, c.want*45000+1
+			var out strings.Builder
+			err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), rows))
+			wantRefusal(t, err, `"n"`, " "+strconv.Itoa(pool)+" ", strconv.Itoa(rows))
+			if out.Len() != 0 {
+				t.Errorf("wrote %d bytes before the refusal, want nothing", out.Len())
+			}
+			if err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), 1)); err != nil {
+				t.Errorf("one row: %v", err)
+			}
+		})
+	}
+}
+
+func TestUniqueColumnDealsATablesRowsNotEveryPairOfItsCells(t *testing.T) {
+	dir := t.TempDir()
+	tsv, want := "name\tcode\n", map[string]bool{}
+	for i := range 300 {
+		tsv += "n" + strconv.Itoa(i) + "\tc" + strconv.Itoa(i) + "\n"
+		want["n"+strconv.Itoa(i)+" c"+strconv.Itoa(i)] = true
+	}
+	for name, content := range map[string]string{"big.json": `{"rows":"big.tsv","format":"{name} {code}"}`, "big.tsv": tsv} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	out := written(t, newGenerator(t, dir), uniqueColumn(`{"format":"{/big}","unique":true}`, 300))
+	rows := strings.Split(strings.TrimSuffix(out, "\n"), "\n")[1:]
+	wantAllDifferent(t, rows)
+	for _, row := range rows {
+		if !want[row] {
+			t.Fatalf("wrote %q, want a row of the table", row)
+		}
+	}
+	if len(rows) != 300 {
+		t.Errorf("wrote %d rows, want the table's 300", len(rows))
+	}
+}
