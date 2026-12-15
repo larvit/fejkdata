@@ -77,7 +77,11 @@ func SplitDataset(input string) (d Dataset, declared bool, err error) {
 // It refuses a template that declares a "dataset": that one writes several records' rows, each to
 // a writer of its own, which no single Run holds.
 func LoadRun(root *tree.Folder, input, label string) (Run, error) {
-	if _, declared, _ := SplitDataset(input); declared {
+	_, declared, err := SplitDataset(input)
+	if err != nil {
+		return Run{}, loadError{fmt.Errorf("%s: %w", label, err)}
+	}
+	if declared {
 		return Run{}, loadError{fmt.Errorf(`%s declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach`, label)}
 	}
 	split, err := load.SplitRun(InputValue(input))

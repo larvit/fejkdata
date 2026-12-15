@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/larvit/fejkdata/internal/drawstate"
@@ -151,10 +152,15 @@ type runOf struct {
 	inline map[string]string // the template of each entry written inline, by its category
 }
 
-// held reports whether the load of the run's data holds back the category at path.
+// held reports whether the load of the run's data holds back the category at path: an entry
+// written inline, and each category that reads one or reads an entry's rows.
 func (r *runOf) held(path string) bool {
-	_, written := r.inline[path]
-	return written || r.plan.ReadsRows(path)
+	return r.isInline(path) || r.plan.ReadsRows(path) || r.plan.DrawsFrom(path, r.isInline)
+}
+
+func (r *runOf) isInline(category string) bool {
+	_, written := r.inline[category]
+	return written
 }
 
 // each calls write for each entry in the plan's order, with the reader of its records.
@@ -252,29 +258,42 @@ func (r *runOf) load(e runplan.Emit) error {
 }
 
 // dryLoad takes one entry at a time, so data that fails to load fails before the first record is
-// written, and a mistake in an entry written inline is reported as that entry's.
+// written. A mistake in an entry written inline is reported as that entry's, with the mistake of
+// each other such entry. An entry that needs the rows of a mistaken one is left unread: its own
+// mistakes show once that one is fixed.
 func (r *runOf) dryLoad() error {
+	var mistakes entryMistakes
+	left := map[string]bool{}
 	for _, e := range r.plan.Emits {
-		err := r.dryLoaded(e)
-		if _, written := r.inline[e.Category]; written && err != nil {
-			return entryMistake(e, err)
+		if r.plan.Needs(e, left) {
+			left[e.Name] = true
+			continue
 		}
-		if err != nil {
+		mistake, err := r.dryLoaded(e)
+		if err != nil && !mistake {
 			return err
 		}
+		if err != nil {
+			left[e.Name] = true
+			mistakes = append(mistakes, entryMistake(e, err))
+		}
 	}
-	return nil
+	return mistakes.asError()
 }
 
 // dryLoaded loads e, then renders its rows where a child reads them, and one record of it
-// otherwise. It adds those rows to the data, as the table e's children read.
-func (r *runOf) dryLoaded(e runplan.Emit) error {
+// otherwise. It adds those rows to the data, as the table e's children read. mistake reports
+// whether its error is one in e's own template, written inline: any but that of data which e
+// reaches and which fails to load, whose text names no entry written inline.
+func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
+	inline := r.isInline(e.Category)
 	if err := r.load(e); err != nil {
-		return err
+		var none engine.NoColumnsError
+		return inline && (errors.As(err, &none) || strings.Contains(err.Error(), runplan.EntryRoot)), err
 	}
 	if r.plan.IsRead(e) {
-		return r.addRows(e)
+		return inline, r.addRows(e)
 	}
-	_, err := r.records(e, 1, true).next()
-	return err
+	_, err = r.records(e, 1, true).next()
+	return inline, err
 }

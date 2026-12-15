@@ -214,6 +214,27 @@ func (p Plan) ReadsRows(category string) bool {
 	return len(p.rows[category]) > 0 || len(p.unnamed[category]) > 0
 }
 
+// Needs reports whether e reads the rows of an entry in entries, or is counted per one.
+func (p Plan) Needs(e Emit, entries map[string]bool) bool {
+	for entry := range p.rows[e.Category] {
+		if entries[entry] {
+			return true
+		}
+	}
+	return entries[p.per[e.Name]]
+}
+
+// DrawsFrom reports whether category reads, itself or through what it references, a path that
+// draws afresh from the category of an entry of the run, where written holds for that category.
+func (p Plan) DrawsFrom(category string, written func(category string) bool) bool {
+	for path := range p.fresh[category] {
+		if written(p.drawnFrom[path]) {
+			return true
+		}
+	}
+	return false
+}
+
 // Table is the data files that give a run the rows entry wrote: the category /dataset.<entry>,
 // whose format is its first column. tsv holds those rows, under their header. weight is the header
 // cell of the column the table weighs its rows by, empty where a row is picked evenly.
