@@ -4,6 +4,7 @@
 package fence
 
 import (
+	"errors"
 	"reflect"
 
 	"github.com/larvit/fejkdata/internal/engine/fence/names"
@@ -80,7 +81,8 @@ func proveCallOperands(ts []load.TemplateSite) error {
 }
 
 // checkNodes runs the per-node fences over s, each over every node before the next,
-// so which of several broken nodes is reported does not depend on the walk.
+// so which of several broken nodes is reported does not depend on the walk. The last fence
+// reports every unique column it refuses.
 func checkNodes(s NodeSet) error {
 	mem := RenderCounts{}
 	if err := s(func(label string, n tree.Node) error { return RepeatCheck(label, n, mem) }); err != nil {
@@ -89,5 +91,11 @@ func checkNodes(s NodeSet) error {
 	if err := s((&valueProof{}).checkDatatype); err != nil {
 		return err
 	}
-	return s(newPoolCount().checkUnique)
+	p := newPoolCount()
+	var refused []error
+	_ = s(func(label string, n tree.Node) error {
+		refused = append(refused, p.checkUnique(label, n))
+		return nil
+	})
+	return errors.Join(refused...)
 }
