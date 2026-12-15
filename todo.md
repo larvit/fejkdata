@@ -23,6 +23,7 @@
 | 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
 | 843 | 0.10.0 | 834 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 14.2 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
+| 01a27b0a-0d31-7529-a552-6a7da1ac6ed8 | 0.10.0 |  |  | **Report every field whose compile refuses it in one error, so a struct with two `unique` tags, or a record with two misplaced `unique` keys, names both.** | 2 | 1 | 1 | 2 | 3 | 5 by 2 | 8.9 |
 | 01a27ae0-9355-72e2-bfb2-eb1646334ecf | 0.10.0 |  |  | **Count a name bound by a plain draw of a weighted table without the rows of weight 0, so a unique column whose zero-weight row holds an uncountable cell loads.** | 2 | 1 | 1 | 2 | 2 | 5 by 1 | 6.0 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 16.5 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 19.4 |
@@ -541,6 +542,13 @@ Touches:
 - `README.md`: `### Unique` (small)
 - `docs/decisions.md`
 - `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a27b0a-0d31-7529-a552-6a7da1ac6ed8. Report every field whose compile refuses it in one error, so a struct with two `unique` tags, or a record with two misplaced `unique` keys, names both.
+
+Found while answering an outside review of the unique column on 2026-12-15. The compile of a record or a struct stops at the first field it refuses: a struct with two `unique` tags, and `unique` in a choice item, a hidden field or a field under a column. The decision "A load reports every mistake at once" asks for each. Every other compile error stops at the first field too, and did before the unique column.
+
+Touches:
+- `internal/engine/load/node.go`
 
 ### 01a27ae0-9355-72e2-bfb2-eb1646334ecf. Count a name bound by a plain draw of a weighted table without the rows of weight 0, so a unique column whose zero-weight row holds an uncountable cell loads.
 
