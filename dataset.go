@@ -92,9 +92,10 @@ func (e entryError) Error() string {
 
 func (e entryError) Is(target error) bool { return target != ErrLoad && errors.Is(e.error, target) }
 
-// entryMistake is err, the error of e's dry load, as e's mistake. An entry that makes no record
-// with a column is named by its key, and one with no field is told to give it columns: the
-// one-column record the engine names reads the entry's rows, not its template.
+// entryMistake is err, the error of e's dry load, as e's mistake. Where the entry has no columns,
+// the error names the entry by its key, and tells one with no field to give it "columns". The
+// engine's own error would name a one-column record that reads the entry's rows, which the
+// template never wrote.
 func entryMistake(e runplan.Emit, err error) error {
 	var none engine.NoColumnsError
 	if !errors.As(err, &none) {
