@@ -1,7 +1,6 @@
 package load
 
 import (
-	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -11,7 +10,8 @@ import (
 	"github.com/larvit/fejkdata/internal/jsonvalue"
 )
 
-// withoutUnique is o as its fields and options stand beside each other, with "unique" taken off.
+// withoutUnique is o without its "unique", and whether that was true. It also refuses o where
+// a field and an option of it clash, as besideOptions does.
 func withoutUnique(o jsonvalue.Object, pos position) (jsonvalue.Object, bool, error) {
 	o, unique, err := takeUnique(o, pos)
 	if err != nil {
@@ -24,15 +24,15 @@ func withoutUnique(o jsonvalue.Object, pos position) (jsonvalue.Object, bool, er
 // takeUnique reads a template's "unique" and returns the object without it. Only a JSON boolean
 // is the option: the shipped email and username categories hold a field named unique, so until
 // item 836 removes those fields any other value stays a field, and "unique" is not in isOption.
-// True marks a record's written column, the one place a run can keep rows apart; anywhere else
-// it fails, rather than be ignored.
+// It belongs on a record's written column, the one place a run can keep rows apart; anywhere
+// else it fails, true or false, rather than be ignored or leave a read of {unique} with no field.
 func takeUnique(o jsonvalue.Object, pos position) (jsonvalue.Object, bool, error) {
 	unique, isOption := o.Fields["unique"].(bool)
 	if !isOption {
 		return o, false, nil
 	}
-	if unique && !pos.takesUnique {
-		return o, false, errors.New(`unique marks a column of a record, one a run writes: move "unique": true to a template directly under "columns", not to a choice item, a hidden field, a field under a column or the record itself`)
+	if !pos.takesUnique {
+		return o, false, fmt.Errorf(`"unique": %t is an option of a record's column, one a run writes: write it in a template directly under "columns", not in a choice item, a hidden field, a field under a column or the record itself; a field cannot be named "unique" and hold true or false, so give such a field another name, or write its value as the string "%t"`, unique, unique)
 	}
 	rest := jsonvalue.Object{Keys: slices.DeleteFunc(slices.Clone(o.Keys), func(k string) bool { return k == "unique" }), Fields: maps.Clone(o.Fields)}
 	delete(rest.Fields, "unique")

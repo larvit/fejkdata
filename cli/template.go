@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"io"
 	"maps"
 	"strconv"
@@ -86,14 +87,17 @@ func itemText(item string) string {
 }
 
 // write writes template, the one in.template made of src, as the library's Write does. A lone
-// reference under --format that draws no record is a runtime error until todo.md item 129, and
-// templateError says what any other refusal of Write's is.
+// reference under --format that draws no record is a runtime error until todo.md item 129, save
+// a run asking a unique column for too many rows, which is the command's mistake. templateError
+// says what any other refusal of Write's is.
 func (in invocation) write(f *fejkdata.Generator, src input, template string, w io.Writer) error {
 	out := &firstRefusal{w: w}
 	err := f.Write(out, template)
 	switch {
 	case err == nil || out.err != nil:
 		return err
+	case errors.Is(err, fejkdata.ErrTooManyRows):
+		return templateError(err)
 	case src.record != "" && in.format != "text" && !isObject(src.template):
 		return drawnAlone(err)
 	}

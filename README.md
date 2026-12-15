@@ -1771,49 +1771,59 @@ id,code
 6,B1
 ```
 
-A seventh row has no code left, so `--repeat 7` exits 2 before it writes anything:
+A seventh row has no code left, so `--repeat 7` exits 2 before it writes anything, and in Go the error matches `ErrTooManyRows`:
 
 ```text
-fejkdata: column "code" is unique and prints 6 values, and the run asks for 7 rows; ask for fewer, or add {seq()} to the column, which makes every value new
+fejkdata: column "code" is unique and prints 6 values, and the run asks for 7 rows; ask for fewer, or add {seq()} to the column's format, which makes every value new
 ```
-
-The load counts the values the column can print. It adds up the items of a choice, without an
-item of weight 0. It multiplies the tokens of a format. It counts the rows a reference reaches and
-the values a [`where`](#filters) lets through. A column it can't count fails to load:
-
-- one that draws from a range, as `{int()}`, `{float()}` and `{date()}` do;
-- one that computes with `{calc()}`;
-- one that carries a `repeat`, or draws [`unique N`](#unique-draws) values joined.
-
-A `{seq()}` in the column makes every value new, so a run never asks such a column for too many.
-
-How a run keeps the rows apart depends on the column:
-
-- **Dealt.** A column of up to 65 536 values, with no `where`, [name](#names) or function in it,
-  has its values listed, each text once. The run deals them in a shuffled order that the seed
-  sets. A value of a higher weight tends to come earlier. A run of as many rows as values prints
-  every value once.
-- **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
-  earlier row printed is drawn again, the whole row, so its other columns still match it. Such a
-  run may ask for half the counted values at most, so a new draw soon finds a free one. The count
-  is of the ways to draw a value, and two ways may print the same text. A row that finds no free
-  value in 100 draws stops the run, with an error naming the row.
-
-For a column drawn again, the run keeps a 64-bit hash of each value printed. That takes 11 to 22
-bytes a row, so at most 220 MB for ten million rows. A dealt column keeps only its list.
-
-The values differ within one template's rows in one run. That holds under `--repeat`, for each
-of a run's [linked templates](#linked-templates) on its own, in the library's `Write` and
-`FakeRows`, and in the `repeat` of the Python and npm packages. The bytes stay the same on any
-number of CPUs. Two runs may print the same value: where a second run loads into the same table,
-add a `{seq()}` to the column and start it at an offset, as
-[Load into a database](#load-into-a-database) shows.
 
 `unique` goes on a column directly under `columns`, in the record a run writes. It is refused on
 a [hidden](#hidden) field, on an item of a choice, on a field under a column and on the record
 itself. A path into such a record, as `{/codes.code}`, draws the column as it is without `unique`,
 and so does a lone `FakeRecord`. `NewRecordTemplate` refuses a record with a unique column, since
 its `Fake` returns no error to say that a column has no value left: draw the rows with `FakeRows`.
+
+The load counts the values the column can print. It adds up the items of a choice, without an
+item of weight 0. It multiplies the tokens of a format. It counts the rows a reference reaches and
+the values a [`where`](#filters) lets through. A column it can't count fails to load:
+
+- one that calls a function other than `{seq()}`, `{ascii()}`, `{lowercase()}`, `{slugify()}` and
+  `{uppercase()}`: `{int()}`, `{float()}` and `{date()}` draw from a range, and `{calc()}`
+  computes;
+- one that carries a `repeat`, or draws [`unique N`](#unique-draws) values joined.
+
+A `{seq()}` in the column's own `format` makes every value new. Such a column loads whatever
+else it holds, and a run never asks it for too many. A `{seq()}` in only some items of a choice
+doesn't do that.
+
+How a run keeps the rows apart depends on the column:
+
+- **Dealt.** A column of up to 65 536 values has its values listed, each text once. The run
+  deals them in a shuffled order that the seed sets. A value of a higher weight tends to come
+  earlier. A run of as many rows as values prints every value once. A column isn't dealt where
+  it holds a `where`, a [name](#names), a function or a `null` item, or reads a
+  [selected row](#table), a linked table, a parent row or a table cell that is itself a
+  template.
+- **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
+  earlier row printed is drawn again, the whole row, so its other columns still match it. Such a
+  run may ask for half the counted values at most. The count is of the ways to draw a value, and
+  two ways may print the same text. A row that finds no new value in 101 draws stops the run,
+  with an error naming the row. That happens below half the count too, where a few values hold
+  nearly all the weight: once those are printed, most draws repeat one. Ask such a column for
+  far fewer rows than it has values, or add a `{seq()}`.
+
+An empty text is a value like any other, so one row prints it at most. A column that is
+[null](#null) is no value: any number of rows may be null, as in a database's unique index.
+
+For a column drawn again, the run keeps a 64-bit hash of each value printed. That takes at most
+32 bytes a row, so at most 320 MB for ten million rows. A dealt column keeps only its list.
+
+The values differ within one template's rows in one run. That holds under `--repeat`, for each
+of a run's [linked templates](#linked-templates) on its own, in the library's `Write` and
+`FakeRows`, and in the `repeat` of the Python and npm packages. The bytes stay the same on any
+number of CPUs. Two runs may print the same value, and `unique` doesn't keep them apart. Where a
+second run loads into the same table, make the column from a counter that starts at an offset,
+as [Load into a database](#load-into-a-database) shows. Such a column needs no `unique`.
 
 ### Table
 
