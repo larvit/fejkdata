@@ -350,7 +350,7 @@ these paths; a template reads one as `{/path}`.
 | `-n`, `--repeat N` | render the template N times (0 to 9007199254740991), each an independent draw, streamed; `0` prints nothing, `[]` under `--format json`, or the header under `--format csv` or `tsv`. It replaces the [`repeat`](#repeat) at the top of a JSON object on stdin |
 | `--separator S` | between repeated renders (default empty); refused with a record format, which has its own separators, whether `--format` names it or the `output` of a JSON object on stdin. It replaces the `separator` at the top of a JSON object on stdin |
 | `--format F` | `text` (default), `json`, `ndjson`, `csv`, `tsv`, `pgcopy` or `sql` — a record's columns, one record per row (json frames them as an array). It replaces the [`output`](#output) at the top of a JSON object on stdin |
-| `--emit T=N` | write `N` records of the template `T`, as one of a run's [linked templates](#linked-templates) (repeatable): it sets the `repeat` of `T` in the template's `dataset`, and adds `T` there as the category `T` where the dataset doesn't hold it. It needs a record format, and is refused beside `--repeat` and beside a template on stdin that declares no `dataset` |
+| `--emit T=N` | write `N` records of the template `T`, as one of a run's [linked templates](#linked-templates) (repeatable): it sets the `repeat` of the entry `T` in the template's `dataset`, and adds `T` there as the category `T` where the dataset doesn't hold it. An entry on stdin that holds a `per` keeps it, and so writes `N` records for each row of its parent. It needs a record format, and is refused beside `--repeat` and beside a template on stdin that declares no `dataset` |
 | `--emit T=N/P` | write `N` records of `T` for each record of the template `P`: [children per parent](#children-per-parent) |
 | `--out-dir D` | the folder a `dataset` writes to, one file per template, named by the template and the format, such as `customers.csv` (created where missing) |
 | `--null-text T` | the text `--format csv` writes for a null column, with a value equal to it quoted (default: an empty field); refused under any other format. Where stdin is a JSON object and no `--format` is given, it sets `null-text` in the object's `output` |
@@ -793,15 +793,16 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
 Add `--print-template` to see the template the flags make
 ([Print the template](#print-the-template)).
 
-- **The dataset.** Each key of `dataset` names one template of the run. The key is the name
+- **The dataset.** Each key of `dataset`, with the object under it, is an entry: one
+  template of the run. The key is the name
   that a read under `/dataset` spells, and the template's table and file name. Beside its
   `repeat`, an entry holds a record: a reference to one, as `{/customers}` above, or the
   record itself, as `"customers": { "columns": { … }, "repeat": 2 }`. A run written that way
   needs no data directory. An entry with no `repeat` writes one row. `dataset` means this
   only at the top of the template you run: in a category it is a field like any other.
 - **`--emit` over a dataset.** Beside a template on stdin that declares a `dataset`,
-  `--emit orders=10` sets the `repeat` of its `orders`, and adds an entry that the dataset
-  doesn't hold, as `{ "format": "{/orders}" }`.
+  `--emit orders=10` sets the `repeat` of the entry `orders`. Where the dataset holds no
+  `orders`, it adds one: `{ "format": "{/orders}", "repeat": 10 }`.
 - **Order.** A parent is written before its first child, so a foreign key always finds its
   row. Each template's rows stay together. The templates otherwise come in the order the
   `dataset` lists them, and one that `--emit` adds comes after those.
@@ -845,7 +846,7 @@ Add `--print-template` to see the template the flags make
   followed by a slash and a parent is a count [per parent](#children-per-parent).
 - **Stdin.** `--emit` reads stdin to its end, for a template with a `dataset`. So inside a
   `while read` loop give it `< /dev/null`.
-- **Its own directory.** A category that reads `/dataset` renders only as a template of a
+- **Outside a run.** A category that reads `/dataset` renders only as a template of a
   run. `--list` leaves it out, and any other read of it fails and says so. Where the data
   itself holds a root category or folder named `dataset`, `/dataset` reads that data, and only
   a run refuses it.
@@ -864,7 +865,7 @@ A run that can't work is refused with exit code 2 before any row is written:
   only with a `where` or a `unique`;
 - an `--emit` ends in a slash with no template after it, as in `orders=2/`;
 - a count per row makes more records in all than `9223372036854775807`;
-- an `--emit` names no template, names one twice, or gives a count that isn't a whole number from `0` to `9223372036854775807`;
+- an `--emit` names no template, names one twice, or gives a count that isn't a whole number from `0` to `9007199254740991`, the most a `repeat` takes;
 - the data holds a root category or folder named `dataset`;
 - a `--table` beside a dataset isn't `<template>=<target>` for a template the run names, names
   one template's target twice, or leaves a name beside a dot empty, as in `auth.`;
@@ -1184,7 +1185,8 @@ everything drawn after it.
 ### Linked templates in Go
 
 `Generator.WriteEach(template, open)` writes a template that declares a `dataset`
-([Linked templates](#linked-templates)), as `Write` writes one without. It calls `open` with
+([Linked templates](#linked-templates)). `Write` writes one that declares none. `WriteEach`
+calls `open` with
 each template's name, parents first, and writes that template's rows to the writer it gets:
 
 ```go

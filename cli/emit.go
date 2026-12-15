@@ -22,7 +22,7 @@ func parseEmit(v string) (fejkdata.Emit, error) {
 		return fejkdata.Emit{}, fmt.Errorf("--emit %s gives no count; write --emit %s=<count>", v, v)
 	}
 	count, per, perParent := strings.Cut(count, "/")
-	n, err := ParseRepeat(count)
+	n, err := parseRowCount(count)
 	if err != nil {
 		return fejkdata.Emit{}, named("--emit "+template, err)
 	}
