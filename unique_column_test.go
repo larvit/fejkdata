@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -179,6 +180,34 @@ func TestUniqueColumnKeepsCountersInStepAcrossARedraw(t *testing.T) {
 	}
 }
 
+func TestARedrawLeavesTheGeneratorCountingOn(t *testing.T) {
+	first := `{"columns":{"id":"{seq()}","n":` + largePool(true) + `},"repeat":20000,"output":"csv"}`
+	next := `{"columns":{"id":"{seq()}"},"repeat":2,"output":"csv"}`
+	for _, cpus := range []int{1, 4} {
+		func() {
+			defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
+			g := emptyGenerator(1)
+			written(t, g, first)
+			if ids := strings.Fields(written(t, g, next))[1:]; !slices.Equal(ids, []string{"20001", "20002"}) {
+				t.Errorf("on %d CPUs, the write after 20 000 rows with redraws writes ids %q, want 20001 and 20002", cpus, ids)
+			}
+		}()
+	}
+	g := emptyGenerator(1)
+	fake, err := g.FakeRows(first)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for range 5000 {
+		if _, err := fake(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if ids := strings.Fields(written(t, g, next))[1:]; !slices.Equal(ids, []string{"5001", "5002"}) {
+		t.Errorf("the write after 5 000 records of FakeRows with redraws writes ids %q, want 5001 and 5002", ids)
+	}
+}
+
 func TestUniqueColumnRefusesMoreRowsThanHalfALargePool(t *testing.T) {
 	var out strings.Builder
 	err := emptyGenerator(1).Write(&out, uniqueColumn(largePool(true), 45001))
@@ -256,6 +285,12 @@ func TestUniqueIsAnOptionOfARecordColumnOnly(t *testing.T) {
 	if rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{w}","w":["a"],"unique":false}`, 3)); !slices.Equal(rows, []string{"a", "a", "a"}) {
 		t.Errorf("unique false writes %q, want a three times", rows)
 	}
+	var s struct {
+		N string `fake:"{\"format\":\"{w}\",\"w\":[\"a\",\"b\"],\"unique\":true}"`
+	}
+	if err := emptyGenerator(1).FakeStruct(&s); err == nil || !strings.Contains(err.Error(), "unique") || !strings.Contains(err.Error(), "FakeRows") {
+		t.Errorf("FakeStruct = %v, want an error saying a struct's field takes no unique, and that FakeRows draws such rows", err)
+	}
 }
 
 func TestUniqueColumnRedrawsTheWholeRow(t *testing.T) {
@@ -294,6 +329,9 @@ func TestFakeRowsKeepsAUniqueColumnApartAndSaysWhenThePoolIsSpent(t *testing.T) 
 	}
 	_, err = next()
 	wantRefusal(t, err, `"n"`, "3", "row 4")
+	if !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want a column with no value left to match it", err)
+	}
 }
 
 func TestNewRecordTemplateRefusesAUniqueColumn(t *testing.T) {
@@ -332,6 +370,18 @@ func TestFakeRunKeepsEachTemplatesUniqueColumnOnItsOwn(t *testing.T) {
 	wantRefusal(t, err, "second", `"n"`, "3", "4")
 	if wrote || errors.Is(err, ErrLoad) {
 		t.Errorf("wrote = %v and the error is %v, want the run refused before the first write, as no failed load of data", wrote, err)
+	}
+	err = FakeRun([]Emit{{Template: "first", Count: 3}}, func(_ Emit, fake func() (*Record, error)) error {
+		for range 4 {
+			if _, err := fake(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	wantRefusal(t, err, "fejkdata: first: ", `"n"`, "3", "row 4")
+	if !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want a fourth record of three values to match it", err)
 	}
 }
 
@@ -384,6 +434,27 @@ func TestUniqueColumnCountsATableColumnAndATransform(t *testing.T) {
 		var out strings.Builder
 		err := newGenerator(t, dir).Write(&out, template(4))
 		wantRefusal(t, err, `"n"`, "3", "4")
+	}
+}
+
+func TestUniqueColumnRefusalNamesTheFirstRowsCellItCannotCount(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"city.json": `{"rows":"city.tsv","format":"{name} {code}"}`,
+		"city.tsv":  "name\tcode\n{int(1,6)}\t{upper(3)}\n{lower(2)}\tB\nx{int(7,9)}\tC\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, column := range []string{`{/city.name}`, `{/city}`} {
+		for range 40 {
+			var out strings.Builder
+			err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+column+`","unique":true}`, 1))
+			if err == nil || !strings.Contains(err.Error(), "{int(1,6)}") {
+				t.Fatalf("%s: error %v, want it to name {int(1,6)}, the first row's cell the load cannot count, on every load", column, err)
+			}
+		}
 	}
 }
 

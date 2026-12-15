@@ -822,6 +822,13 @@ func TestAUniqueColumnWithFewerValuesThanRowsIsMisuse(t *testing.T) {
 	if code, _, errb := runOut("{/stuck}", "-d", stuck, "--repeat", "2", "--format", "csv"); code != 2 || !strings.Contains(errb, "row 2") {
 		t.Errorf("a lone reference whose second row finds no new value = %d, %q; want exit 2 and row 2 named", code, errb)
 	}
+	if code, _, errb := runOut("", "-d", stuck, "--emit", "stuck=2", "--format", "csv"); code != 2 || !strings.Contains(errb, "fejkdata: stuck: ") || !strings.Contains(errb, "row 2") {
+		t.Errorf("an --emit whose second row finds no new value = %d, %q; want exit 2, and the entry and row 2 named", code, errb)
+	}
+	dataset := `{"output":"csv","dataset":{"s":{"columns":{"n":{"format":"{w where length 1}","w":["1","1","1","1"],"unique":true}},"repeat":2}}}`
+	if code, _, errb := runOut(dataset, "--format", "csv"); code != 2 || !strings.Contains(errb, "fejkdata: s: ") || !strings.Contains(errb, "row 2") {
+		t.Errorf("a dataset entry whose second row finds no new value = %d, %q; want exit 2, and the entry and row 2 named", code, errb)
+	}
 	if code, out, errb := runOut(template, "--repeat", "3", "--format", "csv"); code != 0 || strings.Count(out, "\n") != 4 {
 		t.Errorf("3 rows of a unique column of 3 values = %d, %q, %q; want a header and 3 rows", code, out, errb)
 	}
