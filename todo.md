@@ -16,12 +16,12 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 845 | 0.10.0 |  | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 2 | 2 | 2 | 4 | 3 | 1.2 by 3, 1.3 by 3 | 2.6 |
 | 834 | 0.10.0 |  | decision | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 0.2 |
 | 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 1.5 |
 | 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 1.4 |
 | 843 | 0.10.0 | 834 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 1.1 |
+| 845 | 0.10.0 |  | decision | **Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.** | 3 | 2 | 2 | 5 | 5 | 1.2 by 3, 1.3 by 3 | 1.0 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 1.3 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 1.5 |
 | 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 3 by 2, code health by 2 | 3.1 |
@@ -389,19 +389,6 @@
 
 ## Details
 
-### 845. Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.
-
-Goals 1.2 and 1.3: a library feature that reaches JavaScript or Python a release after Go is the counter-signal, so these ship in 0.10.0 beside items 839 to 842 and 846. `render(template, { seed, today })` reads `repeat` and `output` from the template; the `repeat` and `format` options stay as the same overrides the CLI's flags are. npm `records()` over a `dataset` template returns `{ customers: […], orders: […] }`.
-
-Touches:
-
-- `npm-package/wasm/records.go`: `drawRecords`, `drawRows`, `bridge.records`
-- `npm-package/index.d.ts`
-- `npm-package/README.md`
-- `python-package/fejkdata/__init__.py`
-- `python-package/README.md`
-- `python-package/render_test.py`
-
 ### 834. Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.
 
 The maintainer asked for it on 2026-12-08: a pool of 1000 names drawn with `--repeat 1000` and `unique` must print exactly those 1000, each once, in seeded random order, and a unique email column must fill a database's unique index without a counter in every address. Today `distinct N` keeps one render's members different, and nothing keeps rows apart; `email.unique` and `username.unique` do it only for two categories, by a counter. Item 836 removes them once this ships, and item 835 renames `distinct` to `unique`, so one word means "never the same value twice", scoped by where it is written: in a token, within one value; on a column, across the run's rows.
@@ -528,6 +515,21 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/unique_test.go`
 - `record.go`: `Generator.NewRecordTemplate` (small)
+
+### 845. Render `columns`, `output` and `dataset` templates from the npm and Python packages, with npm `records()` over a `dataset` template returning each record's rows by name.
+
+Goals 1.2 and 1.3: a library feature that reaches JavaScript or Python a release after Go is the counter-signal, so these ship in 0.10.0 beside items 839 to 842 and 846. `render(template, { seed, today })` reads `repeat` and `output` from the template; the `repeat` and `format` options stay as the same overrides the CLI's flags are. npm `records()` over a `dataset` template returns `{ customers: […], orders: […] }`.
+
+Touches:
+
+- `dataset.go`: `WriteEach`, `writeRun`
+- `npm-package/index.js`: `records`
+- `npm-package/wasm/records.go`: `drawRecords`, `drawRows`, `bridge.records`
+- `npm-package/index.d.ts`
+- `npm-package/README.md`
+- `python-package/fejkdata/__init__.py`
+- `python-package/README.md`
+- `python-package/render_test.py`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
