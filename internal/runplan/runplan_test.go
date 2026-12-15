@@ -261,3 +261,10 @@ func TestRowReadersHoldsEachCategoryThatReadsWrittenRowsItselfOrThroughAnother(t
 		t.Errorf("RowReaders = %v, want %v", got, want)
 	}
 }
+
+func TestRowReadersTakesAReadWithNoStepAsNoReadOfWrittenRows(t *testing.T) {
+	got := RowReaders([]Category{{Path: "note", Reads: [][]string{{}}}})
+	if len(got) != 0 {
+		t.Errorf("RowReaders = %v, want no category", got)
+	}
+}
