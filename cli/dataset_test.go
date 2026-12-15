@@ -93,6 +93,7 @@ func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
 		{"a dataset with no record format", `{ "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, []string{"--format", `"output"`}},
 		{"a dataset written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } } }, "dataset": [] }`, nil, []string{`"dataset" twice`}},
 		{"an entry written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } }, "a": { "columns": { "id": "2" } } } }`, []string{"--emit", "a=2"}, []string{`"a" twice`}},
+		{"a key written twice in an entry", `{ "output": "sql", "dataset": { "p": { "repeat": 1, "repeat": 5, "columns": { "c": "1" } } } }`, []string{"--emit", "p=3"}, []string{`dataset's "p"`, `"repeat" twice`}},
 		{"--format beside an entry's output of another format", `{ "output": "sql", "dataset": { "orders": { "output": { "sql": { "table": "t" } }, "columns": { "id": "1" } } } }`, []string{"--format", "csv"},
 			[]string{"--format csv", `"orders"`, `"output"`}},
 		{"a read of an entry the dataset lacks", `{ "output": "sql", "dataset": { "orders": { "columns": { "c": "{/dataset.customers.id}" } } } }`, nil,
