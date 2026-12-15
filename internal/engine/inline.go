@@ -82,7 +82,7 @@ func LoadRun(root *tree.Folder, input, label string) (Run, error) {
 		return Run{}, loadError{fmt.Errorf("%s: %w", label, err)}
 	}
 	if declared {
-		return Run{}, loadError{fmt.Errorf(`%s declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach`, label)}
+		return Run{}, loadError{fmt.Errorf(`%s declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach, or draw its records with FakeRowsEach`, label)}
 	}
 	split, err := load.SplitRun(InputValue(input))
 	if err != nil {

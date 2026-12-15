@@ -52,28 +52,65 @@ import (
 // needs the rows of a mistaken one. After that WriteEach returns the first error of open or of a write, as it
 // is.
 func (f *Generator) WriteEach(template string, open func(name string) (io.Writer, error)) error {
-	d, declared, err := engine.SplitDataset(template)
-	switch {
-	case !declared:
-		return runError{errors.New(`fejkdata: the template declares no "dataset", so WriteEach has no entry to write; Write writes a template without one`)}
-	case err != nil:
-		return runError{fmt.Errorf("fejkdata: %w", err)}
-	}
-	entries, err := entriesOf(d)
+	d, err := splitDataset(template, "WriteEach has no entry to write; Write writes a template without one")
 	if err != nil {
 		return err
 	}
-	r, err := newRun(f.c, entries.emits, entries.inline)
+	formats, err := formatsOf(d)
 	if err != nil {
-		return err
+		return runError{err}
 	}
-	return r.each(func(e runplan.Emit, records *runRecords) error {
+	return f.eachEntry(d, func(e runplan.Emit, fake func() (*Record, error)) error {
 		w, err := open(e.Name)
 		if err != nil {
 			return err
 		}
-		return writeRun(NewRecordWriter(w, entries.formats[e.Name]), records.next, e.Count)
+		return writeRun(NewRecordWriter(w, formats[e.Name]), fake, e.Count)
 	})
+}
+
+// FakeRowsEach draws the records of each entry of template's "dataset": those [Generator.WriteEach]
+// writes, entry by entry in the same order. It calls each once per entry, with the entry's name,
+// the records it holds in all, so 500 for a "repeat" of 5 per row of an entry of 100, and a
+// function that returns its next record. That function returns a record past rows too, save in an
+// entry with a "per". The template needs no "output", and one it names changes no record.
+//
+// FakeRowsEach returns the errors WriteEach does before its first open, save one for the
+// "output" that WriteEach needs. After that it returns the first error each returns, as it is.
+//
+// A bench of four readers seated as the README's Go audience all ranked this name first, over
+// FakeDataset, FakeEach and EachRows: it is to FakeRows what WriteEach is to Write.
+func (f *Generator) FakeRowsEach(template string, each func(name string, rows int, fake func() (*Record, error)) error) error {
+	d, err := splitDataset(template, "FakeRowsEach has no entry to draw; FakeRows draws the records of a template without one")
+	if err != nil {
+		return err
+	}
+	return f.eachEntry(d, func(e runplan.Emit, fake func() (*Record, error)) error {
+		return each(e.Name, e.Count, fake)
+	})
+}
+
+// splitDataset is the dataset template declares. instead says what the caller lacks where it
+// declares none, and which call takes such a template.
+func splitDataset(template, instead string) (engine.Dataset, error) {
+	d, declared, err := engine.SplitDataset(template)
+	switch {
+	case !declared:
+		return d, runError{fmt.Errorf(`fejkdata: the template declares no "dataset", so %s`, instead)}
+	case err != nil:
+		return d, runError{fmt.Errorf("fejkdata: %w", err)}
+	}
+	return d, nil
+}
+
+// eachEntry loads the run of d's entries, and calls each once per entry, parents first.
+func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake func() (*Record, error)) error) error {
+	emits, inline := entriesOf(d)
+	r, err := newRun(f.c, emits, inline)
+	if err != nil {
+		return err
+	}
+	return r.each(func(e runplan.Emit, records *runRecords) error { return each(e, records.next) })
 }
 
 // entryPlace matches where the engine names an entry written inline: its category's path, or the
@@ -144,32 +181,37 @@ func entryFiles(inline map[string]string) datafiles.Source {
 	return datafiles.Files(files)
 }
 
-// datasetEntries is a dataset as the run of its entries.
-type datasetEntries struct {
-	emits   []runplan.Emit
-	formats map[string]RecordFormat // by entry name
-	inline  map[string]string       // the template of each entry written inline, by its category
-}
-
-// entriesOf plans d's entries. An entry that is one reference renders the category it names, so
-// it is the emit FakeRun takes for that category. An entry written inline becomes a category of its
-// own under runplan.EntryRoot, which the run merges after the generator's data.
-func entriesOf(d engine.Dataset) (datasetEntries, error) {
-	out := datasetEntries{formats: map[string]RecordFormat{}, inline: map[string]string{}}
+// entriesOf is the run of d's entries, and the template of each entry written inline, by its
+// category. An entry that is one reference renders the category it names, so it is the emit
+// FakeRun takes for that category. An entry written inline becomes a category of its own under
+// runplan.EntryRoot, which the run merges after the generator's data.
+func entriesOf(d engine.Dataset) (emits []runplan.Emit, inline map[string]string) {
+	inline = map[string]string{}
 	for _, entry := range d.Entries {
-		format, err := recordFormatOf(entry.Output, entry.Name)
-		if err != nil {
-			return datasetEntries{}, runError{err}
-		}
 		category := entry.Reference
 		if category == "" {
 			category = runplan.EntryRoot + "." + entry.Name
-			out.inline[category] = jsonvalue.Compact(entry.Template.Any())
+			inline[category] = jsonvalue.Compact(entry.Template.Any())
 		}
-		out.formats[entry.Name] = format
-		out.emits = append(out.emits, runplan.Emit{Name: entry.Name, Category: category, Count: entry.Repeat, Per: entry.Per})
+		emits = append(emits, runplan.Emit{Name: entry.Name, Category: category, Count: entry.Repeat, Per: entry.Per})
 	}
-	return out, nil
+	return emits, inline
+}
+
+// formatsOf is the record format of each of d's entries, by the entry's name.
+func formatsOf(d engine.Dataset) (map[string]RecordFormat, error) {
+	if err := d.CheckWrites(); err != nil {
+		return nil, fmt.Errorf("fejkdata: %w", err)
+	}
+	formats := map[string]RecordFormat{}
+	for _, entry := range d.Entries {
+		format, err := recordFormatOf(entry.Output, entry.Name)
+		if err != nil {
+			return nil, err
+		}
+		formats[entry.Name] = format
+	}
+	return formats, nil
 }
 
 // writeRun writes count records of record to out and closes it. For none it still draws one,

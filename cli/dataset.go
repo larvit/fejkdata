@@ -307,7 +307,7 @@ func (in invocation) writeDataset(modules []fs.FS, sys system, stdin string, std
 		_, err := fmt.Fprintln(stdout, template)
 		return err
 	case len(entries) > 1 && recordFormats[in.format].target == "" && !in.outDirSet:
-		return streamError(stdin, fmt.Errorf("%s cannot hold more than one entry of a dataset in one stream; give --out-dir <folder>, which gets a file per entry", in.formatName()))
+		return streamError(stdin, fmt.Errorf("%s cannot hold more than one entry of a dataset in one stream; write sql or pgcopy, which name each entry's table, or give --out-dir <folder>, which gets a file per entry", in.formatName()))
 	}
 	f, err := fejkdata.New(in.options(modules, sys)...)
 	if err != nil {

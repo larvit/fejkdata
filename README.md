@@ -1177,7 +1177,28 @@ gives an error matching `ErrRun`, and so does a template with no `dataset`. `Wri
 doesn't close a writer: close a file that `open` made once `WriteEach` returns. Each call
 loads the generator's data again, so make one call for a run, not one per row.
 
-`FakeRun` hands out the records instead, for a caller that sends each row somewhere itself.
+`Generator.FakeRowsEach(template, each)` hands out the records instead, for a caller that
+sends each row somewhere itself. It calls `each` once per entry, parents first, with the
+entry's name, its number of rows and a function that returns the next record. The template
+needs no `output`:
+
+```go
+return f.FakeRowsEach(`{ "dataset": {
+	"customers": { "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 2 },
+	"orders": { "columns": { "id": "{seq()}", "customer": "{/dataset.customers.id}" }, "repeat": 2, "per": "customers" }
+} }`, func(name string, rows int, fake func() (*fejkdata.Record, error)) error {
+	for range rows {
+		r, err := fake()
+		if err != nil {
+			return err
+		}
+		fmt.Println(name, r.JSON())
+	}
+	return nil
+})
+```
+
+`FakeRun` hands out the records of templates that are categories in your data.
 It takes the templates with their counts, as `--emit` does, a function that writes one
 template, and the options of `New`:
 
@@ -2612,7 +2633,7 @@ write.go        Write writes a template as its own repeat and output say
 rowrun.go       the rows of one Write or of one template of a run: each seeded by the run's seed and its row number, drawn on every CPU
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /dataset.<template>; Emit names one, ErrRun marks a refusal
-dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own
+dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own, and FakeRowsEach draws its records
 runrows.go      runs: the rows of a template that a child reads, rendered into the table at /dataset.<template>
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName
 cli/            the fejkdata command, as the library call Main, or Execute over given streams, with its flag parsers and record drawer
