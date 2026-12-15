@@ -214,24 +214,42 @@ func TestReadmeRecordExample(t *testing.T) {
 	}
 }
 
-func TestReadmeLinkedTemplatesExample(t *testing.T) {
-	section := readmeSection(t, readme(t), "### Linked templates")
-	blocks := jsonBlock.FindAllStringSubmatch(section, -1)
-	want := regexp.MustCompile("(?s)```sql\n(.*?)```").FindStringSubmatch(section)
-	if len(blocks) != 3 || want == nil {
-		t.Fatalf("the section holds %d json blocks and sql block %q, want customers, orders, the dataset and what the run prints", len(blocks), want)
+// readmeShop is the README's shop.json, and each entry of its dataset as a category without its repeat.
+func readmeShop(t *testing.T) (shop string, categories map[string]string) {
+	t.Helper()
+	blocks := jsonBlock.FindAllStringSubmatch(readmeSection(t, readme(t), "### Linked templates"), -1)
+	if len(blocks) != 1 {
+		t.Fatalf("the section holds %d json blocks, want shop.json alone", len(blocks))
 	}
-	files := map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
+	var parsed struct {
+		Dataset map[string]struct{ Columns json.RawMessage }
+	}
+	if err := json.Unmarshal([]byte(blocks[0][1]), &parsed); err != nil {
+		t.Fatal(err)
+	}
+	categories = map[string]string{}
+	for name, entry := range parsed.Dataset {
+		categories[name] = `{"columns":` + string(entry.Columns) + `}`
+	}
+	return blocks[0][1], categories
+}
+
+func TestReadmeLinkedTemplatesExample(t *testing.T) {
+	shop, categories := readmeShop(t)
+	want := sqlBlock.FindStringSubmatch(readmeSection(t, readme(t), "### Linked templates"))
+	if want == nil {
+		t.Fatal("README lost what the shop run prints")
+	}
 	emits := []Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}
-	if got, err := readmeRun(t, files, emits); err != nil || got != want[1] {
+	if got, err := readmeRun(t, categories, emits); err != nil || got != want[1] {
 		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
 	}
-	f, err := New(withShipped(), WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	f, err := New(withShipped(), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)
 	}
 	var got strings.Builder
-	err = f.WriteEach(blocks[2][1], func(string) (io.Writer, error) { return &got, nil })
+	err = f.WriteEach(shop, func(string) (io.Writer, error) { return &got, nil })
 	if err != nil || got.String() != want[1] {
 		t.Errorf("the README's dataset with seed 1 = %v,\n%s\nREADME prints\n%s", err, got.String(), want[1])
 	}
@@ -281,14 +299,13 @@ func TestReadmeLocalePerRowExample(t *testing.T) {
 }
 
 func TestReadmeChildrenPerParentExample(t *testing.T) {
-	blocks := jsonBlock.FindAllStringSubmatch(readmeSection(t, readme(t), "### Linked templates"), -1)
+	_, categories := readmeShop(t)
 	want := sqlBlock.FindStringSubmatch(readmeSection(t, readme(t), "### Children per parent"))
-	if len(blocks) != 3 || want == nil {
-		t.Fatalf("README lost the shop's two templates, its dataset or what the run per parent prints")
+	if want == nil {
+		t.Fatal("README lost what the run per parent prints")
 	}
-	files := map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
 	emits := []Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 2, Per: "customers"}}
-	if got, err := readmeRun(t, files, emits); err != nil || got != want[1] {
+	if got, err := readmeRun(t, categories, emits); err != nil || got != want[1] {
 		t.Errorf("the README's run with seed 1 = %v,\n%s\nREADME prints\n%s", err, got, want[1])
 	}
 }
