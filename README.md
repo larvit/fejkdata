@@ -1791,7 +1791,7 @@ the values a [`where`](#filters) lets through. A column it can't count fails to 
 - one that calls a function other than `{seq()}`, `{ascii()}`, `{lowercase()}`, `{slugify()}` and
   `{uppercase()}`: `{int()}`, `{float()}` and `{date()}` draw from a range, and `{calc()}`
   computes;
-- one that carries a `repeat`, or draws [`unique N`](#unique-draws) values joined.
+- one that carries a `repeat` above 1, or draws [`unique N`](#unique-draws) values joined.
 
 A `{seq()}` in the column's own `format` makes every value new. Such a column loads whatever
 else it holds, and a run never asks it for too many. A `{seq()}` in only some items of a choice

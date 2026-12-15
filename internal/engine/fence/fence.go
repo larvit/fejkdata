@@ -89,5 +89,5 @@ func checkNodes(s NodeSet) error {
 	if err := s((&valueProof{}).checkDatatype); err != nil {
 		return err
 	}
-	return s((&poolCount{memo: map[tree.Node]Pool{}, inside: map[tree.Node]bool{}}).checkUnique)
+	return s(newPoolCount().checkUnique)
 }

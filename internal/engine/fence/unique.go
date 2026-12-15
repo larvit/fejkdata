@@ -23,18 +23,29 @@ type Pool struct {
 // row is counted by the values it can reach, as any other read is: the count is an upper bound,
 // and a run that asks for too many of them stops at the row it cannot make different.
 type poolCount struct {
-	memo   map[tree.Node]Pool
+	memo   map[pooled]Pool
 	inside map[tree.Node]bool // the nodes the count is inside, since a category may reference itself
+	// pinned is set where the read counted pins its row through a selector, ".." or a name, and
+	// so may print a row of weight 0, which a draw never does.
+	pinned bool
+}
+
+// pooled is a node as a read reaches it, drawn or pinned.
+type pooled struct {
+	n      tree.Node
+	pinned bool
+}
+
+func newPoolCount() poolCount {
+	return poolCount{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}}
 }
 
 // CountPool counts the values n can print.
-func CountPool(n tree.Node) Pool {
-	return (&poolCount{memo: map[tree.Node]Pool{}, inside: map[tree.Node]bool{}}).count(n)
-}
+func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
 
 // checkUnique refuses a record's unique column whose values the load cannot count: a run could
 // neither say at load that it asks for more rows than the column has values, nor deal them.
-func (p *poolCount) checkUnique(label string, n tree.Node) error {
+func (p poolCount) checkUnique(label string, n tree.Node) error {
 	t, ok := n.(*tree.Template)
 	if !ok {
 		return nil
@@ -50,8 +61,9 @@ func (p *poolCount) checkUnique(label string, n tree.Node) error {
 	return nil
 }
 
-func (p *poolCount) count(n tree.Node) Pool {
-	if v, done := p.memo[n]; done {
+func (p poolCount) count(n tree.Node) Pool {
+	key := pooled{n, p.pinned}
+	if v, done := p.memo[key]; done {
 		return v
 	}
 	if p.inside[n] {
@@ -60,11 +72,19 @@ func (p *poolCount) count(n tree.Node) Pool {
 	p.inside[n] = true
 	v := p.countNode(n)
 	delete(p.inside, n)
-	p.memo[n] = v
+	p.memo[key] = v
 	return v
 }
 
-func (p *poolCount) countNode(n tree.Node) Pool {
+// of is the count of read a: pinned where a pins its row, and drawn where it draws it.
+func (p poolCount) of(a tree.Read) poolCount {
+	p.pinned = a.Kind() == tree.NamedRead || slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
+		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent
+	})
+	return p
+}
+
+func (p poolCount) countNode(n tree.Node) Pool {
 	switch n := n.(type) {
 	case *tree.Choice:
 		return p.sum(drawnItems(n))
@@ -99,7 +119,7 @@ func drawnItems(c *tree.Choice) []tree.Node {
 }
 
 // sum counts a draw of one of nodes.
-func (p *poolCount) sum(nodes []tree.Node) Pool {
+func (p poolCount) sum(nodes []tree.Node) Pool {
 	if len(nodes) == 0 {
 		return Pool{Doubt: "it reads a path the load resolves only in a run"}
 	}
@@ -128,7 +148,11 @@ func (a Pool) times(b Pool) Pool {
 	return Pool{Paths: a.Paths * b.Paths}
 }
 
-func (p *poolCount) countTemplate(t *tree.Template) Pool {
+// countTemplate counts what t's ops print side by side. A repeat of 0 prints one text, the empty one.
+func (p poolCount) countTemplate(t *tree.Template) Pool {
+	if t.Repeat() == 0 {
+		return Pool{Paths: 1}
+	}
 	v := Pool{Paths: 1}
 	for _, o := range t.Compiled().Ops() {
 		v = v.times(p.countOp(o))
@@ -139,7 +163,7 @@ func (p *poolCount) countTemplate(t *tree.Template) Pool {
 	return v
 }
 
-func (p *poolCount) countOp(o tree.Op) Pool {
+func (p poolCount) countOp(o tree.Op) Pool {
 	tok := o.Token()
 	switch {
 	case tok.Kind == grammar.LiteralRun:
@@ -152,7 +176,20 @@ func (p *poolCount) countOp(o tree.Op) Pool {
 	if draw, filtered := o.Draw().(*tree.ValueDraw); filtered {
 		return countFiltered(draw)
 	}
-	return p.sum(o.AlternativeLeaves())
+	return p.sumReads(o.Alternatives())
+}
+
+// sumReads counts a draw of one of reads.
+func (p poolCount) sumReads(reads []tree.Read) Pool {
+	var total Pool
+	for _, a := range reads {
+		v := p.of(a).sum(a.Leaves())
+		if v.Doubt != "" {
+			return v
+		}
+		total.Paths += v.Paths
+	}
+	return total
 }
 
 // countFiltered counts what a where clause lets through: the values between its length's ends
@@ -171,7 +208,7 @@ func countFiltered(d *tree.ValueDraw) Pool {
 
 // countCall counts a builtin call: a seq never repeats, a transform prints at most one text per
 // value of its operand, and any other call draws from a range the load does not list.
-func (p *poolCount) countCall(o tree.Op) Pool {
+func (p poolCount) countCall(o tree.Op) Pool {
 	tok := o.Token()
 	switch {
 	case tok.Fn == "seq":
@@ -181,70 +218,76 @@ func (p *poolCount) countCall(o tree.Op) Pool {
 	}
 	v := Pool{Paths: 1}
 	for _, a := range o.Operands() {
-		v = v.times(p.sum(a.Leaves()))
+		v = v.times(p.of(a).sum(a.Leaves()))
 	}
 	return v
 }
 
 // countColumn counts a column a run's template wrote by the field that wrote it, and any other
-// by its cells: one value a row, and a cell that is a template as many as it prints.
-func (p *poolCount) countColumn(c *tree.TableColumn) Pool {
+// by its cells.
+func (p poolCount) countColumn(c *tree.TableColumn) Pool {
 	if field := c.WrittenBy(); field != nil {
 		return p.count(field)
 	}
-	return p.countCells(c.Table(), func(col int) bool { return col == c.Index() })
+	return p.countRows(c.Table(), [][]*tree.TableColumn{{c}})
 }
 
-// countTable counts a table read whole. Where its format reads only its own columns, a row
-// prints one text, times what its template cells print; any other format is counted as a template.
-func (p *poolCount) countTable(t *tree.Table) Pool {
-	if !readsOwnColumns(t) {
+// countTable counts a table read whole: by its rows where its format reads only its own columns,
+// and as a template where it reads anything else.
+func (p poolCount) countTable(t *tree.Table) Pool {
+	reads, own := ownColumnReads(t)
+	if !own {
 		return p.count(t.FormatTemplate())
 	}
-	return p.countCells(t, func(int) bool { return true })
+	return p.countRows(t, reads)
 }
 
-func readsOwnColumns(t *tree.Table) bool {
+// ownColumnReads is the columns each read of t's format may print, and false where a read
+// reaches anything but t's own columns.
+func ownColumnReads(t *tree.Table) ([][]*tree.TableColumn, bool) {
+	var reads [][]*tree.TableColumn
 	for _, o := range t.FormatTemplate().Compiled().Ops() {
 		if o.Token().Kind == grammar.LiteralRun {
 			continue
 		}
-		if o.Token().Kind != grammar.PathRead || !ownColumns(t, o.AlternativeLeaves()) {
-			return false
+		columns := ownColumns(t, o)
+		if columns == nil {
+			return nil, false
 		}
+		reads = append(reads, columns)
 	}
-	return true
+	return reads, true
 }
 
-func ownColumns(t *tree.Table, leaves []tree.Node) bool {
-	for _, leaf := range leaves {
-		if c, isColumn := leaf.(*tree.TableColumn); !isColumn || c.Table() != t {
-			return false
-		}
+// ownColumns is the columns of t that o may print, or nil where o reads anything else.
+func ownColumns(t *tree.Table, o tree.Op) []*tree.TableColumn {
+	if o.Token().Kind != grammar.PathRead {
+		return nil
 	}
-	return len(leaves) > 0
+	var columns []*tree.TableColumn
+	for _, leaf := range o.AlternativeLeaves() {
+		c, isColumn := leaf.(*tree.TableColumn)
+		if !isColumn || c.Table() != t {
+			return nil
+		}
+		columns = append(columns, c)
+	}
+	return columns
 }
 
-// countCells counts the rows of t, each times what its template cells in the columns counted print.
-// It walks the cells in order, so every load returns the doubt of the first row that has one.
-func (p *poolCount) countCells(t *tree.Table, counted func(col int) bool) Pool {
-	width := len(t.Rows().Header())
-	cells := t.CellTemplates()
-	extra := map[int]Pool{}
-	for _, at := range sortedKeys(cells) {
-		row, col := at/width, at%width
-		if !counted(col) {
+// countRows counts each row of t a read can reach, as what reads print of its cells side by side:
+// each read of a template cell draws afresh. A draw never reaches a row of weight 0. The rows are
+// counted in order, so every load returns the doubt of the first row that has one.
+func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
+	var total Pool
+	for row := range t.Rows().Len() {
+		if !p.pinned && t.Rows().Weight(row) == 0 {
 			continue
 		}
-		v, seen := extra[row]
-		if !seen {
-			v = Pool{Paths: 1}
+		v := Pool{Paths: 1}
+		for _, columns := range reads {
+			v = v.times(p.countCells(t, row, columns))
 		}
-		extra[row] = v.times(p.count(cells[at]))
-	}
-	total := Pool{Paths: float64(t.Rows().Len() - len(extra))}
-	for _, row := range sortedKeys(extra) {
-		v := extra[row]
 		if v.Doubt != "" {
 			return v
 		}
@@ -253,13 +296,21 @@ func (p *poolCount) countCells(t *tree.Table, counted func(col int) bool) Pool {
 	return total
 }
 
-func sortedKeys[V any](m map[int]V) []int {
-	keys := make([]int, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
+// countCells counts a read of one of columns in row: one value for a cell of fixed text, and as
+// many as a template cell prints.
+func (p poolCount) countCells(t *tree.Table, row int, columns []*tree.TableColumn) Pool {
+	var total Pool
+	for _, c := range columns {
+		v := Pool{Paths: 1}
+		if cell := t.CellTemplate(row, c.Index()); cell != nil {
+			v = p.count(cell)
+		}
+		if v.Doubt != "" {
+			return v
+		}
+		total.Paths += v.Paths
 	}
-	slices.Sort(keys)
-	return keys
+	return total
 }
 
 // endless is true of a pool a seq makes: counted, and never spent.

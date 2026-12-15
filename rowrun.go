@@ -88,7 +88,9 @@ func (r *rowReader) read() (row, error) {
 // redraw draws row i again from rows.state, seeded for each attempt, until rows.unique admits
 // it. Each attempt starts from the counters before the row. The workers drew the later rows
 // as if every row moved the counters as the run's first row did. Where the redrawn row moved
-// them otherwise, the later rows are dropped, and drawn in order from the counters it left.
+// them otherwise, the later rows are dropped, and drawn in order from the counters it left. Where
+// no attempt is admitted, the workers end there too, so rows.state keeps the counters the last
+// attempt left, as drawing in order does.
 func (r *rowReader) redraw(i int, c *redrawnColumn) (row, error) {
 	state := r.rows.state
 	if r.ahead != nil {
@@ -106,6 +108,9 @@ func (r *rowReader) redraw(i int, c *redrawnColumn) (row, error) {
 			r.keepAhead(i)
 			return drawn, nil
 		}
+	}
+	if r.ahead != nil {
+		r.endAhead()
 	}
 	return row{}, r.rows.unique.spent(c, i)
 }
