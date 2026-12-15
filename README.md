@@ -1815,8 +1815,9 @@ How a run keeps the rows apart depends on the column:
 An empty text is a value like any other, so one row prints it at most. A column that is
 [null](#null) is no value: any number of rows may be null, as in a database's unique index.
 
-For a column drawn again, the run keeps a 64-bit hash of each value printed. That takes at most
-32 bytes a row, so at most 320 MB for ten million rows. A dealt column keeps only its list.
+For each column drawn again, the run keeps a 64-bit hash of each value printed. That takes at
+most 32 bytes a row for each such column, so at most 320 MB for ten million rows of one. A dealt
+column keeps only its list.
 
 The values differ within one template's rows in one run. That holds under `--repeat`, for each
 of a run's [linked templates](#linked-templates) on its own, in the library's `Write` and
