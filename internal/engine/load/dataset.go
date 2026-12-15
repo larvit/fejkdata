@@ -53,6 +53,15 @@ func SplitDataset(v jsonvalue.Value) (d Dataset, declared bool, err error) {
 	return d, true, err
 }
 
+// CheckWrites refuses a dataset whose "output" names no record format. Only a run that writes d
+// needs one: a run that hands out its records reads no "output".
+func (d Dataset) CheckWrites() error {
+	if d.Output.Formatter == "text" {
+		return fmt.Errorf(`a dataset writes records, so the template's "output" names one of %s`, recordFormatterNames())
+	}
+	return nil
+}
+
 func datasetOutput(top jsonvalue.Object) (Output, error) {
 	if i := slices.IndexFunc(top.Keys, func(k string) bool { return k != "dataset" && k != "output" }); i >= 0 {
 		return Output{}, fmt.Errorf(`the template holds %q beside "dataset", which takes only "output" beside it: each entry of a dataset holds its own "repeat" and columns, and a field of the template being run that is named "dataset" needs another name`, top.Keys[i])
@@ -61,8 +70,6 @@ func datasetOutput(top jsonvalue.Object) (Output, error) {
 	switch {
 	case err != nil:
 		return Output{}, err
-	case output.Formatter == "text":
-		return Output{}, fmt.Errorf(`a dataset writes records, so the template's "output" names one of %s`, recordFormatterNames())
 	case output.Settings["table"] != "":
 		return Output{}, fmt.Errorf(`the template's "output" sets "table" for every entry, and each entry writes a table of its own; set "table" in an entry's own "output", as in {"customers":{"output":{%q:{"table":"app.customers"}}}}`, output.Formatter)
 	}
@@ -158,6 +165,9 @@ func entryOutput(name string, m map[string]any, of Output) (Output, error) {
 	own, err := outputOf(m)
 	if err != nil {
 		return Output{}, fmt.Errorf("dataset's %q: %w", name, err)
+	}
+	if of.Formatter == "text" { // CheckWrites refuses it where the run writes, and no other run reads an output
+		return own, nil
 	}
 	if own.Formatter != of.Formatter {
 		return Output{}, fmt.Errorf("dataset's %q names the output %q, and the template's is %q; an entry's output sets only that formatter's settings, as in {%q:{…}}", name, own.Formatter, of.Formatter, of.Formatter)
