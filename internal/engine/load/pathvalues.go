@@ -73,6 +73,9 @@ func (w *valueWalk) walkChoice(c *tree.Choice, tail []string, weight float64, pr
 		if c.Cum() != nil {
 			odds, prev = c.Cum()[i]-prev, c.Cum()[i]
 		}
+		if odds == 0 {
+			continue
+		}
 		if err := w.walk(item, tail, weight*odds/total, pre, suf); err != nil {
 			return err
 		}
@@ -81,6 +84,9 @@ func (w *valueWalk) walkChoice(c *tree.Choice, tail []string, weight float64, pr
 }
 
 func (w *valueWalk) walkTemplate(t *tree.Template, weight float64, pre, suf string) error {
+	if t.Repeat() == 0 {
+		return w.emit(pre+suf, weight)
+	}
 	if t.Repeat() != 1 {
 		return fmt.Errorf("%q repeats", t.Format())
 	}
@@ -209,29 +215,41 @@ func ownColumn(t *tree.Table, o tree.Op) (*tree.TableColumn, bool) {
 }
 
 // walkRows lists each row of t as parts spell it, weighed by the row, as a draw over the whole table
-// does.
+// does: a row of weight 0 is never drawn.
 func (w *valueWalk) walkRows(t *tree.Table, parts []rowPart, weight float64, pre, suf string) error {
 	total := 0.0
 	for r := 0; r < t.Rows().Len(); r++ {
 		total += t.Rows().Weight(r)
 	}
 	for r := 0; r < t.Rows().Len(); r++ {
-		text := pre
-		for _, p := range parts {
-			if p.column == nil {
-				text += p.lit
-				continue
-			}
-			if cell := t.CellTemplate(r, p.column.Index()); cell != nil {
-				return fmt.Errorf("column %s of %s holds %q, which is not fixed text", p.column.Name(), t.Rows().Segment(), cell.Format())
-			}
-			text += t.Rows().Cell(r, p.column.Index())
+		if t.Rows().Weight(r) == 0 {
+			continue
 		}
-		if err := w.emit(text+suf, weight*t.Rows().Weight(r)/total); err != nil {
+		text, err := rowText(t, r, parts)
+		if err != nil {
+			return err
+		}
+		if err := w.emit(pre+text+suf, weight*t.Rows().Weight(r)/total); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// rowText is row r of t as parts spell it, refusing a cell that is not fixed text.
+func rowText(t *tree.Table, r int, parts []rowPart) (string, error) {
+	text := ""
+	for _, p := range parts {
+		if p.column == nil {
+			text += p.lit
+			continue
+		}
+		if cell := t.CellTemplate(r, p.column.Index()); cell != nil {
+			return "", fmt.Errorf("column %s of %s holds %q, which is not fixed text", p.column.Name(), t.Rows().Segment(), cell.Format())
+		}
+		text += t.Rows().Cell(r, p.column.Index())
+	}
+	return text, nil
 }
 
 func (w *valueWalk) emit(text string, weight float64) error {
