@@ -41,6 +41,23 @@ class Render(unittest.TestCase):
 		template = '{"columns": {"id": "{seq()}"}, "repeat": 2, "output": "csv"}'
 		self.assertEqual(fejkdata.render(template, seed=1, today=DAY), "id\n1\n2\n")
 
+	def test_a_dataset_writes_each_entry_s_rows_and_a_child_reads_its_parent_s(self) -> None:
+		template = (
+			'{"dataset": {"orders": {"columns": {"customer": "{/dataset.customers.id}"}, "per": "customers"},'
+			' "customers": {"columns": {"id": "c{seq()}"}, "repeat": 2}}, "output": "sql"}'
+		)
+		written = fejkdata.render(template, seed=1, today=DAY)
+		self.assertEqual(
+			written,
+			"INSERT INTO \"customers\" (\"id\") VALUES ('c1'),('c2');\n"
+			"INSERT INTO \"orders\" (\"customer\") VALUES ('c1'),('c2');\n",
+		)
+
+	def test_a_dataset_of_several_entries_refuses_csv_naming_the_formats_one_text_can_hold(self) -> None:
+		template = '{"dataset": {"a": {"columns": {"id": "1"}}, "b": {"columns": {"id": "2"}}}, "output": "csv"}'
+		with self.assertRaisesRegex(fejkdata.FejkdataError, "sql or pgcopy"):
+			fejkdata.render(template, seed=1, today=DAY)
+
 	def test_repeat_and_format_replace_a_template_s_own(self) -> None:
 		template = '{"columns": {"id": "{seq()}"}, "repeat": 2, "output": "csv"}'
 		self.assertEqual(fejkdata.render(template, seed=1, today=DAY, repeat=1, format="tsv"), "id\n1\n")
