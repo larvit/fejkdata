@@ -202,7 +202,9 @@ type UniqueColumn struct {
 }
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
-// run deals them rather than draws each row again on a collision.
+// run deals them rather than draws each row again on a collision. Listing and dealing 65 536
+// values measured about 95 ms under the race detector and 25 MB while it ran, so a load stays
+// quick; valid while that holds.
 const ListedPool = 1 << 16
 
 // UniqueColumns is r's unique columns, each with its pool counted and, where small, listed.

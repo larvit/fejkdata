@@ -23,7 +23,7 @@ func withoutUnique(o jsonvalue.Object, pos position) (jsonvalue.Object, bool, er
 
 // takeUnique reads a template's "unique" and returns the object without it. Only a JSON boolean
 // is the option: the shipped email and username categories hold a field named unique, so until
-// item 836 renames those fields any other value stays a field, and "unique" is not in isOption.
+// item 836 removes those fields any other value stays a field, and "unique" is not in isOption.
 // True marks a record's written column, the one place a run can keep rows apart; anywhere else
 // it fails, rather than be ignored.
 func takeUnique(o jsonvalue.Object, pos position) (jsonvalue.Object, bool, error) {

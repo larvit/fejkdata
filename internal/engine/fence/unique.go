@@ -18,7 +18,9 @@ type Pool struct {
 	Doubt string
 }
 
-// poolCount counts nodes, each node once: two columns may read one category.
+// poolCount counts nodes, each node once: two columns may read one category. A read of a parent
+// row is counted by the values it can reach, as any other read is: the count is an upper bound,
+// and a run that asks for too many of them stops at the row it cannot make different.
 type poolCount struct {
 	memo   map[tree.Node]Pool
 	inside map[tree.Node]bool // the nodes the count is inside, since a category may reference itself
