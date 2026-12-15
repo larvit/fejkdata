@@ -341,9 +341,8 @@ inside one: each dot segment descends one level — folders, then the category (
 file), then fields — and `[SE]` after a [table](#table) selects its row. `--list` prints
 these paths; a template reads one as `{/path}`.
 
-A template declares its own output. A flag with a key below sets that key of the template on
-stdin, replacing what it holds, and [`--print-template`](#print-the-template) shows the
-result.
+A flag's key is what it writes in the [template](#data-format), replacing stdin's value there.
+[`--print-template`](#print-the-template) shows the result.
 
 | Flag | Key it sets | |
 |------|-------------|--|
@@ -357,9 +356,9 @@ result.
 | `--emit T=N` | `dataset.T.repeat` | write `N` records of `T`, one of a run's [linked templates](#linked-templates) (repeatable) |
 | `--emit T=N/P` | `dataset.T.per` | write `N` records of `T` for each record of `P`, setting `repeat` too ([children per parent](#children-per-parent)) |
 | `--null-text T` | `output.csv.null-text` | the text `csv` writes for a [null](#null) column |
-| `--table T` | `output.sql.table` | the [table](#output) `sql` or `pgcopy` writes to, the latter at `output.pgcopy.table`; beside a `dataset`, `--table <template>=<target>` (repeatable) |
+| `--table T` | `output.sql.table` or `output.pgcopy.table` | the [table](#output) `sql` or `pgcopy` writes to; beside a `dataset`, `--table <template>=<target>` sets it for one template (repeatable) |
 | `--out-dir D` | | the folder a [`dataset`](#linked-templates) writes to, one file per template |
-| `--list` | | print every path, then exit; `--out-dir`, `--print-template` and the flags with a key do nothing here |
+| `--list` | | print every path, then exit; `--out-dir`, `--print-template` and the flags with a key don't do anything here |
 | `--print-template` | | print the template that stdin and the flags make, then exit without drawing |
 | `--version`, `-h`, `--help` | | print, then exit |
 
@@ -397,7 +396,7 @@ printf '%s' '{/sv_SE.word}' | fejkdata -n 3 --separator ', ' --print-template
 {"format":"{/sv_SE.word}","repeat":3,"separator":", "}
 ```
 
-A flag with a [key](#cli) replaces what stdin wrote there. Text on stdin that is not a JSON
+Text on stdin that is not a JSON
 object becomes the `format`. In a text run, a JSON array or `null` can't be a `format`, so it
 becomes a field named `stdin` that the format reads. A number or boolean in that array is
 printed as a string, as in `["1", "true"]`, since it is text there.
@@ -734,8 +733,8 @@ run, see [Linked templates](#linked-templates).
 ### Linked templates
 
 One run writes several templates where the rows of one point at the rows of another, such
-as orders that each name a customer. The template you run lists them under `dataset`. Each
-is a [record](#records), with the number of rows to write as its `repeat`. Save `shop.json`:
+as orders that each name a customer. The template you run lists them under `dataset`, one
+entry each. An entry is a [record](#records), with the number of rows to write as its `repeat`. Save `shop.json`:
 
 ```json
 {
@@ -772,19 +771,19 @@ INSERT INTO "orders" ("id", "customer_id", "customer", "placed") VALUES (1, 2, '
 ```
 
 An entry may instead read a category of your data, as `{ "format": "{/customers}", "repeat": 2 }`
-does, and `--emit customers=2` writes such an entry. So save each entry above, without its
-`repeat`, as `shop/customers.json` and `shop/orders.json`, and this prints the same rows with
-no `shop.json`:
+does, and `--emit customers=2` writes that entry for you. Save the `columns` of each entry above
+as `shop/customers.json` and `shop/orders.json`, each as `{ "columns": … }`, and this command
+prints the same rows without `shop.json`:
 
 ```sh
 fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 --emit orders=4
 ```
 
 - **Entries.** A key of `dataset` is the name a read under `/dataset` spells, and the
-  template's table and file name. It can't be another key followed by a dot, as `a.b` beside
-  `a`, or hold a character a path can't spell, such as `|`, `{` or `"`. An entry with no `repeat` writes one row, and a `repeat` of
-  `0` writes what [`--repeat 0`](#repeat) does. `dataset` means this only at the top of the
-  template you run: in a category it is a field like any other.
+  template's file name. Its last segment is the template's table. An entry with no `repeat`
+  writes one row, and a `repeat` of `0` writes what [`--repeat 0`](#repeat) does. `dataset`
+  means this only at the top of the template you run: in a category it is a field like any
+  other.
 - **`--emit`.** Beside a template on stdin with a `dataset`, `--emit orders=10` sets the
   `repeat` of the entry `orders`, adding the entry where the dataset has none. An entry with
   a [`per`](#children-per-parent) keeps it. `--emit` reads stdin to its end, so inside a
@@ -793,9 +792,7 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
   [table](#table) of the columns that template wrote, and alone it prints the first. Each
   read picks one parent row, every row as likely as the next, so one parent may get many
   children and another none. See [Children per parent](#children-per-parent) and
-  [Weighted parents](#weighted-parents) to change that. The run must name every template
-  read, no template reads its own rows, directly or through others, and another path to a
-  template of the run, such as `{.customers}`, is refused, as it would draw a new customer.
+  [Weighted parents](#weighted-parents) to change that.
 - **Order.** A parent is written before its first child, and each template's rows stay
   together. The templates otherwise come in the order the `dataset` lists them, and one that
   `--emit` adds comes after those.
@@ -821,25 +818,53 @@ fejkdata --seed 1 --today 2026-11-27 -d ./shop --format sql --emit customers=2 -
   `users`. To keep them apart, put each in a schema of its own:
   `--table eu.users=eu.users --table us.users=us.users`. With more than one template, the
   other formats need `--out-dir <folder>`, which gets one file per template, such as
-  `customers.csv`. `--out-dir` works under `sql` and `pgcopy` too.
+  `customers.csv`, and is created where missing. `--out-dir` works under `sql` and `pgcopy` too.
 - **Seed.** A template draws from the seed and its own name, so adding a template to the run
   doesn't change the rows of the others. A `{seq()}` counts within its own template.
 - **Outside a run.** A category that reads `/dataset` renders only as a template of a run.
   `--list` leaves it out, and any other read of it fails. Where the data itself holds a root
   category or folder named `dataset`, `/dataset` reads that data, and a run is refused.
 
-A run that can't work, such as a `shop.json` whose child reads a column its parent doesn't
-have, is refused with exit code 2 before any row is written, and the error says why. A
-category of your data that fails to load stops the run with exit code 1. The run holds in memory every row that a child may read, but
-of each only the first column, the `weight` column and the columns a child reads. Where that
-leaves a row as one empty cell, it keeps all that template's columns. A million orders kept
-with two columns take about 50 MB.
+A run that can't work is refused with exit code 2 before any row is written, and the error
+says why:
+
+- a template reads the rows of one that the run doesn't name, or its own rows, or two
+  templates read each other's;
+- a template reads another of the run by a path outside `/dataset`, such as `{.customers}`,
+  since that draws a new customer;
+- a child in an entry reads a column its parent doesn't have;
+- a child that writes a row has a parent with count `0`. A child counted per row of such a
+  parent writes no row, so it isn't refused;
+- a template is counted per row of itself, or of one that the run doesn't name;
+- an `--emit` ends in a slash with no template after it, as in `orders=2/`, names no template
+  or names one twice, or gives a count that isn't a whole number from `0` to
+  `9007199254740991`, the most a `repeat` takes;
+- a count per row makes more records in all than `9223372036854775807`;
+- a `--table` beside a `dataset` isn't `<template>=<target>` for a template the run names,
+  names one template's target twice, or leaves a name beside a dot empty, as in `auth.`;
+- `--repeat` stands beside a `dataset`, whose entries each hold their own `repeat`;
+- `--emit` stands beside a template on stdin that declares no `dataset`, or `--out-dir`
+  beside one that declares none;
+- the run names no record format, or `--format text`;
+- a key other than `output` stands beside `dataset`, or the template or its `dataset` holds
+  a key twice;
+- an entry's name is another's followed by a dot, as `a.b` beside `a`, or holds a character
+  that a path can't spell, such as `|`, `{` or `"`.
+
+A category of your data that fails to load, such as one reading a column its parent doesn't
+have, stops the run with exit code 1, also before any row is written.
+
+The run holds in memory every row that a child may read. Of each row it keeps only the first
+column, the column its template's `weight` names and the columns a child reads. Where that
+leaves any row of a template as one empty cell, it keeps every column of that template's rows.
+A run that keeps two short columns of a million orders takes about 120 MB of memory, however
+many other columns the orders write.
 
 ### Children per parent
 
 A `per` beside a template's `repeat` names a parent, and the `repeat` then counts rows for
 each row of that parent. In the `shop.json` of [Linked templates](#linked-templates), give
-`orders` `"repeat": 2, "per": "customers"` to write two orders for each customer.
+the `orders` entry `"repeat": 2, "per": "customers"` to write two orders for each customer.
 `--emit orders=2/customers` sets both keys: the count before the slash is per row of the
 template after it:
 
@@ -1456,9 +1481,9 @@ neighbouring postort, or beside another street's postal code.
 
 ## Data format
 
-A template declares its whole output: what a row holds, how many rows ([`repeat`](#repeat)),
-the formatter ([`output`](#output)) and, for linked templates, the
-[`dataset`](#linked-templates). The CLI's [flags](#cli) only set these keys.
+A template declares its output: what a row holds, how many rows ([`repeat`](#repeat)), the
+formatter ([`output`](#output)) and, for linked templates, the
+[`dataset`](#linked-templates). A [CLI](#cli) flag with a key only sets that key of the template.
 
 Every value is a **node**, nestable without limit:
 
@@ -1544,7 +1569,7 @@ to more than 1 048 576 renders along any path of nested repeats.
 The template being run is the one the CLI reads on its stdin, or the one Go's
 [`Generator.Write`](#library) is given. The `repeat` at its top is its row count: `0` prints nothing,
 save `[]` under `json` and the header under `csv` or `tsv`. Those rows are
-streamed, so that limit doesn't hold for it: it takes any number below 9007199254740992, which is 2^53.
+streamed, so the 1 048 576 limit doesn't hold for this `repeat`: it takes any number below 9007199254740992, which is 2^53.
 A [record](#records) may carry it too: `{ "columns": { "id": "{seq()}" }, "repeat": 2000000, "output": "csv" }`
 writes that many rows of csv. `-n` replaces it. Any other template is a value: one read by
 reference, one nested in another, or one given to Go's `NewTemplate`. Its `repeat` renders into
@@ -1575,9 +1600,8 @@ to the last name of the path, selectors left out, where the template is one refe
 `{ "format": "{/users}", "output": "sql" }` is. A dot in a `table` puts it in a schema, so
 `auth.users` writes `"auth"."users"`, and `auth.` is refused.
 
-Without `--format`, the CLI's `--table` and `--null-text` set their setting in the template's own
-`output`. Beside `--format`, `--table` is ignored unless the format is `sql` or `pgcopy`, and
-`--null-text` is refused unless it is `csv`. Go's
+The CLI's `--table` and `--null-text` set their setting in the template's `output`, or in the
+one `--format` names. `--table` is ignored unless that format is `sql` or `pgcopy`. Go's
 [`Generator.Write`](#library) writes a template as its `output` says. An `output` anywhere but the top of the
 template being run is checked and then ignored. `output` is an option, so a field can't have that name.
 
@@ -1666,7 +1690,7 @@ datatypes. A read through a name keeps the null too ([Datatype](#datatype)).
 To load `csv` into MySQL, add `--null-text NULL` and load with `ESCAPED BY ''` ([CSV into MySQL](#csv-into-mysql)). With `FIELDS OPTIONALLY ENCLOSED BY '"'`, `LOAD DATA` reads an
 empty field as an empty string and an unquoted `NULL` as null, so `csv` writes a null as `NULL`, and a value equal to
 it as `"NULL"`, which loads as text. Don't use `\N`: MySQL reads it as null only under its default escaping, which also
-turns the value `b\c` into `bc`. `--null-text` is for `csv` alone, and the text must be one `csv` leaves unquoted.
+turns the value `b\c` into `bc`. Any other format refuses `--null-text`, and the text must be one `csv` leaves unquoted.
 
 ### Hidden
 
