@@ -6,6 +6,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/datatype"
 	"github.com/larvit/fejkdata/internal/drawstate"
+	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/render"
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -185,4 +186,38 @@ func recordOf(n tree.Node) (*tree.Template, error) {
 		return nil, holdsOnlyHidden
 	}
 	return t, nil
+}
+
+// UniqueColumn is a written column of a record that carries "unique", with the values it prints.
+type UniqueColumn struct {
+	Index int // its place among the record's written columns
+	Name  string
+	// Paths is how many values the load counted, an upper bound, and +Inf under a {seq()}.
+	Paths float64
+	// Values is every text the column prints, each once, and Odds the odds of a draw printing
+	// each. Both are nil where the pool is not listed: it counts more than ListedPool paths, or
+	// draws through a clause or a name, whose values no walk lists.
+	Values []string
+	Odds   []float64
+}
+
+// ListedPool is the most paths a unique column counts and still has its values listed, so a
+// run deals them rather than draws each row again on a collision.
+const ListedPool = 1 << 16
+
+// UniqueColumns is r's unique columns, each with its pool counted and, where small, listed.
+// A run calls it once: the list serves only the run's draws, so no load builds it.
+func (r Record) UniqueColumns() []UniqueColumn {
+	var unique []UniqueColumn
+	for i, c := range r.template.Columns() {
+		if field, isTemplate := c.Field().(*tree.Template); !isTemplate || !field.Unique() {
+			continue
+		}
+		u := UniqueColumn{Index: i, Name: c.Name(), Paths: fence.CountPool(c.Field()).Paths}
+		if u.Paths <= ListedPool {
+			u.Values, u.Odds, _ = load.ListValues(c.Field(), ListedPool)
+		}
+		unique = append(unique, u)
+	}
+	return unique
 }

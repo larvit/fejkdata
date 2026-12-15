@@ -13,12 +13,15 @@ type rowRun struct {
 	state *drawstate.State // draws the rows drawn in order, and holds the run's {seq()} counters
 	seed  uint64
 	count int
+	// unique keeps the rows' unique columns apart, nil where the rows have none.
+	unique *uniqueRows
 }
 
 // row is one drawn row: the line to write, and under a record format the record it is of.
 type row struct {
 	line   string
 	record *Record
+	unique []uint64 // what uniqueRows.place returned for the row
 }
 
 // drawRow draws row i of a run from s, which is seeded for that row.
@@ -63,11 +66,58 @@ type rowReader struct {
 	ahead   *rowsAhead // the workers drawing ahead of next, or nil where rows.state draws
 	batch   []row      // rows a worker drew that are still to read, from row next
 	stopped bool       // stop was called, so no read starts workers
+	// before is the counters before the last row drawn in order, kept where rows.unique may
+	// have that row drawn again.
+	before map[string]uint64
 }
 
 func (rows rowRun) reader(draw drawRow) *rowReader { return &rowReader{rows: rows, draw: draw} }
 
+// read returns the next row, drawn again where a unique column of it printed an earlier row's value.
 func (r *rowReader) read() (row, error) {
+	drawn, err := r.readDrawn()
+	if err != nil {
+		return drawn, err
+	}
+	if c := r.rows.unique.admit(drawn.unique); c != nil {
+		return r.redraw(r.next-1, c)
+	}
+	return drawn, nil
+}
+
+// redraw draws row i again from rows.state, seeded for each attempt, until rows.unique admits
+// it. Each attempt starts from the counters before the row. The workers drew the rows after it
+// as if it moved the counters as the first row did: where the row drawn again moved them
+// otherwise, those rows are dropped, and drawn in order from the counters it left.
+func (r *rowReader) redraw(i int, c *redrawnColumn) (row, error) {
+	state := r.rows.state
+	if r.ahead != nil {
+		state.CountFrom(r.ahead.steps, i)
+		r.before = state.Counts()
+	}
+	for attempt := 1; c != nil && attempt <= redraws; attempt++ {
+		state.Restore(r.before)
+		state.SeedRedraw(r.rows.seed, i, attempt)
+		drawn, err := r.draw(state, i)
+		if err != nil {
+			return drawn, err
+		}
+		if c = r.rows.unique.admit(drawn.unique); c == nil {
+			r.keepAhead(i)
+			return drawn, nil
+		}
+	}
+	return row{}, c.spent(i)
+}
+
+// keepAhead ends the workers where rows.state, after row i, doesn't count as their rows do.
+func (r *rowReader) keepAhead(i int) {
+	if r.ahead != nil && !r.rows.state.CountsAt(r.ahead.steps, i+1) {
+		r.endAhead()
+	}
+}
+
+func (r *rowReader) readDrawn() (row, error) {
 	if r.next == 0 {
 		return r.readFirst()
 	}
@@ -96,6 +146,9 @@ func (r *rowReader) readFirst() (row, error) {
 }
 
 func (r *rowReader) readInOrder() (row, error) {
+	if r.rows.unique != nil {
+		r.before = r.rows.state.Counts()
+	}
 	r.rows.state.SeedRow(r.rows.seed, r.next)
 	r.next++
 	return r.draw(r.rows.state, r.next-1)
@@ -108,9 +161,15 @@ func (r *rowReader) stop() {
 	if r.ahead == nil {
 		return
 	}
+	steps := r.ahead.steps
+	r.endAhead()
+	r.rows.state.CountFrom(steps, r.next)
+}
+
+// endAhead ends the workers and drops the rows they drew, leaving rows.state's counters as they are.
+func (r *rowReader) endAhead() {
 	close(r.ahead.stop)
 	r.ahead.drawing.Wait()
-	r.rows.state.CountFrom(r.ahead.steps, r.next)
 	r.ahead, r.batch = nil, nil
 }
 

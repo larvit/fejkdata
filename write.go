@@ -36,10 +36,14 @@ func (f *Generator) Write(w io.Writer, template string) error {
 	if run.Output.Formatter == "text" {
 		return rows.writeText(w, run)
 	}
-	record, err := f.recordSource(run)
+	record, unique, err := f.recordSource(run, rows.seed)
 	if err != nil {
 		return err
 	}
+	if err := unique.refuse(run.Repeat); err != nil {
+		return fmt.Errorf("fejkdata: %w", err)
+	}
+	rows.unique = unique
 	format, err := recordFormatOf(run.Output, run.Reference)
 	if err != nil {
 		return err
@@ -51,6 +55,10 @@ func (f *Generator) Write(w io.Writer, template string) error {
 // in row order: record n is row n's, whatever the template's "repeat" and "output". It takes
 // the generator's next draw as Write does, so Write on a generator of the same seed writes these records.
 // A template that is no record fails with ErrNoColumns.
+//
+// A column that carries "unique" holds a value no earlier record of the call holds. The
+// function returned fails once such a column has no value left, since it reads no row count
+// that the load could refuse.
 func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -58,17 +66,18 @@ func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	record, err := f.recordSource(run)
+	rows := rowRun{state: f.drawState.Rows(), seed: f.drawState.RunSeed(), count: 1}
+	record, unique, err := f.recordSource(run, rows.seed)
 	if err != nil {
 		return nil, err
 	}
-	state, seed, row := f.drawState.Rows(), f.drawState.RunSeed(), 0
+	rows.unique = unique
+	reader := rows.reader(rows.recordRow(record, func(*Record) string { return "" }))
 	return func() (*Record, error) {
 		f.mu.Lock()
 		defer f.mu.Unlock()
-		state.SeedRow(seed, row)
-		row++
-		return record(state)
+		drawn, err := reader.read()
+		return drawn.record, err
 	}, nil
 }
 
@@ -92,21 +101,30 @@ func (rows rowRun) writeText(w io.Writer, run engine.Run) error {
 // recordSource draws run's records: the record its lone reference names, or else its own
 // columns. Write holds f.mu while it calls the function returned, on several goroutines at once:
 // LoadRun loaded what the reference reaches, so RecordAt only reads f.root.
-func (f *Generator) recordSource(run engine.Run) (func(*drawstate.State) (*Record, error), error) {
+//
+// It also returns what keeps the records' unique columns apart in a run of seed, nil for none.
+// Every row of a lone reference draws the same record's columns, so one walk to it names them.
+func (f *Generator) recordSource(run engine.Run, seed uint64) (func(*drawstate.State) (*Record, error), *uniqueRows, error) {
 	if run.Reference != "" {
+		probe := f.drawState.Worker()
+		probe.SeedRow(seed, 0)
+		record, err := engine.RecordAt(probe, &f.root, run.Reference)
+		if err != nil {
+			return nil, nil, fmt.Errorf("fejkdata: %w", err)
+		}
 		return func(s *drawstate.State) (*Record, error) {
 			record, err := engine.RecordAt(s, &f.root, run.Reference)
 			if err != nil {
 				return nil, fmt.Errorf("fejkdata: %w", err)
 			}
 			return renderRecord(s, record), nil
-		}, nil
+		}, newUniqueRows(record, seed), nil
 	}
 	record, err := run.Template.Record()
 	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
+		return nil, nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	return func(s *drawstate.State) (*Record, error) { return renderRecord(s, record), nil }, nil
+	return func(s *drawstate.State) (*Record, error) { return renderRecord(s, record), nil }, newUniqueRows(record, seed), nil
 }
 
 var outputFormats = map[string]func(settings map[string]string, table string) RecordFormat{
@@ -155,15 +173,24 @@ func (rows rowRun) writeRecords(out *RecordWriter, record func(*drawstate.State)
 			return err
 		}
 	}
-	err := rows.write(func(s *drawstate.State, _ int) (row, error) {
-		r, err := record(s)
-		if err != nil {
-			return row{}, err
-		}
-		return row{line: out.framing.line(r), record: r}, nil
-	}, func(r row) error { return out.writeLine(r.record, r.line) })
+	err := rows.write(rows.recordRow(record, out.framing.line), func(r row) error { return out.writeLine(r.record, r.line) })
 	if err != nil {
 		return err
 	}
 	return out.Close()
+}
+
+// recordRow draws a row as record's record, with its unique columns placed, and the line of it.
+func (rows rowRun) recordRow(record func(*drawstate.State) (*Record, error), line func(*Record) string) drawRow {
+	return func(s *drawstate.State, i int) (row, error) {
+		r, err := record(s)
+		if err != nil {
+			return row{}, err
+		}
+		unique, err := rows.unique.place(r, i)
+		if err != nil {
+			return row{}, err
+		}
+		return row{line: line(r), record: r, unique: unique}, nil
+	}
 }

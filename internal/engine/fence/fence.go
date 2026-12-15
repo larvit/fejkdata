@@ -86,5 +86,8 @@ func checkNodes(s NodeSet) error {
 	if err := s(func(label string, n tree.Node) error { return RepeatCheck(label, n, mem) }); err != nil {
 		return err
 	}
-	return s((&valueProof{}).checkDatatype)
+	if err := s((&valueProof{}).checkDatatype); err != nil {
+		return err
+	}
+	return s((&poolCount{memo: map[tree.Node]Pool{}, inside: map[tree.Node]bool{}}).checkUnique)
 }

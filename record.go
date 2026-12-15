@@ -276,7 +276,21 @@ func (t *RecordTemplate) Fake() *Record {
 
 // NewRecordTemplate compiles an inline record — a JSON object with a format and
 // fields — and resolves its references against the loaded tree.
+//
+// A record with a column that carries "unique" is refused: each Fake is a draw of its own,
+// and returns no error for a column with no value left. FakeRows draws such records.
 func (f *Generator) NewRecordTemplate(input string) (*RecordTemplate, error) {
+	t, err := f.newRecordTemplate(input)
+	if err != nil {
+		return nil, err
+	}
+	if unique := t.record.UniqueColumns(); len(unique) > 0 {
+		return nil, fmt.Errorf("fejkdata: column %q is unique, and RecordTemplate.Fake returns no error to say that the column has no value left; draw the records with FakeRows", unique[0].Name)
+	}
+	return t, nil
+}
+
+func (f *Generator) newRecordTemplate(input string) (*RecordTemplate, error) {
 	t, err := f.NewTemplate(input)
 	if err != nil {
 		return nil, err
@@ -288,9 +302,10 @@ func (f *Generator) NewRecordTemplate(input string) (*RecordTemplate, error) {
 	return &RecordTemplate{g: f, record: record}, nil
 }
 
-// FakeRecordTemplate compiles and renders an inline record in one call.
+// FakeRecordTemplate compiles and renders an inline record in one call. One record alone
+// holds no second value, so a column that carries "unique" draws as any other.
 func (f *Generator) FakeRecordTemplate(input string) (*Record, error) {
-	t, err := f.NewRecordTemplate(input)
+	t, err := f.newRecordTemplate(input)
 	if err != nil {
 		return nil, err
 	}

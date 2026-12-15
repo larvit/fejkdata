@@ -213,11 +213,21 @@ func (rs *runRecords) stop() {
 // move the next record's values.
 func (r *runOf) records(e runplan.Emit, count int, hidden bool) *runRecords {
 	seed := runplan.Seed(r.c.seed, e.Name)
-	rows := rowRun{state: drawstate.New(seed, r.c.today), seed: seed, count: count}
-	return &runRecords{reader: rows.reader(r.drawer(e, hidden))}
+	rows := rowRun{state: drawstate.New(seed, r.c.today), seed: seed, count: count, unique: r.unique(e, seed)}
+	return &runRecords{reader: rows.reader(r.drawer(e, hidden, rows.unique))}
 }
 
-func (r *runOf) drawer(e runplan.Emit, hidden bool) drawRow {
+// unique is what keeps the unique columns of e's records apart, nil for none. It is nil too
+// for an entry that fails to load, whose first record then fails with the load's error.
+func (r *runOf) unique(e runplan.Emit, seed uint64) *uniqueRows {
+	record, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, e.Category)
+	if err != nil {
+		return nil
+	}
+	return newUniqueRows(record, seed)
+}
+
+func (r *runOf) drawer(e runplan.Emit, hidden bool, unique *uniqueRows) drawRow {
 	parent, each := r.plan.Per(e.Name), r.plan.Each(e.Name)
 	parents := r.tableRows(parent)
 	return func(s *drawstate.State, i int) (row, error) {
@@ -232,10 +242,14 @@ func (r *runOf) drawer(e runplan.Emit, hidden bool) drawRow {
 			return row{}, fmt.Errorf("fejkdata: %w", err)
 		}
 		drawn := renderRecord(s, record.WithHidden())
+		placed, err := unique.place(drawn, i)
+		if err != nil {
+			return row{}, err
+		}
 		if !hidden {
 			drawn.columns = drawn.columns[:record.WrittenCount()]
 		}
-		return row{record: drawn}, nil
+		return row{record: drawn, unique: placed}, nil
 	}
 }
 
@@ -291,6 +305,9 @@ func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 	if err := r.load(e); err != nil {
 		var none engine.NoColumnsError
 		return inline && (errors.As(err, &none) || strings.Contains(err.Error(), runplan.EntryRoot)), err
+	}
+	if err := r.unique(e, 0).refuse(e.Count); err != nil {
+		return inline, fmt.Errorf("fejkdata: %s: %w", e.Name, err)
 	}
 	if r.plan.IsRead(e) {
 		err := r.addRows(e)
