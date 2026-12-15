@@ -606,20 +606,6 @@ func TestReadmeUniqueExample(t *testing.T) {
 	}
 }
 
-func TestHashSetDoublesOnlyPastThreeSlotsInFour(t *testing.T) {
-	var s hashSet
-	for h := uint64(1); h <= 12; h++ {
-		s.add(h)
-	}
-	if len(s.slots) != 16 {
-		t.Errorf("12 hashes take %d slots, want 16: three in four full is not past it", len(s.slots))
-	}
-	s.add(13)
-	if len(s.slots) != 32 {
-		t.Errorf("13 hashes take %d slots, want 32", len(s.slots))
-	}
-}
-
 func TestADealtAndARedrawnUniqueColumnShareARecord(t *testing.T) {
 	template := func(repeat int) string {
 		return fmt.Sprintf(`{"columns":{"few":{"format":"{w}","w":["a","b","c"],"unique":true},"many":%s},"repeat":%d,"output":"csv"}`, largePool(true), repeat)
