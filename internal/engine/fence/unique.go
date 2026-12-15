@@ -163,10 +163,11 @@ func (p poolCount) countTemplate(t *tree.Template) Pool {
 	return v
 }
 
+// countOp counts what o prints. A name's bind prints nothing: its draw prints where the name is read.
 func (p poolCount) countOp(o tree.Op) Pool {
 	tok := o.Token()
 	switch {
-	case tok.Kind == grammar.LiteralRun:
+	case tok.Kind == grammar.LiteralRun || tok.Kind == grammar.NameBind:
 		return Pool{Paths: 1}
 	case tok.Kind == grammar.BuiltinCall:
 		return p.countCall(o)
@@ -259,15 +260,16 @@ func ownColumnReads(t *tree.Table) ([][]*tree.TableColumn, bool) {
 	return reads, true
 }
 
-// ownColumns is the columns of t that o may print, or nil where o reads anything else.
+// ownColumns is the columns of t that o may print, or nil where o reads anything else. A column
+// is read by its name: a path through a reference, even to t itself, draws another row.
 func ownColumns(t *tree.Table, o tree.Op) []*tree.TableColumn {
 	if o.Token().Kind != grammar.PathRead {
 		return nil
 	}
 	var columns []*tree.TableColumn
-	for _, leaf := range o.AlternativeLeaves() {
-		c, isColumn := leaf.(*tree.TableColumn)
-		if !isColumn || c.Table() != t {
+	for _, a := range o.Alternatives() {
+		c, isColumn := t.FormatTemplate().Fields()[a.Head()].(*tree.TableColumn)
+		if !isColumn || len(a.Tail()) > 0 {
 			return nil
 		}
 		columns = append(columns, c)

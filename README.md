@@ -1804,7 +1804,8 @@ How a run keeps the rows apart depends on the column:
   earlier. A run of as many rows as values prints every value once. A column isn't dealt where
   it holds a `where`, a [name](#names), a function or a `null` item, or reads a
   [selected row](#table), a linked table, a parent row or a table cell that is itself a
-  template.
+  template. Nor is it dealt where it reads a table whose `format` reads the table's own columns
+  in two tokens and reads anything else too, as `{name} {code} {/city}` does.
 - **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
   earlier row printed is drawn again, the whole row, so its other columns still match it. Such a
   run may ask for half the counted values at most. The count is of the ways to draw a value, and
