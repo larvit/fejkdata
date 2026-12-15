@@ -226,6 +226,16 @@ func TestUniqueColumnWithASeqNeverRunsOut(t *testing.T) {
 	}
 }
 
+func TestUniqueColumnWithASeqCountsBesideACallItCannotCount(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{int(1,6)}-{seq()}","unique":true}`, 300))
+	wantAllDifferent(t, rows)
+	if len(rows) != 300 {
+		t.Errorf("wrote %d rows, want 300", len(rows))
+	}
+	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{pick}","pick":["{int(1,6)}","{seq()}"],"unique":true}}}`)
+	wantRefusal(t, err, "unique", "{int(1,6)}")
+}
+
 func TestUniqueIsAnOptionOfARecordColumnOnly(t *testing.T) {
 	for name, template := range map[string]string{
 		"on a field under a column":  `{"columns":{"n":{"format":"{w}","w":{"format":"a","unique":true}}}}`,
