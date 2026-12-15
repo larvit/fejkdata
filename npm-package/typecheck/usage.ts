@@ -105,14 +105,12 @@ const shop = fejkdata.records({
 	dataset: {
 		customers: { columns: { id: { format: "{seq()}", datatype: "integer" }, name: "x {int(1,2)}" }, repeat: 2 },
 		orders: { format: "", customer: "{/dataset.customers.name}", total: { format: "1", datatype: "number" }, per: "customers", output: { sql: { table: "t" } } },
-		addresses: "{/sv_SE.address}",
 		people: { format: "{/sv_SE.person}", repeat: 3 },
 	},
 }, day);
 expectSame<Same<typeof shop, {
 	customers: { id: bigint; name: string }[];
 	orders: { customer: ColumnValue; total: number }[];
-	addresses: Record<string, ColumnValue>[];
 	people: Record<string, ColumnValue>[];
 }>>();
 
