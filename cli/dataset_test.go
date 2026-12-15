@@ -86,7 +86,7 @@ func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
 		{"--repeat beside a dataset", shopDataset, []string{"-n", "3"}, []string{"--repeat", `"dataset"`, `"repeat"`}},
 		{"--emit beside a template with no dataset", record, []string{"--format", "sql", "--emit", "customers=1"}, []string{"--emit", "stdin", `"dataset"`}},
 		{"--out-dir beside a template with no dataset", record, []string{"--format", "csv", "--out-dir", "x"}, []string{"--out-dir", `"dataset"`, "--emit"}},
-		{"two entries in one csv stream", shopDataset, []string{"--format", "csv"}, []string{"--out-dir", "csv"}},
+		{"two entries in one csv stream", shopDataset, []string{"--format", "csv"}, []string{"--out-dir", "csv", "sql or pgcopy"}},
 		{"--table naming no entry", shopDataset, []string{"--table", "people=t"}, []string{"--table people=t", "customers"}},
 		{"--table with no entry before its target", shopDataset, []string{"--table", "t"}, []string{"--table customers=<target>"}},
 		{"--separator", shopDataset, []string{"--separator", ","}, []string{"--separator"}},
