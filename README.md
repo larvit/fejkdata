@@ -1812,8 +1812,8 @@ How a run keeps the rows apart depends on the column:
   nearly all the weight: once those are printed, most draws repeat one. Ask such a column for
   far fewer rows than it has values, or add a `{seq()}`.
 
-An empty text is a value like any other, so one row prints it at most. A column that is
-[null](#null) is no value: any number of rows may be null, as in a database's unique index.
+An empty text is a value like any other, so one row prints it at most. A [null](#null) item
+that a unique column reads prints there as an empty text, so it too fills one row at most.
 
 For each column drawn again, the run keeps a 64-bit hash of each value printed. That takes at
 most 32 bytes a row for each such column, so at most 320 MB for ten million rows of one. A dealt
