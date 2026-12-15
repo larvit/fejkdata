@@ -1779,9 +1779,10 @@ fejkdata: column "code" is unique and prints 6 values, and the run asks for 7 ro
 
 `unique` goes on a column directly under `columns`, in the record a run writes. It is refused on
 a [hidden](#hidden) field, on an item of a choice, on a field under a column and on the record
-itself. A path into such a record, as `{/codes.code}`, draws the column as it is without `unique`,
-and so does a lone `FakeRecord`. `NewRecordTemplate` refuses a record with a unique column, since
-its `Fake` returns no error to say that a column has no value left: draw the rows with `FakeRows`.
+itself. A Go struct's tag refuses it too, since `FakeStruct` fills one struct a call. A path into
+such a record, as `{/codes.code}`, draws the column as it is without `unique`, and so does a lone
+`FakeRecord`. `NewRecordTemplate` refuses a record with a unique column, since its `Fake` returns
+no error to say that a column has no value left: draw the rows with `FakeRows`.
 
 The load counts the values the column can print. It adds up the items of a choice, without an
 item of weight 0. It multiplies the tokens of a format. It counts the rows a reference reaches and

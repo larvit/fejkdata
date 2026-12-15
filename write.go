@@ -41,7 +41,7 @@ func (f *Generator) Write(w io.Writer, template string) error {
 		return err
 	}
 	if err := unique.refuse(run.Repeat); err != nil {
-		return fmt.Errorf("fejkdata: %w", err)
+		return err
 	}
 	rows.unique = unique
 	format, err := recordFormatOf(run.Output, run.Reference)
@@ -57,8 +57,8 @@ func (f *Generator) Write(w io.Writer, template string) error {
 // A template that is no record fails with ErrNoColumns.
 //
 // A column that carries "unique" holds a value no earlier record of the call holds. The
-// function returned fails once such a column has no value left, since it reads no row count
-// that the load could refuse.
+// function returned fails once such a column has no value left, with an error that matches
+// ErrTooManyRows, since it reads no row count that the load could refuse.
 func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -118,13 +118,13 @@ func (f *Generator) recordSource(run engine.Run, seed uint64) (func(*drawstate.S
 				return nil, fmt.Errorf("fejkdata: %w", err)
 			}
 			return renderRecord(s, record), nil
-		}, newUniqueRows(record, seed), nil
+		}, newUniqueRows(record, seed, ""), nil
 	}
 	record, err := run.Template.Record()
 	if err != nil {
 		return nil, nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	return func(s *drawstate.State) (*Record, error) { return renderRecord(s, record), nil }, newUniqueRows(record, seed), nil
+	return func(s *drawstate.State) (*Record, error) { return renderRecord(s, record), nil }, newUniqueRows(record, seed, ""), nil
 }
 
 var outputFormats = map[string]func(settings map[string]string, table string) RecordFormat{

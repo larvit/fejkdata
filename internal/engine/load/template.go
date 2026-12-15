@@ -11,12 +11,12 @@ import (
 	"math"
 )
 
-func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
+// compileTemplate compiles a template object. unique is the "unique" compileColumn took off it.
+func compileTemplate(o jsonvalue.Object, pos position, unique bool) (tree.Node, error) {
 	if _, isTable := o.Fields["rows"]; isTable {
 		return nil, fmt.Errorf("rows names a TSV beside a category's file, so only a category is a table; an inline template has no file beside it")
 	}
-	_, isRecord := o.Fields["columns"]
-	o, unique, err := withoutUnique(o, pos)
+	o, err := besideOptions(o)
 	if err != nil {
 		return nil, err
 	}
@@ -25,7 +25,10 @@ func compileTemplate(o jsonvalue.Object, pos position) (tree.Node, error) {
 	if err != nil {
 		return nil, err
 	}
-	fieldPos := pos.fieldsOf(opts.repeat, isRecord)
+	fieldPos := inFormat
+	if opts.repeat == 1 {
+		fieldPos = pos.fieldPosition()
+	}
 	fields, hiddens, err := compileFields(m, fieldPos)
 	if err != nil {
 		return nil, err
@@ -96,38 +99,48 @@ func separatorOf(m map[string]any) (string, error) {
 
 // compileFields compiles the fields beside the options, and those the "hidden" option holds, which
 // it also names in hiddens. A key of hidden that is an option name fails, as a field cannot take it.
-// Where pos takes "unique", the fields beside the options are a record's written columns, and
-// each may carry it; a hidden field may not.
+// A record's fields beside the options are the columns it writes, which compileColumn compiles.
 func compileFields(m map[string]any, pos position) (fields map[string]tree.Node, hiddens map[string]bool, err error) {
 	if _, old := m["let"]; old {
 		return nil, nil, errors.New("the option let is now named hidden")
 	}
+	written := compileItem
+	if _, isRecord := m["columns"]; isRecord {
+		written = compileColumn
+	}
 	fields = make(map[string]tree.Node, len(m))
-	if err := compileFieldsInto(fields, m, pos, true); err != nil {
+	if err := compileFieldsInto(fields, m, pos, true, written); err != nil {
 		return nil, nil, err
 	}
 	hidden, hasHidden := m["hidden"]
 	if !hasHidden {
 		return fields, nil, nil
 	}
-	held, ok := jsonvalue.Fields(hidden)
-	if !ok {
-		return nil, nil, fmt.Errorf("hidden is an option and takes an object of fields, not %s; a field cannot be named \"hidden\"", jsonvalue.Kind(hidden))
-	}
-	pos.takesUnique = false
-	if err := compileFieldsInto(fields, held, pos, false); err != nil {
+	if hiddens, err = compileHidden(fields, hidden, pos); err != nil {
 		return nil, nil, err
-	}
-	hiddens = make(map[string]bool, len(held))
-	for k := range held {
-		hiddens[k] = true
 	}
 	return fields, hiddens, nil
 }
 
-// compileFieldsInto compiles each field of raw into fields, skipping the options where skipOptions
-// and refusing them otherwise.
-func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos position, skipOptions bool) error {
+// compileHidden compiles the fields that the "hidden" option holds into fields, and names them.
+func compileHidden(fields map[string]tree.Node, hidden any, pos position) (map[string]bool, error) {
+	held, ok := jsonvalue.Fields(hidden)
+	if !ok {
+		return nil, fmt.Errorf("hidden is an option and takes an object of fields, not %s; a field cannot be named \"hidden\"", jsonvalue.Kind(hidden))
+	}
+	if err := compileFieldsInto(fields, held, pos, false, compileItem); err != nil {
+		return nil, err
+	}
+	hiddens := make(map[string]bool, len(held))
+	for k := range held {
+		hiddens[k] = true
+	}
+	return hiddens, nil
+}
+
+// compileFieldsInto compiles each field of raw into fields with compile, skipping the options where
+// skipOptions and refusing them otherwise.
+func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos position, skipOptions bool, compile func(any, position) (tree.Node, error)) error {
 	for _, k := range tree.SortedNames(raw) {
 		if isOption(k) {
 			if skipOptions {
@@ -141,7 +154,7 @@ func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos posi
 		if _, twice := fields[k]; twice {
 			return fmt.Errorf("field %q is in hidden and outside it; write it once", k)
 		}
-		n, err := compileItem(raw[k], pos)
+		n, err := compile(raw[k], pos)
 		if err != nil {
 			return fmt.Errorf("field %q: %w", k, err)
 		}

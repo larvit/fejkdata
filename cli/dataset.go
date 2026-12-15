@@ -364,10 +364,10 @@ func (w *entryWriters) closeFile() error {
 
 // closed closes the last file and returns err, the error WriteEach returned, with any error of
 // that close. A dataset the library refuses is misuse, and so is a mistake in an entry written
-// inline.
+// inline. So is a unique column with no value left for a row, as it is under one template.
 func (w *entryWriters) closed(err error) error {
 	err = errors.Join(err, w.closeFile())
-	if errors.Is(err, fejkdata.ErrRun) || !w.opened && isEntryMistake(err) {
+	if errors.Is(err, fejkdata.ErrRun) || errors.Is(err, fejkdata.ErrTooManyRows) || !w.opened && isEntryMistake(err) {
 		return inputError{err}
 	}
 	return err
