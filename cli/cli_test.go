@@ -814,6 +814,10 @@ func TestAUniqueColumnWithFewerValuesThanRowsIsMisuse(t *testing.T) {
 	if code != 2 || out != "" || !strings.Contains(errb, `"n"`) || !strings.Contains(errb, "{seq()}") {
 		t.Errorf("4 rows of a unique column of 3 values = %d, %q, %q; want exit 2, nothing written, and the column and {seq()} named", code, out, errb)
 	}
+	dir := writeDataFiles(t, map[string]string{"codes.json": template})
+	if code, out, errb := runOut("{/codes}", "-d", dir, "--repeat", "4", "--format", "csv"); code != 2 || out != "" || !strings.Contains(errb, "{seq()}") {
+		t.Errorf("4 rows of a lone reference to it = %d, %q, %q; want exit 2, nothing written, and {seq()} named", code, out, errb)
+	}
 	if code, out, errb := runOut(template, "--repeat", "3", "--format", "csv"); code != 0 || strings.Count(out, "\n") != 4 {
 		t.Errorf("3 rows of a unique column of 3 values = %d, %q, %q; want a header and 3 rows", code, out, errb)
 	}

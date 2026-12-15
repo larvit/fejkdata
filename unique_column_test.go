@@ -340,6 +340,9 @@ func TestUniqueColumnRefusalNamesEachColumnWithTooFewValues(t *testing.T) {
 	var out strings.Builder
 	err := emptyGenerator(1).Write(&out, template)
 	wantRefusal(t, err, `"a"`, `"b"`)
+	if !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("error %q does not match ErrTooManyRows", err)
+	}
 	if strings.Contains(err.Error(), `"c"`) {
 		t.Errorf("error %q names column c, which holds a value for each row", err)
 	}
@@ -385,6 +388,41 @@ func TestUniqueIsRefusedOnAHiddenField(t *testing.T) {
 	_, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":"a"},"hidden":{"h":{"format":"a","unique":true}}}`)
 	if err == nil || !strings.Contains(err.Error(), "unique") || !strings.Contains(err.Error(), "hidden") {
 		t.Errorf("NewTemplate = %v, want an error saying a hidden field takes no unique", err)
+	}
+}
+
+func TestABooleanUniqueOutsideAColumnNamesTheFieldsFix(t *testing.T) {
+	for _, value := range []string{"true", "false"} {
+		_, err := emptyGenerator(1).NewTemplate(`{"format":"{unique}","unique":` + value + `}`)
+		wantRefusal(t, err, `"unique"`, "column", "another name", `"`+value+`"`)
+	}
+}
+
+func TestUniqueColumnPrintsANullInAnyNumberOfRows(t *testing.T) {
+	template := uniqueColumn(`{"format":"{w}","w":["a","b",null,null,null,null,null,null]}`, 4)
+	template = strings.Replace(template, `null]}`, `null],"unique":true}`, 1)
+	most := 0
+	for seed := uint64(1); seed <= 8; seed++ {
+		rows := rowsWritten(t, seed, template)
+		var texts []string
+		for _, row := range rows {
+			if row != "" {
+				texts = append(texts, row)
+			}
+		}
+		wantAllDifferent(t, texts)
+		most = max(most, 4-len(texts))
+	}
+	if most < 2 {
+		t.Errorf("no seed of 8 printed a null in two rows; the most was %d", most)
+	}
+}
+
+func TestUniqueColumnWithASeqCountsUnderARepeat(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{w}{seq()}","w":["a","b"],"repeat":2,"unique":true}`, 50))
+	wantAllDifferent(t, rows)
+	if len(rows) != 50 {
+		t.Errorf("wrote %d rows, want 50", len(rows))
 	}
 }
 
