@@ -44,8 +44,9 @@ no_shipped_data=False, separator=None, null_text=None)` returns a `str`.
 - `table` is the table `"sql"` and `"pgcopy"` write to. A dot puts it in a schema, so
   `"auth.users"` writes `"auth"."users"`. Without `table`, `{/sv_SE.person}` writes
   to the table `person`, its last segment without any `[…]` selector, and any other record
-  to `records`. An entry of a [`dataset`](#linked-rows) writes to the table it is named after,
-  unless its own `output` names another.
+  to `records`. An entry of a [`dataset`](#linked-rows) writes to a table too, named by the last
+  segment of the entry's name, so `auth.users` writes to `users`. The entry's own `output` can
+  name another table.
   Any other format ignores `table`.
 - `data_path` is a folder of your own categories, as a string or a `pathlib.Path`, or a list
   of them. The folders layer over the shipped data, and the last one wins on a clash.

@@ -30,6 +30,10 @@
 - A claim about what a run prints holds for each template of an `--emit` run too, where every counter
   starts again from 1. A shipped path's `{seq(name)}` shares its counter with a template's `seq(name)`,
   so a claim that a template keeps its own count names the shipped counters.
+- A claim about a dataset's entries holds for an entry with `"repeat": 0`, one with a `per`, and one
+  with a dotted name such as `auth.users`. Check it against each before review.
+- Code that loads a changed copy of a template, only to classify an error, keeps every mistake the
+  template holds. Its test gives the copy a value the load refuses.
 - A test of a path some locales ship selects them by their manifest, as `ships` in
   `data/locale_unique_test.go` does, not by a field of `shippedLocales` that only some of them set.
 - Public texts (README, Docker Hub, GitHub description, package descriptions) use plain words and short sentences with few commas, and read like a person wrote them. Where they say how many rows a run can make, they say any number, never a figure such as "a million" or "millions". They say that related values match, such as a postcode and its city, not only a person's. A text too short to name which checkers refuse an id says that ids pass validation "where possible", since a strict checker refuses some test series.

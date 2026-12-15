@@ -73,7 +73,9 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 // writes, entry by entry in the same order. It calls each once per entry. name is the entry's name.
 // rows is how many records the entry holds in all, such as 500 for a "repeat" of 5 per row of an
 // entry of 100. fake returns the entry's next record. It goes on past rows, save in an entry with
-// a "per", where it then fails. The template needs no "output", and one it names changes no record.
+// a "per" and at least one row, where it then fails. An entry of 0 rows still gives a record, whose
+// columns a writer's header needs. The template needs no "output", and one it names changes no
+// record.
 //
 // FakeRowsEach returns the errors WriteEach does before its first open, save one for the
 // "output" that WriteEach needs. After that it returns the first error each returns, as it is.
