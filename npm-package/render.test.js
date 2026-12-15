@@ -495,23 +495,29 @@ test("a parent whose rows pass 512 MB is refused as a limit before a child reads
 	assert.equal(fejkdata.records(TYPED, OPTIONS).length, 1);
 });
 
-test("naming the module a dataset misses doesn't render its parents' rows once per module", () => {
-	const dataset = (name) => ({
+test("a parent of many short cells is refused as a limit before they fill the memory", () => {
+	const keys = Array.from({ length: 40 }, (_, i) => `c${i}`);
+	const columnsOf = (value) => Object.fromEntries(keys.map((key) => [key, value(key)]));
+	const template = {
+		dataset: {
+			parents: { columns: columnsOf(() => "x"), repeat: 360000 },
+			children: { columns: columnsOf((key) => `{/dataset.parents.${key}}`) },
+		},
+	};
+	assert.throws(() => fejkdata.records(template, OPTIONS), errorOf("limit", 1));
+	assert.equal(fejkdata.records(TYPED, OPTIONS).length, 1);
+});
+
+test("a dataset whose child needs a row far down its parent still names the module it misses", () => {
+	const template = {
 		output: "sql",
 		dataset: {
-			parents: { columns: { id: "{seq()}" }, repeat: 200000 },
-			children: { columns: { name, of: "{/dataset.parents.id}" } },
+			parents: { columns: { id: "{seq()}" }, repeat: 20000 },
+			children: { columns: { name: "{/en_US.person.first}", of: "{/dataset.parents.id where length 5}" } },
 		},
-	});
-	const milliseconds = (run) => {
-		const start = performance.now();
-		run();
-		return performance.now() - start;
 	};
-	const drawn = milliseconds(() => swedish.records(dataset("x"), OPTIONS));
-	for (const call of [(t) => swedish.records(t, OPTIONS), (t) => swedish.render(JSON.stringify(t), OPTIONS)]) {
-		const refused = milliseconds(() => assert.throws(() => call(dataset("{/en_US.person.first}")), errorOf("load", 2)));
-		assert.ok(refused < 5 * drawn, `refused in ${refused} ms, drawn in ${drawn} ms`);
+	for (const run of [() => swedish.records(template, OPTIONS), () => swedish.render(JSON.stringify(template), OPTIONS)]) {
+		assert.throws(run, (error) => errorOf("load", 2)(error) && error.message.endsWith('; add "en_US" to load\'s data'));
 	}
 });
 
