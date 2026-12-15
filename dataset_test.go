@@ -399,6 +399,27 @@ func TestFakeRowsEachHandsAnEntryOfNoRows(t *testing.T) {
 	}
 }
 
+func TestFakeRowsEachDrawsARecordOfAnEntryOfNoRowsForItsHeader(t *testing.T) {
+	f, err := New(WithDataFS(), WithSeed(1), onTestDay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const template = `{ "dataset": {
+		"a": { "columns": { "id": "1" } },
+		"b": { "repeat": 0, "per": "a", "columns": { "of": "{/dataset.a.id}" } } } }`
+	header := ""
+	err = f.FakeRowsEach(template, func(name string, rows int, fake func() (*Record, error)) error {
+		r, err := fake()
+		if err == nil && rows == 0 {
+			header = name + ": " + r.CSVHeader()
+		}
+		return err
+	})
+	if err != nil || header != "b: of" {
+		t.Errorf("FakeRowsEach = %q, %v, want the header of b, which has no rows", header, err)
+	}
+}
+
 func TestFakeRowsEachRefuses(t *testing.T) {
 	for _, tc := range []struct {
 		name, template string
