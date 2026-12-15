@@ -213,12 +213,16 @@ func TestReadmeEmitCommandsRenderTheSameFromTheirPrintedTemplate(t *testing.T) {
 				args[i] = dir
 			}
 		}
-		code, out, errb := runOut("", args...)
+		stdin := ""
+		if n := len(args); n > 2 && args[n-2] == "<" && args[n-1] == "shop.json" {
+			args, stdin = args[:n-2], readmeShopJSON(t)
+		}
+		code, out, errb := runOut(stdin, args...)
 		if code != 0 || out == "" {
 			t.Errorf("%s = exit %d, %q, stderr %q; want rows", m[0], code, out, errb)
 			continue
 		}
-		_, template, _ := runOut("", append(args, "--print-template")...)
+		_, template, _ := runOut(stdin, append(args, "--print-template")...)
 		again, printed, errb := runOut(strings.TrimSuffix(template, "\n"), withoutKeyFlags(args)...)
 		if again != 0 || printed != out {
 			t.Errorf("%s = %q; its printed template %s = %d, %q, stderr %q", m[0], out, template, again, printed, errb)

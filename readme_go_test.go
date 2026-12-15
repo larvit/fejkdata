@@ -124,12 +124,8 @@ func readmeGoSources(t *testing.T) []string {
 
 func readmeGoLinkedTemplateFiles(t *testing.T) map[string]string {
 	t.Helper()
-	section := readmeSection(t, readme(t), "### Linked templates")
-	blocks := jsonBlock.FindAllStringSubmatch(section, -1)
-	if len(blocks) != 3 {
-		t.Fatalf("the Linked templates section holds %d json blocks, want customers, orders and the dataset", len(blocks))
-	}
-	return map[string]string{"customers": blocks[0][1], "orders": blocks[1][1]}
+	_, categories := readmeShop(t)
+	return categories
 }
 
 func readmeGoModule(t *testing.T) string {
