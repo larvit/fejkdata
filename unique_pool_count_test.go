@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -97,5 +98,29 @@ func TestUniqueColumnDealsATablesRowsNotEveryPairOfItsCells(t *testing.T) {
 	}
 	if len(rows) != 300 {
 		t.Errorf("wrote %d rows, want the table's 300", len(rows))
+	}
+}
+
+func TestUniqueColumnDealsATablesRowsOfWeightAbove0(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"weighed.json": `{"rows":"weighed.tsv","format":"{code}","weight":"w"}`,
+		"weighed.tsv":  "code\tw\n1\t1\n2\t1\n{int(1,9)}\t0\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, read := range []string{`{/weighed}`, `{/weighed.code}`} {
+		var out strings.Builder
+		if err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+read+`","unique":true}`, 2)); err != nil {
+			t.Errorf("%s: %v", read, err)
+			continue
+		}
+		rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
+		slices.Sort(rows)
+		if !slices.Equal(rows, []string{"1", "2"}) {
+			t.Errorf("%s wrote %q, want 1 and 2, the rows of weight above 0", read, rows)
+		}
 	}
 }
