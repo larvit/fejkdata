@@ -4459,3 +4459,20 @@ Read most (opens and searches):
 - `npm-package/index.js` 3
 - `record.go` 3
 - `write.go` 3
+
+## Reading cost, chunk d9a0c2656b60, finished 2026-12-16T02:35:21Z
+
+150966 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/valueproof.go` 5
+- `internal/engine/load/template.go` 5
+- `run.go` 5
+- `internal/engine/load/pathvalues.go` 4
+- `write.go` 4
+- `internal/drawstate/drawstate.go` 3
+- `internal/engine/entry.go` 3
+- `internal/engine/tree/read.go` 3
+- `npm-package/wasm/records.go` 3
+- `rowrun.go` 3
