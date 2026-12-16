@@ -3613,7 +3613,7 @@ A manual run diffs against `origin/main`, so on `main` itself it compares `HEAD`
 Since item 809, a run's table keeps the field of the parent's template that wrote each column, and `adddays`, a typed column and a typed column's `calc` prove the column by that field. Two reads are still proven by the rows the run happened to write, so one run loads under one seed and fails under another:
 
 - A parent that is a table, not a template with fields: `engine.WrittenBy` in `internal/engine/sources.go` doesn't record anything for it. Item 809's stability review reproduced a typed `calc` that fails under seed 1 and loads under seeds 2 to 8.
-- An id call over a parent's column, such as `personaskods`, and the digits a template writes before `fnr`: `dateProof.read` and `digitProof.read` in `internal/engine/fence` don't follow `TableColumn.WrittenBy`.
+- An id call over a parent's column, such as `personaskods`, and the digits a template writes before `fnr`: `textProof.read` and `digitProof.read` in `internal/engine/fence` don't follow `TableColumn.WrittenBy`.
 
 Prove both from what wrote the column: the parent table's own column, and the field behind a `/run` column in the date and digit proofs. Then drop the condition "whose parent is a template with fields" from the decision "One run writes several linked templates…".
 
