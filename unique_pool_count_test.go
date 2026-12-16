@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
+	"io"
 	"math/rand/v2"
 	"os"
 	"path/filepath"
@@ -357,11 +358,10 @@ func csvRows(out string) []string {
 	return lines[1 : len(lines)-1]
 }
 
-// rowSet is the different lines after the header of a csv run of column, n rows long.
-func rowSet(t *testing.T, f *Generator, column string, n int) map[string]bool {
-	t.Helper()
+// rowSet is the different lines of a csv run after its header.
+func rowSet(out string) map[string]bool {
 	set := map[string]bool{}
-	for _, row := range csvRows(written(t, f, uniqueColumn(column, n))) {
+	for _, row := range csvRows(out) {
 		set[row] = true
 	}
 	return set
@@ -385,9 +385,9 @@ func checkPool(t *testing.T, dir, column string) string {
 		}
 		return "unloaded"
 	}
-	printed := rowSet(t, newGenerator(t, dir, WithSeed(7)), column, 5000)
+	printed := rowSet(draws.String())
 	unique := strings.TrimSuffix(column, "}") + `,"unique":true}`
-	err := newGenerator(t, dir).Write(&draws, uniqueColumn(unique, 1<<22))
+	err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(unique, 1<<22))
 	m := poolCounted.FindStringSubmatch(fmt.Sprint(err))
 	if m == nil {
 		if !strings.Contains(fmt.Sprint(err), "the load cannot count") {
@@ -402,7 +402,7 @@ func checkPool(t *testing.T, dir, column string) string {
 	if m[1] != "" {
 		return "counted"
 	}
-	wantListed(t, column, rowSet(t, newGenerator(t, dir), unique, count), printed)
+	wantListed(t, column, rowSet(written(t, newGenerator(t, dir), uniqueColumn(unique, count))), printed)
 	return "listed"
 }
 
