@@ -6,6 +6,7 @@ import (
 	"testing"
 	"unicode"
 
+	"github.com/larvit/fejkdata/data/misc"
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
@@ -54,7 +55,7 @@ func TestValidCusip(t *testing.T) {
 func TestShippedMiscIsin(t *testing.T) {
 	f := newBareModule(t, "misc", WithSeed(1))
 	territories := map[string]bool{}
-	for _, row := range fejktest.TSVRows(t, "data/misc/territory.tsv") {
+	for _, row := range fejktest.TSVRows(t, misc.FS, "territory.tsv") {
 		territories[row["alpha2"]] = true
 	}
 	countries, letters, digits := map[string]bool{}, false, false
@@ -117,7 +118,7 @@ func TestValidBic(t *testing.T) {
 func TestShippedMiscBic(t *testing.T) {
 	f := newBareModule(t, "misc", WithSeed(1))
 	territories := map[string]bool{}
-	for _, row := range fejktest.TSVRows(t, "data/misc/territory.tsv") {
+	for _, row := range fejktest.TSVRows(t, misc.FS, "territory.tsv") {
 		territories[row["alpha2"]] = true
 	}
 	countries, lengths := map[string]bool{}, map[int]bool{}

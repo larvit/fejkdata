@@ -3141,10 +3141,11 @@ cannot read it and the release holds no Delete scope.
 
 A pull request that adds a locale ships, in this order:
 
-1. Its entry in `shippedLocales` ([`data/locales_test.go`](data/locales_test.go)), in name order,
-   in a commit of its own: the tests every locale shares run once per entry. The entry sets a field,
-   or names the category in `testedElsewhere`, for each shared category the locale ships, and a test
-   fails until it does, or while a locale in `data/modules.go` has no entry.
+1. Its tests, in its own folder and in a commit of their own. `module_test.go` passes
+   `moduletest.ProveLocale` what the tests every locale shares should find, as
+   [`data/sv_SE/module_test.go`](data/sv_SE/module_test.go) does. It sets a field, or names the category in
+   `TestedElsewhere`, for each shared category the locale ships, and a test fails until it does, or while
+   a module in `data/modules.go` has no such file.
 2. The locale's package, added to [`data/modules.go`](data/modules.go).
 3. Its `.fejkdata.json`, from `generate`, committed with the data.
 4. The re-pin of `testdata/shipped_shape.txt` in a commit of its own, both as

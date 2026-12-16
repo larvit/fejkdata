@@ -618,7 +618,7 @@ Touches:
 
 The `reading-cost` tool reported on 2026-12-16 that the last 5 chunks' median is 103234 new input tokens before their first commit, against 68700 for the 5 before them. `docs/reading-cost.md` holds the figures.
 
-The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `data/locales_test.go` 4, `uniquerows.go` 4.
+The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `internal/moduletest/locale.go` 4, `uniquerows.go` 4.
 
 Make these cheaper to read before a first commit: a chunk should find what it needs in a smaller part of each file. The comprehension seats found `poolCount.count` and `descentOf` in `internal/engine/fence/unique.go` hard to read; make them easier to read too. Which part of `README.md`, `docs/decisions.md`, `CHANGELOG.md` and the test files changes is not predictable before the chunk measures what its readers look for, so those are listed whole.
 
@@ -631,7 +631,7 @@ Touches:
 - `internal/engine/fence/unique.go`: `poolCount.count`, `descentOf`
 - `CHANGELOG.md`
 - `data-import/sex_population_test.py`
-- `data/locales_test.go`
+- `internal/moduletest/locale.go`
 - `uniquerows.go`
 
 ### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
@@ -833,7 +833,7 @@ Touches:
 - `data-import/company-us.py`
 - `data-import/company_us_test.py`
 - `data-import/naics-us.py`
-- `data/english_test.go`
+- `data/en_US/english_test.go`
 - `docs/locales/en_US.md`
 - `DATA-LICENSES.md`: `new sections` (small)
 - `data-listing/kinds-and-sources.tsv`: lines 168-168, `new rows` (small)
@@ -1230,7 +1230,7 @@ Follow `da_DK/email.json`: `{/sv_SE.first-name as f}{/sv_SE.last-name as l}{slug
 
 What the implementer needs to know:
 
-- Test first: make `TestLocaleEmailHoldsAFirstAndALastNameInHalfItsAddresses` cover `sv_SE` and `en_US`. It picks locales by their `emailFold`. Setting one also turns on `TestLocaleEmailIsAsciiAtADomainNobodyCanRegister`, which refuses the `example.se` and `example.io` addresses they draw, and fails `TestShippedLocaleCoversEachSharedCategoryItsModuleShipsOnce` while `testedElsewhere` still lists `email`. Recommended: let the name test take these two locales without setting `emailFold`, since this item leaves their domains alone.
+- Test first: make `internal/moduletest`'s `EmailHoldsAFirstAndALastNameInHalfItsAddresses` cover `sv_SE` and `en_US`. It picks locales by their `EmailFold`. Setting one also turns on `EmailIsAsciiAtADomainNobodyCanRegister`, which refuses the `example.se` and `example.io` addresses they draw, and fails `CoversEachSharedCategoryTheModuleShipsOnce` while `TestedElsewhere` still lists `email`. Recommended: let the name test take these two locales without setting `EmailFold`, since this item leaves their domains alone.
 - `testdata/shipped_shape.txt` lists what each category reads, so the two `email` lines gain `first-name` and `last-name`, as `da_DK.email`'s line has. Re-pin it, run `generate` and commit what it changes.
 - `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of each locale's `email`. The tables only grow the count. `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`, but the tables leave far more distinct texts than a million.
 - `slugify` turns `sv_SE`'s compound first names into `anna-lena`. `email.local`'s shape in the tests already admits the `-`.
@@ -1270,7 +1270,7 @@ Touches:
 - `data-import/names-ee.py`: `feminine`, `lasts`, `main`
 - `data/et_EE/first-name.tsv`
 - `data/et_EE/last-name.tsv`
-- `data/estonian_test.go`: `TestEstonianNamesWeighByRankAndTheRarerOnesShareTheLast`
+- `data/et_EE/estonian_test.go`: `TestEstonianNamesWeighByRankAndTheRarerOnesShareTheLast`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `README.md`: `## License`
 - `docs/locales/et_EE.md`
@@ -1784,7 +1784,7 @@ Touches:
 
 The human chose this when asked whether a locale's `word` should be a project principle: "Why without rude words? Skip that rule, just random instead and then make it a principle."
 
-Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete `TestLocaleWordTablesDropTheRudeWordsListed` from `data/locale_word_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Remove the sentences that name this item from the docstrings of `data-import/wordtables.py` and `data-import/word-us.py`, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
+Today six import scripts, `word-se.py`, `word-us.py`, `word-no.py` (for both nb_NO and nn_NO), `word-dk.py`, `word-fi.py` and `word-de.py`, leave out each word on LDNOOBW's rude-word list for their language, through `wordtables.rude`. `word-us.py` also leaves out WordNet's usage domains of disparagement, ethnic slurs and obscenity. Remove these filters, `wordtables.rude` and each script's `--rude` flag, rerun the six scripts, and re-pin what moves. Delete the field `RudeWords` from `internal/moduletest`'s `WordTable`, with the test that reads it and its value in each locale's `module_test.go`. Replace the README's "drops the words on LDNOOBW's … list" sentences with one saying the tables hold rude words, so read the output before showing it to anyone. Drop LDNOOBW from `DATA-LICENSES.md`. Remove the sentences that name this item from the docstrings of `data-import/wordtables.py` and `data-import/word-us.py`, and the principle's last sentence in `AGENTS.md`. Add the CHANGELOG entry.
 
 Touches:
 
@@ -1804,8 +1804,14 @@ Touches:
 - `data/da_DK/word-noun.tsv`
 - `data/fi_FI/word-noun.tsv`
 - `data/de_DE/word-noun.tsv`
-- `data/locale_word_test.go`: `TestLocaleWordTablesDropTheRudeWordsListed`
-- `data/english_test.go`: `TestEnglishWordTablesDropProperNounsAndSlurs`
+- `internal/moduletest/locale.go`: `WordTable`
+- `internal/moduletest/locale_word.go`: `WordTablesDropTheRudeWordsListed`
+- `data/da_DK/module_test.go`
+- `data/de_DE/module_test.go`
+- `data/fi_FI/module_test.go`
+- `data/nb_NO/module_test.go`
+- `data/nn_NO/module_test.go`
+- `data/en_US/english_test.go`: `TestEnglishWordTablesDropProperNounsAndSlurs`
 - `README.md`: `### Locale categories`
 - `docs/locales/sv_SE.md`: `## Swedish words` (small)
 - `docs/locales/en_US.md`: `## English words` (small)
@@ -1827,7 +1833,7 @@ A builtin can't read a module's data (goal 11.4), so the likely shape is a third
 
 A fuller fix also draws only a comune that existed on the birth day. ISTAT publishes the suppressed comuni with their dates. Leave that out unless the import gets it for free.
 
-Test first: every code `it_IT.codice-fiscale` draws names a comune in `geo/IT`'s table, over the draws `data/italian_codice_fiscale_test.go` already makes.
+Test first: every code `it_IT.codice-fiscale` draws names a comune in `geo/IT`'s table, over the draws `data/it_IT/codice_fiscale_test.go` already makes.
 
 Touches:
 
@@ -1836,7 +1842,7 @@ Touches:
 - `internal/builtinfunc/idoperand.go`: lines 14-18 (small)
 - `internal/engine/fence/idoperand.go`
 - `codicefiscale_test.go`: lines 29-85
-- `data/italian_codice_fiscale_test.go`
+- `data/it_IT/codice_fiscale_test.go`
 - `data/it_IT/codice-fiscale.json`
 - `data/it_IT/.fejkdata.json`
 - `docs/locales/it_IT.md`: `## Italian codice fiscale`
