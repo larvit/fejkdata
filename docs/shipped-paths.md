@@ -2849,8 +2849,8 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nn_NO.url.host` | invented | `post.example.no` | hand-written paths on example hosts, with the locale's words |
 | `nn_NO.url.path` | invented | `/blogg/kom-i-gang` | hand-written paths on example hosts, with the locale's words |
 | `nn_NO.url.reserved` | invented | `https://butikk.example.com` | hand-written paths on example hosts, with the locale's words |
-| `nn_NO.username` | invented | `floof1998` | the locale's names and hand-written words, in hand-written patterns |
-| `nn_NO.username.n` | invented | `9695` | the locale's names and hand-written words, in hand-written patterns |
+| `nn_NO.username` | invented | `floof1998` | names from nb_NO's name tables and hand-written words, in hand-written patterns |
+| `nn_NO.username.n` | invented | `9695` | names from nb_NO's name tables and hand-written words, in hand-written patterns |
 | `nn_NO.weekday` | real | `måndag` | Unicode CLDR's stand-alone weekday names |
 | `nn_NO.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `nn_NO.weekday.name` | real | `måndag` | Unicode CLDR's stand-alone weekday names |
