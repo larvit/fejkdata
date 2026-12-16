@@ -1,0 +1,1 @@
+{ "format": "{int(1,3)}{digits(7)}{nif()}" }

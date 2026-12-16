@@ -873,6 +873,16 @@ nn_NO.word-adj	real	Norsk ordbank nynorsk 2012
 nn_NO.word-adv	real	Norsk ordbank nynorsk 2012
 nn_NO.word-noun	real	Norsk ordbank nynorsk 2012
 nn_NO.word-verb	real	Norsk ordbank nynorsk 2012
+pt_PT.first-name	real	the registry institute's counts of the names registered, and a language model's recall of names common in Portugal
+pt_PT.last-name	real	a language model's recall of names common in Portugal, not checked against a register
+pt_PT.nif	valid	the check digit; no test series is published
+pt_PT.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+pt_PT.person.first	real	the registry institute's counts of the names registered, and a language model's recall of names common in Portugal
+pt_PT.person.last	real	a language model's recall of names common in Portugal, not checked against a register
+pt_PT.person.prefix	real	hand-written
+pt_PT.person.sex	real	Eurostat's table demo_pjan
+pt_PT.sex	real	Eurostat's table demo_pjan
+pt_PT.title	real	hand-written
 sv_SE.address	real, invented	real locality, postal code and street from GeoNames and NVDB; the house number is invented
 sv_SE.address.locality	real	GeoNames' postal codes for SE and SCB's tätort populations
 sv_SE.address.municipality	real	SCB's län and kommun codes and population

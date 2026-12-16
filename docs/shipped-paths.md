@@ -2878,6 +2878,43 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>pt_PT</code>, 29 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `pt_PT.first-name` | real | `Venâncio` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.first-name.count` | real | `203` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.first-name.name` | real | `Venâncio` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.first-name.sex` | real | `m` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.last-name` | real | `Vidal` | a language model's recall of names common in Portugal, not checked against a register |
+| `pt_PT.last-name.count` | real | `10483` | a language model's recall of names common in Portugal, not checked against a register |
+| `pt_PT.last-name.name` | real | `Vidal` | a language model's recall of names common in Portugal, not checked against a register |
+| `pt_PT.nif` | valid | `161916694` | the check digit; no test series is published |
+| `pt_PT.person` | real, invented | `Francisco Zambujo` | real first and last names from the locale's name tables; the pairing is invented |
+| `pt_PT.person.first` | real | `Miguel` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.person.last` | real | `Rodrigues` | a language model's recall of names common in Portugal, not checked against a register |
+| `pt_PT.person.prefix` | real | `Dr. ` | hand-written |
+| `pt_PT.person.sex` | real | `homem` | Eurostat's table demo_pjan |
+| `pt_PT.sex` | real | `homem` | Eurostat's table demo_pjan |
+| `pt_PT.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `pt_PT.sex.count` | real | `5564783` | Eurostat's table demo_pjan |
+| `pt_PT.sex.first-name` | real | `Rodrigo` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.sex.first-name.count` | real | `7812` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.sex.first-name.name` | real | `Rodrigo` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.sex.first-name.sex` | real | `m` | the registry institute's counts of the names registered, and a language model's recall of names common in Portugal |
+| `pt_PT.sex.name` | real | `homem` | Eurostat's table demo_pjan |
+| `pt_PT.sex.title` | real | `Eng.` | hand-written |
+| `pt_PT.sex.title.name` | real | `Eng.` | hand-written |
+| `pt_PT.sex.title.sex` | real | `m` | hand-written |
+| `pt_PT.sex.title.share` | real | `8` | hand-written |
+| `pt_PT.title` | real | `Prof.ª` | hand-written |
+| `pt_PT.title.name` | real | `Prof.ª` | hand-written |
+| `pt_PT.title.sex` | real | `f` | hand-written |
+| `pt_PT.title.share` | real | `6` | hand-written |
+
+</details>
+
+<details>
 <summary><code>sv_SE</code>, 206 paths</summary>
 
 | Path | Kind | Example | Source |

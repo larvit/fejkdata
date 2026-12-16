@@ -55,6 +55,7 @@ var builtins = withTransforms(map[string]builtin{
 	"identitycardnumber":           {calls: []string{"identitycardnumber(x,d)"}, arity: 2, checkArgs: plain(fieldArgs("identitycardnumber")), prep: identityCardNumberPrep, operands: func(a []string) []string { return a }, needs: []Need{NeedsIsland, NeedsDate}},
 	"nir":                          {calls: []string{"nir()"}, arity: 0, prep: derive(nirKey), completes: Completed{NIR: true}},
 	"steuerid":                     {calls: []string{"steuerid()"}, arity: 0, prep: sample(steuerID)},
+	"nif":                          {calls: []string{"nif()"}, arity: 0, prep: derive(nifCheck)},
 	"oib":                          {calls: []string{"oib()"}, arity: 0, prep: sample(oib)},
 	"ppsnumber":                    {calls: []string{"ppsnumber()"}, arity: 0, prep: sample(ppsNumber)},
 	"uuid":                         {calls: []string{"uuid()"}, arity: 0, prep: sample(uuidV7), avoids: fixedRuns(uuidRuns, "00000000-0000-0000-0000-000000000000")},
