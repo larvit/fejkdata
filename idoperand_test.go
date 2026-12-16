@@ -51,12 +51,15 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 }
 
 func TestIdentityCardNumberRefusesAnIslandNotProvenMaltaOrGozo(t *testing.T) {
+	var tmpls []string
 	for _, i := range []string{
 		`""`, `"malta"`, `"GOZO"`, `"M"`, `"Gozo "`, `"on Malta"`, `"{int(0,1)}"`, `["Malta","Comino"]`,
 		`{"format":"{e}","e":"Comino"}`, `{"format":"{e unique 2 joined ','}","e":["Malta","Gozo"]}`,
-		`{"format":"{e where not 'Malta' else 'zz'}","e":["Malta","Gozo"]}`,
 	} {
-		tmpl := `{"format":"{identitycardnumber(i,d)}","d":"19680528","i":` + i + `}`
+		tmpls = append(tmpls, `{"format":"{identitycardnumber(i,d)}","d":"19680528","i":`+i+`}`)
+	}
+	tmpls = append(tmpls, `{"format":"{f as q}{e where not q else 'zz' as i}{identitycardnumber(i,d)}","d":"19680528","f":"Malta","e":["Malta","Gozo"]}`)
+	for _, tmpl := range tmpls {
 		t.Run(tmpl, func(t *testing.T) {
 			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not always Malta or Gozo") {
 				t.Errorf("compile(%s) = %v, want an error saying the island is not always Malta or Gozo", tmpl, err)
@@ -77,11 +80,15 @@ func TestIdentityCardNumberRefusesADateNotProven(t *testing.T) {
 }
 
 func TestIdentityCardNumberLoadsAnIslandProvenMaltaOrGozo(t *testing.T) {
+	var tmpls []string
 	for _, i := range []string{
 		`"Malta"`, `"Gozo"`, `["Malta","Gozo"]`, `[{"format":"Malta","weight":9},{"format":"Gozo","weight":1}]`,
-		`{"format":"{e}","e":["Malta","Gozo"]}`, `{"format":"{e where not 'Malta' else 'Gozo'}","e":["Malta","Gozo"]}`,
+		`{"format":"{e}","e":["Malta","Gozo"]}`,
 	} {
-		tmpl := `{"format":"{identitycardnumber(i,d)}","d":"{born(0,99,'20060102')}","i":` + i + `}`
+		tmpls = append(tmpls, `{"format":"{identitycardnumber(i,d)}","d":"{born(0,99,'20060102')}","i":`+i+`}`)
+	}
+	tmpls = append(tmpls, `{"format":"{f as q}{e where not q else 'Gozo' as i}{identitycardnumber(i,d)}","d":"19680528","f":"Malta","e":["Malta","Gozo"]}`)
+	for _, tmpl := range tmpls {
 		t.Run(tmpl, func(t *testing.T) {
 			if _, err := resolved(t, tmpl); err != nil {
 				t.Errorf("compile(%s) = %v, want it to load", tmpl, err)
