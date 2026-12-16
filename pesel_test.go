@@ -7,11 +7,7 @@ import (
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
-// Per gov.pl's "Czym jest numer PESEL" and python-stdnum's pl.pesel, the check digit is 10 minus the
-// last digit of the first ten digits weighted 1, 3, 7, 9, 1, 3, 7, 9, 1 and 3 and added up, taken
-// modulo 10, and the month is raised by 80 for the 1800s, 0 for the 1900s, 20 for the 2000s, 40 for
-// the 2100s and 60 for the 2200s. gov.pl's example 02070803628 is valid, and so is 44051401359. A number
-// with no such date is not, though its check digit is right.
+// 02070803628 is gov.pl's example. The last row's numbers have the right check digit and no such date.
 func TestValidPESELAppliesTheWeightsAndTheCenturyOfTheMonth(t *testing.T) {
 	for number, want := range map[string]bool{
 		"02070803628": true, "44051401359": true, "00810100002": true,
