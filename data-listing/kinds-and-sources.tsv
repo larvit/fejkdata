@@ -922,6 +922,18 @@ sk_SK.rodne-cislo.birth	invented	the year's weights are Eurostat's age bands fro
 sk_SK.sex	real	Eurostat's table demo_pjan
 sk_SK.sex-digit	valid	1 for a man and 2 for a woman, written by hand; rodnecislo writes a valid rodné číslo's sex from it
 sk_SK.title	real	Slovak Wikipedia's list of academic titles
+sl_SI.emso	valid	the check digit; no test series is published
+sl_SI.emso.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
+sl_SI.first-name	real	SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026
+sl_SI.last-name	real	SURS' SiStat tables 05X1015S to 05X1018S, the people bearing each surname on 1 January 2026
+sl_SI.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+sl_SI.person.first	real	SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026
+sl_SI.person.last	real	SURS' SiStat tables 05X1015S to 05X1018S, the people bearing each surname on 1 January 2026
+sl_SI.person.prefix	real	hand-written
+sl_SI.person.sex	real	Eurostat's table demo_pjan
+sl_SI.sex	real	Eurostat's table demo_pjan
+sl_SI.sex-digit	valid	the check digit; no test series is published
+sl_SI.title	real	hand-written
 sv_SE.address	real, invented	real locality, postal code and street from GeoNames and NVDB; the house number is invented
 sv_SE.address.locality	real	GeoNames' postal codes for SE and SCB's tätort populations
 sv_SE.address.municipality	real	SCB's län and kommun codes and population
