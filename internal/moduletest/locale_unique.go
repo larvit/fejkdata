@@ -53,7 +53,7 @@ func (m Module) assertAThousandUniqueRows(t *testing.T, reads ...string) {
 
 var errPoolBigEnough = errors.New("the load admitted the run")
 
-// refusingWriter fails on its first write, so a run that passes the load's refusal ends at once, and the test reads only the count.
+// refusingWriter fails on its first write, so a run that the load admits ends at once.
 type refusingWriter struct{}
 
 func (refusingWriter) Write([]byte) (int, error) { return 0, errPoolBigEnough }

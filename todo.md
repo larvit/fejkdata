@@ -618,7 +618,7 @@ Touches:
 
 The `reading-cost` tool reported on 2026-12-16 that the last 5 chunks' median is 103234 new input tokens before their first commit, against 68700 for the 5 before them. `docs/reading-cost.md` holds the figures.
 
-The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `internal/moduletest/locale.go` 4, `uniquerows.go` 4.
+The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `data/locales_test.go` 4, `uniquerows.go` 4.
 
 Make these cheaper to read before a first commit: a chunk should find what it needs in a smaller part of each file. The comprehension seats found `poolCount.count` and `descentOf` in `internal/engine/fence/unique.go` hard to read; make them easier to read too. Which part of `README.md`, `docs/decisions.md`, `CHANGELOG.md` and the test files changes is not predictable before the chunk measures what its readers look for, so those are listed whole.
 

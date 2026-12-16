@@ -8,13 +8,13 @@ import (
 	"testing"
 )
 
-// Locale is what ProveLocale expects of a locale. A field runs the shared tests of its categories
-// for the locale; sharedCategories maps each category to its field.
+// Locale is what ProveLocale expects of a locale. Setting a field runs the shared tests that need it.
+// sharedCategories lists the categories a locale must set a field for, or name in TestedElsewhere.
 type Locale struct {
 	Module
 	// Its word tables by part of speech.
 	Words map[string]WordTable
-	// The fewest nouns its word-noun holds; zero means 20,000, the least any other locale's source gives.
+	// The fewest nouns word-noun holds, or 0 for the default of 20,000.
 	FewestNouns int
 	Months      []string
 	Weekdays    []string
@@ -34,7 +34,7 @@ type Locale struct {
 	UsernameNames *NameTables
 	// Whether to write a million unique usernames, rather than only load such a run.
 	MillionUsernames bool
-	// The shares of its URLs and of its emails at example.com, example.org or example.net, or 0 for a share no test reads.
+	// The shares of its URLs and of its emails at example.com, example.org or example.net, where 0 leaves the check out.
 	ReservedURLs, ReservedEmails float64
 	Phone                        *Phone
 	PhoneTables                  PhoneTables
@@ -72,7 +72,8 @@ type Names struct {
 	// First names borne by one sex alone, each with that sex, and first names borne by both.
 	OfOneSex    map[string]string
 	OfBothSexes []string
-	// Whether a last name's form tells its bearer's sex.
+	// Whether to check that a username's last name is of its first name's sex. It needs a username, and a sex
+	// column in last-name.tsv.
 	LastNamesOfOneSex bool
 }
 
@@ -83,21 +84,24 @@ type Person struct {
 	LastNameFirst bool
 }
 
-// Company is a company's legal forms: the one whose names carry no abbreviation, where the country has one, and those whose names carry their own.
 type Company struct {
-	Name   *regexp.Regexp
-	Bare   LegalForm
+	// The pattern every company name matches.
+	Name *regexp.Regexp
+	// The legal form whose names carry no abbreviation, left out where the country has none.
+	Bare LegalForm
+	// The legal forms whose names carry one.
 	Marked []LegalForm
 }
 
-// LegalForm is a legal form a company draws: the code its country's register counts it under, the last step of
-// its path under company, the abbreviation a name of it carries, "" for the form that prints none, and
-// its units: the source's count, or its even share of the group the source counts it in.
 type LegalForm struct {
-	Code         string
-	Path         string
+	// The register's code of the form.
+	Code string
+	// The last step of the form's path under company.
+	Path string
+	// What the form's names carry, or "" for the bare form.
 	Abbreviation string
-	Units        int
+	// The source's count, or an even share of the group the source counts it in.
+	Units int
 }
 
 type Phone struct {
@@ -113,11 +117,12 @@ type Phone struct {
 
 // PhoneTables names the tables a locale draws its phone numbers from.
 type PhoneTables struct {
-	// Each of phone-fixed and phone-mobile that draws its area code from a table holding a subscriber, with that table.
+	// Maps phone-fixed, phone-mobile or both to the table it draws its area code from, where that table has
+	// a subscriber column.
 	Subscriber map[string]string
 	// The tables with a spaced code and its digits-only twin.
 	Digits []string
-	// Each table whose rows a choice picks by the length of their subscriber numbers, with the category holding the choice.
+	// Maps a table with a phone-subscriber-length column to the category that picks its rows by that length.
 	LengthChoice map[string]string
 }
 
@@ -126,7 +131,7 @@ type Address struct {
 	Country fs.FS
 	// Whether the address prints its region's abbreviation, not its name.
 	RegionAbbreviated bool
-	// The locality drawn most, or "" where the address prints its country's record whole, whose own tests check it.
+	// The locality drawn most, or "" to leave out the tests that read it.
 	Largest string
 }
 
@@ -156,7 +161,8 @@ func ships(category string) func(l Locale) bool {
 	return func(l Locale) bool { return slices.Contains(l.categories, category) }
 }
 
-// ProveLocale runs Prove, and each shared test that l has the field or ships the category for.
+// ProveLocale draws each category, then runs each shared test whose field l sets or whose category the
+// module ships.
 func ProveLocale(t *testing.T, l Locale) {
 	l.categories = l.Module.categories(t)
 	if mistakes := l.fieldMistakes(); mistakes != nil {
