@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
-| 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -429,20 +428,6 @@ Touches:
 - `npm-package/shipped-paths.d.ts`
 - `README.md`: `### Records` (small), `### Locale categories` (small)
 - `CHANGELOG.md`: `### Changed` (small)
-
-### 683. Add `mt_MT`'s national personal id, the identity card number.
-
-Format: 7 digits and a letter for island and century, with no check (https://en.wikipedia.org/wiki/Maltese_identity_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/mt_MT/.fejkdata.json`
-- `data/mt_MT/identity-card-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/identitycardnumber.go`
-- `docs/locales/mt_MT.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
 
