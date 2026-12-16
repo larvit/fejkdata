@@ -2814,8 +2814,8 @@ docker compose run --rm dev     # interactive shell
 
 `mutate` runs mutation tests with [Gremlins](https://gremlins.dev). It isn't one of the
 checks a pull request must pass. Gremlins takes each Go line the branch changed since
-`origin/main`, test files excluded, and swaps one operator in it at a time, such as `<`
-for `<=`. A swap that no test fails on prints as `LIVED`: the tests run the line and
+`origin/main`, and swaps one operator in it at a time, such as `<` for `<=`. It leaves out
+test files and `internal/moduletest`, which holds only the modules' shared tests. A swap that no test fails on prints as `LIVED`: the tests run the line and
 don't check what it does. A swap on a line no test runs prints as `NOT COVERED`.
 
 `mutate` passes `--coverpkg ./...`, so a line counts as run when any package's tests run
