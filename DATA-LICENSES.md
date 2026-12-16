@@ -1417,6 +1417,28 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
 - Rebuild: —
 
+## `nl_NL/first-name.tsv`, `last-name.tsv`
+
+- Source: the Electoral Council's (Kiesraad) candidate lists for the municipal elections of
+  [2022](https://data.overheid.nl/dataset/verkiezingsuitslagen-gemeenteraad-2022) and
+  [2026](https://data.overheid.nl/dataset/verkiezingsuitslagen-gemeenteraad-2026), on
+  data.overheid.nl. Rows with the same initials, last name and town count as one candidate.
+  A first name is one that five or more candidates of one sex carry, and a last name one that
+  five or more candidates carry
+- Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Attribution: none required
+- Rebuild: `data-import/names-nl.py`
+
+## `nl_NL/bsn.tsv`
+
+- Source: the Netherlands identity data agency (RvIG)'s
+  [test data set](https://www.rvig.nl/sites/default/files/2023-05/Testdataset%20testnummers%20inclusief%20omnummertabel%20GBA-V.ods),
+  sheet "Test-BSN's": the numbers that begin with 99999 and pass the check digit
+- Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), which RvIG's
+  [copyright page](https://www.rvig.nl/copyright) states for its website unless a page says otherwise
+- Attribution: none required
+- Rebuild: `data-import/bsn-nl.py`
+
 ## `nn_NO/word.json` and 4 more
 
 - Files: `nn_NO/word.json`, `word-noun.tsv`, `word-verb.tsv`, `word-adj.tsv`, `word-adv.tsv` and the
@@ -1564,13 +1586,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 24 more
+## `sv_SE/sex.tsv` and 25 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
-  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`
+  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1578,8 +1600,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Malta, Lithuania, Luxembourg, Latvia, France and Iceland on 1 January 2025, a figure
-  Eurostat marks provisional for France; the
+  Malta, Lithuania, Luxembourg, Latvia, France, Iceland and the Netherlands on 1 January 2025, a
+  figure Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
@@ -1589,15 +1611,16 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
-  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland and Finland;
+  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands and Finland;
   Statistics Greenland's "Data and content may be used with attribution."; public domain; the
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
   for the United Kingdom
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
   Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
-  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, and 3 December 2026 for
-  Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta;
+  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for
+  Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta, and 16 December 2026 for
+  the Netherlands;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required; "Source: Office for National Statistics licensed under the
   Open Government Licence v3.0", with a link to the licence's text
