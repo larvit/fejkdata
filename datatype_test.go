@@ -362,3 +362,11 @@ func TestATypedColumnBoundWholeToTextItsFieldRendersLoads(t *testing.T) {
 		})
 	}
 }
+
+func TestAColumnThatTakesItsDatatypeFromAReadAndIsBoundToAUniqueDrawNamesTheTextSpelling(t *testing.T) {
+	f := newGenerator(t, writeData(t, map[string]string{"num": `{"columns":{"n":{"format":"{d}","d":["1","2","3"],"datatype":"integer"}}}`}))
+	want := `field "m": the column is an integer, but the format binds it as {m unique 2 joined ',' as q}, which writes its members rather than one value; write "{/num.n}" as {"format":"{/num.n}","datatype":"string"}, or bind the whole field without "unique"`
+	if _, err := f.NewRecordTemplate(`{"format":"{m unique 2 joined ',' as q}","m":"{/num.n}"}`); err == nil || !strings.Contains(err.Error(), want) {
+		t.Errorf("NewRecordTemplate = %v, want an error containing %q", err, want)
+	}
+}
