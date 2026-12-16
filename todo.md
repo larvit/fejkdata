@@ -492,7 +492,13 @@ Touches:
 
 ### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
 
-The P-tal is nine digits: DDMMYY, then three digits (https://www.taks.fo/en/individuals/tax/p-tal). It is not Denmark's ten-digit CPR. No source read says whether it carries a check digit; ask TAKS or Landsfólkayvirlitið before drawing one.
+The P-tal is nine digits: DDMMYY, then three digits (https://www.taks.fo/en/individuals/tax/p-tal). It is not Denmark's ten-digit CPR. Whether it carries a check digit is not settled: ask TAKS or Landsfólkayvirlitið before drawing one.
+
+Read on 2026-12-16, for that question:
+
+- The ministry's draft order of 29 February 2024 (https://www.foroyalandsstyri.fo/fo/kunning/uppskot-til-ummaelis/lmr/kunngerd-um-p-toel) says the last digit is a modulus 11 check digit, odd for a man and even for a woman. OECD's page on Faroese tax numbers says the same. No adopted order was found.
+- The National Register's FAQ, archived in 2011 (https://web.archive.org/web/20110924171819/http://www.us.fo/Default.aspx?ID=11885), gives the weights 3, 2, 7, 6, 5, 4, 3, 2, and serials from 00 for births in 19xx and from 50 in 18xx and 20xx. Its own example, 160595-519, fails that check.
+- Nothing says what is issued where the check digit would be 10.
 
 Touches:
 
