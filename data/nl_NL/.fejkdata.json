@@ -1,0 +1,11 @@
+{
+	"index": {
+		"nl_NL.bsn": {"paths":["","number"]},
+		"nl_NL.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"nl_NL.last-name": {"paths":["","count","name"]},
+		"nl_NL.person": {"paths":["","first","last","prefix","sex"]},
+		"nl_NL.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name"]},
+		"nl_NL.title": {"paths":["","name","share"]}
+	},
+	"namespace": "nl_NL"
+}
