@@ -19,7 +19,6 @@
 | 837 | 0.10.0 |  | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 838 | 0.10.0 |  | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 836 | 0.10.0 |  | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
-| 843 | 0.10.0 |  | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 14.2 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
 | 01a27b0a-0d31-7529-a552-6a7da1ac6ed8 | 0.10.0 |  |  | **Report every field whose compile refuses it in one error, so a struct with two `unique` tags, or a record with two misplaced `unique` keys, names both.** | 2 | 1 | 1 | 2 | 3 | 5 by 2 | 8.9 |
 | 01a27ae0-9355-72e2-bfb2-eb1646334ecf | 0.10.0 |  |  | **Count a name bound by a plain draw of a weighted table without the rows of weight 0, so a unique column whose zero-weight row holds an uncountable cell loads.** | 2 | 1 | 1 | 2 | 2 | 5 by 1 | 6.0 |
@@ -477,16 +476,6 @@ Touches:
 - `CHANGELOG.md`: `## Unreleased` (small)
 - `internal/engine/load/unique.go`: `takeUnique` (small)
 - `internal/engine/load/template.go`: `isOption` (small)
-
-### 843. Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.
-
-Item 834 refuses an over-large unique run where the run's length is known at load, which is only where the CLI's `--repeat` tells it. Once item 840 puts the row count in the template, the count is known wherever the template loads, so `NewRecordTemplate`, `Generator.Write` and the npm and Python `render` refuse it at load too (goal 5.4), naming `{seq()}` as the fix. A `RecordTemplate` drawn past its declared count without one keeps 834's runtime error.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/unique_test.go`
-- `record.go`: `Generator.NewRecordTemplate` (small)
 
 ### 01a278fa-ccd9-7262-930e-7c3a9f0ef416. Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.
 
