@@ -1640,7 +1640,9 @@ template's `columns` or a field beside its `format`, or an item of a choice stan
 column counts too, for a name that reads it, as below. `datatype` anywhere else does
 nothing. A typed column holds one value, alone in its format: a
 literal, one `{int()}`, `{float()}`, `{seq()}` or `{calc()}` call, or a read that lands only on such
-values. `integer` is an int64 written `-?(0|[1-9][0-9]*)` — `{float()}` prints one at
+values. So the record's `format` cannot bind a typed column's whole field, as `{n … as q}`
+does, to a [`unique`](#unique-draws) draw or to a `where` clause that may print its `else`
+text or nothing: the column writes what `q` holds. `integer` is an int64 written `-?(0|[1-9][0-9]*)` — `{float()}` prints one at
 `0` decimals within int64 — `number` a JSON number, `boolean` `true` or `false`. A value its
 datatype cannot hold is a load error naming it:
 

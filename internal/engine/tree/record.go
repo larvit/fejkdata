@@ -25,3 +25,12 @@ func (r RecordColumn) DataType() datatype.DataType { return r.datatype }
 func (r RecordColumn) Field() Node { return r.field }
 
 func (r RecordColumn) Name() string { return r.name }
+
+// HoldsItsField says whether r always holds a text that its field renders. A column bound to a
+// unique draw doesn't: it holds that draw's members. Nor does a column bound to a where clause
+// that may leave no value to draw: it then holds the clause's fallback, or an empty text where
+// the clause has no else.
+func (r RecordColumn) HoldsItsField() bool {
+	b := r.boundWhole
+	return b == nil || b.Unique() == nil && (b.Values() == nil || !b.Values().MayFallBack())
+}

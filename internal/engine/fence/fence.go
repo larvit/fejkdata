@@ -91,6 +91,9 @@ func checkNodes(s NodeSet) error {
 	if err := s((&valueProof{}).checkDatatype); err != nil {
 		return err
 	}
+	if err := checkBoundColumns(s); err != nil {
+		return err
+	}
 	p := newPoolCount()
 	var refused []error
 	_ = s(func(label string, n tree.Node) error {
