@@ -1223,6 +1223,14 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   registered trademarks of Unicode, Inc. in the United States and other countries."
 - Rebuild: `data-import/currency.py`
 
+## `misc/edge-string.tsv`, `edge-string-control.json`, `edge-string-kind.tsv`
+
+- Source: the [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings)
+  at commit `db33ec7`, with strings added by hand
+- Licence: [MIT](https://github.com/minimaxir/big-list-of-naughty-strings/blob/master/LICENSE)
+- Attribution: "Copyright (c) 2015-2020 Max Woolf"
+- Rebuild: `data-import/naughty.py`
+
 ## `misc/httpmethod.tsv`
 
 - Source: [IANA HTTP Method Registry](https://www.iana.org/assignments/http-methods/)

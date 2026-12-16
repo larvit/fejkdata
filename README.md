@@ -1455,7 +1455,7 @@ The main paths of each module:
 - `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
 - `lv_LV`: `lv_LV.person`, `lv_LV.address`, `lv_LV.personas-kods`, `lv_LV.company`, `lv_LV.phone`.
-- `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`, `misc.edge-name`, `misc.edge-name-invalid`, `misc.creditcard-invalid`, `misc.iban-invalid`.
+- `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`, `misc.edge-name`, `misc.edge-name-invalid`, `misc.edge-string`, `misc.creditcard-invalid`, `misc.iban-invalid`.
 - `mt_MT`: `mt_MT.person`, `mt_MT.identity-card-number`.
 - `nb_NO`: `nb_NO.person`, `nb_NO.address`, `nb_NO.fodselsnummer`, `nb_NO.company`, `nb_NO.phone`.
 - `nl_BE`: `nl_BE.person`, `nl_BE.national-register-number`.
@@ -1497,7 +1497,7 @@ neighbouring postort, or beside another street's postal code.
 | `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
 | `lv_LV` | [Latvian](docs/locales/lv_LV.md) | Latvian companies; Latvian dates and emails; Latvian phone numbers; Latvian words |
-| `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Invalid IBANs and cards; Securities identifiers; Registry tables; Territories; Time zones; Odd names |
+| `misc` | [Shared by every locale](docs/locales/misc.md) | Reserved addresses; Credit cards, IBANs and BICs; Invalid IBANs and cards; Securities identifiers; Registry tables; Territories; Time zones; Odd names; Odd strings |
 | `mt_MT` | [Maltese](docs/locales/mt_MT.md) | Maltese identity card numbers; Maltese names |
 | `nb_NO` | [Norwegian Bokmål](docs/locales/nb_NO.md) | Fødselsnummer; Fødselsnummer matched to a sex; Norwegian companies; Norwegian dates and emails; Norwegian phone numbers; Norwegian words |
 | `nl_BE` | [Flemish Dutch](docs/locales/nl_BE.md) | Belgian national register numbers; Flemish names |

@@ -724,6 +724,9 @@ misc.cusip	valid	hand-written, with ANSI X9.6's check digit
 misc.datetime	invented	hand-written
 misc.edge-name	invented	hand-written: each name is made up to break one belief about names, many of them beliefs that W3C's "Personal names around the world" and the articles on names in kdeldycke/awesome-falsehood describe
 misc.edge-name-invalid	invalid	hand-written, each name made up for a validator to refuse
+misc.edge-string	invented	Max Woolf's Big List of Naughty Strings, MIT, with strings added by hand
+misc.edge-string-control	invented	hand-written, with strings from Max Woolf's Big List of Naughty Strings, MIT
+misc.edge-string-kind	invented	Max Woolf's Big List of Naughty Strings, MIT, with strings added by hand
 misc.emoji	real	hand-written
 misc.httpmethod	real	IANA's HTTP Method Registry
 misc.httpstatus	real	IANA's HTTP Status Code Registry
