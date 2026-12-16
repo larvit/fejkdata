@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -18,7 +19,11 @@ func besideALargePool(read, fields string) string {
 	return `{"format":"` + read + `{a}{b}","a":` + wordList("a", 300) + `,"b":` + wordList("b", 300) + fields + `,"unique":true}`
 }
 
-func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
+// poolTables is a data folder of the tables whose reads the pool count follows: with and without
+// weights, with template cells, and with formats that read other categories, columns twice, or
+// the table itself.
+func poolTables(t *testing.T) string {
+	t.Helper()
 	dir := t.TempDir()
 	for name, content := range map[string]string{
 		"letters.json":  `["a","b","c","d"]`,
@@ -40,11 +45,18 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"picked.tsv":    "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
 		"self.json":     `{"rows":"plain.tsv","format":"{name}-{/self.name}"}`,
 		"either.json":   `{"rows":"plain.tsv","format":"{name|code}"}`,
+		"idle.json":     `{"rows":"idle.tsv","format":"{code}","weight":"w"}`,
+		"idle.tsv":      "code\tw\nP\t2\nQ\t1\nZ\t0\n",
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
+	return dir
+}
+
+func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
+	dir := poolTables(t)
 	for name, c := range map[string]struct {
 		read, fields string
 		want         int
@@ -245,5 +257,173 @@ func TestUniqueColumnDealsATablesRowsByTheirShareOfItsWeight(t *testing.T) {
 	}
 	if first < 35 {
 		t.Errorf("solo came first %d times of 100, want about 50: the table's two rows share the other item's weight", first)
+	}
+}
+
+// poolGrammar writes columns from a small grammar of reads over poolTables, each from rng's
+// draws: lists, weights, repeats, where clauses, names and tables.
+type poolGrammar struct {
+	rng   *rand.Rand
+	names int // the field and name pairs written so far, so that each read takes a pair of its own
+}
+
+// fieldReads read the field $f, and some the field $g or the name $k.
+var fieldReads = []string{
+	`{$f}`,
+	`{$f|$g}`,
+	`{$f where length 1}`,
+	`{$f where length 1 to 2}`,
+	`{$f where not 'a'}`,
+	`{$f where not 'a' else 'z'}`,
+	`{$f where not containing 'a'}`,
+	`{$f as $k}{$k}`,
+	`{$f as $k}{$k}{$k}`,
+	`{$f as $k}{$g where not $k else 'z'}`,
+	`{$f where length 1 as $k}{$k}`,
+}
+
+// tableReads read a category of poolTables, and some bind the name $k.
+var tableReads = []string{
+	`{/letters}`,
+	`{/letters unique 2 as $k}{$k[1]}{$k[2]}`,
+	`{/plain}`,
+	`{/plain.code}`,
+	`{/plain where length 6}`,
+	`{/plain as $k}{$k.name}{$k.code}`,
+	`{/lettered}`,
+	`{/foreign}`,
+	`{/cells}`,
+	`{/cells.code}`,
+	`{/cells as $k}{$k}{$k.code}`,
+	`{/unread}`,
+	`{/twice}`,
+	`{/weighed}`,
+	`{/weighed.code}`,
+	`{/weighed as $k}{$k}`,
+	`{/idle}`,
+	`{/idle.code}`,
+	`{/idle as $k}{$k}`,
+	`{/picked[Beta].code}`,
+	`{/self}`,
+	`{/either}`,
+}
+
+func (g *poolGrammar) pick(of ...string) string { return of[g.rng.IntN(len(of))] }
+
+// read is the tokens of one read, and the fields it reads, each spelled as `,"name":value`.
+func (g *poolGrammar) read(depth int) (tokens, fields string) {
+	g.names++
+	n := strconv.Itoa(g.names)
+	shape := g.pick(tableReads...)
+	if g.rng.IntN(2) == 0 {
+		shape = g.pick(fieldReads...)
+	}
+	for _, field := range []string{"f", "g"} {
+		if strings.Contains(shape, "$"+field) {
+			fields += `,"` + field + n + `":` + g.list(depth)
+		}
+	}
+	return strings.NewReplacer("$f", "f"+n, "$g", "g"+n, "$k", "k"+n).Replace(shape), fields
+}
+
+// list is a list of one to three items, the first of them unweighted, so that one can be drawn.
+func (g *poolGrammar) list(depth int) string {
+	items := []string{g.value(depth)}
+	for range g.rng.IntN(3) {
+		items = append(items, `{"format":`+g.text()+`,"weight":`+g.pick("0", "1", "3")+`}`, g.value(depth))
+	}
+	return "[" + strings.Join(items[:1+g.rng.IntN(len(items))], ",") + "]"
+}
+
+// value is a list's item: a text, a read of a table, or above depth 0 a template.
+func (g *poolGrammar) value(depth int) string {
+	switch n := g.rng.IntN(6); {
+	case n == 0 && depth > 0:
+		return g.template(depth - 1)
+	case n == 1:
+		g.names++
+		return `"` + strings.ReplaceAll(g.pick(tableReads...), "$k", "k"+strconv.Itoa(g.names)) + `"`
+	}
+	return g.text()
+}
+
+// text is one of a few short texts, so that two paths often print one text.
+func (g *poolGrammar) text() string { return g.pick(`"a"`, `"b"`, `"ab"`, `"ba"`, `"c"`) }
+
+// template is a template of one or two reads, a third of them repeated.
+func (g *poolGrammar) template(depth int) string {
+	format, fields := g.read(depth)
+	if g.rng.IntN(2) == 0 {
+		tokens, more := g.read(depth)
+		format, fields = format+g.pick("", "-")+tokens, fields+more
+	}
+	repeat := g.pick("", "", "", "", "", "", `,"repeat":0`, `,"repeat":1`, `,"repeat":2,"separator":"+"`)
+	return `{"format":"` + format + `"` + fields + repeat + `}`
+}
+
+// csvRows is the lines of a csv run after its header.
+func csvRows(out string) []string {
+	lines := strings.Split(out, "\n")
+	return lines[1 : len(lines)-1]
+}
+
+// checkPool draws column many times from a seed, and fails where the pool it counts or lists as
+// a unique column leaves those draws. It returns how the load took the column: "listed",
+// "counted", "refused" where the load cannot count it, or "unloaded" where the grammar wrote a
+// template that doesn't load, such as a where clause over a repeat.
+func checkPool(t *testing.T, dir, column string) string {
+	t.Helper()
+	var draws strings.Builder
+	if err := newGenerator(t, dir, WithSeed(7)).Write(&draws, uniqueColumn(column, 5000)); err != nil {
+		return "unloaded"
+	}
+	printed := map[string]bool{}
+	for _, row := range csvRows(draws.String()) {
+		printed[row] = true
+	}
+	unique := strings.TrimSuffix(column, "}") + `,"unique":true}`
+	var out strings.Builder
+	err := newGenerator(t, dir).Write(&out, uniqueColumn(unique, 1<<22))
+	m := regexp.MustCompile(`prints (at most )?(\d+) values`).FindStringSubmatch(fmt.Sprint(err))
+	if m == nil {
+		if !strings.Contains(fmt.Sprint(err), "the load cannot count") {
+			t.Errorf("%s: a unique run of %d rows: %v, want a refusal naming the count", column, 1<<22, err)
+		}
+		return "refused"
+	}
+	count, _ := strconv.Atoi(m[2])
+	if count < len(printed) {
+		t.Errorf("%s: counts %d values, and seeded draws print %d", column, count, len(printed))
+	}
+	if m[1] != "" {
+		return "counted"
+	}
+	listed := map[string]bool{}
+	for _, row := range csvRows(written(t, newGenerator(t, dir), uniqueColumn(unique, count))) {
+		listed[row] = true
+		if !printed[row] {
+			t.Errorf("%s: lists %q, which no seeded draw prints", column, row)
+		}
+	}
+	for row := range printed {
+		if !listed[row] {
+			t.Errorf("%s: a seeded draw prints %q, which the listing lacks", column, row)
+		}
+	}
+	return "listed"
+}
+
+func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
+	dir := poolTables(t)
+	g := &poolGrammar{rng: rand.New(rand.NewPCG(1, 2))}
+	took := map[string]int{}
+	for range 300 {
+		took[checkPool(t, dir, g.template(2))]++
+	}
+	t.Logf("of 300 columns: %v", took)
+	for _, how := range []string{"listed", "counted"} {
+		if took[how] < 50 {
+			t.Errorf("%d of 300 columns were %s, want at least 50: the grammar no longer reaches that side of the pool", took[how], how)
+		}
 	}
 }
