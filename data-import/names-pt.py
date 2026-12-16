@@ -125,7 +125,7 @@ def published(body: bytes) -> list[tuple[str, int]]:
 		name, year = tsv.straight(row["NOME"]), row["Ano"]
 		if (name, year) in seen:
 			sys.exit(f"{name!r} is listed twice for {year}")
-		if not tsv.NAME.match(name):
+		if not tsv.NAME.fullmatch(name):
 			sys.exit(f"{name!r} is not a name in letters")
 		seen.add((name, year))
 		counts[name] += int(row["TOTAL"])
