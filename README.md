@@ -539,9 +539,9 @@ into PostgreSQL ([Decisions](docs/decisions.md#pgcopy-escapes-a-nul-and-csv-sql-
 
 A statement fails whole: one row a constraint refuses loses its whole statement, up to 1000 rows.
 A shipped category may repeat a value. A column marked [`"unique": true`](#unique) never
-repeats one within a run, so it loads into a column with a unique index, such as `email text unique`.
+repeats one within a run, so its values load into a table column with a unique index, such as `email text unique`.
 `{seq()}` counts 1, 2, 3 through a run. A column that draws only the count, as in `T-{seq(callsign)}`,
-never repeats either, and each counter name counts from 1 on its own. Save `ids.json`:
+never repeats either. Save `ids.json`:
 
 ```json
 {
