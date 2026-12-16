@@ -12,7 +12,7 @@ A fixture of some 35 rows starts to repeat a number, and a unique column takes a
 
 ## Dutch names
 
-`first-name` and `last-name` hold the names of the candidates in the municipal elections of 2022 and 2026, each with the number of candidates who bear it, from the candidate lists of the Electoral Council (Kiesraad), which are CC0. A candidate on both lists counts once. A first name is the name the candidate goes by, so it may be a short form such as `Jo`. Candidates are adults who stood for a council, and more of them are men than women. A name has no row where fewer than five candidates bear it, counted per sex for a first name. A name that women and men both bear has a row under each sex.
+`first-name` and `last-name` hold the names of the candidates in the municipal elections of 2022 and 2026, each with the number of candidates who bear it, from the candidate lists of the Electoral Council (Kiesraad), which are CC0. Rows with the same initials, last name and town count as one candidate, so a person who moved between the two elections counts twice. A first name is the name the candidate goes by, so it may be a short form such as `Jo`. Candidates are adults who stood for a council, and more of them are men than women. A name has no row where fewer than five candidates bear it, counted per sex for a first name. A name that women and men both bear has a row under each sex.
 
 A last name is written as it follows a first name, such as `van Loo` or `de Bruijne`. Dutch capitalises the first word where the surname stands alone, so the last name `{p.last}` of a person bound with `{/nl_NL.person as p}` prints `de Vries` alone where a letter writes `De Vries`.
 

@@ -1418,8 +1418,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source: the Electoral Council's (Kiesraad) candidate lists for the municipal elections of
   [2022](https://data.overheid.nl/dataset/verkiezingsuitslagen-gemeenteraad-2022) and
   [2026](https://data.overheid.nl/dataset/verkiezingsuitslagen-gemeenteraad-2026), on
-  data.overheid.nl. Each candidate counts once over both years. A first name is one that five or
-  more candidates of one sex carry, and a last name one that five or more candidates carry
+  data.overheid.nl. Rows with the same initials, last name and town count as one candidate.
+  A first name is one that five or more candidates of one sex carry, and a last name one that
+  five or more candidates carry
 - Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - Attribution: none required
 - Rebuild: `data-import/names-nl.py`
