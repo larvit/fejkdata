@@ -832,4 +832,12 @@ func TestAUniqueColumnWithFewerValuesThanRowsIsMisuse(t *testing.T) {
 	if code, out, errb := runOut(template, "--repeat", "3", "--format", "csv"); code != 0 || strings.Count(out, "\n") != 4 {
 		t.Errorf("3 rows of a unique column of 3 values = %d, %q, %q; want a header and 3 rows", code, out, errb)
 	}
+	heavy := `{"columns":{"n":{"format":"{w where length 1}","w":[{"format":"a","weight":1000000},"b","c","d"],"unique":true}}}`
+	if code, out, errb := runOut(heavy, "--repeat", "2", "--format", "csv"); code != 2 || out != "" || !strings.Contains(errb, `"n"`) || !strings.Contains(errb, "{seq()}") || strings.Contains(errb, "row 2") {
+		t.Errorf("2 rows of a unique column whose one value holds nearly every draw = %d, %q, %q; want exit 2 before any row, and the column and {seq()} named", code, out, errb)
+	}
+	heavyData := writeDataFiles(t, map[string]string{"heavy.json": heavy})
+	if code, out, errb := runOut("", "-d", heavyData, "--emit", "heavy=2", "--format", "csv"); code != 2 || out != "" || !strings.Contains(errb, "fejkdata: heavy: ") || strings.Contains(errb, "row 2") {
+		t.Errorf("an --emit of 2 rows of that column = %d, %q, %q; want exit 2 before any row, and the entry named", code, out, errb)
+	}
 }

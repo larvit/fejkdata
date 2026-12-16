@@ -1,9 +1,11 @@
 package fejkdata
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"math/rand/v2"
 	"os"
 	"path/filepath"
@@ -88,7 +90,7 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"a row's alternative columns add up":                                              {`{/either}`, ``, 6},
 	} {
 		t.Run(name, func(t *testing.T) {
-			pool, rows := c.want*90000, c.want*45000+1
+			pool, rows := c.want*90000, 1<<22
 			var out strings.Builder
 			err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), rows))
 			wantRefusal(t, err, `"n"`, " "+strconv.Itoa(pool)+" ", strconv.Itoa(rows))
@@ -437,5 +439,118 @@ func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
 		if took[how] < 50 {
 			t.Errorf("%d of 300 columns were %s, want at least 50: the grammar no longer reaches that side of the pool", took[how], how)
 		}
+	}
+}
+
+// oddsTables is a data folder of the tables whose reads the load weighs: with weights, with a
+// column the format doesn't read, with a cell read twice, with a format that reads its row beside
+// another category, with a row a selector picks, and linked to a parent.
+func oddsTables(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"letters.json":        `["a","b","c","d"]`,
+		"heavy.json":          `{"rows":"heavy.tsv","format":"{code}","weight":"w"}`,
+		"heavy.tsv":           "code\tw\nX\t7\nY\t3\nZ\t0\n",
+		"spare.json":          `{"rows":"spare.tsv","format":"{code}","weight":"w"}`,
+		"spare.tsv":           "code\tnote\tw\nX\t{int(1,9)}\t7\nY\t2\t3\n",
+		"twice.json":          `{"rows":"twice.tsv","format":"{code}{code}"}`,
+		"twice.tsv":           "name\tcode\nAlfa\t{/letters}\nBeta\tZ\n",
+		"lettered-heavy.json": `{"rows":"heavy.tsv","format":"{code} {/letters}","weight":"w"}`,
+		"picked.json":         `{"rows":"picked.tsv","format":"{code}","key":"name","weight":"w"}`,
+		"picked.tsv":          "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
+		"region.json":         `{"rows":"region.tsv","format":"{code}","key":"code","weight":"w"}`,
+		"region.tsv":          "code\tw\nA\t9\nB\t1\n",
+		"town.json":           `{"rows":"town.tsv","format":"{name}","parent":"region"}`,
+		"town.tsv":            "name\tregion\na1\tA\nb1\tB\nb2\tB\nb3\tB\nb4\tB\nb5\tB\nb6\tB\nb7\tB\nb8\tB\nb9\tB\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+// likeliestPrinted is how many of the likeliest texts of rows hold share of them, the last one
+// counted by the part of it within share.
+func likeliestPrinted(rows []string, share float64) float64 {
+	counts := map[string]int{}
+	for _, r := range rows {
+		counts[r]++
+	}
+	odds := make([]float64, 0, len(counts))
+	for _, c := range counts {
+		odds = append(odds, float64(c)/float64(len(rows)))
+	}
+	slices.SortFunc(odds, func(a, b float64) int { return cmp.Compare(b, a) })
+	held := 0.0
+	for i, o := range odds {
+		if held+o > share {
+			return float64(i) + (share-held)/o
+		}
+		held += o
+	}
+	return math.Inf(1)
+}
+
+// runTaken is the refusal of a unique run of too many rows, with the rows it takes.
+var runTaken = regexp.MustCompile(`takes at most (\d+)`)
+
+// weighed is how many of the likeliest values of read hold three quarters of its draws, as the
+// load weighs them: the rows a unique run of read beside largePool's 90 000 even values takes,
+// over 90 000.
+func weighed(t *testing.T, dir, read, fields string) float64 {
+	t.Helper()
+	err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(besideALargePool(read, fields), 1<<22))
+	m := runTaken.FindStringSubmatch(fmt.Sprint(err))
+	if m == nil {
+		t.Fatalf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<22, err)
+	}
+	rows, _ := strconv.Atoi(m[1])
+	return float64(rows-1) / 90000
+}
+
+func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
+	dir := oddsTables(t)
+	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
+	for name, c := range map[string]struct {
+		read, fields string
+		// exact is set where the load weighs the read's values as a draw does. Elsewhere it may
+		// spread them more evenly than a draw, never less.
+		exact bool
+	}{
+		"an item's weight":                         {`{w}`, `,"w":` + weighted, true},
+		"a repeat of 0 prints one text":            {`{t}{w}`, `,"t":[{"format":"{v}","v":["p","q"],"repeat":0}],"w":` + weighted, true},
+		"an item of weight 0 is never drawn":       {`{w}`, `,"w":["x","y",{"format":"z","weight":0},{"format":"u","weight":4}]`, true},
+		"a table's row weights":                    {`{/heavy}`, ``, true},
+		"a column the format doesn't read":         {`{/spare}`, ``, true},
+		"a template cell read twice draws twice":   {`{/twice}`, ``, true},
+		"a name's bind prints where it is read":    {`{w as k}{k}`, `,"w":` + weighted, true},
+		"a name read twice prints one value twice": {`{w as k}{k}{k}`, `,"w":` + weighted, false},
+		"a format reads its row beside a category": {`{/lettered-heavy}`, ``, true},
+		"a table row read through a name":          {`{/heavy as r}{r}`, ``, true},
+		"alternatives are drawn evenly":            {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true},
+		"a where clause keeps the odds it passes":  {`{w where length 1}`, `,"w":[{"format":"x","weight":7},{"format":"y","weight":2},"z","zz"]`, true},
+		"a where clause that reads a name":         {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false},
+		"a where clause's fallback":                {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false},
+		"a unique draw's second member":            {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false},
+		"a selected row":                           {`{/picked[Beta].code}`, ``, false},
+		"a name bound to a selected row":           {`{/picked[Beta] as r}{r.code}`, ``, false},
+		"a linked row under its parent":            {`{/region.town}`, ``, false},
+		"a linked table drawn whole":               {`{/town}`, ``, false},
+		"a seq in a rare item":                     {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true},
+		"a repeat of a seq":                        {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var out strings.Builder
+			if err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":20000,"output":"csv"}`); err != nil {
+				t.Fatal(err)
+			}
+			printed := likeliestPrinted(csvRows(out.String()), 0.75)
+			got := weighed(t, dir, c.read, c.fields)
+			if got < 0.9*printed-0.1 || c.exact && got > 1.1*printed+0.1 {
+				t.Errorf("the load weighs %.3f values as holding three quarters of the draws, and seeded draws print %.3f", got, printed)
+			}
+		})
 	}
 }
