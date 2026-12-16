@@ -20,7 +20,6 @@
 | 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 701 | 0.10.0 |  |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -475,20 +474,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/pesel.go`
 - `docs/locales/pl_PL.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 701. Add `pt_PT.nif`, Portugal's tax number, with its check digit.
-
-Portugal has no single national number: its constitution forbids one, so the NIF is the personal number most forms ask for (https://en.wikipedia.org/wiki/National_identification_number). The last of its nine digits is a check digit, weights 9 to 2 mod 11, as python-stdnum's `pt.nif` computes it.
-
-Touches:
-
-- `data/pt_PT/.fejkdata.json`
-- `data/pt_PT/nif.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/nif.go`
-- `docs/locales/pt_PT.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
