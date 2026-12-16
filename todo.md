@@ -39,7 +39,6 @@
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27fde-ef8e-777f-bebb-050928d8b274 | 0.10.0 |  |  | **Say in every date-taking id row of the README's Functions table, and on four locale pages, that a `date` call counted from today loads too.** | 1 | 2 | 1 | 2 | 2 | 7 by 2 | 10.9 |
-| 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -908,13 +907,6 @@ Touches:
 - `docs/locales/fr_LU.md`: `## Luxembourg national identification numbers` (small)
 - `docs/locales/lv_LV.md`: `lines 34-37` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a27ef8-e598-75d9-8661-545392b8b1c6. Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.
-
-Today the row says `d` loads as "a fixed day of 1800 to 2099, or a `date` or `born` call written `YYYYMMDD`", so a reader expects `{date(1700-01-01,1750-12-31,'YYYYMMDD')}` to load. It doesn't: `checkIDOperand` in `internal/engine/fence/iddate.go` takes the years from `builtinfunc.IDDateYears`, 1800 to 2099 for `egn`, and `textProof.dateCall` refuses a `date` call that `builtinfunc.DrawsOnlyYears` can't keep within them. Word it as the `{amka(x,d)}` row does: "a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`". Every other id row that takes a date (amka, asmenskodas, codicefiscale, identitycardnumber, isikukood, kennitala, nationalidentificationnumber, nationalregisternumber, personalidentificationnumber, personaskods, rodnecislo, socialinsurancenumber) already says so; `cpr`, `fnr` and `hetu` take no date operand.
-
-Touches:
-- `README.md`: `### Functions` (small)
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
