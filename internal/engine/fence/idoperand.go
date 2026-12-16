@@ -66,10 +66,10 @@ func (p *valueProof) proveDigit(need builtinfunc.Need, n tree.Read) error {
 // "" where none can be.
 func outside(v proven.Facts, lo, hi float64) string {
 	switch {
-	case v.NotOperand != "":
-		return v.NotOperand
-	case v.Not[datatype.Integer] != "":
-		return v.Not[datatype.Integer]
+	case v.Operand.Doubt() != "":
+		return v.Operand.Doubt()
+	case v.Is[datatype.Integer].Doubt() != "":
+		return v.Is[datatype.Integer].Doubt()
 	case v.Lo < lo || v.Hi > hi:
 		return fmt.Sprintf("it may print %g to %g", v.Lo, v.Hi)
 	case math.Signbit(v.Lo):

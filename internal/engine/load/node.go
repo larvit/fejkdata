@@ -150,7 +150,7 @@ func compileBare(text string, pos position, ds ...datatype.DataType) (tree.Node,
 func typedOrText(text string, ds ...datatype.DataType) error {
 	held := proven.Literal(text)
 	for _, d := range ds {
-		if held.Not[d] == "" {
+		if held.Is[d].Doubt() == "" {
 			return fmt.Errorf(`%s in a record column could be text or a value of datatype %s; write %q for text, or {"format":%q,"datatype":%q}`, text, d, text, text, d)
 		}
 	}

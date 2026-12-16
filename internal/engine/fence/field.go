@@ -35,7 +35,7 @@ func (p *valueProof) checkField(label string, ft reflect.Type, column tree.Node)
 	if err := refuseDeclaredDatatype(label, ft, kind, items); err != nil {
 		return err
 	}
-	if ft.Kind() != reflect.Pointer && p.proveColumn(column).Nullable {
+	if ft.Kind() != reflect.Pointer && !p.proveColumn(column).NeverNull {
 		return fmt.Errorf("%s: its tag can draw null, which %s cannot hold; make it *%s", label, ft, ft)
 	}
 	if kind.Datatype == datatype.String {
@@ -60,7 +60,7 @@ func (p *valueProof) checkFieldValues(label string, ft reflect.Type, k reflect.K
 	kind := FieldKinds[k]
 	for _, it := range items {
 		v := p.proveColumnItem(it)
-		if reason := v.Not[kind.Datatype]; reason != "" {
+		if reason := v.Is[kind.Datatype].Doubt(); reason != "" {
 			return fmt.Errorf("%s (%s): %s", label, ft, reason)
 		}
 		if !kind.holds(v) {
