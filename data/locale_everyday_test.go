@@ -132,51 +132,89 @@ func TestShippedUsernamesAreDrawnInMoreThanOneShape(t *testing.T) {
 	})
 }
 
-type usernameGenders struct {
-	women, men         []string
-	womanEnds, manEnds *regexp.Regexp
+// The locale whose name tables a username reads, with the fold that slugs them, where its own emailFold does not.
+func usernameTables(l shippedLocale) shippedLocale {
+	switch l.name {
+	case "en_US":
+		l.emailFold = strings.NewReplacer()
+	case "nn_NO":
+		l.name, l.emailFold = "nb_NO", latinFolds
+	case "sv_SE":
+		l.emailFold = strings.NewReplacer("ä", "a", "ö", "o", "å", "a", "é", "e")
+	}
+	return l
 }
 
-var usernameGenderLocales = map[string]usernameGenders{
-	"lt_LT": {
-		[]string{"aiste", "dovile", "egle", "gabija", "gintare", "ieva", "indre", "justina", "laura", "monika", "rasa", "ruta", "simona"},
-		[]string{"algirdas", "andrius", "darius", "giedrius", "jonas", "kestutis", "lukas", "mantas", "marius", "paulius", "rokas", "tomas", "vytautas", "zilvinas"},
-		regexp.MustCompile(`(aite|iene|yte|ute)$`), regexp.MustCompile(`(as|is|us|ys)$`),
-	},
-	"lv_LV": {
-		[]string{"agnese", "anna", "dace", "elina", "evija", "ilze", "inese", "laura", "liga", "madara", "olga", "sandra", "santa", "zane"},
-		[]string{"aleksandrs", "arturs", "edgars", "gatis", "janis", "juris", "kristaps", "martins", "maris", "peteris", "rihards", "toms", "valdis"},
-		regexp.MustCompile(`[ae]$`), regexp.MustCompile(`s$`),
-	},
+func TestLocaleUsernameHoldsNamesFromTheTablesInTwoInFive(t *testing.T) {
+	trailingDigits := regexp.MustCompile(`\d+$`)
+	eachLocale(t, ships(t, "username"), func(t *testing.T, l shippedLocale) {
+		tables := usernameTables(l)
+		firsts, lasts := nameSlugs(t, tables, "first-name"), nameSlugs(t, tables, "last-name")
+		stripListedWords(t, l.name+"/username.json", tables.emailFold, firsts)
+		stripListedWords(t, l.name+"/username.json", tables.emailFold, lasts)
+		f := shipped(t, fejkdata.WithSeed(9))
+		var named int
+		fejktest.EachDraw(5000, func() string { return fejktest.Fake(t, f, l.name+".username") }, func(got string) {
+			if lastNameInEmail(trailingDigits.ReplaceAllString(got, ""), firsts, lasts) != "" {
+				named++
+			}
+		})
+		// The name entry weighs 2 of the 5, less the few names the test's fold leaves unmatched.
+		if named < 5000/3 {
+			t.Errorf("%s.username held a first and a last name of the tables in %d of 5000 draws, want about 2000", l.name, named)
+		}
+	})
+}
+
+// slugsBySex reads a locale's name table as the slugs of each sex's names.
+func slugsBySex(t *testing.T, l shippedLocale, file string) (women, men map[string]bool) {
+	t.Helper()
+	women, men = map[string]bool{}, map[string]bool{}
+	for _, row := range fejktest.TSVRows(t, l.name+"/"+file+".tsv") {
+		slugs := women
+		if row["sex"] == "m" {
+			slugs = men
+		}
+		slugs[strings.ReplaceAll(l.emailFold.Replace(strings.ToLower(row["name"])), " ", "-")] = true
+	}
+	return women, men
 }
 
 func TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(3))
-	for locale, g := range usernameGenderLocales {
-		t.Run(locale, func(t *testing.T) {
-			var women, men int
-			fejktest.EachDraw(4000, func() string { return fejktest.Fake(t, f, locale+".username") }, func(got string) {
-				name := strings.TrimRight(got, "0123456789")
-				for _, w := range g.women {
-					if rest, ok := strings.CutPrefix(name, w); ok && strings.TrimLeft(rest, "._") != "" {
-						women++
-						if !g.womanEnds.MatchString(rest) {
-							t.Fatalf("%s drew %q, a woman's first name with no feminine last name", locale, got)
-						}
-					}
+	eachLocale(t, func(l shippedLocale) bool { return l.name == "lt_LT" || l.name == "lv_LV" }, func(t *testing.T, l shippedLocale) {
+		womenFirsts, menFirsts := slugsBySex(t, l, "first-name")
+		womenLasts, menLasts := slugsBySex(t, l, "last-name")
+		// A first name of both sexes, or a word the file spells out itself, tells no sex.
+		for name := range womenFirsts {
+			if menFirsts[name] {
+				delete(womenFirsts, name)
+				delete(menFirsts, name)
+			}
+		}
+		stripListedWords(t, l.name+"/username.json", l.emailFold, womenFirsts)
+		stripListedWords(t, l.name+"/username.json", l.emailFold, menFirsts)
+		var women, men int
+		fejktest.EachDraw(4000, func() string { return fejktest.Fake(t, f, l.name+".username") }, func(got string) {
+			parts := strings.FieldsFunc(strings.TrimRight(got, "0123456789"), func(r rune) bool { return r == '.' || r == '_' })
+			if len(parts) != 2 || !womenLasts[parts[1]] && !menLasts[parts[1]] {
+				return
+			}
+			switch first, last := parts[0], parts[1]; {
+			case womenFirsts[first]:
+				women++
+				if !womenLasts[last] {
+					t.Fatalf("%s drew %q, a woman's first name with no woman's last name", l.name, got)
 				}
-				for _, m := range g.men {
-					if rest, ok := strings.CutPrefix(name, m); ok && strings.TrimLeft(rest, "._") != "" {
-						men++
-						if !g.manEnds.MatchString(rest) {
-							t.Fatalf("%s drew %q, a man's first name with no masculine last name", locale, got)
-						}
-					}
+			case menFirsts[first]:
+				men++
+				if !menLasts[last] {
+					t.Fatalf("%s drew %q, a man's first name with no man's last name", l.name, got)
 				}
-			})
-			if women == 0 || men == 0 {
-				t.Errorf("%s drew %d usernames of a woman's name and %d of a man's in 4000 draws, want some of each", locale, women, men)
 			}
 		})
-	}
+		if women < 100 || men < 100 {
+			t.Errorf("%s drew %d usernames of a woman's name and %d of a man's in 4000 draws, want many of each", l.name, women, men)
+		}
+	})
 }

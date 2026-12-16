@@ -11,7 +11,7 @@ import (
 var (
 	emailLocal    = regexp.MustCompile(`^[a-z0-9]+([._-][a-z0-9]+)*$`)
 	emailDomain   = regexp.MustCompile(`^([a-z0-9-]+\.)+[a-z]+$`)
-	usernameShape = `^[a-z0-9._]{3,}$`
+	usernameShape = `^[a-z0-9._-]{3,}$`
 )
 
 func ships(t *testing.T, category string) func(l shippedLocale) bool {

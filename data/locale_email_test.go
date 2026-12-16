@@ -41,16 +41,16 @@ func nameSlugs(t *testing.T, l shippedLocale, file string) map[string]bool {
 	t.Helper()
 	out := map[string]bool{}
 	for name := range nameColumnSet(t, l.name+"/"+file+".tsv") {
-		out[l.emailFold.Replace(strings.ToLower(name))] = true
+		out[strings.ReplaceAll(l.emailFold.Replace(strings.ToLower(name)), " ", "-")] = true
 	}
 	return out
 }
 
-// stripListedWords drops from names every word the locale's email.json spells out itself, since a form built of such words,
+// stripListedWords drops from names every word the file spells out itself, since a form built of such words,
 // "malin" and "renard" in a playful address, does not draw a name from the table.
-func stripListedWords(t *testing.T, l shippedLocale, fold *strings.Replacer, names map[string]bool) {
+func stripListedWords(t *testing.T, file string, fold *strings.Replacer, names map[string]bool) {
 	t.Helper()
-	body, err := os.ReadFile(l.name + "/email.json")
+	body, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,8 +91,8 @@ func TestLocaleEmailHoldsAFirstAndALastNameInHalfItsAddresses(t *testing.T) {
 	trailingDigits := regexp.MustCompile(`\d+$`)
 	eachLocale(t, hasEmail, func(t *testing.T, l shippedLocale) {
 		firsts, lasts := nameSlugs(t, l, "first-name"), nameSlugs(t, l, "last-name")
-		stripListedWords(t, l, l.emailFold, firsts)
-		stripListedWords(t, l, l.emailFold, lasts)
+		stripListedWords(t, l.name+"/email.json", l.emailFold, firsts)
+		stripListedWords(t, l.name+"/email.json", l.emailFold, lasts)
 		f := shipped(t, fejkdata.WithSeed(9))
 		seen := fejktest.TallyDraws(5000, func() string {
 			local, _, _ := strings.Cut(fejktest.Fake(t, f, l.name+".email"), "@")
