@@ -38,6 +38,7 @@
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
+| 01a27fde-ef8e-777f-bebb-050928d8b274 | 0.10.0 |  |  | **Say in every date-taking id row of the README's Functions table, and on four locale pages, that a `date` call counted from today loads too.** | 1 | 2 | 1 | 2 | 2 | 7 by 2 | 10.9 |
 | 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
@@ -886,6 +887,26 @@ Touches:
 - `internal/engine/fence/odds.go`
 - `README.md`: `### Unique` (small)
 - `docs/decisions.md`
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a27fde-ef8e-777f-bebb-050928d8b274. Say in every date-taking id row of the README's Functions table, and on four locale pages, that a `date` call counted from today loads too.
+
+The README's Functions table says, for most id builtins that take a date `d`, that a template loads only where `d` is "a fixed day of 1800 to 2099, a `date` call within those years or a `born` call". That is false: a `date` call counted from today, such as `today-30` bounds, loads whatever days it may draw, since `builtinfunc.DrawsOnlyYears` (`internal/builtinfunc/idoperand.go`) returns true for relative bounds. Where such a call, or a `born` call (a large age, not only today), draws a day outside the years, the call prints no number or code. Found by a prose review outside its chunk.
+
+Copy the wording the `{egn(x,d)}` row now holds: "`d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`; where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no number". Use "code" where the row's id is a code. Keep each row's own `x` clause.
+
+Rows to fix: `amka`, `asmenskodas`, `codicefiscale`, `identitycardnumber` (worded differently: "or a `born` or `date` call, … a `date` call's fixed bounds lying within those years", which hides that a call counted from today loads), `isikukood`, `kennitala`, `nationalidentificationnumber`, `nationalregisternumber`, `personalidentificationnumber`, `personaskods` and `socialinsurancenumber`. `rodnecislo` (1880 to 2053, "or counted from today") already names relative bounds; check only that it says such a day outside the years prints no number. The rows for `kennitala`, `nationalidentificationnumber`, `personaskods` and `socialinsurancenumber` add "a `born` day outside those years prints no …", which must name the call counted from today too.
+
+The same false sentence is on four locale pages: `docs/locales/is_IS.md` (kennitala), `docs/locales/de_AT.md` (social insurance number), `docs/locales/fr_LU.md` (national identification number) and `docs/locales/lv_LV.md` (personas kods). Check each against a seeded run with a `date` call counted from today before review.
+
+The `## Unreleased` bullets of `CHANGELOG.md` hold the same list (grep `call within those years`), the `bg_BG.egn` one included; fix them in the same change.
+
+Touches:
+- `README.md`: `### Functions` (small)
+- `docs/locales/is_IS.md`: `## Icelandic kennitölur` (small)
+- `docs/locales/de_AT.md`: `## Austrian social insurance numbers` (small)
+- `docs/locales/fr_LU.md`: `## Luxembourg national identification numbers` (small)
+- `docs/locales/lv_LV.md`: `lines 34-37` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 01a27ef8-e598-75d9-8661-545392b8b1c6. Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.
