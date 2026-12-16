@@ -6,8 +6,8 @@
 // open source counts the people who hold each title.
 //
 // rodne-cislo is a rodné číslo, which Slovakia writes as Czechia does: python-stdnum's sk.rc reads it
-// as cz.rc. Its ages follow Eurostat's demo_pjan. It draws valid numbers, and that is valid while no
-// issuer publishes a series for tests.
+// as cz.rc. Its ages follow Eurostat's demo_pjan. It draws valid numbers while no issuer publishes a
+// series for tests.
 package sksk
 
 import (
