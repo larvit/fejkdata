@@ -2763,7 +2763,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nl_NL.bsn` | valid | `999990317` | RvIG's test numbers, which pass the check digit and can never belong to a person |
 | `nl_NL.bsn.number` | valid | `999990317` | RvIG's test numbers, which pass the check digit and can never belong to a person |
 | `nl_NL.first-name` | real | `Willem` | the Electoral Council's candidate lists for the municipal elections |
-| `nl_NL.first-name.count` | real | `369` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.first-name.count` | real | `368` | the Electoral Council's candidate lists for the municipal elections |
 | `nl_NL.first-name.name` | real | `Willem` | the Electoral Council's candidate lists for the municipal elections |
 | `nl_NL.first-name.sex` | real | `m` | the Electoral Council's candidate lists for the municipal elections |
 | `nl_NL.last-name` | real | `van der Plas` | the Electoral Council's candidate lists for the municipal elections |
@@ -2778,7 +2778,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nl_NL.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `nl_NL.sex.count` | real | `8978451` | Eurostat's table demo_pjan |
 | `nl_NL.sex.first-name` | real | `Rene` | the Electoral Council's candidate lists for the municipal elections |
-| `nl_NL.sex.first-name.count` | real | `53` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.sex.first-name.count` | real | `66` | the Electoral Council's candidate lists for the municipal elections |
 | `nl_NL.sex.first-name.name` | real | `Rene` | the Electoral Council's candidate lists for the municipal elections |
 | `nl_NL.sex.first-name.sex` | real | `m` | the Electoral Council's candidate lists for the municipal elections |
 | `nl_NL.sex.name` | real | `man` | Eurostat's table demo_pjan |
