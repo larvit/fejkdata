@@ -361,6 +361,11 @@ var shippedLocales = []shippedLocale{
 		person: &person{map[string]string{"f": "mulher", "m": "homem"}, []string{"Arq.", "Arq.ª", "Dr.", "Dr.ª", "Eng.", "Eng.ª", "Prof.", "Prof.ª"}},
 	},
 	{
+		name:   "sk_SK",
+		names:  &names{map[string]string{"Mária": "f", "Anna": "f", "Peter": "m", "Ján": "m"}, nil},
+		person: &person{map[string]string{"f": "žena", "m": "muž"}, []string{"Ing.", "Mgr.", "Bc.", "MUDr.", "MVDr.", "JUDr.", "PhDr.", "RNDr."}},
+	},
+	{
 		name:       "sv_SE",
 		names:      &names{map[string]string{"Eva": "f", "Lena": "f", "Lars": "m", "Anders": "m"}, []string{"Kim"}},
 		words:      definiteForms,
