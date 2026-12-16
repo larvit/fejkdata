@@ -455,7 +455,7 @@ Touches:
 
 ### 01a27cd3-4f54-75f8-92e6-0be4ec18b940. Make the README's `ids.json` example print what the CLI prints for its command.
 
-Found while answering the review of item 838 on 2026-12-16. `README.md`'s output for `fejkdata --seed 1 --format csv --repeat 3 < ids.json` in `### Records` is checked by `TestReadmeUniqueColumnOutput`, which draws through `FakeRecord`, a stream of its own. The CLI draws each row from the seed and its row number, so it prints other values: at v0.9.4 the email of row 1 reads `doot14.1@mail.example.se` in the README and `vildbjorn123.1@demo.example.se` from the CLI. The test should render with `Write`, as the CLI does, and the README print what it renders. Item 836 rewrites the example, so it can take this too.
+Found while answering the review of item 838 on 2026-12-16. `README.md`'s output for `fejkdata --seed 1 --format csv --repeat 3 < ids.json` in `### Records` is checked by `TestReadmeUniqueColumnOutput`, which draws through `FakeRecord`, a stream of its own. The CLI draws each row from the seed and its row number, so it prints other values: on item 838's branch the email of row 1 reads `doot14.1@mail.example.se` in the README and `vildbjorn123.1@demo.example.se` from the CLI, though no change of that chunk touches an email. The test should render with `Write`, as the CLI does, and the README print what it renders. Item 836 rewrites the example, so it can take this too.
 
 Touches:
 
