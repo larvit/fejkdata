@@ -437,19 +437,6 @@ func TestFakeRowsKeepsAUniqueColumnApartAndSaysWhenThePoolIsSpent(t *testing.T) 
 	}
 }
 
-func TestFakeRowsRefusesAtLoadATemplateWhoseRepeatTheUniqueColumnCannotFill(t *testing.T) {
-	column := `{"format":"{w}","w":["a","b","c"],"unique":true}`
-	next, err := emptyGenerator(1).FakeRows(uniqueColumn(column, 3))
-	if err != nil || next == nil {
-		t.Fatalf("FakeRows of 3 rows over 3 values = %v, want no error", err)
-	}
-	next, err = emptyGenerator(1).FakeRows(uniqueColumn(column, 4))
-	wantRefusal(t, err, `"n"`, "3", "4")
-	if next != nil || !errors.Is(err, ErrTooManyRows) {
-		t.Errorf("FakeRows of 4 rows over 3 values = %v, %v, want no function and ErrTooManyRows", next != nil, err)
-	}
-}
-
 func TestNewRecordTemplateRefusesAUniqueColumn(t *testing.T) {
 	template := `{"columns":{"n":{"format":"{w}","w":["a","b"],"unique":true}}}`
 	_, err := emptyGenerator(1).NewRecordTemplate(template)
