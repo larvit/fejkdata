@@ -20,24 +20,25 @@ for its old pull requests. Valid while the maintainer keeps a Gitea copy.
 
 ## Options and fields share one namespace
 
-2026-09-02, Lilleman auf Larv.
+2026-09-02, Lilleman auf Larv. Serves goal 5.
 
 `format`, `columns`, `weight`, `repeat`, `separator`, `output`, `datatype` and `hidden` are reserved, and so is `let`, the old
 name of `hidden`; every other key beside a `format` is a field. Prefixing options, or nesting every template's fields under a key,
 would tax every template to guard against a misspelt option. Two options hold fields: `hidden`, the ones that write
 no column ("A `hidden` field writes no column and is left out of the listing"), and `columns`, the ones of a
 record that has no text ("Everything is a template", under "A record's `columns`").
+Valid while a misspelt option costs less than a prefix or a nesting on every template would.
 
 ## `{a|b}` stays beside nested choices
 
-2026-09-02, Lilleman auf Larv.
+2026-09-02, Lilleman auf Larv. Serves goal 5.4.
 
 `[[…], […]]` picks the same way, but its arms are anonymous; `{female|male}` keeps
-`person.female` addressable.
+`person.female` addressable. Valid while a nested choice's arms have no names.
 
 ## A struct tag is a template by its shape
 
-2026-09-03, Lilleman auf Larv.
+2026-09-03, Lilleman auf Larv. Serves goal 2.2.
 
 A JSON object, array or string, or a string carrying a `{` token, is an inline template;
 anything else is a path. A name may not contain a brace, a bracket or a quote, so a path
@@ -50,6 +51,7 @@ A JSON string stays a template even where its bare text renders alike, `"x {/a}"
 folder-relative `{.name}` or `{..name}` is refused naming
 `{/name}`, since an inline template sits in no folder. `IsTemplate` exports the rule, so
 struct tags and any other caller read one.
+Valid while a name may hold no brace, bracket or quote, which keeps a path apart from a template.
 
 ## The CLI renders exactly the template on its stdin, and adds nothing
 
@@ -84,14 +86,16 @@ CLI carrying your own modules is a few lines of Go over `cli.Main` and works jus
 does, a program of your own can do through the public API. Until `todo.md` item 129 moves
 the lone-reference check into the library, the CLI cuts the reference's `{/` and `}` itself and asks
 the library's `IsLonePath` whether what is left is one path.
+Valid while goal 11.6 asks a CLI of your own to work just like `fejkdata`.
 
 ## A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 129
 
-2026-09-24, Lilleman auf Larv.
+2026-09-24, Lilleman auf Larv. Serves goal 6.
 
 The whole template is the spelling under test, and `NewTemplate` compiles, links and
 validates as one step. Under the CLI's `--format`, a lone reference to nothing exits 1
 until item 129: it reads a path, and only the data is absent.
+Valid while `NewTemplate` compiles, links and validates a template in one step.
 
 ## Whitespace around a JSON object, array, string or null is dropped, and a bare number or boolean is a format string
 
@@ -102,15 +106,17 @@ template that parses as a JSON object, array, string or `null` is its JSON, so i
 is dropped, as `encoding/json` drops it. `null` stays JSON, since it is how a template
 renders nothing. A bare number or boolean gains nothing from the JSON reading, so it is a
 format string, and `echo 42` prints its newline as `echo x` does (goal 5.1).
+Valid while `encoding/json` drops that padding and a format string renders it.
 
 ## `FakeTemplate` and `NewTemplate` both stay
 
-2026-09-03, Lilleman auf Larv.
+2026-09-03, Lilleman auf Larv. Serves goal 8.
 
 They reach the same value but not at the same cost: `NewTemplate` pays the compile and
 validation once and renders many times, `FakeTemplate` is the one-shot call, and
 `--repeat` is exactly the case that needs the first. The pair is `regexp.MustCompile`
 and `regexp.Match`, not two spellings of one result.
+Valid while compiling a template costs enough that a caller rendering it many times should pay once.
 
 ## The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 
@@ -191,6 +197,7 @@ Valid while goal 5.2 has each `{…}` make a new pick.
 
 Goal 6. A script branches on the exit code and reads the named path or spelling, so
 those hold; wording improves in a minor.
+Valid while a script reads the exit code and the named path or spelling, not the rest of the message.
 
 ## A load reports every mistake at once
 
@@ -225,7 +232,7 @@ versions a consumer builds it with.
 
 ## The format check runs on the latest Go only
 
-2026-09-21, Lilleman auf Larv.
+2026-09-21, Lilleman auf Larv. Serves code health.
 
 `gofmt`'s output is the toolchain's, not the code's: 1.27 stopped padding a map
 literal's values out to a lone long key, so no source satisfies both it and 1.22's. A
@@ -236,7 +243,7 @@ Valid while the lowest supported Go is not the latest.
 
 ## The changelog heading is the one spelling of a release; CI cuts the tag
 
-2026-09-16, Lilleman auf Larv.
+2026-09-16, Lilleman auf Larv. Applies the technical principle "one owner per value".
 
 A tag pushed by hand is served by `go get` at once, so a tag whose commit lacks its
 heading is burnt, not fixed. The heading on a gate-passed `main` commit is the trigger
@@ -244,7 +251,7 @@ instead: the tag can land only there, save a patch CI cuts, whose tag lands on a
 that passed its own tree's `docker build .` (decision "CI releases each update to what a
 release carries at once, as a fejkdata patch cut from the last release's tag"). The GitHub
 release the same job publishes keeps one text as its body and is where prebuilt
-binaries attach.
+binaries attach. Valid while `go get` serves a pushed tag at once.
 
 A heading is spelled `## Unreleased` or `## 0.5.0 - 2026-11-20`. Keep a Changelog puts
 brackets around the name to link it to a comparison URL, and this changelog has no such
@@ -261,7 +268,7 @@ consumer's `sv_SE/person.json` is what every shipped reference into `person` rea
 `New` fails on shipped data the consumer never wrote when that file lacks a field those
 references read. Accepted: overriding is the point of layering, the error names the
 reference and the field, and the fix is the consumer's file carrying the fields the
-shipped tree reads.
+shipped tree reads. Valid while references bind against the merged tree.
 
 A `--data-path` category replaces a shipped one without saying so, against goal 11.3, until `todo.md` item 181 ends it.
 
@@ -281,13 +288,15 @@ stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a tera
 loaded without complaint. A byte estimate would need every builtin to declare a width to
 fence a shape no data comes near, and the harm lands on the author who wrote it. Serves
 goal 6.4: a template that asks for too many renders fails at load, not mid-render.
+Valid while no shipped data comes near a render that large.
 
 ## 64-bit targets only
 
-2026-09-02, Lilleman auf Larv.
+2026-09-02, Lilleman auf Larv. Applies KISS.
 
 The gate builds amd64, and the buffer sizing a render pre-computes (renders × bytes)
 assumes a 64-bit int; on a 32-bit target it could overflow and panic.
+Valid while a render's buffer sizing assumes a 64-bit `int`.
 
 ## A constant zero divisor is a load error; in a string column a divisor that is not constant prints `Inf`
 
@@ -302,18 +311,19 @@ draw — catching it needs zero-absorbing algebra for a shape nobody writes. A [
 instead and refuses a divisor it cannot keep from zero. In a string column, an operand that
 is sometimes not a number loads, and prints `NaN` on each draw where it is not one. `Inf`
 and `NaN` in a string column work against goals 6.1 and 4 until `todo.md` item 81
-refuses them there too.
+refuses them there too. Valid while nobody writes a divisor such as `b*c` with `b` fixed at `0`.
 
 ## Samples say what they emit, transforms what they do
 
-2026-09-02, Lilleman auf Larv.
+2026-09-02, Lilleman auf Larv. Serves goal 5.6.
 
 `{upper(2)}` is two letters, `{uppercase(x)}` is `x` upper-cased; one name for both
 would turn on whether the argument looks like a number.
+Valid while a sample and a transform each take one argument, so one name would read two ways.
 
 ## A record is a template seen as columns; a Go struct is the one second schema
 
-2026-09-15, Lilleman auf Larv.
+2026-09-15, Lilleman auf Larv. Serves goal 2.2.
 
 A template's `format` composes its fields into one string; `FakeRecord` and `--format`
 project the same fields as columns. Two views of one dataset, so a record author writes
@@ -325,6 +335,7 @@ already written that schema: the fields name the columns and their types are the
 datatypes, so a tag says only what to draw: a `datatype` in it loads where it names the
 one the Go type sets, and is refused where it names another. The Go type is a struct column's one datatype, so its items need
 not agree on one among themselves; each must only hold that type.
+Valid while a Go caller's struct already states the columns and their types.
 
 ## A struct's records follow Go's field access, and compile on first use
 
@@ -334,6 +345,7 @@ The fields an embedded struct promotes are the struct's own — `e.First`, as
 `encoding/json` and SQL mappers read them — so they are columns of its record and share
 its names: one tag may bind `{/person as p}{p.first}` and another read `{p.sex}` (goal 4.3),
 while a path tag draws afresh as `{/path}` does (goal 5.2).
+Valid while `encoding/json` reads a promoted field as the struct's own.
 
 A tagged field that
 another field hides is refused, not dropped. A named
@@ -350,25 +362,26 @@ handle is needed, as the cache already compiles once.
 
 A reference back into a category, `{/users.first}` inside `users`, is a fresh draw, as
 every `{…}` is; only a cycle is refused. A record's column fences run at `New` too, so a category that loads renders as a value and as a record alike.
+Valid while every `{…}` draws afresh (goal 5.2).
 
 ## A record's column set is fixed before the first draw
 
-2026-09-04, Lilleman auf Larv.
+2026-09-04, Lilleman auf Larv. Serves goal 6.4.
 
 Only a category-level template is a record: a path descending into a field, or naming a
 folder or a choice of more than one item, errors. A tail may pass through a choice whose variants carry
 different fields, so the columns — and with them the CSV header written once ahead of
 every row — would vary per draw. A fixed column set is what the CSV and `INSERT`
 contracts rest on, so the restriction holds even where a particular choice would happen
-to agree.
+to agree. Valid while a CSV run writes one header ahead of every row.
 
 ## Null is a `null` item, not a rate
 
-2026-09-15, Lilleman auf Larv.
+2026-09-15, Lilleman auf Larv. Applies KISS.
 
 A null is one more outcome of a column's draw, so a choice's weights skew it like any
 other; a null-rate option would be a second way to state odds. Outside a record column a
-null renders `""`.
+null renders `""`. Valid while a choice's weights are how a draw states its odds.
 
 ## A typed column holds one value, not composed text
 
@@ -377,16 +390,17 @@ load, and composed text is not proven.
 
 Its bounds come from a literal or a call's arguments, so a load error names a real
 value and a range check is one comparison: `1{digits(2)}` is refused in a typed column,
-where `{int(100,199)}` states its range.
+where `{int(100,199)}` states its range. Valid while composed text is not proven at load.
 
 ## A column that only reads one reference or name is the column it reads
 
-2026-09-15, Lilleman auf Larv.
+2026-09-15, Lilleman auf Larv. Serves goal 5.
 
 `{/src.score}` renders exactly what `src.score` draws, and so do `{s.score}` where `s` is
 bound to `/src` and `{p}` where `p` is bound to the column `place` of its own record, so it
 takes that column's datatype and null. A `datatype` of its own, `string` included, wins
 over the one it reads: the one way to type a column someone else wrote.
+Valid while such a column renders exactly what the column it reads draws.
 
 It reads through a field as well: `{p.id}` where `p` binds a record whose `id` is an integer is
 an integer column, and where `p` binds a choice of templates each with an `id`, every item's `id`
@@ -394,17 +408,18 @@ must agree on datatype, or the load fails as it does for a column's own items; o
 
 ## `Column` carries text, not a Go value
 
-2026-09-15, Lilleman auf Larv.
+2026-09-15, Lilleman auf Larv. Applies KISS.
 
 `Value` is the rendered string beside `DataType` and `Null`, which each serializer
 writes as the load check proved it; a `Value any` would hand every caller a type switch.
+Valid while a serializer can write the rendered string as the load check proved it.
 
 ## A unit takes the stem of what it is, and a file the stem of the units it holds
 
 2026-09-29, Lilleman auf Larv.
 
 Code health wants a name to reach one unit: `levelDraw` is what a pick drew at one level, `readValue` what
-a read drew.
+a read drew. Valid while code health counts reading cost.
 
 ## One name, one meaning
 
@@ -425,6 +440,7 @@ and revised 2026-11-04; valid while code health counts reading cost.
 CI load, while time varies with the machine and its neighbours. A rendering slowdown
 almost always costs an allocation too (a lost pre-size, a per-item map, an extra copy).
 The benchmark suite (the README's Development) reports time for a human, not as a pass/fail gate.
+Valid while a rendering slowdown almost always costs an allocation.
 
 A case guarding against one allocation per render, such as a render's scope reaching the
 heap, holds at its baseline with no margin: from a baseline of
@@ -438,23 +454,25 @@ heap, holds at its baseline with no margin: from a baseline of
 objects would cost it a second; a TSV is one allocation whose cells are substrings, and
 the JSON says only how a row is composed. The TSV sits beside its category file, named
 by `rows`, so a data directory stays a directory of categories, and one nothing names is
-ignored.
+ignored. Valid while `New` allocates once per node.
 
 ## `parent` names the link column and the table alike
 
-2026-09-17, Lilleman auf Larv.
+2026-09-17, Lilleman auf Larv. Serves goal 5.
 
 One word says both, so a child table sits in its parent's folder and links on a column
 of the parent's name; the geo plan wants exactly that, and a table needing another
 folder or another column name would be asking for a second spelling.
+Valid while no table needs a parent in another folder or a link column of another name.
 
 ## After a row, a path names a column or a linked table
 
-2026-09-17, Lilleman auf Larv.
+2026-09-17, Lilleman auf Larv. Serves goal 5.4.
 
 `locality[Lund].address`, a template beside the family under a selected row, is refused
 today; admitting it later is additive, since a refused spelling gains a meaning and no
 accepted one changes, so the door stays open for the address records the plan describes.
+Valid while admitting it later stays additive.
 
 ## A selected row is fixed, not drawn
 
@@ -477,6 +495,8 @@ renders `Stockholm / Helsinki`, and two items of one choice may select different
   one step down describe one row.
 - A route through another row is another path to the same data, not a second spelling:
   `city[Oslo]..country.name` and `country[NO].name` both load.
+
+Valid while goal 5.4 has `..` go up one level.
 
 ## A table selects by one key column, a code, never a free-form name
 
@@ -504,7 +524,7 @@ A descendant is drawn inside the nearest pinned ancestor, so every ancestor row 
 lead to a row at every level below it, or a render could find nothing to draw. A geo
 import keeps that true by dropping a locality with no street or no postal code, and
 logging each one. Drawing outside the ancestor instead would break the consistency the
-link exists for without saying so.
+link exists for without saying so. Valid while a descendant is drawn inside its nearest pinned ancestor.
 
 What a municipality or region left with no locality means differs by country.
 `geo-dk.py`, `geo-fi.py`, `geo-no.py` and `geo-se.py` ship the whole country, so such a
@@ -514,18 +534,19 @@ drops the county and counts it, and drops a state with no county and names it.
 
 ## A table is a record of string columns
 
-2026-09-17, Lilleman auf Larv.
+2026-09-17, Lilleman auf Larv. Applies KISS.
 
 Its columns are the CSV header and the `INSERT` column list, fixed by the TSV header, so
 a table is a record by construction; every column is a string until a typed column
-option earns its place.
+option earns its place. Valid while no table needs a column that is not a string.
 
 ## Two categories may name one TSV
 
-2026-09-17, Lilleman auf Larv.
+2026-09-17, Lilleman auf Larv. Applies the technical principle "one owner per value".
 
 Each is a view of the file with its own format and options, at the cost of holding the
 rows twice, which is what a category over a register with two natural formats asks for.
+Valid while a second view of one register is worth holding its rows twice.
 
 ## A cell may read a reference, and each row its own
 
@@ -557,7 +578,7 @@ providing `geo.SE`'s paths, and without one `sv_SE.address` fails at first reach
 them; a data package imports only the packages it reads. A locale that reads another locale of its
 own country, as `nn_NO` reads `nb_NO` (revised 2026-11-14, Lilleman auf Larv), imports that
 one instead, and reaches the country's `geo` package through the other's `Modules()`:
-`nnno` imports `nbno` and not `geono`.
+`nnno` imports `nbno` and not `geono`. Valid while the shipped data is Go packages a program imports (goal 3.2).
 
 ## A locale's `address` binds its country's record once and prints it whole
 
@@ -571,12 +592,12 @@ address printed. Valid while a record cannot read another whole and keep its col
 
 ## `--list` stays a plain list of paths
 
-2026-09-18, Lilleman auf Larv.
+2026-09-18, Lilleman auf Larv. Serves goal 9.
 
 It is what a script reads, so every line has to be a path that `Fake` takes; a marker
 for the tables a `[selector]` follows, or a legend above them, would make the output
 something to parse before use. `--help` names the selector spelling instead, and the
-Table section teaches it.
+Table section teaches it. Valid while a script reads `--list`'s output as paths.
 
 ## A layout is always quoted
 
@@ -587,27 +608,28 @@ A layout may carry the comma that separates arguments,
 layout could be quotes printed in the output, so both are refused, naming the
 single-quoted spelling. The layout is Go's reference time because the
 library renders with it and a Go caller already knows it; its names are English, and a
-locale's own month and weekday names are data.
+locale's own month and weekday names are data. Valid while a layout is Go's reference time, which reads like a date.
 
 ## A title is a table under `sex`
 
-2026-09-18, Lilleman auf Larv.
+2026-09-18, Lilleman auf Larv. Serves goal 4.3.
 
 A prefix drawn apart would put `Mr` on a record whose `sex` column says `female`, which
 is the disagreement the record exists to prevent; the tables this set already has are
 what a title needs, so `en_US.title` links to `sex` as `first-name` does. Swedish and Norwegian have no
 everyday sexed honorific, so `sv_SE.title` and `nb_NO.title` are tables as well but carry no `parent`.
 A title table's weight column is `share`, not the `count` a name table carries, because the values
-are a curated proportion rather than bearers anyone counted.
+are a curated proportion rather than bearers anyone counted. Valid while a title can depend on the person's sex.
 
 ## A table owns the spelling of a selector on it
 
-2026-09-18, Lilleman auf Larv.
+2026-09-18, Lilleman auf Larv. Serves goal 6.
 
 A reference reaches a table by a path that carries no selector — `sv_SE.address` reads
 `geo.SE.locality` through its template — so the walk that reached it cannot say where
 a reader would type a selector. The table's own location can, which is why it keeps its
 path, and why an error names `geo.SE.municipality[1281]` rather than `municipality[1281]`.
+Valid while a reference reaches a table by a path that carries no selector.
 
 ## `New` requires `WithToday`, and `--today` defaults to the system's date
 
@@ -622,20 +644,21 @@ promise that the data never will. Valid while goal 12.1 stands.
 
 ## A table whose register publishes no frequency draws evenly
 
-2026-09-20, Lilleman auf Larv.
+2026-09-20, Lilleman auf Larv. Serves goal 4.1.
 
 `misc.httpmethod`, `misc.port`, `misc.httpstatus`, `misc.mimetype` and `misc.tld` weigh
 every row alike, so GET is a ninth of the methods drawn. Where a register publishes a
 frequency it is read, as `misc.timezone` reads GeoNames populations and
-`sv_SE.first-name` SCB bearers.
+`sv_SE.first-name` SCB bearers. Valid while these registers publish no frequency.
 
 ## `List` advertises direct descents only
 
-2026-09-17, Lilleman auf Larv.
+2026-09-17, Lilleman auf Larv. Serves goal 5.
 
 `region.municipality.locality` is listed, and `region.locality` resolves too but is not:
 the set of every descent through a chain of five tables is every subsequence of it, and
 the direct chain is the one a reader can predict from the tables' parents.
+Valid while listing every descent through a chain of tables would bury the direct one.
 
 ## A path draws through its compiled steps
 
@@ -722,7 +745,7 @@ and `todo.md` item 214 check each against Ethnologue's country pages before it s
 record the result here. A locale no work has started on is never planned into an earlier
 release than one of an earlier region that no work has started on either. Within a release,
 the plan's scores order the locales, whatever their region. Each locale carries goal 3.1's categories, and its `address`
-reads its country's `geo/` tree by reference.
+reads its country's `geo/` tree by reference. Valid while goal 3.1 orders locales by region.
 
 ## A country with no open address register covering it whole takes OpenStreetMap's streets
 
@@ -757,7 +780,7 @@ change of path. GoReleaser pushes there, and a job of its own copies the image t
 Hub, so a Docker Hub failure holds up no other channel. GHCR also serves CI on shared
 runners, which Docker Hub's per-IP limit on anonymous pulls blocks. Leaving Docker Hub
 costs each user an edit of every `docker run` line and pinned script that names the bare
-`larvit/fejkdata`.
+`larvit/fejkdata`. Valid while Docker Hub is Docker's default registry.
 
 ## A known vulnerability in the Go version or a required module blocks a release, even in code fejkdata never calls, and blocks no merge
 
@@ -864,7 +887,7 @@ Valid while each name keeps its own pick.
 2026-11-19, the maintainer: "we want to use open licenses in general". Serves goal 4.1. A source under an open
 licence is taken, CC BY-SA 4.0 and ODbL included. `DATA-LICENSES.md` names its licence and attribution, and the
 README says what share-alike asks of a user. This ends the earlier refusal of share-alike data
-for streets and for `et_EE`'s names.
+for streets and for `et_EE`'s names. Valid while the maintainer wants open licences.
 
 ## A `hidden` field writes no column and is left out of the listing
 
@@ -1034,7 +1057,7 @@ Valid while a shipped table is a TSV, and the shipped data may grow by several t
 
 ## Bulk speed comes from fewer allocations, a higher GC target and rows rendered on every CPU, and a weighted draw stays a binary search over cumulative weights
 
-2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 8.2, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 468 and 473; the rows rendered on every CPU have shipped.
+2026-11-14, the agent shipping item 466, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 8.2, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 468 and 473; the rows rendered on every CPU have shipped.
 
 In a CPU profile of the README's eight-column record, garbage collection took about 19%, `mallocgc` 16%, string-keyed maps about 20% and the weighted draw 3.2%. On one ten-column US record fejkdata wrote 79 to 85 thousand rows a second and gofakeit 426 to 465 thousand, whose rows don't hold together. The path, in order:
 
@@ -1084,7 +1107,7 @@ Valid while a serializer returns a string and no shipped path draws a NUL.
 
 ## A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`
 
-2026-11-26. Goal 1: a user fills a customer table with numbers of one kind by path, in any locale.
+2026-11-26, the agent shipping item 598. Goal 1: a user fills a customer table with numbers of one kind by path, in any locale.
 
 `phone-mobile` and `phone-fixed` named prefix tables in `da_DK`, `de_DE`, `fi_FI`, `fr_FR`, `lt_LT` and `nb_NO`, so item 558 named the full numbers `mobile` and `landline`. Its panel of five readers (a hand fixture author, a coding agent, a validator-facing author, a Python test author and a bulk fixture author) put `mobile` first (three), `mobile-number` (one) or `phone-mobile-number` (one), and each proposed renaming the tables.
 
