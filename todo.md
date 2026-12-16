@@ -39,6 +39,7 @@
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
 | 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 2 | 2 | 1 | 3 | 4 | code health by 2 | 33.3 |
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
+| 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
@@ -888,6 +889,26 @@ Touches:
 - `internal/engine/load/name.go`: `opensScope`
 - `internal/engine/entry.go`: `loadOn` (small)
 - `internal/engine/doc.go`: `lines 10-26` (small)
+
+### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
+
+The `reading-cost` tool reported on 2026-12-16 that the last 5 chunks' median is 103234 new input tokens before their first commit, against 68700 for the 5 before them. `docs/reading-cost.md` holds the figures.
+
+The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `data/locales_test.go` 4, `uniquerows.go` 4.
+
+Make these cheaper to read before a first commit: a chunk should find what it needs in a smaller part of each file. The comprehension seats found `poolCount.count` and `descentOf` in `internal/engine/fence/unique.go` hard to read; make them easier to read too. Which part of `README.md`, `docs/decisions.md`, `CHANGELOG.md` and the test files changes is not predictable before the chunk measures what its readers look for, so those are listed whole.
+
+Touches:
+- `README.md`
+- `docs/decisions.md`
+- `unique_column_test.go`
+- `internal/engine/load/template.go`
+- `data_test.go`
+- `internal/engine/fence/unique.go`: `poolCount.count`, `descentOf`
+- `CHANGELOG.md`
+- `data-import/sex_population_test.py`
+- `data/locales_test.go`
+- `uniquerows.go`
 
 ### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
 
