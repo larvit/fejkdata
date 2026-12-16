@@ -61,7 +61,7 @@
 //     at a level, the variant and the value read, at the slot of the level's key:
 //     `tree.PickSlots`, `load.placeFreshReads`, `render.levelDraw`.
 //   - pin — fixing which row of a table one path, or one named pick, uses:
-//     `tree.PinSet`, `render.namedPick.pins`, `render.followStep`.
+//     `tree.Pins`, `render.namedPick.pins`, `render.followStep`.
 //   - link — a table's tie to its parent table, each row to its parent row:
 //     `load.linkParent`.
 //   - family — a table and every table reaching it through a chain of parent

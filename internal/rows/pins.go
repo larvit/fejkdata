@@ -7,7 +7,7 @@ import (
 )
 
 type pin[O any] struct {
-	t   *Table[O]
+	t   *Rows[O]
 	row int
 }
 
@@ -15,10 +15,10 @@ type pin[O any] struct {
 type Pins[O any] struct {
 	inline [8]pin[O] // sized so a render over a country's five-deep geo tree stays off the heap
 	used   int
-	spill  map[*Table[O]]int
+	spill  map[*Rows[O]]int
 }
 
-func (p *Pins[O]) Pinned(t *Table[O]) (int, bool) {
+func (p *Pins[O]) Pinned(t *Rows[O]) (int, bool) {
 	for _, q := range p.inline[:p.used] {
 		if q.t == t {
 			return q.row, true
@@ -29,7 +29,7 @@ func (p *Pins[O]) Pinned(t *Table[O]) (int, bool) {
 }
 
 // MustRow is the row pinned for t; the caller must have pinned one.
-func (p *Pins[O]) MustRow(t *Table[O]) int {
+func (p *Pins[O]) MustRow(t *Rows[O]) int {
 	r, ok := p.Pinned(t)
 	if !ok {
 		panic(invariant.Broken("no row of %s is pinned", t.segment))
@@ -37,14 +37,14 @@ func (p *Pins[O]) MustRow(t *Table[O]) int {
 	return r
 }
 
-func (p *Pins[O]) add(t *Table[O], r int) {
+func (p *Pins[O]) add(t *Rows[O], r int) {
 	if p.used < len(p.inline) {
 		p.inline[p.used] = pin[O]{t, r}
 		p.used++
 		return
 	}
 	if p.spill == nil {
-		p.spill = map[*Table[O]]int{}
+		p.spill = map[*Rows[O]]int{}
 	}
 	p.spill[t] = r
 }
@@ -52,7 +52,7 @@ func (p *Pins[O]) add(t *Table[O], r int) {
 // pin pins row r of t, and the rows of t's ancestors it links to. It checks nothing, so r must
 // agree with the row p pins of nearestPinned(t): ask clash first, as PinRow does, or draw r inside
 // it, as DrawIn does.
-func (p *Pins[O]) pin(t *Table[O], r int) {
+func (p *Pins[O]) pin(t *Rows[O], r int) {
 	for stop := p.nearestPinned(t); t != stop; t = t.parent {
 		p.add(t, r)
 		if t.parent != stop {
@@ -63,7 +63,7 @@ func (p *Pins[O]) pin(t *Table[O], r int) {
 
 // nearestPinned is the first of t and its ancestors p pins, where pinning a row of t stops; nil
 // where none is.
-func (p *Pins[O]) nearestPinned(t *Table[O]) *Table[O] {
+func (p *Pins[O]) nearestPinned(t *Rows[O]) *Rows[O] {
 	for ; t != nil; t = t.parent {
 		if _, ok := p.Pinned(t); ok {
 			return t
@@ -74,7 +74,7 @@ func (p *Pins[O]) nearestPinned(t *Table[O]) *Table[O] {
 
 // clash is the table whose pinned row keeps row r of t out: t itself pinned to another row, or the
 // nearest ancestor pinned to a row r is not inside; nil where none does.
-func (p *Pins[O]) clash(t *Table[O], r int) *Table[O] {
+func (p *Pins[O]) clash(t *Rows[O], r int) *Rows[O] {
 	if pr, ok := p.Pinned(t); ok && pr != r {
 		return t
 	}
@@ -87,7 +87,7 @@ func (p *Pins[O]) clash(t *Table[O], r int) *Table[O] {
 }
 
 // PinRow pins row r of t where it agrees with the rows pinned before it.
-func (p *Pins[O]) PinRow(t *Table[O], r int) error {
+func (p *Pins[O]) PinRow(t *Rows[O], r int) error {
 	switch a := p.clash(t, r); {
 	case a == t:
 		pr, _ := p.Pinned(t)
@@ -100,7 +100,7 @@ func (p *Pins[O]) PinRow(t *Table[O], r int) error {
 	return nil
 }
 
-func (p *Pins[O]) Select(t *Table[O], sel string) (int, error) {
+func (p *Pins[O]) Select(t *Rows[O], sel string) (int, error) {
 	r, err := t.find(sel, p)
 	if err != nil {
 		return 0, err
@@ -109,7 +109,7 @@ func (p *Pins[O]) Select(t *Table[O], sel string) (int, error) {
 }
 
 // inside keeps the rows of t that sit inside every pinned ancestor.
-func (p *Pins[O]) inside(t *Table[O], rows []int) []int {
+func (p *Pins[O]) inside(t *Rows[O], rows []int) []int {
 	for a := t.parent; a != nil; a = a.parent {
 		pa, ok := p.Pinned(a)
 		if !ok {
@@ -127,7 +127,7 @@ func (p *Pins[O]) inside(t *Table[O], rows []int) []int {
 }
 
 // Above is a pin set holding the rows p pins of t and its ancestors, and none below them.
-func (p *Pins[O]) Above(t *Table[O]) *Pins[O] {
+func (p *Pins[O]) Above(t *Rows[O]) *Pins[O] {
 	q := new(Pins[O])
 	for ; t != nil; t = t.parent {
 		if r, ok := p.Pinned(t); ok {

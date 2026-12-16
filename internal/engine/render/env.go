@@ -104,7 +104,7 @@ type Row struct {
 
 // at returns the env n renders in, n being the leaf of a path whose rows sit in pins; where n
 // is a table's row or column, the env carries the row pins holds for that table.
-func (env renderEnv) at(n tree.Node, pins *tree.PinSet) renderEnv {
+func (env renderEnv) at(n tree.Node, pins *tree.Pins) renderEnv {
 	switch n := n.(type) {
 	case *tree.TableRow:
 		env.row = Row{Table: n.Table(), Index: pins.MustRow(n.Table().Rows())}

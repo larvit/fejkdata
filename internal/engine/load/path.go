@@ -59,7 +59,7 @@ func noChild(n tree.Node, seg string) error {
 // how many of tail's first segments head stands for. An error names a level as head, then tail's
 // segments after those, up to that level.
 type compiledPath struct {
-	pins      tree.PinSet
+	pins      tree.Pins
 	lastTable *tree.Table
 	head      string
 	headSpans int

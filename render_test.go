@@ -69,7 +69,7 @@ func nodeSwitches(tbl *tree.Table) map[string]func(tree.Node) {
 		"Contained":   func(n tree.Node) { load.Contained(n) },
 		"Paths":       func(n tree.Node) { load.Paths(n) },
 		"render": func(n tree.Node) {
-			var pins tree.PinSet
+			var pins tree.Pins
 			s := emptyGenerator(1).drawState
 			tbl.Rows().DrawIn(s, &pins)
 			render.Pinned(s, n, &pins)

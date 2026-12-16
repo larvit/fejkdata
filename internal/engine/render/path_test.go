@@ -17,7 +17,7 @@ func TestDrawFreshPanicsOnAStepItsNodeLacks(t *testing.T) {
 		}
 	}()
 	plain := tree.NewTemplate(tree.TemplateSyntax{Format: "plain"})
-	drawFresh(drawstate.New(1, time.Time{}), plain, []tree.PathStep{{Kind: tree.StepField, Name: "f"}}, &tree.PinSet{})
+	drawFresh(drawstate.New(1, time.Time{}), plain, []tree.PathStep{{Kind: tree.StepField, Name: "f"}}, &tree.Pins{})
 }
 
 func TestDrawSiblingRefusesATableStep(t *testing.T) {
