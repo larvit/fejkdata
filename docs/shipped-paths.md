@@ -2915,12 +2915,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sv_SE.company.registered` | invented | `Storäng Stendal Handelsbolag` | legal-form weights, name shapes and words from Bolagsverket |
 | `sv_SE.company.registered.legal` | invented | `Handelsbolag` | legal-form weights, name shapes and words from Bolagsverket |
 | `sv_SE.date` | invented | `1971-11-05` | hand-written |
-| `sv_SE.email` | invented | `varmorn2024@example.net` | the locale's names and hand-written words, at example domains |
+| `sv_SE.email` | invented | `varmorn2024@test.example.org` | the locale's names and hand-written words, at example domains |
 | `sv_SE.email.domain` | invented | `dev.example.se` | the locale's names and hand-written words, at example domains |
 | `sv_SE.email.local` | invented | `doot14` | the locale's names and hand-written words, at example domains |
 | `sv_SE.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
-| `sv_SE.email.reserved` | invented | `varmorn2024@example.net` | the locale's names and hand-written words, at example domains |
-| `sv_SE.email.unique` | invented | `varmorn2024.1@example.net` | the locale's names and hand-written words, at example domains |
+| `sv_SE.email.reserved` | invented | `varmorn2024@test.example.org` | the locale's names and hand-written words, at example domains |
+| `sv_SE.email.unique` | invented | `varmorn2024.1@test.example.org` | the locale's names and hand-written words, at example domains |
 | `sv_SE.first-name` | real | `Vinston` | SCB's names with at least two bearers |
 | `sv_SE.first-name.count` | real | `120` | SCB's names with at least two bearers |
 | `sv_SE.first-name.name` | real | `Vinston` | SCB's names with at least two bearers |
