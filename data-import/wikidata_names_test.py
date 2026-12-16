@@ -60,6 +60,11 @@ class Bearers(unittest.TestCase):
 	def test_a_name_of_any_kind_of_family_name_is_asked(self) -> None:
 		self.assertIn("wdt:P31/wdt:P279* wd:Q101352", query(wikidata_names.question(["Oconnell"], "en", "Q30")))
 
+	def test_given_names_are_counted_by_the_people_bearing_them_as_a_first_name(self) -> None:
+		text = query(wikidata_names.question(["José"], "es", "Q29", wikidata_names.GIVEN))
+		self.assertIn("wdt:P31/wdt:P279* wd:Q202444", text)
+		self.assertIn("?p wdt:P735 ?n; wdt:P27 wd:Q29.", text)
+
 	def test_labels_over_the_batch_go_in_several_questions(self) -> None:
 		asked: list[bytes] = []
 
