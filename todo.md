@@ -17,11 +17,10 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a27ae0-929c-75dc-82b2-0ec652babdae | 0.10.0 |  |  | **Check the pool a unique column counts and lists against the values seeded draws print, over a generated set of columns, in the test suite.** | 3 | 1 | 1 | 3 | 4 | 5 by 4, code health by 2 | 45.3 |
-| 834 | 0.10.0 |  |  | **Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.** | 4 | 2 | 2 | 6 | 8 | 1 by 5, 12.3 by 1 | 2.1 |
-| 837 | 0.10.0 | 834 | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
-| 838 | 0.10.0 | 834 | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
-| 836 | 0.10.0 | 834 | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
-| 843 | 0.10.0 | 834 | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 14.2 |
+| 837 | 0.10.0 |  | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
+| 838 | 0.10.0 |  | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
+| 836 | 0.10.0 |  | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
+| 843 | 0.10.0 |  | decision | **Refuse at load, in the library and the packages too, a `unique` column whose template declares more rows than its pool allows.** | 2 | 1 | 2 | 3 | 2 | 4 by 1, 1 by 1 | 14.2 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
 | 01a27b0a-0d31-7529-a552-6a7da1ac6ed8 | 0.10.0 |  |  | **Report every field whose compile refuses it in one error, so a struct with two `unique` tags, or a record with two misplaced `unique` keys, names both.** | 2 | 1 | 1 | 2 | 3 | 5 by 2 | 8.9 |
 | 01a27ae0-9355-72e2-bfb2-eb1646334ecf | 0.10.0 |  |  | **Count a name bound by a plain draw of a weighted table without the rows of weight 0, so a unique column whose zero-weight row holds an uncountable cell loads.** | 2 | 1 | 1 | 2 | 2 | 5 by 1 | 6.0 |
@@ -398,38 +397,6 @@ An outside reviewer of the unique column found eight cases on 2026-12-15 where t
 
 Touches:
 - `unique_pool_count_test.go`
-
-### 834. Let a record column carry `"unique": true`, so no two rows of a run print the same value: a pool small enough to list is dealt in a seeded shuffle, a larger one redrawn on a collision, and a run asking for more values than the pool holds is refused at load, naming `{seq()}` as the fix.
-
-The maintainer asked for it on 2026-12-08: a pool of 1000 names drawn with `--repeat 1000` and `unique` must print exactly those 1000, each once, in seeded random order, and a unique email column must fill a database's unique index without a counter in every address. Today `distinct N` keeps one render's members different, and nothing keeps rows apart; `email.unique` and `username.unique` do it only for two categories, by a counter. Item 836 removes them once this ships, and item 835 renames `distinct` to `unique`, so one word means "never the same value twice", scoped by where it is written: in a token, within one value; on a column, across the run's rows.
-
-- **Counting the pool at load.** A choice adds its members, leaving out weight 0; a format multiplies its tokens; a reference counts what it reaches, and a `where` what passes. A token whose values can't be counted, such as `float()`, a date, `calc` or a read of a parent row, makes the pool unknown, and `unique` on it is refused at load (goal 5.4). A `{seq()}` makes it unbounded. The count is of draw paths, an upper bound on distinct texts, since two paths may print one text (an empty separator, a word in two lists). sv_SE's `email` counts about 1.0 million paths.
-- **A pool small enough to list** (a limit the chunk measures, such as 65 536 paths) is listed once, deduplicated by text, and dealt in a shuffle seeded from the run's seed and the column, by weight without replacement. `--repeat` equal to the pool's size prints every value once.
-- **A larger pool** is drawn as today, and a value already printed is redrawn, the attempt seeded from the run's seed, the row number and the attempt, so the bytes don't depend on the number of CPUs (goal 9, items 469 and 827): rows render in parallel, and one pass in row order redraws the rows that collide. A row that fails a bounded number of redraws stops the run with an error naming the row and `{seq()}`.
-- **Refused at load** where the run's row count is known and exceeds half the counted pool, or the listed pool for a small one. The error names the column, the pool's count and the row count, and the fix: add a `{seq()}` to the column, as in `{/sv_SE.email.local}.{seq(email)}@{/sv_SE.email.domain}`.
-- **Memory.** The run keeps a 64-bit hash of each printed value, about 8 bytes a row; a hash collision costs a needless redraw, deterministic still. The README states the bound.
-- **Scope.** Across one template's rows in a run: `--repeat`, `--emit` (each template on its own), `FakeRecord` through one `RecordTemplate`, and the npm and Python `repeat`. Not across separate runs; the README says to add an offset with `calc` for that. It doesn't replace item 407: a dealt choice in exact counts is a different promise. Item 588, each row of a table drawn once, becomes `unique` on a column reading the table; say so in its detail or drop it.
-- A template option reserves a field name, so `unique` is one, as `datatype` is.
-
-Touches:
-
-- `internal/engine/load/template.go`: `readOptions`, `isOption` (small), `optionPhrase` (small)
-- `internal/engine/load/unique.go`
-- `internal/engine/load/unique_test.go`
-- `internal/engine/tree/node.go`: `Template` (small)
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/unique_test.go`
-- `internal/engine/render/record.go`: `Record`
-- `internal/engine/render/unique.go`
-- `internal/drawstate/drawstate.go`: `State`, `New` (small)
-- `record.go`: `RecordTemplate`, `RecordTemplate.Fake`, `Generator.NewRecordTemplate` (small)
-- `record_test.go`
-- `run.go`: `runOf.records`, `FakeRun` (small)
-- `run_test.go`
-- `cli/records.go`: `invocation.recordStream`, `writeRecords`
-- `cli/records_test.go`
-- `npm-package/wasm/records.go`: `drawRecords`, `drawRows`
-- `README.md`: `### Records`, `### Load into a database`
 
 ### 837. Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.
 
