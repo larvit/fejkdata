@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 837 | 0.10.0 |  | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 838 | 0.10.0 |  | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 836 | 0.10.0 |  | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
@@ -388,30 +387,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 837. Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.
-
-The maintainer asked for it on 2026-12-08: item 834 refuses a `unique` column whose run asks for more than half the pool it counts, and the README's first example is a million rows, so a few more values in each list multiply into many more combinations. sv_SE's `email` counts about 1.0 million draw paths today: 76 936 local parts times 13 domains, 70 560 of them `first.last`. Its `n` suffix list holds 6 values; 12 doubles the first form's share.
-
-- Add values that look as real as the ones there (goal 3.3): common name forms and separators of the locale, plausible number suffixes such as birth years, and for `email` more of the reserved and `example` domains, never a domain that reaches a real mailbox.
-- Adding a value to a list is a minor change, and changing what a seed draws is allowed in any release; the CHANGELOG says seeded output changes.
-- A test asserts each locale's count with item 834's pool count, so a later edit that shrinks a pool fails the gate.
-
-Touches:
-
-- `data/da_DK/email.json`
-- `data/de_DE/email.json`
-- `data/en_US/email.json`
-- `data/et_EE/email.json`
-- `data/fi_FI/email.json`
-- `data/fr_FR/email.json`
-- `data/lt_LT/email.json`
-- `data/lv_LV/email.json`
-- `data/nb_NO/email.json`
-- `data/nn_NO/email.json`
-- `data/sv_SE/email.json`
-- `data/locale_email_pool_test.go`
-- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 838. Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.
 
