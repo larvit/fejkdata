@@ -82,7 +82,7 @@ In [docs/decisions.md](docs/decisions.md):
 - An error is a contract by what it names, not its bytes
 - A load reports every mistake at once
 - Formats are checked after all data is loaded, so their errors name the category
-- Raising the lowest supported Go is a major
+- The lowest supported Go is raised when needed, by a minor before 1.0.0 and by a major from then on
 - The format check runs on the latest Go only
 - The changelog heading is the one spelling of a release; CI cuts the tag
 - A `--data-path` override rebinds every reference to the category it replaces
