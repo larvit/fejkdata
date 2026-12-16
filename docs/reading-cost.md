@@ -4700,3 +4700,37 @@ Read most (opens and searches):
 - `docs/locales/bg_BG.md` 2
 - `internal/engine/fence/iddate.go` 2
 - `internal/builtinfunc/egn.go` 1
+
+## Reading cost, chunk 7fa7038360be, finished 2026-12-16T19:35:31Z
+
+70269 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 5
+- `CHANGELOG.md` 4
+- `docs/locales/de_AT.md` 2
+- `docs/locales/fr_LU.md` 2
+- `docs/locales/is_IS.md` 2
+- `docs/locales/lv_LV.md` 2
+- `compose.yaml` 1
+- `docs/locales/cs_CZ.md` 1
+- `internal/builtinfunc/idoperand.go` 1
+- `npm-package/README.md` 1
+
+## Reading cost, chunk e9943263e338, finished 2026-12-16T19:48:28Z
+
+84475 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data/locales_test.go` 7
+- `data/lt_LT/username.json` 4
+- `data/locale_everyday_test.go` 3
+- `data/da_DK/email.json` 1
+- `data/da_DK/username.json` 1
+- `data/locale_email_test.go` 1
+- `data/locale_unique_test.go` 1
+- `data/lt_LT/email.json` 1
+- `data/lt_LT/person.json` 1
+- `data/nn_NO/email.json` 1
