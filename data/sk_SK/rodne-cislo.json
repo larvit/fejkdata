@@ -1,0 +1,8 @@
+{
+  "format": "{/sk_SK.sex as s}{rodnecislo(s.sex-digit.digit,birth)}",
+  "birth": [
+    { "format": "{born(0,17,'20060102')}", "weight": 1025875 },
+    { "format": "{born(18,64,'20060102')}", "weight": 3374851 },
+    { "format": "{born(65,99,'20060102')}", "weight": 1017446 }
+  ]
+}

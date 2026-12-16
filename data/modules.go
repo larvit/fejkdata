@@ -43,6 +43,7 @@ import (
 	nnno "github.com/larvit/fejkdata/data/nn_NO"
 	plpl "github.com/larvit/fejkdata/data/pl_PL"
 	ptpt "github.com/larvit/fejkdata/data/pt_PT"
+	sksk "github.com/larvit/fejkdata/data/sk_SK"
 	svse "github.com/larvit/fejkdata/data/sv_SE"
 )
 
@@ -95,6 +96,7 @@ var shipped = []struct {
 	{"nn_NO", nnno.FS, nnno.Modules},
 	{"pl_PL", plpl.FS, plpl.Modules},
 	{"pt_PT", ptpt.FS, ptpt.Modules},
+	{"sk_SK", sksk.FS, sksk.Modules},
 	{"sv_SE", svse.FS, svse.Modules},
 }
 
