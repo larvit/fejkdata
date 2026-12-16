@@ -213,12 +213,16 @@ func (p textProof) column(c *tree.TableColumn) string {
 	return ""
 }
 
+func (p textProof) word(text string) string {
+	if !slices.Contains(p.words, text) {
+		return fmt.Sprintf("it may print %q", text)
+	}
+	return ""
+}
+
 func (p textProof) fixed(text string) string {
 	if p.words != nil {
-		if !slices.Contains(p.words, text) {
-			return fmt.Sprintf("it may print %q", text)
-		}
-		return ""
+		return p.word(text)
 	}
 	if p.completed {
 		if !builtinfunc.EndsInDate(text, p.layout) {
