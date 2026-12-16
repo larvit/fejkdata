@@ -13,12 +13,12 @@ type Read struct {
 	head     string
 	tail     []string
 	// levels is the key of each level the steps pass, down to the leaf; a step's At indexes it. A
-	// fresh read's start at its head (FreshLevels), and a named read's at the start of its name's
-	// target, keyed "" (NamedLevels).
+	// fresh read's levels start at its head (FreshLevels), and a named read's at the start of its
+	// name's target, keyed "" (NamedLevels).
 	levels []PickKey
-	// bound is how many segments the steps walk before tail: none for a fresh read, whose steps
-	// start at its head, and each segment of its name's target's tail for a named read, whose steps
-	// start where that target does. So levels[bound+i] is the level that tail[:i] ends on.
+	// bound is how many segments the steps walk before tail. A fresh read's steps start at its
+	// head, so it is 0. A named read's steps start where its name's target does, so it is the
+	// length of that target's tail. So levels[bound+i] is the level that tail[:i] ends on.
 	bound  int
 	steps  []PathStep
 	leaves []Node // every node the path may land on, one per variant it passes

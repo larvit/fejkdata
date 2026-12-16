@@ -234,8 +234,7 @@ type tablePass struct {
 	child  *tree.Table
 }
 
-// routeThrough is how tail passes t, where fromRow means the previous route stepped into t from
-// a row of a table linked to it.
+// routeThrough is how tail passes t.
 func routeThrough(t *tree.Table, tail []string, fromRow bool) (tableRoute, error) {
 	sel, tail, err := splitSelector(t, tail)
 	if err != nil {

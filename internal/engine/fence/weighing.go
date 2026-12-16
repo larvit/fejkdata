@@ -42,7 +42,7 @@ func (w *weighing) keepAlone(key pooled, n tree.Node, v Pool, before []nameRead)
 	w.memo[key] = v
 }
 
-// recall is v, the pool of key's node counted alone, as this read of the node weighs it.
+// recall weighs v as namesRead.recall does.
 func (w *weighing) recall(key pooled, v Pool) Pool { return w.names.recall(key, v) }
 
 // isolate starts the count of a node from no reads, so that the count holds wherever the node is
