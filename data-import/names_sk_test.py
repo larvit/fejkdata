@@ -64,8 +64,8 @@ class Tables(unittest.TestCase):
 
 	def test_the_label_for_a_name_not_determined_is_dropped(self) -> None:
 		firsts, lasts = read({
-			"presov-first.xml": xml("Krstné meno", ("neurčené", "muž", "1"), ("Neurčené", "muž", "1"), ("Ján", "muž", "9")),
-			"presov-last.xml": xml("Priezvisko", ("Neurčené", "žena", "1"), ("Nezníková", "žena", "6")),
+			"presov-first.xml": xml("Krstné meno", ("neurčené", "muž", "5"), ("Neurčené", "muž", "5"), ("Ján", "muž", "9")),
+			"presov-last.xml": xml("Priezvisko", ("Neurčené", "žena", "5"), ("Nezníková", "žena", "6")),
 		})
 		self.assertEqual((firsts, lasts), ([("Ján", "m", 9)], [("Nezníková", "f", 6)]))
 
