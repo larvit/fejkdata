@@ -196,7 +196,7 @@ func TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			if how := checkPool(t, dir, column); how != "counted" && how != "listed" {
-				t.Errorf("the load %s the column, want it counted", how)
+				t.Errorf("the load %s the column, want it counted or listed", how)
 			}
 		})
 	}
@@ -357,11 +357,11 @@ func csvRows(out string) []string {
 	return lines[1 : len(lines)-1]
 }
 
-// rowSet is the different lines of a csv run of rows rows of one column, after its header.
-func rowSet(t *testing.T, f *Generator, column string, rows int) map[string]bool {
+// rowSet is the different lines after the header of a csv run of column, n rows long.
+func rowSet(t *testing.T, f *Generator, column string, n int) map[string]bool {
 	t.Helper()
 	set := map[string]bool{}
-	for _, row := range csvRows(written(t, f, uniqueColumn(column, rows))) {
+	for _, row := range csvRows(written(t, f, uniqueColumn(column, n))) {
 		set[row] = true
 	}
 	return set
