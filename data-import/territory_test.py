@@ -1,4 +1,8 @@
+import sys
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import territory
 
@@ -24,6 +28,18 @@ class Capitals(unittest.TestCase):
 
 	def test_a_capital_the_source_has_right_stays(self) -> None:
 		self.assertEqual(capital("SE,SWE,46,Stockholm,SEK,\"sv-SE,se,sma,fi-SE\",Sweden,Sweden,752,Yes,.se"), "Stockholm")
+
+
+class Rebuild(unittest.TestCase):
+	def test_the_run_writes_a_territory_with_no_tld(self) -> None:
+		with tempfile.TemporaryDirectory() as d:
+			source, out = Path(d, "codes.csv"), Path(d, "territory.tsv")
+			source.write_text(HEADER + "\nEH,ESH,212,El-Aaiun,MAD,\"ar,mey\",Western Sahara,Western Sahara,732,In contention,\n", encoding="utf-8")
+			with mock.patch.object(sys, "argv", ["territory.py", "--source", str(source), "--out", str(out)]):
+				territory.main()
+			_, row = out.read_text(encoding="utf-8").splitlines()
+			self.assertEqual(row.split("\t")[0], "EH")
+			self.assertEqual(row.split("\t")[-1], "")
 
 
 class Names(unittest.TestCase):

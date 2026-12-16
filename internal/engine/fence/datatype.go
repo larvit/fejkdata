@@ -3,6 +3,8 @@ package fence
 import (
 	"errors"
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/larvit/fejkdata/internal/datatype"
 	"github.com/larvit/fejkdata/internal/engine/load"
@@ -35,13 +37,35 @@ func boundElsewhere(label string, c tree.RecordColumn) error {
 	if b.Unique() == nil {
 		writes, option = "which may write its else text or nothing", "where"
 	}
-	items, _ := load.ColumnItems(c.Field())
-	text := `drop "datatype"`
-	if kindOf(items[0]) != kindDeclares {
-		text = typedAs(items[0], datatype.String)
-	}
 	return fmt.Errorf(`%s: field %q: the column is %s, but the format binds it as {%s}, %s; %s, or bind the whole field without %q`,
-		label, c.Name(), datatype.Noun(c.DataType()), b.Body(), writes, text, option)
+		label, c.Name(), datatype.Noun(c.DataType()), b.Body(), writes, asText(c.Field()), option)
+}
+
+// asText names the edits that make each item of a typed column text. Every item holds the
+// column's datatype, as checkColumns has proved.
+func asText(column tree.Node) string {
+	items, _ := load.ColumnItems(column)
+	var edits []string
+	for _, it := range items {
+		edit := typedAs(it, datatype.String)
+		if dropsToText(it) {
+			edit = fmt.Sprintf(`drop "datatype" from %q`, it.Format())
+			if len(items) == 1 {
+				edit = `drop "datatype"`
+			}
+		}
+		if !slices.Contains(edits, edit) {
+			edits = append(edits, edit)
+		}
+	}
+	return strings.Join(edits, " and ")
+}
+
+// dropsToText reports whether t declares a datatype and reads no typed column, so that without
+// the declaration it is text.
+func dropsToText(t *tree.Template) bool {
+	r := t.ReadsColumn()
+	return t.DataType() != nil && (r == nil || load.ColumnDatatype(r.Column(), (*tree.Template).ReadsColumn) == datatype.String)
 }
 
 // checkColumns rejects a record column whose items hold different datatypes, checking a column
