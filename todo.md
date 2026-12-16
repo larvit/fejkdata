@@ -16,7 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables, as `email.local` does.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
+| 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
 | 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
@@ -380,19 +380,27 @@
 
 ## Details
 
-### 30. Draw `username`'s first and last names from each locale's name tables, as `email.local` does.
+### 30. Draw `username`'s first and last names from each locale's name tables.
 
-Decided on 2026-12-16: `username` takes the register names, not `email.local` the hand-written ones. Filed on 2026-09-19, the item drew `email.local` from `username`, when both were short hand lists. Since 2026-11-08 most locales build `email.local` from their name tables through `slugify`, while `username` still draws a hand list of 13 to 34 first names. Drawing email from username would trade register names for hand-written ones, against goal 4.1.
+Decided on 2026-12-16: `username` takes the register names, not `email.local` the hand-written ones. Filed on 2026-09-19, when both were short hand lists, the item asked to draw `email.local` from `username`. Since 2026-11-08 most locales build `email.local` from their name tables through `slugify`, while `username` still draws a hand list of 13 to 34 first names. Drawing email from username would trade register names for hand-written ones, against goal 4.1.
 
-In each of the 11 locales that ship `username`, the `{first}{sep}{last}{n}` entry reads the names its locale's `email.local` reads, slugged. `da_DK`, `de_DE`, `fi_FI`, `fr_FR` and `nb_NO` read `first-name` and `last-name`. `et_EE`, `lt_LT` and `lv_LV` read `person`, which in `lt_LT` and `lv_LV` gives a last name of the first name's sex; each of those two then needs one such entry, not one per sex. `sv_SE` and `en_US` read their own `first-name` and `last-name` tables, though their `email.local` still draws a hand list. `nn_NO` reads `nb_NO`'s tables, as `nn_NO.person` does. The `adj`/`noun` and `w` entries stay hand-written, since no register publishes handles.
+Change the `{first}{sep}{last}{n}` entry of the 11 `username` categories so it reads names from these tables, slugged:
+
+- `da_DK`, `de_DE`, `fi_FI`, `fr_FR` and `nb_NO`: `first-name` and `last-name`, as their `email.local` does.
+- `et_EE`, `lt_LT` and `lv_LV`: `person`, as their `email.local` does. In `lt_LT` and `lv_LV` it gives a last name of the first name's sex, so each needs one such entry, not one per sex.
+- `sv_SE` and `en_US`: their own `first-name` and `last-name`, although their `email.local` still draws a hand list.
+- `nn_NO`: `nb_NO`'s tables, as `nn_NO.person` does.
+
+The `adj`/`noun` and `w` entries stay hand-written, since no register publishes handles.
 
 What the implementer needs to know:
 
-- Keep an `n` in every entry, so the manifest's paths `""` and `n`, `testdata/shipped_shape.txt` and the generated files stay as they are.
-- `slugify` turns a compound name such as `Anna-Lena` or `Anna Lena` into `anna-lena`. About 3,000 rows of `sv_SE`'s and 3,500 of `fi_FI`'s first names hold a space or hyphen. The username shape the tests hold, `^[a-z0-9._]{3,}$`, refuses the `-`. Recommended: admit `-`, as `email.local`'s shape does. `slugify` is the one transform that turns a name into a handle, and the `slugify` decision chose `-` for compounds. A new transform that drops it would be a new builtin.
-- `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of every locale's `username`, counting at least 2 million values. Name tables only grow the count, and the load already proves the same shape for `email`. But `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`. So add `sv_SE` to `TestLocaleUsernameUniqueRunOfAMillionRows`, which runs a real million-row unique run.
+- Keep an `n` in every entry, so the manifest's paths `""` and `n` stay as they are.
+- `testdata/shipped_shape.txt` lists what each category reads, so re-pin it. `data-listing/kinds-and-sources.tsv` calls each `username` "the locale's own words, in hand-written patterns": rewrite that, run `generate` and commit what it changes.
+- `slugify` turns a compound name such as `Anna-Lena` or `Anna Lena` into `anna-lena`. About 3,000 of `sv_SE`'s first names, 3,500 of `fi_FI`'s and 2,200 of `fr_FR`'s hold a space or hyphen. The username shape the tests hold, `^[a-z0-9._]{3,}$`, refuses the `-`. Recommended: admit `-`, as `email.local`'s shape does. `slugify` is the one transform that turns a name into a handle, and the `slugify` decision chose `-` for compounds. A new transform that drops it would be a new builtin.
+- `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of every locale's `username`, counting at least 2 million values. Name tables only grow the count, and the load already admits a million unique rows of `email`, which reads names the same way. But `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`. So add `sv_SE` to `TestLocaleUsernameUniqueRunOfAMillionRows`, which runs a real million-row unique run.
 - `TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender` lists the hand-written first names. It needs to tell the sex by the names' table instead.
-- The README's `ids.json` example prints `sv_SE.username` under a seed, so its output changes. Re-pin it in its own commit. Reword the README's claim that a `username` is "made of the locale's own words", since its names now come from the name tables.
+- The README's `ids.json` example prints `sv_SE.username` under a seed, so its output changes. Re-pin it in its own commit. Reword the README's claim that a `username` is "made of the locale's own words", since its names will come from the name tables.
 - Add a `### Changed` bullet under `CHANGELOG.md`'s `## Unreleased`, and add `username` to `nn_NO`'s package doc, which lists what reads `nb_NO`.
 
 Touches:
@@ -413,6 +421,11 @@ Touches:
 - `data/locales_test.go`: `shippedLocales` (small)
 - `data/locale_everyday_test.go`: `usernameGenderLocales`, `TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender`
 - `data/locale_username_pool_test.go`: `TestLocaleUsernameUniqueRunOfAMillionRows` (small)
+- `data-listing/kinds-and-sources.tsv`
+- `testdata/shipped_shape.txt`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `npm-package/shipped-paths.d.ts`
 - `README.md`: `### Records` (small), `### Locale categories` (small)
 - `CHANGELOG.md`: `### Changed` (small)
 
@@ -1327,13 +1340,14 @@ Touches:
 
 ### 01a27f07-1eaa-754b-b579-a32432f871c5. Build `sv_SE.email`'s and `en_US.email`'s name-shaped `local` from each locale's `first-name` and `last-name` tables, as the other locales do.
 
-Today the `{first}{sep}{last}{n}` entry of `sv_SE.email`'s and `en_US.email`'s `local` draws hand-written lists of 70 and 62 first names and 59 and 85 last names. Each locale ships register tables of about 48,000 and 52,000 first names and 17,000 and 41,000 last names. The other nine locales that ship `email` have read their tables since 2026-11-08. These two were left on hand lists against goal 4.1. No item covers them, and no package doc, docstring or decision chose the lists. On 2026-12-16 two commits widened the lists' `n` to keep the million-unique promise, but neither chose to keep the lists.
+Today the `{first}{sep}{last}{n}` entry of `local` draws hand-written lists in two locales: 70 first and 59 last names in `sv_SE`, 62 and 85 in `en_US`. Their register tables hold about 48,000 first and 17,000 last names in `sv_SE`, and 52,000 and 41,000 in `en_US`. The other nine locales that ship `email` have read their tables since 2026-11-08. These two were left on hand lists against goal 4.1. No item covers them, and no package doc, docstring or decision chose the lists. On 2026-12-16 commits widened these lists to keep the million-unique promise, but none chose to keep them.
 
-Follow `da_DK/email.json`: `{/sv_SE.first-name as f}{/sv_SE.last-name as l}{slugify(f.name)}{sep}{slugify(l.name)}{n}`, and the same for `en_US`. Keep `sep`, `n` and the other two entries, so the manifest's `local.n` path, `testdata/shipped_shape.txt` and the generated files stay as they are.
+Follow `da_DK/email.json`: `{/sv_SE.first-name as f}{/sv_SE.last-name as l}{slugify(f.name)}{sep}{slugify(l.name)}{n}`, and the same for `en_US`. Keep `sep`, `n` and the other two entries, so the manifest's `local.n` path stays as it is.
 
 What the implementer needs to know:
 
-- Test first: give `sv_SE` and `en_US` an `emailFold` in `shippedLocales`. `TestLocaleEmailHoldsAFirstAndALastNameInHalfItsAddresses` covers only the locales that have one, so it then checks these two too, and fails before the change.
+- Test first: make `TestLocaleEmailHoldsAFirstAndALastNameInHalfItsAddresses` cover `sv_SE` and `en_US`. It picks locales by their `emailFold`. Setting one also turns on `TestLocaleEmailIsAsciiAtADomainNobodyCanRegister`, which refuses the `example.se` and `example.io` addresses they draw, and fails `TestShippedLocaleCoversEachSharedCategoryItsModuleShipsOnce` while `testedElsewhere` still lists `email`. Recommended: let the name test take these two locales without setting `emailFold`, since this item leaves their domains alone.
+- `testdata/shipped_shape.txt` lists what each category reads, so the two `email` lines gain `first-name` and `last-name`, as `da_DK.email`'s line has. Re-pin it, run `generate` and commit what it changes.
 - `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of each locale's `email`. The tables only grow the count. `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`, but the tables leave far more distinct texts than a million.
 - `slugify` turns `sv_SE`'s compound first names into `anna-lena`. `email.local`'s shape in the tests already admits the `-`.
 - The README's `ids.json` example prints `sv_SE.email` under a seed, so its output changes. Re-pin it in its own commit. Item 30 re-pins the same block for `username`.
