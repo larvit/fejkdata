@@ -13,7 +13,7 @@ services:
   test:
     <<: *go
     # With 16 packages at a time, tests ran past go test's timeout under this memory limit. With four and no limit on
-    # each test's heap, the root's tests ran out of memory.
+    # each package's test process, the root package's tests ran out of memory.
     environment:
       <<: *go-env
       GOMEMLIMIT: 1GiB
