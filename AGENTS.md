@@ -50,16 +50,16 @@
 
 ## Project principles
 
-- A company category whose country has no open bulk file of company names weighs its legal forms by the counts the country's statistics office publishes, and draws its names from a language model's recall. Each name shape and word weighs the same. Goal 3.2.
-- A name table for which no open bulk file of name counts exists under a licence the project takes, not even one covering part of the country, keeps any counts a source publishes, and draws every other name from a language model's recall. The commoner recalled names are ranked from the most to the least common. Each weighs a function of its rank, which the table's import script states, and never more than the smallest published count. The rarer ones follow in no order and share one weight, no higher than the last ranked name's. The README and `DATA-LICENSES.md` call these weights estimates. Goal 3.2.
-- A national id draws a series its issuer keeps for tests or never issues, where one is published. The README says which checker, if any, refuses it. Goal 3.3.
-- A national id whose issuer publishes no test series and no unassigned range draws valid ids. Where the id holds a date, they are for people born over the last hundred years, weighted by age band. Such an id may be a living person's, and the locale's page says so. Goal 3. It breaks goal 3.3 until item 23 ships.
-- A locale's `word` holds an open dictionary's words, one table per part of speech, under `noun`, `verb`, `adj` and `adv`, and draws each word evenly. It drops no word for being rude. Goal 3.2. Until item 497 ships, the imports that still drop rude words say so.
-- A geo module weighs each locality by a language model's guess of its population where no open source publishes one under a licence the project takes, not even a larger area's to share out among its localities. `docs/locales/geo.md` and `DATA-LICENSES.md` call the guess an estimate. Goal 3.2.
-- A geo module that takes its localities from an address register leaves out a locality with no street. Goal 3.2.
-- A template fails to load where a typed column's calc, `adddays` or an id call reads an operand that the load can't prove always prints what the call needs, even where every render would in fact print it. Goal 5.1, which outranks goal 4.7 here. The load doesn't see the date `--today` or `WithToday` gives, so a day that `born` or `date` draws counted from that date loads unproven, and the call prints no number for such a day outside the years it needs. The year that `cpr` and `hetu` count back to loads unproven too. The load also proves the digits that the template of a `cpr`, `fnr` or `hetu` call writes before it. It also proves that the text before a `nir()` call in its template ends in the thirteen characters the call completes.
-- A spelling follows the convention its writer already knows, such as a shell's, a filesystem's, an array index's or a domain's own writing, over one invented here. Goals 3, 4 and 6.1.
-- A load does only what proves the data; what serves only a draw is built on the first draw that reaches it. Goals 5.4 and 12.1.
+- A company category whose country has no open bulk file of company names weighs its legal forms by the counts the country's statistics office publishes, and draws its names from a language model's recall. Each name shape and word weighs the same. Goal 4.1.
+- A name table for which no open bulk file of name counts exists under a licence the project takes, not even one covering part of the country, keeps any counts a source publishes, and draws every other name from a language model's recall. The commoner recalled names are ranked from the most to the least common. Each weighs a function of its rank, which the table's import script states, and never more than the smallest published count. The rarer ones follow in no order and share one weight, no higher than the last ranked name's. The README and `DATA-LICENSES.md` call these weights estimates. Goal 4.1.
+- A national id draws a series its issuer keeps for tests or never issues, where one is published. The README says which checker, if any, refuses it. Goal 4.2.
+- A national id whose issuer publishes no test series and no unassigned range draws valid ids. Where the id holds a date, they are for people born over the last hundred years, weighted by age band. Such an id may be a living person's, and the locale's page says so. Goal 4. It breaks goal 4.2 until item 23 ships.
+- A locale's `word` holds an open dictionary's words, one table per part of speech, under `noun`, `verb`, `adj` and `adv`, and draws each word evenly. It drops no word for being rude. Goal 4.1. Until item 497 ships, the imports that still drop rude words say so.
+- A geo module weighs each locality by a language model's guess of its population where no open source publishes one under a licence the project takes, not even a larger area's to share out among its localities. `docs/locales/geo.md` and `DATA-LICENSES.md` call the guess an estimate. Goal 4.1.
+- A geo module that takes its localities from an address register leaves out a locality with no street. Goal 4.1.
+- A template fails to load where a typed column's calc, `adddays` or an id call reads an operand that the load can't prove always prints what the call needs, even where every render would in fact print it. Goal 6.1, which outranks goal 5.7 here. The load doesn't see the date `--today` or `WithToday` gives, so a day that `born` or `date` draws counted from that date loads unproven, and the call prints no number for such a day outside the years it needs. The year that `cpr` and `hetu` count back to loads unproven too. The load also proves the digits that the template of a `cpr`, `fnr` or `hetu` call writes before it. It also proves that the text before a `nir()` call in its template ends in the thirteen characters the call completes.
+- A spelling follows the convention its writer already knows, such as a shell's, a filesystem's, an array index's or a domain's own writing, over one invented here. Goals 4, 5 and 9.1.
+- A load does only what proves the data; what serves only a draw is built on the first draw that reaches it. Goals 6.4 and 8.3.
 
 # Decisions
 
@@ -125,8 +125,8 @@ In [docs/decisions.md](docs/decisions.md):
 - A path draws through its compiled steps
 - A name lives in the category binding it, or in the repeat or choice item binding it, and is drawn on its first read
 - comprehension floor: every dimension and the overall at 7.0 or above is the target, and blocks no merge
-- Goal 4.1's `{…}` covers `{{`, `}}` and a lone `}`, so the goal names no escape
-- Goal 6.2 holds while a first template can be written with no escape; a literal brace still takes `{{` or `}}`
+- Goal 5.1's `{…}` covers `{{`, `}}` and a lone `}`, so the goal names no escape
+- Goal 9.2 holds while a first template can be written with no escape; a literal brace still takes `{{` or `}}`
 - Locales start by region: the Nordic countries, then the rest of the EU, then the rest of Europe, then the rest of the world
 - A country with no open address register covering it whole takes OpenStreetMap's streets
 - The project takes open licences, share-alike ones included

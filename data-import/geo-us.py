@@ -15,7 +15,7 @@
   name no other place in its state carries.
 - A place ships --street-share of its streets, at least --min-streets: a quarter is 475,000 rows, and ten streets per place put
   every customer of a big city on ten streets. The embed's size is weighed against the time a first `en_US.address`
-  takes, which is over goal 12.2's 100 ms until item 465 loads a table by block. Valid while the first reach of a
+  takes, which is over goal 8.1's 100 ms until item 465 loads a table by block. Valid while the first reach of a
   country stays unnoticed beside a test run.
 - A street is one row per postal code, weighing its TIGER edges, its road segments, that have an address range under
   that ZCTA. A name spelled as a route, such as `I- 55 Bus` or `US Hwy 1`, is no street: those carry the most address

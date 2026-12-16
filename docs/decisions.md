@@ -53,7 +53,7 @@ struct tags and any other caller read one.
 
 ## The CLI renders exactly the template on its stdin, and adds nothing
 
-2026-10-07, Lilleman auf Larv. Serves goals 6, 6.1 and 6.2.
+2026-10-07, Lilleman auf Larv. Serves goals 9, 9.1 and 9.2.
 
 The template comes from stdin, from `echo`, a file or a heredoc, so one command line gets
 a value and a quoted heredoc needs no escape. A format string is stdin's every byte, and
@@ -78,7 +78,7 @@ template per run.
 
 ## The CLI reads only the library's public API
 
-2026-10-07, Lilleman auf Larv; revised 2026-10-11 to name package `cli`. Serves goal 8.6: a
+2026-10-07, Lilleman auf Larv; revised 2026-10-11 to name package `cli`. Serves goal 11.6: a
 CLI carrying your own modules is a few lines of Go over `cli.Main` and works just like
 `fejkdata`. `cli`'s non-test code imports nothing under `internal/`, so whatever the CLI
 does, a program of your own can do through the public API. Until `todo.md` item 129 moves
@@ -101,7 +101,7 @@ Padding is where the two readings disagree: a format string renders it, JSON dro
 template that parses as a JSON object, array, string or `null` is its JSON, so its padding
 is dropped, as `encoding/json` drops it. `null` stays JSON, since it is how a template
 renders nothing. A bare number or boolean gains nothing from the JSON reading, so it is a
-format string, and `echo 42` prints its newline as `echo x` does (goal 4.1).
+format string, and `echo 42` prints its newline as `echo x` does (goal 5.1).
 
 ## `FakeTemplate` and `NewTemplate` both stay
 
@@ -114,7 +114,7 @@ and `regexp.Match`, not two spellings of one result.
 
 ## The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 
-2026-10-04, Lilleman auf Larv; revised 2026-10-09 to put the packages in the core's Go module. Serves goals 2.2, 5.2, 6.3, 8 and 9.1. Carried out by `todo.md` items 181, 186 and 196. The CLI binary may grow to hundreds of MB.
+2026-10-04, Lilleman auf Larv; revised 2026-10-09 to put the packages in the core's Go module. Serves goals 3.2, 6.2, 9.3, 11 and 12.1. Carried out by `todo.md` items 181, 186 and 196. The CLI binary may grow to hundreds of MB.
 
 - One Go package per locale, one per country's `geo` tree, and one for `misc`, all in the core's Go module. A package registers nothing when imported.
 - A bare `New()` loads no data and fails, naming the option to add. `WithoutShippedData` goes.
@@ -146,7 +146,7 @@ so no path repeats it. Valid until a locale's lowered name clashes with another'
 
 2026-10-03, a restructure the maintainer approved; widened to any source on 2026-10-09.
 
-Goal 12: `New` pays nothing for a category a run never reaches. A manifest,
+Goal 8: `New` pays nothing for a category a run never reaches. A manifest,
 `.fejkdata.json` at a source's root, may carry an index: each category's parent table and
 the paths `List` advertises below it. A category of an indexed source loads with every
 category it references and its whole table family, and binds as a whole load does, so
@@ -155,8 +155,8 @@ module's manifest; `TestShippedManifestsAreCurrent` fails while one is stale. CI
 the whole shipped set, and each shipped category alone into a fresh `New`, so none fails
 at first reach.
 
-Goal 5: a source without an index loads whole in `New`, with every indexed category it
-reads, so each mistake in it is `New`'s error. Goal 5.3: an indexed source from anyone
+Goal 6: a source without an index loads whole in `New`, with every indexed category it
+reads, so each mistake in it is `New`'s error. Goal 6.3: an indexed source from anyone
 else may fail at first reach; the call then returns the load's error, matching
 `ErrLoad`, the same every call. An indexed category reading one that another source
 replaced fails the same way, at its first reach, when the replacement breaks it. The
@@ -173,7 +173,7 @@ Valid while CI proves the shipped set whole and each category alone.
 ## Every `{…}` draws afresh, and only a name keeps a pick
 
 2026-10-05, larv-review on the change the maintainer planned on 2026-10-03.
-Serves goals 4.2 and 3.1: each `{…}` makes a new pick, and values that belong together come
+Serves goals 5.2 and 4.3: each `{…}` makes a new pick, and values that belong together come
 from the one pick a name keeps.
 
 - `{p.a} {p.b}`, `{w} {uppercase(w)}`, `{/p.first} {/p.last}` and `{/p} {/p}` are two draws
@@ -181,20 +181,20 @@ from the one pick a name keeps.
   only load checks on draws are names, paths through names, cycles and the repeat cap.
 - `{x as n}` binds a reference, or a field of the template binding it or a path into one,
   `{place as p}`: an inline template, and a choice of rows inside one category, have no reference to
-  bind, and goal 3.1 holds there too.
+  bind, and goal 4.3 holds there too.
 
-Valid while goal 4.2 has each `{…}` make a new pick.
+Valid while goal 5.2 has each `{…}` make a new pick.
 
 ## An error is a contract by what it names, not its bytes
 
 2026-09-16, Lilleman auf Larv.
 
-Goal 5. A script branches on the exit code and reads the named path or spelling, so
+Goal 6. A script branches on the exit code and reads the named path or spelling, so
 those hold; wording improves in a minor.
 
 ## A load reports every mistake at once
 
-2026-09-30, Lilleman auf Larv. Goal 5. An author learns everything wrong with the data
+2026-09-30, Lilleman auf Larv. Goal 6. An author learns everything wrong with the data
 in one load, not one mistake per run: `New` and `NewTemplate` report every mistake in one
 error, ordered by the path each names. A mistake following only from another, such as a
 reference into a category that did not compile, is left out, so each one names something
@@ -263,7 +263,7 @@ references read. Accepted: overriding is the point of layering, the error names 
 reference and the field, and the fix is the consumer's file carrying the fields the
 shipped tree reads.
 
-A `--data-path` category replaces a shipped one without saying so, against goal 8.3, until `todo.md` item 181 ends it.
+A `--data-path` category replaces a shipped one without saying so, against goal 11.3, until `todo.md` item 181 ends it.
 
 ## The repeat cap bounds renders, not bytes
 
@@ -280,7 +280,7 @@ package's `records`, and Go's `Emit.Count`. How large each render is
 stays what the data asked for, so `{hex(1048576)}` repeated to the cap is a terabyte,
 loaded without complaint. A byte estimate would need every builtin to declare a width to
 fence a shape no data comes near, and the harm lands on the author who wrote it. Serves
-goal 5.4: a template that asks for too many renders fails at load, not mid-render.
+goal 6.4: a template that asks for too many renders fails at load, not mid-render.
 
 ## 64-bit targets only
 
@@ -291,7 +291,7 @@ assumes a 64-bit int; on a 32-bit target it could overflow and panic.
 
 ## A constant zero divisor is a load error; in a string column a divisor that is not constant prints `Inf`
 
-2026-09-24, Lilleman auf Larv. Serves goal 5.1: a value that is always `NaN` or `Inf` is
+2026-09-24, Lilleman auf Larv. Serves goal 6.1: a value that is always `NaN` or `Inf` is
 no valid value.
 
 `1/0` and a read whose every value is the fixed text `0` are decidable, so they join the
@@ -301,7 +301,7 @@ varies, so `a/(b*c)` with `b` fixed at `0` and `c` varying loads and prints `Inf
 draw — catching it needs zero-absorbing algebra for a shape nobody writes. A [typed column](../README.md#datatype) bounds its operands
 instead and refuses a divisor it cannot keep from zero. In a string column, an operand that
 is sometimes not a number loads, and prints `NaN` on each draw where it is not one. `Inf`
-and `NaN` in a string column work against goals 5.1 and 3 until `todo.md` item 81
+and `NaN` in a string column work against goals 6.1 and 4 until `todo.md` item 81
 refuses them there too.
 
 ## Samples say what they emit, transforms what they do
@@ -332,8 +332,8 @@ not agree on one among themselves; each must only hold that type.
 
 The fields an embedded struct promotes are the struct's own — `e.First`, as
 `encoding/json` and SQL mappers read them — so they are columns of its record and share
-its names: one tag may bind `{/person as p}{p.first}` and another read `{p.sex}` (goal 3.1),
-while a path tag draws afresh as `{/path}` does (goal 4.2).
+its names: one tag may bind `{/person as p}{p.first}` and another read `{p.sex}` (goal 4.3),
+while a path tag draws afresh as `{/path}` does (goal 5.2).
 
 A tagged field that
 another field hides is refused, not dropped. A named
@@ -346,7 +346,7 @@ handle is needed, as the cache already compiles once.
 
 ## A category may reference itself, and a record's fences run at load
 
-2026-09-16, Lilleman auf Larv; revised 2026-10-07. Serves goals 4.2 and 4.7.
+2026-09-16, Lilleman auf Larv; revised 2026-10-07. Serves goals 5.2 and 5.7.
 
 A reference back into a category, `{/users.first}` inside `users`, is a fresh draw, as
 every `{…}` is; only a cycle is refused. A record's column fences run at `New` too, so a category that loads renders as a value and as a record alike.
@@ -372,7 +372,7 @@ null renders `""`.
 
 ## A typed column holds one value, not composed text
 
-2026-09-15, Lilleman auf Larv. Serves goal 5.1: a typed column's values are proven valid at
+2026-09-15, Lilleman auf Larv. Serves goal 6.1: a typed column's values are proven valid at
 load, and composed text is not proven.
 
 Its bounds come from a literal or a call's arguments, so a load error names a real
@@ -419,7 +419,7 @@ and revised 2026-11-04; valid while code health counts reading cost.
 
 ## The performance gate asserts allocations, not wall-clock time
 
-2026-09-03, Lilleman auf Larv. Goal 12.
+2026-09-03, Lilleman auf Larv. Goal 8.
 
 `AllocsPerRun` is deterministic across machines, so a 10% ceiling does not flake under
 CI load, while time varies with the machine and its neighbours. A rendering slowdown
@@ -432,7 +432,7 @@ heap, holds at its baseline with no margin: from a baseline of
 
 ## Rows live in a TSV, the shape in JSON
 
-2026-09-17, Lilleman auf Larv. Goals 7 and 12.
+2026-09-17, Lilleman auf Larv. Goals 10 and 8.
 
 `New` allocates once per node, so a register of thirty thousand rows written as JSON
 objects would cost it a second; a TSV is one allocation whose cells are substrings, and
@@ -458,7 +458,7 @@ accepted one changes, so the door stays open for the address records the plan de
 
 ## A selected row is fixed, not drawn
 
-Decided 2026-09-27 by the maintainer, for goals 3 and 4; valid while a selector names
+Decided 2026-09-27 by the maintainer, for goals 4 and 5; valid while a selector names
 exactly one row.
 
 Each selector reads the row it names: `{/misc.territory[SE].capital} / {/misc.territory[FI].capital}`
@@ -466,8 +466,8 @@ renders `Stockholm / Helsinki`, and two items of one choice may select different
 
 ## `..` steps up to the parent row, and a step down after it draws afresh, or once per name's pick
 
-2026-10-05, larv-review in PR #158. Serves goal 4.4, which has `..` go up one level, and goal
-4.2, which has each `{…}` make a new pick.
+2026-10-05, larv-review in PR #158. Serves goal 5.4, which has `..` go up one level, and goal
+5.2, which has each `{…}` make a new pick.
 
 - `..` names the parent table next, `city..country`, as a folder path names the folder it
   enters. `.country` after a row stays the link column's cell.
@@ -480,7 +480,7 @@ renders `Stockholm / Helsinki`, and two items of one choice may select different
 
 ## A table selects by one key column, a code, never a free-form name
 
-Decided 2026-09-27 by the maintainer, for goal 4.5: a name may repeat across rows or change
+Decided 2026-09-27 by the maintainer, for goal 5.5: a name may repeat across rows or change
 with its register, while a code selects one row for good. Valid while
 the key is the code a user writes, as a database keys a table. `country[NO]` loads, and
 `country[Norway]` is refused naming `[NO]`, found by the row whose cell spells the
@@ -498,7 +498,7 @@ The code still takes a `name` option and selects by it; `todo.md` item 41 brings
 
 ## A parent row with no child row is a load error
 
-2026-09-17, Lilleman auf Larv. Serves goal 3.1: a value drawn below another belongs to it.
+2026-09-17, Lilleman auf Larv. Serves goal 4.3: a value drawn below another belongs to it.
 
 A descendant is drawn inside the nearest pinned ancestor, so every ancestor row must
 lead to a row at every level below it, or a render could find nothing to draw. A geo
@@ -531,7 +531,7 @@ rows twice, which is what a category over a register with two natural formats as
 
 2026-09-29, Lilleman auf Larv.
 
-Goal 3: facts that belong together come from one draw, so a shop row's `phone` cell reads
+Goal 4: facts that belong together come from one draw, so a shop row's `phone` cell reads
 `{/sv_SE.phone}` on a Swedish shop and `{/en_US.phone}` on a US one, and the table's
 format, the same for every row, cannot say that. Valid while a table's rows need
 generators of their own.
@@ -540,7 +540,7 @@ generators of their own.
 
 2026-09-17, Lilleman auf Larv.
 
-Goals 9 and 12: a path that fails moves no seeded stream, at the cost of one draw-free
+Goals 12 and 8: a path that fails moves no seeded stream, at the cost of one draw-free
 walk per call, compiling its steps into a stack buffer of 16. Valid while that walk
 costs little against the draw it guards.
 
@@ -548,12 +548,12 @@ costs little against the draw it guards.
 
 2026-09-24, Lilleman auf Larv; revised 2026-10-11, when the shipped data became Go packages,
 from a bench of a Go test author, a data author and a custom-CLI builder, 3 to 0. Serves
-goals 5.2 and 8.2. A locale's `address` reads its country's `geo` tree, so `svse` imports
+goals 6.2 and 11.2. A locale's `address` reads its country's `geo` tree, so `svse` imports
 `geose` and `svse.Modules()` returns both: the Go import graph states the dependency, and a
 program passing `Modules()` cannot leave the places out. `svse.FS` alone loads for a stand-in
 providing `geo.SE`'s paths, and without one `sv_SE.address` fails at first reach with
 `no entry "geo"`; until `todo.md` item 196 names the missing module in that error, the bare
-`FS` works against goal 5.2. Every package exports `Modules()`, so one spelling loads any of
+`FS` works against goal 6.2. Every package exports `Modules()`, so one spelling loads any of
 them; a data package imports only the packages it reads. A locale that reads another locale of its
 own country, as `nn_NO` reads `nb_NO` (revised 2026-11-14, Lilleman auf Larv), imports that
 one instead, and reaches the country's `geo` package through the other's `Modules()`:
@@ -561,7 +561,7 @@ one instead, and reaches the country's `geo` package through the other's `Module
 
 ## A locale's `address` binds its country's record once and prints it whole
 
-2026-09-18, Lilleman auf Larv; revised 2026-10-05. Goal 3.1.
+2026-09-18, Lilleman auf Larv; revised 2026-10-05. Goal 4.3.
 
 A record cannot read another whole and keep its columns, so `sv_SE.address` names the
 same four columns as `geo.SE.address`. Its format binds one name,
@@ -580,7 +580,7 @@ Table section teaches it.
 
 ## A layout is always quoted
 
-2026-09-18, Lilleman auf Larv. Serves goal 4.6.
+2026-09-18, Lilleman auf Larv. Serves goal 5.6.
 
 A layout may carry the comma that separates arguments,
 `'January 2, 2006'`. A bare `2006-01-02` reads like a third date, and a double-quoted
@@ -613,12 +613,12 @@ path, and why an error names `geo.SE.municipality[1281]` rather than `municipali
 
 2026-11-04, Lilleman auf Larv.
 
-Goal 9.1 has a library caller supply the date as it supplies the seed, and goal 6.3 has the CLI fill
+Goal 12.1 has a library caller supply the date as it supplies the seed, and goal 9.3 has the CLI fill
 it in. A panel of five readers seated as the README's audience chose the spelling: `--today` beside
 `WithToday(time.Time)` won four to one over `--as-of` and `WithAsOf`, and all five wanted `--date` least,
 since it collides with `{date()}` and `sv_SE.date`. `born` won three to two over `birthdate`, and `age`
 and `turns` were wanted least. A date is required even where no template reads it, since a load cannot
-promise that the data never will. Valid while goal 9.1 stands.
+promise that the data never will. Valid while goal 12.1 stands.
 
 ## A table whose register publishes no frequency draws evenly
 
@@ -641,7 +641,7 @@ the direct chain is the one a reader can predict from the tables' parents.
 
 2026-09-30, larv-review on the comprehension round the maintainer approved on 2026-09-29;
 replaces "The path walks are separate loops".
-Code health and goal 12: `drawAcrossTables` draws every path that may cross a table, from its
+Code health and goal 8: `drawAcrossTables` draws every path that may cross a table, from its
 steps, compiled when templates resolve, by
 `compiledPath` or, for a caller's path, by `callerPathSteps` into a stack buffer. Both take each
 step through `compileStep`, and differ only at a choice: `compiledPath` walks every variant,
@@ -654,7 +654,7 @@ as one.
 
 ## A name lives in the category binding it, or in the repeat or choice item binding it, and is drawn on its first read
 
-2026-10-03, larv-review in PR #145; approved by Lilleman auf Larv. Goals 4.3 and 4.6.
+2026-10-03, larv-review in PR #145; approved by Lilleman auf Larv. Goals 5.3 and 5.6.
 `bindNames` scopes a name at compile, and a render keeps one `pickFrame` per scope. One
 field binds a name where another reads it, `"first": "{/person as p}{p.first}"` beside
 `"last": "{p.last}"`, so the scope cannot be the template holding the binding; the category
@@ -677,7 +677,7 @@ shadows another.
 The maintainer ruled so on 2026-10-09.
 
 A pick keeps only the levels a read of the name addresses, so a template draws the same way
-under a name as anywhere else (goal 4.2). A read of a name bound to a field stays in the
+under a name as anywhere else (goal 5.2). A read of a name bound to a field stays in the
 category's frames, since the field sits inside it.
 
 Valid while names are read only inside the category binding them.
@@ -690,17 +690,17 @@ Every dimension and the overall at 7.0 or above is the target. The floor blocks 
 
 The scoring runs are in [the comprehension history](comprehension-history.md). Locality has been the lowest dimension at every panel since 2026-09-22, and nearly every seat found the rule that a name keeps one pick hardest to follow. Valid while the comprehension floor's target is 7.0.
 
-## Goal 4.1's `{…}` covers `{{`, `}}` and a lone `}`, so the goal names no escape
+## Goal 5.1's `{…}` covers `{{`, `}}` and a lone `}`, so the goal names no escape
 
-2026-10-05, Lilleman auf Larv. Serves goal 4.1: everything outside `{…}` prints exactly as
+2026-10-05, Lilleman auf Larv. Serves goal 5.1: everything outside `{…}` prints exactly as
 written. Yet `{{` prints `{`, `}}` prints `}`, and a lone `}` is a load error naming `}}`, as
 the README's Format string section states. The maintainer ruled the escape implicit in the
 goal: doubled braces and a lone `}` belong to the `{…}` syntax, so the goal names no escape and
 a lone `}` stays an error. Valid while a template escapes a brace by doubling it.
 
-## Goal 6.2 holds while a first template can be written with no escape; a literal brace still takes `{{` or `}}`
+## Goal 9.2 holds while a first template can be written with no escape; a literal brace still takes `{{` or `}}`
 
-2026-10-05, Lilleman auf Larv. Serves goal 6.2. Goals are aims: it is enough that a first
+2026-10-05, Lilleman auf Larv. Serves goal 9.2. Goals are aims: it is enough that a first
 template can be written with no escape and no options, as `echo 'name: {/sv_SE.person.last}' | fejkdata`
 is. A template that prints a literal brace writes `{{` or `}}`, and the goal allows that. Valid
 while `{{` and `}}` are the template syntax's only escape.
@@ -709,7 +709,7 @@ while `{{` and `}}` are the template syntax's only escape.
 
 2026-10-11, Lilleman auf Larv; revised 2026-10-31 to order locales by region, in place of
 Ethnologue's ten most-spoken languages; revised 2026-12-03 so the region orders only the
-locales no work has started on, and a locale under way stays in its release. Serves goal 2.1.
+locales no work has started on, and a locale under way stays in its release. Serves goal 3.1.
 
 The Nordic countries are `sv_SE`, `nb_NO` with `nn_NO`, `da_DK`, `fi_FI` and `is_IS`; `kl_GL` joins them as Greenland, a Nordic territory of
 Denmark's realm. The
@@ -721,12 +721,12 @@ country with the most speakers of it: `en_US`, `zh_CN`, `hi_IN`, `es_MX`, `ar_EG
 and `todo.md` item 214 check each against Ethnologue's country pages before it ships, and
 record the result here. A locale no work has started on is never planned into an earlier
 release than one of an earlier region that no work has started on either. Within a release,
-the plan's scores order the locales, whatever their region. Each locale carries goal 2.1's categories, and its `address`
+the plan's scores order the locales, whatever their region. Each locale carries goal 3.1's categories, and its `address`
 reads its country's `geo/` tree by reference.
 
 ## A country with no open address register covering it whole takes OpenStreetMap's streets
 
-2026-12-01, by the chunk that gave Germany real streets, a plan the maintainer approved. Goals 3 and 3.2: a real
+2026-12-01, by the chunk that gave Germany real streets, a plan the maintainer approved. Goals 4 and 4.1: a real
 street comes before an invented one, and the decision "The project takes open licences, share-alike ones included"
 accepts the ODbL. It replaces the decision of 2026-11-14 under which such a country drew invented streets. `geo.DE` is
 the first such country, and the docstring of `data-import/geo-de.py` says how it reads OpenPLZ's extract of
@@ -816,7 +816,7 @@ goal 1 may then be too broad. Valid while goal 1 asks for the best fake-data too
 
 ## A `slugify` transform makes emails from compound names valid, and the shipped data keeps the compounds
 
-2026-10-21, Lilleman auf Larv; revised 2026-12-03. Serves goal 3.
+2026-10-21, Lilleman auf Larv; revised 2026-12-03. Serves goal 4.
 
 A compound name such as `Anna Lena` or `von Walden` keeps its space in the email that the quick starts build, which makes the address invalid. `{slugify(x)}` fixes the address where it is built, and the names keep their compounds. It folds each letter by the table `ascii` uses, lowercases what is left, changes every character outside `a` to `z` and `0` to `9` to `-`, collapses each run of `-` and trims both ends, as python-slugify and Rails' `parameterize` do. It takes the base letter, `ä` to `a`, as `ascii` does and cocur/slugify doesn't. Every character of a slug is atext under [RFC 5322 §3.2.3](https://www.rfc-editor.org/rfc/rfc5322#section-3.2.3) and unreserved under [RFC 3986 §2.3](https://www.rfc-editor.org/rfc/rfc3986#section-2.3), so two non-empty slugs joined by `.` form a valid local part.
 
@@ -848,12 +848,12 @@ Valid while GitHub's cache serves a pull request the caches of its base branch.
 
 ## `{n.w}` is refused beside a read of `n` that reads `w` through a name of `n`'s category
 
-2026-11-04, the maintainer. Goals 4.3 and 4.6.
+2026-11-04, the maintainer. Goals 5.3 and 5.6.
 
 `sv_SE.company` prints its wording through `{registered as r}{r}`, so its `legal` field reads the
 word from that pick. The pick is `r`'s, so `{c}` prints `r`'s draw and `{c.registered}` draws its own.
-A reader of `{c} {c.registered}` expects the one pick goal 4.3 promises, and each name keeping its
-own pick says two, so by goal 4.6 the template fails to load, like `{n.w}` beside the format `{w}-{w}`.
+A reader of `{c} {c.registered}` expects the one pick goal 5.3 promises, and each name keeping its
+own pick says two, so by goal 5.6 the template fails to load, like `{n.w}` beside the format `{w}-{w}`.
 
 Landing the read on `r`'s pick would make two names share draws. Moving the data's choice a level
 down only moves the disagreement to the new level, and leaves users' categories with it.
@@ -861,14 +861,14 @@ Valid while each name keeps its own pick.
 
 ## The project takes open licences, share-alike ones included
 
-2026-11-19, the maintainer: "we want to use open licenses in general". Serves goal 3.2. A source under an open
+2026-11-19, the maintainer: "we want to use open licenses in general". Serves goal 4.1. A source under an open
 licence is taken, CC BY-SA 4.0 and ODbL included. `DATA-LICENSES.md` names its licence and attribution, and the
 README says what share-alike asks of a user. This ends the earlier refusal of share-alike data
 for streets and for `et_EE`'s names.
 
 ## A `hidden` field writes no column and is left out of the listing
 
-2026-11-08, Lilleman auf Larv, as `let`; widened 2026-11-19, and renamed `hidden` the same day; a run's children read it from 2026-12-08. Serves goals 4, 4.3, 4.7 and 4.8.
+2026-11-08, Lilleman auf Larv, as `let`; widened 2026-11-19, and renamed `hidden` the same day; a run's children read it from 2026-12-08. Serves goals 5, 5.3, 5.7 and 5.8.
 
 A record wrote one column per field, so a field there only to be named by another, as `{"ride":…}` is by `{ride.fare}`, showed up as a column nobody asked for. `hidden` holds such fields: they bind and resolve as any field does and write no column. A key in `hidden` and beside it fails to load, so a field has one place. A `hidden` field, at any depth, is also left out of `--list` and the index with every path below it, so a reader tells a path meant to be read from a scaffold such as `misc.ipv6.g`; a read of its path still draws it. A prefix such as `_` would have made a key's spelling carry meaning and changed what a user's own `_x` field means.
 
@@ -882,7 +882,7 @@ Valid while a data author reads `hidden` as "a field drawn and read, never liste
 
 ## No database or HTTP sink is built in
 
-2026-11-08, Lilleman auf Larv. Serves goal 6, one command line gets you a value, and goal 10,
+2026-11-08, Lilleman auf Larv. Serves goal 9, one command line gets you a value, and goal 13,
 every runtime dependency is one the standard library can't replace.
 
 `fejkdata` writes JSON, CSV, TSV and SQL `INSERT`s to stdout, and the README shows four common
@@ -895,7 +895,7 @@ what `fejkdata` writes.
 
 2026-11-08, Lilleman auf Larv.
 
-Goal 4 asks that a template be easy to write and read, and goals 5.1 and 5.4 that a value its rules
+Goal 5 asks that a template be easy to write and read, and goals 6.1 and 6.4 that a value its rules
 forbid fail at load. A panel of four readers, seated as the bulk fixture author, the Go test author, the
 JavaScript test author and the hand fixture author, chose a day-offset function four to none over a
 `date()` whose bounds read a name and over `calc` on a date: its unit is in its name, and neither `date`
@@ -906,30 +906,30 @@ the layout, which defaults to `d`'s.
 `adddays` parses the text `d` printed, so it reads only what proves one layout at load, and only a
 layout that parses back as the day it printed, checked on every day of a leap year and on days in
 years 1, 1969 and 9999. It does not read
-another `adddays`, whose result could pass year 9999. Valid while goal 4 stands and no builtin but
+another `adddays`, whose result could pass year 9999. Valid while goal 5 stands and no builtin but
 `date` and `born` draws a date.
 
 ## A where clause follows its path: `length 5`, `length 4 to 6`, `not 'cat'` and `not containing 'cat'`, joined by `and`
 
 2026-11-08, Lilleman auf Larv.
 
-Goal 4 asks that a template be easy to write and read. A panel of four readers, seated as the bulk
+Goal 5 asks that a template be easy to write and read. A panel of four readers, seated as the bulk
 fixture author, the data author, the JavaScript test author and the hand fixture author, all ranked
 first a clause after the path, where `as` goes: `{/en_US.word where length 5}`. Each read
 a function form such as `{length(/en_US.word, 5)}` as measuring a length. Each read an excluded `'cat'`
 as that word alone, never `concatenate`, and asked for a word of its own, such as `containing`,
 before any substring match. The maintainer chose the spelling from that: `length 4 to 6` includes both ends, and
-takes `to` since `..` already steps up a level (goal 4.4). A length counts Unicode code points, which Go
+takes `to` since `..` already steps up a level (goal 5.4). A length counts Unicode code points, which Go
 and JavaScript count alike. Counting what a reader sees means segmenting graphemes: Go's standard
 library doesn't, and JavaScript's `Intl.Segmenter` follows its runtime's Unicode tables, so the two
-could count one value differently, which goal 9.2 rules out. Valid while goal 4 stands.
+could count one value differently, which goal 12.2 rules out. Valid while goal 5 stands.
 
 ## A unique draw is `unique N` after any `where` and before `as`; its members read `[1]` to `[N]`, and `joined 'sep'` prints them as one
 
 2026-11-08, Lilleman auf Larv; the word renamed on 2026-12-08.
 
-Goal 4.2 keeps `{d},{d}` as two draws, so several different values of one path in one pick take a spelling of
-their own, and goal 4 asks that it be easy to write and read. A panel of four readers, seated as the bulk
+Goal 5.2 keeps `{d},{d}` as two draws, so several different values of one path in one pick take a spelling of
+their own, and goal 5 asks that it be easy to write and read. A panel of four readers, seated as the bulk
 fixture author, the data author, the JavaScript test author and the hand fixture author, all chose
 `distinct N`: they read `pick` as allowing repeats and `take` as the first rows. All four counted
 members from 1; two chose `{t[1]}`, one `{t#1}` and one `{t.1}`. For one value, two chose
@@ -938,7 +938,7 @@ renamed the word to `unique`, since `unique` is the one word for "never the same
 token that writes `distinct N` fails to load with an error naming the rewrite.
 
 The two readers who chose otherwise read `[1]` as a selector's key. On a name bound by `unique`, `[k]` is always a member,
-since such a name refuses every other tail. Valid while goal 4 stands.
+since such a name refuses every other tail. Valid while goal 5 stands.
 
 Members are different values, not different items: each value of a nested choice counts on its own.
 `/en_US.word` is a choice of four parts of speech, so counting items would draw different parts of
@@ -948,7 +948,7 @@ speech, never three different words.
 
 2026-11-08, Lilleman auf Larv; renamed 2026-11-09.
 
-Goal 4 asks that a template be easy to write and read, and a name that promises more than the call
+Goal 5 asks that a template be easy to write and read, and a name that promises more than the call
 does misleads its reader. The builtin's output is not anonymised (GDPR recital 26: the person is no
 longer identifiable) and not pseudonymised (Article 4(5): the data can no longer be attributed to a
 person without additional information, kept separately). Its digits stay, so a personnummer in the
@@ -962,7 +962,7 @@ test author and the Go test author, first ranked `anonymize` ahead of `reword`, 
 digits too, shuffling letters or redacting. `reword` can read as a paraphrase, so the README's
 Transforms section says the fakes are random words.
 
-`words` is a path, so the template picks the language of the fakes. Valid while goal 4 stands.
+`words` is a path, so the template picks the language of the fakes. Valid while goal 5 stands.
 
 ## A where clause also filters a call drawing from an alphabet, reads a name unquoted, and may end in `else` and a fallback
 
@@ -971,17 +971,17 @@ Transforms section says the fakes are random words.
 A program replacing real values needs a fake that holds no part of its original, such as a uuid
 holding none of a document's own tokens. The maintainer chose that a template may read those strings
 at render, from a name, and may name a fallback. Strings read at render can leave no value to draw,
-and goal 5.4 rules out a render error, so a draw then prints the fallback.
+and goal 6.4 rules out a render error, so a draw then prints the fallback.
 
 A panel of four readers, seated as the Go test author, the JavaScript test author, the bulk fixture
 author and the data author, picked the spelling. All four chose `else` over `otherwise`, `fallback`,
 `default`, `or` and `??`, last in the clause and before `as`. All four read an unquoted word in
 `not` as a name, and a name as its one pick. On a field holding a list, all four leaned to reading
-every string, but only 55 to 65 percent sure, so, as goal 4.6 asks, `New` refuses a field there,
+every string, but only 55 to 65 percent sure, so, as goal 5.6 asks, `New` refuses a field there,
 and its error shows both meanings: bind the field to a name for one of its values, or quote each
 string for every one. A name bound by a joined `unique`, read whole, is refused for the same reason, and its
 error lists the members to read. All four wanted the fallback to take a name or a path; `else` takes
-a name, so a path is bound to one first. Valid while goal 4 stands.
+a name, so a path is bound to one first. Valid while goal 5 stands.
 
 Without `else`, a path prints an empty string, so no category needs a default. A call prints a
 value of its own shape, such as the Nil UUID, which RFC 9562 defines, so a column holding a uuid
@@ -991,14 +991,14 @@ still holds one. The fallback or the default may hold one of the strings, as the
 Skipping each character that would complete a string can get stuck: `{digits(2)}` avoiding `'00'`
 to `'09'` has no second digit after a first `0`. So a call's draw first plans which characters each
 position may take, over an Aho–Corasick automaton of the strings, and never retries. The plan costs
-about the value's length times the strings' total length times the alphabet's size, which goal 12.1
+about the value's length times the strings' total length times the alphabet's size, which goal 8.3
 allows. Each position draws evenly among the characters the plan leaves it, so the values that pass
 aren't equally likely. An even draw over them would weigh each character by the count of passing
 values it leads to, and a uuid's counts already exceed 2^64.
 
 ## One run writes several linked templates through a repeated `--emit <template>=<count>`, and a template reads another's rows with `{/dataset.<template>}`
 
-2026-11-11, Lilleman auf Larv, from a bench of five bulk fixture authors; revised 2026-12-08, when a parent's table began to keep the field behind each column, and 2026-12-14, when the rows moved from `/run` to `/dataset` and `--emit` began to set keys of a template's `dataset`, by the decision that everything is a template. Serves goal 1, and goal 6.1: a repeated flag works like other command-line tools'. The README says what a run accepts and refuses.
+2026-11-11, Lilleman auf Larv, from a bench of five bulk fixture authors; revised 2026-12-08, when a parent's table began to keep the field behind each column, and 2026-12-14, when the rows moved from `/run` to `/dataset` and `--emit` began to set keys of a template's `dataset`, by the decision that everything is a template. Serves goal 1, and goal 9.1: a repeated flag works like other command-line tools'. The README says what a run accepts and refuses.
 
 - The readers chose the flag 4 to 1 over a manifest file and over a folder of templates, which mixes how many rows with what a row looks like. Since 2026-12-14 the counts also live in a template's `dataset`, which each `--emit` sets a key of, so the flag and the file can't drift: `--print-template` prints the one the flags make.
 - All five chose a read of the run's rows by a path, then `{/run.customers as c}` and now `{/dataset.customers as c}`, over a flag that binds one template's column to another's, which makes a template mean a real customer in one run and an invented one when run alone, and over a new keyword, since `as` already binds a name.
@@ -1012,7 +1012,7 @@ The library's `FakeRun`, `Generator.WriteEach` and `Generator.FakeRowsEach` are 
 Five limits follow, and each is accepted:
 
 - A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole. The table keeps the parent's field that rendered each column, and `adddays` proves a date column's layout by that field, since the text of a cell can't prove one. A typed column's `calc` proves a number column by that field too, so a run whose parent is a template with fields loads or fails the same under every seed. A column that may be null stays unproven. A parent that is a table keeps no field, and its columns are proven by the rows the run wrote.
-- The run keeps in memory every row of a parent, with its first column, the column its template's `weight` names and the columns a child reads. Where those leave a row as one empty cell, it keeps every column. On 2026-11-27, keeping every column under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 12.
+- The run keeps in memory every row of a parent, with its first column, the column its template's `weight` names and the columns a child reads. Where those leave a row as one empty cell, it keeps every column. On 2026-11-27, keeping every column under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 8.
 - Each parent a child reads is rendered twice, and three times where its kept columns leave a row as one empty cell. Keeping its records from the first render was rejected: that holds every record of a parent in memory, beside its rows.
 - A category of an indexed source is not read for `/dataset` paths, so a run fails to load where a template of such a source reads another's rows. A table's cell may read them.
 - A category that reads `/dataset` renders only in a run. `New` loads the data around it, holding it back as a run does, so `List` leaves it out and a draw that reaches it fails. Loading it outside a run with its `/dataset` reads left empty was rejected: a render would print a customer id of nothing without saying why.
@@ -1021,26 +1021,26 @@ Valid while the README's Audience names bulk fixture authors.
 
 ## A table's parent column is read in one pass over its runs of equal cells, and a table larger than one block loads by block from a block index `go generate` writes
 
-2026-11-14, in the chunk that measured the cold start; revised the same day, after a study of bulk speed and data growth. Serves goals 12.1, that a render's cost grows only with the data it reaches, and 12.2, that the first value of any category appears in under 100 ms. Carried out by `todo.md` items 465, 470, 471 and 472.
+2026-11-14, in the chunk that measured the cold start; revised the same day, after a study of bulk speed and data growth. Serves goals 8.3, that a render's cost grows only with the data it reaches, and 8.1, that the first value of any category appears in under 100 ms. Carried out by `todo.md` items 465, 470, 471 and 472.
 
 The first reach of a country's streets is the cost; `New` and every later draw are not. At 12c96997 the CLI's first `en_US.address` took 150 ms, and a CPU profile put 72% of a first draw in loading the tables a category reads.
 
 - **One pass over the runs of equal parent cells** proves, links and indexes `geo.US`'s 475,271 street rows in 3.7 ms, where the three phases took about 57 ms. A run is a stretch of adjacent rows with the same parent cell. Chosen first: it is the smallest change and moves no format or output. A table whose rows are scattered must cost no more than before.
-- **Load a table by block, from a block index `go generate` writes beside the manifest.** A block is one parent's rows, or a fixed number of rows in a table with no parent column. Chosen second, for every table larger than one block: a spike reached one locality in 13 to 30 µs at 1, 5 and 10 times today's US street table, where the whole-table loader took 1.3 to 1.5 s at 10 times, so each country added later would make its first reach slower. The index states what the whole-table proofs prove. `go generate` and a test run them, and any module may carry an index, so a shipped module still loads as anyone else's does (goal 8.1). A stale index is a load error naming the table.
-- **Rejected:** parsing the cells and weights in two goroutines, which saves at most 12 ms; skipping the proofs for shipped data, which goal 8.1 forbids; shipping fewer streets, against goal 2; and a deflated block per parent, which triples a parent's first reach and needs a second loader.
+- **Load a table by block, from a block index `go generate` writes beside the manifest.** A block is one parent's rows, or a fixed number of rows in a table with no parent column. Chosen second, for every table larger than one block: a spike reached one locality in 13 to 30 µs at 1, 5 and 10 times today's US street table, where the whole-table loader took 1.3 to 1.5 s at 10 times, so each country added later would make its first reach slower. The index states what the whole-table proofs prove. `go generate` and a test run them, and any module may carry an index, so a shipped module still loads as anyone else's does (goal 11.1). A stale index is a load error naming the table.
+- **Rejected:** parsing the cells and weights in two goroutines, which saves at most 12 ms; skipping the proofs for shipped data, which goal 11.1 forbids; shipping fewer streets, against goal 3; and a deflated block per parent, which triples a parent's first reach and needs a second loader.
 - **The limits the data grows towards:** GitHub blocks a file over 100 MiB, the Go module zip is limited to 500 MiB, and the GitHub Pages site holding the apt, dnf and apk repositories to 1 GB. Item 472 asks the maintainer how to split files and modules before the first of them.
 
 Valid while a shipped table is a TSV, and the shipped data may grow by several times.
 
 ## Bulk speed comes from fewer allocations, a higher GC target and rows rendered on every CPU, and a weighted draw stays a binary search over cumulative weights
 
-2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 12.3, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 468 and 473; the rows rendered on every CPU have shipped.
+2026-11-14, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 8.2, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 468 and 473; the rows rendered on every CPU have shipped.
 
 In a CPU profile of the README's eight-column record, garbage collection took about 19%, `mallocgc` 16%, string-keyed maps about 20% and the weighted draw 3.2%. On one ten-column US record fejkdata wrote 79 to 85 thousand rows a second and gofakeit 426 to 465 thousand, whose rows don't hold together. The path, in order:
 
 - **Fewer allocations.** A pick's slots numbered at load and child rows indexed by parent row have shipped. So have a render written into one buffer the draw state keeps, with a record row copied out of it once, and a CSV line written into one builder.
 - **A GC target of 400 in the CLI**, unless `GOGC` is set, ran the README's record in 10.6 to 11.2 s where the default took 12.6 to 13.5 s, for 134 to 149 MB where 64 MB was (item 468).
-- **Rows rendered on every CPU.** Every row is seeded from the run's seed and its row number, so the bytes don't depend on the number of CPUs (goal 9). A worker presets each `{seq()}` counter from the row number and what the first row added to it, and a batch with a row that added something else is drawn again in order, with every row after it. So a `{seq()}` prints what it printed on one CPU, and no load-time walk has to agree with render on how often a row counts. A template of an `--emit` run draws its rows the same way, one template at a time. Seeding each row changed seeded output once, which the README's Versioning section allows in any release. It has shipped: two million CSV rows of four `sv_SE` columns took 15.4 s on one CPU and 2.2 s on sixteen.
+- **Rows rendered on every CPU.** Every row is seeded from the run's seed and its row number, so the bytes don't depend on the number of CPUs (goal 12). A worker presets each `{seq()}` counter from the row number and what the first row added to it, and a batch with a row that added something else is drawn again in order, with every row after it. So a `{seq()}` prints what it printed on one CPU, and no load-time walk has to agree with render on how often a row counts. A template of an `--emit` run draws its rows the same way, one template at a time. Seeding each row changed seeded output once, which the README's Versioning section allows in any release. It has shipped: two million CSV rows of four `sv_SE` columns took 15.4 s on one CPU and 2.2 s on sixteen.
 - **Publishing the comparison**, with the command that reproduces each row (item 473).
 - **The alias method** for weighted draws gains at most 3% and changes seeded output. Rejected; a weighted draw stays a binary search over cumulative weights.
 
@@ -1048,19 +1048,19 @@ Valid while a row's cost is its allocations, not its weighted draw.
 
 ## The table of every shipped path is a page in `docs/` that the README links
 
-2026-11-21, the maintainer, in the chunk that shipped the table of every shipped path. Serves goal 11, whose counter-signal is that the README grows faster than what ships.
+2026-11-21, the maintainer, in the chunk that shipped the table of every shipped path. Serves goal 7, whose counter-signal is that the README grows faster than what ships.
 
 The README stays short, so the table sits in `docs/shipped-paths.md`. All 2,019 paths in the README would take it from 179 KiB to about 390 KiB, and GitHub stops rendering a README at 500 KiB. The page is about 240 KiB, and each country added to the data would add about 20 KiB. `TestDataListingIsCurrent` fails if the page passes 500 KiB.
 
-The maintainer asked that the README link the page clearly and sum up the locales and their most important paths, so a reader finds a path from the README, as goal 11's signal asks. The README's Every shipped path sums them up.
+The maintainer asked that the README link the page clearly and sum up the locales and their most important paths, so a reader finds a path from the README, as goal 7's signal asks. The README's Every shipped path sums them up.
 
 Valid while the full table would crowd the README. The test's message says what to do at the limit: split the page per module.
 
 ## A first or last name a language model recalled is listed `real`, as a name in use; only its weight is an estimate
 
-2026-11-21, the agent running the release review of 0.8.0. The principles pass left the choice to the maintainer, and the agent took it without asking, since the project principle on name tables already points this way. The maintainer may reverse it. Serves goal 3, and applies the project principle on name tables with no open bulk file of counts.
+2026-11-21, the agent running the release review of 0.8.0. The principles pass left the choice to the maintainer, and the agent took it without asking, since the project principle on name tables already points this way. The maintainer may reverse it. Serves goal 4, and applies the project principle on name tables with no open bulk file of counts.
 
-Goal 3 calls a value real when it is a thing that exists. A recalled name is one the model gave as a first or last name in use in the country. The principle on such tables already treats the names as names and calls only their weights estimates, so `data-listing/kinds-and-sources.tsv` lists these tables as `real` and its source cell says no register checked them. Listing them `invented` would call names such as `Müller` made up, which misleads more than it warns.
+Goal 4 calls a value real when it is a thing that exists. A recalled name is one the model gave as a first or last name in use in the country. The principle on such tables already treats the names as names and calls only their weights estimates, so `data-listing/kinds-and-sources.tsv` lists these tables as `real` and its source cell says no register checked them. Listing them `invented` would call names such as `Müller` made up, which misleads more than it warns.
 
 Valid while the recalled tables hold names in use. A name a user reports as not in use is removed. A table with many such reports is listed `invented` until a register replaces it.
 
@@ -1076,9 +1076,9 @@ Valid while `csv` is the one record format with a free choice of null spelling.
 
 ## `pgcopy` escapes a NUL, and `csv`, `sql` and `tsv` write it as it is
 
-2026-11-26, the agent shipping item 566. Goal 5.4: errors surface when the data loads, never mid-render.
+2026-11-26, the agent shipping item 566. Goal 6.4: errors surface when the data loads, never mid-render.
 
-PostgreSQL's text can't hold a NUL. `pgcopy` writes one as `\000`, which COPY decodes and refuses with an error naming the line; a raw NUL made `psql` cut the row short and load the next line glued to it. `sql` has no escape for a NUL, and a refusal there needs an error from a serializer that returns a string. The CLI could check each record, but that copies its columns and fails a run partway, which goal 5.4 rules out. A load can't refuse a NUL either: `json` carries one as `\u0000`, and one draw is written in every format. So `csv`, `sql` and `tsv` write a NUL as it is, and the README says what `psql` does with one.
+PostgreSQL's text can't hold a NUL. `pgcopy` writes one as `\000`, which COPY decodes and refuses with an error naming the line; a raw NUL made `psql` cut the row short and load the next line glued to it. `sql` has no escape for a NUL, and a refusal there needs an error from a serializer that returns a string. The CLI could check each record, but that copies its columns and fails a run partway, which goal 6.4 rules out. A load can't refuse a NUL either: `json` carries one as `\u0000`, and one draw is written in every format. So `csv`, `sql` and `tsv` write a NUL as it is, and the README says what `psql` does with one.
 
 Valid while a serializer returns a string and no shipped path draws a NUL.
 
@@ -1096,7 +1096,7 @@ Valid while an error for a missing path suggests no nearby path. Item 220 ends i
 
 ## The Swedish, Finnish, French and US name tables keep every name above a floor of bearers, set so a table holds at most 60,000 rows
 
-2026-11-26, the agent shipping item 561. Goal 2 asks that enough data ships, goal 12.2 that the CLI prints the first value of any category in under 100 ms however much ships, and goal 3.3 that no value points at a person.
+2026-11-26, the agent shipping item 561. Goal 3 asks that enough data ships, goal 8.1 that the CLI prints the first value of any category in under 100 ms however much ships, and goal 4.2 that no value points at a person.
 
 Each of the four imports keeps every name borne by at least a floor of people (`--first-min` and `--last-min`), where it kept the commonest 2,000 first names of each sex and 5,000 last names. A name table has no block index, so its whole file loads on first reach, and with a floor of 5 on every table the first value of `sv_SE.person` took 88 to 143 ms. So each table takes the lowest floor of 5, 10, 20, 50, 100, 200 or 500 that leaves it at most 60,000 rows, which `TestNameTablesOfCountedBearersHoldUnder60000RowsEach` holds. `sv_SE.last-name` takes 50 instead of 20, since `sv_SE.company` is the slowest first value of any locale. The price is bearers: of those a floor of 5 would keep, `sv_SE.last-name` keeps 77.2%, `fr_FR.last-name` 81.5% and `en_US.last-name` 90.4%.
 
@@ -1106,7 +1106,7 @@ Valid while a name table loads whole. `todo.md` item 465 gives a flat table fixe
 
 ## A record writes its columns in the order its template lists its fields, a table writes them in the order of its header, and both draw them in name order
 
-2026-11-26, the maintainer for the order, and the agent shipping it for a table, a key written twice and a struct. Goal 4: a reader predicts the columns from the template, and a `LOAD DATA` column list follows it.
+2026-11-26, the maintainer for the order, and the agent shipping it for a table, a key written twice and a struct. Goal 5: a reader predicts the columns from the template, and a `LOAD DATA` column list follows it.
 
 Columns came in name order, because a JSON object decodes into a Go map, which keeps no order. `internal/jsonvalue` now decodes an object with its keys in the order written, and a record's columns follow them, in every format and in `Columns()`. No flag switches back to name order: the written order is the one a reader expects, and a second order is one more thing to learn.
 
@@ -1120,13 +1120,13 @@ Valid while a template is a JSON object and a record's columns are its fields.
 
 ## The Python package is a wheel per platform carrying the CLI binary, built by `release-tooling/python_wheels.py`, and `render` requires `seed` and `today`
 
-2026-11-26, the agent shipping item 551; the maintainer chose, in the item, a wheel that carries the binary. Goal 1.3, with goals 9.1, 9.2 and 10.
+2026-11-26, the agent shipping item 551; the maintainer chose, in the item, a wheel that carries the binary. Goal 1.3, with goals 12.1, 12.2 and 13.
 
 The package is one wheel per platform GoReleaser builds, and pip installs the one for its platform. Each carries that platform's CLI binary, and `fejkdata.render` runs it with the template on its stdin. Every template feature and all the shipped data then reach Python in the release that ships them, and the bytes are the CLI's own.
 
 - `release-tooling/python_wheels.py` writes the wheels with the standard library. A wheel is a zip with three metadata files, and a build backend would be a tool to pin and update for no gain. The repository has no `pyproject.toml`, and there is no source distribution, since one could not carry a binary.
-- `seed` and `today` are required keywords. Goal 9.1 has the caller supply everything that changes the output, as `New` requires `WithToday`.
-- `template` is a string, as on the CLI's stdin. A dict would need a rule for which strings are JSON and which are format strings, and goal 4.7 has fejkdata not guess.
+- `seed` and `today` are required keywords. Goal 12.1 has the caller supply everything that changes the output, as `New` requires `WithToday`.
+- `template` is a string, as on the CLI's stdin. A dict would need a rule for which strings are JSON and which are format strings, and goal 5.7 has fejkdata not guess.
 - A keyword of `render` passes the CLI flag of its name, and `render` doesn't re-implement any refusal of the CLI, so each rule has one home. A render the CLI refuses raises `FejkdataError` with the exit code as `returncode`, as `subprocess` calls it. Panels of three readers picked these spellings.
 - The binary is not put on `PATH`: a `fejkdata` command from pip beside one from Homebrew would be two versions under one name.
 - The macOS platform tag names the oldest macOS the release's Go runs on, so a Go minor that raises that floor raises the tag with it.
@@ -1135,14 +1135,14 @@ Valid while GoReleaser builds the CLI for the six platforms and the CLI reads it
 
 ## The npm package is the CLI built to WebAssembly and run through `cli.Execute`, loaded once by `await load()`, with a synchronous `render` that requires `seed` and `today`
 
-2026-11-27, the agent shipping item 549; revised 2026-11-28, by 0.9.0's release review, to run `cli.Execute`. The maintainer ruled on 2026-11-25, in the item, that one package, `@larvit/fejkdata`, carries all the data. Goal 1.2, with goals 2, 9.1, 9.2 and 10.
+2026-11-27, the agent shipping item 549; revised 2026-11-28, by 0.9.0's release review, to run `cli.Execute`. The maintainer ruled on 2026-11-25, in the item, that one package, `@larvit/fejkdata`, carries all the data. Goal 1.2, with goals 3, 12.1, 12.2 and 13.
 
 `npm-package/wasm` builds to one WebAssembly file whose single function runs the CLI once: `cli.Execute` over the arguments, the template as stdin, and the shipped modules. The header of a CSV and the framing of SQL are the CLI's, so calling the CLI is what makes the bytes the same, and every template feature reaches JavaScript in the release that ships it.
 
 - `cli.Execute`, `cli.RecordDrawer` and the parsers `cli.ParseSeed`, `cli.ParseToday` and `cli.ParseRepeat` are exported for the bridge: a WebAssembly program has no process arguments or standard streams that `cli.Main` could read. The bridge reads `Execute`'s `Outcome`, so no rule of the CLI is written a second time in it.
 - A panel of three readers chose `const fejkdata = await load()` and a synchronous `render` over a `render` that returns a promise, and over an import that waits for the WebAssembly, which breaks `require` and stalls a browser page on the download.
 - `today` is a string or a `Date` read by its UTC day, since a local day makes a laptop and CI disagree. `seed` is `number | bigint`, a number refused unless it is a safe integer. The error carries `exitCode`, since Node's `error.code` is a string.
-- A render keeps no state: each call builds a generator anew, so a seed and a day mean the same in every call, as goal 9.1 asks.
+- A render keeps no state: each call builds a generator anew, so a seed and a day mean the same in every call, as goal 12.1 asks.
 - One render returns at most 2^29 - 24 bytes, V8's string limit, the shortest among the engines. Without the cap, V8 threw while taking the result, the Go buffer stayed allocated, and a second such render ended the program.
 - An error's message leaves out the advice that helps only at a shell, which `testdata/shell_advice.json` lists.
 - `wasm_exec.js` is copied from the Go that compiled the file, since the two must match.
@@ -1154,7 +1154,7 @@ Valid while Go's WebAssembly needs `wasm_exec.js` and the built file loads in we
 
 ## The Python wheels go to PyPI from the `pypi` job of `test.yml` through trusted publishing, wheels only, under `MIT AND LicenseRef-fejkdata-data-licenses`
 
-2026-11-26, the agent shipping item 552; the maintainer registered the project on PyPI and approves its public texts. Goals 1.1 and 1.3, with goal 10.
+2026-11-26, the agent shipping item 552; the maintainer registered the project on PyPI and approves its public texts. Goals 1.1 and 1.3, with goal 13.
 
 - The job holds no token. PyPI trusts the repository, the workflow file `test.yml` and the environment `pypi`, and takes GitHub's short-lived token. PyPI "cannot currently" take a reusable workflow as the publisher (https://docs.pypi.org/trusted-publishers/troubleshooting/), and `packages.yml` is one, so the upload is a job of `test.yml`. A Packages run started by hand uploads no wheel.
 - The job skips a file PyPI already holds, so a rerun after a half-finished upload passes. PyPI never takes a file name twice, so a bad version is yanked, not replaced.
@@ -1167,7 +1167,7 @@ Valid while PyPI's trusted publishing doesn't take a reusable workflow and the p
 
 ## The npm package goes to npmjs.com from the `npm` job of `packages.yml` through trusted publishing, with `test.yml` as its publisher
 
-2026-11-27, the agent shipping item 550; the maintainer owns the npm organization `larvit` and approves the package's public texts. Goals 1.1 and 1.2, with goal 10.
+2026-11-27, the agent shipping item 550; the maintainer owns the npm organization `larvit` and approves the package's public texts. Goals 1.1 and 1.2, with goal 13.
 
 - The job holds no token. npm's trusted publishing takes GitHub's short-lived token, and for a reusable workflow it "checks the calling workflow's name" (https://docs.npmjs.com/trusted-publishers). So the package's publisher on npmjs.com names this repository, `test.yml` and the environment `npm`, and a Packages run started by hand, whose caller is `packages.yml`, doesn't publish.
 - Trusted publishing needs npm 11.5.1 and Node 22.14.0 or later on a GitHub-hosted runner, so the job runs in the `node` image the Dockerfile tests the package in.
@@ -1181,7 +1181,7 @@ Valid while npm's trusted publishing checks the calling workflow and CI cuts no 
 
 ## The npm package's API is `load({ data, files })` and the stateless `render`, `fake`, `records` and `paths`, with `isTemplate`, a `kind` on `FejkdataError`, ES modules only, and types that complete a shipped path
 
-2026-11-27, the agent running the panel; the maintainer asked for the panel and put it in 0.9.0, the first version on npmjs.com; revised 2026-11-28, by 0.9.0's release review, to set `kind` from the stage. Goals 1.2, 5, 9.1 and 9.2, and 10, which holds because no call takes a dependency. It revises the decision "The npm package is the CLI built to WebAssembly and run through `cli.Execute`, loaded once by `await load()`, with a synchronous `render` that requires `seed` and `today`" where it differs, and keeps the rest of that entry.
+2026-11-27, the agent running the panel; the maintainer asked for the panel and put it in 0.9.0, the first version on npmjs.com; revised 2026-11-28, by 0.9.0's release review, to set `kind` from the stage. Goals 1.2, 6, 12.1 and 12.2, and 13, which holds because no call takes a dependency. It revises the decision "The npm package is the CLI built to WebAssembly and run through `cli.Execute`, loaded once by `await load()`, with a synchronous `render` that requires `seed` and `today`" where it differs, and keeps the rest of that entry.
 
 A panel of five fresh readers picked each spelling over two rounds, seated as a Node and Vitest author, a Jest and CommonJS author, a browser author, a Bun and Deno author, and a coding agent that reads only the README and the `.d.ts`.
 
@@ -1194,14 +1194,14 @@ fejkdata.paths();                                            // string[], what `
 isTemplate(text);                                            // a package export: needs no load
 ```
 
-- **The calls follow Go's.** `render` is `FakeTemplate` with `repeat` and `format`, `fake` is `Fake`, `records` is `FakeRows`, or `FakeRowsEach` where the template declares a `dataset`, `paths` is `List` and `isTemplate` is `IsTemplate`, so the same call means the same in both. A `fake` that takes a path and an `isTemplate` are a second spelling beside the template, against goal 4.9, as Go's are today, and item 129 ends the path spelling in both at once.
+- **The calls follow Go's.** `render` is `FakeTemplate` with `repeat` and `format`, `fake` is `Fake`, `records` is `FakeRows`, or `FakeRowsEach` where the template declares a `dataset`, `paths` is `List` and `isTemplate` is `IsTemplate`, so the same call means the same in both. A `fake` that takes a path and an `isTemplate` are a second spelling beside the template, against goal 2.2, as Go's are today, and item 129 ends the path spelling in both at once.
 - **Stateless calls, not a generator** (3 of 5). A generator that draws the next value makes a value depend on the tests that ran before it and on parallel workers. A generator is additive, so it waits for a user who asks.
-- **Data at load.** `data` names shipped modules, and naming one loads the modules it reads, goal 8.2. `files` layers over the shipped data as `WithDataFS` does, so it replaces a shipped path of the same name without saying so, against goal 8.3, until `todo.md` item 181 ends it. A folder option was refused by 5 of 5, since it throws in a browser.
+- **Data at load.** `data` names shipped modules, and naming one loads the modules it reads, goal 11.2. `files` layers over the shipped data as `WithDataFS` does, so it replaces a shipped path of the same name without saying so, against goal 11.3, until `todo.md` item 181 ends it. A folder option was refused by 5 of 5, since it throws in a browser.
 - **Records.** Every `integer` column is a `bigint` (4 of 5): a column's type never depends on its value, and a value above 2^53 stays exact. So `records` reads the library's columns or parses the CLI's text exactly, never through `JSON.parse`.
 - **Errors.** `FejkdataError` carries `kind`: `"misuse"`, `"load"`, `"limit"` or `"other"`, set from the stage of the CLI's `Outcome`, since the exit code doesn't separate them. A test reads `kind`, not `instanceof`, since a test runner or bundler may load two copies of the package.
 - **ES modules only** (4 of 5). The Jest and CommonJS seat dissented: it holds that Jest's own loader can't import an ES module without a build change. That claim wasn't tested, and the maintainer chose ES modules only regardless, which also keeps a second copy of the package out of a bundle.
 - **Types.** `ShippedPath` is the union of the shipped paths, which `go generate` writes. Where a path stands alone the type is open, `ShippedPath | (string & {})` (5 of 5): an editor completes a path, and a path of one's own `files` still compiles. A closed type got 0 of 5.
-- **Left out**, each additive: a seed as a decimal string, a `seed` and `today` bound at `load`, and a URL for the WebAssembly. Goal 9.1 refuses a `today` that may be left out, and goal 4.1 a bare path as a record template's value.
+- **Left out**, each additive: a seed as a decimal string, a `seed` and `today` bound at `load`, and a URL for the WebAssembly. Goal 12.1 refuses a `today` that may be left out, and goal 5.1 a bare path as a record template's value.
 
 Valid while each call draws from its seed alone, with no state between calls, no user asks for a stateful generator, and item 129 has not shipped.
 
@@ -1226,7 +1226,7 @@ Valid while every format's framing can be told from the count of records written
 
 ## A path holds the `invalid` kind only where `invalid` is a whole word of its name, and `misc.edge-name` holds the odd names, `misc.edge-name-invalid` the ones a validator should refuse
 
-2026-12-03, by the chunk of item 567. Serves goal 3, whose fourth kind is invalid: wrong on purpose, shipped only under a path that says `invalid`.
+2026-12-03, by the chunk of item 567. Serves goal 4, whose fourth kind is invalid: wrong on purpose, shipped only under a path that says `invalid`.
 
 `internal/shipped`'s listing refuses a path whose kinds hold `invalid` while no word of its name is `invalid`, and one that says `invalid` while its kinds don't hold it. A word is what a dot or a hyphen cuts a path into, so `misc.edge-name-invalid` and `misc.edge-name-invalid.breaks` say it. The rule checks the label, not what a category's format reads: no shipped category reads `misc.edge-name-invalid`, so a user who writes `invalid` has asked for an invalid value. A field of an invalid table holds the kind too, as `breaks` does, though its sentences are true rules, since its path says `invalid`. The kind word `invalid` joins `real`, `valid` and `invented` in `testdata/listing_shape.txt`, as a minor: it adds a word and doesn't remove one.
 
@@ -1240,7 +1240,7 @@ Valid while the panel's words read as the audience writes them.
 
 ## An invalid path sits beside the valid path it breaks, with `invalid` last
 
-2026-12-08, by the chunk of item 593. Applies the project principle that a spelling follows the convention its writer already knows, for goal 3's invalid kind.
+2026-12-08, by the chunk of item 593. Applies the project principle that a spelling follows the convention its writer already knows, for goal 4's invalid kind.
 
 `misc.creditcard-invalid` sits beside `misc.creditcard-test`, `misc.iban-invalid` beside `misc.iban-test`, and a national id's invalid path in its locale, such as `sv_SE.personnummer-invalid`. Every seat of a reader panel picked this over `misc.invalid-iban`, `misc.iban-test-invalid` and one `misc` path holding every locale's ids. Asked for the path before seeing the candidates, each seat wrote this one, having learnt `-invalid` from `misc.edge-name-invalid`. A shared path of ids would hand a Swedish validator's test a French NIR.
 
@@ -1248,7 +1248,7 @@ Valid while the panel's words read as the audience writes them.
 
 ## A phone number's digit groups are drawn once, and each form joins them; a spaced code holds a digits-only twin column, and a table whose rows take subscribers of different lengths links to `phone-subscriber-length`
 
-2026-12-08, by the chunk of item 820. Serves goals 1 and 2.1, and code health.
+2026-12-08, by the chunk of item 820. Serves goals 1 and 3.1, and code health.
 
 `phone-mobile` and `phone-fixed` of every locale hold four forms of one number: `national`, `international`, `e164` and `national-number`. `e164` is the international form without its spaces, and `national-number` is `e164` without the `+` and the country code. The language has no transform that strips spaces, and a table cell holds no fields. So the number's category draws each digit group once, into a hidden field or a name, and each form joins the groups: with spaces in `national` and `international`, without in the other two.
 
@@ -1270,11 +1270,11 @@ Valid while no transform strips spaces from a value, a cell holds no fields, and
 
 2026-12-08, Lilleman auf Larv.
 
-`distinct N` kept one render's members apart, and `email.unique` and `username.unique` kept a run's rows apart for two categories by a counter. Two words for one idea read as two features (goal 4), and a counter in every address reads as fake. So:
+`distinct N` kept one render's members apart, and `email.unique` and `username.unique` kept a run's rows apart for two categories by a counter. Two words for one idea read as two features (goal 5), and a counter in every address reads as fake. So:
 
 - **One word, scoped by where it is written.** In a token, `{day unique 2 joined ','}` draws different members of one value, as `distinct` did in 0.9.0. On a record column, `"unique": true` keeps every row of the run different. No scope parameter: the place says it.
-- **A column's pool is counted at load.** A pool small enough to list is dealt in a seeded shuffle, so `--repeat` equal to its size prints every value once; a larger one is redrawn on a collision, seeded from the row number and the attempt, so the bytes don't depend on the CPUs (goal 9). A run asking for more than the pool allows is refused at load, and the error names `{seq()}` as the fix (goal 5.4).
-- **This ends "No column is declared unique; `{seq()}` makes a column unique"** (2026-11-08). That entry refused the column for two reasons. The first was that running out would be an error mid-render. A run now knows its row count before its first row, so the CLI refuses it before it writes a row, and `Write` returns the refusal before it draws one. Two draws know no count. `FakeRows` returns an error from the call that finds no value left, and `NewRecordTemplate`, whose `Fake` returns no error, refuses a unique column. One stop mid-run remains where the count is known: a row drawn 101 times without a new value, which a column of a few heavily weighted values can reach, until item 01a278fa-ccd9-7262-930e-7c3a9f0ef416 ships. The second was that remembering every value makes a run's cost grow with the run, which that entry read as against goal 12.1. That reading was too strict. Goal 12.1 keeps a render from paying for data it doesn't reach. A row of a unique column reaches the value every earlier row printed in that column: that is what `unique` asks. So a redrawn column's set, a 64-bit hash per row, is within the goal, as the parent rows a run keeps for its children are (the decision "One run writes several linked templates…"). Only a run with a redrawn column pays for it. A dealt column keeps only its list, and `{seq()}` still makes a column unique by construction, without that memory. A row's time doesn't grow with the run's length, and the README states the memory's bound.
+- **A column's pool is counted at load.** A pool small enough to list is dealt in a seeded shuffle, so `--repeat` equal to its size prints every value once; a larger one is redrawn on a collision, seeded from the row number and the attempt, so the bytes don't depend on the CPUs (goal 12). A run asking for more than the pool allows is refused at load, and the error names `{seq()}` as the fix (goal 6.4).
+- **This ends "No column is declared unique; `{seq()}` makes a column unique"** (2026-11-08). That entry refused the column for two reasons. The first was that running out would be an error mid-render. A run now knows its row count before its first row, so the CLI refuses it before it writes a row, and `Write` returns the refusal before it draws one. Two draws know no count. `FakeRows` returns an error from the call that finds no value left, and `NewRecordTemplate`, whose `Fake` returns no error, refuses a unique column. One stop mid-run remains where the count is known: a row drawn 101 times without a new value, which a column of a few heavily weighted values can reach, until item 01a278fa-ccd9-7262-930e-7c3a9f0ef416 ships. The second was that remembering every value makes a run's cost grow with the run, which that entry read as against goal 8.3. That reading was too strict. Goal 8.3 keeps a render from paying for data it doesn't reach. A row of a unique column reaches the value every earlier row printed in that column: that is what `unique` asks. So a redrawn column's set, a 64-bit hash per row, is within the goal, as the parent rows a run keeps for its children are (the decision "One run writes several linked templates…"). Only a run with a redrawn column pays for it. A dealt column keeps only its list, and `{seq()}` still makes a column unique by construction, without that memory. A row's time doesn't grow with the run's length, and the README states the memory's bound.
 - **`email.unique` and `username.unique` are gone.** They never shipped in a release. The locales' pools grow instead, so a million-row run can mark them `unique`: every locale's `email` counts at least 2 million values, and so does every locale's `username`.
 - **Before 1.0.0, a minor may change what exists**, listing each such change under Breaking, as semver allows for 0.y.z. Rejected: keeping `distinct` as a second spelling until 1.0.0, which leaves two words for one idea in every template a reader meets.
 - **`--repeat` stays.** A template's `repeat` composes one string, and a record's row count belongs to the command line, so one template serves ten rows and a million. Rejected: removing `--repeat` for a count in the template.
@@ -1285,13 +1285,13 @@ Valid while fejkdata is below 1.0.0 and a run's rows are rendered by one process
 
 2026-12-08, Lilleman auf Larv.
 
-The founding principle: one declarative language describes every output, and the CLI's flags are shortcuts that generate parts of it. Goal 4.9 already says everything fejkdata renders is written as a template; this extends it from the value to the output.
+The founding principle: one declarative language describes every output, and the CLI's flags are shortcuts that generate parts of it. Goal 2.2 already says everything fejkdata renders is written as a template; this extends it from the value to the output.
 
 - **What a template holds.** What is written: a record's `columns` in place of `"format": ""`, its row count as `repeat`, its formatter as `output`, as `"csv"` or `{ "sql": { "table": "app.users" } }`, and the records one run writes together as a `dataset`, read at `/dataset.<name>`.
 - **A record's `columns`.** A template takes `format`, as text, or `columns`, as a record, never both. Beside `columns` it holds only options, so a field that writes no column stays under `hidden`. A `format` with fields beside it is still a template seen as columns, as the shipped categories are. An empty `format` with fields beside it, how a record was declared before, fails to load at any depth, and the error prints that record rewritten, with every record inside it. That error is the converter this fence ships: the fix moves fields, which is more than one local edit.
 - **Where `repeat` and `output` count.** At the top of the template being run, where the load splits them off with `separator` before it compiles the rest: `Generator.Write` writes that many rows through that formatter, and the CLI hands `Write` a JSON object on its stdin. A record formatter ignores a template's own `separator`, as it did under `--format`. A template read by a reference or nested in another is a value, so its `repeat` joins renders into one value, capped by `MaxRepeat`, and its `output` is checked and then ignored. `NewTemplate` returns one render, so it treats the template it is given as a value too, and `NewRecordTemplate` returns one record, so it refuses a `repeat`. `--table` and `--null-text` without `--format` each set one setting of the object's own `output`.
-- **What stays outside.** Seed, date and data, which the caller supplies (goal 9.1), and where the bytes go: stdout or `--out-dir`. A template that names files can't run in a browser.
-- **Flags generate keys.** Each output flag sets one key, replacing what the file wrote there, silently: `-n` sets `repeat`, `--separator` sets `separator`, and `--format`, `--table` and `--null-text` set `output`. `--print-template` prints the template that stdin and the flags make, and the CLI hands that template to `Write`. Text on stdin that is not a JSON object is `{ "format": <it> }`, so a first value needs nothing new (goals 6, 6.2). A JSON array or `null` can't be a `format`, so a text run makes it a field named `stdin` that the format reads. A bare number or boolean among the array's items is text when the array stands alone, and a field would refuse it as text or a typed value, so the CLI writes it into the field as the string that spells it. Every text run wraps it so, with a flag or without: the field draws other values for a seed than the array alone would, and a flag must not change what a seed draws. A flag that would change the template's shape is refused, naming both sides: `-n` beside `dataset`, and `--emit` beside a template that declares none, such as one with `columns`.
+- **What stays outside.** Seed, date and data, which the caller supplies (goal 12.1), and where the bytes go: stdout or `--out-dir`. A template that names files can't run in a browser.
+- **Flags generate keys.** Each output flag sets one key, replacing what the file wrote there, silently: `-n` sets `repeat`, `--separator` sets `separator`, and `--format`, `--table` and `--null-text` set `output`. `--print-template` prints the template that stdin and the flags make, and the CLI hands that template to `Write`. Text on stdin that is not a JSON object is `{ "format": <it> }`, so a first value needs nothing new (goals 9, 9.2). A JSON array or `null` can't be a `format`, so a text run makes it a field named `stdin` that the format reads. A bare number or boolean among the array's items is text when the array stands alone, and a field would refuse it as text or a typed value, so the CLI writes it into the field as the string that spells it. Every text run wraps it so, with a flag or without: the field draws other values for a seed than the array alone would, and a flag must not change what a seed draws. A flag that would change the template's shape is refused, naming both sides: `-n` beside `dataset`, and `--emit` beside a template that declares none, such as one with `columns`.
 - **Formatter, not format.** csv, sql and the rest frame and escape columns; `format` already holds a template's text, so the key is `output`.
 - **Names.** `dataset`, by a board of four readers seated as the audience, 3 to 1 over `records`, with `related`, `linked`, `entities` and `collections` behind: `related` read as ORM relation settings, `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. "Data" already means the category files a template reads (`--data-path`), so the docs and the error for an undeclared `/dataset.<name>` say it reads the rows this run wrote.
 - **A dataset.** Only the template being run declares one, beside nothing but `output`: an entry holds its own `repeat`, and the top's `output` names the one formatter of the run. An entry is a record written in place or one reference to a category, so a run needs no data directory and a folder of templates still works. Its key is the name its rows are read by, and its table and file name. `--emit T=N` sets `dataset.T.repeat`, `--emit T=N/P` the `per` beside it, and `--table T=target` the `table` of that entry's `output`; an entry the dataset lacks is added as `{ "format": "{/T}" }`. `Generator.WriteEach` writes a dataset to a writer per entry that the caller opens, since a template names no file. `FakeRun` and `Emit` stay beside it until `todo.md` item 129.

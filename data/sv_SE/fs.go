@@ -10,7 +10,7 @@
 //
 // personnummer and personnummer-12 draw four age bands by SCB's weights, which
 // docs/research/research-age-bands.md holds. The law gives no oldest age, so the top band stops at
-// 113, the oldest validated age in Sweden. Goal 3.1 has a person's sex and number come from one
+// 113, the oldest validated age in Sweden. Goal 4.3 has a person's sex and number come from one
 // pick, and a category can't read a sex its caller picked. So personnummer is a table under sex,
 // one row per sex, with a column per band: child, adult, senior and centenarian. A panel of readers
 // picked personnummer.child over personnummer[child] and personnummer-child. A row's cells draw

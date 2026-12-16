@@ -33,7 +33,7 @@ type nameRead struct {
 }
 
 // nameRules is the rules that refuse a read of a name, in the order checkNameRead applies them. A
-// name keeps one pick (goal 4.3), and a template that can't keep that fails to load (goal 4.6).
+// name keeps one pick (goal 5.3), and a template that can't keep that fails to load (goal 5.6).
 // The README lists what the rules refuse, under Names, "Refused at `New`".
 //
 // Four of them refuse a read that could disagree with another read of the name: both reach one

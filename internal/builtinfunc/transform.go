@@ -84,7 +84,7 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 // and U+1EA0 to U+1EF9, each folded to the first letter of its full canonical decomposition in Unicode 17.0.
 // The Cyrillic rows are the Streamlined System of the 2009 Law on Transliteration. The Greek rows are ELOT 743's, letter by letter, except that υ is u.
 //
-// A name that loses letters doesn't look real (goal 3.3), so a row is added rather than a letter dropped. Every row maps a
+// A name that loses letters doesn't look real (goal 4.2), so a row is added rather than a letter dropped. Every row maps a
 // letter to letters and comes from one of four sources. Valid while that holds.
 //   - ruby-i18n's default transliteration table (lib/i18n/backend/transliterator.rb), for the Latin letters. Its ŉ stays
 //     out: it maps to 'n, which carries an apostrophe.

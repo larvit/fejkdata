@@ -1459,7 +1459,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   (NN 123/23) says are written before a doctor's name, with weights of ours, `lv_LV/title.tsv` holds the
   abbreviations `Dr.` and `prof.` that [Cabinet Regulation No. 114](https://likumi.lv/ta/id/85209)
   of 2 March 2004, on the writing and use of personal names in Latvian, lists among an academic
-  degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 3.2)
+  degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 4.1)
 - Licence: —
 - Attribution: —
 - Rebuild: —

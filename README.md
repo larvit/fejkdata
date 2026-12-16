@@ -1324,9 +1324,9 @@ segments below that. It needs no index. Each shipped module carries one, so
 
 Where a script under [`data-import/`](data-import) reads a source, the facts come from
 that source, and the script drops a row only by a rule it states; elsewhere a small hand-written
-set ships, and [`todo.md`](todo.md) carries the step that replaces it (goal 3.2).
+set ships, and [`todo.md`](todo.md) carries the step that replaces it (goal 4.1).
 The `sentence` and `paragraph` patterns state no fact and stay hand-written. Where a category
-has no path that draws only values reaching nothing real (goal 3.3), write a fixed value such
+has no path that draws only values reaching nothing real (goal 4.2), write a fixed value such
 as `example.com` into the template; `todo.md` plans the paths. [`url` and `email`](#locale-categories) have such a path, `reserved`.
 [`DATA-LICENSES.md`](DATA-LICENSES.md) names each table's source and licence.
 
@@ -2443,7 +2443,7 @@ Renders `SE pays in SEK` three times in six, and never `SE pays in NOK`.
 
 ### Performance
 
-After a category's first load, the target is about a microsecond per value (goal 12.3).
+After a category's first load, the target is about a microsecond per value (goal 8.2).
 
 A source with an [index](#indexed-sources), as the shipped set has, loads nothing in `New`: a
 category loads on the first `Fake`, `FakeRecord`, `FakeStruct` or template that reads
@@ -2529,7 +2529,7 @@ the Development section below, and who ships a register the nine above then draw
 
 Where the project is heading; the sections before Audience document what ships today. A
 change that breaks a maintain goal is redesigned or dropped; the achieve goals are weighed
-against each other in the order listed.
+against each other in the order listed. Maintain goals have no rank, so each level lists them last.
 
 1. **Achieve:** **The best fake-data tool there is, and the one developers reach for.**
    - Signal: stars, image pulls and package installs rise.
@@ -2550,7 +2550,21 @@ against each other in the order listed.
       - Signal: the package's downloads rise.
       - Counter-signal: a CLI feature reaches Python a release after Go.
       - Why: Python users stay only while the package keeps pace with Go.
-2. **Achieve:** **Enough data ships built in to fill a real test database: the CLI, the
+2. **Achieve:** **One template language covers almost any test-data job, from one value to a
+   whole linked dataset, and reads as plainly as a single field.**
+   - Signal: the jobs that other fake-data libraries' docs solve with code, and that a template
+     alone now writes, rise.
+   - Counter-signal: someone from the audience guesses wrong more often about what a template prints.
+   - Why: power that a reader can't follow is not power they can use.
+   1. **Achieve:** A job that other tools need code for, such as unique columns, linked tables
+      or rows that read earlier rows, takes a few words of a template.
+      - Signal: the jobs in `docs/research/research-libraries.md` that a template writes rise.
+      - Counter-signal: a job is covered by adding a flag or an API call, not template text.
+      - Why: a job solved outside the template splits the one language in two.
+   2. **Maintain:** Everything fejkdata renders is written as a template: values, columns, row
+      counts, unique columns, linked records and the output format, on the command line, in a
+      struct tag and in the library.
+3. **Achieve:** **Enough data ships built in to fill a real test database: the CLI, the
    JavaScript package and the Python package carry all of it, a Go program imports what it needs, and nothing is
    fetched at run time.**
    - Signal: the locales covering every common category rise.
@@ -2564,7 +2578,7 @@ against each other in the order listed.
       - Counter-signal: a cell ships with a handful of values.
       - Why: coverage counts only where it fills a database.
    2. **Maintain:** A Go program carries only the data it imports.
-3. **Achieve:** **Every value is one of four kinds, and the docs say which: real, a thing
+4. **Achieve:** **Every value is one of four kinds, and the docs say which: real, a thing
    that exists, such as the territory `SE`; valid, made up but passing the check the real
    system applies, such as a Swedish personal number; invented, such as a town that
    does not exist; or invalid.** Real and valid values come first, and the best category offers more
@@ -2574,19 +2588,19 @@ against each other in the order listed.
    - Signal: the categories offering a real or a valid value rise.
    - Counter-signal: a value the docs call real or valid fails its real check.
    - Why: a kind promised but not delivered is worse than one plainly invented.
-   1. **Maintain:** Values that belong together come from the same random pick. You
-      choose which ones by giving that pick a name.
-   2. **Achieve:** Shipped data comes from good published sources where one exists, and
+   1. **Achieve:** Shipped data comes from good published sources where one exists, and
       an open licence is enough, share-alike ones such as CC BY-SA 4.0 and ODbL included.
       - Signal: the tables naming the register they come from rise.
       - Counter-signal: categories users ask for stay unshipped for want of a source.
       - Why: a good source is preferred, not required.
-   3. **Achieve:** Values look real by default. You can also ask for values that can
+   2. **Achieve:** Values look real by default. You can also ask for values that can
       never reach anything real, such as a domain nobody can register.
       - Signal: the categories offering a form that reaches nothing real rise.
       - Counter-signal: a default value reaches a real person or system.
       - Why: realism helps only while it stays harmless.
-4. **Achieve:** **Templates are easy to write and read.** A template is the text you
+   3. **Maintain:** Values that belong together come from the same random pick. You
+      choose which ones by giving that pick a name.
+5. **Achieve:** **Templates are easy to write and read.** A template is the text you
    write to describe a value, such as `{first} {last}`.
    - Signal: readers seated as the audience predict what the README's examples print
      more often.
@@ -2606,9 +2620,7 @@ against each other in the order listed.
       it does nothing. fejkdata does not guess at mistakes.
    8. **Maintain:** When a clearer name turns up, it replaces the old one, even if that
       needs a new major version.
-   9. **Maintain:** Everything fejkdata renders is written as a template: on the command
-      line, in a struct tag and in the library.
-5. **Achieve:** **Errors say plainly what is wrong and how to fix it.**
+6. **Achieve:** **Errors say plainly what is wrong and how to fix it.**
    - Signal: the errors that name the fix rise.
    - Counter-signal: an error grows past the one thing that is wrong.
    - Why: a long error hides its cause.
@@ -2619,71 +2631,71 @@ against each other in the order listed.
    3. **Maintain:** A module from fejkdata is proven whole before it ships; a module from
       anyone else may load on first reach, and its author proves it.
    4. **Maintain:** Errors surface when the data loads, never mid-render.
-6. **Maintain:** **One command line gets you a value.**
+7. **Achieve:** **The docs take a reader from their first value to the feature their job needs.**
+   - Signal: readers seated as each persona in Audience find, from the README alone, the
+     path and the feature a task of theirs needs.
+   - Counter-signal: the README grows faster than what ships, or a rule is stated twice.
+   - Why: docs bought by adding text make every answer harder to find.
+   1. **Maintain:** Every feature has its own heading.
+   2. **Maintain:** Every example runs as a test and shows its output.
+   3. **Maintain:** Each rule is stated in one place.
+8. **Achieve:** **It is fast enough that speed never rules it out: the first value
+   appears at once, and bulk output stays within reach of the fastest general
+   fake-data libraries, without giving up goal 4's values.**
+   - Signal: the README's benchmark shows the rows a second beside other tools, and
+     the gap narrows.
+   - Counter-signal: a faster draw changes a value's kind or breaks the links
+     between values.
+   - Why: people rule a tool out by its slowest run, and speed that costs correct
+     values loses them anyway.
+   1. **Achieve:** The CLI prints the first value of any category in under 100 ms,
+      however much data ships.
+      - Signal: the first value of each category stays under 100 ms as data is added.
+      - Counter-signal: adding one country's data slows another category's first
+        value.
+      - Why: 100 ms is the limit under which an answer feels instant.
+   2. **Achieve:** A million rows of an eight-column person record take under 10
+      seconds on one CPU, and take less with each CPU you add.
+      - Signal: the rows a second on that record rise.
+      - Counter-signal: a faster path changes what a seed draws without the
+        changelog saying so.
+      - Why: people fill a test database with millions of rows, and a slow tool is
+        replaced by a faster one.
+   3. **Maintain:** A render's cost grows only with the data it reaches.
+9. **Maintain:** **One command line gets you a value.**
    1. **Maintain:** Flags work like in other command-line tools, and can go anywhere on
       the line.
    2. **Maintain:** Your first template of your own needs no escaping and no options.
    3. **Maintain:** The CLI fills in what you leave out with a sane default: all the
       shipped data, the system's randomness and today's date.
-7. **Maintain:** **Source data is JSON or TSV, readable and editable by hand; only what
-   data can't express, such as a check digit, is Go code.**
-8. **Maintain:** **Flexible and extensible.**
-   1. **Maintain:** Data and functions come in modules, a Go package or a data folder,
-      from fejkdata or anyone else, and fejkdata's load as anyone else's do.
-   2. **Maintain:** A module names the modules it reads by default, and anything
-      providing the same paths can stand in for one.
-   3. **Maintain:** Loading two things under one name fails, in the library and the CLI
-      alike, unless you say the second replaces the first, and then every read of that
-      name reads the second.
-   4. **Maintain:** The builtins ship with fejkdata itself, so a template means the same
-      in every program.
-   5. **Maintain:** A function loaded from a module can ask for the input it needs, and
-      gets the randomness and the date the generator uses.
-   6. **Maintain:** A CLI carrying your own modules is a few lines of Go, and works just
-      like `fejkdata`.
-9. **Maintain:** **The same seed, date, data and versions always give the same output.**
-   1. **Maintain:** In the library, in Go, JavaScript and Python alike, the caller supplies
-      everything that can change the output: data, seed and date.
-   2. **Maintain:** The JavaScript and Python packages render what the Go library renders,
-      byte for byte.
-10. **Maintain:** **Every runtime dependency is one the standard library can't replace,
+10. **Maintain:** **Source data is JSON or TSV, readable and editable by hand; only what
+    data can't express, such as a check digit, is Go code.**
+11. **Maintain:** **Flexible and extensible.**
+    1. **Maintain:** Data and functions come in modules, a Go package or a data folder,
+       from fejkdata or anyone else, and fejkdata's load as anyone else's do.
+    2. **Maintain:** A module names the modules it reads by default, and anything
+       providing the same paths can stand in for one.
+    3. **Maintain:** Loading two things under one name fails, in the library and the CLI
+       alike, unless you say the second replaces the first, and then every read of that
+       name reads the second.
+    4. **Maintain:** The builtins ship with fejkdata itself, so a template means the same
+       in every program.
+    5. **Maintain:** A function loaded from a module can ask for the input it needs, and
+       gets the randomness and the date the generator uses.
+    6. **Maintain:** A CLI carrying your own modules is a few lines of Go, and works just
+       like `fejkdata`.
+12. **Maintain:** **The same seed, date, data and versions always give the same output.**
+    1. **Maintain:** In the library, in Go, JavaScript and Python alike, the caller supplies
+       everything that can change the output: data, seed and date.
+    2. **Maintain:** The JavaScript and Python packages render what the Go library renders,
+       byte for byte.
+13. **Maintain:** **Every runtime dependency is one the standard library can't replace,
     the JavaScript package doesn't depend on any other npm package, and the Python package
     doesn't depend on any other PyPI package.**
-11. **Achieve:** **The docs take a reader from their first value to the feature their job needs.**
-    - Signal: readers seated as each persona in Audience find, from the README alone, the
-      path and the feature a task of theirs needs.
-    - Counter-signal: the README grows faster than what ships, or a rule is stated twice.
-    - Why: docs bought by adding text make every answer harder to find.
-    1. **Maintain:** Every feature has its own heading.
-    2. **Maintain:** Every example runs as a test and shows its output.
-    3. **Maintain:** Each rule is stated in one place.
-12. **Achieve:** **It is fast enough that speed never rules it out: the first value
-    appears at once, and bulk output stays within reach of the fastest general
-    fake-data libraries, without giving up goal 3's values.**
-    - Signal: the README's benchmark shows the rows a second beside other tools, and
-      the gap narrows.
-    - Counter-signal: a faster draw changes a value's kind or breaks the links
-      between values.
-    - Why: people rule a tool out by its slowest run, and speed that costs correct
-      values loses them anyway.
-    1. **Maintain:** A render's cost grows only with the data it reaches.
-    2. **Achieve:** The CLI prints the first value of any category in under 100 ms,
-       however much data ships.
-       - Signal: the first value of each category stays under 100 ms as data is added.
-       - Counter-signal: adding one country's data slows another category's first
-         value.
-       - Why: 100 ms is the limit under which an answer feels instant.
-    3. **Achieve:** A million rows of an eight-column person record take under 10
-       seconds on one CPU, and take less with each CPU you add.
-       - Signal: the rows a second on that record rise.
-       - Counter-signal: a faster path changes what a seed draws without the
-         changelog saying so.
-       - Why: people fill a test database with millions of rows, and a slow tool is
-         replaced by a faster one.
 
 ### Documentation
 
-How the README serves goal 11:
+How the README serves goal 7:
 
 - The first screen says what sets fejkdata apart, most important to the audience first:
   fields that agree, valid ids, bulk output from one template, and errors that explain the
@@ -2888,7 +2900,7 @@ PACKAGES_GPG_KEY="$(cat /tmp/fejkdata-keys/gpg.asc)" PACKAGES_RSA_KEY="$(cat /tm
 ```
 
 A panel of simulated readers scores how easy the code is to understand, and
-[`AGENTS.md`](AGENTS.md) states the 7.0 target, which blocks no merge. Goal 4 is checked
+[`AGENTS.md`](AGENTS.md) states the 7.0 target, which blocks no merge. Goal 5 is checked
 against simulated template writers from the Audience.
 
 A change to the shipped data runs `generate` above first and commits each module's
