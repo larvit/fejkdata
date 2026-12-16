@@ -519,17 +519,18 @@ func (t *Table[O]) DrawIn(s *drawstate.State, p *Pins[O]) int {
 	return r
 }
 
-// parentRow is the row of t's parent that row r links to: the parent of the run holding r.
-func (t *Table[O]) parentRow(r int) int {
+// ParentRow is the row of t's parent that row r links to: the parent of the run holding r. t has a
+// parent.
+func (t *Table[O]) ParentRow(r int) int {
 	i := sort.Search(len(t.parentRuns), func(i int) bool { return t.parentRuns[i].to > r })
 	return t.parentRuns[i].parent
 }
 
 // under reports whether row r of t sits inside row pr of ancestor a.
 func (t *Table[O]) under(r int, a *Table[O], pr int) bool {
-	for c, row := t, r; c.parent != nil; c, row = c.parent, c.parentRow(row) {
+	for c, row := t, r; c.parent != nil; c, row = c.parent, c.ParentRow(row) {
 		if c.parent == a {
-			return c.parentRow(row) == pr
+			return c.ParentRow(row) == pr
 		}
 	}
 	return false
@@ -586,7 +587,7 @@ func (t *Table[O]) selectorSpelling(r int) string {
 	case t.keyIndex >= 0:
 		return t.path + "[" + t.Cell(r, t.keyIndex) + "]"
 	case t.nameIndex >= 0:
-		return t.parent.selectorSpelling(t.parentRow(r)) + "." + t.segment + "[" + t.Cell(r, t.nameIndex) + "]"
+		return t.parent.selectorSpelling(t.ParentRow(r)) + "." + t.segment + "[" + t.Cell(r, t.nameIndex) + "]"
 	}
 	return fmt.Sprintf("%s line %d", t.file, t.Line(r))
 }
