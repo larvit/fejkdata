@@ -32,7 +32,6 @@
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
-| 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
@@ -687,81 +686,6 @@ Touches:
 - `data/read_json_test.go`
 - `data/swedish_test.go`
 - `Dockerfile`
-
-### 534. Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.
-
-The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) at 722762ad (PR #554) and at 70dc8bbb (PR #557) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88, 6.50, 6.13 and 6.00, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63, 6.88, 6.75 and 6.63, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50, 7.13, 6.63 and 6.75 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50, 7.00, 6.63 and 6.50, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
-
-- Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: dotted string keys and `first[:atLen]` shaped to keep the render env off the heap, not by meaning
-- Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: one rule, a name keeps one pick, enforced across render, tree and fence/names that must agree
-- Locality: `internal/engine/render/pick.go:157` `readPath`: frame swaps, framesFrom's memo and steppedDown pins; unclear that sibling fields reach one memo entry
-- Locality: `internal/engine/render/render.go:32` `render`: the type switch must stay in step with tree.RenderEdges by convention only
-- Locality: `internal/engine/tree/renderedge.go:34` `RenderEdges`: a render path added without its Rendered method leaves a hole in three fences
-- Shape: `internal/engine/load/read.go:121` `compileNamedRead`: `Read.tail` is relative to the name while levels and steps span the path, and no type says which
-- Self-sufficiency: `internal/engine/fence/names/pickreads.go:73` `keyOf`: agrees with grammar's JoinSegments only for the inputs it sees, which nothing states
-- Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: early return justified by an invariant whose source wasn't found
-- Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: rendersField adds a fourth, negative condition the doc doesn't list
-- Shape: `internal/engine/tree/loadfinds.go:12` `LoadFinds`: tree holds cross-phase working state, not only node types
-- Shape: `internal/engine/fence/names/refusetwicedrawn.go:32` `readTwiceApart`: nearly the same boolean over route ends as readsFieldApart, and nothing says why they stay separate
-- Self-sufficiency: `internal/engine/tree/read.go:11` `Read`: says levels run from the head, wrong for named reads whose levels start at ""
-- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a nil keptDraws means fresh, invisible at the call sites
-- Shape: `internal/engine/render/pick.go:38` `namedPick`: render/pick.go would read truer as namedpick.go, with keptDraws beside it
-- Locality: `internal/engine/fence/names/refusefreshdraw.go:104` `rendersField`: a negative exception that holds only if you know how render draws a fresh read beneath a pick
-- Locality: `internal/engine/load/table.go:227` `routeThrough`: fromRow, drawsRow, past and stepUpRoute interact when a selector is followed by `..`
-- Locality: `internal/engine/entry.go:29` `loadOn`: builds a fresh LoadFinds per lazy load without saying why that is safe
-- Locality: `internal/engine/load/path.go:132` `walkEvery`: a full-slice expression keeps each variant's append from overwriting
-- Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scanner with a special case for `{x as where}`
-- Shape: `internal/engine/tree/name.go:136` `NameScope.Kind`: the same rule as `opensScope` at `internal/engine/load/name.go:54`, in another package with no comment linking them, and its check order is load-bearing
-- Shape: `internal/engine/fence/names/route.go:87` `drawsDownTo`: indexes the levels, though `route`'s doc says no rule does
-- Self-sufficiency: `internal/engine/render/render.go:150` `readSibling`: clearing the pick is what makes every `{…}` draw afresh, and nothing nearby says so
-- Locality: `internal/engine/tree/renderedge.go:9` file header: rendering a child outside the `Rendered*` methods skips the cycle check, the repeat cap and the name fence, and `render/render.go:32` doesn't repeat it (PR #550's run)
-- Shape: `internal/engine/tree/table.go:29` `RowsTable`: the pin set and the table each have two names, `rows.Pins` and `tree.PinSet` (PR #550's second run)
-
-- Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
-- Self-sufficiency: `internal/engine/fence/names/refusekeptandfreshfield.go:72` `readsFieldApart`: a reader can't tell why it is a rule apart from `refuseFreshDraw` (PR #554's second run)
-
-- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
-- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
-- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
-- Locality: `internal/engine/lazy.go:76` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
-
-The two scoring runs at b3ad74c1 (PR #678) left Locality at 5.75 and 5.75, Shape 6.13 and 6.25, Self-sufficiency 6.38 and 6.75 and Overall 6.25 and 6.25. Their seats named the code that weighs a unique column and the run's redraw:
-
-- Locality: `internal/engine/fence/unique.go:109` `poolCount.count`: passed by value while its `memo`, `inside` and `*namesRead` are shared, so whether a node weighs as certain depends on which read got there first (PR #678's runs, five seats)
-- Locality: `internal/engine/fence/namesread.go:160` `recall`: its protocol with `isolate` and `close` is split over two files (PR #678's runs)
-- Self-sufficiency: `internal/engine/fence/namesread.go:67` `nameRead.within`: a one-line test over levels, draws and up-steps that needs pick levels rebuilt from two other packages (PR #678's second run, three seats)
-- Shape: `internal/engine/fence/unique.go:157` `descentOf`: steps back two at a time on an assumption about the steps that it never states (PR #678's runs, three seats)
-- Locality: `rowrun.go:94` `rowReader.redraw`: batches drawn ahead, predicted `{seq()}` counters and the unique redraw interlock, and the counter model lives in `drawstate` (PR #678's runs, every seat but one)
-- Locality: `internal/drawstate/drawstate.go:93` `State.Rows`: aliases the caller's counters map, and `FixRow` changes a draw far away in `rows.Table.Draw` (PR #678's first run, three seats)
-- Locality: `internal/runplan/runplan.go:37` `Plan`: nine maps filled to a fixed point from another file (PR #678's second run)
-
-Give the weighing its own state: a type that owns the memo and the name reads and that `count` takes by pointer, with the order a read is weighed in stated where it is kept. State `descentOf`'s premise about the steps in a type or a check. Put the counter model that `rowReader` and `drawstate` share in one place both name. Item 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 classes a dry load's error by its type: every load error needs a typed place for it, which is a chunk of its own.
-
-Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
-
-The release review of 0.9.0 added three places no item covered, each with the fix its architecture pass named. `load.CompileTemplates` at `internal/engine/load/resolve.go:77` runs five stages whose order only runtime panics enforce: give each stage's result its own type that the next stage takes, so the compiler holds the order. `position` at `internal/engine/load/node.go:57` never states in one place where a datatype or a null is allowed: write one table of what each `place` allows, which `position`'s methods read. `proven.Facts` at `internal/proven/proven.go:19` claims the most in its zero value, so a forgotten field proves too much: invert its fields so the zero value claims nothing. The same pass named fixes for three places listed above: one function over a table of cases that says when a path draws a row, in place of the five helpers around `routeThrough`; `cutWord`'s token rules stated as a small grammar in its doc comment, with a test for each; and one of `tree.Table` and `rows.Table` renamed, so the alias at `tree/table.go:31` goes.
-
-Touches:
-
-- `internal/engine/tree/pick.go`
-- `internal/engine/tree/renderedge.go`: `RenderEdges`, `templateEdges`, `choiceEdges`, `cellEdges`
-- `internal/engine/tree/read.go`
-- `internal/engine/fence/names/refusetwicedrawn.go`: `readTwiceApart`
-- `internal/engine/load/read.go`: `compileNamedRead`
-- `internal/engine/load/resolve.go`: `setAddressed` (small)
-- `internal/engine/render/render.go`: `render`
-- `internal/engine/render/pick.go`: `readUnder`, `namedPick.readPath`, `namedPick.framesFrom`
-- `internal/engine/render/path.go`: `drawFresh` (small)
-- `internal/engine/fence/names/pickreads.go`: `keyOf`, `pickReads.keyAt`, `pickReads.addresses`
-- `internal/engine/fence/names/route.go`: `route.placedAt`
-- `internal/engine/fence/names/routewalk.go`: `routesUnder` (small), `walkRoutes` (small)
-- `internal/engine/fence/names/refusefreshdraw.go`: `refuseFreshDraw`, `rendersField`
-- `internal/engine/fence/names/refusedrawnapart.go`: `sharedDraw`
-- `internal/engine/fence/names/refusekeptandfreshfield.go`: `drawnAfresh` (small), `freshFieldReads` (small), `readsFieldApart` (small)
-- `internal/engine/tree/name.go`: `NameScope.Kind`
-- `internal/engine/load/name.go`: `opensScope`
-- `internal/engine/entry.go`: `loadOn` (small)
-- `internal/engine/doc.go`: `lines 10-26` (small)
 
 ### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
 
