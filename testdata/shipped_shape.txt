@@ -2642,6 +2642,42 @@ pt_PT.title	format "{name}"	name name	weight share	parent sex	columns name sex s
 pt_PT.title.name	string
 pt_PT.title.sex	string
 pt_PT.title.share	string
+sk_SK.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+sk_SK.first-name.count	string
+sk_SK.first-name.name	string
+sk_SK.first-name.sex	string
+sk_SK.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+sk_SK.last-name.count	string
+sk_SK.last-name.name	string
+sk_SK.last-name.sex	string
+sk_SK.person	format "{prefix}{first} {last}"	reads sk_SK.first-name sk_SK.title	columns first last prefix sex
+sk_SK.person.first	string
+sk_SK.person.last	string
+sk_SK.person.prefix	string null
+sk_SK.person.sex	string
+sk_SK.rodne-cislo	format "{/sk_SK.sex as s}{rodnecislo(s.sex-digit.digit,birth)}"	reads sk_SK.sex	columns birth
+sk_SK.rodne-cislo.birth	string
+sk_SK.sex	format "{name}"	key code	name name	weight count	columns code name count
+sk_SK.sex-digit	format "{digit}"	parent sex	columns sex digit
+sk_SK.sex-digit.digit	string
+sk_SK.sex-digit.sex	string
+sk_SK.sex.code	string
+sk_SK.sex.count	string
+sk_SK.sex.first-name
+sk_SK.sex.first-name.count
+sk_SK.sex.first-name.name
+sk_SK.sex.first-name.sex
+sk_SK.sex.last-name
+sk_SK.sex.last-name.count
+sk_SK.sex.last-name.name
+sk_SK.sex.last-name.sex
+sk_SK.sex.name	string
+sk_SK.sex.sex-digit
+sk_SK.sex.sex-digit.digit
+sk_SK.sex.sex-digit.sex
+sk_SK.title	format "{name}"	key name	weight share	columns name share
+sk_SK.title.name	string
+sk_SK.title.share	string
 sv_SE.address	format "{/geo.SE.address as a}{a}"	reads geo.SE.address	columns street street-number postal-code locality municipality region
 sv_SE.address.locality	string
 sv_SE.address.municipality	string
