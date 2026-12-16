@@ -11,6 +11,7 @@
 		"misc.datetime": {"paths":[""]},
 		"misc.edge-name": {"paths":["","breaks","name"]},
 		"misc.edge-name-invalid": {"paths":["","breaks","name"]},
+		"misc.edge-name-script": {"paths":["","name","romanized","script"]},
 		"misc.edge-string": {"parent":"edge-string-kind","paths":["","edge-string-kind","string"]},
 		"misc.edge-string-control": {"paths":[""]},
 		"misc.edge-string-kind": {"paths":["","edge-string","edge-string.edge-string-kind","edge-string.string","kind"]},

@@ -1248,6 +1248,14 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   registered trademarks of Unicode, Inc. in the United States and other countries."
 - Rebuild: `data-import/currency.py`
 
+## `misc/edge-name-script.tsv`
+
+- Source: [Wikidata](https://www.wikidata.org/)'s name items, the names chosen by hand and each
+  one's romanized spelling its item's English label, read on 16 December 2026
+- Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Attribution: none required
+- Rebuild: `data-import/edge-names.py`
+
 ## `misc/edge-string.tsv`, `edge-string-control.json`, `edge-string-kind.tsv`
 
 - Source: the [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings)
