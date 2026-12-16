@@ -58,17 +58,17 @@ def label(row: int, col: int, index: int) -> bytes:
 
 
 class Rows(unittest.TestCase):
-	def test_reads_shared_strings_and_leaves_a_missing_cell_empty(self):
+	def test_reads_shared_strings_and_leaves_a_missing_cell_empty(self) -> None:
 		data = compound(book({"A": [label(0, 0, 0), label(0, 2, 1), label(1, 1, 0)]}, [shared(text("Garcia"), text("Łódź", wide=True))]))
 		self.assertEqual(list(xls.rows(data)), [["Garcia", "", "Łódź"], ["", "Garcia"]])
 
-	def test_reads_a_string_split_across_a_continue_record(self):
+	def test_reads_a_string_split_across_a_continue_record(self) -> None:
 		first = struct.pack("<II", 2, 2) + struct.pack("<HB", 6, 0) + b"Lop"
 		rest = b"\x01" + "ez".encode("utf-16-le") + "é".encode("utf-16-le") + text("Sanz")
 		data = compound(book({"A": [label(0, 0, 0), label(0, 1, 1)]}, [record(0x00FC, first), record(0x003C, rest)]))
 		self.assertEqual(list(xls.rows(data)), [["Lopezé", "Sanz"]])
 
-	def test_reads_numbers_as_written(self):
+	def test_reads_numbers_as_written(self) -> None:
 		number = record(0x0203, struct.pack("<HHHd", 0, 0, 0, 590938.0))
 		whole = record(0x027E, struct.pack("<HHHI", 0, 1, 0, (20 << 2) | 2))
 		hundredth = record(0x027E, struct.pack("<HHHI", 0, 2, 0, (4570 << 2) | 3))
@@ -76,12 +76,12 @@ class Rows(unittest.TestCase):
 		data = compound(book({"A": [number, whole, hundredth, several]}, [shared()]))
 		self.assertEqual(list(xls.rows(data)), [["590938", "20", "45.7"], ["7", "8"]])
 
-	def test_reads_the_sheet_named(self):
+	def test_reads_the_sheet_named(self) -> None:
 		data = compound(book({"A": [label(0, 0, 0)], "B": [label(0, 0, 1)]}, [shared(text("Ana"), text("Luis"))]))
 		self.assertEqual(list(xls.rows(data, "B")), [["Luis"]])
 		self.assertEqual(list(xls.rows(data)), [["Ana"]])
 
-	def test_refuses_a_file_that_is_not_a_compound_file(self):
+	def test_refuses_a_file_that_is_not_a_compound_file(self) -> None:
 		with self.assertRaisesRegex(ValueError, "not an xls"):
 			list(xls.rows(b"PK\x03\x04" + bytes(600)))
 
