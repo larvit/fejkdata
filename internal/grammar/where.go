@@ -52,10 +52,20 @@ func containsWord(s, word string) bool {
 	return strings.Contains(s, " "+word+" ") || strings.HasSuffix(s, " "+word)
 }
 
-// cutWord cuts a token's body around its first " "+word outside a selector and a quote, where the
-// word ends the body or a space follows it. A quote opens only inside a clause; inClause says body
-// starts inside one. Otherwise a clause opens at the first of three words found with no quote
-// open: word itself, where or unique. The word is a clause's own, or cutDistinctCount's.
+// cutWord cuts a token's body around the first keyword spelt word, and drops the keyword and one
+// space after it. The word is a clause's own, or cutDistinctCount's. A body follows this grammar,
+// and TestCutWordFollowsEachRuleOfItsGrammar holds a case for each line:
+//
+//	body     = path [ clause ]
+//	clause   = keyword { text | quote | selector }
+//	keyword  = " " word, then a space or the body's end, and not right after " as"
+//	quote    = "'" any bytes "'"
+//	selector = "[" any bytes, with each "[" inside closed, "]"
+//
+// A path may hold a selector too, and its apostrophe is text, as in o'neil: a quote exists only in
+// a clause. A selector and a quote hold no keyword. The word right after " as" is the name bound,
+// as in {x as where}. A clause opens at the first of word, where or unique, so a unique clause
+// before word makes a quote of what follows. Parameter inClause says body starts inside a clause.
 func cutWord(body, word string, inClause bool) (head, rest string, found bool) {
 	opens := 0
 	if !inClause {
