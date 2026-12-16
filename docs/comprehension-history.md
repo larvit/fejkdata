@@ -3437,3 +3437,55 @@ Inherited architect, would restructure first:
 - Locality: `internal/engine/render/table.go:9` `followStep`: a new step kind touches tree, load, fence and render, and one pick's state is split over three packages
 - Shape: `internal/engine/doc.go:16` package doc: `internal` holds 16 folders and `fence` 19 entries
 - Navigation: `README.md:2715` "Layout": accurate but 2,700 lines down, and it leaves out `internal/mistakes`
+
+## 2026-12-16T19:46:12Z, PR #692 at 33447217
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7 | 5.5 | 6.5 | 6.5 | 6 |
+| Mid A | 7.5 | 6 | 7 | 7 | 6.5 |
+| Maintainability senior | 7 | 6 | 6.5 | 6 | 6 |
+| Inherited architect | 7.5 | 6 | 6.5 | 7.5 | 6.5 |
+| Mean | 7.25 | 5.88 | 6.63 | 6.75 | 6.25 |
+
+Junior A, hardest first:
+
+- Shape, Self-sufficiency: `internal/engine/fence/unique.go:152` `descentOf`: index arithmetic over path steps, and nothing near it states or checks how a step list is laid out
+- Shape: `internal/engine/fence/weighing.go:151` `nameRead.within`: one boolean carries an off-by-one and a sentinel that `newNameRead` sets, and the reader maps each clause of the doc back to it
+- Locality: `internal/engine/fence/names/refusedrawnapart.go:45` `sharedDraw`: its kinds are defined in other files, and its four conditions make sense only after `route.go`'s doc
+- Locality: `internal/engine/render/pick.go:113` `framesFrom`: a memoized map of frames and a special case for a repeated template that owns its scope; the lifecycle comment on `namedPick` resolves it at a cost
+- Locality: `rowrun.go:92` `rowReader.redraw`: concurrency and counter state to hold at once, and the counter model is in `drawstate.Steps`
+- Locality: `internal/engine/load/pickslots.go:47` `pickWalk.render`: the third copy of the render walk, tied to the others only by `tree.RenderEdges`
+- Locality: `run.go:303` `runOf.dryLoaded`: classifies a mistake by a substring of the error's text, an unwritten interface between packages
+- Shape: `cli/template.go:25` `invocation.template`: reassigns a copy of its receiver, so the precedence between flags and stdin takes two passes
+
+Mid A, hardest first:
+
+- Locality, Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:45` `sharedDraw`: four conditions over helpers in sibling files and three meanings of "key"; only the README's list of refusals says what the rule protects
+- Locality: `internal/engine/load/pickslots.go:47` `pickWalk.render`: which reads a named pick keeps is decided at load, looked up at render and derived again by the name fence, and nothing local holds the three to each other
+- Locality: `internal/engine/render/pick.go:162` `namedPick.readPath`: frames per scope filled lazily inside the pick, and a branch that decides whose frames apply
+- Locality: `rowrun.go:92` `rowReader.redraw`: shared state changed in a fixed order while workers draw ahead, readable only beside `drawstate.go`
+- Shape, Self-sufficiency: `internal/engine/fence/unique.go:152` `descentOf`: needs the order in which a path lists its steps, defined elsewhere, in a file whose name says unique and holds mostly pool counting
+- Locality: `run.go:303` `runOf.dryLoaded`: a decision that depends on an error's text; beside it `FixRow` silently changes what `Rows.Draw` returns
+- Shape: `internal/grammar/where.go:70` `cutWord`: keyword parsing by cutting strings with two exceptions; the grammar in its comment makes it readable
+- Shape: `internal/engine/render/path.go:64` `drawAcrossTables`: a two-state walk whose nil receiver doubles as "draw fresh"; its doc resolves it
+
+Maintainability senior, hardest first:
+
+- Shape, Self-sufficiency: `internal/engine/fence/weighing.go:151` `nameRead.within`: a one-line bound whose `-1` and `<` no comment argues, so a change can't be checked from the code
+- Shape, Self-sufficiency: `internal/engine/fence/unique.go:152` `descentOf`: index arithmetic that assumes a fixed pattern of steps, stated only in a trailing comment
+- Locality, Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: needs the route model, the README's list of refusals and rules in other files at once
+- Locality: `internal/engine/render/pick.go:113` `framesFrom`: the load numbers the slots that render indexes, and only a panic in `Placed` holds the two ends to each other
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a state machine over linked tables where pins from `..` steps must survive the climb
+- Locality: `run.go:303` `dryLoaded`: rewording an error message changes the control flow, and nothing points from the text to the check
+- Locality: `run.go:230` `drawer`: a parent's row is pinned in one package and read silently in another, through `drawstate.FixRow`
+- Shape: `internal/runplan/runplan.go:37` `Plan`: nine maps with near-synonymous names
+
+Inherited architect, would restructure first:
+
+- Navigation, Shape: `rowrun.go:61` `rowReader`: `rowrun.go` and `runrows.go` are near-anagrams with unrelated contents, and the run subsystem is eight root files with no folder of its own
+- Locality: `internal/engine/doc.go:1` package doc: one template feature such as `where` spans five packages, and no index lists its files
+- Locality, Self-sufficiency: `run.go:307` `dryLoaded`: classifies a failure by a substring of its text, where a typed error would hold
+- Shape: `internal/rows/rows.go:508` `DrawIn`: one file of about 600 lines covers parsing, linking, drawing and selecting
+- Shape: `internal/engine/tree/where.go:1` `ValueDraw`: the file is named after one of its two clients, since `unique` reads it too
+- Self-sufficiency: `runrows.go:1` `errReadRows`: its message names a 512 MB limit that exists only under js/wasm
