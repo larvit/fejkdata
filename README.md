@@ -1802,12 +1802,15 @@ How a run keeps the rows apart depends on the column:
   template. Nor is it dealt where it reads a table whose `format` reads the table's own columns
   in two tokens and reads anything else too, as `{name} {code} {/city}` does.
 - **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
-  earlier row printed is drawn again, the whole row, so its other columns still match it. Such a
-  run may ask for half the counted values at most. The count is of the ways to draw a value, and
-  two ways may print the same text. A row that finds no new value in 101 draws stops the run,
-  with an error naming the row. That happens below half the count too, where a few values hold
-  nearly all the weight: once those are printed, most draws repeat one. Ask such a column for
-  far fewer rows than it has values, or add a `{seq()}`.
+  earlier row printed is drawn again, the whole row, so its other columns still match it. The
+  load weighs the column's values by how often a draw prints each. A run is refused before it
+  writes anything where the likeliest values its rows could print take more than three draws in
+  four, since a row after them would too seldom find a new value. So a column of evenly weighted
+  values gives three quarters of them, and one where a few values hold most of the weight gives
+  fewer. The count is of the ways to draw a value, and two ways may print the same text. The
+  load also weighs evenly what a `where`, a [selected row](#table), a linked table or a parent
+  row reads. Only in such a column can a row find no new value in 101 draws, which stops the
+  run with an error naming the row. Ask it for fewer rows, or add a `{seq()}`.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
