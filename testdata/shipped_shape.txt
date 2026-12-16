@@ -2205,6 +2205,15 @@ misc.edge-name-invalid.breaks	string
 misc.edge-name-invalid.name	string
 misc.edge-name.breaks	string
 misc.edge-name.name	string
+misc.edge-string	format "{string}"	parent edge-string-kind	columns edge-string-kind string
+misc.edge-string-control
+misc.edge-string-kind	format "{kind}"	key kind	columns kind
+misc.edge-string-kind.edge-string
+misc.edge-string-kind.edge-string.edge-string-kind
+misc.edge-string-kind.edge-string.string
+misc.edge-string-kind.kind	string
+misc.edge-string.edge-string-kind	string
+misc.edge-string.string	string
 misc.emoji
 misc.httpmethod	format "{method}"	key method	columns idempotent method safe
 misc.httpmethod.idempotent	string
