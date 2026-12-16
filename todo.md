@@ -39,6 +39,7 @@
 | 01a27fde-ef8e-777f-bebb-050928d8b274 | 0.10.0 |  |  | **Say in every date-taking id row of the README's Functions table, and on four locale pages, that a `date` call counted from today loads too.** | 1 | 2 | 1 | 2 | 2 | 7 by 2 | 10.9 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
+| 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 618 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -886,6 +887,19 @@ This revises the decision "A locale's full numbers are `phone-mobile` and `phone
 On 2026-12-16 the `npm-package-lowest` stage, Node 22.3.0, printed test 56 of 178 and then nothing for 33 minutes, until the run was cancelled. The job normally takes 6 minutes. The stage passed locally in 55 s and on the rerun, so the cause is unknown.
 
 `Dockerfile` runs `node --test` with no time limit, in that stage and in `npm-package`. Node's `--test-timeout` flag limits a test that yields to the event loop; a test stuck in synchronous WebAssembly needs a limit around the process, such as `timeout`.
+
+### 01a2802f-6968-7421-a0b2-251058a98b4f. State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.
+
+Today about fourteen id rows of the README's `### Functions` table (`{amka}`, `{asmenskodas}`, `{codicefiscale}`, `{egn}`, `{identitycardnumber}`, `{isikukood}`, `{kennitala}`, `{nationalidentificationnumber}`, `{nationalregisternumber}`, `{personalidentificationnumber}`, `{personaskods}`, `{pesel}`, `{rodnecislo}`, `{socialinsurancenumber}`) each state the same rule: `d` loads where it is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`, and a day drawn outside those years prints no id. The locale pages `de_AT`, `fr_LU`, `is_IS` and `lv_LV` repeat it. Goal 7.3 asks that each rule is stated in one place, and goal 7's counter-signal names a rule stated twice. The chunk of item 01a27fde-ef8e-777f-bebb-050928d8b274 had to correct one false sentence in every copy.
+
+State the rule once, beside the Functions table or in a short section after it, and have each row and page link there. Each row keeps only what differs: its `x` clause, the noun it prints nothing of, and other years where it takes them, such as `rodnecislo`'s 1880 to 2053. Check each row against its builtin in `internal/builtinfunc/` before cutting it, so no row loses a difference. The 0.10.0 items that add a date-taking id (CNP, rodné číslo, EMŠO, P-tal) add rows that should point there too.
+
+Touches:
+- `README.md`: `### Functions`
+- `docs/locales/de_AT.md`
+- `docs/locales/fr_LU.md`
+- `docs/locales/is_IS.md`
+- `docs/locales/lv_LV.md`
 
 ### 244. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
 
