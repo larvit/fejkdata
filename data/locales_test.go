@@ -336,6 +336,11 @@ var shippedLocales = []shippedLocale{
 		person: &person{map[string]string{"f": "vrouw", "m": "man"}, []string{"Dr.", "Ir.", "Mr.", "Prof."}},
 	},
 	{
+		name:   "nl_NL",
+		names:  &names{map[string]string{"Monique": "f", "Karin": "f", "Jan": "m", "Peter": "m"}, []string{"Anne"}},
+		person: &person{map[string]string{"f": "vrouw", "m": "man"}, []string{"bc.", "dr.", "drs.", "ing.", "ir.", "mr.", "prof."}},
+	},
+	{
 		name:       "nn_NO",
 		words:      definiteForms,
 		months:     []string{"januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"},
