@@ -1777,6 +1777,8 @@ A seventh row has no code left, so `--repeat 7` exits 2 before it writes anythin
 fejkdata: column "code" is unique and prints 6 values, and the run asks for 7 rows; ask for fewer, or add {seq()} to the column's format, which makes every value new
 ```
 
+A template that declares `"repeat": 7` is refused the same way, by `Write` and by the packages' `render`.
+
 `unique` goes on a column directly under `columns`, in the record a run writes. It is refused on
 a [hidden](#hidden) field, on an item of a choice, on a field under a column and on the record
 itself. A Go struct's tag refuses it too, since `FakeStruct` fills one struct a call. A path into

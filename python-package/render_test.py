@@ -86,6 +86,13 @@ class Render(unittest.TestCase):
 		self.assertEqual(raised.exception.returncode, 2)
 		self.assertIn("{seq()}", str(raised.exception))
 
+	def test_a_unique_column_refuses_a_repeat_the_template_declares(self) -> None:
+		template = '{"columns": {"code": {"format": "{letter}{digit}", "letter": ["A", "B"], "digit": ["1", "2", "3"], "unique": true}}, "repeat": 7, "output": "csv"}'
+		with self.assertRaises(fejkdata.FejkdataError) as raised:
+			fejkdata.render(template, seed=1, today=DAY)
+		self.assertEqual(raised.exception.returncode, 2)
+		self.assertRegex(str(raised.exception), r"prints 6 values.*7 rows.*\{seq\(\)\}")
+
 	def test_an_empty_table_is_passed_and_the_cli_refuses_it(self) -> None:
 		with self.assertRaises(fejkdata.FejkdataError) as raised:
 			fejkdata.render('{"columns": {"code": "x"}}', seed=1, today=DAY, format="sql", table="")
