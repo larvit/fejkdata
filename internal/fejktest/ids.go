@@ -1,6 +1,7 @@
 package fejktest
 
 import (
+	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
@@ -668,4 +669,30 @@ func cnpDateExists(s string) bool {
 	month, day := atoi(s[3:5]), atoi(s[5:7])
 	d := time.Date(century+atoi(s[1:3]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
 	return century != 0 && month >= 1 && month <= 12 && d.Month() == time.Month(month) && d.Day() == day
+}
+
+// ValidEMSO reports whether s is a Slovenian EMŠO: 13 digits, a date written DDMMYYY, and the check
+// digit of the first twelve weighted 7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3 and 2, added up, modulo 11,
+// where a remainder of 0 gives 0, and any other 11 less it, and a remainder of 1 none.
+func ValidEMSO(s string) bool {
+	if len(s) != 13 || DigitsOnly(s) != s || !emsoDateExists(s) {
+		return false
+	}
+	sum := 0
+	for i, w := range [12]int{7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2} {
+		sum += w * int(s[i]-'0')
+	}
+	rest := sum % 11
+	return rest != 1 && int(s[12]-'0') == (11-rest)%11
+}
+
+func emsoDateExists(s string) bool {
+	year, _ := strconv.Atoi(s[4:7])
+	if year >= 800 {
+		year += 1000
+	} else {
+		year += 2000
+	}
+	_, err := time.Parse("20060102", fmt.Sprintf("%d%s%s", year, s[2:4], s[:2]))
+	return err == nil
 }
