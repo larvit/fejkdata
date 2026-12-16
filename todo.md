@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 30 | 0.10.0 |  | question | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
-| 847 | 0.10.0 |  | defect | **Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.** | 2 | 2 | 2 | 4 | 2 | 6.1 by 3 | 100.0 |
 | 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
@@ -425,15 +424,6 @@ Touches:
 - `data/locale_email_pool_test.go`
 - `data/locale_username_pool_test.go`
 - `data/locale_unique_test.go`
-
-### 847. Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.
-
-Today a record whose `format` holds `{n unique 2 joined ',' as q}` beside an integer column `n` loads, and the column writes the joined members, such as `1,3`, bare where JSON or SQL wants one number. A binding to a where clause that may print its fallback or an empty text does the same. The column holds the binding's text, not what its field renders, so the type's proof of the field doesn't cover it. The item makes the load fail and name the column and the binding. `holdsItsField` in `internal/engine/sources.go` already tells such a column, so that a run's child proves it by its cells; a pull request's auto-reviewer and the stability pass found both on item 825's chunk. Scored L 2, E 2, I 2: one check in the load's column proof, and a wrong value in one unusual template.
-
-Touches:
-- `internal/engine/load/record.go`
-- `run_test.go`
-- `CHANGELOG.md`
 
 ### 683. Add `mt_MT`'s national personal id, the identity card number.
 
