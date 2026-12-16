@@ -6,6 +6,7 @@ import (
 	"math"
 	"sort"
 	"strconv"
+	"strings"
 	"sync"
 
 	"github.com/larvit/fejkdata/internal/drawstate"
@@ -91,23 +92,25 @@ func (s *hashSet) grow() {
 }
 
 // redraws is how often a row is drawn again before the run gives up on it. By the odds the load
-// weighs, a row of a run that passed refuse finds a new value in at least one draw in four, so it
-// fails this often with odds below 1 in 10^12. A row that fails anyway draws from values the load
-// counted apart though they print one text, or weighed more evenly than a draw takes them.
+// weighs, a row of a run that passed refuse finds a new value in every redrawn column in at least
+// one draw in four, so it fails all 101 draws with odds of at most 0.75^101, about 1 in 4·10^12. A
+// row that fails anyway draws from values the load counted apart though they print one text, or
+// weighed more evenly than a draw takes them.
 const redraws = 100
 
-// heldOdds is the most of a draw that the values of a run's earlier rows may hold in a redrawn
-// column, by the odds the load weighs. A larger share would raise a row's odds of failing every
-// redraw above the 1 in 10^12 that redraws states. A smaller one would refuse more runs that finish.
+// heldOdds is the most of a draw that the values of a run's earlier rows may hold in the redrawn
+// columns, added up over the columns, by the odds the load weighs. A larger share would raise a
+// row's odds of failing every redraw above what redraws states. A smaller one would refuse more
+// runs that finish.
 const heldOdds = 0.75
 
 const seqFix = "add {seq()} to the column's format, which makes every value new"
 
-// ErrTooManyRows marks a run that asks a unique column for more rows than the column has
-// values for, or than a row drawn again finds a new value for in at least one draw in four. A run
-// of a known row count stops before it writes anything. Any other run, such
-// as FakeRows draws, stops at the row that has no value left. So does a run where a row drawn
-// again finds no new value.
+// ErrTooManyRows marks a run that asks a unique column for more rows than the column has values
+// for, or for so many that a row drawn again could find a new value in fewer than one draw in four.
+// A run of a known row count stops before it writes anything. Any other run, such as FakeRows
+// draws, stops at the row that has no value left. So does a run where a row drawn again finds no
+// new value.
 var ErrTooManyRows = errors.New("fejkdata: a unique column has too few values for the run's rows")
 
 type tooManyRows struct{ error }
@@ -130,9 +133,9 @@ func newUniqueRows(record engine.Record, seed uint64, entry string) *uniqueRows 
 	return u
 }
 
-// refuse is the error of a run of rows rows that some column has too few values for, naming
-// each such column: a dealt column prints each value once, and a redrawn one takes rows while the
-// values of the earlier rows can't hold more than heldOdds of a draw.
+// refuse is the error of a run of rows rows that its unique columns have too few values for,
+// naming each such column: a dealt column prints each value once, and the redrawn ones take rows
+// while the values of the rows before the last hold no more than heldOdds of a draw, added up.
 func (u *uniqueRows) refuse(rows int) error {
 	if u == nil {
 		return nil
@@ -143,10 +146,8 @@ func (u *uniqueRows) refuse(rows int) error {
 			short = append(short, fmt.Errorf("column %q is unique and prints %d values, and the run asks for %d rows; ask for fewer, or %s", c.Name, len(c.Values), rows, seqFix))
 		}
 	}
-	for _, c := range u.redrawn {
-		if err := c.refuse(rows); err != nil {
-			short = append(short, err)
-		}
+	if err := u.refuseRedrawn(rows); err != nil {
+		short = append(short, err)
 	}
 	if short == nil {
 		return nil
@@ -154,29 +155,84 @@ func (u *uniqueRows) refuse(rows int) error {
 	return u.tooMany(errors.Join(short...))
 }
 
-// refuse is the error of a run of rows rows, where the values of its earlier rows could hold more
-// than heldOdds of a draw of c.
-func (c *redrawnColumn) refuse(rows int) error {
+// refuseRedrawn is the error of a run of rows rows, where the values of the rows before the last
+// could hold more than heldOdds of a draw, added up over the redrawn columns. A row then finds a
+// new value in every column in at least the share of draws those values leave, which can be less
+// than a quarter. The error names each column whose values hold some of that share.
+func (u *uniqueRows) refuseRedrawn(rows int) error {
 	if rows <= 1 {
 		return nil
 	}
-	// The factor forgives the rounding of odds added up, which can leave a share a hair short.
-	most := math.Floor(c.Likeliest(heldOdds)*(1+1e-9)) + 1
-	if float64(rows) <= most {
+	held := make([]func(float64) float64, len(u.redrawn))
+	for j, c := range u.redrawn {
+		held[j] = c.Held()
+	}
+	most := sort.Search(rows, func(earlier int) bool { return tooHeld(held, earlier) })
+	if most == rows {
 		return nil
 	}
-	why := "its likeliest value is drawn in more than three draws in four, so a row after it would find a new value in fewer than one draw in four"
-	if most > 1 {
-		why = fmt.Sprintf("its %s likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", wholeNumber(most))
+	holding := u.holding(held, most)
+	if len(holding) == 1 {
+		return holding[0].refusal(most, rows)
 	}
-	if math.IsInf(c.Paths, 1) {
-		return fmt.Errorf("column %q is unique, a run takes at most %s of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, wholeNumber(most), rows, why, seqFix)
-	}
-	return fmt.Errorf("column %q is unique and prints at most %s values, of which a run takes at most %s, and the run asks for %d rows: %s; ask for fewer, or %s",
-		c.Name, wholeNumber(c.Paths), wholeNumber(most), rows, why, seqFix)
+	return refusal(holding, most, rows)
 }
 
-func wholeNumber(n float64) string { return strconv.FormatFloat(n, 'f', 0, 64) }
+// holding is the redrawn columns whose values of earlier rows hold some of a draw.
+func (u *uniqueRows) holding(held []func(float64) float64, earlier int) []*redrawnColumn {
+	var holding []*redrawnColumn
+	for j, c := range u.redrawn {
+		if held[j](float64(earlier)) > 0 {
+			holding = append(holding, c)
+		}
+	}
+	return holding
+}
+
+// tooHeld is whether the values of earlier rows could hold more than heldOdds of a draw, added up
+// over the columns that held weighs. The factor forgives the rounding of odds added up, which can
+// leave a share a hair over.
+func tooHeld(held []func(float64) float64, earlier int) bool {
+	share := 0.0
+	for _, h := range held {
+		share += h(float64(earlier))
+	}
+	return share > heldOdds*(1+1e-9)
+}
+
+// refusal is the error of a run of rows rows that takes at most most rows of c alone.
+func (c *redrawnColumn) refusal(most, rows int) error {
+	why := "its likeliest value is drawn in more than three draws in four, so a row after it would find a new value in fewer than one draw in four"
+	if most > 1 {
+		why = fmt.Sprintf("its %d likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", most)
+	}
+	if math.IsInf(c.Paths, 1) {
+		return fmt.Errorf("column %q is unique, a run takes at most %d of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, most, rows, why, seqFix)
+	}
+	return fmt.Errorf("column %q is unique and prints at most %s values, of which a run takes at most %d, and the run asks for %d rows: %s; ask for fewer, or %s",
+		c.Name, strconv.FormatFloat(c.Paths, 'f', 0, 64), most, rows, why, seqFix)
+}
+
+// refusal is the error of a run of rows rows that takes at most most rows of columns together.
+func refusal(columns []*redrawnColumn, most, rows int) error {
+	held := "each column's likeliest value holds"
+	if most > 1 {
+		held = fmt.Sprintf("each column's %d likeliest values hold", most)
+	}
+	return fmt.Errorf("columns %s are unique, a run takes at most %d of their rows together, and the run asks for %d rows: the shares of a draw that %s add up to more than three in four, so a row after them could find a new value in every column in fewer than one draw in four; ask for fewer, or add {seq()} to their formats, which makes every value new",
+		quotedNames(columns), most, rows, held)
+}
+
+// quotedNames is the columns' names, each quoted, as a list in prose: "a" and "b", or "a", "b"
+// and "c".
+func quotedNames(columns []*redrawnColumn) string {
+	names := make([]string, len(columns))
+	for i, c := range columns {
+		names[i] = strconv.Quote(c.Name)
+	}
+	last := len(names) - 1
+	return strings.Join(names[:last], ", ") + " and " + names[last]
+}
 
 // tooMany is err, which matches ErrTooManyRows and names the rows' entry where they have one.
 func (u *uniqueRows) tooMany(err error) error {
