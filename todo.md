@@ -26,6 +26,7 @@
 | 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 778 | 0.10.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 780 | 0.10.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.1 by 3, 4 by 2 | 40.3 |
+| 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
@@ -536,6 +537,40 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 - `data/sv_AX/henkilotunnus.json`
+
+### 01a280f4-4754-701b-97de-313806b15def. Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.
+
+dev-factory will make the plan check refuse a whole-number item ID, so this plan, 350 rows with a whole-number ID on 2026-12-16, would become unreadable to the loop's tools. On 2026-12-16 the human allowed this project's migration.
+
+Run `todo-item migrate-ids` in the chunk's worktree. It rewrites `todo.md`, `docs/decisions.md`, the comprehension history and the score anchors, and prints one `<number> → <UUID>` line per item: put those lines in the commit's body, under the title "Give each plan item a UUID as its ID". It rewrites nothing else, so the same chunk rewrites each comment and doc line that names an open item by number, such as `todo.md` item 129 in `cli/dataset.go`, to name its new ID. A line that names a finished item keeps its number, or drops the reference.
+
+Run it only while no other chunk of this project is open: an open chunk's branch, and its finish step, still name items by number. Several chunks were open here on 2026-12-16, so start this one once they have merged or closed, and start no other until it has merged.
+
+Touches:
+- `AGENTS.md`
+- `cli/dataset.go`
+- `cli/template.go`
+- `data-import/geo-de.py`
+- `data-import/geo-fr.py`
+- `data-import/geo-se.py`
+- `data-import/geo-us.py`
+- `data-import/loglevel.py`
+- `data-import/names-ee.py`
+- `data-import/tld.py`
+- `data-import/word-us.py`
+- `data-import/wordtables.py`
+- `data/da_DK/fs.go`
+- `data/et_EE/fs.go`
+- `data/fr_FR/fs.go`
+- `data/geo/SE/fs.go`
+- `data/lt_LT/fs.go`
+- `data/lv_LV/fs.go`
+- `internal/builtinfunc/codicefiscale.go`
+- `internal/builtinfunc/transform.go`
+- `release-tooling/file_vulnerabilities_test.py`
+- `shipped_data_test.go`
+- `shipped_test.go`
+- `unique_column_test.go`
 
 ### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
 
