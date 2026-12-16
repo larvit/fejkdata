@@ -12,10 +12,19 @@ import (
 type Need int
 
 const (
-	NeedsDigit Need = iota + 1 // one digit, 0 to 9
-	NeedsSex                   // 1 for a man, 2 for a woman
-	NeedsDate                  // a day of 1800 to 2099, written in IDDateLayout
+	NeedsDigit  Need = iota + 1 // one digit, 0 to 9
+	NeedsSex                    // 1 for a man, 2 for a woman
+	NeedsDate                   // a day of 1800 to 2099, written in IDDateLayout
+	NeedsIsland                 // Malta or Gozo
 )
+
+// Words are the texts an operand of need may print, nil where need asks for no word.
+func Words(need Need) []string {
+	if need == NeedsIsland {
+		return []string{"Malta", "Gozo"}
+	}
+	return nil
+}
 
 const IDDateLayout = "20060102"
 

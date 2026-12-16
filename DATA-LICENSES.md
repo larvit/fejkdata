@@ -1314,6 +1314,22 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Copyright © 2020 Kiko Beats"
 - Rebuild: `data-import/useragent.py`
 
+## `mt_MT/identity-card-number.json`
+
+- Source: the weights of its three age bands and two islands: [Eurostat](https://ec.europa.eu/eurostat)'s
+  tables [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table),
+  "Population on 1 January by age and sex", for Malta in 2025: 574,176 people aged 0 to 99, 83,413 of
+  them under 18, 384,928 aged 18 to 64 and 105,835 aged 65 to 99; and
+  [demo_r_pjanaggr3](https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table),
+  "Population on 1 January by broad age group, sex and NUTS 3 region", for 2025: 532,997 people on the
+  island of Malta and 41,253 on Gozo and Comino. Both read on 16 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table and
+  https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table, 16 December 2026"
+- Rebuild: —
+
 ## `mt_MT/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Malta. No open table of Maltese name counts was

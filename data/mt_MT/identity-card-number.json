@@ -1,0 +1,12 @@
+{
+  "format": "{identitycardnumber(island,birth)}",
+  "island": [
+    { "format": "Malta", "weight": 532997 },
+    { "format": "Gozo", "weight": 41253 }
+  ],
+  "birth": [
+    { "format": "{born(0,17,'20060102')}", "weight": 83413 },
+    { "format": "{born(18,64,'20060102')}", "weight": 384928 },
+    { "format": "{born(65,99,'20060102')}", "weight": 105835 }
+  ]
+}

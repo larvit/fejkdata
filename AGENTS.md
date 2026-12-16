@@ -42,7 +42,7 @@
 - A category that a load holds back is held with each category whose load reads it: one that references it, and a table that names it as `parent`. An error keeps the class of where its mistake is, so data that fails to load through a template is still an `ErrLoad`.
 - Cyclomatic complexity is gated at 7: split a function that would go over it.
 - A proof over a `tree.Read` handles a read of a unique draw joined and a where clause's fallback,
-  as `fence`'s `proveRead`, `dateProof.read` and `digitProof.read` do. A proof that walks nodes proves each node once,
+  as `fence`'s `proveRead`, `textProof.read` and `digitProof.read` do. A proof that walks nodes proves each node once,
   as `valueProof.memo` does: two categories may read one, and a walk that proves it per reader doubles at each level.
 - A count or a listing of what a draw prints follows the renderer branch by branch: a `repeat` of 0, an item or row of weight 0,
   a column a table's format doesn't read, a cell read twice, a name's bind, and a table's format that reads its row beside another read.
