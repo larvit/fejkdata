@@ -1,15 +1,15 @@
 # `misc`
 
 `misc` carries `bic` (ISO 9362), `car`, `coordinate`, `creditcard`
-(Luhn-valid), `creditcard-invalid`, `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name` and `edge-name-invalid` (odd names), `emoji`, `httpmethod`,
+(Luhn-valid), `creditcard-invalid`, `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name` and `edge-name-invalid` (odd names), `edge-string`, `edge-string-control` and `edge-string-kind` (odd strings), `emoji`, `httpmethod`,
 `httpstatus`, `iban-invalid`, `iban-test`, `ip` (IPv4, or IPv6 one time in nine), `ipv6` (in `2001:db8::/32`), `isin` (ISO 6166), `language` (ISO 639-1, with its 639-2/T code), `loglevel` (syslog
 severity), `mac`, `mimetype`, `objectid`, `port`, `protocol`, `territory` (ISO
 3166-1), `timezone` (IANA), `tld` (IANA root zone), `useragent`, `uuid` (v4) and `version` (such as `1.24.3` or `v2.0.1-rc.1`). Many
 carry sub-fields — `misc.currency.symbol`, `misc.territory.alpha2`,
-`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-invalid`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `httpmethod`,
+`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-invalid`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `edge-string`, `edge-string-kind`, `httpmethod`,
 `httpstatus`, `iban-invalid`, `iban-test`, `language`, `loglevel`, `mimetype`, `port`, `protocol`, `territory`,
 `timezone`, `tld` and `useragent` are [tables](../../README.md#table), so
-`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `creditcard-invalid`, `edge-name`, `edge-name-invalid`, `iban-invalid` and
+`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `creditcard-invalid`, `edge-name`, `edge-name-invalid`, `edge-string`, `iban-invalid` and
 `useragent` carry no key or name, so they are drawn from rather than selected in.
 `misc.useragent` carries `browser`, `device` and `os` beside the string, and `misc.car` a `make` and a `model`, until an international source replaces them.
 
@@ -165,3 +165,23 @@ No other path reads these tables, so no other path draws an odd name. To mix the
   { "format": "{/misc.edge-name}", "weight": 1 }
 ]
 ```
+
+## Odd strings
+
+`misc.edge-string` holds strings that often break software, such as `null`, `1/2`, `=1+1`, a zero-width
+space, a right-to-left override, an emoji of several code points and an SQL injection. Its kind is
+`invented`. Each row has a kind of its own, and `misc.edge-string-kind` selects the rows of one:
+
+```sh
+echo '{/misc.edge-string-kind[sql-injection].edge-string}' | fejkdata
+```
+
+The kinds are `command-injection`, `emoji`, `file-inclusion`, `human-injection`, `ios`, `japanese-emoticons`, `known-vulnerabilities`, `lookalike`, `lowercase-length`, `numeric`, `ogham`, `quotes`, `reserved`, `right-to-left`, `script-injection`, `scunthorpe`, `server-code-injection`, `special-characters`, `sql-injection`, `terminal-escape`, `trick-unicode`, `two-byte`, `unicode`, `unicode-accents`, `unicode-font`, `unicode-numbers`, `unicode-symbols`, `unicode-union`, `unwanted-interpolation`, `upside-down`, `windows-filenames`, `zalgo`.
+
+Most strings come from the
+[Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings), and a few are
+written by hand. Some are rude, and some are attack strings, so feed them only to systems you may test.
+A few `terminal-escape` strings hold raw escape codes, which change your terminal when printed to it.
+
+`misc.edge-string-control` holds the strings with a tab, a line break, a NUL, or a space at either end.
+JSON, `csv` and `pgcopy` carry them as they are, and `tsv` writes a space for a tab or a line break.
