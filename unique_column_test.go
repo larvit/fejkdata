@@ -486,6 +486,33 @@ func TestUniqueColumnWeighsTheMembersOfAUniqueDrawApart(t *testing.T) {
 	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 11)), `"n"`, "a run takes at most 10,", "11 rows")
 }
 
+// TestUniqueColumnWeighsTheFieldsOfANameAsTheirOwnDraws reads two fields of p, each drawing one of
+// 300 words: like largePool, the column holds 90 000 even values, so a run takes 67 501 rows.
+func TestUniqueColumnWeighsTheFieldsOfANameAsTheirOwnDraws(t *testing.T) {
+	column := `{"format":"{x as p}{p.a}{p.b}","x":{"format":"{a}{b}","a":` + wordList("a", 300) + `,"b":` + wordList("b", 300) + `},"unique":true}`
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 67502)), `"n"`, "a run takes at most 67501,", "67502 rows")
+}
+
+// TestUniqueColumnWeighsTheCellsOfANamesRowAsOneDraw reads two cells of the row c holds: the column
+// prints one value per row, four in all.
+func TestUniqueColumnWeighsTheCellsOfANamesRowAsOneDraw(t *testing.T) {
+	dir := writeFiles(t, map[string]string{
+		"city.json": `{"rows":"city.tsv","format":"{name}"}`,
+		"city.tsv":  "name\tcode\nAlfa\t1\nBeta\t2\nGamma\t3\nDelta\t4\n",
+	})
+	template := func(repeat int) string {
+		return uniqueColumn(`{"format":"{/city as c}{c.name}-{c.code}","unique":true}`, repeat)
+	}
+	rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir), template(4)), "\n"), "\n")[1:]
+	wantAllDifferent(t, rows)
+	var out strings.Builder
+	wantRefusal(t, newGenerator(t, dir).Write(&out, template(5)), `"n"`, "a run takes at most 4,", "5 rows")
+	if out.Len() != 0 {
+		t.Errorf("wrote %q before the refusal, want nothing", out.String())
+	}
+}
+
 func TestUniqueColumnWeighsARepeatThatOnlySometimesPrintsASeq(t *testing.T) {
 	column := `{"format":"{c}","repeat":2,"c":[{"format":"a","weight":1000000},"{seq()}"],"unique":true}`
 	var out strings.Builder
