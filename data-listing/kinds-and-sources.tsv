@@ -873,6 +873,18 @@ nn_NO.word-adj	real	Norsk ordbank nynorsk 2012
 nn_NO.word-adv	real	Norsk ordbank nynorsk 2012
 nn_NO.word-noun	real	Norsk ordbank nynorsk 2012
 nn_NO.word-verb	real	Norsk ordbank nynorsk 2012
+pl_PL.first-name	real	the PESEL register's name counts of 20 January 2026
+pl_PL.last-name	real	the PESEL register's name counts of 20 January 2026
+pl_PL.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+pl_PL.person.first	real	the PESEL register's name counts of 20 January 2026
+pl_PL.person.last	real	the PESEL register's name counts of 20 January 2026
+pl_PL.person.prefix	real	hand-written
+pl_PL.person.sex	real	Eurostat's table demo_pjan
+pl_PL.pesel	valid	the check digit; no test series is published
+pl_PL.pesel.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
+pl_PL.sex	real	Eurostat's table demo_pjan
+pl_PL.sex-digit	valid	the check digit; no test series is published
+pl_PL.title	real	hand-written
 pt_PT.first-name	real	the registry institute's counts of the names registered, and a language model's recall of names common in Portugal
 pt_PT.last-name	real	a language model's recall of names common in Portugal, not checked against a register
 pt_PT.nif	valid	the check digit; no test series is published

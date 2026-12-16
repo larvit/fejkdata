@@ -1,0 +1,12 @@
+{
+	"index": {
+		"pl_PL.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"pl_PL.last-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"pl_PL.person": {"paths":["","first","last","prefix","sex"]},
+		"pl_PL.pesel": {"paths":["","birth"]},
+		"pl_PL.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
+		"pl_PL.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
+		"pl_PL.title": {"paths":["","name","share"]}
+	},
+	"namespace": "pl_PL"
+}

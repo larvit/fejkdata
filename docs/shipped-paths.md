@@ -2878,6 +2878,50 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>pl_PL</code>, 36 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `pl_PL.first-name` | real | `Zdzisława` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.first-name.count` | real | `23939` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.first-name.name` | real | `Zdzisława` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.first-name.sex` | real | `f` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.last-name` | real | `Łapa` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.last-name.count` | real | `1138` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.last-name.name` | real | `Łapa` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.last-name.sex` | real | `m` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.person` | real, invented | `Halina Żmuda` | real first and last names from the locale's name tables; the pairing is invented |
+| `pl_PL.person.first` | real | `Piotr` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.person.last` | real | `Mikołajczyk` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.person.prefix` | real | `mgr inż. ` | hand-written |
+| `pl_PL.person.sex` | real | `mężczyzna` | Eurostat's table demo_pjan |
+| `pl_PL.pesel` | valid | `04321316770` | the check digit; no test series is published |
+| `pl_PL.pesel.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
+| `pl_PL.sex` | real | `mężczyzna` | Eurostat's table demo_pjan |
+| `pl_PL.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `pl_PL.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `pl_PL.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
+| `pl_PL.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `pl_PL.sex.count` | real | `17642315` | Eurostat's table demo_pjan |
+| `pl_PL.sex.first-name` | real | `Roman` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.first-name.count` | real | `174380` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.first-name.name` | real | `Roman` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.first-name.sex` | real | `m` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.last-name` | real | `Stańczyk` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.last-name.count` | real | `5800` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.last-name.name` | real | `Stańczyk` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.last-name.sex` | real | `m` | the PESEL register's name counts of 20 January 2026 |
+| `pl_PL.sex.name` | real | `mężczyzna` | Eurostat's table demo_pjan |
+| `pl_PL.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `pl_PL.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `pl_PL.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
+| `pl_PL.title` | real | `prof.` | hand-written |
+| `pl_PL.title.name` | real | `prof.` | hand-written |
+| `pl_PL.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>pt_PT</code>, 29 paths</summary>
 
 | Path | Kind | Example | Source |
