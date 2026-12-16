@@ -58,7 +58,8 @@ func (f *Generator) Write(w io.Writer, template string) error {
 //
 // A column that carries "unique" holds a value no earlier record of the call holds. The
 // function returned fails once such a column has no value left, with an error that matches
-// ErrTooManyRows, since it reads no row count that the load could refuse.
+// ErrTooManyRows. A template whose "repeat" asks the column for more rows than it has values
+// fails here, as Write does, before any row is drawn.
 func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -69,6 +70,9 @@ func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	rows := rowRun{state: f.drawState.Rows(), seed: f.drawState.RunSeed(), count: 1}
 	record, unique, err := f.recordSource(run, rows.seed)
 	if err != nil {
+		return nil, err
+	}
+	if err := unique.refuse(run.Repeat); err != nil {
 		return nil, err
 	}
 	rows.unique = unique
