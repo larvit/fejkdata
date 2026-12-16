@@ -5,7 +5,7 @@
       "format": "{/da_DK.first-name as f}{/da_DK.last-name as l}{slugify(f.name)}{sep}{slugify(l.name)}{n}",
       "weight": 3,
       "sep": [{ "format": ".", "weight": 2 }, "_", "-", ""],
-      "n": [{ "format": "", "weight": 3 }, "1", "7", "42", "88", "99"]
+      "n": [{ "format": "", "weight": 3 }, "1", "7", "42", "88", "99", "1988", "1989", "1990", "1991", "1992"]
     },
     {
       "format": "{adj}{noun}{n}",
