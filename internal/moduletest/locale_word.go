@@ -114,7 +114,7 @@ func sentencePatternWords(t *testing.T, fsys fs.FS) map[string]bool {
 
 func sentenceSeparator(r rune) bool { return strings.ContainsRune(" .,!?„“", r) }
 
-// localeWordsAndForms is every word and form the locale's tables of parts hold.
+// wordsAndForms returns every word and form that the tables of parts hold.
 func wordsAndForms(t *testing.T, fsys fs.FS, parts ...string) map[string]bool {
 	t.Helper()
 	held := map[string]bool{}

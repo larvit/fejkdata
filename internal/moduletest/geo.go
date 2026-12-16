@@ -23,7 +23,7 @@ type Geo struct {
 
 // ProveGeo runs Prove, and the tests every country's tables share.
 func ProveGeo(t *testing.T, g Geo) {
-	Prove(t, g.Module)
+	g.drawEachCategory(t)
 	t.Run("HoldsTheTablesThatPortAcrossCountries", g.holdsTheTablesThatPortAcrossCountries)
 	t.Run("AddressHoldsTheColumnsItsTreeHasTablesFor", g.addressHoldsTheColumnsItsTreeHasTablesFor)
 	if g.StreetsHoldPostalCodes {
@@ -79,7 +79,6 @@ func (g Geo) addressPrintsAStreetBesideAPostalCodeOfThatStreet(t *testing.T) {
 	})
 }
 
-// addressColumns returns the columns address.json holds, sorted.
 func (g Geo) bigCityShipsManyStreets(t *testing.T) {
 	streets := map[string]bool{}
 	for _, r := range GeoRows(t, g.FS, "street") {
@@ -92,6 +91,7 @@ func (g Geo) bigCityShipsManyStreets(t *testing.T) {
 	}
 }
 
+// addressColumns returns the columns address.json holds, sorted.
 func addressColumns(t *testing.T, fsys fs.FS) []string {
 	t.Helper()
 	var names []string

@@ -158,7 +158,7 @@ func ships(category string) func(l Locale) bool {
 
 // ProveLocale runs Prove, and each shared test that l has the field or ships the category for.
 func ProveLocale(t *testing.T, l Locale) {
-	Prove(t, l.Module)
+	l.drawEachCategory(t)
 	l.categories = l.Module.categories(t)
 	t.Run("CoversEachSharedCategoryTheModuleShipsOnce", l.coversEachSharedCategoryOnce)
 	for _, shared := range localeTests {
