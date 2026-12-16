@@ -1,9 +1,10 @@
-"""Wikidata's family names (CC0): the written forms of a name that a register spells in letters alone, and how many people of a country bear each.
+"""Wikidata's family and given names (CC0): the written forms of a name that a register spells in letters alone, and how many people of a country bear each.
 
-names-us.py and names-fr.py replace a register's spelling through this module: the Census writes surnames in letters alone
-and INSEE without accents, so `Obrien` and `Lefevre` would ship though most of their bearers write `O'Brien` and
-`Lefèvre`. An import gives each name's candidate spellings, and `bearers` counts the distinct people of the country's
-citizenship whose family-name item carries each as its label, in the language or `mul`, under any kind of family name.
+names-us.py, names-fr.py and names-es.py replace a register's spelling through this module: the Census writes surnames in
+letters alone, and INSEE and Spain's INE write names without accents, so `Obrien` and `Lefevre` would ship though most of
+their bearers write `O'Brien` and `Lefèvre`. An import gives each name's candidate spellings, and `bearers` counts the
+distinct people of the country's citizenship whose family-name item, or given-name item for `given_bearers`, carries each
+as its label, in the language or `mul`, under any kind of the name.
 
 - A spelling replaces the name where at least `MIN_BEARERS` people have it and they are more than half of the people
   counted under all the forms tried. Otherwise the name stays as its register writes it. A floor of 3 lets two or three
@@ -12,8 +13,9 @@ citizenship whose family-name item carries each as its label, in the language or
   used, so a table's weights stay the register's counts.
 - A name with a period, such as `St. John`, ships, since the rule asks how bearers write the name. `tsv.NAME`, which
   filters a register's own names before this choice, still refuses a period.
-- Valid while Wikidata's family-name items carry the spellings and the registers keep writing names without them.
+- Valid while Wikidata's name items carry the spellings and the registers keep writing names without them.
 """
+import functools
 import hashlib
 import json
 import urllib.parse
@@ -24,32 +26,35 @@ import source
 ENDPOINT = "https://query.wikidata.org/sparql"
 BATCH = 4000
 MIN_BEARERS = 5
+# The class of a name item and the property naming it on a person.
+FAMILY, GIVEN = ("Q101352", "P734"), ("Q202444", "P735")
 
 Bearers = Callable[[Iterable[str], str, str, str], dict[str, int]]
 
 
-def question(labels: Sequence[str], language: str, country: str) -> bytes:
-	"""A SPARQL query, as a form body, counting for each label the people of the country whose family name carries that label in the language or in `mul`.
+def question(labels: Sequence[str], language: str, country: str, kind: tuple[str, str] = FAMILY) -> bytes:
+	"""A SPARQL query, as a form body, counting for each label the people of the country whose name of the kind carries that label in the language or in `mul`.
 	A label is also asked with `’` for `'`, and both count as the label with `'`.
 	The query runs in the order written: Wikidata's optimizer would start from every kind of family name, and time out."""
 	forms = (form for label in labels for form in dict.fromkeys([label, label.replace("'", "’")]))
 	values = " ".join(json.dumps(form, ensure_ascii=False) + "@" + tag for form in forms for tag in (language, "mul"))
+	cls, prop = kind
 	return urllib.parse.urlencode({"query": f"""
 SELECT ?s (COUNT(DISTINCT ?p) AS ?people) WHERE {{
   hint:Query hint:optimizer "None".
   VALUES ?label {{ {values} }}
-  ?n rdfs:label ?label; wdt:P31/wdt:P279* wd:Q101352.
+  ?n rdfs:label ?label; wdt:P31/wdt:P279* wd:{cls}.
   BIND(REPLACE(STR(?label), "’", "'") AS ?s)
-  OPTIONAL {{ ?p wdt:P734 ?n; wdt:P27 wd:{country}. }}
+  OPTIONAL {{ ?p wdt:{prop} ?n; wdt:P27 wd:{country}. }}
 }} GROUP BY ?s"""}).encode()
 
 
 def bearers(
-	labels: Iterable[str], language: str, country: str, cache: str, fetch: Callable[..., bytes] = source.fetch, batch: int = BATCH
+	labels: Iterable[str], language: str, country: str, cache: str, fetch: Callable[..., bytes] = source.fetch, batch: int = BATCH, kind: tuple[str, str] = FAMILY
 ) -> dict[str, int]:
-	"""How many people of the country (a Wikidata item such as `Q142`) bear a family name carrying each label; a label that no family name carries is missing."""
+	"""How many people of the country (a Wikidata item such as `Q142`) bear a name of the kind carrying each label; a label that no name of it carries is missing."""
 	asked = sorted(set(labels))
-	bodies = [question(asked[i : i + batch], language, country) for i in range(0, len(asked), batch)]
+	bodies = [question(asked[i : i + batch], language, country, kind) for i in range(0, len(asked), batch)]
 
 	def answer(body: bytes) -> dict[str, int]:
 		name = "wikidata-names-" + hashlib.sha1(body).hexdigest()[:16] + ".json"
@@ -57,6 +62,9 @@ def bearers(
 		return {b["s"]["value"]: int(b["people"]["value"]) for b in json.loads(got)["results"]["bindings"]}
 
 	return {label: people for body in bodies for label, people in answer(body).items()}
+
+
+given_bearers = functools.partial(bearers, kind=GIVEN)
 
 
 def spelled(default: str, people: Mapping[str, int], floor: int) -> str:

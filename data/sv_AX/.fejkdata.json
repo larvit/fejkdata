@@ -1,0 +1,14 @@
+{
+	"index": {
+		"sv_AX.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"sv_AX.henkilotunnus": {"paths":[""]},
+		"sv_AX.last-name": {"paths":["","count","name"]},
+		"sv_AX.person": {"paths":["","first","last","prefix","sex"]},
+		"sv_AX.phone": {"paths":["","international","national"]},
+		"sv_AX.phone-fixed": {"paths":["","e164","international","national","national-number"]},
+		"sv_AX.phone-mobile": {"paths":["","e164","international","national","national-number"]},
+		"sv_AX.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name"]},
+		"sv_AX.title": {"paths":["","name","share"]}
+	},
+	"namespace": "sv_AX"
+}

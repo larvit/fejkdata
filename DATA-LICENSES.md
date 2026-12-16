@@ -366,6 +366,21 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `en_US` module embeds the file, and the release archives and packages carry it
 - Rebuild: `data-import/word-us.py`
 
+## `es_ES/first-name.tsv`, `last-name.tsv`
+
+- Source: the [Instituto Nacional de Estadística](https://www.ine.es/) (INE),
+  [nombres_por_edad_media.xlsx](https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx),
+  the people of each sex bearing each name on 1 January 2025, and
+  [apellidos_frecuencia.xls](https://www.ine.es/daco/daco42/nombyapel/apellidos_frecuencia.xls), the
+  people bearing each name as their first surname on the same day, both published on 23 April 2026
+  and read on 16 December 2026. The accents are those of
+  [Wikidata](https://www.wikidata.org/)'s name items, counted over the people of Spanish
+  citizenship, under CC0
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as INE's [legal
+  notice](https://www.ine.es/aviso_legal) states
+- Attribution: "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es"
+- Rebuild: `data-import/names-es.py`
+
 ## `et_EE/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv`
 
 - Source: the [e-Business Register](https://avaandmed.ariregister.rik.ee/en)'s basic data
@@ -526,6 +541,16 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   name and link, and that the data is reduced to five legal forms and derived from the register's
   names
 - Rebuild: `data-import/company-fr.py`
+
+## `fo_FO/first-name.tsv`, `last-name.tsv`
+
+- Source: [Statistics Faroe Islands](https://hagstova.fo/en) (Hagstova Føroya), the tables its
+  [page of names](https://hagstova.fo/en/population/population/names) embeds, of the commonest
+  given names and surnames in 2023, read on 16 December 2026; the other names are a language
+  model's recall of names common in the Faroe Islands, and their counts are estimates
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Attribution: "Statistics Faroe Islands"
+- Rebuild: `data-import/names-fo.py`
 
 ## `fr_FR/first-name.tsv`, `last-name.tsv`
 
@@ -1597,6 +1622,20 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026"
 - Rebuild: `data-import/names-si.py`
 
+## `sv_AX/first-name.tsv`, `last-name.tsv`
+
+- Source: [Ålands statistik- och utredningsbyrå](https://www.asub.ax/) (ÅSUB), the statbank table
+  [BE060](https://pxweb.asub.ax/PXWeb/pxweb/sv/Statistik/), the first names of the people on
+  31 December 2025, and the workbook
+  [BE57](https://www.asub.ax/sites/default/files/media/document/BE57%20F%C3%B6rnamn%20och%20efternamn%202025_1.xlsx),
+  the 50 commonest last names and each municipality's commonest ones on the same day, both read on
+  16 December 2026; the other names are a language model's recall of names common on Åland, and
+  their counts are estimates
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as ÅSUB states for its
+  statistics
+- Attribution: "Källa: ÅSUB"
+- Rebuild: `data-import/names-ax.py`
+
 ## `sv_SE/bankaccount.tsv`
 
 - Source: the clearing numbers and banks of [Bankinfrastruktur i Sverige
@@ -1609,7 +1648,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 28 more
+## `sv_SE/birth-number.tsv` and 31 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
@@ -1617,12 +1656,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
   `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
   `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv`, `sk_SK/title.tsv`, `sl_SI/title.tsv`,
+  `es_ES/title.tsv`, `sv_AX/title.tsv`, `fo_FO/title.tsv`,
   `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
   `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
-  `it_IT/title.tsv`, `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv` and
-  `sl_SI/title.tsv` have no source,
+  `it_IT/title.tsv`, `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv`,
+  `sl_SI/title.tsv`, `es_ES/title.tsv` and `sv_AX/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
   `sk_SK/title.tsv` holds eight of the abbreviations that the Slovak Wikipedia's page
@@ -1736,7 +1776,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 29 more
+## `sv_SE/sex.tsv` and 32 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
@@ -1744,7 +1784,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
   `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pl_PL/sex.tsv`, `pt_PT/sex.tsv`,
   `ro_RO/sex.tsv`,
-  `sk_SK/sex.tsv`, `sl_SI/sex.tsv`
+  `sk_SK/sex.tsv`, `sl_SI/sex.tsv`, `es_ES/sex.tsv`, `sv_AX/sex.tsv`,
+  `fo_FO/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1752,33 +1793,35 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal,
-  Romania,
-  Slovakia and Slovenia on 1 January 2025, a figure Eurostat marks provisional for France and
+  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal, Romania,
+  Slovakia, Slovenia and Spain on 1 January 2025, a figure Eurostat marks provisional for France and
   estimated and provisional for Poland; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
   the population of 31 December 2025; [Statistics Greenland](https://bank.stat.gl)'s table BEXSTA,
-  the population on 1 January 2026; the [Office for National Statistics](https://www.ons.gov.uk/) (ONS)'s
+  the population on 1 January 2026; [Ålands statistik- och utredningsbyrå](https://www.asub.ax/)'s
+  table BE001, the population of Åland on 31 December 2025; [Statistics Faroe Islands](https://hagstova.fo/en)'s
+  population table, the population of the Faroe Islands on 1 January 2025; the
+  [Office for National Statistics](https://www.ons.gov.uk/) (ONS)'s
   mid-2025 population estimates for the UK, sheet MYE1, the population of the United Kingdom on
   30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
   Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal,
-  Slovakia and Finland;
+  Romania, Slovakia, Slovenia, Spain, Finland, Åland and the Faroe Islands;
   Statistics Greenland's "Data and content may be used with attribution."; public domain; the
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
   for the United Kingdom
 - Attribution: "Källa: SCB"; "Kilde: Statistisk sentralbyrå"; "Kilde: Danmarks Statistik"; "Source:
-  Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the date
-  being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
-  2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for
+  Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, <date>", the
+  date being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and
+  France, 2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for
   Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta, and 16 December 2026 for
-  the Netherlands, Poland, Portugal and Slovakia;
-  "Source: Statistics Finland"; "Source:
-  Statistics Greenland"; none required; "Source: Office for National Statistics licensed under the
-  Open Government Licence v3.0", with a link to the licence's text
+  the Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia and Spain; "Source: Statistics Finland";
+  "Source: Statistics Greenland"; "Källa: ÅSUB"; "Statistics Faroe Islands"; none required;
+  "Source: Office for National Statistics licensed under the Open Government Licence v3.0", with a
+  link to the licence's text
 - Rebuild: `data-import/sex-population.py`
 
 ## `sv_SE/sni.tsv`

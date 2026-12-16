@@ -240,6 +240,16 @@ en_US.word-adj	real	WordNet 3.0
 en_US.word-adv	real	WordNet 3.0
 en_US.word-noun	real	WordNet 3.0
 en_US.word-verb	real	WordNet 3.0
+es_ES.dni	valid	the check letter; no test series is published
+es_ES.first-name	real	INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata
+es_ES.last-name	real	INE's people bearing each name as their first surname on 1 January 2025, with accents from Wikidata
+es_ES.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+es_ES.person.first	real	INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata
+es_ES.person.last	real, invented	two real surnames from the locale's table; the pairing is invented
+es_ES.person.prefix	real	hand-written
+es_ES.person.sex	real	Eurostat's table demo_pjan
+es_ES.sex	real	Eurostat's table demo_pjan
+es_ES.title	real	hand-written
 et_EE.address	real, invented	real locality, postal code and street from Maa- ja Ruumiamet; the house number is invented
 et_EE.address.locality	real	Maa- ja Ruumiamet's address data and settlement units
 et_EE.address.municipality	real	Maa- ja Ruumiamet's address data and settlement units
@@ -342,6 +352,15 @@ fi_FI.word-adj	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-adv	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-noun	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-verb	real	Kotus' Nykysuomen sanalista 2024
+fo_FO.first-name	real	Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands
+fo_FO.last-name	real	Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands
+fo_FO.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+fo_FO.person.first	real	Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands
+fo_FO.person.last	real	Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands
+fo_FO.person.prefix	real	hand-written
+fo_FO.person.sex	real	Statistics Faroe Islands' population table
+fo_FO.sex	real	Statistics Faroe Islands' population table
+fo_FO.title	real	hand-written
 fr_FR.address	real, invented	real commune, postal code and street from INSEE and BAN; the house number is invented
 fr_FR.address.locality	real	INSEE's populations file and the Base Adresse Nationale
 fr_FR.address.municipality	real	INSEE's populations file and the Base Adresse Nationale
@@ -934,6 +953,27 @@ sl_SI.person.sex	real	Eurostat's table demo_pjan
 sl_SI.sex	real	Eurostat's table demo_pjan
 sl_SI.sex-digit	valid	the check digit; no test series is published
 sl_SI.title	real	hand-written
+sv_AX.first-name	real	ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland
+sv_AX.henkilotunnus	valid	DVV's unissued individual numbers 900 to 999
+sv_AX.last-name	real	ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland
+sv_AX.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+sv_AX.person.first	real	ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland
+sv_AX.person.last	real	ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland
+sv_AX.person.prefix	real	hand-written
+sv_AX.person.sex	real	ÅSUB's table BE001
+sv_AX.phone	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-fixed	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-fixed.e164	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-fixed.international	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-fixed.national	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-fixed.national-number	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-mobile	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-mobile.e164	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-mobile.international	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-mobile.national	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.phone-mobile.national-number	valid	Traficom's Regulation 32 V/2025 M
+sv_AX.sex	real	ÅSUB's table BE001
+sv_AX.title	real	hand-written
 sv_SE.address	real, invented	real locality, postal code and street from GeoNames and NVDB; the house number is invented
 sv_SE.address.locality	real	GeoNames' postal codes for SE and SCB's tätort populations
 sv_SE.address.municipality	real	SCB's län and kommun codes and population

@@ -14,8 +14,10 @@ import (
 	engb "github.com/larvit/fejkdata/data/en_GB"
 	enie "github.com/larvit/fejkdata/data/en_IE"
 	enus "github.com/larvit/fejkdata/data/en_US"
+	eses "github.com/larvit/fejkdata/data/es_ES"
 	etee "github.com/larvit/fejkdata/data/et_EE"
 	fifi "github.com/larvit/fejkdata/data/fi_FI"
+	fofo "github.com/larvit/fejkdata/data/fo_FO"
 	frfr "github.com/larvit/fejkdata/data/fr_FR"
 	frlu "github.com/larvit/fejkdata/data/fr_LU"
 	geode "github.com/larvit/fejkdata/data/geo/DE"
@@ -46,6 +48,7 @@ import (
 	roro "github.com/larvit/fejkdata/data/ro_RO"
 	sksk "github.com/larvit/fejkdata/data/sk_SK"
 	slsi "github.com/larvit/fejkdata/data/sl_SI"
+	svax "github.com/larvit/fejkdata/data/sv_AX"
 	svse "github.com/larvit/fejkdata/data/sv_SE"
 )
 
@@ -69,8 +72,10 @@ var shipped = []struct {
 	{"en_GB", engb.FS, engb.Modules},
 	{"en_IE", enie.FS, enie.Modules},
 	{"en_US", enus.FS, enus.Modules},
+	{"es_ES", eses.FS, eses.Modules},
 	{"et_EE", etee.FS, etee.Modules},
 	{"fi_FI", fifi.FS, fifi.Modules},
+	{"fo_FO", fofo.FS, fofo.Modules},
 	{"fr_FR", frfr.FS, frfr.Modules},
 	{"fr_LU", frlu.FS, frlu.Modules},
 	{"geo.DE", geode.FS, geode.Modules},
@@ -101,6 +106,7 @@ var shipped = []struct {
 	{"ro_RO", roro.FS, roro.Modules},
 	{"sk_SK", sksk.FS, sksk.Modules},
 	{"sl_SI", slsi.FS, slsi.Modules},
+	{"sv_AX", svax.FS, svax.Modules},
 	{"sv_SE", svse.FS, svse.Modules},
 }
 

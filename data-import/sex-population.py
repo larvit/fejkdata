@@ -11,6 +11,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -27,6 +28,8 @@ EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/
 STATFIN = "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/vaerak/11rb.px"
 GREENLAND = "https://bank.stat.gl/api/v1/en/Greenland/BE/BE01/BE0120/BEXSTA.px"
 ONS = "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland/mid2025/mye25tablesuk.xlsx"
+ASUB = "https://pxweb.asub.ax/PXWeb/api/v1/sv/Statistik/BE/Befolkningens%20storlek%20och%20struktur/BE001.px"
+HAGSTOVA = "https://hagstova.fo/en/population/population/population"
 CENSUS = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-agesex-res.csv"
 ROOT = Path(__file__).resolve().parent.parent / "data"
 CACHE = Path(__file__).resolve().parent / "cache"
@@ -74,6 +77,33 @@ def denmark(cache: str) -> tuple[int, int]:
 		sys.exit(f"table FOLK1A answers {rows}, not the counts of Mænd and Kvinder in 2026K1")
 	counts = {r[0]: int(r[2]) for r in rows[1:]}
 	return counts["Kvinder"], counts["Mænd"]
+
+
+def aland(cache: str) -> tuple[int, int]:
+	"""(women, men) on 31 December 2025."""
+	query = {"query": [{"code": "år", "selection": {"filter": "item", "values": ["2025"]}}, {"code": "kön", "selection": {"filter": "item", "values": ["2", "1"]}}], "response": {"format": "json-stat2"}}
+	cube = post(ASUB, cache, "asub-BE001-2025.json", query)
+	sexes = cube["dimension"]["kön"]["category"]
+	if cube["id"] != ["år", "kön"] or cube["size"] != [1, 2] or sexes["label"] != {"2": "Kvinnor", "1": "Män"} or list(sexes["index"]) != ["2", "1"]:
+		sys.exit(f"table BE001 answers {cube['id']} of sizes {cube['size']} with sexes {sexes['label']}, not the Kvinnor and Män of 2025")
+	women, men = cube["value"]
+	return women, men
+
+
+def faroes(cache: str) -> tuple[int, int]:
+	"""(women, men) on 1 January 2025, from the table Hagstova's page of population embeds."""
+	page = source.fetch(HAGSTOVA, cache, "hagstova-population.html").decode()
+	title = "Changes in population, Population primo by sex and month"
+	for at in re.finditer(r"savedResultText:\s*", page):
+		answer, _ = json.JSONDecoder().raw_decode(page, at.end())
+		if answer["metadata"]["TITLE"]["TABLE"] == title:
+			values = answer["metadata"]["VALUES"]
+			if values["sex"] != ["Total (sex)", "Females", "Males"]:
+				sys.exit(f"{HAGSTOVA} lists the sexes {values['sex']}, not the total, Females and Males")
+			months = values["month"]
+			women, men = (int(answer["data"][sex * len(months) + months.index("2025M01")]) for sex in (1, 2))
+			return women, men
+	sys.exit(f"{HAGSTOVA} embeds no table {title!r}")
 
 
 def eurostat(geo: str) -> Callable[[str], tuple[int, int]]:
@@ -149,6 +179,7 @@ LOCALES = {
 	"en_GB": (britain, "female", "male"),
 	"en_IE": (eurostat("IE"), "female", "male"),
 	"en_US": (america, "female", "male"),
+	"es_ES": (eurostat("ES"), "mujer", "hombre"),
 	"et_EE": (eurostat("EE"), "naine", "mees"),
 	"fi_FI": (finland, "nainen", "mies"),
 	"fr_FR": (eurostat("FR"), "femme", "homme"),
@@ -169,6 +200,8 @@ LOCALES = {
 	"ro_RO": (eurostat("RO"), "femeie", "bărbat"),
 	"sk_SK": (eurostat("SK"), "žena", "muž"),
 	"sl_SI": (eurostat("SI"), "ženska", "moški"),
+	"sv_AX": (aland, "kvinna", "man"),
+	"fo_FO": (faroes, "kvinna", "maður"),
 	"sv_SE": (sweden, "kvinna", "man"),
 }
 

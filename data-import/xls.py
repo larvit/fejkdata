@@ -112,24 +112,37 @@ def cells(stream: bytes, at: int, strings: list[str]) -> Iterator[tuple[int, int
 				yield row, col + i, rk(struct.unpack_from("<I", body, 6 + 6 * i)[0])
 
 
+def sheets(stream: bytes) -> dict[str, int]:
+	"""Each sheet's name and where its records start in the workbook's stream, in order."""
+	found = {}
+	for kind, body in records(stream):
+		if kind == BOUNDSHEET:
+			wide = body[7] & 1
+			found[body[8 : 8 + body[6] * (2 if wide else 1)].decode("utf-16-le" if wide else "latin-1")] = struct.unpack_from("<I", body)[0]
+		if kind == EOF:
+			break
+	return found
+
+
+def sheet_names(data: bytes) -> list[str]:
+	return list(sheets(workbook(data)))
+
+
 def rows(data: bytes, sheet: str | None = None) -> Iterator[list[str]]:
 	"""The rows holding a cell of an xls sheet named sheet, the first sheet by default, each a list of cell texts with
 	an empty text for each column left out before a cell. Only strings and numbers are read, not formulas."""
 	stream = workbook(data)
-	sheets: dict[str, int] = {}
 	table: list[bytes] = []
 	open_table = False
 	for kind, body in records(stream):
 		open_table = kind == SST or (open_table and kind == CONTINUE)
 		if open_table:
 			table.append(body)
-		if kind == BOUNDSHEET:
-			wide = body[7] & 1
-			sheets[body[8 : 8 + body[6] * (2 if wide else 1)].decode("utf-16-le" if wide else "latin-1")] = struct.unpack_from("<I", body)[0]
 		if kind == EOF:
 			break
+	starts = sheets(stream)
 	row_cells: dict[int, list[str]] = {}
-	for row, col, text in cells(stream, sheets[sheet] if sheet else next(iter(sheets.values())), shared_strings(table) if table else []):
+	for row, col, text in cells(stream, starts[sheet] if sheet else next(iter(starts.values())), shared_strings(table) if table else []):
 		got = row_cells.setdefault(row, [])
 		got += [""] * (col + 1 - len(got))
 		got[col] = text

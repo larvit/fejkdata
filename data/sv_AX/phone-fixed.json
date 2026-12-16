@@ -1,0 +1,7 @@
+{
+  "format": "{/fi_FI.phone-subscriber.fixed-5-7 as s}{national}",
+  "national": "018 {s}",
+  "international": "+358 18 {s}",
+  "e164": "+35818{s.digits}",
+  "national-number": "18{s.digits}"
+}

@@ -124,6 +124,10 @@ with its replacement, and each removed path, column or flag.
 - `ro_RO.cnp` draws a Romanian personal number, the CNP, for someone born in the last hundred years. No test series was found, so such a number may be a living person's. `{cnp(x,d)}` prints one for a sex and a birth day.
 - `sl_SI`, Slovene, with `first-name`, `last-name`, `person`, `sex` and `title`. `{/sl_SI.person}` renders e.g. `Silva Virtič`. The names are those of the Statistical Office of Slovenia's counts.
 - `sl_SI.emso` draws a Slovenian personal number, the EMŠO, for someone born in the last hundred years. No test series was found, so such a number may be a living person's. `{emso(x,d)}` prints one for a sex and a birth day.
+- `es_ES`, Spanish, with `first-name`, `last-name`, `person`, `sex` and `title`. A person has two surnames, the first of each parent. The names are those of Spain's statistics office (INE), with their counts.
+- `es_ES.dni` draws a Spanish DNI number with its check letter. No test series is published, so such a number may be a living person's. `{dni()}` prints the letter of the eight digits before it.
+- `sv_AX`, Swedish on Åland, with `first-name`, `last-name`, `person`, `sex` and `title`, and `phone` and `henkilotunnus`. Fixed numbers are under Åland's area code 018. The names are ÅSUB's counts, filled out with a language model's recall.
+- `fo_FO`, Faroese, with `first-name`, `last-name`, `person`, `sex` and `title`. The names are Statistics Faroe Islands' counts, filled out with a language model's recall.
 
 ### Changed
 

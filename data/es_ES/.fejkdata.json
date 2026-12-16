@@ -1,0 +1,11 @@
+{
+	"index": {
+		"es_ES.dni": {"paths":[""]},
+		"es_ES.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"es_ES.last-name": {"paths":["","count","name"]},
+		"es_ES.person": {"paths":["","first","last","prefix","sex"]},
+		"es_ES.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","title","title.name","title.sex","title.share"]},
+		"es_ES.title": {"parent":"sex","paths":["","name","sex","share"]}
+	},
+	"namespace": "es_ES"
+}
