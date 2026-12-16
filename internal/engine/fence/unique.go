@@ -26,8 +26,8 @@ type Pool struct {
 type poolCount struct {
 	memo   map[pooled]Pool
 	inside map[tree.Node]bool // the nodes the count is inside, since a category may reference itself
-	// pinned is set where the read counted pins its row through a selector, ".." or a name, and
-	// so may print a row of weight 0, which a draw never does.
+	// pinned is set where the read counted pins its row through a selector or "..", its own or
+	// its name's bind, and so may print a row of weight 0, which a draw never does.
 	pinned bool
 }
 
