@@ -16,7 +16,7 @@ func TestLocaleUsernamePoolHoldsAMillionRowsUnique(t *testing.T) {
 
 // A run the load admits can still fail where values the load counts apart print one text, such as the year 1990 and the four digits 1990.
 func TestLocaleUsernameUniqueRunOfAMillionRows(t *testing.T) {
-	for _, name := range []string{"da_DK", "lt_LT", "lv_LV"} {
+	for _, name := range []string{"da_DK", "lt_LT", "lv_LV", "sv_SE"} {
 		for _, seed := range []uint64{1, 12} {
 			t.Run(fmt.Sprintf("%s seed %d", name, seed), func(t *testing.T) {
 				t.Parallel()

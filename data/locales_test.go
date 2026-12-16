@@ -117,7 +117,7 @@ var shippedLocales = []shippedLocale{
 		words:    definiteForms,
 		months:   []string{"januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"},
 		weekdays: []string{"mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"},
-		everyday: &everyday{`^\d{1,3}(\.\d{3})?(,\d{2})? kr\.$`, `^([01]\d|2[0-3])\.[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|dk)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Blå", "Grøn", "Rød"}},
+		everyday: &everyday{`^\d{1,3}(\.\d{3})?(,\d{2})? kr\.$`, `^([01]\d|2[0-3])\.[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|dk)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Blå", "Grøn", "Rød"}},
 		person:   &person{map[string]string{"f": "kvinde", "m": "mand"}, []string{"dr.", "professor"}},
 		// Statistics Denmark's table GF15, 2024: 132,403 sole proprietorships, 218,208 private limited companies,
 		// 30,750 public limited companies and 11,679 partnerships and limited partnerships, which I/S and K/S split evenly.
@@ -140,7 +140,7 @@ var shippedLocales = []shippedLocale{
 		words:    map[string]wordTable{"noun": {"plural", capitalisedWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
 		months:   []string{"Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"},
 		weekdays: []string{"Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"},
-		everyday: &everyday{`^\d{1,3}(\.\d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|de)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Blau", "Grün", "Rot"}},
+		everyday: &everyday{`^\d{1,3}(\.\d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|de)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Blau", "Grün", "Rot"}},
 		person:   &person{map[string]string{"f": "Frau", "m": "Mann"}, []string{"Dr.", "Prof.", "Prof. Dr."}},
 		// Destatis' Unternehmensregister, 2024: 2,062,752 sole proprietors, 440,951 partnerships and 861,720
 		// corporations, each group split evenly over the forms drawn.
@@ -191,7 +191,7 @@ var shippedLocales = []shippedLocale{
 		words:    map[string]wordTable{"noun": {"plural", lowerWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
 		months:   []string{"jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"},
 		weekdays: []string{"esmaspäev", "teisipäev", "kolmapäev", "neljapäev", "reede", "laupäev", "pühapäev"},
-		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|ee)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Sinine", "Roheline", "Punane"}},
+		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|ee)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Sinine", "Roheline", "Punane"}},
 		names:    &names{map[string]string{"Liis": "f", "Kristiina": "f", "Andres": "m", "Toomas": "m"}, nil},
 		person:   &person{map[string]string{"f": "naine", "m": "mees"}, []string{"dr", "prof"}},
 		// The e-Business Register's basic data of 19 November 2026, the businesses entered into the register
@@ -210,7 +210,7 @@ var shippedLocales = []shippedLocale{
 		words:    map[string]wordTable{"noun": {"", lowerWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
 		months:   []string{"tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"},
 		weekdays: []string{"maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"},
-		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3])\.[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|fi)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Sininen", "Vihreä", "Punainen"}},
+		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3])\.[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|fi)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Sininen", "Vihreä", "Punainen"}},
 		person:   &person{map[string]string{"f": "nainen", "m": "mies"}, []string{"tohtori", "professori"}},
 		company: &company{regexp.MustCompile(`^\p{L}[\p{L}\p{N} &'.-]*[\p{L}\p{N}]( (Oy|Ky|Ay|osk))?$`), legalForm{"Tmi", "tmi", "", 295203}, []legalForm{
 			{"Oy", "oy", "Oy", 240524}, {"Ky", "ky", "Ky", 13356}, {"Ay", "ay", "Ay", 4726}, {"osk", "osk", "osk", 2811},
@@ -224,7 +224,7 @@ var shippedLocales = []shippedLocale{
 		words:    map[string]wordTable{"noun": {"plural", lowerWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
 		months:   []string{"janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"},
 		weekdays: []string{"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"},
-		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|fr)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Bleu", "Vert", "Rouge"}},
+		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|fr)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Bleu", "Vert", "Rouge"}},
 		names:    &names{map[string]string{"Isabelle": "f", "Christine": "f", "Patrick": "m", "Thierry": "m"}, []string{"Camille", "Dominique"}},
 		person:   &person{map[string]string{"f": "femme", "m": "homme"}, []string{"Dr", "Pr"}},
 		// INSEE's Sirene StockUniteLegale of 1 November 2026, the active units by catégorie juridique: 1000, 5499,
@@ -276,7 +276,7 @@ var shippedLocales = []shippedLocale{
 		words:       map[string]wordTable{"noun": {"plural", lowerWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
 		months:      []string{"sausis", "vasaris", "kovas", "balandis", "gegužė", "birželis", "liepa", "rugpjūtis", "rugsėjis", "spalis", "lapkritis", "gruodis"},
 		weekdays:    []string{"pirmadienis", "antradienis", "trečiadienis", "ketvirtadienis", "penktadienis", "šeštadienis", "sekmadienis"},
-		everyday:    &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|lt)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Mėlyna", "Žalia", "Raudona"}},
+		everyday:    &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|lt)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Mėlyna", "Žalia", "Raudona"}},
 		names:       &names{map[string]string{"Ona": "f", "Danutė": "f", "Jonas": "m", "Kęstutis": "m"}, nil},
 		person:      &person{map[string]string{"f": "moteris", "m": "vyras"}, []string{"dr.", "prof."}},
 		// The Centre of Registers' open data of 19 November 2026, the legal entities in the Register of Legal Entities
@@ -294,7 +294,7 @@ var shippedLocales = []shippedLocale{
 		words:    map[string]wordTable{"noun": {"plural", lowerWord}, "verb": {"", lowerWord}, "adj": {"", lowerWord}, "adv": {"", lowerWord}},
 		months:   []string{"janvāris", "februāris", "marts", "aprīlis", "maijs", "jūnijs", "jūlijs", "augusts", "septembris", "oktobris", "novembris", "decembris"},
 		weekdays: []string{"Pirmdiena", "Otrdiena", "Trešdiena", "Ceturtdiena", "Piektdiena", "Sestdiena", "Svētdiena"},
-		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|lv)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Zila", "Zaļa", "Sarkana"}},
+		everyday: &everyday{`^\d{1,3}( \d{3})?,\d{2} €$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|lv)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Zila", "Zaļa", "Sarkana"}},
 		names:    &names{map[string]string{"Anna": "f", "Līga": "f", "Jānis": "m", "Mārtiņš": "m"}, nil},
 		person:   &person{map[string]string{"f": "sieviete", "m": "vīrietis"}, []string{"Dr.", "prof."}},
 		// The Register of Enterprises' open data of 19 November 2026, the merchants of the Commercial Register
@@ -318,7 +318,7 @@ var shippedLocales = []shippedLocale{
 		words:    definiteForms,
 		months:   []string{"januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"},
 		weekdays: []string{"mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"},
-		everyday: &everyday{`^\d{1,3}( \d{3})?(,\d{2})? kr$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|no)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Blå", "Grønn", "Rød"}},
+		everyday: &everyday{`^\d{1,3}( \d{3})?(,\d{2})? kr$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|no)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Blå", "Grønn", "Rød"}},
 		person:   &person{map[string]string{"f": "kvinne", "m": "mann"}, []string{"dr.", "professor"}},
 		// The active units of each form in Enhetsregisteret on 2026-10-22, leaving out the bankrupt, those being
 		// wound up and those forcibly dissolved.
@@ -345,7 +345,7 @@ var shippedLocales = []shippedLocale{
 		words:      definiteForms,
 		months:     []string{"januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"},
 		weekdays:   []string{"måndag", "tysdag", "onsdag", "torsdag", "fredag", "laurdag", "søndag"},
-		everyday:   &everyday{`^\d{1,3}( \d{3})?(,\d{2})? kr$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|no)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Blå", "Grøn", "Raud"}},
+		everyday:   &everyday{`^\d{1,3}( \d{3})?(,\d{2})? kr$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|no)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Blå", "Grøn", "Raud"}},
 		dateLayout: "02.01.2006",
 		// nynorsk_test.go covers these, each against Bokmål's.
 		testedElsewhere: []string{"company", "email", "person", "phone", "title"},
@@ -366,7 +366,7 @@ var shippedLocales = []shippedLocale{
 		words:      definiteForms,
 		months:     []string{"januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"},
 		weekdays:   []string{"måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"},
-		everyday:   &everyday{`^\d{1,3}( \d{3})?(,\d{2})? kr$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|se)` + urlPath + `$`, `^[a-z0-9._]{3,}$`, []string{"Blå", "Grön", "Röd"}},
+		everyday:   &everyday{`^\d{1,3}( \d{3})?(,\d{2})? kr$`, `^([01]\d|2[0-3]):[0-5]\d$`, `^https://([a-z]+\.)?example\.(com|org|net|se)` + urlPath + `$`, `^[a-z0-9._-]{3,}$`, []string{"Blå", "Grön", "Röd"}},
 		person:     &person{map[string]string{"f": "kvinna", "m": "man"}, []string{"dr", "prof"}},
 		dateLayout: "2006-01-02",
 		// swedish_test.go covers its company and phone, and TestShippedDataCategories of ../data_test.go its email.
