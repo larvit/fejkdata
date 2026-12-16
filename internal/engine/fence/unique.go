@@ -30,14 +30,17 @@ type poolCount struct {
 	// pinned is set where the read counted pins its row through a selector or "..", its own or
 	// its name's bind, and so may print a row of weight 0, which a draw never does.
 	pinned bool
-	weigh  bool       // set where the count also weighs each path by the odds a draw takes it
-	names  *namesRead // the reads of names a weighing has made; nil where the count doesn't weigh
+	// under is set where a weighing counts a read that draws its row among the rows under a
+	// parent row.
+	under bool
+	weigh bool       // set where the count also weighs each path by the odds a draw takes it
+	names *namesRead // the reads of names a weighing has made; nil where the count doesn't weigh
 }
 
-// pooled is a node as a read reaches it, drawn or pinned.
+// pooled is a node as a read reaches it: drawn over its table or under a parent row, or pinned.
 type pooled struct {
-	n      tree.Node
-	pinned bool
+	n             tree.Node
+	pinned, under bool
 }
 
 func newPoolCount() poolCount {
@@ -49,10 +52,12 @@ func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
 
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it. A
 // later read of a name weighs as certain where it draws only what earlier reads of the name drew,
-// and as a draw of its own where it draws at a level they don't pass. Where the load can't tell
-// the odds, it spreads them evenly over the paths it counts. That can weigh them more evenly than
-// a draw does, and so make the likeliest paths hold less of a draw than they do. So can a read of
-// a name weighed as its own draw, which may depend on the draws it shares with earlier reads.
+// and as a draw of its own where it draws at a level they don't pass. A row drawn under a parent
+// row weighs its share of the rows under that parent row, which bounds its odds whichever parent
+// row the draw is under. Where the load can't tell the odds, it spreads them evenly over the
+// paths it counts. That can weigh them more evenly than a draw does, and so make the likeliest
+// paths hold less of a draw than they do. So can a read of a name weighed as its own draw, which
+// may depend on the draws it shares with earlier reads.
 func WeighPool(n tree.Node) Pool {
 	p := newPoolCount()
 	p.weigh = true
@@ -62,7 +67,8 @@ func WeighPool(n tree.Node) Pool {
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
-// than the share a draw gives those paths, save where WeighPool spreads odds evenly.
+// than the share a draw gives those paths, save where WeighPool spreads odds evenly or weighs a
+// read of a name as its own draw.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
@@ -101,7 +107,7 @@ func (p poolCount) checkUnique(label string, n tree.Node) error {
 }
 
 func (p poolCount) count(n tree.Node) Pool {
-	key := pooled{n, p.pinned}
+	key := pooled{n, p.pinned, p.under}
 	v, done := p.memo[key]
 	if !done {
 		if p.inside[n] {
@@ -123,14 +129,52 @@ func (p poolCount) countAlone(key pooled, n tree.Node) Pool {
 	return v
 }
 
-// of is the count of read a: pinned where a pins its row, and drawn where it draws it. A name's
-// bind pins no row by itself: {/weighed as k} draws its row, and {/picked[Beta] as k} pins one
-// through its selector, a step of every read of k.
+// of is the count of read a: pinned where a pins its row, and drawn where it draws it, under a
+// parent row where a steps down to it. A name's bind pins no row by itself: {/weighed as k} draws
+// its row, and {/picked[Beta] as k} pins one through its selector, a step of every read of k.
 func (p poolCount) of(a tree.Read) poolCount {
 	p.pinned = slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
 		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent
 	})
+	p.under = p.weigh && reachOf(a.Steps()) == drawnUnder
 	return p
+}
+
+// reach is how a read reaches the row its leaf prints from.
+type reach uint8
+
+const (
+	drawnOver  reach = iota // drawn over its whole table, or reaching no row
+	drawnUnder              // drawn among the rows under the parent row a step down starts from
+	pinnedRow               // fixed by a selector or by a step up to a parent row
+)
+
+// reachOf is how steps reach the row of their leaf: by the last step that picks a row.
+func reachOf(steps []tree.PathStep) reach {
+	for i := len(steps) - 1; i >= 0; i-- {
+		switch steps[i].Kind {
+		case tree.StepSelect, tree.StepParent:
+			return pinnedRow
+		case tree.StepDraw:
+			return drawAfter(steps[:i])
+		}
+	}
+	return drawnOver
+}
+
+// drawAfter is how a draw reaches its row after steps: under the parent row a step down starts
+// from, or at the row a selector or a step up pins, which the draw returns.
+func drawAfter(steps []tree.PathStep) reach {
+	if len(steps) == 0 {
+		return drawnOver
+	}
+	switch steps[len(steps)-1].Kind {
+	case tree.StepChild:
+		return drawnUnder
+	case tree.StepSelect, tree.StepParent:
+		return pinnedRow
+	}
+	return drawnOver
 }
 
 func (p poolCount) countNode(n tree.Node) Pool {
@@ -269,10 +313,10 @@ func (p poolCount) countRead(a tree.Read) Pool {
 }
 
 // countLeaves counts what a's leaves print. The odds of a read that lands on more than one leaf, or
-// whose row is not drawn by its own weight, spread evenly over what it prints.
+// on a row a selector or a step up pins, spread evenly over what it prints.
 func (p poolCount) countLeaves(a tree.Read) Pool {
 	v := p.of(a).sum(a.Leaves(), nil)
-	if len(a.Leaves()) > 1 || pinsOrLinks(a) {
+	if len(a.Leaves()) > 1 || reachOf(a.Steps()) == pinnedRow {
 		v.odds = p.even(v.Paths)
 	}
 	return v
@@ -301,14 +345,6 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 		v.odds = evenOdds(max(1, v.Paths-float64(others)))
 	}
 	return v
-}
-
-// pinsOrLinks is whether a reaches a row other than by the row's weight: a selector fixes a row,
-// ".." steps up to the row above, and a linked row is drawn among the rows under the one above it.
-func pinsOrLinks(a tree.Read) bool {
-	return slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
-		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent || s.Kind == tree.StepChild
-	})
 }
 
 // countFiltered counts what a where clause lets through: the values between its length's ends
@@ -431,7 +467,8 @@ func ownColumns(t *tree.Table, o tree.Op) []*tree.TableColumn {
 // counted in order, so every load returns the doubt of the first row that has one.
 func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
 	rows := p.mixture()
-	rows.evenly = p.weigh && linked(t)
+	weight, bounds := p.rowOdds(t)
+	rows.bounds = bounds
 	b := p.names.branch()
 	defer b.close()
 	for row := range t.Rows().Len() {
@@ -442,16 +479,27 @@ func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
 		if v.Doubt != "" {
 			return v
 		}
-		rows.add(v, t.Rows().Weight(row))
+		rows.add(v, weight(row))
 		b.next()
 	}
 	return Pool{Paths: rows.paths, odds: rows.odds()}
 }
 
-// linked is whether t links to another table. countRows weighs a draw of such a table evenly over
-// the paths of its rows, rather than by their weights: a linked row's draw depends on the row above
-// it, which a name's pick may hold, and the load doesn't follow that.
-func linked(t *tree.Table) bool { return t.Rows().Parent() != nil || len(t.ChildTables()) > 0 }
+// rowOdds weighs the rows of t for countRows: by their weights where p draws over the whole table,
+// and by their shares of the rows under their parent rows where p draws under one. A row's share
+// bounds its odds whichever parent row the draw is under, so bounds is set: these odds add up to
+// the parent rows' count, not to 1.
+func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds bool) {
+	rows := t.Rows()
+	if !p.under || rows.Parent() == nil {
+		return rows.Weight, false
+	}
+	under := make([]float64, rows.Parent().Len())
+	for row := range rows.Len() {
+		under[rows.ParentRow(row)] += rows.Weight(row)
+	}
+	return func(row int) float64 { return rows.Weight(row) / under[rows.ParentRow(row)] }, true
+}
 
 func (p poolCount) countRow(t *tree.Table, row int, reads [][]*tree.TableColumn) Pool {
 	v := p.one()

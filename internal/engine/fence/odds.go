@@ -7,8 +7,9 @@ import (
 )
 
 // odds is how a draw of a pool spreads over its paths: buckets of paths of about equal odds,
-// likeliest first. The share of draws the buckets leave out of 1 is a {seq()}'s, whose every value
-// is new. CountPool's odds hold no bucket, since that count doesn't weigh anything.
+// likeliest first. A bucket may hold an upper bound of its paths' odds, so the buckets may add up
+// to more than 1. Where they add up to less, the rest is a {seq()}'s, whose every value is new.
+// CountPool's odds hold no bucket, since that count doesn't weigh anything.
 type odds struct {
 	buckets []oddsBucket
 }
@@ -101,10 +102,11 @@ func sumKeys(buckets []oddsBucket) []oddsBucket {
 	return out
 }
 
-// mixture is the odds of a draw of one of several pools, each by its weight. Where evenly is
-// set, it spreads the draw evenly over every path of the pools instead.
+// mixture is the odds of a draw of one of several pools, each by its share of the weights. Where
+// bounds is set, each weight is an upper bound of the odds of its pool, and the mixture keeps it
+// as it is.
 type mixture struct {
-	weigh, evenly bool
+	weigh, bounds bool
 	parts         []oddsBucket
 	total         float64 // the weights added
 	paths         float64
@@ -112,7 +114,7 @@ type mixture struct {
 
 func (m *mixture) add(v Pool, weight float64) {
 	m.paths += v.Paths
-	if !m.weigh || m.evenly {
+	if !m.weigh {
 		return
 	}
 	m.total += weight
@@ -127,8 +129,10 @@ func (m *mixture) odds() odds {
 	switch {
 	case !m.weigh:
 		return odds{}
-	case m.evenly || m.total <= 0:
+	case m.total <= 0:
 		return evenOdds(m.paths)
+	case m.bounds:
+		return merged(m.parts)
 	}
 	for i := range m.parts {
 		m.parts[i].odds /= m.total

@@ -56,7 +56,7 @@ func (p *Pins[O]) pin(t *Table[O], r int) {
 	for stop := p.nearestPinned(t); t != stop; t = t.parent {
 		p.add(t, r)
 		if t.parent != stop {
-			r = t.parentRow(r)
+			r = t.ParentRow(r)
 		}
 	}
 }
