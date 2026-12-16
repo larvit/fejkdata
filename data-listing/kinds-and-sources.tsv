@@ -905,7 +905,7 @@ sk_SK.person.sex	real	the sex of the drawn first name's row, in the town registe
 sk_SK.rodne-cislo	valid	the check digit, for a birth from 1954 on; no test series is published
 sk_SK.rodne-cislo.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 sk_SK.sex	real	Eurostat's table demo_pjan
-sk_SK.sex-digit	valid	written by hand: the digit of each sex in a rodné číslo
+sk_SK.sex-digit	valid	1 for a man and 2 for a woman, written by hand; rodnecislo writes a valid rodné číslo's sex from it
 sk_SK.title	real	Slovak Wikipedia's list of academic titles
 sv_SE.address	real, invented	real locality, postal code and street from GeoNames and NVDB; the house number is invented
 sv_SE.address.locality	real	GeoNames' postal codes for SE and SCB's tätort populations
