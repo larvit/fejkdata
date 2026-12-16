@@ -198,26 +198,32 @@ func compileChoice(items []any, pos position) (tree.Node, error) {
 	return tree.NewChoice(compiled, cum, sharedPaths(compiled, true)), nil
 }
 
-// compileItems compiles each of items at pos. cum is their cumulative weights, or nil where every
+// compileItems compiles each of items at pos, and reports every item it refuses. cum is their cumulative weights, or nil where every
 // weight is 1.
 func compileItems(items []any, pos position) (compiled []tree.Node, cum []float64, err error) {
 	compiled = make([]tree.Node, len(items))
 	cum = make([]float64, len(items))
 	var total float64
+	var errs []error
 	weighted := false
 	for i, raw := range items {
 		w, err := weightOf(raw)
 		if err != nil {
-			return nil, nil, err
+			errs = append(errs, err)
+			continue
 		}
 		if w != 1 {
 			weighted = true
 		}
 		total += w
 		cum[i] = total
-		if compiled[i], err = compileItem(raw, pos); err != nil {
-			return nil, nil, err
+		var item error
+		if compiled[i], item = compileItem(raw, pos); item != nil {
+			errs = append(errs, item)
 		}
+	}
+	if len(errs) > 0 {
+		return nil, nil, errors.Join(errs...)
 	}
 	if !weighted {
 		return compiled, nil, nil
