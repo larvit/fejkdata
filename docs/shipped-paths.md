@@ -2496,7 +2496,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>misc</code>, 117 paths</summary>
+<summary><code>misc</code>, 121 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2528,6 +2528,10 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `misc.edge-name-invalid` | invalid | (empty) | hand-written, each name made up for a validator to refuse |
 | `misc.edge-name-invalid.breaks` | invalid | `a name is not empty` | hand-written, each name made up for a validator to refuse |
 | `misc.edge-name-invalid.name` | invalid | (empty) | hand-written, each name made up for a validator to refuse |
+| `misc.edge-name-script` | real | `李` | Wikidata's name items |
+| `misc.edge-name-script.name` | real | `李` | Wikidata's name items |
+| `misc.edge-name-script.romanized` | real | `Li` | Wikidata's name items |
+| `misc.edge-name-script.script` | real | `Han` | Wikidata's name items |
 | `misc.edge-name.breaks` | invented | `a person has a first name and a last name` | hand-written: each name is made up to break one belief about names, many of them beliefs that W3C's "Personal names around the world" and the articles on names in kdeldycke/awesome-falsehood describe |
 | `misc.edge-name.name` | invented | `Zephyra` | hand-written: each name is made up to break one belief about names, many of them beliefs that W3C's "Personal names around the world" and the articles on names in kdeldycke/awesome-falsehood describe |
 | `misc.edge-string` | invented | `constructor` | Max Woolf's Big List of Naughty Strings, MIT, with strings added by hand |

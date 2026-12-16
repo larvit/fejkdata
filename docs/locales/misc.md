@@ -1,15 +1,15 @@
 # `misc`
 
 `misc` carries `bic` (ISO 9362), `car`, `coordinate`, `creditcard`
-(Luhn-valid), `creditcard-invalid`, `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name` and `edge-name-invalid` (odd names), `edge-string`, `edge-string-control` and `edge-string-kind` (odd strings), `emoji`, `httpmethod`,
+(Luhn-valid), `creditcard-invalid`, `creditcard-test`, `currency` (ISO 4217), `cusip` (ANSI X9.6), `datetime` (RFC 3339), `edge-name`, `edge-name-invalid` and `edge-name-script` (odd names), `edge-string`, `edge-string-control` and `edge-string-kind` (odd strings), `emoji`, `httpmethod`,
 `httpstatus`, `iban-invalid`, `iban-test`, `ip` (IPv4, or IPv6 one time in nine), `ipv6` (in `2001:db8::/32`), `isin` (ISO 6166), `language` (ISO 639-1, with its 639-2/T code), `loglevel` (syslog
 severity), `mac`, `mimetype`, `objectid`, `port`, `protocol`, `territory` (ISO
 3166-1), `timezone` (IANA), `tld` (IANA root zone), `useragent`, `uuid` (v4) and `version` (such as `1.24.3` or `v2.0.1-rc.1`). Many
 carry sub-fields — `misc.currency.symbol`, `misc.territory.alpha2`,
-`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-invalid`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `edge-string`, `edge-string-kind`, `httpmethod`,
+`misc.httpstatus.code` — which `--list` shows. `car`, `creditcard-invalid`, `creditcard-test`, `currency`, `edge-name`, `edge-name-invalid`, `edge-name-script`, `edge-string`, `edge-string-kind`, `httpmethod`,
 `httpstatus`, `iban-invalid`, `iban-test`, `language`, `loglevel`, `mimetype`, `port`, `protocol`, `territory`,
 `timezone`, `tld` and `useragent` are [tables](../../README.md#table), so
-`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `creditcard-invalid`, `edge-name`, `edge-name-invalid`, `edge-string`, `iban-invalid` and
+`misc.territory[SE].capital` and `misc.currency[Euro].symbol` select a row; `car`, `creditcard-invalid`, `edge-name`, `edge-name-invalid`, `edge-name-script`, `edge-string`, `iban-invalid` and
 `useragent` carry no key or name, so they are drawn from rather than selected in.
 `misc.useragent` carries `browser`, `device` and `os` beside the string, and `misc.car` a `make` and a `model`, until an international source replaces them.
 
@@ -164,6 +164,16 @@ No other path reads these tables, so no other path draws an odd name. To mix the
   { "format": "{/en_US.person}", "weight": 9 },
   { "format": "{/misc.edge-name}", "weight": 1 }
 ]
+```
+
+## Names in other scripts
+
+`misc.edge-name-script` holds real names, a handful each in Han, Arabic, Cyrillic, Greek, Hebrew,
+Devanagari and Thai, from Wikidata. Its kind is `real`. `script` names the script and `romanized` holds
+the name in Latin letters, which `slugify` turns into the local part of an email:
+
+```sh
+echo '{/misc.edge-name-script as n}{n} ({n.script}) <{slugify(n.romanized)}@example.com>' | fejkdata
 ```
 
 ## Odd strings
