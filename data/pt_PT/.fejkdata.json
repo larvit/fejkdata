@@ -1,0 +1,11 @@
+{
+	"index": {
+		"pt_PT.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"pt_PT.last-name": {"paths":["","count","name"]},
+		"pt_PT.nif": {"paths":[""]},
+		"pt_PT.person": {"paths":["","first","last","prefix","sex"]},
+		"pt_PT.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","title","title.name","title.sex","title.share"]},
+		"pt_PT.title": {"parent":"sex","paths":["","name","sex","share"]}
+	},
+	"namespace": "pt_PT"
+}

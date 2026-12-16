@@ -41,6 +41,7 @@ import (
 	nlbe "github.com/larvit/fejkdata/data/nl_BE"
 	nlnl "github.com/larvit/fejkdata/data/nl_NL"
 	nnno "github.com/larvit/fejkdata/data/nn_NO"
+	ptpt "github.com/larvit/fejkdata/data/pt_PT"
 	svse "github.com/larvit/fejkdata/data/sv_SE"
 )
 
@@ -91,6 +92,7 @@ var shipped = []struct {
 	{"nl_BE", nlbe.FS, nlbe.Modules},
 	{"nl_NL", nlnl.FS, nlnl.Modules},
 	{"nn_NO", nnno.FS, nnno.Modules},
+	{"pt_PT", ptpt.FS, ptpt.Modules},
 	{"sv_SE", svse.FS, svse.Modules},
 }
 

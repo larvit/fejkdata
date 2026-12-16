@@ -1468,6 +1468,33 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Språkbanken, Nasjonalbiblioteket: Norsk ordbank nynorsk 2012, CC BY 4.0"
 - Rebuild: `data-import/word-no.py`
 
+## `pt_PT/first-name.tsv`
+
+- Source: the Instituto dos Registos e do Notariado's Registo de Nomes,
+  [female](https://dados.gov.pt/datasets/nomesfeminino-2) and
+  [male](https://dados.gov.pt/datasets/nomesmasculino-2): the 20 first names of each sex registered
+  most in Portugal each year, with their counts. A name's count is the sum of the years from 2017 to
+  2023 that list it. Every other first name is a language model's recall of a name common in
+  Portugal: the commoner ones are ranked on from the published ones, each with an estimated count of
+  the smallest published count times the number of published names over its rank, then the rarer
+  ones, sharing the count of the last rank
+- Licence: CC BY-SA for the table, as the datasets state on dados.gov.pt. No version is named there,
+  and the link they give is [opendefinition.org's](http://www.opendefinition.org/licenses/cc-by-sa)
+- Attribution: "Source: Instituto dos Registos e do Notariado, Registo de Nomes", the licence's
+  name, the links to the two datasets, and that the data was changed: the counts are summed over the
+  years, and recalled names with estimated counts are added. A program passing on the table or a
+  change to it shares it under CC BY-SA
+- Rebuild: `data-import/names-pt.py`
+
+## `pt_PT/last-name.tsv`
+
+- Source: a language model's recall of last names common in Portugal, as no open file counts them.
+  The commoner names are ranked, each with an estimated count of 100000 over the square root of its
+  rank, then the rarer ones, sharing the count of the last rank
+- Licence: the project's own [LICENSE](LICENSE)
+- Attribution: none required
+- Rebuild: `data-import/names-pt.py`
+
 ## `sv_SE/bankaccount.tsv`
 
 - Source: the clearing numbers and banks of [Bankinfrastruktur i Sverige
@@ -1602,13 +1629,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 25 more
+## `sv_SE/sex.tsv` and 26 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
-  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`
+  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pt_PT/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1616,8 +1643,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Malta, Lithuania, Luxembourg, Latvia, France, Iceland and the Netherlands on 1 January 2025, a
-  figure Eurostat marks provisional for France; the
+  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands and Portugal on
+  1 January 2025, a figure Eurostat marks provisional for France; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
@@ -1627,7 +1654,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
-  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands and Finland;
+  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Portugal and
+  Finland;
   Statistics Greenland's "Data and content may be used with attribution."; public domain; the
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
   for the United Kingdom
@@ -1636,7 +1664,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
   2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for
   Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta, and 16 December 2026 for
-  the Netherlands;
+  the Netherlands and Portugal;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required; "Source: Office for National Statistics licensed under the
   Open Government Licence v3.0", with a link to the licence's text
