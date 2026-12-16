@@ -394,6 +394,8 @@ Run `todo-item migrate-ids` in the chunk's worktree. It rewrites `todo.md`, `doc
 
 Run it only while no other chunk of this project is open: an open chunk's branch, and its finish step, still name items by number. Several chunks were open here on 2026-12-16, so start this one once they have merged or closed, and start no other until it has merged.
 
+The release review of 0.10.0 (#682) may stay open while this runs; the chunk of `item-706`, the chunk of item 01a27e45-6915-74a7-8d7e-0a98eb02e81b and the plan pull request #702 merge first. The review cannot merge while 0.10.0 holds items, so waiting for it would stall the migration. On 2026-12-17 its branch changed none of the four files `migrate-ids` rewrites, and added no line naming an item by number.
+
 Touches:
 - `AGENTS.md`
 - `cli/dataset.go`
