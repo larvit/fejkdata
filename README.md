@@ -1815,8 +1815,9 @@ How a run keeps the rows apart depends on the column:
   does. It may also do so where the column holds a read that lands on a choice of several
   variants, a [selected row](#table) or a `..`, a `where` with `not`, `else` or a length that a
   name sets, a member after the first of a [unique draw](#unique-draws), a table whose `format`
-  reads its own columns beside another read, or two reads of one name that each draw a part of
-  it, as `{p.first}` and `{p.last}` do. A run of such a column may stop at a row that finds no
+  reads its own columns beside another read, two reads of one name that each draw a part of
+  it, as `{p.first}` and `{p.last}` do, or a read of [another template's rows](#linked-templates),
+  which holds only the values those rows printed. A run of such a column may stop at a row that finds no
   new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add a
   `{seq()}`.
 
