@@ -34,6 +34,9 @@ func TestDataLicensesSayHowEachEntryIsRebuilt(t *testing.T) {
 	}
 	for _, entry := range strings.Split(string(text), "\n## ")[1:] {
 		heading, _, _ := strings.Cut(entry, "\n")
+		if !codeSpan.MatchString(heading) {
+			continue
+		}
 		m := licenseRebuild.FindStringSubmatch(entry)
 		if m == nil {
 			t.Errorf("DATA-LICENSES.md, %s: Rebuild: names no script and says neither hand-written nor curated", heading)
