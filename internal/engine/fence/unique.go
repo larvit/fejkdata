@@ -78,9 +78,9 @@ func (p poolCount) count(n tree.Node) Pool {
 	return v
 }
 
-// of is the count of read a: pinned where a pins its row, and drawn where it draws it. A name bound
-// to a plain draw, such as {/weighed as k}, draws its row: its read pins one only through a selector
-// or a step up.
+// of is the count of read a: pinned where a pins its row, and drawn where it draws it. A name's
+// bind pins no row by itself: {/weighed as k} draws its row, and {/picked[Beta] as k} pins one
+// through its selector, a step of every read of k.
 func (p poolCount) of(a tree.Read) poolCount {
 	p.pinned = slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
 		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent
