@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a27ae0-929c-75dc-82b2-0ec652babdae | 0.10.0 |  |  | **Check the pool a unique column counts and lists against the values seeded draws print, over a generated set of columns, in the test suite.** | 3 | 1 | 1 | 3 | 4 | 5 by 4, code health by 2 | 45.3 |
 | 837 | 0.10.0 |  | decision | **Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 838 | 0.10.0 |  | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 836 | 0.10.0 |  | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
@@ -390,13 +389,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a27ae0-929c-75dc-82b2-0ec652babdae. Check the pool a unique column counts and lists against the values seeded draws print, over a generated set of columns, in the test suite.
-
-An outside reviewer of the unique column found eight cases on 2026-12-15 where the count or the listing left the renderer: a `repeat` of 0, an item or row of weight 0, a column a table's format doesn't read, a cell read twice, a name's bind, a table's read of itself, and a table's format that reads its row beside another read. Each was a branch of the renderer the count did not follow, and each test was written by hand after the fact. A generated test finds the next one: build columns from a small grammar of reads (lists, weights, repeats, where clauses, names, tables with and without weights and template cells), draw each many times from a seed, and fail where a draw prints a value the listing lacks, the listing holds a value no draw can print, or the count is below the values seen.
-
-Touches:
-- `unique_pool_count_test.go`
 
 ### 837. Widen every locale's `email` until its pool counts at least 2 million values, with more name forms, separators, number suffixes and domains, so a million-row run can mark an email column `unique`.
 
