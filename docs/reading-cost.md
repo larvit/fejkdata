@@ -4543,3 +4543,60 @@ Read most (opens and searches):
 - `data/sv_SE/username.json` 1
 - `internal/engine/fence/unique.go` 1
 - `unique_pool_count_test.go` 1
+
+## Reading cost, chunk 158cf27a93bf, finished 2026-12-16T04:47:05Z
+
+64145 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 4
+- `unique_pool_count_test.go` 4
+- `internal/engine/load/name.go` 1
+- `internal/engine/tree/loadfinds.go` 1
+- `internal/engine/tree/name.go` 1
+- `internal/engine/tree/read.go` 1
+- `internal/grammar/path.go` 1
+
+## Reading cost, chunk 0378510d362c, finished 2026-12-16T05:17:50Z
+
+57824 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/load/template.go` 4
+- `unique_column_test.go` 4
+- `internal/engine/load/node.go` 3
+- `internal/engine/load/unique.go` 3
+
+## Reading cost, chunk 27d59a12502c, finished 2026-12-16T05:54:08Z
+
+103234 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 11
+- `unique_column_test.go` 6
+- `internal/engine/load/template.go` 5
+- `CHANGELOG.md` 3
+- `data/nn_NO/email.json` 3
+- `docs/decisions.md` 3
+- `AGENTS.md` 2
+- `data/lt_LT/username.json` 2
+- `data/sv_SE/email.json` 2
+- `internal/engine/load/format.go` 2
+
+## Reading cost, chunk 2d44531af7cc, finished 2026-12-16T10:08:38Z
+
+120450 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 6
+- `docs/decisions.md` 4
+- `uniquerows.go` 4
+- `rowrun.go` 3
+- `README.md` 1
+- `data/sv_SE/email.json` 1
+- `docs/score-anchors.md` 1
+- `internal/engine/record.go` 1
