@@ -8,8 +8,9 @@ Electoral Council (Kiesraad) publishes under CC0 a row for each candidate in the
 so this script counts the names of those rows. Candidates are adults who stood for a council, and more of them are men
 than women. Valid while no one publishes Dutch name counts under a licence the project takes.
 
-- A candidate on both lists counts once: rows with the same initials, tussenvoegsel, surname and town are one person,
-  under the name and sex that the newest list states.
+- Rows with the same initials, tussenvoegsel, surname and town count as one candidate, so one who moved between the
+  elections counts twice. The first name and the sex are each the newest list's, or an older one's where it states
+  none.
 - A first name is the `Roepnaam`, the name the candidate goes by, counted under the sex the list states. A candidate
   whose rows state no sex counts no first name.
 - A last name is the `Tussenvoegsel` and the `Achternaam`, such as `van 't Hof`. Rows differ in capitals, so a name
