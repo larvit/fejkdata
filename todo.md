@@ -33,7 +33,6 @@
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
-| 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 4 | 2 | 1 | 5 | 8 | code health by 2, 1 by 1 | 3.4 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -686,82 +685,6 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/where.go`
 - `internal/engine/fence/names/rules.go`
-
-### 471. Prove each shipped module in its own test package, so the test cache skips the data that didn't change.
-
-- `go test ./data/...` takes 57 to 61 s and 1.0 GB without `-race` today, and would take about 10 minutes at 10 times the data, an estimate.
-- Item 465's index moves the whole-table proofs to generate and test time (goal 6.3), so each module's own package must run them as a test.
-
-Which test moves to which module is not predictable, so the list names every test file of package `data` whole. The new test files in the modules' folders are left out.
-
-Touches:
-
-- `data/austrian_social_insurance_number_test.go`
-- `data/austrian_test.go`
-- `data/british_test.go`
-- `data/bulgarian_egn_test.go`
-- `data/bulgarian_test.go`
-- `data/croatian_oib_test.go`
-- `data/croatian_test.go`
-- `data/cypriot_test.go`
-- `data/czech_rodne_cislo_test.go`
-- `data/czech_test.go`
-- `data/danish_test.go`
-- `data/draw_shares_test.go`
-- `data/english_test.go`
-- `data/english_title_test.go`
-- `data/estonian_test.go`
-- `data/finnish_test.go`
-- `data/flemish_national_register_number_test.go`
-- `data/flemish_test.go`
-- `data/french_phone_test.go`
-- `data/french_test.go`
-- `data/generator_test.go`
-- `data/geo_de_test.go`
-- `data/geo_ee_test.go`
-- `data/geo_fr_test.go`
-- `data/geo_lt_test.go`
-- `data/geo_lv_test.go`
-- `data/geo_paired_test.go`
-- `data/geo_test.go`
-- `data/german_phone_test.go`
-- `data/german_test.go`
-- `data/greek_amka_test.go`
-- `data/greek_test.go`
-- `data/greenlandic_test.go`
-- `data/hungarian_personal_identification_number_test.go`
-- `data/hungarian_test.go`
-- `data/icelandic_kennitala_test.go`
-- `data/icelandic_test.go`
-- `data/irish_pps_test.go`
-- `data/irish_test.go`
-- `data/italian_codice_fiscale_test.go`
-- `data/italian_test.go`
-- `data/latvian_test.go`
-- `data/lithuanian_asmenskodas_test.go`
-- `data/lithuanian_phone_test.go`
-- `data/lithuanian_test.go`
-- `data/locale_company_test.go`
-- `data/locale_date_test.go`
-- `data/locale_email_pool_test.go`
-- `data/locale_email_test.go`
-- `data/locale_everyday_test.go`
-- `data/locale_person_test.go`
-- `data/locale_phone_test.go`
-- `data/locale_unique_test.go`
-- `data/locale_username_pool_test.go`
-- `data/locale_word_test.go`
-- `data/locales_test.go`
-- `data/luxembourgish_national_identification_number_test.go`
-- `data/luxembourgish_test.go`
-- `data/maltese_test.go`
-- `data/misc_edge_name_test.go`
-- `data/name_tables_test.go`
-- `data/norwegian_test.go`
-- `data/nynorsk_test.go`
-- `data/read_json_test.go`
-- `data/swedish_test.go`
-- `Dockerfile`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
