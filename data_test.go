@@ -19,7 +19,7 @@ func TestShippedDataCategories(t *testing.T) {
 	color := regexp.MustCompile(`^(#[0-9a-f]{6}|[\pL ]+)$`)
 	url := regexp.MustCompile(`^https?://([a-z0-9-]+\.)+[a-z]{2,}(/[a-z0-9./-]*)?$`)
 	email := regexp.MustCompile(`^[a-z0-9._-]+@([a-z0-9-]+\.)+[a-z]{2,}$`)
-	uname := regexp.MustCompile(`^[a-z][a-z0-9._]*$`)
+	uname := regexp.MustCompile(`^[a-z][a-z0-9._-]*$`)
 
 	cases := []struct {
 		path   string

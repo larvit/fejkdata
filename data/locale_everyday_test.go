@@ -132,7 +132,8 @@ func TestShippedUsernamesAreDrawnInMoreThanOneShape(t *testing.T) {
 	})
 }
 
-// The locale whose name tables a username reads, with the fold that slugs them, where its own emailFold does not.
+// usernameTables gives the locale whose name tables l's username reads, with the fold that slugs their names, which it
+// adds for en_US, nn_NO and sv_SE, as they set no emailFold.
 func usernameTables(l shippedLocale) shippedLocale {
 	switch l.name {
 	case "en_US":
@@ -153,15 +154,27 @@ func TestLocaleUsernameHoldsNamesFromTheTablesInTwoInFive(t *testing.T) {
 		stripListedWords(t, l.name+"/username.json", tables.emailFold, firsts)
 		stripListedWords(t, l.name+"/username.json", tables.emailFold, lasts)
 		f := shipped(t, fejkdata.WithSeed(9))
-		var named int
+		var named, separated, numbered int
 		fejktest.EachDraw(5000, func() string { return fejktest.Fake(t, f, l.name+".username") }, func(got string) {
-			if lastNameInEmail(trailingDigits.ReplaceAllString(got, ""), firsts, lasts) != "" {
-				named++
+			stem := trailingDigits.ReplaceAllString(got, "")
+			last := lastNameInEmail(stem, firsts, lasts)
+			if last == "" {
+				return
+			}
+			named++
+			if stem != got {
+				numbered++
+			}
+			if first := strings.TrimSuffix(stem, last); strings.HasSuffix(first, ".") || strings.HasSuffix(first, "_") {
+				separated++
 			}
 		})
 		// The name entry weighs 2 of the 5, less the few names the test's fold leaves unmatched.
 		if named < 5000/3 {
 			t.Errorf("%s.username held a first and a last name of the tables in %d of 5000 draws, want about 2000", l.name, named)
+		}
+		if separated < named/4 || numbered < named/2 {
+			t.Errorf("%s.username drew %d names, %d with a separator and %d with a number, want many of each", l.name, named, separated, numbered)
 		}
 	})
 }
@@ -185,7 +198,7 @@ func TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender(t *test
 	eachLocale(t, func(l shippedLocale) bool { return l.name == "lt_LT" || l.name == "lv_LV" }, func(t *testing.T, l shippedLocale) {
 		womenFirsts, menFirsts := slugsBySex(t, l, "first-name")
 		womenLasts, menLasts := slugsBySex(t, l, "last-name")
-		// A first name of both sexes, or a word the file spells out itself, tells no sex.
+		// A first name of both sexes, or a word the file spells out itself, doesn't tell the sex.
 		for name := range womenFirsts {
 			if menFirsts[name] {
 				delete(womenFirsts, name)
