@@ -10,6 +10,11 @@ def capital(row: str) -> str:
 	return got["capital"]
 
 
+def territory_name(row: str) -> str:
+	[got] = territory.rows(HEADER + "\n" + row + "\n")
+	return got["name"]
+
+
 class Capitals(unittest.TestCase):
 	def test_kazakhstan_is_astana(self) -> None:
 		self.assertEqual(capital("KZ,KAZ,7,Nur-Sultan,KZT,\"kk,ru\",Kazakhstan,Kazakhstan,398,Yes,.kz"), "Astana")
@@ -19,6 +24,15 @@ class Capitals(unittest.TestCase):
 
 	def test_a_capital_the_source_has_right_stays(self) -> None:
 		self.assertEqual(capital("SE,SWE,46,Stockholm,SEK,\"sv-SE,se,sma,fi-SE\",Sweden,Sweden,752,Yes,.se"), "Stockholm")
+
+
+class Names(unittest.TestCase):
+	def test_the_two_names_the_source_gives_short_are_full(self) -> None:
+		got = [territory_name(row) for row in (
+			"US,USA,1,Washington,USD,\"en-US,es-US,haw,fr\",US,United States of America,840,Yes,.us",
+			"GB,GBR,44,London,GBP,\"en-GB,cy-GB,gd\",UK,United Kingdom of Great Britain and Northern Ireland,826,Yes,.uk",
+		)]
+		self.assertEqual(got, ["United States", "United Kingdom"])
 
 
 class Tlds(unittest.TestCase):
