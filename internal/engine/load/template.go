@@ -103,7 +103,6 @@ func separatorOf(m map[string]any) (string, error) {
 // compileFields compiles the fields beside the options, and those the "hidden" option holds, which
 // it also names in hiddens. A key of hidden that is an option name fails, as a field cannot take it.
 // A record's fields beside the options are the columns it writes, which compileColumn compiles.
-// It reports every field it refuses, in the order of their names.
 func compileFields(m map[string]any, pos position) (fields map[string]tree.Node, hiddens map[string]bool, err error) {
 	if _, old := m["let"]; old {
 		return nil, nil, errors.New("the option let is now named hidden")
@@ -166,7 +165,8 @@ func (r refusedFields) joined() error {
 	return errors.Join(errs...)
 }
 
-// compileField compiles the field k of a template, or the hidden field k where k is an option.
+// compileField compiles the field k, or refuses it where k is an option's name, is no identifier or
+// is already in fields.
 func compileField(fields map[string]tree.Node, k string, v any, pos position, compile func(any, position) (tree.Node, error)) (tree.Node, error) {
 	if isOption(k) {
 		return nil, fmt.Errorf("hidden holds fields, and %s; name the field otherwise", optionPhrase(k))
