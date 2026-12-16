@@ -135,6 +135,14 @@ test("a unique column prints each value once, and a row too many is misuse", () 
 	);
 });
 
+test("a unique column refuses a repeat the template declares", () => {
+	const template = '{"columns":{"code":{"format":"{letter}{digit}","letter":["A","B"],"digit":["1","2","3"],"unique":true}},"repeat":7,"output":"csv"}';
+	assert.throws(
+		() => fejkdata.render(template, { seed: 1, today: DAY }),
+		(error) => error instanceof FejkdataError && error.exitCode === 2 && /prints 6 values.*7 rows.*\{seq\(\)\}/.test(error.message),
+	);
+});
+
 test("an error leaves out the CLI's advice about a shell", () => {
 	assert.throws(
 		() => fejkdata.render("{/sv_SE.personnummer-12}", { seed: 1, today: DAY, format: "csv" }),
