@@ -1,0 +1,13 @@
+[
+  {
+    "format": "{.phone-mobile as p}{p}",
+    "weight": 10,
+    "national": "{p.national}",
+    "international": "{p.international}"
+  },
+  {
+    "format": "{.phone-fixed as p}{p}",
+    "national": "{p.national}",
+    "international": "{p.international}"
+  }
+]

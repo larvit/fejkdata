@@ -676,6 +676,43 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>es_ES</code>, 29 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `es_ES.dni` | valid | `06191669T` | the check letter; no test series is published |
+| `es_ES.first-name` | real | `Yasmin` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.first-name.count` | real | `7519` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.first-name.name` | real | `Yasmin` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.first-name.sex` | real | `f` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.last-name` | real | `Zabaleta` | INE's people bearing each name as their first surname on 1 January 2025, with accents from Wikidata |
+| `es_ES.last-name.count` | real | `3019` | INE's people bearing each name as their first surname on 1 January 2025, with accents from Wikidata |
+| `es_ES.last-name.name` | real | `Zabaleta` | INE's people bearing each name as their first surname on 1 January 2025, with accents from Wikidata |
+| `es_ES.person` | real, invented | `Francisco Álvarez Castillo` | real first and last names from the locale's name tables; the pairing is invented |
+| `es_ES.person.first` | real | `Nancy Raquel` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.person.last` | real, invented | `Rodríguez López` | two real surnames from the locale's table; the pairing is invented |
+| `es_ES.person.prefix` | real | `Dra. ` | hand-written |
+| `es_ES.person.sex` | real | `mujer` | Eurostat's table demo_pjan |
+| `es_ES.sex` | real | `hombre` | Eurostat's table demo_pjan |
+| `es_ES.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `es_ES.sex.count` | real | `24090369` | Eurostat's table demo_pjan |
+| `es_ES.sex.first-name` | real | `Mohammed` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.sex.first-name.count` | real | `37933` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.sex.first-name.name` | real | `Mohammed` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.sex.first-name.sex` | real | `m` | INE's people of each sex bearing each first name on 1 January 2025, with accents from Wikidata |
+| `es_ES.sex.name` | real | `hombre` | Eurostat's table demo_pjan |
+| `es_ES.sex.title` | real | `Dr.` | hand-written |
+| `es_ES.sex.title.name` | real | `Dr.` | hand-written |
+| `es_ES.sex.title.sex` | real | `m` | hand-written |
+| `es_ES.sex.title.share` | real | `1` | hand-written |
+| `es_ES.title` | real | `Dra.` | hand-written |
+| `es_ES.title.name` | real | `Dra.` | hand-written |
+| `es_ES.title.sex` | real | `f` | hand-written |
+| `es_ES.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>et_EE</code>, 115 paths</summary>
 
 | Path | Kind | Example | Source |
@@ -947,6 +984,37 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.word.any` | real | `henkitoreisiin` | Kotus' Nykysuomen sanalista 2024 |
 | `fi_FI.word.noun` | real | `romanimies` | Kotus' Nykysuomen sanalista 2024 |
 | `fi_FI.word.verb` | real | `routaannuttaa` | Kotus' Nykysuomen sanalista 2024 |
+
+</details>
+
+<details>
+<summary><code>fo_FO</code>, 23 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `fo_FO.first-name` | real | `Ása` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.first-name.count` | real | `105` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.first-name.name` | real | `Ása` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.first-name.sex` | real | `f` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.last-name` | real | `Vágsheyg` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.last-name.count` | real | `51` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.last-name.name` | real | `Vágsheyg` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.person` | real, invented | `Guðrun Ósá` | real first and last names from the locale's name tables; the pairing is invented |
+| `fo_FO.person.first` | real | `Rannveig` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.person.last` | real | `Petersen` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.person.prefix` | real | `dr. ` | hand-written |
+| `fo_FO.person.sex` | real | `kvinna` | Statistics Faroe Islands' population table |
+| `fo_FO.sex` | real | `maður` | Statistics Faroe Islands' population table |
+| `fo_FO.sex.code` | real | `m` | Statistics Faroe Islands' population table |
+| `fo_FO.sex.count` | real | `28386` | Statistics Faroe Islands' population table |
+| `fo_FO.sex.first-name` | real | `Ragnar` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.sex.first-name.count` | real | `133` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.sex.first-name.name` | real | `Ragnar` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.sex.first-name.sex` | real | `m` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
+| `fo_FO.sex.name` | real | `maður` | Statistics Faroe Islands' population table |
+| `fo_FO.title` | real | `prof.` | hand-written |
+| `fo_FO.title.name` | real | `prof.` | hand-written |
+| `fo_FO.title.share` | real | `1` | hand-written |
 
 </details>
 
@@ -3047,6 +3115,51 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sl_SI.title` | real | `prof.` | hand-written |
 | `sl_SI.title.name` | real | `prof.` | hand-written |
 | `sl_SI.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
+<summary><code>sv_AX</code>, 37 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `sv_AX.first-name` | real | `Vincent` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.first-name.count` | real | `36` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.first-name.name` | real | `Vincent` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.first-name.sex` | real | `m` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.henkilotunnus` | valid | `100720A964B` | DVV's unissued individual numbers 900 to 999 |
+| `sv_AX.last-name` | real | `Vesterlund` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.last-name.count` | real | `94` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.last-name.name` | real | `Vesterlund` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.person` | real, invented | `Filip Österlund` | real first and last names from the locale's name tables; the pairing is invented |
+| `sv_AX.person.first` | real | `Olavi` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.person.last` | real | `Nordberg` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.person.prefix` | real | `dr ` | hand-written |
+| `sv_AX.person.sex` | real | `man` | ÅSUB's table BE001 |
+| `sv_AX.phone` | valid | `018 69 556` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-fixed` | valid | `018 36 955` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-fixed.e164` | valid | `+358188169555` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-fixed.international` | valid | `+358 18 816 9555` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-fixed.national` | valid | `018 816 9555` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-fixed.national-number` | valid | `188169555` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-mobile` | valid | `041 555 1680` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-mobile.e164` | valid | `+358509556168` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-mobile.international` | valid | `+358 50 955 6168` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-mobile.national` | valid | `050 955 6168` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone-mobile.national-number` | valid | `509556168` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone.international` | valid | `+358 18 36 955` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.phone.national` | valid | `018 36 955` | Traficom's Regulation 32 V/2025 M |
+| `sv_AX.sex` | real | `man` | ÅSUB's table BE001 |
+| `sv_AX.sex.code` | real | `m` | ÅSUB's table BE001 |
+| `sv_AX.sex.count` | real | `15264` | ÅSUB's table BE001 |
+| `sv_AX.sex.first-name` | real | `Per` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.sex.first-name.count` | real | `130` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.sex.first-name.name` | real | `Per` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.sex.first-name.sex` | real | `m` | ÅSUB's counts on 31 December 2025, and a language model's recall of names common on Åland |
+| `sv_AX.sex.name` | real | `man` | ÅSUB's table BE001 |
+| `sv_AX.title` | real | `prof` | hand-written |
+| `sv_AX.title.name` | real | `prof` | hand-written |
+| `sv_AX.title.share` | real | `1` | hand-written |
 
 </details>
 

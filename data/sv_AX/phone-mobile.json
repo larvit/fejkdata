@@ -1,0 +1,7 @@
+{
+  "format": "{/fi_FI.phone-mobile as p}{p}",
+  "national": "{p.national}",
+  "international": "{p.international}",
+  "e164": "{p.e164}",
+  "national-number": "{p.national-number}"
+}
