@@ -11,6 +11,11 @@ import (
 // bound to that field and another read of the name shares a draw with it. Each name keeps its own
 // pick: where n binds a category whose format is {w as r}{r}, {n} prints r's draw of w and {n.w}
 // n's; a field that only reads fields of a template that isn't a choice, or a constant, shares none.
+// It refuses the read where a read it renders meets all four of these:
+//   - it reads through a name other than the read's own
+//   - that name binds a field, not a reference
+//   - the field lies below the start of the read's own name, so the two picks hold one node
+//   - another read of the read's own name shares a draw with it (sharedDraw)
 func refuseDrawnApart(nr nameRead) error {
 	outer := nr.read.Named()
 	for _, r := range nr.routes {
@@ -42,9 +47,8 @@ func sharedDraw(pick pickReads, target tree.NameTarget, above []string) (by stri
 		key := tree.KeyOf(slices.Concat(above, w.walked()))
 		by, addressed := pick.addresser(key)
 		if !addressed {
-			// The first name's pick holds a draw of a level only where a read of that name
-			// addresses the level. Such a read addresses every level above it too, so no
-			// deeper level is addressed either.
+			// No deeper level is addressed either: tree.Read.Addressed gives a read
+			// every level from the binding's down to its own.
 			return "", false
 		}
 		if kind := w.kind(); kind != innerLevel {

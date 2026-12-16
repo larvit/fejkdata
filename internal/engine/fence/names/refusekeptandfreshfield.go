@@ -37,6 +37,10 @@ func freshFieldReads(reads []*tree.Read, addressed map[tree.PickKey]string) map[
 // refuseKeptAndFreshField refuses a read of a name where it reads a field from the pick that
 // another read of the name draws afresh, and the two could differ: with {n} and {n.w}, where n's
 // format is {w.a} and w's is {a}, {n} reads the pick's w.a and {n.w} draws w's a afresh.
+//
+// refuseFreshDraw refuses the same clash where a reference makes the fresh draw. A reference has no
+// place in the pick, so that rule finds the level by a walk of the tree from the name's start. A
+// field read has a place (route.levels), so this rule compares the keys of the two reads.
 func refuseKeptAndFreshField(nr nameRead) error {
 	b := nr.read.Named()
 	for _, x := range nr.routes {
@@ -69,6 +73,7 @@ func drawnAfresh(x route, byLevel map[tree.PickKey][]fieldRead) (fieldRead, tree
 // readsFieldApart reports whether x, which the pick keeps, and u, which draws afresh, read a field
 // they could draw apart: they share a level, and the walk to the deepest one they share meets a
 // choice or table, or one ends there on something that isn't a constant. It returns that level.
+// readTwiceApart says why it asks more of two reads the pick keeps.
 func readsFieldApart(x route, u fieldRead) (shared tree.PickKey, apart bool) {
 	shared, share := u.deepestShared(x)
 	if !share {

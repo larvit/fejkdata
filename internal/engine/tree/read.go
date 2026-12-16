@@ -12,7 +12,14 @@ type Read struct {
 	spelling string // as written, for messages
 	head     string
 	tail     []string
-	levels   []PickKey // the key of each level the steps pass, from the head they start at to the leaf; a step's At indexes it
+	// levels is the key of each level the steps pass, down to the leaf; a step's At indexes it. A
+	// fresh read's start at its head (FreshLevels), and a named read's at the start of its name's
+	// target, keyed "" (NamedLevels).
+	levels []PickKey
+	// bound is how many segments the steps walk before tail: none for a fresh read, whose steps
+	// start at its head, and each segment of its name's target's tail for a named read, whose steps
+	// start where that target does. So levels[bound+i] is the level that tail[:i] ends on.
+	bound int
 	steps    []PathStep
 	leaves   []Node // every node the path may land on, one per variant it passes
 	kind     ReadKind
@@ -43,7 +50,15 @@ func (a Read) Spelling() string { return a.spelling }
 
 func (a Read) Steps() []PathStep { return a.steps }
 
+// Tail is the segments written after the head. They count from the head for a fresh read and from
+// the name for a named read, and bound says where they sit among the read's levels and steps.
 func (a Read) Tail() []string { return a.tail }
+
+// Addressed is the levels that a, a read through a name, addresses in the name's pick: the level
+// the binding lands on, then each level of a's own tail. They run without a gap down to the level
+// a lands on, so a level that no read addresses has no addressed level below it; the name fence's
+// sharedDraw stops its walk on that.
+func (a Read) Addressed() []PickKey { return a.levels[a.bound:] }
 
 // ReadKind is how a render takes the value of a read, fixed at compile.
 type ReadKind uint8
@@ -57,10 +72,11 @@ func NewRead(spelling, head string, tail []string, levels []PickKey, steps []Pat
 	return Read{spelling: spelling, head: head, tail: tail, levels: levels, steps: steps, leaves: leaves}
 }
 
-// ThroughName is a read through b's pick, of b's member where b draws unique members. slots is
-// the slot of each of a's levels, as b's PickSlots number them.
-func (a Read) ThroughName(b *NameBinding, member int, slots []int) Read {
-	a.kind, a.named, a.member, a.slots = NamedRead, b, member, slots
+// ThroughName is a read through b's pick, of b's member where b draws unique members. bound is
+// the length of the tail of b's target, which a's levels and steps pass before a's own tail. slots
+// is the slot of each of a's levels, as b's PickSlots number them.
+func (a Read) ThroughName(b *NameBinding, bound, member int, slots []int) Read {
+	a.kind, a.named, a.bound, a.member, a.slots = NamedRead, b, bound, member, slots
 	return a
 }
 
