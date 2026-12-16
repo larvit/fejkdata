@@ -35,6 +35,10 @@ class People(unittest.TestCase):
 		self.assertEqual(firsts(files), {("Jan", "m"): 5})
 		self.assertEqual(lasts(files), {"de Vries": 5})
 
+	def test_a_candidate_on_both_lists_counts_the_name_the_later_one_writes(self) -> None:
+		files = lists(OLD + old("Willem", "", "Smit", "m", 5), NEW + new("Wim", "", "Smit", "male", 5))
+		self.assertEqual(firsts(files), {("Wim", "m"): 5})
+
 	def test_the_sex_one_list_leaves_out_comes_from_the_other(self) -> None:
 		files = lists(OLD + old("Eva", "", "Smit", "", 5), NEW + new("Eva", "", "Smit", "female", 5))
 		self.assertEqual(firsts(files), {("Eva", "f"): 5})
