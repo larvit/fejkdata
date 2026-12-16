@@ -154,13 +154,15 @@ func ownScope(n tree.Node) *tree.NameScope {
 // recall is v, the pool of key's node counted alone, as this read of the node weighs it: certain
 // where a read made before weighs one of the node's reads as certain, or read another member of
 // its unique draw. Weighing the node as certain can only raise the share its pool's likeliest
-// values hold. recall then adds the node's reads to those made.
+// values hold. A pool whose odds hold no bucket keeps them: either a {seq()} makes each value it
+// prints new, whatever the reads before it printed, or the load can't count it. recall then adds
+// the node's reads to those made.
 func (r *namesRead) recall(key pooled, v Pool) Pool {
 	if r == nil {
 		return v
 	}
 	reads := r.recorded[key]
-	if v.Doubt == "" && slices.ContainsFunc(reads, r.readBefore) {
+	if len(v.odds.buckets) > 0 && slices.ContainsFunc(reads, r.readBefore) {
 		v.odds = certain
 	}
 	for _, read := range reads {
