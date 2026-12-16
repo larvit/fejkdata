@@ -559,7 +559,7 @@ never repeats either. Save `ids.json`:
 callsign,email,username
 T-1,snabbmusen420@dev.example.se,jonasek8803
 T-2,vildfalken13@demo.example.se,per_sten1979
-T-3,jenny.samuelsson1990@dev.example.se,anna.hag5892
+T-3,jenny.samuelsson1992@dev.example.se,anna.hag5892
 ```
 
 The SQL is ANSI — identifiers in double quotes, a literal quote doubled (`''`),
