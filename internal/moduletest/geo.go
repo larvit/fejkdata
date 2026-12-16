@@ -21,7 +21,7 @@ type Geo struct {
 	BigCityStreets int
 }
 
-// ProveGeo runs Prove, and the tests every country's tables share.
+// ProveGeo draws each category, then runs the tests every country's tables share.
 func ProveGeo(t *testing.T, g Geo) {
 	g.drawEachCategory(t)
 	t.Run("HoldsTheTablesThatPortAcrossCountries", g.holdsTheTablesThatPortAcrossCountries)

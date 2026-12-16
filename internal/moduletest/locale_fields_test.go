@@ -40,11 +40,12 @@ func TestFieldMistakesNamesEachFieldLeftOutOrWithNothingToCheck(t *testing.T) {
 			"the locale ships word-adj.tsv: false, and Words sets adj: true",
 		}},
 		"fields half set": {Locale{
-			categories: []string{"color", "company", "phone", "phone-mobile", "price", "time", "url", "username"},
-			Company:    &Company{}, Everyday: &Everyday{Price: "x"}, Phone: &Phone{},
+			categories: []string{"color", "company", "first-name", "last-name", "phone", "phone-mobile", "price", "time", "url", "username"},
+			Company:    &Company{}, Everyday: &Everyday{Price: "x"}, Names: &Names{}, Phone: &Phone{},
 		}, []string{
 			"Company needs Name",
 			"Everyday needs Price, Time, URL, Username and Colors",
+			"Names needs OfOneSex",
 			"Phone needs Fixed",
 			"the locale ships phone-mobile: set CallingCode",
 			"the locale ships username: set EmailFold or UsernameNames",
