@@ -140,11 +140,11 @@ People assume too much about names. Two tables of edge cases hold names that bre
 and each row's `breaks` column says which:
 
 - `misc.edge-name`: made-up names a form should accept, such as `Ng`, `Nagy Borbála`, `Solheim, Ingrid`
-  and `Ida Null`. Its kind is `invented`. Each name is made up, not taken from a person, and a real
-  person may still have it. The shapes come from W3C's
-  [Personal names around the world](https://www.w3.org/International/questions/qa-personal-names)
-  and the articles on names that
-  [awesome-falsehood](https://github.com/kdeldycke/awesome-falsehood) lists. `breaks` holds the false belief the name breaks.
+  and `Ida Null`. Its kind is `invented`. `breaks` holds the false belief the name breaks. No name is
+  taken from a person, though a real person may have it. W3C's
+  [Personal names around the world](https://www.w3.org/International/questions/qa-personal-names) and
+  the articles on names that [awesome-falsehood](https://github.com/kdeldycke/awesome-falsehood)
+  lists describe many of these beliefs.
 - `misc.edge-name-invalid`: names a validator should refuse, such as an empty name, a name of digits
   and a name with markup. Its kind is `invalid`. `breaks` holds the rule the name breaks.
 

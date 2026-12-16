@@ -24,7 +24,7 @@ SELECTOR = '[]{}"|'  # mirrors inSelector in internal/grammar/path.go
 
 
 def write(path: str | Path, columns: Sequence[str], rows: Iterable[Mapping[str, Any]], templates: Collection[str] = (), blank: Collection[str] = ()) -> None:
-	"""Write the rows as a TSV of a header and at least one row, each cell stripped and free of tabs, newlines and braces. A cell is non-empty outside a column named in blank; a column named in templates may hold braces."""
+	"""Write the rows as a TSV of a header and at least one row, each cell stripped and free of tabs, newlines and braces. Only a column named in blank may hold an empty cell; a column named in templates may hold braces."""
 	lines = ["\t".join(columns)]
 	for row in rows:
 		cells = [str(row[c]).strip() for c in columns]

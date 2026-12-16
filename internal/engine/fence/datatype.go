@@ -35,7 +35,7 @@ func boundElsewhere(label string, c tree.RecordColumn) error {
 	b := c.BoundWhole()
 	writes, option := "which writes its members rather than one value", "unique"
 	if b.Unique() == nil {
-		writes, option = "which may write its else text or nothing", "where"
+		writes, option = "which may write its else text or an empty value", "where"
 	}
 	return fmt.Errorf(`%s: field %q: the column is %s, but the format binds it as {%s}, %s; %s, or bind the whole field without %q`,
 		label, c.Name(), datatype.Noun(c.DataType()), b.Body(), writes, asText(c.Field()), option)

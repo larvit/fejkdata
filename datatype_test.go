@@ -326,10 +326,10 @@ func TestATypedColumnBoundToAUniqueDrawOrAWhereClauseThatMayFallBackFailsToLoad(
 			`field "n": the column is an integer, but the format binds it as {n unique 2 joined ',' as q}, which writes its members rather than one value; drop "datatype", or bind the whole field without "unique"`,
 		},
 		`{"format":"{t as u}{n where not u else 'none' as q}","t":["1","2"],` + ints + `}`: {
-			`field "n": the column is an integer, but the format binds it as {n where not u else 'none' as q}, which may write its else text or nothing; drop "datatype", or bind the whole field without "where"`,
+			`field "n": the column is an integer, but the format binds it as {n where not u else 'none' as q}, which may write its else text or an empty value; drop "datatype", or bind the whole field without "where"`,
 		},
 		`{"format":"{t as u}{n where not u as q}","t":["1","2"],` + ints + `}`: {
-			`{n where not u as q}, which may write its else text or nothing`,
+			`{n where not u as q}, which may write its else text or an empty value`,
 		},
 		`{"format":"{n unique 2 joined ',' as q}{b unique 2 joined ',' as p}",` + ints + `,"b":{"format":"{v}","v":["true","false"],"datatype":"boolean"}}`: {
 			`field "b": the column is a boolean, but the format binds it as {b unique 2 joined ',' as p}`,
@@ -355,7 +355,7 @@ func TestATypedColumnOfSeveralItemsBoundToAUniqueDrawNamesAFixThatLoads(t *testi
 			fixed: `{"format":"{m unique 2 joined ',' as q}","m":[{"format":"5"},{"format":"{/num.n}","datatype":"string"}]}`,
 		},
 		`{"format":"{t as u}{m where not u else 'none' as q}","t":["1","2"],"m":[{"format":"{/num.n}","datatype":"integer"},[{"format":"7","datatype":"integer"},{"format":"{/num.n}","weight":2}]]}`: {
-			want:  `field "m": the column is an integer, but the format binds it as {m where not u else 'none' as q}, which may write its else text or nothing; give "{/num.n}" "datatype": "string" and drop "datatype" from "7", or bind the whole field without "where"`,
+			want:  `field "m": the column is an integer, but the format binds it as {m where not u else 'none' as q}, which may write its else text or an empty value; give "{/num.n}" "datatype": "string" and drop "datatype" from "7", or bind the whole field without "where"`,
 			fixed: `{"format":"{t as u}{m where not u else 'none' as q}","t":["1","2"],"m":[{"format":"{/num.n}","datatype":"string"},[{"format":"7"},{"format":"{/num.n}","weight":2,"datatype":"string"}]]}`,
 		},
 	} {
