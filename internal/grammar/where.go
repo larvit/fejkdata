@@ -63,10 +63,10 @@ func containsWord(s, word string) bool {
 //	selector = "[" any bytes, with each "[" inside closed, "]"
 //
 // A path may hold a selector too, and its apostrophe is text, as in o'neil: a quote exists only
-// after the opener. A selector and a quote hold no keyword. The word right after " as" is the name bound,
-// as in {x as where}. The cut is at the first keyword from the opener on, so after a unique
-// clause before word, an apostrophe opens a quote. Parameter inClause says body starts after its
-// opener.
+// after the opener. A selector and a quote hold no keyword. The word right after " as" is the
+// name bound, as in {x as where}. The cut is at the first keyword from the opener on, so after a
+// unique clause before word, an apostrophe opens a quote. Parameter inClause says body starts
+// after its opener.
 func cutWord(body, word string, inClause bool) (head, rest string, found bool) {
 	opens := 0
 	if !inClause {
