@@ -12,7 +12,11 @@ x-go: &go
 services:
   test:
     <<: *go
-    # Four packages at a time: with 16 at a time, the tests ran past go test's timeout under this memory limit.
+    # With 16 packages at a time, tests ran past go test's timeout under this memory limit. With four and no limit on
+    # each test's heap, the root's tests ran out of memory.
+    environment:
+      <<: *go-env
+      GOMEMLIMIT: 1GiB
     command: go test -race -p 4 ./...
     mem_limit: 8g
     memswap_limit: 8g
