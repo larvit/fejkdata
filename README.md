@@ -1806,11 +1806,11 @@ How a run keeps the rows apart depends on the column:
   load weighs the column's values by how often a draw prints each. A run is refused before it
   writes anything where the likeliest values its rows could print take more than three draws in
   four, since a row after them would too seldom find a new value. So a column of evenly weighted
-  values gives three quarters of them, and one where a few values hold most of the weight gives
-  fewer. The count is of the ways to draw a value, and two ways may print the same text. The
-  load also weighs evenly what a `where`, a [selected row](#table), a linked table or a parent
-  row reads. Only in such a column can a row find no new value in 101 draws, which stops the
-  run with an error naming the row. Ask it for fewer rows, or add a `{seq()}`.
+  values gives about three quarters of them, and one where a few values hold most of the weight
+  gives fewer. The count is of the ways to draw a value, and two ways may print the same text.
+  The load also weighs evenly what a `where`, a [selected row](#table), a linked table or a
+  parent row reads. Only in such a column can a row find no new value in 101 draws, which stops
+  the run with an error naming the row. Ask it for fewer rows, or add a `{seq()}`.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
