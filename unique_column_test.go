@@ -719,10 +719,14 @@ func TestEachMistakeOfANestedFieldNamesTheFieldsAboveIt(t *testing.T) {
 }
 
 func TestAChoiceNamesEachItemItRefuses(t *testing.T) {
-	template := `{"columns":{"a":[{"format":"x","unique":true},{"format":"y","unique":true}]}}`
+	template := `{"columns":{"a":[{"format":"x","unique":true},"b",{"format":"y","unique":true}]}}`
 	_, err := emptyGenerator(1).NewTemplate(template)
-	if err == nil || len(strings.Split(err.Error(), "\n")) != 2 {
-		t.Errorf("NewTemplate = %v, want one line for each of the two items", err)
+	if err == nil {
+		t.Fatal("NewTemplate: want an error")
+	}
+	lines := strings.Split(err.Error(), "\n")
+	if len(lines) != 2 || !strings.Contains(lines[0], "item 1: ") || !strings.Contains(lines[1], "item 3: ") {
+		t.Errorf("NewTemplate = %v, want one line for item 1 and one for item 3", err)
 	}
 }
 
