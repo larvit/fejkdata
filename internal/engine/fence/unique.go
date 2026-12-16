@@ -24,15 +24,16 @@ type Pool struct {
 // poolCount counts nodes, each node once: two columns may read one category. A read of a parent
 // row is counted by the values it can reach, as any other read is: the count is an upper bound,
 // and a run that asks for too many of them stops at the row it cannot make different.
+//
+// A poolCount is how one read reaches the node it counts, and is passed by value: of gives the
+// count of a read a poolCount of its own. What the reads of one count share is the weighing, which
+// every copy points to.
 type poolCount struct {
-	memo   map[pooled]Pool
-	inside map[tree.Node]bool // the nodes the count is inside, since a category may reference itself
+	*weighing
 	// pinned is set where the read counted pins its row through a selector or "..", its own or
 	// its name's bind, and so may print a row of weight 0, which a draw never does.
 	pinned  bool
-	descent descent    // how a weighing's read draws its row under a parent row
-	weigh   bool       // set where the count also weighs each path by the odds a draw takes it
-	names   *namesRead // the reads of names a weighing has made; nil where the count doesn't weigh
+	descent descent // how a weighing's read draws its row under a parent row
 }
 
 // pooled is a node as a read reaches it: drawn over its table or under a parent row, or pinned.
@@ -42,12 +43,16 @@ type pooled struct {
 	descent descent
 }
 
-func newPoolCount() poolCount {
-	return poolCount{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}}
+func newPoolCount(weigh bool) poolCount {
+	w := &weighing{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}, weigh: weigh}
+	if weigh {
+		w.names = &namesRead{recorded: map[pooled][]nameRead{}}
+	}
+	return poolCount{weighing: w}
 }
 
 // CountPool counts the values n can print.
-func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
+func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it. A
 // later read of a name weighs as certain where it draws only what earlier reads of the name drew,
@@ -59,10 +64,7 @@ func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
 // paths hold less of a draw than they do. So can a read of a name weighed as its own draw, which
 // may depend on the draws it shares with earlier reads.
 func WeighPool(n tree.Node) Pool {
-	p := newPoolCount()
-	p.weigh = true
-	p.names = &namesRead{recorded: map[pooled][]nameRead{}}
-	return p.count(n)
+	return newPoolCount(true).count(n)
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
@@ -106,6 +108,8 @@ func (p poolCount) checkUnique(label string, n tree.Node) error {
 	return errors.Join(refused...)
 }
 
+// count is the count of n as this read reaches it. It counts n alone where the weighing keeps no
+// count of it, and then weighs that count against the names read before (weighing.recall).
 func (p poolCount) count(n tree.Node) Pool {
 	key := pooled{n, p.pinned, p.descent}
 	v, done := p.memo[key]
@@ -113,20 +117,11 @@ func (p poolCount) count(n tree.Node) Pool {
 		if p.inside[n] {
 			return Pool{Doubt: "it reads itself"}
 		}
-		v = p.countAlone(key, n)
+		before := p.startAlone(n)
+		v = p.countNode(n)
+		p.keepAlone(key, n, v, before)
 	}
-	return p.names.recall(key, v)
-}
-
-// countAlone counts n as though no name were read before it, and keeps the count for each read of n.
-func (p poolCount) countAlone(key pooled, n tree.Node) Pool {
-	p.inside[n] = true
-	before := p.names.isolate()
-	v := p.countNode(n)
-	p.names.close(key, n, before)
-	delete(p.inside, n)
-	p.memo[key] = v
-	return v
+	return p.recall(key, v)
 }
 
 // of is the count of read a: pinned where a pins its row, and drawn where it draws it, under a
@@ -161,14 +156,24 @@ func descentOf(steps []tree.PathStep) descent {
 	var d descent
 	at := lastDraw(steps)
 	for drawAfter(steps[:at]) == drawnUnder {
-		d.up += steps[at-1].Down
-		at -= 2
-		if at < 0 || steps[at].Kind != tree.StepDraw {
+		d.up += steps[at-1].Down // drawnUnder: the step before the draw is the step down to its table
+		if at = parentDraw(steps, at); at < 0 {
 			return d
 		}
 	}
 	d.known = drawAfter(steps[:at]) == drawnOver
 	return d
+}
+
+// parentDraw is the index of the draw of the parent row that the row drawn at steps[at] sits under,
+// where steps[at-1] is the step down to that row's table. It reads that draw only right before the
+// step down, and is -1 for anything else there, such as a selector or a step up that pins the parent
+// row: the walk then doesn't know the odds of the line's first row.
+func parentDraw(steps []tree.PathStep, at int) int {
+	if at < 2 || steps[at-2].Kind != tree.StepDraw {
+		return -1
+	}
+	return at - 2
 }
 
 // lastDraw is the index of the last draw in steps, or -1 where they take none.

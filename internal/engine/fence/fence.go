@@ -94,7 +94,7 @@ func checkNodes(s NodeSet) error {
 	if err := checkBoundColumns(s); err != nil {
 		return err
 	}
-	p := newPoolCount()
+	p := newPoolCount(false)
 	var refused []error
 	_ = s(func(label string, n tree.Node) error {
 		refused = append(refused, p.checkUnique(label, n))
