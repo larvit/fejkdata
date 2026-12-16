@@ -9,7 +9,7 @@
         "/^compose\\.yaml$/"
       ],
       "matchStrings": [
-        "image: (?<depName>golang):\\$\\{GO_VERSION:-(?<currentValue>[^}]+)\\}"
+        "(?:image:|FROM) (?<depName>golang):\\$\\{GO_VERSION:-(?<currentValue>[^}]+)\\}"
       ]
     },
     {

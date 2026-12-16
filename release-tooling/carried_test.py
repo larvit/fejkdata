@@ -37,8 +37,8 @@ class TheRepositorysPackagesYml(unittest.TestCase):
 class TheRepositorysComposeFile(unittest.TestCase):
 	def test_runs_the_go_and_the_tools_the_dockerfile_gates_with(self) -> None:
 		compose, dockerfile = repository_file("compose.yaml"), repository_file("Dockerfile")
-		(go,) = re.findall(r"golang:\$\{GO_VERSION:-(\S+)\}", compose)
-		self.assertEqual(carried.dotted(carried.go_of(dockerfile)), go)
+		gos = set(re.findall(r"golang:\$\{GO_VERSION:-(\S+)\}", compose))
+		self.assertEqual(gos, {carried.dotted(carried.go_of(dockerfile))})
 		for tool in [r"gocyclo@\S+ -over \d+ -ignore \S+", r"govulncheck@\S+ -scan \w+"]:
 			(gated,) = re.findall(tool, dockerfile)
 			self.assertEqual(re.findall(tool, compose), [gated])

@@ -2824,7 +2824,10 @@ docker compose run --rm build   # compile the library
 docker compose run --rm vet     # go vet
 docker compose run --rm cyclo   # cyclomatic complexity over 7 (test files excluded)
 docker compose run --rm dev     # interactive shell
+docker compose run --rm dbload  # every odd value into PostgreSQL and MySQL, and back
 ```
+
+`dbload` starts a PostgreSQL and a MySQL, which `docker compose down` stops.
 
 `mutate` runs mutation tests with [Gremlins](https://gremlins.dev). It isn't one of the
 checks a pull request must pass. Gremlins takes each Go line the branch changed since
