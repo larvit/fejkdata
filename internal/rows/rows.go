@@ -14,8 +14,8 @@ import (
 	"github.com/larvit/fejkdata/internal/grammar"
 )
 
-// Table is the rows of one table category, and O is what owns them.
-type Table[O any] struct {
+// Rows is the rows of one table category, and O is what owns them.
+type Rows[O any] struct {
 	owner       O
 	segment     string // path's last segment
 	path        string // the category's path from the data root, which a selector is written at
@@ -32,7 +32,7 @@ type Table[O any] struct {
 	weights     []float64   // nil when uniform
 	cum         []float64   // cumulative weights, nil when uniform
 	byKey       map[string]int
-	parent      *Table[O]
+	parent      *Rows[O]
 	once        sync.Once
 	lookup      rowLookup
 }
@@ -47,7 +47,7 @@ type Options struct {
 // cell keys, which Link sets.
 type parentRun struct{ from, to, parent int }
 
-func (t *Table[O]) runKey(run parentRun) string { return t.Cell(run.from, t.parentIndex) }
+func (t *Rows[O]) runKey(run parentRun) string { return t.Cell(run.from, t.parentIndex) }
 
 // rowLookup is what selection and linked draws look up, built on the first draw
 // that needs it.
@@ -59,8 +59,8 @@ type rowLookup struct {
 
 // Parse reads the TSV data, the rows of the table at path, and proves what the options
 // claim of them.
-func Parse[O any](owner O, segment, path, file, data string, o Options) (*Table[O], error) {
-	t := &Table[O]{owner: owner, segment: segment, path: path, file: file, options: o, keyIndex: -1, nameIndex: -1, weightIndex: -1, parentIndex: -1}
+func Parse[O any](owner O, segment, path, file, data string, o Options) (*Rows[O], error) {
+	t := &Rows[O]{owner: owner, segment: segment, path: path, file: file, options: o, keyIndex: -1, nameIndex: -1, weightIndex: -1, parentIndex: -1}
 	if err := t.parseRows(data); err != nil {
 		return nil, fmt.Errorf("%s: %w", file, err)
 	}
@@ -73,27 +73,27 @@ func Parse[O any](owner O, segment, path, file, data string, o Options) (*Table[
 	return t, nil
 }
 
-func (t *Table[O]) Owner() O          { return t.owner }
-func (t *Table[O]) Segment() string   { return t.segment }
-func (t *Table[O]) File() string      { return t.file }
-func (t *Table[O]) Options() Options  { return t.options }
-func (t *Table[O]) Header() []string  { return t.header }
-func (t *Table[O]) Parent() *Table[O] { return t.parent }
+func (t *Rows[O]) Owner() O         { return t.owner }
+func (t *Rows[O]) Segment() string  { return t.segment }
+func (t *Rows[O]) File() string     { return t.file }
+func (t *Rows[O]) Options() Options { return t.options }
+func (t *Rows[O]) Header() []string { return t.header }
+func (t *Rows[O]) Parent() *Rows[O] { return t.parent }
 
-func (t *Table[O]) Column(name string) (int, bool) {
+func (t *Rows[O]) Column(name string) (int, bool) {
 	i, ok := t.col[name]
 	return i, ok
 }
 
-func (t *Table[O]) Len() int { return len(t.cells) / len(t.header) }
+func (t *Rows[O]) Len() int { return len(t.cells) / len(t.header) }
 
-func (t *Table[O]) Cell(row, col int) string { return t.cells[row*len(t.header)+col] }
+func (t *Rows[O]) Cell(row, col int) string { return t.cells[row*len(t.header)+col] }
 
 // Line is row's line in the rows file, counting the header as line 1.
-func (t *Table[O]) Line(row int) int { return row + 2 }
+func (t *Rows[O]) Line(row int) int { return row + 2 }
 
 // Weight is row's weight in a draw over the whole table: 1 for each row where the table names no weight column.
-func (t *Table[O]) Weight(row int) float64 {
+func (t *Rows[O]) Weight(row int) float64 {
 	if t.weights == nil {
 		return 1
 	}
@@ -102,7 +102,7 @@ func (t *Table[O]) Weight(row int) float64 {
 
 // parseRows reads the TSV: the header line names the columns, each following line
 // is a row of as many cells. Cells are substrings of data, so the file is held once.
-func (t *Table[O]) parseRows(data string) error {
+func (t *Rows[O]) parseRows(data string) error {
 	data = strings.TrimSuffix(strings.TrimPrefix(data, "\xEF\xBB\xBF"), "\n")
 	header, rest, _ := strings.Cut(data, "\n")
 	header = strings.TrimSuffix(header, "\r")
@@ -132,7 +132,7 @@ func (t *Table[O]) parseRows(data string) error {
 }
 
 // nameColumns reads the header line into the column names, each a valid identifier used once.
-func (t *Table[O]) nameColumns(header string) error {
+func (t *Rows[O]) nameColumns(header string) error {
 	t.header = strings.Split(header, "\t")
 	t.col = make(map[string]int, len(t.header))
 	for i, name := range t.header {
@@ -148,7 +148,7 @@ func (t *Table[O]) nameColumns(header string) error {
 }
 
 // appendRow splits one line into as many cells as the header has columns.
-func (t *Table[O]) appendRow(row string, line int) error {
+func (t *Rows[O]) appendRow(row string, line int) error {
 	if row == "" {
 		return fmt.Errorf("line %d is empty; every line below the header is a row", line)
 	}
@@ -166,7 +166,7 @@ func (t *Table[O]) appendRow(row string, line int) error {
 
 // bindOptions resolves each option to its column, and proves what the options claim of the cells: a
 // key is unique, and a weight is a number of 0 or more.
-func (t *Table[O]) bindOptions() error {
+func (t *Rows[O]) bindOptions() error {
 	if err := t.bindColumns(); err != nil {
 		return err
 	}
@@ -184,7 +184,7 @@ func (t *Table[O]) bindOptions() error {
 }
 
 // bindColumns resolves the key, name, parent and weight options to their column indexes.
-func (t *Table[O]) bindColumns() error {
+func (t *Rows[O]) bindColumns() error {
 	o := t.options
 	for _, opt := range []struct {
 		name, value string
@@ -203,7 +203,7 @@ func (t *Table[O]) bindColumns() error {
 }
 
 // readParentRuns splits the parent column into its runs, in row order.
-func (t *Table[O]) readParentRuns() {
+func (t *Rows[O]) readParentRuns() {
 	if t.parentIndex < 0 {
 		return
 	}
@@ -224,7 +224,7 @@ func (t *Table[O]) readParentRuns() {
 }
 
 // proveNamesInsideParent proves a name without a key names one row inside its parent.
-func (t *Table[O]) proveNamesInsideParent() error {
+func (t *Rows[O]) proveNamesInsideParent() error {
 	if t.keyIndex >= 0 || t.nameIndex < 0 {
 		return nil
 	}
@@ -240,7 +240,7 @@ func (t *Table[O]) proveNamesInsideParent() error {
 }
 
 // proveKeys proves every key names one row, and keeps the map a link is proved by.
-func (t *Table[O]) proveKeys() error {
+func (t *Rows[O]) proveKeys() error {
 	if t.keyIndex < 0 {
 		return nil
 	}
@@ -260,7 +260,7 @@ func (t *Table[O]) proveKeys() error {
 
 // proveNamesAreNotKeys proves no row's name is the key of another row: a selector reads keys first,
 // so such a name could never select its row.
-func (t *Table[O]) proveNamesAreNotKeys() error {
+func (t *Rows[O]) proveNamesAreNotKeys() error {
 	for r := 0; r < t.Len() && t.nameIndex >= 0; r++ {
 		if n := t.Cell(r, t.nameIndex); t.byKey[n] != r {
 			if other, isKey := t.byKey[n]; isKey {
@@ -273,7 +273,7 @@ func (t *Table[O]) proveNamesAreNotKeys() error {
 
 // sumWeights proves every weight is a number of 0 or more, some above 0, and keeps the weights
 // and their running sum.
-func (t *Table[O]) sumWeights() error {
+func (t *Rows[O]) sumWeights() error {
 	if t.weightIndex < 0 {
 		return nil
 	}
@@ -297,7 +297,7 @@ func (t *Table[O]) sumWeights() error {
 }
 
 // parseWeight reads row r's weight, a number of 0 or more that does not underflow to 0.
-func (t *Table[O]) parseWeight(r int) (float64, error) {
+func (t *Rows[O]) parseWeight(r int) (float64, error) {
 	cell := t.Cell(r, t.weightIndex)
 	w, err := strconv.ParseFloat(cell, 64)
 	if err != nil || math.IsInf(w, 0) || math.IsNaN(w) || w < 0 {
@@ -311,7 +311,7 @@ func (t *Table[O]) parseWeight(r int) (float64, error) {
 
 // proveWeightUnderEachParent proves each parent key's rows weigh more than 0 together, so a draw
 // inside that parent's row has a row to draw.
-func (t *Table[O]) proveWeightUnderEachParent() error {
+func (t *Rows[O]) proveWeightUnderEachParent() error {
 	if t.parentIndex < 0 {
 		return nil
 	}
@@ -337,7 +337,7 @@ func (t *Table[O]) proveWeightUnderEachParent() error {
 }
 
 // checkSelectorCells refuses a key or name cell a selector cannot spell.
-func (t *Table[O]) checkSelectorCells() error {
+func (t *Rows[O]) checkSelectorCells() error {
 	for r := 0; r < t.Len(); r++ {
 		for _, col := range []int{t.keyIndex, t.nameIndex} {
 			if col < 0 {
@@ -355,7 +355,7 @@ func (t *Table[O]) checkSelectorCells() error {
 // link cell is one, and every row of p is linked to. sibling returns the table beside t
 // named name, or nil. Link is the only writer of a table's parent, and doesn't write p.
 // docs/decisions.md#a-parent-row-with-no-child-row-is-a-load-error
-func (t *Table[O]) Link(p *Table[O], sibling func(name string) *Table[O]) error {
+func (t *Rows[O]) Link(p *Rows[O], sibling func(name string) *Rows[O]) error {
 	name := t.header[t.parentIndex]
 	if p.keyIndex < 0 {
 		return fmt.Errorf("parent %q has no key column to link to", name)
@@ -383,9 +383,9 @@ func (t *Table[O]) Link(p *Table[O], sibling func(name string) *Table[O]) error 
 
 // checkAncestors refuses a cycle in the chain of parents starting at p, t's parent, and
 // refuses an ancestor that has a column named like t.
-func (t *Table[O]) checkAncestors(p *Table[O], sibling func(name string) *Table[O]) error {
-	var ancestors []*Table[O]
-	for q, seen := p, map[*Table[O]]bool{t: true}; q != nil; q = sibling(q.header[q.parentIndex]) {
+func (t *Rows[O]) checkAncestors(p *Rows[O], sibling func(name string) *Rows[O]) error {
+	var ancestors []*Rows[O]
+	for q, seen := p, map[*Rows[O]]bool{t: true}; q != nil; q = sibling(q.header[q.parentIndex]) {
 		if seen[q] {
 			return fmt.Errorf("parent cycle: %s reaches itself through its parents", q.segment)
 		}
@@ -406,7 +406,7 @@ func (t *Table[O]) checkAncestors(p *Table[O], sibling func(name string) *Table[
 // ProveStepUp proves a ".." after a row of t can step up: t has a parent, rest has no empty
 // segment and names it, and no selector follows, since a row selected below the parent row
 // could lie outside it.
-func (t *Table[O]) ProveStepUp(rest []string) error {
+func (t *Rows[O]) ProveStepUp(rest []string) error {
 	if t.parent == nil {
 		return fmt.Errorf(`%s has no parent table for ".." to step up to`, t.segment)
 	}
@@ -424,7 +424,7 @@ func (t *Table[O]) ProveStepUp(rest []string) error {
 
 // climbTo spells the ".." steps from t up to the ancestor rest names first, or the one step to
 // t's parent where no ancestor is named.
-func (t *Table[O]) climbTo(rest []string) string {
+func (t *Rows[O]) climbTo(rest []string) string {
 	var b strings.Builder
 	for a := t.parent; a != nil; a = a.parent {
 		b.WriteString(".." + a.segment)
@@ -435,7 +435,7 @@ func (t *Table[O]) climbTo(rest []string) string {
 	return ".." + t.parent.segment
 }
 
-func (t *Table[O]) builtLookup() *rowLookup {
+func (t *Rows[O]) builtLookup() *rowLookup {
 	t.once.Do(func() {
 		if t.nameIndex >= 0 {
 			t.lookup.byName = make(map[string][]int, t.Len())
@@ -452,7 +452,7 @@ func (t *Table[O]) builtLookup() *rowLookup {
 }
 
 // groupByParent lists each parent row's rows, and, in a table with a weight column, their cumulative weights.
-func (t *Table[O]) groupByParent() {
+func (t *Rows[O]) groupByParent() {
 	t.lookup.rowsByParent = make([][]int, t.parent.Len())
 	for _, run := range t.parentRuns {
 		rows := t.lookup.rowsByParent[run.parent]
@@ -482,7 +482,7 @@ func (t *Table[O]) groupByParent() {
 // table, Draw returns that row and draws nothing. A read with a where clause or a unique draw
 // doesn't come here, so it picks among every row: a fixed row could fail the clause, and can't be
 // several rows.
-func (t *Table[O]) Draw(s *drawstate.State) int {
+func (t *Rows[O]) Draw(s *drawstate.State) int {
 	if r, fixed := s.FixedRow(t.path); fixed {
 		return r
 	}
@@ -493,7 +493,7 @@ func (t *Table[O]) Draw(s *drawstate.State) int {
 }
 
 // drawUnder draws a row among those linked to parent row pr.
-func (t *Table[O]) drawUnder(s *drawstate.State, pr int) int {
+func (t *Rows[O]) drawUnder(s *drawstate.State, pr int) int {
 	lookup := t.builtLookup()
 	rows := lookup.rowsByParent[pr]
 	if lookup.childCum == nil {
@@ -505,7 +505,7 @@ func (t *Table[O]) drawUnder(s *drawstate.State, pr int) int {
 // DrawIn returns the row of t that p pins. Where p pins no row of t but pins one of an ancestor's,
 // it draws t's parent row through DrawIn, then t's row under it; with no ancestor pinned, it draws
 // over the whole table. It pins the row drawn and its ancestors' rows in p.
-func (t *Table[O]) DrawIn(s *drawstate.State, p *Pins[O]) int {
+func (t *Rows[O]) DrawIn(s *drawstate.State, p *Pins[O]) int {
 	if r, ok := p.Pinned(t); ok {
 		return r
 	}
@@ -521,13 +521,13 @@ func (t *Table[O]) DrawIn(s *drawstate.State, p *Pins[O]) int {
 
 // ParentRow is the row of t's parent that row r links to: the parent of the run holding r. t has a
 // parent.
-func (t *Table[O]) ParentRow(r int) int {
+func (t *Rows[O]) ParentRow(r int) int {
 	i := sort.Search(len(t.parentRuns), func(i int) bool { return t.parentRuns[i].to > r })
 	return t.parentRuns[i].parent
 }
 
 // under reports whether row r of t sits inside row pr of ancestor a.
-func (t *Table[O]) under(r int, a *Table[O], pr int) bool {
+func (t *Rows[O]) under(r int, a *Rows[O], pr int) bool {
 	for c, row := t, r; c.parent != nil; c, row = c.parent, c.ParentRow(row) {
 		if c.parent == a {
 			return c.ParentRow(row) == pr
@@ -538,7 +538,7 @@ func (t *Table[O]) under(r int, a *Table[O], pr int) bool {
 
 // find is the row a selector names: by key first, then by name, where a name
 // naming several rows resolves inside the ancestors pinned.
-func (t *Table[O]) find(sel string, pins *Pins[O]) (int, error) {
+func (t *Rows[O]) find(sel string, pins *Pins[O]) (int, error) {
 	if t.keyIndex < 0 && t.nameIndex < 0 {
 		return 0, fmt.Errorf("%s has no key or name column to select a row by", t.path)
 	}
@@ -560,7 +560,7 @@ func (t *Table[O]) find(sel string, pins *Pins[O]) (int, error) {
 
 // ambiguous names each row a selector could have meant: a keyed table by its keys,
 // and one told apart only by its parent by the path that selects it.
-func (t *Table[O]) ambiguous(sel string, rows []int) error {
+func (t *Rows[O]) ambiguous(sel string, rows []int) error {
 	spellings := make([]string, len(rows))
 	for i, r := range rows {
 		if t.keyIndex < 0 {
@@ -582,7 +582,7 @@ func (t *Table[O]) ambiguous(sel string, rows []int) error {
 
 // selectorSpelling is how a path writes a selected row, for messages: by key, or
 // by name inside its parent's row.
-func (t *Table[O]) selectorSpelling(r int) string {
+func (t *Rows[O]) selectorSpelling(r int) string {
 	switch {
 	case t.keyIndex >= 0:
 		return t.path + "[" + t.Cell(r, t.keyIndex) + "]"

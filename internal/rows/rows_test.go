@@ -9,7 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 )
 
-func parse(t *testing.T, segment, data string, o Options) *Table[string] {
+func parse(t *testing.T, segment, data string, o Options) *Rows[string] {
 	t.Helper()
 	tb, err := Parse(segment, segment, "g."+segment, segment+".tsv", data, o)
 	if err != nil {
@@ -19,11 +19,11 @@ func parse(t *testing.T, segment, data string, o Options) *Table[string] {
 }
 
 // family is a country table, SE and NO, and a city table linked to it, where Borg names a city in each country.
-func family(t *testing.T) (country, city *Table[string]) {
+func family(t *testing.T) (country, city *Rows[string]) {
 	t.Helper()
 	country = parse(t, "country", "code\tname\nSE\tSweden\nNO\tNorway\n", Options{Key: "code"})
 	city = parse(t, "city", "country\tname\nSE\tBorg\nNO\tBorg\nSE\tLund\n", Options{Name: "name", Parent: "country"})
-	if err := city.Link(country, func(string) *Table[string] { return nil }); err != nil {
+	if err := city.Link(country, func(string) *Rows[string] { return nil }); err != nil {
 		t.Fatalf("Link: %v", err)
 	}
 	return country, city
@@ -56,7 +56,7 @@ func TestParseRefuses(t *testing.T) {
 func TestLinkRefusesAParentRowNoChildLinksTo(t *testing.T) {
 	country := parse(t, "country", "code\nSE\nNO\n", Options{Key: "code"})
 	city := parse(t, "city", "country\tname\nSE\tLund\nSE\tBorg\n", Options{Parent: "country"})
-	if err := city.Link(country, func(string) *Table[string] { return nil }); err == nil || !strings.Contains(err.Error(), `country "NO"`) {
+	if err := city.Link(country, func(string) *Rows[string] { return nil }); err == nil || !strings.Contains(err.Error(), `country "NO"`) {
 		t.Errorf("Link = %v, want the unlinked row NO named", err)
 	}
 	if city.Parent() != nil {
@@ -179,7 +179,7 @@ func TestParseAcceptsAParentWhoseWeightIsSpreadOverScatteredRuns(t *testing.T) {
 func TestLinkNamesTheFirstLineOfAParentNoKeyHas(t *testing.T) {
 	country := parse(t, "country", "code\nSE\nNO\n", Options{Key: "code"})
 	city := parse(t, "city", "country\tname\nSE\tLund\nNO\tBergen\nXX\tA\nXX\tB\nSE\tBorg\nYY\tC\n", Options{Parent: "country"})
-	err := city.Link(country, func(string) *Table[string] { return nil })
+	err := city.Link(country, func(string) *Rows[string] { return nil })
 	if err == nil || !strings.Contains(err.Error(), `line 4: country "XX"`) {
 		t.Errorf("Link = %v, want line 4, the first row of XX", err)
 	}
@@ -188,7 +188,7 @@ func TestLinkNamesTheFirstLineOfAParentNoKeyHas(t *testing.T) {
 func TestDrawInReachesEveryScatteredRowOfTheParent(t *testing.T) {
 	country := parse(t, "country", "code\nSE\nNO\n", Options{Key: "code"})
 	city := parse(t, "city", "country\tname\tw\nSE\tLund\t1\nNO\tBergen\t1\nSE\tBorg\t1\nNO\tOslo\t0\nSE\tMalmö\t1\n", Options{Name: "name", Parent: "country", Weight: "w"})
-	if err := city.Link(country, func(string) *Table[string] { return nil }); err != nil {
+	if err := city.Link(country, func(string) *Rows[string] { return nil }); err != nil {
 		t.Fatal(err)
 	}
 	s := drawstate.New(1, time.Time{})
@@ -245,7 +245,7 @@ func BenchmarkParseAndLinkAParentColumn(b *testing.B) {
 				if err != nil {
 					b.Fatal(err)
 				}
-				if err := city.Link(country, func(string) *Table[string] { return nil }); err != nil {
+				if err := city.Link(country, func(string) *Rows[string] { return nil }); err != nil {
 					b.Fatal(err)
 				}
 				var p Pins[string]

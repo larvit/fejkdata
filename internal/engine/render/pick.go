@@ -40,7 +40,7 @@ type namedPick struct {
 	// levels is what the pick drew at each level, indexed by the level's slot (tree.PickSlots);
 	// nil before the first read.
 	levels []levelDraw
-	pins   tree.PinSet
+	pins   tree.Pins
 	// entered is the frames of the other category this pick renders, by the innermost scope a
 	// read lands inside (framesFrom).
 	entered map[*tree.NameScope]openFrames
@@ -58,7 +58,7 @@ type levelDraw struct {
 	value readValue
 	read  bool
 	// steppedDown is the rows drawn by the step down at this level after a "..", nil before it.
-	steppedDown *tree.PinSet
+	steppedDown *tree.Pins
 }
 
 // level is what p keeps of the level numbered slot.
@@ -79,7 +79,7 @@ func (d *levelDraw) variantOf(s *drawstate.State, c *tree.Choice) tree.Node {
 
 // stepDownPins is the pins a path steps down into at this level after stepping up to t, drawn
 // once, so every path of the pick stepping down here reads one draw.
-func (d *levelDraw) stepDownPins(pins *tree.PinSet, t *tree.RowsTable) *tree.PinSet {
+func (d *levelDraw) stepDownPins(pins *tree.Pins, t *tree.Rows) *tree.Pins {
 	if d.steppedDown == nil {
 		d.steppedDown = pins.Above(t)
 	}
@@ -169,7 +169,7 @@ func (p *namedPick) readPath(s *drawstate.State, env renderEnv, a tree.Read) rea
 
 // draw draws the path from start under p and returns the leaf and the pins its row is in. slots
 // holds the slot of each level of the path, and p keeps the variant drawn at each.
-func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, slots []int) (tree.Node, *tree.PinSet) {
+func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, slots []int) (tree.Node, *tree.Pins) {
 	leaf, pins := drawAcrossTables(s, start, steps, &p.pins, &keptDraws{pick: p, levels: slots})
 	if c, isChoice := leaf.(*tree.Choice); isChoice {
 		leaf = p.level(tree.LeafSlot(slots)).variantOf(s, c)
@@ -179,7 +179,7 @@ func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathS
 
 // renderAt renders leaf, drawn at the level numbered slot into pins, as part of p, and keeps what
 // it rendered.
-func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.PinSet, slot int, env renderEnv) readValue {
+func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.Pins, slot int, env renderEnv) readValue {
 	env = env.at(leaf, pins)
 	env.pick, env.pickAt = p, slot
 	d := p.level(slot)

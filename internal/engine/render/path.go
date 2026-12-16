@@ -20,7 +20,7 @@ func drawSibling(s *drawstate.State, n tree.Node, steps []tree.PathStep) tree.No
 
 // drawFresh draws a reference's path from n, every choice afresh and each row inside the rows
 // pins holds. It returns the leaf and the pins its row is in.
-func drawFresh(s *drawstate.State, n tree.Node, steps []tree.PathStep, pins *tree.PinSet) (tree.Node, *tree.PinSet) {
+func drawFresh(s *drawstate.State, n tree.Node, steps []tree.PathStep, pins *tree.Pins) (tree.Node, *tree.Pins) {
 	return drawAcrossTables(s, n, steps, pins, nil)
 }
 
@@ -43,7 +43,7 @@ func (k *keptDraws) variantOf(s *drawstate.State, c *tree.Choice, level int) tre
 // pinsBelow is the pins a step down to a child table draws in, level being the index of the
 // step's level, in either state of drawAcrossTables' walk. After a climb they hold only the rows
 // from climbedTo up, so the step draws the child's row afresh inside the row stepped up to.
-func (k *keptDraws) pinsBelow(pins *tree.PinSet, climbedTo *tree.RowsTable, level int) *tree.PinSet {
+func (k *keptDraws) pinsBelow(pins *tree.Pins, climbedTo *tree.Rows, level int) *tree.Pins {
 	switch {
 	case climbedTo == nil:
 		return pins
@@ -61,8 +61,8 @@ func (k *keptDraws) pinsBelow(pins *tree.PinSet, climbedTo *tree.RowsTable, leve
 //   - inside, climbedTo nil, where a path starts: every step draws inside the rows pins holds.
 //   - climbed, after a ".." stepped up to a row of climbedTo: the next step down leaves the row
 //     the path came from (pinsBelow), and puts the walk back inside.
-func drawAcrossTables(s *drawstate.State, n tree.Node, steps []tree.PathStep, pins *tree.PinSet, kept *keptDraws) (tree.Node, *tree.PinSet) {
-	var climbedTo *tree.RowsTable
+func drawAcrossTables(s *drawstate.State, n tree.Node, steps []tree.PathStep, pins *tree.Pins, kept *keptDraws) (tree.Node, *tree.Pins) {
+	var climbedTo *tree.Rows
 	for _, st := range steps {
 		if c, ok := n.(*tree.Choice); ok {
 			n = kept.variantOf(s, c, st.At)

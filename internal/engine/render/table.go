@@ -6,7 +6,7 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-func followStep(t *tree.Table, s *drawstate.State, st tree.PathStep, pins *tree.PinSet) tree.Node {
+func followStep(t *tree.Table, s *drawstate.State, st tree.PathStep, pins *tree.Pins) tree.Node {
 	switch st.Kind {
 	case tree.StepSelect:
 		pinSelected(t, st, pins)
@@ -26,7 +26,7 @@ func followStep(t *tree.Table, s *drawstate.State, st tree.PathStep, pins *tree.
 	panic(invariant.Broken("followStep has no case for step kind %d", st.Kind))
 }
 
-func pinSelected(t *tree.Table, st tree.PathStep, pins *tree.PinSet) {
+func pinSelected(t *tree.Table, st tree.PathStep, pins *tree.Pins) {
 	if err := pins.PinRow(t.Rows(), st.Row); err != nil {
 		panic(invariant.Broken("%s[%s]: %v", t.Rows().Segment(), st.Name, err))
 	}

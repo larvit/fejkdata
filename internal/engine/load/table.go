@@ -85,7 +85,7 @@ func readTableOptions(m map[string]any) (tableOptionValues, error) {
 }
 
 // compileCells compiles each cell of rs that carries tokens, by cellIndex.
-func compileCells(rs *tree.RowsTable) (map[int]*tree.Template, error) {
+func compileCells(rs *tree.Rows) (map[int]*tree.Template, error) {
 	var cells map[int]*tree.Template
 	header := rs.Header()
 	for row := 0; row < rs.Len(); row++ {
@@ -125,7 +125,7 @@ func compileCell(cell string) (*tree.Template, error) {
 
 // compileRowFormat compiles the format a row renders through, over the columns as its
 // fields.
-func compileRowFormat(t *tree.Table, rs *tree.RowsTable, format string) (*tree.Template, error) {
+func compileRowFormat(t *tree.Table, rs *tree.Rows, format string) (*tree.Template, error) {
 	toks, err := grammar.ParseFormat(format)
 	if err != nil {
 		return nil, err
@@ -152,7 +152,7 @@ func compileRowFormat(t *tree.Table, rs *tree.RowsTable, format string) (*tree.T
 
 // refuseUnknownColumns refuses a read in a row's format whose head is neither a column of rs nor a
 // reference.
-func refuseUnknownColumns(toks []grammar.Token, rs *tree.RowsTable) error {
+func refuseUnknownColumns(toks []grammar.Token, rs *tree.Rows) error {
 	for _, tok := range toks {
 		if tok.Kind != grammar.PathRead {
 			continue
@@ -203,7 +203,7 @@ func linkParent(t *tree.Table, siblings map[string]tree.Node) error {
 	case !ok:
 		return fmt.Errorf("parent %q is not a table; a link column reads a table's key", name)
 	}
-	return t.Rows().Link(p.Rows(), func(sibling string) *tree.RowsTable {
+	return t.Rows().Link(p.Rows(), func(sibling string) *tree.Rows {
 		if q, ok := siblings[sibling].(*tree.Table); ok {
 			return q.Rows()
 		}
@@ -271,7 +271,7 @@ func stepUpRoute(t *tree.Table, sel string, tail []string) (tableRoute, error) {
 
 // routeSteps appends the steps r takes past t, the first at at, pinning in pins the row
 // it selects.
-func routeSteps(steps []tree.PathStep, pins *tree.PinSet, t *tree.Table, r tableRoute, at int) ([]tree.PathStep, error) {
+func routeSteps(steps []tree.PathStep, pins *tree.Pins, t *tree.Table, r tableRoute, at int) ([]tree.PathStep, error) {
 	if r.sel != "" {
 		row, err := pins.Select(t.Rows(), r.sel)
 		if err != nil {

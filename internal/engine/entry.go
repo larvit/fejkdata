@@ -66,14 +66,14 @@ func Fake(s *drawstate.State, root *tree.Folder, path string) (string, error) {
 }
 
 // drawCallerPath walks a caller's path to the node it names, returning the rows its leaf renders in.
-func drawCallerPath(s *drawstate.State, root tree.Node, segments []string) (tree.Node, tree.PinSet, error) {
+func drawCallerPath(s *drawstate.State, root tree.Node, segments []string) (tree.Node, tree.Pins, error) {
 	// docs/decisions.md#a-path-is-walked-once-without-drawing-before-it-is-walked-for-real
 	var buf [16]tree.PathStep
 	steps, err := load.CallerPathSteps(root, segments, buf[:0])
 	if err != nil {
-		return nil, tree.PinSet{}, err
+		return nil, tree.Pins{}, err
 	}
-	var pins tree.PinSet
+	var pins tree.Pins
 	n, leafPins := render.Walk(s, root, steps, &pins)
 	return n, *leafPins, nil
 }

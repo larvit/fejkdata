@@ -11,7 +11,7 @@ import (
 // columns, each row is one draw, and the format renders the drawn row. A column is a
 // cell of the row a path pinned; a cell carrying tokens compiles to a string node.
 type Table struct {
-	rows           *RowsTable
+	rows           *Rows
 	formatTemplate *Template // fields are the column nodes
 	rowNode        *TableRow
 	cellTemplates  map[int]*Template // by CellIndex
@@ -25,11 +25,14 @@ func (t *Table) FormatTemplate() *Template { return t.formatTemplate }
 
 func (t *Table) RowNode() *TableRow { return t.rowNode }
 
-func (t *Table) Rows() *RowsTable { return t.rows }
+func (t *Table) Rows() *Rows { return t.rows }
 
+// Rows and Pins are a table's rows and the rows pinned, under the names package rows gives them.
+// The aliases stay so that only tree and load import rows: render, the fences and the packages
+// above them read a table's rows through tree, as imports_test.go's list holds them to.
 type (
-	PinSet    = rows.Pins[*Table]
-	RowsTable = rows.Table[*Table]
+	Pins = rows.Pins[*Table]
+	Rows = rows.Rows[*Table]
 )
 
 func (*Table) isNode() {}
@@ -80,7 +83,7 @@ func (t *Table) CellTemplate(row, col int) *Template {
 func CellIndex(width, row, col int) int { return row*width + col }
 
 // SetRows gives t its rows, parsed with t as their owner, before its format compiles against them.
-func (t *Table) SetRows(rs *RowsTable) {
+func (t *Table) SetRows(rs *Rows) {
 	if t.rows != nil {
 		panic(invariant.Broken("table %s is parsed twice", rs.File()))
 	}

@@ -9,12 +9,12 @@ import (
 
 // Walk draws steps from root, starting from the rows pins holds, and returns the node they
 // reach with the rows it renders in.
-func Walk(s *drawstate.State, root tree.Node, steps []tree.PathStep, pins *tree.PinSet) (tree.Node, *tree.PinSet) {
+func Walk(s *drawstate.State, root tree.Node, steps []tree.PathStep, pins *tree.Pins) (tree.Node, *tree.Pins) {
 	return drawFresh(s, root, steps, pins)
 }
 
 // Pinned renders n once, in the rows pins holds.
-func Pinned(s *drawstate.State, n tree.Node, pins *tree.PinSet) string {
+func Pinned(s *drawstate.State, n tree.Node, pins *tree.Pins) string {
 	var fakes rewordFakes
 	return rendered(s, n, renderEnv{frames: freshFrames(scopeAround(n)), fakes: &fakes}.at(n, pins))
 }
@@ -176,7 +176,7 @@ func readSibling(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Rea
 
 // readReference draws afresh a read of another category, in frames of its own and in no pick.
 func readReference(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read) readValue {
-	var pins tree.PinSet
+	var pins tree.Pins
 	leaf, leafPins := drawFresh(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), &pins)
 	env.frames, env.pick = freshFrames(scopeAround(leaf)), nil
 	return renderLeaf(s, leaf, env.at(leaf, leafPins))
