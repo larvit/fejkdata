@@ -61,8 +61,8 @@ func TestIdentityCardNumberRefusesAnIslandNotProvenMaltaOrGozo(t *testing.T) {
 	tmpls = append(tmpls, `{"format":"{f as q}{e where not q else 'zz' as i}{identitycardnumber(i,d)}","d":"19680528","f":"Malta","e":["Malta","Gozo"]}`)
 	for _, tmpl := range tmpls {
 		t.Run(tmpl, func(t *testing.T) {
-			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not always Malta or Gozo") {
-				t.Errorf("compile(%s) = %v, want an error saying the island is not always Malta or Gozo", tmpl, err)
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not always Gozo or Malta") {
+				t.Errorf("compile(%s) = %v, want an error saying the island is not always Gozo or Malta", tmpl, err)
 			}
 		})
 	}
