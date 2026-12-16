@@ -237,7 +237,7 @@ func psql(stdin string, args ...string) (string, error) {
 }
 
 var postgresCopies = map[string]string{
-	"csv": `\copy t FROM pstdin WITH (FORMAT csv, HEADER, NULL 'NULL')`,
+	"csv":    `\copy t FROM pstdin WITH (FORMAT csv, HEADER, NULL 'NULL')`,
 	"tsv":    `\copy t FROM pstdin WITH (HEADER)`,
 	"ndjson": `\copy j FROM pstdin WITH (FORMAT csv, DELIMITER E'\x02', QUOTE E'\x01')`,
 }
