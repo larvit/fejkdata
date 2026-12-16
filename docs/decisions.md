@@ -1048,7 +1048,7 @@ Valid while the README's Audience names bulk fixture authors.
 
 ## A table's parent column is read in one pass over its runs of equal cells, and a table larger than one block loads by block from a block index `go generate` writes
 
-2026-11-14, in the chunk that measured the cold start; revised the same day, after a study of bulk speed and data growth. Serves goals 8.3, that a render's cost grows only with the data it reaches, and 8.1, that the first value of any category appears in under 100 ms. Carried out by `todo.md` items 465, 470, 471 and 472.
+2026-11-14, in the chunk that measured the cold start; revised the same day, after a study of bulk speed and data growth. Serves goals 8.3, that a render's cost grows only with the data it reaches, and 8.1, that the first value of any category appears in under 100 ms. Carried out by `todo.md` items 465, 470 and 472.
 
 The first reach of a country's streets is the cost; `New` and every later draw are not. At 12c96997 the CLI's first `en_US.address` took 150 ms, and a CPU profile put 72% of a first draw in loading the tables a category reads.
 
