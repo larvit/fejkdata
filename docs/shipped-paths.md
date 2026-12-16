@@ -3012,6 +3012,45 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>sl_SI</code>, 31 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `sl_SI.emso` | valid | `1312004500836` | the check digit; no test series is published |
+| `sl_SI.emso.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
+| `sl_SI.first-name` | real | `Zoja` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.first-name.count` | real | `3072` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.first-name.name` | real | `Zoja` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.first-name.sex` | real | `f` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.last-name` | real | `Štrubelj` | SURS' SiStat tables 05X1015S to 05X1018S, the people bearing each surname on 1 January 2026 |
+| `sl_SI.last-name.count` | real | `193` | SURS' SiStat tables 05X1015S to 05X1018S, the people bearing each surname on 1 January 2026 |
+| `sl_SI.last-name.name` | real | `Štrubelj` | SURS' SiStat tables 05X1015S to 05X1018S, the people bearing each surname on 1 January 2026 |
+| `sl_SI.person` | real, invented | `Gregor Žnidaršič` | real first and last names from the locale's name tables; the pairing is invented |
+| `sl_SI.person.first` | real | `Roman` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.person.last` | real | `Stojko` | SURS' SiStat tables 05X1015S to 05X1018S, the people bearing each surname on 1 January 2026 |
+| `sl_SI.person.prefix` | real | `dr. ` | hand-written |
+| `sl_SI.person.sex` | real | `moški` | Eurostat's table demo_pjan |
+| `sl_SI.sex` | real | `moški` | Eurostat's table demo_pjan |
+| `sl_SI.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `sl_SI.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `sl_SI.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
+| `sl_SI.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `sl_SI.sex.count` | real | `1072276` | Eurostat's table demo_pjan |
+| `sl_SI.sex.first-name` | real | `Robert` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.sex.first-name.count` | real | `9904` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.sex.first-name.name` | real | `Robert` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.sex.first-name.sex` | real | `m` | SURS' SiStat tables 05X1005S and 05X1010S, the people bearing each first name on 1 January 2026 |
+| `sl_SI.sex.name` | real | `moški` | Eurostat's table demo_pjan |
+| `sl_SI.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `sl_SI.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `sl_SI.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
+| `sl_SI.title` | real | `prof.` | hand-written |
+| `sl_SI.title.name` | real | `prof.` | hand-written |
+| `sl_SI.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>sv_SE</code>, 206 paths</summary>
 
 | Path | Kind | Example | Source |

@@ -1570,6 +1570,33 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   responsible for the change
 - Rebuild: hand-written
 
+## `sl_SI/emso.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Slovenia in 2025: 2,130,462 people aged 0 to 99, 376,735 of them
+  under 18, 1,282,315 aged 18 to 64 and 471,412 aged 65 to 99, read on 16 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026"
+- Rebuild: hand-written
+
+## `sl_SI/first-name.tsv`, `last-name.tsv`
+
+- Source: the Statistical Office of Slovenia's (SURS) SiStat tables
+  [05X1005S](https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/05X1005S.px),
+  [05X1010S](https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/05X1010S.px) and
+  [05X1015S](https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/05X1015S.px) to
+  [05X1018S](https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/05X1018S.px), the people bearing each
+  name on 1 January 2026, read on 16 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as the national open data
+  portal lists the tables, and SURS's [terms](https://www.stat.si/StatWeb/en/StaticPages/Index/copyright)
+  allow any use that names SURS as the source
+- Attribution: "Source: SURS, https://pxweb.stat.si/SiStatData/pxweb/en/Data/, names on 1 January
+  2026"
+- Rebuild: `data-import/names-si.py`
+
 ## `sv_SE/bankaccount.tsv`
 
 - Source: the clearing numbers and banks of [Bankinfrastruktur i Sverige
@@ -1582,18 +1609,20 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 27 more
+## `sv_SE/birth-number.tsv` and 28 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
   `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
   `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
-  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv`, `sk_SK/title.tsv`, `misc/car.tsv`
+  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv`, `sk_SK/title.tsv`, `sl_SI/title.tsv`,
+  `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
   `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
-  `it_IT/title.tsv`, `mt_MT/title.tsv`, `pl_PL/title.tsv` and `ro_RO/title.tsv` have no source,
+  `it_IT/title.tsv`, `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv` and
+  `sl_SI/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
   `sk_SK/title.tsv` holds eight of the abbreviations that the Slovak Wikipedia's page
@@ -1707,7 +1736,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 28 more
+## `sv_SE/sex.tsv` and 29 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
@@ -1715,7 +1744,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
   `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pl_PL/sex.tsv`, `pt_PT/sex.tsv`,
   `ro_RO/sex.tsv`,
-  `sk_SK/sex.tsv`
+  `sk_SK/sex.tsv`, `sl_SI/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1724,7 +1753,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
   Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal,
-  Romania and Slovakia on 1 January 2025, a figure Eurostat marks provisional for France and
+  Romania,
+  Slovakia and Slovenia on 1 January 2025, a figure Eurostat marks provisional for France and
   estimated and provisional for Poland; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table

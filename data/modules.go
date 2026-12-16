@@ -45,6 +45,7 @@ import (
 	ptpt "github.com/larvit/fejkdata/data/pt_PT"
 	roro "github.com/larvit/fejkdata/data/ro_RO"
 	sksk "github.com/larvit/fejkdata/data/sk_SK"
+	slsi "github.com/larvit/fejkdata/data/sl_SI"
 	svse "github.com/larvit/fejkdata/data/sv_SE"
 )
 
@@ -99,6 +100,7 @@ var shipped = []struct {
 	{"pt_PT", ptpt.FS, ptpt.Modules},
 	{"ro_RO", roro.FS, roro.Modules},
 	{"sk_SK", sksk.FS, sksk.Modules},
+	{"sl_SI", slsi.FS, slsi.Modules},
 	{"sv_SE", svse.FS, svse.Modules},
 }
 
