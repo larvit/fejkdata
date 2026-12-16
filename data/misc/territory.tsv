@@ -72,7 +72,7 @@ FM	FSM	691	Palikir	USD	🇫🇲	en-FM,chk,pon,yap,kos,uli,woe,nkr,kpg	Micronesia
 FO	FRO	298	Torshavn	DKK	🇫🇴	fo,da-FO	Faroe Islands	234	DK	.fo
 FR	FRA	33	Paris	EUR	🇫🇷	fr-FR,frp,br,co,ca,eu,oc	France	250	FR	.fr
 GA	GAB	241	Libreville	XAF	🇬🇦	fr-GA	Gabon	266	GA	.ga
-GB	GBR	44	London	GBP	🇬🇧	en-GB,cy-GB,gd	UK	826	GB	.uk
+GB	GBR	44	London	GBP	🇬🇧	en-GB,cy-GB,gd	United Kingdom	826	GB	.uk
 GD	GRD	1-473	St. George's	XCD	🇬🇩	en-GD	Grenada	308	GD	.gd
 GE	GEO	995	Tbilisi	GEL	🇬🇪	ka,ru,hy,az	Georgia	268	GE	.ge
 GF	GUF	594	Cayenne	EUR	🇬🇫	fr-GF	French Guiana	254	FR	.gf
@@ -223,7 +223,7 @@ TW	TWN	886	Taipei	TWD	🇹🇼	zh-TW,zh,nan,hak	Taiwan	158	TW	.tw
 TZ	TZA	255	Dodoma	TZS	🇹🇿	sw-TZ,en,ar	Tanzania	834	TZ	.tz
 UA	UKR	380	Kyiv	UAH	🇺🇦	uk,ru-UA,rom,pl,hu	Ukraine	804	UA	.ua
 UG	UGA	256	Kampala	UGX	🇺🇬	en-UG,lg,sw,ar	Uganda	800	UG	.ug
-US	USA	1	Washington	USD	🇺🇸	en-US,es-US,haw,fr	US	840	US	.us
+US	USA	1	Washington	USD	🇺🇸	en-US,es-US,haw,fr	United States	840	US	.us
 UY	URY	598	Montevideo	UYU	🇺🇾	es-UY	Uruguay	858	UY	.uy
 UZ	UZB	998	Tashkent	UZS	🇺🇿	uz,ru,tg	Uzbekistan	860	UZ	.uz
 VA	VAT	39	Vatican City	EUR	🇻🇦	la,it,fr	Vatican City	336	VA	.va

@@ -30,12 +30,15 @@ CACHE = Path(__file__).resolve().parent / "cache"
 COLUMNS = ["alpha2", "alpha3", "calling-code", "capital", "currency", "flag", "languages", "name", "numeric", "sovereign", "tld"]
 SOVEREIGN = re.compile(r"^(?:Part of|Territor(?:y|ies) of|Crown dependency of|Commonwealth of|Associated with) ([A-Z]{2})$")
 STANDALONE = {"In contention", "International"}
-# Values the source lacks or gets wrong, keyed by alpha2.
+# Values the source lacks or gets wrong, keyed by alpha2. For GB and US its "CLDR display name" is CLDR's short
+# alternative, "UK" and "US", so their names are CLDR 48's standard English ones.
 FIXUPS = {
 	"EH": {"tld": ""},
+	"GB": {"name": "United Kingdom"},
 	"KZ": {"capital": "Astana"},
 	"PW": {"capital": "Ngerulmud"},
 	"TR": {"currency": "TRY"},
+	"US": {"name": "United States"},
 }
 
 
@@ -95,7 +98,7 @@ def main() -> None:
 	for r in table:
 		if r["sovereign"] not in shipped:
 			sys.exit(f"{r['alpha2']}: sovereign {r['sovereign']} is no row of the table, so its territories could not select it")
-	tsv.write(a.out, COLUMNS, table)
+	tsv.write(a.out, COLUMNS, table, blank=("tld",))
 
 
 if __name__ == "__main__":

@@ -23,12 +23,12 @@ def common(rows: Iterable[tuple[str, int]], floor: int) -> list[tuple[str, int]]
 SELECTOR = '[]{}"|'  # mirrors inSelector in internal/grammar/path.go
 
 
-def write(path: str | Path, columns: Sequence[str], rows: Iterable[Mapping[str, Any]], templates: Collection[str] = ()) -> None:
-	"""Write the rows as a TSV of a header and at least one row, each cell stripped, non-empty and free of tabs, newlines and braces; a column named in templates may hold braces."""
+def write(path: str | Path, columns: Sequence[str], rows: Iterable[Mapping[str, Any]], templates: Collection[str] = (), blank: Collection[str] = ()) -> None:
+	"""Write the rows as a TSV of a header and at least one row, each cell stripped and free of tabs, newlines and braces. A cell is non-empty outside a column named in blank; a column named in templates may hold braces."""
 	lines = ["\t".join(columns)]
 	for row in rows:
 		cells = [str(row[c]).strip() for c in columns]
-		if not all(cells) or any(re.search(r"[\t\n]" if c in templates else r"[\t\n{}]", cell) for c, cell in zip(columns, cells)):
+		if not all(cell or c in blank for c, cell in zip(columns, cells)) or any(re.search(r"[\t\n]" if c in templates else r"[\t\n{}]", cell) for c, cell in zip(columns, cells)):
 			raise ValueError(f"{path}: a cell is empty or holds a tab, newline or brace: {row}")
 		lines.append("\t".join(cells))
 	if len(lines) < 2:
