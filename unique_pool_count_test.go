@@ -515,8 +515,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	for name, c := range map[string]struct {
 		read, fields string
-		// exact is set where the load weighs the read's values as a draw does. Elsewhere it may
-		// spread them more evenly than a draw, never less.
+		// exact is set where the load weighs the read's values as a draw does. Elsewhere it
+		// spreads some of them evenly, which can weigh them more evenly than a draw does.
 		exact bool
 	}{
 		"an item's weight":                         {`{w}`, `,"w":` + weighted, true},
@@ -526,7 +526,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a column the format doesn't read":         {`{/spare}`, ``, true},
 		"a template cell read twice draws twice":   {`{/twice}`, ``, true},
 		"a name's bind prints where it is read":    {`{w as k}{k}`, `,"w":` + weighted, true},
-		"a name read twice prints one value twice": {`{w as k}{k}{k}`, `,"w":` + weighted, false},
+		"a name read twice prints one value twice": {`{w as k}{k}{k}`, `,"w":` + weighted, true},
 		"a format reads its row beside a category": {`{/lettered-heavy}`, ``, true},
 		"a table row read through a name":          {`{/heavy as r}{r}`, ``, true},
 		"alternatives are drawn evenly":            {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true},
