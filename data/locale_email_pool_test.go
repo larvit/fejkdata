@@ -12,11 +12,16 @@ type refusingWriter struct{}
 
 func (refusingWriter) Write([]byte) (int, error) { return 0, errPoolBigEnough }
 
+func wantAMillionUniqueRows(t *testing.T, path string) {
+	t.Helper()
+	err := shipped(t).Write(refusingWriter{}, `{"columns":{"n":{"format":"{/`+path+`}","unique":true}},"repeat":1000000,"output":"csv"}`)
+	if !errors.Is(err, errPoolBigEnough) {
+		t.Errorf("a million unique rows of %s: %v, want the load to admit the run", path, err)
+	}
+}
+
 func TestLocaleEmailPoolHoldsAMillionRowsUnique(t *testing.T) {
 	eachLocale(t, ships(t, "email"), func(t *testing.T, l shippedLocale) {
-		err := shipped(t).Write(refusingWriter{}, `{"columns":{"n":{"format":"{/`+l.name+`.email}","unique":true}},"repeat":1000000,"output":"csv"}`)
-		if !errors.Is(err, errPoolBigEnough) {
-			t.Errorf("a million unique rows of %s.email: %v, want the count to be at least 2 million", l.name, err)
-		}
+		wantAMillionUniqueRows(t, l.name+".email")
 	})
 }
