@@ -39,7 +39,6 @@
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
-| 252 | 0.10.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
 | 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3, 1 by 2 | 34.6 |
 | 568 | 0.10.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 2 | 34.0 |
@@ -110,6 +109,7 @@
 | 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 4 by 4 | 12.7 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
+| 252 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
 | 220 | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 33.2 |
 | 730 | 0.12.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 733 | 0.12.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -736,18 +736,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
-
-The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what commit `717f9f2a` dropped, as `git show 717f9f2a` lists it: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 717f9f2a^:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in `packages.yml` and `test.yml`, and the README's Install line and secret bullet. The two `--skip` lists are the one `packages.yml` sets for a tag older than the latest release, and the snapshot build's in `release-tooling/package-repos.Dockerfile`; neither applies to the latest release, so it still publishes to the AUR.
-
-Touches:
-
-- `.github/workflows/packages.yml`
-- `.github/workflows/test.yml`
-- `release-tooling/goreleaser.yaml`
-- `release-tooling/package-repos.Dockerfile`
-- `README.md`: `## Install` (small), `## Development` (small)
 
 ### 471. Prove each shipped module in its own test package, so the test cache skips the data that didn't change.
 
@@ -2051,6 +2039,18 @@ Touches:
 
 - `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
 - `docs/locales/fr_FR.md`: `## French companies` (small)
+
+### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
+
+The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what commit `717f9f2a` dropped, as `git show 717f9f2a` lists it: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 717f9f2a^:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in `packages.yml` and `test.yml`, and the README's Install line and secret bullet. The two `--skip` lists are the one `packages.yml` sets for a tag older than the latest release, and the snapshot build's in `release-tooling/package-repos.Dockerfile`; neither applies to the latest release, so it still publishes to the AUR.
+
+Touches:
+
+- `.github/workflows/packages.yml`
+- `.github/workflows/test.yml`
+- `release-tooling/goreleaser.yaml`
+- `release-tooling/package-repos.Dockerfile`
+- `README.md`: `## Install` (small), `## Development` (small)
 
 ### 730. Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.
 
