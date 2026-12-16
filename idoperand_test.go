@@ -50,6 +50,46 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 	}
 }
 
+func TestIdentityCardNumberRefusesAnIslandNotProvenMaltaOrGozo(t *testing.T) {
+	for _, i := range []string{
+		`""`, `"malta"`, `"GOZO"`, `"M"`, `"Gozo "`, `"on Malta"`, `"{int(0,1)}"`, `["Malta","Comino"]`,
+		`{"format":"{e}","e":"Comino"}`, `{"format":"{e unique 2 joined ','}","e":["Malta","Gozo"]}`,
+		`{"format":"{e where not 'Malta' else 'zz'}","e":["Malta","Gozo"]}`,
+	} {
+		tmpl := `{"format":"{identitycardnumber(i,d)}","d":"19680528","i":` + i + `}`
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not always Malta or Gozo") {
+				t.Errorf("compile(%s) = %v, want an error saying the island is not always Malta or Gozo", tmpl, err)
+			}
+		})
+	}
+}
+
+func TestIdentityCardNumberRefusesADateNotProven(t *testing.T) {
+	for _, d := range []string{`""`, `"1968-05-28"`, `"21000101"`, `"{born(0,99,'060102')}"`} {
+		tmpl := `{"format":"{identitycardnumber(i,d)}","i":"Malta","d":` + d + `}`
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not proven a date written 20060102") {
+				t.Errorf("compile(%s) = %v, want an error saying the date is not proven", tmpl, err)
+			}
+		})
+	}
+}
+
+func TestIdentityCardNumberLoadsAnIslandProvenMaltaOrGozo(t *testing.T) {
+	for _, i := range []string{
+		`"Malta"`, `"Gozo"`, `["Malta","Gozo"]`, `[{"format":"Malta","weight":9},{"format":"Gozo","weight":1}]`,
+		`{"format":"{e}","e":["Malta","Gozo"]}`, `{"format":"{e where not 'Malta' else 'Gozo'}","e":["Malta","Gozo"]}`,
+	} {
+		tmpl := `{"format":"{identitycardnumber(i,d)}","d":"{born(0,99,'20060102')}","i":` + i + `}`
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err != nil {
+				t.Errorf("compile(%s) = %v, want it to load", tmpl, err)
+			}
+		})
+	}
+}
+
 func TestRodneCisloRefusesADayOutside1880To2053(t *testing.T) {
 	for _, d := range []string{
 		`"18000101"`, `"18791231"`, `"20540101"`, `"20991231"`, `["19680528","18791231"]`,
