@@ -24,7 +24,7 @@ const (
 // of its tail. So levels is one longer than the tail, and levels[i] is the key of the node where
 // the walk of a.Tail()[:i] from the head ends. A level's key is its path from the start of the
 // name's target (tree.PickKey), so two routes pass one level exactly where they hold one key.
-// A rule asks a route by key, and only drawsDownTo indexes levels and a's tail.
+// A rule asks a route by key. Only drawsDownTo relies on levels[i] lining up with a.Tail()[:i].
 //
 // Field by is the spelling of the read of the name that addresses a kept route. A routeApart has
 // neither at, levels nor by.

@@ -53,7 +53,7 @@ func CompileCategory(c datafiles.Category, l *tree.LoadFinds) (tree.Node, error)
 }
 
 // position is where a JSON value sits, which decides what it may carry: positions lists it.
-// The zero position, inFormat, is a value a format renders.
+// The zero position is inFormat.
 type position uint8
 
 const (

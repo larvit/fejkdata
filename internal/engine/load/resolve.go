@@ -54,9 +54,10 @@ func IndexPaths(n tree.Node, path []string, index map[tree.Node][]string) {
 	}
 }
 
-// stage is the templates of one CompileTemplates call and what the load has found for them. Each
-// type below says which stages have run. A stage takes the type the one before it returns, so the
-// compiler holds their order: each reads what the stages before it wrote.
+// stage is what one compile stage hands the next: the templates of one CompileTemplates call and
+// what the load has found for them. Each type below names the stages that have run. A stage's
+// function takes the type the one before it returns, so the compiler holds their order: each
+// reads what the stages before it wrote.
 type stage struct {
 	ts []TemplateSite
 	l  *tree.LoadFinds

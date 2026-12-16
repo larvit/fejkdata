@@ -14,8 +14,9 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// Facts is what a proof knows of every render of a node. The zero Facts claim nothing, so a
-// field that a proof forgets to set proves nothing.
+// Facts is what a proof knows of every render of a node. The zero Facts don't claim anything: an
+// Operand, Is or NeverNull that a proof forgets to set is unproven. Lo and Hi are not so: beside a
+// proven Operand, a forgotten bound claims 0.
 type Facts struct {
 	// Operand is whether every render reads as a finite number, the way calc reads it. Lo, Hi,
 	// NonZero and Integral describe that number, and hold only where Operand is proven.
@@ -26,7 +27,7 @@ type Facts struct {
 	Never    bool // every render is text calc cannot read as a finite number
 	// Is is, per datatype, whether every render's text is of it.
 	Is [datatype.Count]Claim
-	// NeverNull is a render that is never a null: a column with a null item, or reading such a
+	// NeverNull is whether no render is a null: a column with a null item, or reading such a
 	// column, breaks it.
 	NeverNull bool
 }
@@ -208,7 +209,7 @@ func NeverNumber(why string) Facts {
 }
 
 // NoRender is what holds of a node that never renders, such as a column whose every item is a
-// null: every claim, since no render breaks one.
+// null: every Claim and NeverNull, since no render breaks one.
 func NoRender() Facts {
 	return Facts{Operand: Proven(), NeverNull: true, Is: [datatype.Count]Claim{Proven(), Proven(), Proven(), Proven()}}
 }
