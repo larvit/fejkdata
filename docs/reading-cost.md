@@ -4526,3 +4526,20 @@ Read most (opens and searches):
 - `data/locale_email_pool_test.go` 1
 - `data/locale_unique_test.go` 1
 - `data/nn_NO/email.json` 1
+
+## Reading cost, chunk c95367c8524c, finished 2026-12-16T04:19:57Z
+
+63340 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 3
+- `uniquerows.go` 3
+- `data/locales_test.go` 2
+- `internal/engine/record.go` 2
+- `unique_column_test.go` 2
+- `data/generator_test.go` 1
+- `data/locale_unique_test.go` 1
+- `data/sv_SE/username.json` 1
+- `internal/engine/fence/unique.go` 1
+- `unique_pool_count_test.go` 1
