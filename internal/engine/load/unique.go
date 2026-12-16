@@ -1,6 +1,7 @@
 package load
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -13,10 +14,14 @@ import (
 // no rows to keep apart.
 func compileColumn(v any, pos position) (tree.Node, error) {
 	o, _ := v.(jsonvalue.Object)
-	unique, isOption := o.Fields["unique"].(bool)
-	switch {
-	case !isOption || pos.place != placeColumn:
+	raw, written := o.Fields["unique"]
+	if !written || pos.place != placeColumn {
 		return compileItem(v, pos)
+	}
+	unique, isBool := raw.(bool)
+	switch {
+	case !isBool:
+		return nil, fmt.Errorf(`"unique" is an option and takes true or false, not %s; a field cannot be named "unique"`, jsonvalue.Kind(raw))
 	case pos.typedByGo:
 		return nil, fmt.Errorf(`"unique": %t keeps a column's values apart across a run's rows, and FakeStruct fills one struct a call; drop "unique" from the tag, or draw the rows from a JSON template with FakeRows`, unique)
 	}
@@ -27,17 +32,14 @@ func compileColumn(v any, pos position) (tree.Node, error) {
 	return compileTemplate(rest, pos, unique)
 }
 
-// refuseUnique fails where o holds a boolean "unique", which compileColumn has taken off the one
-// template it belongs on. Only a JSON boolean is the option: the shipped email and username
-// categories hold a field named unique, so until item 836 removes those fields any other value
-// stays a field, and "unique" is not in isOption. Anywhere but a record's written column it
-// fails, true or false, rather than be ignored or leave a read of {unique} with no field.
+// refuseUnique fails where o holds a "unique", which compileColumn has taken off the one template
+// it belongs on. Anywhere but a record's written column it fails, whatever it holds, rather than
+// be ignored or leave a read of {unique} with no field.
 func refuseUnique(o jsonvalue.Object) error {
-	unique, isOption := o.Fields["unique"].(bool)
-	if !isOption {
+	if _, written := o.Fields["unique"]; !written {
 		return nil
 	}
-	return fmt.Errorf(`"unique": %t is an option of a record's column, one a run writes: write it in a template directly under "columns", not in a choice item, a hidden field, a field under a column or the record itself; a field cannot be named "unique" and hold true or false, so give such a field another name, or write its value as the string "%t"`, unique, unique)
+	return errors.New(`"unique" is an option of a record's column, one a run writes: write it in a template directly under "columns", not in a choice item, a hidden field, a field under a column or the record itself; a field cannot be named "unique", so give such a field another name`)
 }
 
 // ListValues lists every text n prints, each once, with the odds of a draw printing it, in the

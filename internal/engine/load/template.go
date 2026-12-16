@@ -300,7 +300,7 @@ func optionPhrase(name string) string {
 
 func isOption(name string) bool {
 	switch name {
-	case "columns", "datatype", "format", "hidden", "let", "output", "repeat", "separator", "weight":
+	case "columns", "datatype", "format", "hidden", "let", "output", "repeat", "separator", "unique", "weight":
 		return true
 	}
 	return false

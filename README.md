@@ -539,23 +539,16 @@ into PostgreSQL ([Decisions](docs/decisions.md#pgcopy-escapes-a-nul-and-csv-sql-
 
 A statement fails whole: one row a constraint refuses loses its whole statement, up to 1000 rows.
 A shipped category may repeat a value. A column marked [`"unique": true`](#unique) never
-repeats one within a run. `{seq()}` counts 1, 2, 3 through a run. The locales with
-an `email`, such as `sv_SE`, also ship `email.unique` and `username.unique`. Each adds such a count
-to the locale's email or username: before the `@`, as in `anna.larsson.4127@example.se`, or at the
-end. They never repeat within one template's rows, so they load into a column with a unique
-index, such as `email text unique`. They count with the counters `seq(email.unique)` and
-`seq(username.unique)`, so a `seq()` in your template keeps its own count unless it names one of
-those two. A column of your own
-never repeats when the count is all it draws, as in `T-{seq(callsign)}`, or when it ends in a `.`
-and the count, as in `{/sv_SE.username}.{seq(user)}`. Each counter name counts from 1 on its own.
-Save `ids.json`:
+repeats one within a run, so it loads into a column with a unique index, such as `email text unique`.
+`{seq()}` counts 1, 2, 3 through a run. A column that draws only the count, as in `T-{seq(callsign)}`,
+never repeats either, and each counter name counts from 1 on its own. Save `ids.json`:
 
 ```json
 {
   "columns": {
     "callsign": "T-{seq(callsign)}",
-    "email": "{/sv_SE.email.unique}",
-    "username": "{/sv_SE.username.unique}"
+    "email": { "format": "{/sv_SE.email}", "unique": true },
+    "username": { "format": "{/sv_SE.username}", "unique": true }
   }
 }
 ```
@@ -564,9 +557,9 @@ Save `ids.json`:
 
 ```text
 callsign,email,username
-T-1,doot14.1@mail.example.se,frisk_nalle.1
-T-2,hugo_lindberg1990.2@example.nu,hugoohman.2
-T-3,fredrik.lindqvist.3@inkorg.example.se,glad.abborre1995.3
+T-1,snabbmusen420@dev.example.se,jonasek8803
+T-2,vildfalken13@demo.example.se,per_sten1979
+T-3,jenny.samuelsson1990@dev.example.se,anna.hag5892
 ```
 
 The SQL is ANSI — identifiers in double quotes, a literal quote doubled (`''`),
@@ -680,7 +673,7 @@ An identity column `generated always` takes written ids from `pgcopy` alone. Pos
 them in an `insert` without `OVERRIDING SYSTEM VALUE`, which `sql` doesn't write.
 
 A second run into a loaded table needs ids past the first run's. Start them at an offset with a
-calc over the count. `email.unique` and `username.unique` count from 1 in each run, so a second run
+calc over the count. A `unique` column keeps values apart within one run, so a second run
 may repeat a value of the first. Build a unique email or username with the offset too, from a
 counter of its own. Here `id` counts from 2000001, and `email` puts the same number before the `@`.
 `id` is a `number`, since an `integer` column refuses the sum as not proven within int64. Save it
@@ -1373,8 +1366,7 @@ The `url` of every locale that has one carries a path `reserved`, and so does th
 `example.com`, `example.org` and `example.net`, or a subdomain of one, which [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)
 reserves, so `{/sv_SE.url.reserved}` never reaches a real site and `{/sv_SE.email.reserved}` never a real mailbox.
 The default of each of those `url`s also draws domains anyone may register, such as `example.se` and `example.io`, and so
-do `sv_SE.email`, `en_US.email` and their `email.unique`. The other locales' default `email` and
-`email.unique` draw only reserved domains.
+do `sv_SE.email` and `en_US.email`. The other locales' default `email` draws only reserved domains.
 
 The dates of `da_DK.date`, `de_DE.date`, `en_US.date`, `et_EE.date`, `fi_FI.date`, `fr_FR.date`, `lt_LT.date`, `lv_LV.date`, `nb_NO.date`, `nn_NO.date` and `sv_SE.date` are uniform over 1970-01-01 to 2029-12-31, `misc.datetime` over 2000-01-01 to 2029-12-31.
 
@@ -1963,9 +1955,6 @@ reference, `..` is the folder above ([References](#references)).
 `let`, the old name of `hidden`, is refused; **any other key is a field** (see [Decisions](docs/decisions.md#options-and-fields-share-one-namespace)), and `rows` makes a category
 a [table](#table), so no template carries a field of that name. `hidden` holds fields that write
 no [column](#hidden). A [name](#names) shares the namespace too.
-
-[`unique`](#unique) is the option only where it holds `true` or `false`. With any other value it is
-still a field, as in the shipped `email.unique`. Don't name a new field so: the name is reserved.
 
 The template being run holds one more: its `dataset` lists the
 [linked templates](#linked-templates) of one run, so a field of that template can't be named
