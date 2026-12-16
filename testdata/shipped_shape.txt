@@ -2203,6 +2203,10 @@ misc.edge-name	format "{name}"	columns name breaks
 misc.edge-name-invalid	format "{name}"	columns name breaks
 misc.edge-name-invalid.breaks	string
 misc.edge-name-invalid.name	string
+misc.edge-name-script	format "{name}"	columns name script romanized
+misc.edge-name-script.name	string
+misc.edge-name-script.romanized	string
+misc.edge-name-script.script	string
 misc.edge-name.breaks	string
 misc.edge-name.name	string
 misc.edge-string	format "{string}"	parent edge-string-kind	columns edge-string-kind string
