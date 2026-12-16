@@ -13,7 +13,7 @@
 // cpr draws valid CPR numbers, which may be a living person's: the CPR office publishes no test
 // series and no unassigned range, and says it never reuses a number. Digitaliseringsstyrelsen hands
 // out its test data on application and doesn't publish it. The maintainer accepted shipping cpr as
-// a departure from goal 3.3 until todo.md's item 23 ships, over holding it back. Valid while the
+// a departure from goal 4.2 until todo.md's item 23 ships, over holding it back. Valid while the
 // office publishes no test series or unassigned range.
 //
 // The office's own "fiktive" form, 6 added to the first day digit, is not drawn: real payroll cases

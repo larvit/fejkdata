@@ -12,7 +12,7 @@ That file merges the countries whose clocks have agreed since 1970 into one row,
 Sweden's only zone would be Berlin's. `zone.tab` holds one country code a row and lists `Europe/Stockholm`. Valid while the tarball ships `zone.tab`.
 
 Over 300 seeded draws of `misc.territory[US].timezone`, the four zones most Americans live in took 278 where an even
-weight gave them 44, and `America/Indiana/Petersburg`, a town of 2,400, fell from 17 to 0 (goal 3.3). Valid while a
+weight gave them 44, and `America/Indiana/Petersburg`, a town of 2,400, fell from 17 to 0 (goal 4.2). Valid while a
 draw weighted this way lands where people live. A zone whose territory `misc.territory` doesn't ship is dropped, 17
 of them, Antarctica's ten included, so that `timezone` can be the territory's child.
 """

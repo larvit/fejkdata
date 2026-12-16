@@ -13,7 +13,7 @@ back to the key.
   host with no separator. So `misc.tld[se]` misses, which item 44 ends.
 - `misc.tld` is a table of its own, not a child of `misc.territory`, whose `tld` stays a column. A `parent` demands a
   child for every parent row, so the link would drop every root zone row that names no territory, which is most of them,
-  and goal 2 wants them shipped. The loader refuses the link anyway: a table may not be named like a column of its
+  and goal 3 wants them shipped. The loader refuses the link anyway: a table may not be named like a column of its
   ancestor.
 """
 import argparse

@@ -15,7 +15,7 @@
 // checker may refuse it. Valid while DVV issues no number from 900.
 //
 // henkilotunnus-issued draws 002 to 899, for a fixture whose checker refuses the synthetic endings.
-// Such a code may be a living person's, so henkilotunnus stays the default, for goal 3.3. A panel
+// Such a code may be a living person's, so henkilotunnus stays the default, for goal 4.2. A panel
 // of readers picked henkilotunnus-issued over -real, -valid and .issued. The path doesn't name the
 // unissued series, as sv_SE.personnummer doesn't name Skatteverket's.
 //
