@@ -18,8 +18,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
-| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
-| 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
+| 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
+| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 4 | 2 | 2 | 6 | 8 | 6 by 3, code health by 2 | 3.8 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -419,6 +419,13 @@ Touches:
 - `internal/moduletest/locale.go`
 - `uniquerows.go`
 
+### 01a27ef8-e598-75d9-8661-545392b8b1c6. Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.
+
+Today the row says `d` loads as "a fixed day of 1800 to 2099, or a `date` or `born` call written `YYYYMMDD`", so a reader expects `{date(1700-01-01,1750-12-31,'YYYYMMDD')}` to load. It doesn't: `checkIDOperand` in `internal/engine/fence/iddate.go` takes the years from `builtinfunc.IDDateYears`, 1800 to 2099 for `egn`, and `textProof.dateCall` refuses a `date` call that `builtinfunc.DrawsOnlyYears` can't keep within them. Word it as the `{amka(x,d)}` row does: "a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`". Every other id row that takes a date (amka, asmenskodas, codicefiscale, identitycardnumber, isikukood, kennitala, nationalidentificationnumber, nationalregisternumber, personalidentificationnumber, personaskods, rodnecislo, socialinsurancenumber) already says so; `cpr`, `fnr` and `hetu` take no date operand.
+
+Touches:
+- `README.md`: `### Functions` (small)
+
 ### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
 
 Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4:
@@ -441,36 +448,6 @@ Touches:
 - `README.md`: `### Unique` (small)
 - `docs/decisions.md`
 - `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a27f57-fca6-75a4-8b7d-e7f46e6d5355. Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.
-
-Split from item 534, whose scoring runs named this place: `run.go` `runOf.dryLoaded` decides whether a load's error is a mistake in an entry written inline by finding `runplan.EntryRoot` in the error's text, and `entryError` in `dataset.go` rewrites the same text with the regexp `entryPlace`. Four seats of PR #678's runs found the class hard to trust: a category or a value that happens to hold the words `dataset entry` changes it.
-
-Give a load error the place of its mistake as a value: the category's path, or the file a run keeps an inline entry's template in. The engine labels an error as text where it wraps it, at about 58 sites in 18 files under `internal/engine`, so each of them wraps with the typed place instead, and its `Error()` prints what it prints today. `dryLoaded` then asks the error for its place with `errors.As`, and `entryError` spells the place as `dataset.<name>` without a regexp. No error's text changes, and `ErrLoad` and `ErrTemplate` class as today: the tests of both stay as they are.
-
-Which sites wrap an error is not predictable before the type is designed, so the engine's files are listed whole.
-
-Touches:
-
-- `run.go`: lines 298-320
-- `dataset.go`: lines 118-134
-- `internal/engine/pipeline.go`
-- `internal/engine/entry.go`
-- `internal/engine/lazy.go`
-- `internal/engine/inline.go`
-- `internal/engine/index.go`
-- `internal/engine/record.go`
-- `internal/engine/struct.go`
-- `internal/engine/load/resolve.go`
-- `internal/engine/load/reference.go`
-- `internal/engine/load/table.go`
-- `internal/engine/fence/fence.go`
-- `internal/engine/fence/graph.go`
-- `internal/engine/fence/datatype.go`
-- `internal/engine/fence/field.go`
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/where.go`
-- `internal/engine/fence/names/rules.go`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
