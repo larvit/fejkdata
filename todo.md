@@ -18,6 +18,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 838 | 0.10.0 |  | decision | **Widen every locale's `username` until its pool counts at least 2 million values, with more word lists, separators and number suffixes, so a million-row run can mark a username column `unique`.** | 2 | 1 | 1 | 2 | 4 | 1 by 3, 2.1 by 2 | 19.1 |
 | 836 | 0.10.0 |  | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
+| 01a27cd3-4f54-75f8-92e6-0be4ec18b940 | 0.10.0 |  |  | **Make the README's `ids.json` example print what the CLI prints for its command.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3 | 12.5 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
 | 01a27b0a-0d31-7529-a552-6a7da1ac6ed8 | 0.10.0 |  |  | **Report every field whose compile refuses it in one error, so a struct with two `unique` tags, or a record with two misplaced `unique` keys, names both.** | 2 | 1 | 1 | 2 | 3 | 5 by 2 | 8.9 |
 | 01a27ae0-9355-72e2-bfb2-eb1646334ecf | 0.10.0 |  |  | **Count a name bound by a plain draw of a weighted table without the rows of weight 0, so a unique column whose zero-weight row holds an uncountable cell loads.** | 2 | 1 | 1 | 2 | 2 | 5 by 1 | 6.0 |
@@ -451,6 +452,15 @@ Touches:
 - `CHANGELOG.md`: `## Unreleased` (small)
 - `internal/engine/load/unique.go`: `takeUnique` (small)
 - `internal/engine/load/template.go`: `isOption` (small)
+
+### 01a27cd3-4f54-75f8-92e6-0be4ec18b940. Make the README's `ids.json` example print what the CLI prints for its command.
+
+Found while answering the review of item 838 on 2026-12-16. `README.md`'s output for `fejkdata --seed 1 --format csv --repeat 3 < ids.json` in `### Records` is checked by `TestReadmeUniqueColumnOutput`, which draws through `FakeRecord`, a stream of its own. The CLI draws each row from the seed and its row number, so it prints other values: at v0.9.4 the email of row 1 reads `doot14.1@mail.example.se` in the README and `vildbjorn123.1@demo.example.se` from the CLI. The test should render with `Write`, as the CLI does, and the README print what it renders. Item 836 rewrites the example, so it can take this too.
+
+Touches:
+
+- `readme_test.go`: `TestReadmeUniqueColumnOutput` (small)
+- `README.md`: `### Records` (small)
 
 ### 01a278fa-ccd9-7262-930e-7c3a9f0ef416. Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.
 
