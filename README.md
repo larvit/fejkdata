@@ -1357,8 +1357,9 @@ country writes them:
 | `fi_FI` | `1 234,50 €` | `15.04` |
 | `nb_NO`, `nn_NO` | `1 234,50 kr` | `15:04` |
 
-A `username` takes its first and last names from the locale's name tables, or `nb_NO`'s for `nn_NO`, and may also be a
-handle of hand-written words. It is in ASCII, and a name of two parts is written with a `-`, as in `ann-kristinjensen1993`.
+A `username` is either a first and a last name from the locale's name tables, or `nb_NO`'s for `nn_NO`, or a handle of
+hand-written words. It is in ASCII, and a space, hyphen, apostrophe or full stop inside a name is written as `-`, as in
+`ann-kristinjensen1993`.
 A `url` is made of the locale's own words, in ASCII, and a `color` is a colour name in the locale's
 language or, in two draws of three, a hex code such as `#1a2b3c`. `month` and `weekday` are Unicode CLDR's stand-alone
 names, so `{/fi_FI.month[1]}` is `tammikuu`, not the declined `tammikuuta`. As for `sv_SE`, `month` is selected by 1 to 12

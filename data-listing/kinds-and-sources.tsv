@@ -866,7 +866,7 @@ nn_NO.sentence	invented	a fixed pattern filled with the locale's words
 nn_NO.time	invented	hand-written
 nn_NO.title	real	hand-written
 nn_NO.url	invented	hand-written paths on example hosts, with the locale's words
-nn_NO.username	invented	the locale's names and hand-written words, in hand-written patterns
+nn_NO.username	invented	names from nb_NO's name tables and hand-written words, in hand-written patterns
 nn_NO.weekday	real	Unicode CLDR's stand-alone weekday names
 nn_NO.word	real	Norsk ordbank nynorsk 2012
 nn_NO.word-adj	real	Norsk ordbank nynorsk 2012
