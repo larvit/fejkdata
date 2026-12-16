@@ -52,54 +52,50 @@ func CompileCategory(c datafiles.Category, l *tree.LoadFinds) (tree.Node, error)
 	return Compile(c.JSON, l)
 }
 
-// position is where a JSON value sits, which decides whether it may carry a datatype or
-// be null. The zero position, inFormat, is a value a format renders, which may do neither.
-type position struct {
-	place place
-	// typedByGo is a struct's tags or a column of them: a Go field's type sets the datatype.
-	typedByGo bool
-}
-
-type place uint8
+// position is where a JSON value sits, which decides what it may carry: positions lists it.
+// The zero position, inFormat, is a value a format renders.
+type position uint8
 
 const (
-	// placeFormat is a value a format renders.
-	placeFormat place = iota
-	// placeTop is a category, an inline template or a struct's tags: its fields may be columns.
-	placeTop
-	// placeColumn is a record column, or a choice item standing in for one.
-	placeColumn
-	// placeUnderColumn is a field of a template standing as a column.
-	placeUnderColumn
+	// inFormat is a value a format renders.
+	inFormat position = iota
+	// atTop is a category or an inline template: its fields may be columns.
+	atTop
+	// atGoTop is a struct's tags: its fields are columns, and a Go field's type sets each one's datatype.
+	atGoTop
+	// inColumn is a record column, or a choice item standing in for one.
+	inColumn
+	// inGoColumn is a column of a struct's tags.
+	inGoColumn
+	// underColumn is a field of a template standing as a column.
+	underColumn
 )
 
-var (
-	inFormat = position{}
-	atTop    = position{place: placeTop}
-	atGoTop  = position{place: placeTop, typedByGo: true}
-)
-
-// column reports a column or a field under one, which may be null or typed.
-func (p position) column() bool { return p.place == placeColumn || p.place == placeUnderColumn }
-
-// fieldPosition is the position of a field of a template that sits at p and renders once. Under
-// a top, the field is a column. Under a column whose datatype the data sets, it is a field under
-// a column. Anywhere else it is a value a format renders, also under a column whose datatype a Go
-// field sets.
-func (p position) fieldPosition() position {
-	switch {
-	case p.place == placeTop:
-		return position{place: placeColumn, typedByGo: p.typedByGo}
-	case p.column() && !p.typedByGo:
-		return position{place: placeUnderColumn}
-	}
-	return inFormat
+// allows is what a JSON value may carry at one position.
+type allows struct {
+	// typed lets the value be null or carry a "datatype".
+	typed bool
+	// unique reads the value's "unique" as the column's option, which compileColumn refuses in a struct's tags.
+	unique bool
+	// bareTyped is where a bare JSON number or boolean could be text or a typed value, so the load
+	// refuses it. A Go type decides it in a struct, and under a column it stays text.
+	bareTyped bool
+	// field is the position of a field of a template that sits here and renders once.
+	field position
 }
 
-// bareCouldBeTyped reports a position where a bare JSON number or boolean could be text or a
-// typed value: a column the data types. A Go type decides it in a struct, and under a column it
-// stays text.
-func (p position) bareCouldBeTyped() bool { return p.place == placeColumn && !p.typedByGo }
+// positions is the one statement of what each position allows. A field under a column of a
+// struct's tags is a value a format renders, since the Go field's type has set the column's datatype.
+var positions = [...]allows{
+	inFormat:    {field: inFormat},
+	atTop:       {field: inColumn},
+	atGoTop:     {field: inGoColumn},
+	inColumn:    {typed: true, unique: true, bareTyped: true, field: underColumn},
+	inGoColumn:  {typed: true, unique: true, field: inFormat},
+	underColumn: {typed: true, field: underColumn},
+}
+
+func (p position) allows() allows { return positions[p] }
 
 // compileItem compiles one node; a weight on it skews only a choice drawing it.
 func compileItem(v any, pos position) (tree.Node, error) {
@@ -128,7 +124,7 @@ func compileItem(v any, pos position) (tree.Node, error) {
 func compileScalar(v any, pos position) (tree.Node, error) {
 	switch v := v.(type) {
 	case nil:
-		if !pos.column() {
+		if !pos.allows().typed {
 			return compileString("")
 		}
 		return &tree.NullItem{}, nil
@@ -143,7 +139,7 @@ func compileScalar(v any, pos position) (tree.Node, error) {
 // compileBare compiles the text of a bare JSON number or boolean as a format string, refusing it in
 // a record column, where it could also be a value of one of ds.
 func compileBare(text string, pos position, ds ...datatype.DataType) (tree.Node, error) {
-	if pos.bareCouldBeTyped() {
+	if pos.allows().bareTyped {
 		return nil, typedOrText(text, ds...)
 	}
 	return compileString(text)
@@ -189,7 +185,7 @@ func compileChoice(items []any, pos position) (tree.Node, error) {
 		return compileLoneItem(items[0], pos)
 	}
 	itemPos := inFormat
-	if pos.column() {
+	if pos.allows().typed {
 		itemPos = pos
 	}
 	compiled, cum, err := compileItems(items, itemPos)

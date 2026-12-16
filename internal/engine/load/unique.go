@@ -15,14 +15,14 @@ import (
 func compileColumn(v any, pos position) (tree.Node, error) {
 	o, _ := v.(jsonvalue.Object)
 	raw, written := o.Fields["unique"]
-	if !written || pos.place != placeColumn {
+	if !written || !pos.allows().unique {
 		return compileItem(v, pos)
 	}
 	unique, isBool := raw.(bool)
 	switch {
 	case !isBool:
 		return nil, fmt.Errorf(`"unique" is an option and takes true or false, not %s; a field cannot be named "unique"`, jsonvalue.Kind(raw))
-	case pos.typedByGo:
+	case pos == inGoColumn:
 		return nil, fmt.Errorf(`"unique": %t keeps a column's values apart across a run's rows, and FakeStruct fills one struct a call; drop "unique" from the tag, or draw the rows from a JSON template with FakeRows`, unique)
 	}
 	if _, err := weightOf(v); err != nil {
