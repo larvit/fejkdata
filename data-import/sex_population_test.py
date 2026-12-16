@@ -111,6 +111,24 @@ def demo_pjan(women: int, men: int) -> bytes:
 	}).encode()
 
 
+class Aland(unittest.TestCase):
+	def read(self, answer: dict[str, Any]) -> tuple[int, int]:
+		with tempfile.TemporaryDirectory() as cache:
+			(Path(cache) / "asub-BE001-2025.json").write_text(json.dumps(answer))
+			result: tuple[int, int] = sex_population.aland(cache)
+			return result
+
+	def answer(self, texts: dict[str, str]) -> dict[str, Any]:
+		return {"id": ["år", "kön"], "size": [1, 2], "dimension": {"kön": {"category": {"index": {"2": 0, "1": 1}, "label": texts}}}, "value": [15572, 15264]}
+
+	def test_it_reads_the_women_and_men_of_aland(self) -> None:
+		self.assertEqual(self.read(self.answer({"2": "Kvinnor", "1": "Män"})), (15572, 15264))
+
+	def test_sexes_labelled_the_other_way_exit(self) -> None:
+		with self.assertRaises(SystemExit):
+			self.read(self.answer({"2": "Män", "1": "Kvinnor"}))
+
+
 class Eurostat(unittest.TestCase):
 	def test_it_reads_the_women_and_men_of_a_country(self) -> None:
 		with mock.patch.object(sex_population.source, "fetch", return_value=demo_pjan(6012626, 5870869)):
