@@ -2,6 +2,7 @@ package names
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
@@ -38,7 +39,7 @@ func refuseDrawnApart(nr nameRead) error {
 // a constantLeaf.
 func sharedDraw(pick pickReads, target tree.NameTarget, above []string) (by string, shares bool) {
 	for w := walkFrom(target.Start(), target.Tail()); ; w.step() {
-		key := keyOf(above, w.walked())
+		key := tree.KeyOf(slices.Concat(above, w.walked()))
 		by, addressed := pick.addresser(key)
 		if !addressed {
 			// The first name's pick holds a draw of a level only where a read of that name

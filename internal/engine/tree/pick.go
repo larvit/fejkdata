@@ -21,7 +21,8 @@ import "github.com/larvit/fejkdata/internal/grammar"
 type PickKey string
 
 // Under puts rel beneath k, so PickKey("a").Under("b") is "a.b". Here k is the key of what renders
-// and rel a key from a fresh read's levels.
+// and rel a key from a fresh read's levels. Such a key opens with the read's head, a field's name
+// and never a selector or a "..", so the dot between them is the one KeyOf writes.
 func (k PickKey) Under(rel PickKey) PickKey {
 	if k == "" {
 		return rel
@@ -29,12 +30,18 @@ func (k PickKey) Under(rel PickKey) PickKey {
 	return k + "." + rel
 }
 
+// KeyOf is the key of the level at path, the segments leading down to it from where a pick's keys
+// start. It is the one function that spells a key from segments, so a key the name fence builds
+// from a walk of the tree is the key a read's levels hold: a selector attaches to the name before
+// it, as in "region[01].town".
+func KeyOf(path []string) PickKey { return PickKey(grammar.JoinSegments(path)) }
+
 // NamedLevels is the levels of a read through a name, whose path runs from its target's start: the
 // key of that start, "", then the key of each longer prefix of path, shortest first.
 func NamedLevels(path []string) []PickKey {
 	levels := make([]PickKey, len(path)+1)
 	for i := range levels {
-		levels[i] = PickKey(grammar.JoinSegments(path[:i]))
+		levels[i] = KeyOf(path[:i])
 	}
 	return levels
 }

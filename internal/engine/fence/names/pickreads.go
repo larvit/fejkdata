@@ -2,7 +2,6 @@ package names
 
 import (
 	"slices"
-	"strings"
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
@@ -53,9 +52,9 @@ func (p pickReads) addresses(r *tree.Read, key tree.PickKey) bool {
 func (p pickReads) keyAt(path []string) tree.PickKey {
 	tail := p.binding.Target().Tail()
 	if len(tail) > 0 && grammar.IsSelector(tail[0]) {
-		return keyOf(tail[:1], path)
+		return tree.KeyOf(slices.Concat(tail[:1], path))
 	}
-	return keyOf(path)
+	return tree.KeyOf(path)
 }
 
 // spellingOf is how to read level, a key in the pick, through the name.
@@ -67,9 +66,4 @@ func (p pickReads) spellingOf(level tree.PickKey) string {
 		panic(invariant.Broken("level %q of name %q is not a path under its binding", level, b.Name()))
 	}
 	return grammar.JoinSegments(append([]string{b.Name()}, segs[bound:]...))
-}
-
-// keyOf joins the path segments in parts, in order, into the key a pick keeps that level under.
-func keyOf(parts ...[]string) tree.PickKey {
-	return tree.PickKey(strings.Join(slices.Concat(parts...), "."))
 }
