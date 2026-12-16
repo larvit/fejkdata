@@ -38,6 +38,7 @@
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
+| 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 618 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -866,6 +867,12 @@ Touches:
 Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
 
 This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
+
+### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
+
+On 2026-12-16 the `npm-package-lowest` stage, Node 22.3.0, printed test 56 of 178 and then nothing for 33 minutes, until the run was cancelled. The job normally takes 6 minutes. The stage passed locally in 55 s and on the rerun, so the cause is unknown.
+
+`Dockerfile` runs `node --test` with no time limit, in that stage and in `npm-package`. Node's `--test-timeout` flag limits a test that yields to the event loop; a test stuck in synchronous WebAssembly needs a limit around the process, such as `timeout`.
 
 ### 244. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
 
