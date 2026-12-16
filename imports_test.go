@@ -138,6 +138,18 @@ func TestEveryListedPackageExists(t *testing.T) {
 	}
 }
 
+func TestEachModuleOfTheShippedDataProvesItselfInItsOwnFolder(t *testing.T) {
+	moduletest := moduleNamedInGoMod(t) + "/internal/moduletest"
+	eachPackage(t, func(dir string, pkg *build.Package) {
+		if dir == "data" || !isShippedData(dir) {
+			return
+		}
+		if !slices.Contains(pkg.XTestGoFiles, "module_test.go") || !slices.Contains(pkg.XTestImports, moduletest) {
+			t.Errorf("%s has no module_test.go that proves the module with internal/moduletest, as data/da_DK/module_test.go does", dir)
+		}
+	})
+}
+
 func isShippedData(dir string) bool { return dir == "data" || strings.HasPrefix(dir, "data/") }
 
 // mayImportShippedData reports whether dir may import rel, a package under data/. The data package

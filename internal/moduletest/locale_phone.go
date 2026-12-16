@@ -197,7 +197,7 @@ var phoneTests = []localeTest{
 			})
 		}
 	}},
-	{"PhoneSubscriberLengthIsWhatTheRowsSubscriberDraws", drawsSubscribersOfATable, func(t *testing.T, l Locale) {
+	{"PhoneSubscriberLengthIsWhatTheRowsSubscriberDraws", weighsPhoneLengths, func(t *testing.T, l Locale) {
 		for table := range l.PhoneTables.LengthChoice {
 			t.Run(table, func(t *testing.T) {
 				rows := fejktest.TSVRows(t, l.FS, table+".tsv")

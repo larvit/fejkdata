@@ -49,8 +49,19 @@ func (m Module) categories(t *testing.T) []string {
 	return paths
 }
 
-// Prove checks that each category of m loads first on a generator of its own, and renders.
+// Prove proves a module that is neither a locale nor a geo module.
 func Prove(t *testing.T, m Module) {
+	if strings.HasPrefix(m.Namespace, "geo.") {
+		t.Errorf("%s is a geo module: prove it with ProveGeo", m.Namespace)
+	}
+	if strings.Contains(m.Namespace, "_") {
+		t.Errorf("%s is a locale: prove it with ProveLocale", m.Namespace)
+	}
+	m.drawEachCategory(t)
+}
+
+// drawEachCategory checks that each category of m loads first on a generator of its own, and renders.
+func (m Module) drawEachCategory(t *testing.T) {
 	for _, category := range m.categories(t) {
 		t.Run("Loads/"+category, func(t *testing.T) {
 			t.Parallel()

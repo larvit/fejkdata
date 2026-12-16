@@ -26,7 +26,6 @@ func (m Module) ACompanysRegisteredBesideTheCompanyIsRefused(t *testing.T) {
 	}
 }
 
-// ACompanyLoadsWhereItsRegisteredIsNotReadBesideIt TODO
 func (m Module) ACompanyLoadsWhereItsRegisteredIsNotReadBesideIt(t *testing.T) {
 	t.Parallel()
 	f := m.Generator(t, fejkdata.WithSeed(3))
