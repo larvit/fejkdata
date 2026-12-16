@@ -81,6 +81,7 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"a name bound to a plain draw leaves out a weight 0":  {`{/weighed as k}{k}`, ``, 2},
 		"a name bound to a plain draw reads a column":         {`{/weighed as k}{k.code}`, ``, 2},
 		"a name bound to a selector counts a row of weight 0": {`{/picked[Beta] as k}{k.code}`, ``, 5},
+		"a bare name bound to a selector counts it too":       {`{/picked[Beta] as k}{k}`, ``, 5},
 		"a format's read of its own table draws another row":  {`{/self}`, ``, 9},
 		"a name bound to a unique draw prints a member":       {`{/letters unique 2 as k}{k[1]}`, ``, 4},
 		"alternatives add up":                                 {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, 5},

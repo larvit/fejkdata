@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"math"
 	"slices"
-	"strings"
 
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -79,23 +78,14 @@ func (p poolCount) count(n tree.Node) Pool {
 	return v
 }
 
-// of is the count of read a: pinned where a pins its row, and drawn where it draws it.
+// of is the count of read a: pinned where a pins its row, and drawn where it draws it. A name bound
+// to a plain draw, such as {/weighed as k}, draws its row: its read pins one only through a selector
+// or a step up.
 func (p poolCount) of(a tree.Read) poolCount {
-	p.pinned = bindsPinned(a) || slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
+	p.pinned = slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
 		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent
 	})
 	return p
-}
-
-// bindsPinned is true of a read through a name whose bind may pin a row of weight 0: a bind of a
-// reference up a level or of a selected row. A plain draw, such as {/weighed as k}, never reaches
-// a row of weight 0.
-func bindsPinned(a tree.Read) bool {
-	if a.Kind() != tree.NamedRead {
-		return false
-	}
-	b := a.Named()
-	return strings.HasPrefix(b.Ref(), "..") || grammar.HasSelector(b.Target().Tail())
 }
 
 func (p poolCount) countNode(n tree.Node) Pool {
