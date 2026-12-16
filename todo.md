@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 836 | 0.10.0 |  | decision | **Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.** | 2 | 1 | 1 | 2 | 3 | 4 by 2, 11 by 2 | 17.9 |
 | 01a27cd3-4f54-75f8-92e6-0be4ec18b940 | 0.10.0 |  |  | **Make the README's `ids.json` example print what the CLI prints for its command.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3 | 12.5 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 16.5 |
@@ -385,46 +384,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 836. Remove `email.unique` and `username.unique` from every locale, since a column's `"unique": true` keeps any category's values apart.
-
-The maintainer chose on 2026-12-08: once item 834 ships, a column marked `unique` does what these two paths did, for every category, so they go. They came after v0.9.0 and never shipped in a release, so removing them breaks nobody; the CHANGELOG's `## Unreleased` entry that adds them goes, rather than a Breaking line.
-
-- The README's paragraph on them and its `ids.json` example show `"unique": true` on an `email` and a `username` column instead, and the example for a second run into a loaded table keeps its `calc` offset over a `{seq()}`, which `unique` doesn't cover.
-- `data/locale_unique_test.go` tests item 834's column on each locale's `email` and `username` at a row count its pool allows, or goes where 834's tests cover that.
-- `docs/shipped-paths.md` loses the two paths' rows.
-- Item 834 reads `"unique"` as the option only where its value is `true` or `false`, since these two files hold a field named `unique`. Once they are gone, add `unique` to `isOption` in `internal/engine/load`, so a field of that name is refused as a `datatype` field is, and drop `takeUnique`'s test of the value's type and the README's sentence about it.
-
-Touches:
-
-- `data/da_DK/email.json`: `unique` (small)
-- `data/da_DK/username.json`: `unique` (small)
-- `data/de_DE/email.json`: `unique` (small)
-- `data/de_DE/username.json`: `unique` (small)
-- `data/en_US/email.json`: `unique` (small)
-- `data/en_US/username.json`: `unique` (small)
-- `data/et_EE/email.json`: `unique` (small)
-- `data/et_EE/username.json`: `unique` (small)
-- `data/fi_FI/email.json`: `unique` (small)
-- `data/fi_FI/username.json`: `unique` (small)
-- `data/fr_FR/email.json`: `unique` (small)
-- `data/fr_FR/username.json`: `unique` (small)
-- `data/lt_LT/email.json`: `unique` (small)
-- `data/lt_LT/username.json`: `unique` (small)
-- `data/lv_LV/email.json`: `unique` (small)
-- `data/lv_LV/username.json`: `unique` (small)
-- `data/nb_NO/email.json`: `unique` (small)
-- `data/nb_NO/username.json`: `unique` (small)
-- `data/nn_NO/email.json`: `unique` (small)
-- `data/nn_NO/username.json`: `unique` (small)
-- `data/sv_SE/email.json`: `unique` (small)
-- `data/sv_SE/username.json`: `unique` (small)
-- `data/locale_unique_test.go`
-- `README.md`: `### Records`, `### Load into a database`, `### Options and fields`
-- `docs/shipped-paths.md`
-- `CHANGELOG.md`: `## Unreleased` (small)
-- `internal/engine/load/unique.go`: `takeUnique` (small)
-- `internal/engine/load/template.go`: `isOption` (small)
 
 ### 01a27cd3-4f54-75f8-92e6-0be4ec18b940. Make the README's `ids.json` example print what the CLI prints for its command.
 
