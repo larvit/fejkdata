@@ -164,6 +164,7 @@ LOCALES = {
 	"nb_NO": (norway, "kvinne", "mann"),
 	"nl_BE": (eurostat("BE"), "vrouw", "man"),
 	"nl_NL": (eurostat("NL"), "vrouw", "man"),
+	"pl_PL": (eurostat("PL"), "kobieta", "mężczyzna"),
 	"pt_PT": (eurostat("PT"), "mulher", "homem"),
 	"sv_SE": (sweden, "kvinna", "man"),
 }

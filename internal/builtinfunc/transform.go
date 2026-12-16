@@ -81,14 +81,14 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 }
 
 // asciiFolds maps Latin letters with diacritics or ligatures, and the Bulgarian and Greek alphabets, to ASCII. The Vietnamese rows after ẞ hold Ơ, Ư
-// and U+1EA0 to U+1EF9, each folded to the first letter of its full canonical decomposition in Unicode 17.0.
+// and U+1EA0 to U+1EF9, and the row after them Ǎ, Ǧ, Ș and Ț, each folded to the first letter of its full canonical decomposition in Unicode 17.0.
 // The Cyrillic rows are the Streamlined System of the 2009 Law on Transliteration. The Greek rows are ELOT 743's, letter by letter, except that υ is u.
 //
 // A name that loses letters doesn't look real (goal 4.2), so a row is added rather than a letter dropped. Every row maps a
 // letter to letters and comes from one of four sources. Valid while that holds.
 //   - ruby-i18n's default transliteration table (lib/i18n/backend/transliterator.rb), for the Latin letters. Its ŉ stays
 //     out: it maps to 'n, which carries an apostrophe.
-//   - Unicode's decomposition, for the Vietnamese letters ruby-i18n lacks, so Nguyễn isn't Nguyn.
+//   - Unicode's decomposition, for letters ruby-i18n lacks, such as Vietnamese ones and Romanian ș, so Nguyễn isn't Nguyn.
 //   - Bulgaria's law, for the 30 letters of the Bulgarian alphabet. Other Cyrillic letters, such as ё, are still dropped,
 //     since no shipped name holds a Russian or Serbian one. The law writes ия at the end of a word as ia, which a table of
 //     letters can't, so Мария is Mariya.
@@ -137,6 +137,7 @@ var asciiFolds = map[rune]string{
 	'Ụ': "U", 'ụ': "u", 'Ủ': "U", 'ủ': "u", 'Ứ': "U", 'ứ': "u", 'Ừ': "U", 'ừ': "u",
 	'Ử': "U", 'ử': "u", 'Ữ': "U", 'ữ': "u", 'Ự': "U", 'ự': "u", 'Ỳ': "Y", 'ỳ': "y",
 	'Ỵ': "Y", 'ỵ': "y", 'Ỷ': "Y", 'ỷ': "y", 'Ỹ': "Y", 'ỹ': "y",
+	'Ǎ': "A", 'ǎ': "a", 'Ǧ': "G", 'ǧ': "g", 'Ș': "S", 'ș': "s", 'Ț': "T", 'ț': "t",
 	'А': "A", 'Б': "B", 'В': "V", 'Г': "G", 'Д': "D", 'Е': "E", 'Ж': "Zh", 'З': "Z",
 	'И': "I", 'Й': "Y", 'К': "K", 'Л': "L", 'М': "M", 'Н': "N", 'О': "O", 'П': "P",
 	'Р': "R", 'С': "S", 'Т': "T", 'У': "U", 'Ф': "F", 'Х': "H", 'Ц': "Ts", 'Ч': "Ch",

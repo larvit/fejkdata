@@ -1507,18 +1507,18 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 25 more
+## `sv_SE/birth-number.tsv` and 26 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
   `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
   `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
-  `mt_MT/title.tsv`, `misc/car.tsv`
+  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
   `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
-  `it_IT/title.tsv` and `mt_MT/title.tsv` have no source,
+  `it_IT/title.tsv`, `mt_MT/title.tsv` and `pl_PL/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
   `bg_BG/title.tsv` holds the abbreviations that the Bulgarian Wikipedia's page "Абревиатура" and the
@@ -1629,13 +1629,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 26 more
+## `sv_SE/sex.tsv` and 27 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
-  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pt_PT/sex.tsv`
+  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pl_PL/sex.tsv`, `pt_PT/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1643,8 +1643,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands and Portugal on
-  1 January 2025, a figure Eurostat marks provisional for France; the
+  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland and Portugal on
+  1 January 2025, a figure Eurostat marks provisional for France and estimated and provisional for
+  Poland; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
@@ -1654,8 +1655,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
-  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Portugal and
-  Finland;
+  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal
+  and Finland;
   Statistics Greenland's "Data and content may be used with attribution."; public domain; the
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
   for the United Kingdom
@@ -1664,7 +1665,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
   2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for
   Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta, and 16 December 2026 for
-  the Netherlands and Portugal;
+  the Netherlands, Poland and Portugal;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required; "Source: Office for National Statistics licensed under the
   Open Government Licence v3.0", with a link to the licence's text
@@ -1699,6 +1700,29 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Licence: CC BY 4.0
 - Attribution: "Språkbanken (2017). SALDO's morphology. https://doi.org/10.23695/agcm-ny22"
 - Rebuild: `data-import/word-se.py`
+
+## `pl_PL/pesel.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Poland in 2025: 36,488,827 people aged 0 to 99, 6,584,469 of them
+  under 18, 22,245,983 aged 18 to 64 and 7,658,375 aged 65 to 99, figures Eurostat marks estimated
+  and provisional, read on 16 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026"
+- Rebuild: hand-written
+
+## `pl_PL/first-name.tsv`, `last-name.tsv`
+
+- Source: the name counts of the PESEL register on 20 January 2026, of living people, from
+  dane.gov.pl's datasets [Lista imion występujących w rejestrze
+  PESEL](https://dane.gov.pl/pl/dataset/1667) and [Nazwiska występujące w rejestrze
+  PESEL](https://dane.gov.pl/pl/dataset/1681)
+- Licence: CC0 1.0, as each dataset states
+- Attribution: none required
+- Rebuild: `data-import/names-pl.py`
 
 ## Unicode License v3
 
