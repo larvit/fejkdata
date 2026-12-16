@@ -4600,3 +4600,28 @@ Read most (opens and searches):
 - `data/sv_SE/email.json` 1
 - `docs/score-anchors.md` 1
 - `internal/engine/record.go` 1
+
+## Reading cost, chunk 57ea5ac2ca83, finished 2026-12-16T12:38:46Z
+
+440049 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data_test.go` 7
+- `docs/decisions.md` 5
+- `data-import/sex_population_test.py` 4
+- `data/locales_test.go` 4
+- `data-import/names-be.py` 3
+- `README.md` 2
+- `data-import/names-is.py` 2
+- `data-import/sex-population.py` 2
+- `data-import/tsv.py` 2
+- `CHANGELOG.md` 1
+
+## Reading cost, chunk 74189e2d97a3, finished 2026-12-16T13:36:03Z
+
+80356 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/load/record.go` 1
