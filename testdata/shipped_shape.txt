@@ -2287,6 +2287,9 @@ mt_MT.first-name	format "{name}"	name name	weight count	parent sex	columns name 
 mt_MT.first-name.count	string
 mt_MT.first-name.name	string
 mt_MT.first-name.sex	string
+mt_MT.identity-card-number	format "{identitycardnumber(island,birth)}"	columns island birth
+mt_MT.identity-card-number.birth	string
+mt_MT.identity-card-number.island	string
 mt_MT.last-name	format "{name}"	key name	weight count	columns name count
 mt_MT.last-name.count	string
 mt_MT.last-name.name	string

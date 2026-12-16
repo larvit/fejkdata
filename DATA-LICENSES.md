@@ -19,7 +19,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `bg_BG/first-name.tsv`, `last-name.tsv`
 
@@ -129,7 +129,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `de_DE/company.json`, `company-coined.json`, `company-word.json`
 
@@ -220,7 +220,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `el_CY/first-name.tsv`, `last-name.tsv`
 
@@ -246,7 +246,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `el_GR/first-name.tsv`, `last-name.tsv`
 
@@ -406,7 +406,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [principles of dissemination](https://stat.ee/en/statistics-estonia/about-us/strategy/principles-dissemination-official-statistics)
   state for its open data
 - Attribution: "Source: Statistics Estonia"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `et_EE/phone.json`
 
@@ -466,7 +466,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   June 2026, a population of 5,652,881 at the end of 2025, 1,347,494 of them aged 65 or over
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: "Source: Statistics Finland"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `fi_FI/phone-fixed-prefix.tsv`, `phone-mobile-prefix.tsv`, `phone-subscriber.json`
 
@@ -554,7 +554,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Licence: [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) state
 - Attribution: "Source : Insee, Bilan démographique 2025"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `fr_FR/phone-fixed-prefix.tsv`, `phone-mobile-prefix.tsv`
 
@@ -617,7 +617,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 8 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `geo/DE/region.tsv`, `municipality.tsv`, `locality.tsv`, `postal-code.tsv`
 
@@ -972,7 +972,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `is_IS/first-name.tsv`, `last-name.tsv`
 
@@ -1010,7 +1010,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `it_IT/codice-fiscale.json`
 
@@ -1022,7 +1022,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 7 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `it_IT/first-name.tsv`, `last-name.tsv`
 
@@ -1151,7 +1151,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `lv_LV/personas-kods.json`
 
@@ -1163,7 +1163,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `lv_LV/phone.json`
 
@@ -1314,6 +1314,22 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Copyright © 2020 Kiko Beats"
 - Rebuild: `data-import/useragent.py`
 
+## `mt_MT/identity-card-number.json`
+
+- Source: the weights of its three age bands and two islands: [Eurostat](https://ec.europa.eu/eurostat)'s
+  tables [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table),
+  "Population on 1 January by age and sex", for Malta in 2025: 574,176 people aged 0 to 99, 83,413 of
+  them under 18, 384,928 aged 18 to 64 and 105,835 aged 65 to 99; and
+  [demo_r_pjanaggr3](https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table),
+  "Population on 1 January by broad age group, sex and NUTS 3 region", for 2025: 532,997 people on the
+  island of Malta and 41,253 on Gozo and Comino. Both read on 16 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table and
+  https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table, 16 December 2026"
+- Rebuild: hand-written
+
 ## `mt_MT/first-name.tsv`, `last-name.tsv`
 
 - Source: a language model's recall of names common in Malta. No open table of Maltese name counts was
@@ -1338,7 +1354,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   and the odd digits for a man's last individ digit and the even for a woman's
 - Licence: none stated, facts only
 - Attribution: none required
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `nb_NO/company-word.tsv`, `nb_NO/company-coined.json`, `nb_NO/company.json`
 
@@ -1415,7 +1431,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   the European Commission's [reuse policy](https://eur-lex.europa.eu/eli/dec/2011/833/oj)
 - Attribution: "Source: Eurostat,
   https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `nl_NL/first-name.tsv`, `last-name.tsv`
 
@@ -1488,7 +1504,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   degree's and title's abbreviations, and `car.tsv` waits for an international source (goal 4.1)
 - Licence: —
 - Attribution: —
-- Rebuild: —
+- Rebuild: curated
 
 ## `sv_SE/bloodtype.tsv`
 
@@ -1498,7 +1514,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [1177](https://www.1177.se/liv--halsa/sa-fungerar-kroppen/blodgrupper/)
 - Licence: facts
 - Attribution: none required
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `sv_SE/car.tsv`
 
@@ -1536,7 +1552,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   every Sunday; the codes are ours
 - Licence: facts
 - Attribution: none required
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `sv_SE/licenseplate-letters.tsv`
 
@@ -1567,7 +1583,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   and I evenly, which is our choice
 - Licence: [CC BY 2.5 SE](https://creativecommons.org/licenses/by/2.5/se/)
 - Attribution: "Källa: Bolagsverket"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `sv_SE/personnummer-date.json`, `personnummer-12.json`
 
@@ -1575,7 +1591,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   BE0101A/BefolkningNy, at the end of 2024, computed from single-year ages; the bands are ours
 - Licence: CC0 1.0
 - Attribution: "Källa: SCB"
-- Rebuild: —
+- Rebuild: hand-written
 
 ## `sv_SE/phone-area.tsv`
 

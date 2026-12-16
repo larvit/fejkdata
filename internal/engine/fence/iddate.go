@@ -2,6 +2,8 @@ package fence
 
 import (
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/engine/load"
@@ -9,32 +11,45 @@ import (
 	"github.com/larvit/fejkdata/internal/grammar"
 )
 
-// dateProof proves that text is a date an id call can use, in one of two ways. An operand is one
-// day of the years first to last written in layout and nothing else. Completed text, which the call's template
-// printed before it, has digits ending in a day of any year written in layout.
-type dateProof struct {
+// textProof proves that text is one an id call can use, in one of three ways. A word operand is one
+// of words and nothing else. A date operand is one day of the years first to last written in layout
+// and nothing else. Completed text, which the call's template printed before it, has digits ending
+// in a day of any year written in layout.
+type textProof struct {
 	seen      map[any]bool // the nodes and name bindings being proven, so a cycle ends
 	proven    map[tree.Node]bool
+	words     []string // nil where the text is a date
 	layout    string
 	completed bool
 	first     int // the first and last year of a day an operand may name
 	last      int
 }
 
-// checkIDDates refuses an id call whose date operand is not proven a day the call can use: fixed
-// text naming one, or a date call printing in builtinfunc.IDDateLayout, read directly, through a
-// nested template or from a table column.
-func checkIDDates(o tree.Op) error {
+// checkIDOperands refuses an id call whose date or word operand is not proven one the call can use:
+// fixed text naming it, or, for a date, a date call printing in builtinfunc.IDDateLayout. Either may
+// be read directly, through a nested template or from a table column.
+func checkIDOperands(o tree.Op) error {
 	if o.Token().Kind != grammar.BuiltinCall {
 		return nil
 	}
-	first, last := builtinfunc.IDDateYears(o.Token().Fn)
-	p := dateProof{seen: map[any]bool{}, proven: map[tree.Node]bool{}, layout: builtinfunc.IDDateLayout, first: first, last: last}
 	for i, need := range builtinfunc.Needs(o.Token().Fn) {
-		if need != builtinfunc.NeedsDate {
-			continue
+		if err := checkIDOperand(o.Token().Fn, need, o.Operands()[i]); err != nil {
+			return err
 		}
-		d := o.Operands()[i]
+	}
+	return nil
+}
+
+func checkIDOperand(fn string, need builtinfunc.Need, d tree.Read) error {
+	p := textProof{seen: map[any]bool{}, proven: map[tree.Node]bool{}, words: builtinfunc.Words(need)}
+	switch {
+	case p.words != nil:
+		if why := p.read(d); why != "" {
+			return fmt.Errorf(`%s is not always %s: %s; read a field such as ["%s"]`, d.Spelling(), strings.Join(p.words, " or "), why, strings.Join(p.words, `","`))
+		}
+	case need == builtinfunc.NeedsDate:
+		p.layout = builtinfunc.IDDateLayout
+		p.first, p.last = builtinfunc.IDDateYears(fn)
 		if why := p.read(d); why != "" {
 			return fmt.Errorf("%s is not proven a date written %s: %s; write one such as 19680528, or read a field whose format is {born(min,max,'%[2]s')} or {date(from,to,'%[2]s')}", d.Spelling(), builtinfunc.IDDateLayout, why)
 		}
@@ -44,7 +59,7 @@ func checkIDDates(o tree.Op) error {
 
 // read proves a, which prints one value or its where clause's fallback, unless it reads a
 // unique draw's members joined.
-func (p dateProof) read(a tree.Read) string {
+func (p textProof) read(a tree.Read) string {
 	if a.ReadsJoined() {
 		return fmt.Sprintf("{%s} joins several values", a.Spelling())
 	}
@@ -56,7 +71,7 @@ func (p dateProof) read(a tree.Read) string {
 
 // fallback proves what a prints in place of a value, where it reads a name whose where clause
 // may leave none: the clause's fallback, or an empty string where it names none.
-func (p dateProof) fallback(a tree.Read) string {
+func (p textProof) fallback(a tree.Read) string {
 	if a.Kind() != tree.NamedRead {
 		return ""
 	}
@@ -75,7 +90,7 @@ func (p dateProof) fallback(a tree.Read) string {
 	return p.fixed(v.Fallback().Text())
 }
 
-func (p dateProof) nodes(nodes []tree.Node) string {
+func (p textProof) nodes(nodes []tree.Node) string {
 	for _, n := range nodes {
 		if why := p.node(n); why != "" {
 			return why
@@ -84,7 +99,7 @@ func (p dateProof) nodes(nodes []tree.Node) string {
 	return ""
 }
 
-func (p dateProof) node(n tree.Node) string {
+func (p textProof) node(n tree.Node) string {
 	if p.seen[n] {
 		return "it reads itself"
 	}
@@ -98,7 +113,7 @@ func (p dateProof) node(n tree.Node) string {
 	return why
 }
 
-func (p dateProof) contents(n tree.Node) string {
+func (p textProof) contents(n tree.Node) string {
 	switch n := n.(type) {
 	case *tree.Choice:
 		return p.nodes(n.Items())
@@ -110,9 +125,9 @@ func (p dateProof) contents(n tree.Node) string {
 	return "it renders a table's row or a null"
 }
 
-// template proves a template that renders one date as an operand: fixed text, a date call, or a
+// template proves a template that renders one text as an operand: fixed text, a date call, or a
 // read of one. Completed text may hold more, so its template is proven by where its text ends.
-func (p dateProof) template(t *tree.Template) string {
+func (p textProof) template(t *tree.Template) string {
 	if p.completed && t.Repeat() >= 1 {
 		return p.textEnd(t.Compiled().Ops(), fmt.Sprintf("%q holds no digit", t.Format()))
 	}
@@ -128,7 +143,7 @@ func (p dateProof) template(t *tree.Template) string {
 // textEnd proves the last op that may print a digit, since the text's last digits are that op's.
 // A literal without a digit and a token binding a name print none; noDigit is why the text is no
 // date where every op is one of those.
-func (p dateProof) textEnd(ops []tree.Op, noDigit string) string {
+func (p textProof) textEnd(ops []tree.Op, noDigit string) string {
 	for i := len(ops) - 1; i >= 0; i-- {
 		if !printsNoDigit(ops[i].Token()) {
 			return p.op(ops[i])
@@ -141,7 +156,7 @@ func printsNoDigit(tok grammar.Token) bool {
 	return tok.Kind == grammar.NameBind || (tok.Kind == grammar.LiteralRun && builtinfunc.DigitCount(tok.Lit) == 0)
 }
 
-func (p dateProof) op(o tree.Op) string {
+func (p textProof) op(o tree.Op) string {
 	tok := o.Token()
 	switch {
 	case tok.Kind == grammar.LiteralRun:
@@ -154,7 +169,7 @@ func (p dateProof) op(o tree.Op) string {
 	return fmt.Sprintf("it renders {%s}", tok.Body)
 }
 
-func (p dateProof) reads(reads []tree.Read) string {
+func (p textProof) reads(reads []tree.Read) string {
 	for _, a := range reads {
 		if why := p.read(a); why != "" {
 			return why
@@ -169,10 +184,10 @@ func readsOneValue(tok grammar.Token) bool {
 	return tok.Kind == grammar.PathRead && tok.Where == nil && tok.Unique == nil
 }
 
-func (p dateProof) dateCall(tok grammar.Token) string {
+func (p textProof) dateCall(tok grammar.Token) string {
 	layout, isDate := builtinfunc.DateLayout(tok.Fn, tok.Args)
 	switch {
-	case !isDate:
+	case !isDate || p.words != nil:
 		return fmt.Sprintf("it renders {%s}", tok.Body)
 	case layout != p.layout:
 		return fmt.Sprintf("it prints in '%s'", layout)
@@ -183,7 +198,7 @@ func (p dateProof) dateCall(tok grammar.Token) string {
 }
 
 // column proves a table column over every cell it may render.
-func (p dateProof) column(c *tree.TableColumn) string {
+func (p textProof) column(c *tree.TableColumn) string {
 	for r := 0; r < c.Table().Rows().Len(); r++ {
 		why := ""
 		if cell := c.Table().CellTemplate(r, c.Index()); cell != nil {
@@ -198,7 +213,17 @@ func (p dateProof) column(c *tree.TableColumn) string {
 	return ""
 }
 
-func (p dateProof) fixed(text string) string {
+func (p textProof) word(text string) string {
+	if !slices.Contains(p.words, text) {
+		return fmt.Sprintf("it may print %q", text)
+	}
+	return ""
+}
+
+func (p textProof) fixed(text string) string {
+	if p.words != nil {
+		return p.word(text)
+	}
 	if p.completed {
 		if !builtinfunc.EndsInDate(text, p.layout) {
 			return fmt.Sprintf("%q does not end in a day written %s", text, p.layout)

@@ -50,6 +50,65 @@ func TestAnIdCallRefusesAnOperandNotProvenUsable(t *testing.T) {
 	}
 }
 
+func TestIdentityCardNumberRefusesAnIslandNotProvenMaltaOrGozo(t *testing.T) {
+	var tmpls []string
+	for _, i := range []string{
+		`""`, `"malta"`, `"GOZO"`, `"M"`, `"Gozo "`, `"on Malta"`, `"{int(0,1)}"`, `["Malta","Comino"]`,
+		`{"format":"{e}","e":"Comino"}`, `{"format":"{e unique 2 joined ','}","e":["Malta","Gozo"]}`,
+	} {
+		tmpls = append(tmpls, `{"format":"{identitycardnumber(i,d)}","d":"19680528","i":`+i+`}`)
+	}
+	tmpls = append(tmpls, `{"format":"{f as q}{e where not q else 'zz' as i}{identitycardnumber(i,d)}","d":"19680528","f":"Malta","e":["Malta","Gozo"]}`)
+	for _, tmpl := range tmpls {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not always Gozo or Malta") {
+				t.Errorf("compile(%s) = %v, want an error saying the island is not always Gozo or Malta", tmpl, err)
+			}
+		})
+	}
+}
+
+func TestIdentityCardNumberRefusesADateNotProven(t *testing.T) {
+	for _, d := range []string{`""`, `"1968-05-28"`, `"21000101"`, `"{born(0,99,'060102')}"`} {
+		tmpl := `{"format":"{identitycardnumber(i,d)}","i":"Malta","d":` + d + `}`
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), "is not proven a date written 20060102") {
+				t.Errorf("compile(%s) = %v, want an error saying the date is not proven", tmpl, err)
+			}
+		})
+	}
+}
+
+func TestIdentityCardNumberRefusalNamesTheCallAnOperandRenders(t *testing.T) {
+	for _, tc := range []struct{ island, birth, want string }{
+		{`"{born(0,0,'20060102')}"`, `"19680528"`, "it renders {born(0,0,'20060102')}"},
+		{`"Malta"`, `"{int(0,1)}"`, "it renders {int(0,1)}"},
+	} {
+		tmpl := `{"format":"{identitycardnumber(i,d)}","i":` + tc.island + `,"d":` + tc.birth + `}`
+		if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("compile(%s) = %v, want an error saying %s", tmpl, err, tc.want)
+		}
+	}
+}
+
+func TestIdentityCardNumberLoadsAnIslandProvenMaltaOrGozo(t *testing.T) {
+	var tmpls []string
+	for _, i := range []string{
+		`"Malta"`, `"Gozo"`, `["Malta","Gozo"]`, `[{"format":"Malta","weight":9},{"format":"Gozo","weight":1}]`,
+		`{"format":"{e}","e":["Malta","Gozo"]}`,
+	} {
+		tmpls = append(tmpls, `{"format":"{identitycardnumber(i,d)}","d":"{born(0,99,'20060102')}","i":`+i+`}`)
+	}
+	tmpls = append(tmpls, `{"format":"{f as q}{e where not q else 'Gozo' as i}{identitycardnumber(i,d)}","d":"19680528","f":"Malta","e":["Malta","Gozo"]}`)
+	for _, tmpl := range tmpls {
+		t.Run(tmpl, func(t *testing.T) {
+			if _, err := resolved(t, tmpl); err != nil {
+				t.Errorf("compile(%s) = %v, want it to load", tmpl, err)
+			}
+		})
+	}
+}
+
 func TestRodneCisloRefusesADayOutside1880To2053(t *testing.T) {
 	for _, d := range []string{
 		`"18000101"`, `"18791231"`, `"20540101"`, `"20991231"`, `["19680528","18791231"]`,

@@ -27,7 +27,7 @@ var digitNeeds = map[builtinfunc.Need]struct {
 func (p *valueProof) proveIDCalls(label string, t *tree.Template) error {
 	ops := t.Compiled().Ops()
 	for i, o := range ops {
-		err := checkIDDates(o)
+		err := checkIDOperands(o)
 		if err == nil {
 			err = checkIDCompleted(ops, i)
 		}

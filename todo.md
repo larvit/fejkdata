@@ -17,7 +17,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
-| 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -42,6 +41,7 @@
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
+| 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -429,20 +429,6 @@ Touches:
 - `npm-package/shipped-paths.d.ts`
 - `README.md`: `### Records` (small), `### Locale categories` (small)
 - `CHANGELOG.md`: `### Changed` (small)
-
-### 683. Add `mt_MT`'s national personal id, the identity card number.
-
-Format: 7 digits and a letter for island and century, with no check (https://en.wikipedia.org/wiki/Maltese_identity_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/mt_MT/.fejkdata.json`
-- `data/mt_MT/identity-card-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/identitycardnumber.go`
-- `docs/locales/mt_MT.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
 
@@ -946,6 +932,13 @@ Touches:
 - `README.md`: `### Unique` (small)
 - `docs/decisions.md`
 - `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a27ef8-e598-75d9-8661-545392b8b1c6. Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.
+
+Today the row says `d` loads as "a fixed day of 1800 to 2099, or a `date` or `born` call written `YYYYMMDD`", so a reader expects `{date(1700-01-01,1750-12-31,'YYYYMMDD')}` to load. It doesn't: `checkIDOperand` in `internal/engine/fence/iddate.go` takes the years from `builtinfunc.IDDateYears`, 1800 to 2099 for `egn`, and `textProof.dateCall` refuses a `date` call that `builtinfunc.DrawsOnlyYears` can't keep within them. Word it as the `{amka(x,d)}` row does: "a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`". Every other id row that takes a date (amka, asmenskodas, codicefiscale, identitycardnumber, isikukood, kennitala, nationalidentificationnumber, nationalregisternumber, personalidentificationnumber, personaskods, rodnecislo, socialinsurancenumber) already says so; `cpr`, `fnr` and `hetu` take no date operand.
+
+Touches:
+- `README.md`: `### Functions` (small)
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
@@ -3634,7 +3627,7 @@ A manual run diffs against `origin/main`, so on `main` itself it compares `HEAD`
 Since item 809, a run's table keeps the field of the parent's template that wrote each column, and `adddays`, a typed column and a typed column's `calc` prove the column by that field. Two reads are still proven by the rows the run happened to write, so one run loads under one seed and fails under another:
 
 - A parent that is a table, not a template with fields: `engine.WrittenBy` in `internal/engine/sources.go` doesn't record anything for it. Item 809's stability review reproduced a typed `calc` that fails under seed 1 and loads under seeds 2 to 8.
-- An id call over a parent's column, such as `personaskods`, and the digits a template writes before `fnr`: `dateProof.read` and `digitProof.read` in `internal/engine/fence` don't follow `TableColumn.WrittenBy`.
+- An id call over a parent's column, such as `personaskods`, and the digits a template writes before `fnr`: `textProof.read` and `digitProof.read` in `internal/engine/fence` don't follow `TableColumn.WrittenBy`.
 
 Prove both from what wrote the column: the parent table's own column, and the field behind a `/run` column in the date and digit proofs. Then drop the condition "whose parent is a template with fields" from the decision "One run writes several linked templates…".
 

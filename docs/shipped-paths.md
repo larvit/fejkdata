@@ -2544,7 +2544,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>mt_MT</code>, 23 paths</summary>
+<summary><code>mt_MT</code>, 26 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2552,6 +2552,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `mt_MT.first-name.count` | real | `12500` | a language model's recall of names common in Malta, not checked against a register |
 | `mt_MT.first-name.name` | real | `Yvonne` | a language model's recall of names common in Malta, not checked against a register |
 | `mt_MT.first-name.sex` | real | `f` | a language model's recall of names common in Malta, not checked against a register |
+| `mt_MT.identity-card-number` | valid | `9138269G` | the format Identità states, which has no check digit; no test series is published |
+| `mt_MT.identity-card-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
+| `mt_MT.identity-card-number.island` | real | `Gozo` | the weights are Eurostat's population by island from the table demo_r_pjanaggr3 |
 | `mt_MT.last-name` | real | `Xuereb` | a language model's recall of names common in Malta, not checked against a register |
 | `mt_MT.last-name.count` | real | `20000` | a language model's recall of names common in Malta, not checked against a register |
 | `mt_MT.last-name.name` | real | `Xuereb` | a language model's recall of names common in Malta, not checked against a register |
