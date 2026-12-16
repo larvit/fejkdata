@@ -37,32 +37,40 @@ def read(files: dict[str, str]) -> tuple[list[tuple[str, str, int]], list[tuple[
 class Tables(unittest.TestCase):
 	def test_a_first_name_and_sex_weigh_the_sum_over_three_towns(self) -> None:
 		firsts, _ = read({
-			"presov-first.xml": xml("Krstné meno", ("Mária", "žena", "3"), ("Alex", "muž", "1")),
-			"trencin-first.xml": xml("Krstné meno", ("Mária", "žena", "5"), ("Alex", "žena", "2")),
+			"presov-first.xml": xml("Krstné meno", ("Mária", "žena", "3"), ("Alex", "muž", "6")),
+			"trencin-first.xml": xml("Krstné meno", ("Mária", "žena", "5"), ("Alex", "žena", "8")),
 			"zvolen-first.json": zvolen(("Mária", "žena", "7")),
 		})
-		self.assertEqual(firsts, [("Alex", "f", 2), ("Alex", "m", 1), ("Mária", "f", 15)])
+		self.assertEqual(firsts, [("Alex", "f", 8), ("Alex", "m", 6), ("Mária", "f", 15)])
 
 	def test_a_last_name_and_sex_weigh_the_sum_over_two_towns(self) -> None:
 		_, lasts = read({
-			"presov-last.xml": xml("Priezvisko", ("Kováč", "muž", "3"), ("Kováčová", "žena", "4")),
+			"presov-last.xml": xml("Priezvisko", ("Kováč", "muž", "3"), ("Kováčová", "žena", "9")),
 			"trencin-last.xml": xml("Priezvisko", ("Kováč", "muž", "2")),
 		})
-		self.assertEqual(lasts, [("Kováč", "m", 5), ("Kováčová", "f", 4)])
+		self.assertEqual(lasts, [("Kováč", "m", 5), ("Kováčová", "f", 9)])
+
+	def test_a_name_and_sex_that_fewer_than_five_people_of_the_towns_bear_goes(self) -> None:
+		firsts, lasts = read({
+			"presov-first.xml": xml("Krstné meno", ("Ján", "muž", "2"), ("Ivo", "muž", "4")),
+			"trencin-first.xml": xml("Krstné meno", ("Ján", "muž", "3")),
+			"presov-last.xml": xml("Priezvisko", ("Kováč", "muž", "4"), ("Kováč", "žena", "1")),
+		})
+		self.assertEqual((firsts, lasts), ([("Ján", "m", 5)], []))
 
 	def test_the_label_for_a_name_not_determined_is_dropped(self) -> None:
 		firsts, lasts = read({
-			"presov-first.xml": xml("Krstné meno", ("neurčené", "muž", "1"), ("Neurčené", "muž", "1"), ("Ján", "muž", "1")),
+			"presov-first.xml": xml("Krstné meno", ("neurčené", "muž", "1"), ("Neurčené", "muž", "1"), ("Ján", "muž", "9")),
 			"presov-last.xml": xml("Priezvisko", ("Neurčené", "žena", "1"), ("Nezníková", "žena", "6")),
 		})
-		self.assertEqual((firsts, lasts), ([("Ján", "m", 1)], [("Nezníková", "f", 6)]))
+		self.assertEqual((firsts, lasts), ([("Ján", "m", 9)], [("Nezníková", "f", 6)]))
 
 	def test_runs_of_spaces_are_one_and_a_name_not_in_letters_is_dropped(self) -> None:
 		firsts, lasts = read({
-			"trencin-first.xml": xml("Krstné meno", ("Daniel  Tadeáš", "muž", "1"), ("Khalid S.A.", "muž", "1")),
-			"trencin-last.xml": xml("Priezvisko", ("da Silva", "muž", "1"), ("Jacko- Lysák", "muž", "1"), ("O’Brien", "muž", "2")),
+			"trencin-first.xml": xml("Krstné meno", ("Daniel  Tadeáš", "muž", "5"), ("Khalid S.A.", "muž", "5")),
+			"trencin-last.xml": xml("Priezvisko", ("da Silva", "muž", "5"), ("Jacko- Lysák", "muž", "5"), ("O’Brien", "muž", "6")),
 		})
-		self.assertEqual((firsts, lasts), ([("Daniel Tadeáš", "m", 1)], [("O'Brien", "m", 2), ("da Silva", "m", 1)]))
+		self.assertEqual((firsts, lasts), ([("Daniel Tadeáš", "m", 5)], [("O'Brien", "m", 6), ("da Silva", "m", 5)]))
 
 	def test_a_sex_but_zena_and_muz_stops_the_script(self) -> None:
 		with self.assertRaises(SystemExit):
