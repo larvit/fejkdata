@@ -220,53 +220,68 @@ type tableRoute struct {
 	up   bool
 }
 
-// routeThrough is how tail passes t. fromRow means the previous route stepped into t
-// from a row of a table linked to it, so t reads a row even where tail is empty; a
-// table reached otherwise, with no selector and an empty tail, is left to a render's
-// own draw.
+// tablePass is what a path holds as it passes the table t: the selector on t, the segments after
+// it, and what the first of them names.
+type tablePass struct {
+	t    *tree.Table
+	sel  string
+	tail []string
+	// fromRow means the previous route stepped into t from a row of a table linked to it.
+	fromRow bool
+	// up means tail starts with "..".
+	up     bool
+	column tree.Node
+	child  *tree.Table
+}
+
+// routeThrough is how tail passes t, where fromRow means the previous route stepped into t from
+// a row of a table linked to it.
 func routeThrough(t *tree.Table, tail []string, fromRow bool) (tableRoute, error) {
 	sel, tail, err := splitSelector(t, tail)
 	if err != nil {
 		return tableRoute{}, err
 	}
-	if len(tail) > 0 && tail[0] == ".." {
-		return stepUpRoute(t, sel, tail)
+	p := tablePass{t: t, sel: sel, tail: tail, fromRow: fromRow, up: len(tail) > 0 && tail[0] == ".."}
+	if p.up {
+		err = t.Rows().ProveStepUp(tail[1:])
+	} else {
+		p.column, p.child, err = columnOrLinked(t, tail)
 	}
-	column, child, err := columnOrLinked(t, tail)
 	if err != nil {
 		return tableRoute{}, err
 	}
-	readsRow := sel != "" || fromRow || len(tail) > 0
-	return tableRoute{sel: sel, draw: drawsRow(sel, readsRow, tail), then: past(t, tail, readsRow, column, child)}, nil
+	return p.route(), nil
 }
 
-// drawsRow is whether a route draws its table's row. A selector further down tail picks the row by
-// ancestry, so drawing first could draw a row the selector is not inside.
-func drawsRow(sel string, readsRow bool, tail []string) bool {
-	return sel == "" && readsRow && !grammar.HasSelector(tail)
-}
-
-// past is where a route goes after t: t itself where it reads no row, else the row, the linked
-// table child or the column that tail names.
-func past(t *tree.Table, tail []string, readsRow bool, column tree.Node, child *tree.Table) pathPos {
+// route is the one statement of when a path draws a row of the table it passes, and of where it
+// stands afterwards. The first case that fits holds:
+//
+//	after the selector            draws a row                       then stands at
+//	".."                          unless the selector picked it     the parent table, from a row
+//	a linked table                unless a selector picked it,      the linked table, from a row
+//	                                here or further down
+//	a column                      as for a linked table             the column
+//	nothing, after a selector     unless the selector picked it     the row
+//	  or from a row
+//	nothing                       never                             the table
+//
+// A table that the path only names is left to a render's own draw. A selector further down picks
+// the row by ancestry, so drawing first could draw a row the selector is not inside.
+func (p tablePass) route() tableRoute {
+	r := tableRoute{sel: p.sel, draw: p.sel == "" && !grammar.HasSelector(p.tail), up: p.up}
 	switch {
-	case !readsRow:
-		return pathPos{n: t}
-	case len(tail) == 0:
-		return pathPos{n: t.RowNode()}
-	case child != nil:
-		return pathPos{n: child, tail: tail[1:], fromRow: true}
+	case p.up:
+		r.draw, r.then = p.sel == "", pathPos{n: p.t.Rows().Parent().Owner(), tail: p.tail[2:], fromRow: true}
+	case p.child != nil:
+		r.then = pathPos{n: p.child, tail: p.tail[1:], fromRow: true}
+	case p.column != nil:
+		r.then = pathPos{n: p.column, tail: p.tail[1:]}
+	case p.sel != "" || p.fromRow:
+		r.then = pathPos{n: p.t.RowNode()}
 	default:
-		return pathPos{n: column, tail: tail[1:]}
+		r.draw, r.then = false, pathPos{n: p.t}
 	}
-}
-
-// stepUpRoute is how a tail starting with ".." passes t, onto a row of its parent table.
-func stepUpRoute(t *tree.Table, sel string, tail []string) (tableRoute, error) {
-	if err := t.Rows().ProveStepUp(tail[1:]); err != nil {
-		return tableRoute{}, err
-	}
-	return tableRoute{sel: sel, draw: sel == "", then: pathPos{n: t.Rows().Parent().Owner(), tail: tail[2:], fromRow: true}, up: true}, nil
+	return r
 }
 
 // routeSteps appends the steps r takes past t, the first at at, pinning in pins the row
