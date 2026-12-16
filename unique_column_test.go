@@ -669,3 +669,27 @@ func TestADealtAndARedrawnUniqueColumnShareARecord(t *testing.T) {
 	var out strings.Builder
 	wantRefusal(t, emptyGenerator(1).Write(&out, template(4)), `"few"`, "3", "4")
 }
+
+func TestAMisplacedUniqueIsRefusedOnEachFieldAtOnce(t *testing.T) {
+	template := `{"columns":{"a":[{"format":"x","unique":true},"b"],"c":{"format":"{w}","w":{"format":"d","unique":true}}},"hidden":{"h":{"format":"x","unique":true}}}`
+	_, err := emptyGenerator(1).NewTemplate(template)
+	if err == nil {
+		t.Fatal("NewTemplate: want an error")
+	}
+	for _, field := range []string{`field "a"`, `field "c"`, `field "h"`} {
+		if !strings.Contains(err.Error(), field) {
+			t.Errorf("NewTemplate = %v, want it to name %s", err, field)
+		}
+	}
+}
+
+func TestAStructWithTwoUniqueTagsNamesBoth(t *testing.T) {
+	var s struct {
+		M string `fake:"{\"format\":\"{w}\",\"w\":[\"a\",\"b\"],\"unique\":true}"`
+		N string `fake:"{\"format\":\"{w}\",\"w\":[\"a\",\"b\"],\"unique\":true}"`
+	}
+	err := emptyGenerator(1).FakeStruct(&s)
+	if err == nil || !strings.Contains(err.Error(), `"M"`) || !strings.Contains(err.Error(), `"N"`) {
+		t.Errorf("FakeStruct = %v, want an error naming both fields", err)
+	}
+}
