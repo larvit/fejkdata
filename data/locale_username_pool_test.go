@@ -6,10 +6,10 @@ import (
 	"regexp"
 	"strconv"
 	"testing"
+
+	"github.com/larvit/fejkdata"
 )
 
-// poolOfUsername is what the load counts of a unique column that reads path, which it names in the
-// refusal of a run asking for far more rows than any pool holds.
 func poolOfUsername(t *testing.T, path string) float64 {
 	t.Helper()
 	template := fmt.Sprintf(`{"columns":{"u":{"format":"{/%s}","unique":true}},"repeat":1000000000000,"output":"csv"}`, path)
@@ -25,7 +25,7 @@ func poolOfUsername(t *testing.T, path string) float64 {
 	return n
 }
 
-// A million rows is the README's first example, and a unique column takes at most half its pool.
+// A million rows is the README's first example, and a unique column this large takes at most half its pool.
 func TestLocaleUsernamePoolHoldsTwoMillionValues(t *testing.T) {
 	const want = 2_000_000
 	eachLocale(t, ships(t, "username"), func(t *testing.T, l shippedLocale) {
@@ -33,4 +33,19 @@ func TestLocaleUsernamePoolHoldsTwoMillionValues(t *testing.T) {
 			t.Errorf("%s.username counts %.0f values, want at least %d so that a million rows can be unique", l.name, got, want)
 		}
 	})
+}
+
+// A count of 2 million values is not enough where a run finds a new value in few of its draws.
+func TestLocaleUsernameUniqueRunOfAMillionRows(t *testing.T) {
+	for _, name := range []string{"da_DK", "lt_LT", "lv_LV"} {
+		for _, seed := range []uint64{1, 12} {
+			t.Run(fmt.Sprintf("%s seed %d", name, seed), func(t *testing.T) {
+				t.Parallel()
+				template := fmt.Sprintf(`{"columns":{"u":{"format":"{/%s.username}","unique":true}},"repeat":1000000,"output":"csv"}`, name)
+				if err := shipped(t, fejkdata.WithSeed(seed)).Write(io.Discard, template); err != nil {
+					t.Fatalf("a million unique %s.username rows from seed %d: %v", name, seed, err)
+				}
+			})
+		}
+	}
 }
