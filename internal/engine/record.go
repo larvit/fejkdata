@@ -199,6 +199,14 @@ type UniqueColumn struct {
 	// draws through a builtin call, a clause or a name, whose values no walk lists.
 	Values []string
 	Odds   []float64
+	field  tree.Node
+}
+
+// Likeliest is how many of the column's likeliest paths hold share of its draws together, by the
+// odds fence.WeighPool weighs them with: +Inf where the paths a draw can print again hold no more
+// than share. It weighs the column on each call, so a run calls it once.
+func (u UniqueColumn) Likeliest(share float64) float64 {
+	return fence.WeighPool(u.field).Likeliest(share)
 }
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
@@ -216,7 +224,7 @@ func (r Record) UniqueColumns() []UniqueColumn {
 		if field, isTemplate := c.Field().(*tree.Template); !isTemplate || !field.Unique() {
 			continue
 		}
-		u := UniqueColumn{Index: i, Name: c.Name(), Paths: fence.CountPool(c.Field()).Paths}
+		u := UniqueColumn{Index: i, Name: c.Name(), Paths: fence.CountPool(c.Field()).Paths, field: c.Field()}
 		if u.Paths <= ListedPool {
 			u.Values, u.Odds, _ = load.ListValues(c.Field(), ListedPool)
 		}

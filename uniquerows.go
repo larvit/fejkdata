@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strconv"
 	"sync"
@@ -89,15 +90,22 @@ func (s *hashSet) grow() {
 	}
 }
 
-// redraws is how often a row is drawn again before the run gives up on it. A run that passed
-// refuse collides in at most half its draws by the count of paths, so a row that fails this
-// often prints far fewer values than paths.
+// redraws is how often a row is drawn again before the run gives up on it. By the odds the load
+// weighs, a row of a run that passed refuse finds a new value in at least one draw in four, so it
+// fails this often with odds below 1 in 10^12. A row that fails anyway draws from values the load
+// counted apart though they print one text, or weighed more evenly than a draw takes them.
 const redraws = 100
+
+// heldOdds is the most of a draw that the values of a run's earlier rows may hold in a redrawn
+// column, by the odds the load weighs. A larger share would raise a row's odds of failing every
+// redraw above the 1 in 10^12 that redraws states. A smaller one would refuse more runs that finish.
+const heldOdds = 0.75
 
 const seqFix = "add {seq()} to the column's format, which makes every value new"
 
 // ErrTooManyRows marks a run that asks a unique column for more rows than the column has
-// values for. A run of a known row count stops before it writes anything. Any other run, such
+// values for, or than a row drawn again finds a new value for in at least one draw in four. A run
+// of a known row count stops before it writes anything. Any other run, such
 // as FakeRows draws, stops at the row that has no value left. So does a run where a row drawn
 // again finds no new value.
 var ErrTooManyRows = errors.New("fejkdata: a unique column has too few values for the run's rows")
@@ -123,8 +131,8 @@ func newUniqueRows(record engine.Record, seed uint64, entry string) *uniqueRows 
 }
 
 // refuse is the error of a run of rows rows that some column has too few values for, naming
-// each such column: a dealt column prints each value once, and a redrawn one takes half its
-// paths at most, so that a redraw finds a new value in two draws on average.
+// each such column: a dealt column prints each value once, and a redrawn one takes rows while the
+// values of the earlier rows can't hold more than heldOdds of a draw.
 func (u *uniqueRows) refuse(rows int) error {
 	if u == nil {
 		return nil
@@ -136,9 +144,8 @@ func (u *uniqueRows) refuse(rows int) error {
 		}
 	}
 	for _, c := range u.redrawn {
-		if float64(rows) > c.Paths/2 {
-			short = append(short, fmt.Errorf("column %q is unique and prints at most %s values, of which a run takes at most half, and the run asks for %d rows; ask for fewer, or %s",
-				c.Name, strconv.FormatFloat(c.Paths, 'f', 0, 64), rows, seqFix))
+		if err := c.refuse(rows); err != nil {
+			short = append(short, err)
 		}
 	}
 	if short == nil {
@@ -146,6 +153,30 @@ func (u *uniqueRows) refuse(rows int) error {
 	}
 	return u.tooMany(errors.Join(short...))
 }
+
+// refuse is the error of a run of rows rows, where the values of its earlier rows could hold more
+// than heldOdds of a draw of c.
+func (c *redrawnColumn) refuse(rows int) error {
+	if rows <= 1 {
+		return nil
+	}
+	// The factor forgives the rounding of odds added up, which can leave a share a hair short.
+	most := math.Floor(c.Likeliest(heldOdds)*(1+1e-9)) + 1
+	if float64(rows) <= most {
+		return nil
+	}
+	why := "its likeliest value is drawn in more than three draws in four, so a row after it would find a new value in fewer than one draw in four"
+	if most > 1 {
+		why = fmt.Sprintf("its %s likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", wholeNumber(most))
+	}
+	if math.IsInf(c.Paths, 1) {
+		return fmt.Errorf("column %q is unique, a run takes at most %s of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, wholeNumber(most), rows, why, seqFix)
+	}
+	return fmt.Errorf("column %q is unique and prints at most %s values, of which a run takes at most %s, and the run asks for %d rows: %s; ask for fewer, or %s",
+		c.Name, wholeNumber(c.Paths), wholeNumber(most), rows, why, seqFix)
+}
+
+func wholeNumber(n float64) string { return strconv.FormatFloat(n, 'f', 0, 64) }
 
 // tooMany is err, which matches ErrTooManyRows and names the rows' entry where they have one.
 func (u *uniqueRows) tooMany(err error) error {
