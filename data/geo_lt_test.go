@@ -73,9 +73,7 @@ func TestGeoLTDrawsALocalityByItsPopulation(t *testing.T) {
 	}
 	f := shipped(t, fejkdata.WithSeed(3))
 	count := map[string]int{}
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.LT.locality}")
-	}, func(got string) { count[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.LT.locality}"), func(got string) { count[got]++ })
 	for name, n := range count {
 		if n > count["Vilnius"] {
 			t.Errorf("drew %s %d times and Vilnius %d, want the locality with most people drawn most", name, n, count["Vilnius"])
@@ -93,7 +91,7 @@ func TestLithuanianAddressIsAStreetAndANumberThenItsPostalCodeAndLocality(t *tes
 	localities, byPostalCode := codedPlaces(t, "LT")
 	streets := streetsByLocality(t, "LT")
 	f := shipped(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/lt_LT.address}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/lt_LT.address}"), func(got string) {
 		m := lithuanianAddress.FindStringSubmatch(got)
 		if m == nil {
 			t.Fatalf("lt_LT.address printed %q, want \"<street> <number>\\n<postal code> <locality>\"", got)
@@ -111,7 +109,7 @@ func TestLithuanianAddressNumberSometimesEndsInACapitalLetter(t *testing.T) {
 	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(3))
 	lettered := 0
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/lt_LT.address.street-number}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/lt_LT.address.street-number}"), func(got string) {
 		if regexp.MustCompile(`^\d+[A-Z]$`).MatchString(got) {
 			lettered++
 		}
@@ -126,9 +124,7 @@ func TestLithuanianAddressColumnsAreOnePlace(t *testing.T) {
 	localities, byPostalCode := codedPlaces(t, "LT")
 	municipalities, regions := codedRows(t, "LT", "municipality"), codedRows(t, "LT", "region")
 	f := shipped(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/lt_LT.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/lt_LT.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}"), func(got string) {
 		parts := strings.Split(got, "|")
 		for _, l := range byPostalCode[parts[0]] {
 			m := municipalities[localities[l]["municipality"]]

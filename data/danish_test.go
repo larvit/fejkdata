@@ -82,7 +82,7 @@ func TestDanishOtherNamesAreRarerThanTheTwentieth(t *testing.T) {
 
 func TestDanishNamesFollowTheirCounts(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/da_DK.last-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/da_DK.last-name}"))
 	if seen["Nielsen"] < 3*seen["Olsen"] || seen["Jensen"] < 3*seen["Olsen"] || seen["Nielsen"] == 0 {
 		t.Errorf("Nielsen, Jensen and Olsen drawn %d, %d and %d times in 20000, want Nielsen and Jensen about five times Olsen", seen["Nielsen"], seen["Jensen"], seen["Olsen"])
 	}
@@ -274,13 +274,7 @@ func TestDanishCprFollowsTheAgeBandsOfStatisticsDenmarksPopulation(t *testing.T)
 func eachDanishCprWithASex(t *testing.T, check func(got string)) {
 	t.Helper()
 	f := shipped(t)
-	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/da_DK.sex as s}{s.name}|{/da_DK.cpr.birth}-{cpr(s.individ.digit)}")
-		if err != nil {
-			t.Fatal(err)
-		}
-		return got
-	}, check)
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/da_DK.sex as s}{s.name}|{/da_DK.cpr.birth}-{cpr(s.individ.digit)}"), check)
 }
 
 func TestDanishCprAgreesWithABoundSex(t *testing.T) {

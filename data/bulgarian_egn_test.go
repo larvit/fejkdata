@@ -79,9 +79,7 @@ func TestBulgarianEGNFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 func TestBulgarianEGNAgreesWithABoundSex(t *testing.T) {
 	f := shipped(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/bg_BG.sex as s}{s.code}|{/bg_BG.egn.birth as b}{egn(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/bg_BG.sex as s}{s.code}|{/bg_BG.egn.birth as b}{egn(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]int{"m": 0, "f": 1}[sex]; len(number) != 10 || int(number[8]-'0')%2 != want || !fejktest.ValidEGN(number) {

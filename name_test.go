@@ -165,7 +165,7 @@ func TestANameInAnInlineTemplate(t *testing.T) {
 		"person": `{"format":"{first} {last}","first":["Ada","Bo","Cy"],"last":["Byron","Ek","Lind"]}`,
 	})
 	f := newGenerator(t, dir, WithSeed(19))
-	fejktest.EachDraw(50, func() string { return fejktest.FakeTemplate(t, f, "{/person as p}{p}|{p.first} {p.last}") }, func(card string) {
+	fejktest.EachDraw(50, fejktest.DrawTemplate(t, f, "{/person as p}{p}|{p.first} {p.last}"), func(card string) {
 		got := strings.Split(card, "|")
 		if got[0] != got[1] {
 			t.Fatalf("template = %q, want one person", got)

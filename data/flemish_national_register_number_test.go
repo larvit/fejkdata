@@ -89,9 +89,7 @@ func TestFlemishNationalRegisterNumberFollowsTheAgeBandsOfEurostatsPopulation(t 
 func TestFlemishNationalRegisterNumberAgreesWithABoundSex(t *testing.T) {
 	f := shipped(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nl_BE.sex as s}{s.code}|{/nl_BE.national-register-number.birth as b}{nationalregisternumber(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/nl_BE.sex as s}{s.code}|{/nl_BE.national-register-number.birth as b}{nationalregisternumber(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]int{"m": 1, "f": 0}[sex]; len(number) != 11 || int(number[8]-'0')%2 != want || !fejktest.ValidNationalRegisterNumber(number) {

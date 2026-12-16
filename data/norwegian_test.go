@@ -160,13 +160,7 @@ func TestNorwegianFodselsnummerDrawsBirthsBeforeAndFrom2000(t *testing.T) {
 func eachNorwegianFodselsnummerWithASex(t *testing.T, check func(got, sex, number string)) {
 	t.Helper()
 	f := shipped(t)
-	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/nb_NO.sex as s}{s.name}|{/nb_NO.fodselsnummer.birth}{fnr(s.individ.digit)}")
-		if err != nil {
-			t.Fatal(err)
-		}
-		return got
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/nb_NO.sex as s}{s.name}|{/nb_NO.fodselsnummer.birth}{fnr(s.individ.digit)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		check(got, sex, number)
 	})

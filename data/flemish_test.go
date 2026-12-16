@@ -57,7 +57,7 @@ func TestFlemishLastNamesAreStatbelsCountsForTheFlemishRegion(t *testing.T) {
 
 func TestFlemishFirstNamesFollowTheirCounts(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/nl_BE.sex[f].first-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/nl_BE.sex[f].first-name}"))
 	if seen["Maria"] < 3*seen["Emma"] || seen["Emma"] == 0 {
 		t.Errorf("Maria and Emma drawn %d and %d times in 20000, want Maria about 6 times Emma, as 70427 is to 12283", seen["Maria"], seen["Emma"])
 	}

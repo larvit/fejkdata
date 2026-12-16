@@ -56,9 +56,7 @@ func TestLocalePhoneInternationalIsItsCallingCodeAndItsNationalForm(t *testing.T
 		for _, path := range []string{"phone", "phone-mobile", "phone-fixed"} {
 			t.Run(path, func(t *testing.T) {
 				f := shipped(t, fejkdata.WithSeed(5))
-				fejktest.EachDraw(300, func() string {
-					return fejktest.FakeTemplate(t, f, "{/"+l.name+"."+path+" as p}{p}|{p.national}|{p.international}")
-				}, func(got string) {
+				fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/"+l.name+"."+path+" as p}{p}|{p.national}|{p.international}"), func(got string) {
 					parts := strings.Split(got, "|")
 					if len(parts) != 3 || parts[0] != parts[1] {
 						t.Fatalf("%q: want the national form twice, then the international one", got)
@@ -122,9 +120,7 @@ func TestNynorskPhoneMobileAndFixedAreBokmalsOwn(t *testing.T) {
 	isFixed := norwegianFixedPhone(t)
 	f := shipped(t, fejkdata.WithSeed(11))
 	for path, wantFixed := range map[string]bool{"phone-mobile": false, "phone-fixed": true} {
-		fejktest.EachDraw(500, func() string {
-			return fejktest.FakeTemplate(t, f, "{/nn_NO."+path+" as p}{p}|{p.international}")
-		}, func(got string) {
+		fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/nn_NO."+path+" as p}{p}|{p.international}"), func(got string) {
 			national, international, _ := strings.Cut(got, "|")
 			if isFixed(national) != wantFixed || international != "+47 "+national {
 				t.Fatalf("nn_NO.%s drew %q, want a Norwegian number that is fixed: %v and its +47 form", path, got, wantFixed)
@@ -158,9 +154,7 @@ func TestLocalePhoneE164IsItsInternationalFormWithoutSpacesAndItsNationalNumberB
 		}
 		f := shipped(t, fejkdata.WithSeed(7))
 		callingCode := "+" + fejktest.Fake(t, f, "misc.territory["+territory+"].calling-code")
-		fejktest.EachDraw(2000, func() string {
-			return fejktest.FakeTemplate(t, f, "{/"+locale+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}")
-		}, func(got string) {
+		fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/"+locale+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}"), func(got string) {
 			parts := strings.Split(got, "|")
 			if len(parts) != 4 {
 				t.Fatalf("%q: want the national form, the international one, e164 and national-number", got)

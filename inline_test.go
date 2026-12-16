@@ -38,7 +38,7 @@ func TestFakeTemplateFormatString(t *testing.T) {
 
 func TestFakeTemplateJSONObject(t *testing.T) {
 	f := shippedGenerator(t)
-	seen := fejktest.TallyDraws(50, func() string { return tmpl(t, f, `{"format":"name: {x}","x":["bosse","lina"]}`) })
+	seen := fejktest.TallyDraws(50, fejktest.DrawTemplate(t, f, `{"format":"name: {x}","x":["bosse","lina"]}`))
 	if seen["name: bosse"] == 0 || seen["name: lina"] == 0 || len(seen) != 2 {
 		t.Fatalf("JSON template produced %v, want both names", seen)
 	}
@@ -46,7 +46,7 @@ func TestFakeTemplateJSONObject(t *testing.T) {
 
 func TestFakeTemplateJSONArray(t *testing.T) {
 	f := shippedGenerator(t)
-	seen := fejktest.TallyDraws(50, func() string { return tmpl(t, f, `["foo","bar","baz"]`) })
+	seen := fejktest.TallyDraws(50, fejktest.DrawTemplate(t, f, `["foo","bar","baz"]`))
 	if len(seen) != 3 {
 		t.Fatalf("JSON array choice produced %v, want three items", seen)
 	}
@@ -57,7 +57,7 @@ func TestFakeTemplateNamedReference(t *testing.T) {
 		"person": `[{"format":"{first} {last}","first":"Ada","last":"Lovelace"},{"format":"{first} {last}","first":"Bo","last":"Ek","born":"1990"}]`,
 	})
 	f := newGenerator(t, dir, WithSeed(1))
-	fejktest.EachDraw(100, func() string { return tmpl(t, f, "{/person as p}{p.first} {p.last}") }, func(got string) {
+	fejktest.EachDraw(100, fejktest.DrawTemplate(t, f, "{/person as p}{p.first} {p.last}"), func(got string) {
 		if got != "Ada Lovelace" && got != "Bo Ek" {
 			t.Fatalf("correlated references = %q, want one person's first and last", got)
 		}
@@ -67,7 +67,7 @@ func TestFakeTemplateNamedReference(t *testing.T) {
 func TestFakeTemplateDeterministic(t *testing.T) {
 	a, b := shippedGenerator(t), shippedGenerator(t)
 	in := "row: {/misc.uuid} {digits(3)}"
-	fejktest.EachDraw(20, func() string { return tmpl(t, a, in) }, func(x string) {
+	fejktest.EachDraw(20, fejktest.DrawTemplate(t, a, in), func(x string) {
 		if y := tmpl(t, b, in); x != y {
 			t.Fatalf("same seed diverged: %q != %q", x, y)
 		}

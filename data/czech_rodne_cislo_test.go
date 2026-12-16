@@ -77,9 +77,7 @@ func TestCzechRodneCisloFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 func TestCzechRodneCisloAgreesWithABoundSex(t *testing.T) {
 	f := shipped(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/cs_CZ.sex as s}{s.code}|{/cs_CZ.rodne-cislo.birth as b}{rodnecislo(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/cs_CZ.sex as s}{s.code}|{/cs_CZ.rodne-cislo.birth as b}{rodnecislo(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if _, woman := czechRodneCisloBirth(t, number); woman != (sex == "f") || !fejktest.ValidRodneCislo(number) {

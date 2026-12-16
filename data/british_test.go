@@ -85,7 +85,7 @@ func TestBritishLastNameUnderItsKeyReadsItsCount(t *testing.T) {
 
 func TestBritishTitlesAreTheOnesBritishEnglishWritesWithoutAPeriod(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(4))
-	seen := fejktest.TallyDraws(4000, func() string { return fejktest.FakeTemplate(t, f, "{/en_GB.title}") })
+	seen := fejktest.TallyDraws(4000, fejktest.DrawTemplate(t, f, "{/en_GB.title}"))
 	for _, title := range []string{"Mr", "Mrs", "Miss", "Ms", "Dr"} {
 		if seen[title] == 0 {
 			t.Errorf("4000 titles never drew %q", title)
