@@ -6,7 +6,7 @@
 The counts are the register's on 20 January 2026, of the living, from dane.gov.pl's datasets "Lista imion
 występujących w rejestrze PESEL" (the field "imię pierwsze", so second names are left out) and "Nazwiska
 występujące w rejestrze PESEL", each split by the sex the register holds. A last name has a row for each sex that
-bears it, so a woman's is the register's feminine form, such as Kowalska.
+bears it, as the register holds it: Kowalska and Kowalski are rows of their own.
 
 - A name is written in capitals there. It takes a capital at the start of each part, a space or a hyphen apart, and
   after an O' or a D'. A particle such as `van` or `del` takes a capital too, since the register does not say
@@ -17,8 +17,8 @@ bears it, so a woman's is the register's feminine form, such as Kowalska.
 - A name holding the African D, Ɖ, or the click letter ǃ goes: the register's few such rows read as mistypings, and
   `ascii` folds neither.
 - A first name keeps every one borne by at least --first-min people, a last name by at least --last-min: the lowest of
-  5, 10, 20, 50, 100, 200 and 500 that leaves its table at most 60,000 rows, as `docs/decisions.md` chooses for the
-  other tables of counted bearers.
+  5, 10, 20, 50, 100, 200 and 500 that leaves its table at most 60,000 rows, as `docs/decisions.md` chooses for
+  tables of counted bearers.
 """
 import argparse
 import re

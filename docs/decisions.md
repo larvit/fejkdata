@@ -1121,11 +1121,11 @@ A second panel of the same five readers chose between three outcomes: keep `mobi
 
 Valid while an error for a missing path suggests no nearby path. Item 220 ends it: with a suggestion, a guessed `phone-mobile` could fail usefully instead of drawing a number.
 
-## The Swedish, Finnish, French and US name tables keep every name above a floor of bearers, set so a table holds at most 60,000 rows
+## The Swedish, Finnish, French, Polish and US name tables keep every name above a floor of bearers, set so a table holds at most 60,000 rows
 
-2026-11-26, the agent shipping item 561. Goal 3 asks that enough data ships, goal 8.1 that the CLI prints the first value of any category in under 100 ms however much ships, and goal 4.2 that no value points at a person.
+2026-11-26, the agent shipping item 561; Poland's tables joined on 2026-12-16, with item 694. Goal 3 asks that enough data ships, goal 8.1 that the CLI prints the first value of any category in under 100 ms however much ships, and goal 4.2 that no value points at a person.
 
-Each of the four imports keeps every name borne by at least a floor of people (`--first-min` and `--last-min`), where it kept the commonest 2,000 first names of each sex and 5,000 last names. A name table has no block index, so its whole file loads on first reach, and with a floor of 5 on every table the first value of `sv_SE.person` took 88 to 143 ms. So each table takes the lowest floor of 5, 10, 20, 50, 100, 200 or 500 that leaves it at most 60,000 rows, which `TestNameTablesOfCountedBearersHoldUnder60000RowsEach` holds. `sv_SE.last-name` takes 50 instead of 20, since `sv_SE.company` is the slowest first value of any locale. The price is bearers: of those a floor of 5 would keep, `sv_SE.last-name` keeps 77.2%, `fr_FR.last-name` 81.5% and `en_US.last-name` 90.4%.
+Each of the five imports keeps every name borne by at least a floor of people (`--first-min` and `--last-min`), where it kept the commonest 2,000 first names of each sex and 5,000 last names. A name table has no block index, so its whole file loads on first reach, and with a floor of 5 on every table the first value of `sv_SE.person` took 88 to 143 ms. So each table takes the lowest floor of 5, 10, 20, 50, 100, 200 or 500 that leaves it at most 60,000 rows, which `TestNameTablesOfCountedBearersHoldUnder60000RowsEach` holds. `sv_SE.last-name` takes 50 instead of 20, since `sv_SE.company` is the slowest first value of any locale. The price is bearers: of those a floor of 5 would keep, `sv_SE.last-name` keeps 77.2%, `fr_FR.last-name` 81.5%, `pl_PL.last-name`, at 100, 81.5% and `en_US.last-name` 90.4%.
 
 No floor is below 5, since a name with fewer bearers can point at a household. A name borne under both sexes has a row for each, and a row under the minority sex weighs its real count, so a man named Anna is as rare as the register says.
 
