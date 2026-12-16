@@ -136,9 +136,7 @@ func TestEstonianIsikukoodFollowsTheAgeBandsOfStatisticsEstoniasPopulation(t *te
 func TestEstonianIsikukoodAgreesWithABoundSex(t *testing.T) {
 	f := shipped(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/et_EE.sex as s}{s.code}|{/et_EE.isikukood.birth as b}{isikukood(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/et_EE.sex as s}{s.code}|{/et_EE.isikukood.birth as b}{isikukood(s.sex-digit.digit,b)}"), func(got string) {
 		sex, code, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]int{"m": 1, "f": 0}[sex]; len(code) != 11 || int(code[0]-'0')%2 != want || !fejktest.ValidIsikukood(code) {
@@ -167,6 +165,7 @@ func TestShippedEstonianPhoneLiesInARangeTheNumberingPlanAllocates(t *testing.T)
 }
 
 func TestShippedEstonianFixedPhoneDrawsEachOfItsThirtyStartsEvenly(t *testing.T) {
+	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(17))
 	starts := map[string]int{}
 	fejktest.EachDraw(200000, func() string { return fejktest.Fake(t, f, "et_EE.phone") }, func(n string) {

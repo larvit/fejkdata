@@ -125,9 +125,7 @@ func TestGeoFRDrawsALocalityByItsPopulation(t *testing.T) {
 	}
 	f := shipped(t, fejkdata.WithSeed(3))
 	count := map[string]int{}
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.FR.locality}")
-	}, func(got string) { count[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.FR.locality}"), func(got string) { count[got]++ })
 	for name, n := range count {
 		if n > count["Paris"] {
 			t.Errorf("drew %s %d times and Paris %d, want the commune with most people drawn most", name, n, count["Paris"])
@@ -142,7 +140,7 @@ func TestFrenchAddressIsANumberAndAStreetThenAPostalCodeAndItsCommune(t *testing
 	communes, byPostalCode := frenchPlaces(t)
 	streets := streetsByLocality(t, "FR")
 	f := shipped(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.address}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.address}"), func(got string) {
 		m := frenchAddress.FindStringSubmatch(got)
 		if m == nil {
 			t.Fatalf("fr_FR.address printed %q, want \"<number> <street>\\n<postal code> <commune>\"", got)
@@ -160,7 +158,7 @@ func TestFrenchAddressNumberSometimesEndsInBis(t *testing.T) {
 	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(3))
 	bis := 0
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.address.street-number}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.address.street-number}"), func(got string) {
 		if strings.HasSuffix(got, " bis") {
 			bis++
 		}
@@ -181,9 +179,7 @@ func TestFrenchAddressColumnsAreOnePlace(t *testing.T) {
 		regions[r["code"]] = r["name"]
 	}
 	f := shipped(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/fr_FR.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}")
-	}, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}"), func(got string) {
 		parts := strings.Split(got, "|")
 		department := departments[parts[2]]
 		for _, l := range byPostalCode[parts[0]] {

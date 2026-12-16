@@ -271,6 +271,7 @@ func fakeEveryWay200Times(t *testing.T, f *Generator) {
 }
 
 func TestFakeIsSafeForConcurrentUse(t *testing.T) {
+	t.Parallel()
 	f, err := New(withShipped(), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)

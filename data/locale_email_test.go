@@ -88,6 +88,7 @@ func lastNameInEmail(local string, firsts, lasts map[string]bool) string {
 }
 
 func TestLocaleEmailHoldsAFirstAndALastNameInHalfItsAddresses(t *testing.T) {
+	t.Parallel()
 	trailingDigits := regexp.MustCompile(`\d+$`)
 	eachLocale(t, hasEmail, func(t *testing.T, l shippedLocale) {
 		firsts, lasts := nameSlugs(t, l, "first-name"), nameSlugs(t, l, "last-name")

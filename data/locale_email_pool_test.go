@@ -21,6 +21,7 @@ func wantAMillionUniqueRows(t *testing.T, path string) {
 }
 
 func TestLocaleEmailPoolHoldsAMillionRowsUnique(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, ships(t, "email"), func(t *testing.T, l shippedLocale) {
 		wantAMillionUniqueRows(t, l.name+".email")
 	})

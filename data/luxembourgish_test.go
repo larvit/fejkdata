@@ -92,7 +92,7 @@ func TestLuxembourgishLastNamesWeighByRankAndTheRarerOnesShareTheLastRanksWeight
 
 func TestLuxembourgishFirstNamesFollowTheirWeights(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_LU.sex[f].first-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/fr_LU.sex[f].first-name}"))
 	if seen["Emma"] < seen["Sophie"] || seen["Sophie"] == 0 {
 		t.Errorf("Emma and Sophie drawn %d and %d times in 20000, want Emma more often, as 100000 is to 57735", seen["Emma"], seen["Sophie"])
 	}
@@ -101,7 +101,7 @@ func TestLuxembourgishFirstNamesFollowTheirWeights(t *testing.T) {
 // TestLuxembourgishTitleAgreesWithSex pins that one person's title and sex agree, and that the everyday titles are reachable.
 func TestLuxembourgishTitleAgreesWithSex(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(4))
-	drawn := fejktest.DrawsInTurn(4000, func() string { return fejktest.FakeTemplate(t, f, `{/fr_LU.person as p}{p.prefix}|{p.sex}`) })
+	drawn := fejktest.DrawsInTurn(4000, fejktest.DrawTemplate(t, f, `{/fr_LU.person as p}{p.prefix}|{p.sex}`))
 	seen := map[string]map[string]bool{}
 	for _, got := range drawn {
 		title, sex, _ := strings.Cut(got, "|")

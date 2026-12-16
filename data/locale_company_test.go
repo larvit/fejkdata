@@ -48,7 +48,7 @@ func eachCompany(t *testing.T, locale string, check func(got string)) {
 func eachCompanyWithItsLegal(t *testing.T, locale string, check func(company, legal string)) {
 	t.Helper()
 	f := shipped(t, fejkdata.WithSeed(4))
-	fejktest.EachDraw(companyLegalDraws, func() string { return fejktest.FakeTemplate(t, f, "{/"+locale+".company as c}{c}|{c.legal}") }, func(got string) {
+	fejktest.EachDraw(companyLegalDraws, fejktest.DrawTemplate(t, f, "{/"+locale+".company as c}{c}|{c.legal}"), func(got string) {
 		company, legal, _ := strings.Cut(got, "|")
 		check(company, legal)
 	})

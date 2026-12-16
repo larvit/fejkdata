@@ -51,9 +51,7 @@ func TestShippedNynorskFodselsnummerHasValidCheckDigits(t *testing.T) {
 
 func TestShippedNynorskPhoneIsOneNumberInItsTwoSpellings(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
-	fejktest.EachDraw(300, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nn_NO.phone as p}{p}|{p.national}|{p.international}")
-	}, func(got string) {
+	fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/nn_NO.phone as p}{p}|{p.national}|{p.international}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 3 || !nynorskNationalPhone.MatchString(cells[1]) || cells[0] != cells[1] || cells[2] != "+47 "+cells[1] {
 			t.Errorf("nn_NO.phone, its national and its international = %q, want one number and +47 and the same", got)
@@ -63,9 +61,7 @@ func TestShippedNynorskPhoneIsOneNumberInItsTwoSpellings(t *testing.T) {
 
 func TestShippedNynorskEmailIsItsLocalPartAtItsDomain(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
-	fejktest.EachDraw(300, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nn_NO.email as e}{e}|{e.local}|{e.domain}")
-	}, func(got string) {
+	fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/nn_NO.email as e}{e}|{e.local}|{e.domain}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 3 || cells[1] == "" || cells[0] != cells[1]+"@"+cells[2] {
 			t.Errorf("nn_NO.email, its local and its domain = %q, want local@domain", got)
@@ -76,9 +72,7 @@ func TestShippedNynorskEmailIsItsLocalPartAtItsDomain(t *testing.T) {
 func TestShippedNynorskCompanyEndsInItsLegalFormAsOftenAsBokmals(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
 	legal := 0
-	fejktest.EachDraw(1000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nn_NO.company as c}{c}|{c.legal}")
-	}, func(got string) {
+	fejktest.EachDraw(1000, fejktest.DrawTemplate(t, f, "{/nn_NO.company as c}{c}|{c.legal}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 2 || cells[0] == "" || cells[1] != "" && !strings.HasSuffix(cells[0], " "+cells[1]) {
 			t.Errorf("nn_NO.company and its legal = %q, want a name ending in its legal form where it has one", got)

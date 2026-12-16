@@ -45,6 +45,7 @@ func TestBuiltinNationalIdentificationNumberStartsWithTheDateAndIsValid(t *testi
 }
 
 func TestBuiltinNationalIdentificationNumberDrawsItsThreeDigitSerialEvenly(t *testing.T) {
+	t.Parallel()
 	f := emptyGenerator(32)
 	seen := map[string]bool{}
 	for range 20000 {

@@ -471,9 +471,7 @@ func TestShippedSwedishPhoneMobileDrawsEachMobileCodeAndPhoneFixedOnlyFixedNumbe
 func TestShippedSwedishPhoneMobileAndFixedGiveTheirInternationalForm(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
 	for _, path := range []string{"phone-mobile", "phone-fixed"} {
-		fejktest.EachDraw(300, func() string {
-			return fejktest.FakeTemplate(t, f, "{/sv_SE."+path+" as p}{p}|{p.national}|{p.international}")
-		}, func(got string) {
+		fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/sv_SE."+path+" as p}{p}|{p.national}|{p.international}"), func(got string) {
 			national, rest, _ := strings.Cut(got, "|")
 			again, international, _ := strings.Cut(rest, "|")
 			code, subscriber, _ := strings.Cut(strings.TrimPrefix(national, "0"), "-")
@@ -520,7 +518,7 @@ func TestShippedSwedishPhoneAreaDrawsEachLengthItAllows(t *testing.T) {
 func TestShippedSwedishPhoneInternational(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
 	t.Run("a bound phone's international form is its national one after +46", func(t *testing.T) {
-		fejktest.EachDraw(300, func() string { return fejktest.FakeTemplate(t, f, "{/sv_SE.phone as p}{p}|{p.international}") }, func(got string) {
+		fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/sv_SE.phone as p}{p}|{p.international}"), func(got string) {
 			national, international, _ := strings.Cut(got, "|")
 			code, subscriber, _ := strings.Cut(strings.TrimPrefix(national, "0"), "-")
 			if want := "+46 " + code + " " + subscriber; international != want {
@@ -729,6 +727,7 @@ func TestShippedLastNameComposition(t *testing.T) {
 // docs/research/research-age-bands.md: 0-17 20.36%, 18-64 58.80%, 65-99 20.81%, 100 or more 0.028%.
 // Read on 2026-11-04, the bands are the birth years 2009-2026, 1962-2008, 1927-1961 and 1913-1926.
 func TestSwedishBirthDatesWeighAgesByPopulation(t *testing.T) {
+	t.Parallel()
 	inLayout := func(layout string) func(*testing.T, string) time.Time {
 		return func(t *testing.T, v string) time.Time {
 			born, err := time.Parse(layout, v[:min(len(v), len(layout))])
@@ -746,6 +745,7 @@ func TestSwedishBirthDatesWeighAgesByPopulation(t *testing.T) {
 		"sv_SE.personnummer-12": inLayout("20060102"), "sv_SE.person.birthdate": inLayout("2006-01-02"), "sv_SE.personnummer": shortForm,
 	} {
 		t.Run(path, func(t *testing.T) {
+			t.Parallel()
 			const draws = 200000
 			sv := shipped(t, fejkdata.WithToday(fejktest.DayOf(2026, 11, 4)))
 			bands := [4]int{}
@@ -791,6 +791,7 @@ func ageBandOfABirthYearReadIn2026(year int) int {
 // The law sets the + from the year the holder turns 100. Read on 2026-11-04, that is
 // everyone born in 1926 or before, back to 1913, age 113 being the oldest validated Swede's.
 func TestSwedishPersonnummerSpellsThePlusFromTheYearTheHolderTurns100(t *testing.T) {
+	t.Parallel()
 	today := fejktest.DayOf(2026, 11, 4)
 	sv := shipped(t, fejkdata.WithToday(today))
 	pluses := 0
@@ -1006,6 +1007,7 @@ func TestShippedSwedishBloodTypeFollowsItsShares(t *testing.T) {
 
 // A personnummer spells + from the year the holder turns 100: with today at 2026-11-04, a birth in 1926 or before.
 func TestSwedishPersonNumbersSpellItsBirthdateAndSex(t *testing.T) {
+	t.Parallel()
 	sv := shipped(t, fejkdata.WithToday(fejktest.DayOf(2026, 11, 4)))
 	person, err := sv.NewTemplate(`{/sv_SE.person as p}{p.birthdate}|{p.personnummer}|{p.samordningsnummer}|{p.sex}`)
 	if err != nil {
@@ -1228,7 +1230,7 @@ func TestSwedishCompanyLegalIsTheWordOfTheBoundCompany(t *testing.T) {
 	sv := shipped(t, fejkdata.WithSeed(3))
 	seen := map[string]int{}
 	const draws = fejktest.ShareDraws / 10
-	fejktest.EachDraw(draws, func() string { return fejktest.FakeTemplate(t, sv, "{/sv_SE.company as c}{c}|{c.legal}") }, func(got string) {
+	fejktest.EachDraw(draws, fejktest.DrawTemplate(t, sv, "{/sv_SE.company as c}{c}|{c.legal}"), func(got string) {
 		company, legal, _ := strings.Cut(got, "|")
 		seen[legal]++
 		fatalUnlessASwedishCompanyCarriesItsLegal(t, company, legal)
@@ -1611,6 +1613,7 @@ func fatalOnARowNotOpeningWith(t *testing.T, rows, want []string) {
 }
 
 func TestSwedishBankAccountOfEveryClearingNumberChecks(t *testing.T) {
+	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(1))
 	for _, r := range clearingRanges {
 		t.Run(fmt.Sprintf("%d-%d", r.first, r.last), func(t *testing.T) {
@@ -1637,7 +1640,7 @@ func eachClearingNumberFrom(first, last int, check func(c int)) {
 func TestSwedishBankAccount(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(2))
 	banks := map[string]bool{}
-	fejktest.EachDraw(3000, func() string { return fejktest.FakeTemplate(t, f, "{/sv_SE.bankaccount as a}{a.bank}={a}") }, func(got string) {
+	fejktest.EachDraw(3000, fejktest.DrawTemplate(t, f, "{/sv_SE.bankaccount as a}{a.bank}={a}"), func(got string) {
 		bank, v, _ := strings.Cut(got, "=")
 		checkBankAccount(t, v)
 		banks[bank] = true
@@ -1704,7 +1707,7 @@ func TestSwedishPersonnummerAgreesWithItsSex(t *testing.T) {
 	} {
 		t.Run(template, func(t *testing.T) {
 			re := regexp.MustCompile(want)
-			fejktest.EachDraw(500, func() string { return fejktest.FakeTemplate(t, sv, template) }, func(v string) {
+			fejktest.EachDraw(500, fejktest.DrawTemplate(t, sv, template), func(v string) {
 				if !re.MatchString(v) || !fejktest.LuhnValid(fejktest.DigitsOnly(v[strings.LastIndex(v, " ")+1:])) {
 					t.Fatalf("%s rendered %q, want a Luhn-valid match of %s", template, v, want)
 				}

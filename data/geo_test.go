@@ -33,9 +33,7 @@ var addressLocalesWithoutATemplate = []struct{ locale, country, template, larges
 func eachNamedAddressBesideAStreet(t *testing.T, locale, template string, check func(got string, parts []string)) {
 	t.Helper()
 	f := shipped(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, `{/`+locale+`.address as a}`+template+`|{/`+locale+`.address.street}`)
-	}, func(got string) { check(got, strings.Split(got, "|")) })
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, `{/`+locale+`.address as a}`+template+`|{/`+locale+`.address.street}`), func(got string) { check(got, strings.Split(got, "|")) })
 }
 
 // TestShippedAddressIsOneNamedPick pins that an address's street, postal code,
@@ -329,9 +327,7 @@ func TestShippedAddressNamesTheMunicipalityAndRegionOfItsLocality(t *testing.T) 
 			}
 			parents := geoLocalityParents(t, "geo/"+c.country, regionColumn)
 			f := shipped(t, fejkdata.WithSeed(4))
-			fejktest.EachDraw(500, func() string {
-				return fejktest.FakeTemplate(t, f, `{/`+c.locale+`.address as a}{a.locality}|{a.municipality}|{a.region}`)
-			}, func(got string) {
+			fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, `{/`+c.locale+`.address as a}{a.locality}|{a.municipality}|{a.region}`), func(got string) {
 				if !parents[got] {
 					t.Fatalf("%s.address: %q is no locality, municipality and region of one place", c.locale, got)
 				}

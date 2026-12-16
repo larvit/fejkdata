@@ -236,7 +236,7 @@ func TestWhereFiltersTheShippedWords(t *testing.T) {
 	f := shippedGenerator(t)
 	for _, src := range []string{"{/en_US.word where length 5}", "{/en_US.word.verb where length 5}", "{/en_US.word where length 5 as w}{uppercase(w)}"} {
 		t.Run(src, func(t *testing.T) {
-			fejktest.EachDraw(50, func() string { return tmpl(t, f, src) }, func(got string) {
+			fejktest.EachDraw(50, fejktest.DrawTemplate(t, f, src), func(got string) {
 				if utf8.RuneCountInString(got) != 5 || strings.ToLower(got) != got && strings.ToUpper(got) != got {
 					t.Fatalf("FakeTemplate(%q) = %q, want a word of five letters", src, got)
 				}

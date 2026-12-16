@@ -73,9 +73,7 @@ func TestLithuanianAsmensKodasFollowsTheAgeBandsOfEurostatsPopulation(t *testing
 func TestLithuanianAsmensKodasAgreesWithABoundSex(t *testing.T) {
 	f := shipped(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/lt_LT.sex as s}{s.code}|{/lt_LT.asmens-kodas.birth as b}{asmenskodas(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/lt_LT.sex as s}{s.code}|{/lt_LT.asmens-kodas.birth as b}{asmenskodas(s.sex-digit.digit,b)}"), func(got string) {
 		sex, code, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]int{"m": 1, "f": 0}[sex]; len(code) != 11 || int(code[0]-'0')%2 != want || !fejktest.ValidAsmensKodas(code) {

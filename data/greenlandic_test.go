@@ -39,13 +39,7 @@ func TestGreenlandicCprIsDdmmyyAndFourDigitsWithAValidCheckDigit(t *testing.T) {
 func eachGreenlandicCprWithASex(t *testing.T, check func(sex, number string)) {
 	t.Helper()
 	f := shipped(t)
-	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/kl_GL.sex as s}{s.name}|{/kl_GL.cpr.birth}-{cpr(s.individ.digit)}")
-		if err != nil {
-			t.Fatal(err)
-		}
-		return got
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/kl_GL.sex as s}{s.name}|{/kl_GL.cpr.birth}-{cpr(s.individ.digit)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		check(sex, number)
 	})

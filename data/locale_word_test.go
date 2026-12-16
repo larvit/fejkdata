@@ -8,16 +8,25 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/larvit/fejkdata"
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
+var readWordForms sync.Map
+
+// localeWordForms reads a word table once for every test that asks for it, so a caller may not
+// change the map.
 func localeWordForms(t *testing.T, locale, part string) map[string]string {
 	t.Helper()
+	path := locale + "/word-" + part + ".tsv"
+	if forms, ok := readWordForms.Load(path); ok {
+		return forms.(map[string]string)
+	}
 	forms := map[string]string{}
-	for _, row := range fejktest.TSVRows(t, locale+"/word-"+part+".tsv") {
+	for _, row := range fejktest.TSVRows(t, path) {
 		for column, form := range row {
 			if column != "word" {
 				forms[row["word"]] = form
@@ -27,6 +36,7 @@ func localeWordForms(t *testing.T, locale, part string) map[string]string {
 			forms[row["word"]] = ""
 		}
 	}
+	readWordForms.Store(path, forms)
 	return forms
 }
 
@@ -302,7 +312,7 @@ func TestLocaleBoundWordReadsItsOwnForm(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(6))
 	eachWordPart(t, hasForm, func(t *testing.T, p wordPart) {
 		forms := localeWordForms(t, p.locale, p.part)
-		fejktest.EachDraw(200, func() string { return fejktest.FakeTemplate(t, f, "{/"+p.path()+" as w}{w}|{w."+p.form+"}") }, func(got string) {
+		fejktest.EachDraw(200, fejktest.DrawTemplate(t, f, "{/"+p.path()+" as w}{w}|{w."+p.form+"}"), func(got string) {
 			word, form, _ := strings.Cut(got, "|")
 			if forms[word] != form {
 				t.Fatalf("%s %q printed %s %q, want its own, %q", p.path(), word, p.form, form, forms[word])

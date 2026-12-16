@@ -68,6 +68,7 @@ func TestLocaleNameTablesHoldTwoHundredNamesOrMore(t *testing.T) {
 }
 
 func TestLocaleNamesAreLetters(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasNames, func(t *testing.T, l shippedLocale) {
 		for _, file := range []string{"first-name", "last-name"} {
 			t.Run(file, func(t *testing.T) {
@@ -86,9 +87,7 @@ type drawnPerson struct{ raw, sex, prefix, first, last, whole string }
 func eachPerson(t *testing.T, locale string, check func(p drawnPerson)) {
 	t.Helper()
 	f := shipped(t)
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/"+locale+".person as p}{p.sex}|{p.prefix}|{p.first}|{p.last}|{p}")
-	}, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/"+locale+".person as p}{p.sex}|{p.prefix}|{p.first}|{p.last}|{p}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 5 {
 			t.Fatalf("%q does not hold five cells", got)
@@ -98,6 +97,7 @@ func eachPerson(t *testing.T, locale string, check func(p drawnPerson)) {
 }
 
 func TestLocalePersonHasAFirstNameOfItsSex(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPerson, func(t *testing.T, l shippedLocale) {
 		bySex := nameCounts(t, l.name, "first-name")
 		first := map[string]map[string]int{}
@@ -113,6 +113,7 @@ func TestLocalePersonHasAFirstNameOfItsSex(t *testing.T) {
 }
 
 func TestLocalePersonHasAShippedLastName(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPerson, func(t *testing.T, l shippedLocale) {
 		last := lastNameCounts(t, l.name)
 		eachPerson(t, l.name, func(p drawnPerson) {
@@ -126,6 +127,7 @@ func TestLocalePersonHasAShippedLastName(t *testing.T) {
 var lastNameFirst = map[string]bool{"hu_HU": true}
 
 func TestLocalePersonIsItsPrefixFirstNameAndLastName(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPerson, func(t *testing.T, l shippedLocale) {
 		eachPerson(t, l.name, func(p drawnPerson) {
 			want := p.prefix + p.first + " " + p.last
@@ -140,6 +142,7 @@ func TestLocalePersonIsItsPrefixFirstNameAndLastName(t *testing.T) {
 }
 
 func TestLocalePersonMostlyBearsNoTitle(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPerson, func(t *testing.T, l shippedLocale) {
 		prefixes := map[string]int{}
 		eachPerson(t, l.name, func(p drawnPerson) { prefixes[p.prefix]++ })

@@ -68,6 +68,7 @@ func TestBuiltinNationalRegisterNumberChecksTheNineDigitsWithATwoFrom2000(t *tes
 
 // The serial number is odd for a man, from 001 to 997, and even for a woman, from 002 to 998.
 func TestBuiltinNationalRegisterNumberDrawsAnOddSerialForAManAndAnEvenOneForAWoman(t *testing.T) {
+	t.Parallel()
 	for _, c := range []struct {
 		sex           string
 		first, last   int

@@ -23,6 +23,7 @@ func eachPhone(t *testing.T, locale string, check func(n string)) {
 }
 
 func TestLocalePhoneIsMobileTenTimesAsOftenAsFixed(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPhone, func(t *testing.T, l shippedLocale) {
 		isFixed := l.phone.fixed(t)
 		var fixed int
@@ -52,13 +53,12 @@ func TestLocalePhoneAreaNdcIsItsCodeWithoutTheTrunkZero(t *testing.T) {
 }
 
 func TestLocalePhoneInternationalIsItsCallingCodeAndItsNationalForm(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPhone, func(t *testing.T, l shippedLocale) {
 		for _, path := range []string{"phone", "phone-mobile", "phone-fixed"} {
 			t.Run(path, func(t *testing.T) {
 				f := shipped(t, fejkdata.WithSeed(5))
-				fejktest.EachDraw(300, func() string {
-					return fejktest.FakeTemplate(t, f, "{/"+l.name+"."+path+" as p}{p}|{p.national}|{p.international}")
-				}, func(got string) {
+				fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/"+l.name+"."+path+" as p}{p}|{p.national}|{p.international}"), func(got string) {
 					parts := strings.Split(got, "|")
 					if len(parts) != 3 || parts[0] != parts[1] {
 						t.Fatalf("%q: want the national form twice, then the international one", got)
@@ -73,7 +73,9 @@ func TestLocalePhoneInternationalIsItsCallingCodeAndItsNationalForm(t *testing.T
 }
 
 func TestLocalePhoneMobileAndFixedDrawOnlyTheirOwnKind(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, hasPhone, func(t *testing.T, l shippedLocale) {
+		t.Parallel()
 		isFixed := l.phone.fixed(t)
 		shapes := map[string]bool{}
 		fp := shipped(t, fejkdata.WithSeed(12))
@@ -93,6 +95,7 @@ func TestLocalePhoneMobileAndFixedDrawOnlyTheirOwnKind(t *testing.T) {
 }
 
 func TestLocalePhoneWithItsOwnSubscriberDrawsOnlyAShapeItsMobileOrFixedDraws(t *testing.T) {
+	t.Parallel()
 	for _, locale := range []string{"da_DK", "nb_NO"} {
 		t.Run(locale, func(t *testing.T) {
 			shapes := map[string]bool{}
@@ -122,9 +125,7 @@ func TestNynorskPhoneMobileAndFixedAreBokmalsOwn(t *testing.T) {
 	isFixed := norwegianFixedPhone(t)
 	f := shipped(t, fejkdata.WithSeed(11))
 	for path, wantFixed := range map[string]bool{"phone-mobile": false, "phone-fixed": true} {
-		fejktest.EachDraw(500, func() string {
-			return fejktest.FakeTemplate(t, f, "{/nn_NO."+path+" as p}{p}|{p.international}")
-		}, func(got string) {
+		fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/nn_NO."+path+" as p}{p}|{p.international}"), func(got string) {
 			national, international, _ := strings.Cut(got, "|")
 			if isFixed(national) != wantFixed || international != "+47 "+national {
 				t.Fatalf("nn_NO.%s drew %q, want a Norwegian number that is fixed: %v and its +47 form", path, got, wantFixed)
@@ -151,6 +152,7 @@ func eachPhoneKind(t *testing.T, test func(t *testing.T, locale, path string)) {
 }
 
 func TestLocalePhoneE164IsItsInternationalFormWithoutSpacesAndItsNationalNumberBehindTheCallingCode(t *testing.T) {
+	t.Parallel()
 	eachPhoneKind(t, func(t *testing.T, locale, path string) {
 		territory, ok := phoneTerritories[locale]
 		if !ok {
@@ -158,9 +160,7 @@ func TestLocalePhoneE164IsItsInternationalFormWithoutSpacesAndItsNationalNumberB
 		}
 		f := shipped(t, fejkdata.WithSeed(7))
 		callingCode := "+" + fejktest.Fake(t, f, "misc.territory["+territory+"].calling-code")
-		fejktest.EachDraw(2000, func() string {
-			return fejktest.FakeTemplate(t, f, "{/"+locale+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}")
-		}, func(got string) {
+		fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/"+locale+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}"), func(got string) {
 			parts := strings.Split(got, "|")
 			if len(parts) != 4 {
 				t.Fatalf("%q: want the national form, the international one, e164 and national-number", got)
@@ -212,6 +212,7 @@ func subscriberLengths(t *testing.T, f *fejkdata.Generator, locale, table string
 }
 
 func TestLocalePhoneNationalNumberIsAnAreaCodeOfItsTableAndASubscriberOfThatCodesLength(t *testing.T) {
+	t.Parallel()
 	for _, l := range phoneSubscriberTables {
 		t.Run(l.locale+"."+l.path, func(t *testing.T) {
 			rows := fejktest.TSVRows(t, l.locale+"/"+l.table+".tsv")

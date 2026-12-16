@@ -52,7 +52,7 @@ func TestAustrianLastNamesWeighOneHundredThousandOverTheRootOfTheirRank(t *testi
 
 func TestAustrianFirstNamesFollowTheirCounts(t *testing.T) {
 	f := shipped(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/de_AT.sex[m].first-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/de_AT.sex[m].first-name}"))
 	if seen["Lukas"] < 2*seen["Jan"] || seen["Jan"] == 0 {
 		t.Errorf("Lukas and Jan drawn %d and %d times in 20000, want Lukas about 4 times Jan, as 11177 is to 2651", seen["Lukas"], seen["Jan"])
 	}

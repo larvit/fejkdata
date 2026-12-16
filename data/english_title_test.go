@@ -17,7 +17,7 @@ func TestEnglishTitleAgreesWithSex(t *testing.T) {
 	for _, locale := range englishTitleLocales {
 		t.Run(locale, func(t *testing.T) {
 			f := shipped(t, fejkdata.WithSeed(4))
-			drawn := fejktest.DrawsInTurn(4000, func() string { return fejktest.FakeTemplate(t, f, "{/"+locale+".person as p}{p.prefix}|{p.sex}") })
+			drawn := fejktest.DrawsInTurn(4000, fejktest.DrawTemplate(t, f, "{/"+locale+".person as p}{p.prefix}|{p.sex}"))
 			seen := map[string]map[string]bool{}
 			for _, got := range drawn {
 				title, sex, _ := strings.Cut(got, "|")

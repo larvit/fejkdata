@@ -428,6 +428,7 @@ func wantListed(t *testing.T, column string, listed, printed map[string]bool) {
 }
 
 func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
+	t.Parallel()
 	dir := poolTables(t)
 	g := &poolGrammar{rng: rand.New(rand.NewPCG(1, 2))}
 	took := map[string]int{}
@@ -523,6 +524,7 @@ func weighed(t *testing.T, dir, read, fields string) float64 {
 }
 
 func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
+	t.Parallel()
 	dir := oddsTables(t)
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	for name, c := range map[string]struct {

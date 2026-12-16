@@ -145,13 +145,7 @@ func TestFinnishHenkilotunnusFollowsStatisticsFinlandsShareAged65OrOver(t *testi
 func TestFinnishHenkilotunnusAgreesWithABoundSexAndDrawsBoth(t *testing.T) {
 	f := shipped(t)
 	sexes := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus.birth}{hetu(s.individ.digit)}")
-		if err != nil {
-			t.Fatal(err)
-		}
-		return got
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus.birth}{hetu(s.individ.digit)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		if odd := parseHenkilotunnus(t, number).individual%2 == 1; odd != (sex == "mies") {
 			t.Fatalf("%q: want an odd individual number for a mies and an even one for a nainen", got)
@@ -567,9 +561,7 @@ func TestFinnishHenkilotunnusIssuedDrawsDVVsIssuedRange(t *testing.T) {
 
 func TestFinnishHenkilotunnusIssuedAgreesWithABoundSex(t *testing.T) {
 	f := shipped(t)
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus-issued.birth}{hetu(s.individ.digit,'issued')}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus-issued.birth}{hetu(s.individ.digit,'issued')}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		if b := parseHenkilotunnus(t, number); b.individual > 899 || (b.individual%2 == 1) != (sex == "mies") {
 			t.Fatalf("%q: want an issued individual number, odd for a mies and even for a nainen", got)

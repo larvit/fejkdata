@@ -144,12 +144,8 @@ func TestGeoDEDrawsALandAndALocalityByItsPeople(t *testing.T) {
 	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(3))
 	lands, localities := map[string]int{}, map[string]int{}
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.DE.region.name}")
-	}, func(got string) { lands[got]++ })
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.DE.locality}")
-	}, func(got string) { localities[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.DE.region.name}"), func(got string) { lands[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.DE.locality}"), func(got string) { localities[got]++ })
 	if lands["Berlin"] < 600 || lands["Berlin"] > 1200 {
 		t.Errorf("drew Berlin %d times of 20000, want near its 4.4%% of Germany's people", lands["Berlin"])
 	}
@@ -225,7 +221,7 @@ func TestGermanAddressIsAStreetOfItsPlaceAndANumberThenAPostalCodeAndThePlace(t 
 		streets[r["locality"]+"|"+r["name"]] = true
 	}
 	f := shipped(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/de_DE.address}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/de_DE.address}"), func(got string) {
 		m := germanAddress.FindStringSubmatch(got)
 		if m == nil {
 			t.Fatalf("de_DE.address printed %q, want \"<street> <number>\\n<postal code> <place>\"", got)
