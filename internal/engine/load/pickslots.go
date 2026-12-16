@@ -6,7 +6,8 @@ import "github.com/larvit/fejkdata/internal/engine/tree"
 // keeps (tree.PickSlots.Place). It walks what a pick of the name renders, as render does: from the
 // leaf of each read through the name, and from the start of a target with no tail, which a record
 // renders where a column prints the name whole (tree.RecordColumn.BoundWhole).
-func placeFreshReads(ts []TemplateSite, l *tree.LoadFinds) {
+func placeFreshReads(s withReads) {
+	ts, l := s.ts, s.l
 	reads := ReadsOfNames(ts, l.Compiled)
 	l.EachBinding(func(b *tree.NameBinding, found *tree.BindingFinds) {
 		w := pickWalk{compiled: l.Compiled, found: found, seen: map[pickSite]bool{}}

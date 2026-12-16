@@ -54,90 +54,103 @@ func IndexPaths(n tree.Node, path []string, index map[tree.Node][]string) {
 	}
 }
 
-func compileFormats(ts []TemplateSite, l *tree.LoadFinds) error {
-	for _, s := range ts {
-		compiled, err := compileFormat(s.Template, l)
-		if err != nil {
-			return fmt.Errorf("%s: %w", s.Label, err)
-		}
-		l.SetCompiled(s.Template, compiled)
-	}
-	return nil
+// stage is the templates of one CompileTemplates call and what the load has found for them. Each
+// type below says which stages have run. A stage takes the type the one before it returns, so the
+// compiler holds their order: each reads what the stages before it wrote.
+type stage struct {
+	ts []TemplateSite
+	l  *tree.LoadFinds
 }
 
-// CompileTemplates compiles ts into l in stages, each reading what the stages before it wrote:
-//
-//  1. resolveAllRefs resolves each template's references.
-//  2. setNameTargets finds what each name binds, from its binder's references.
-//  3. compileFormats compiles each format against its references and its names' targets.
-//  4. buildOps gives each op its call and draw. It needs every format compiled, since an adddays
-//     call takes the layout its date operand prints in.
-//  5. setColumnReads and setAddressed find the column each template reads, and what each name's
-//     reads address, from the compiled reads.
-//  6. placeFreshReads numbers a slot for each fresh read a name's pick keeps, from what the name's
-//     reads address.
+type (
+	// withRefs holds each template's references resolved.
+	withRefs stage
+	// withTargets also holds what each name binds, found from its binder's references.
+	withTargets stage
+	// withFormats also holds each format compiled against its references and its names' targets.
+	withFormats stage
+	// withOps also holds each op's call and draw. It needs every format compiled, since an adddays
+	// call takes the layout its date operand prints in.
+	withOps stage
+	// withReads also holds the column each template reads, and what each name's reads address.
+	withReads stage
+)
+
+// CompileTemplates compiles ts into l in the stages that the types above name. The last,
+// placeFreshReads, numbers a slot for each fresh read a name's pick keeps, from what the name's
+// reads address.
 func CompileTemplates(ts []TemplateSite, root map[string]tree.Node, l *tree.LoadFinds) error {
-	if err := resolveAllRefs(ts, root, l); err != nil {
+	refs, err := resolveAllRefs(stage{ts: ts, l: l}, root)
+	if err != nil {
 		return err
 	}
-	setNameTargets(ts, l)
-	if err := compileFormats(ts, l); err != nil {
+	formats, err := compileFormats(setNameTargets(refs))
+	if err != nil {
 		return err
 	}
-	if err := buildOps(ts, l); err != nil {
+	ops, err := buildOps(formats)
+	if err != nil {
 		return err
 	}
-	setColumnReads(ts, l)
-	setAddressed(ts, l)
-	placeFreshReads(ts, l)
+	placeFreshReads(setReads(ops))
 	return nil
 }
 
-func resolveAllRefs(ts []TemplateSite, root map[string]tree.Node, l *tree.LoadFinds) error {
-	for _, s := range ts {
-		refs, err := resolveRefs(s.Template, s.Folder, s.Label, root)
+func resolveAllRefs(s stage, root map[string]tree.Node) (withRefs, error) {
+	for _, site := range s.ts {
+		refs, err := resolveRefs(site.Template, site.Folder, site.Label, root)
 		if err != nil {
-			return err
+			return withRefs{}, err
 		}
-		l.SetRefs(s.Template, refs)
+		s.l.SetRefs(site.Template, refs)
 	}
-	return nil
+	return withRefs(s), nil
 }
 
-func setNameTargets(ts []TemplateSite, l *tree.LoadFinds) {
-	for b, target := range nameTargets(ts, l) {
-		l.SetTarget(b, target)
+func setNameTargets(s withRefs) withTargets {
+	for b, target := range nameTargets(s.ts, s.l) {
+		s.l.SetTarget(b, target)
 	}
+	return withTargets(s)
 }
 
-func setColumnReads(ts []TemplateSite, l *tree.LoadFinds) {
-	for _, s := range ts {
-		l.SetReadsColumn(s.Template, columnReadOf(s.Template, l))
+func compileFormats(s withTargets) (withFormats, error) {
+	for _, site := range s.ts {
+		compiled, err := compileFormat(site.Template, s.l)
+		if err != nil {
+			return withFormats{}, fmt.Errorf("%s: %w", site.Label, err)
+		}
+		s.l.SetCompiled(site.Template, compiled)
 	}
+	return withFormats(s), nil
 }
 
-func setAddressed(ts []TemplateSite, l *tree.LoadFinds) {
-	for b, keys := range tree.AddressedKeys(ReadsOfNames(ts, l.Compiled)) {
-		l.SetAddressed(b, keys)
+func setReads(s withOps) withReads {
+	for _, site := range s.ts {
+		s.l.SetReadsColumn(site.Template, columnReadOf(site.Template, s.l))
 	}
+	for b, keys := range tree.AddressedKeys(ReadsOfNames(s.ts, s.l.Compiled)) {
+		s.l.SetAddressed(b, keys)
+	}
+	return withReads(s)
 }
 
-// buildOps completes each op of ts, and gives l the draw
+// buildOps completes each op of s, and gives its finds the draw
 // of each name bound to a token with a where or a unique clause.
-func buildOps(ts []TemplateSite, l *tree.LoadFinds) error {
-	words := map[tree.WordsAt]*tree.WordList{}
-	for _, s := range ts {
-		tl := l.Of(s.Template)
+func buildOps(s withFormats) (withOps, error) {
+	l, words := s.l, map[tree.WordsAt]*tree.WordList{}
+	for _, site := range s.ts {
+		tl := l.Of(site.Template)
 		for i, parts := range tl.Compiled().Ops() {
-			o, err := newOp(s.Template, parts, l, words)
+			o, err := newOp(site.Template, parts, l, words)
 			if err != nil {
-				return fmt.Errorf("%s: token {%s}: %w", s.Label, parts.Token().Body, err)
+				return withOps{}, fmt.Errorf("%s: token {%s}: %w", site.Label, parts.Token().Body, err)
 			}
-			l.SetOp(s.Template, i, o)
+			l.SetOp(site.Template, i, o)
 			if v, ok := o.Draw().(*tree.ValueDraw); ok && o.Token().Kind == grammar.NameBind {
 				l.SetValues(tl.NameScope().Bindings()[o.Token().Bound], v)
 			}
 		}
 	}
-	return nil
+	return withOps(s), nil
 }
