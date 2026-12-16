@@ -65,7 +65,7 @@ da_DK.sex	real	Statistics Denmark's table FOLK1A
 da_DK.time	invented	hand-written
 da_DK.title	real	hand-written
 da_DK.url	invented	hand-written paths on example hosts, with the locale's words
-da_DK.username	invented	the locale's own words, in hand-written patterns
+da_DK.username	invented	the locale's names and hand-written words, in hand-written patterns
 da_DK.weekday	real	Unicode CLDR's stand-alone weekday names
 da_DK.word	real	COR₁, Dansk Sprognævn's central word register
 da_DK.word-adj	real	COR₁, Dansk Sprognævn's central word register
@@ -126,7 +126,7 @@ de_DE.steuer-id	valid	ELSTER's test numbers
 de_DE.time	invented	hand-written
 de_DE.title	real	hand-written
 de_DE.url	invented	hand-written paths on example hosts, with the locale's words
-de_DE.username	invented	the locale's own words, in hand-written patterns
+de_DE.username	invented	the locale's names and hand-written words, in hand-written patterns
 de_DE.weekday	real	Unicode CLDR's stand-alone weekday names
 de_DE.word	real	Wikidata's German lexemes
 de_DE.word-adj	real	Wikidata's German lexemes
@@ -233,7 +233,7 @@ en_US.ssn	valid	hand-written, in the ranges the SSA assigns
 en_US.time	invented	hand-written
 en_US.title	real	hand-written
 en_US.url	invented	hand-written paths on example hosts, with the locale's words
-en_US.username	invented	the locale's own words, in hand-written patterns
+en_US.username	invented	the locale's names and hand-written words, in hand-written patterns
 en_US.weekday	real	Unicode CLDR's stand-alone weekday names
 en_US.word	real	WordNet 3.0
 en_US.word-adj	real	WordNet 3.0
@@ -281,7 +281,7 @@ et_EE.sex-digit	valid	the check digit; no test series is published
 et_EE.time	invented	hand-written
 et_EE.title	real	hand-written
 et_EE.url	invented	hand-written paths on example hosts, with the locale's words
-et_EE.username	invented	the locale's own words, in hand-written patterns
+et_EE.username	invented	the locale's names and hand-written words, in hand-written patterns
 et_EE.weekday	real	Unicode CLDR's stand-alone weekday names
 et_EE.word	real	Wikidata's Estonian lexemes
 et_EE.word-adj	real	Wikidata's Estonian lexemes
@@ -335,7 +335,7 @@ fi_FI.sex	real	Statistics Finland's table 11rb
 fi_FI.time	invented	hand-written
 fi_FI.title	real	hand-written
 fi_FI.url	invented	hand-written paths on example hosts, with the locale's words
-fi_FI.username	invented	the locale's own words, in hand-written patterns
+fi_FI.username	invented	the locale's names and hand-written words, in hand-written patterns
 fi_FI.weekday	real	Unicode CLDR's stand-alone weekday names
 fi_FI.word	real	Kotus' Nykysuomen sanalista 2024
 fi_FI.word-adj	real	Kotus' Nykysuomen sanalista 2024
@@ -389,7 +389,7 @@ fr_FR.sex-digit	valid	INSEE's key check; no test series is published
 fr_FR.time	invented	hand-written
 fr_FR.title	real	hand-written
 fr_FR.url	invented	hand-written paths on example hosts, with the locale's words
-fr_FR.username	invented	the locale's own words, in hand-written patterns
+fr_FR.username	invented	the locale's names and hand-written words, in hand-written patterns
 fr_FR.weekday	real	Unicode CLDR's stand-alone weekday names
 fr_FR.word	real	the English Wiktionary's French words, through kaikki.org
 fr_FR.word-adj	real	the English Wiktionary's French words, through kaikki.org
@@ -659,7 +659,7 @@ lt_LT.sex-digit	valid	the check digit; no test series is published
 lt_LT.time	invented	hand-written
 lt_LT.title	real	hand-written
 lt_LT.url	invented	hand-written paths on example hosts, with the locale's words
-lt_LT.username	invented	the locale's own words, in hand-written patterns
+lt_LT.username	invented	the locale's names and hand-written words, in hand-written patterns
 lt_LT.weekday	real	Unicode CLDR's stand-alone weekday names
 lt_LT.word	real	the English Wiktionary's Lithuanian words, through kaikki.org
 lt_LT.word-adj	real	the English Wiktionary's Lithuanian words, through kaikki.org
@@ -706,7 +706,7 @@ lv_LV.sex	real	Eurostat's table demo_pjan
 lv_LV.time	invented	hand-written
 lv_LV.title	real	hand-written
 lv_LV.url	invented	hand-written paths on example hosts, with the locale's words
-lv_LV.username	invented	the locale's own words, in hand-written patterns
+lv_LV.username	invented	the locale's names and hand-written words, in hand-written patterns
 lv_LV.weekday	real	Unicode CLDR's stand-alone weekday names
 lv_LV.word	real	Tēzaurs.lv's wordforms
 lv_LV.word-adj	real	Tēzaurs.lv's wordforms
@@ -802,7 +802,7 @@ nb_NO.sex	real	Statistics Norway's StatBank table 07459
 nb_NO.time	invented	hand-written
 nb_NO.title	real	hand-written
 nb_NO.url	invented	hand-written paths on example hosts, with the locale's words
-nb_NO.username	invented	the locale's own words, in hand-written patterns
+nb_NO.username	invented	the locale's names and hand-written words, in hand-written patterns
 nb_NO.weekday	real	Unicode CLDR's stand-alone weekday names
 nb_NO.word	real	Norsk ordbank bokmål 2005
 nb_NO.word-adj	real	Norsk ordbank bokmål 2005
@@ -866,7 +866,7 @@ nn_NO.sentence	invented	a fixed pattern filled with the locale's words
 nn_NO.time	invented	hand-written
 nn_NO.title	real	hand-written
 nn_NO.url	invented	hand-written paths on example hosts, with the locale's words
-nn_NO.username	invented	the locale's own words, in hand-written patterns
+nn_NO.username	invented	the locale's names and hand-written words, in hand-written patterns
 nn_NO.weekday	real	Unicode CLDR's stand-alone weekday names
 nn_NO.word	real	Norsk ordbank nynorsk 2012
 nn_NO.word-adj	real	Norsk ordbank nynorsk 2012
@@ -960,7 +960,7 @@ sv_SE.territory	real	Unicode CLDR's territory names
 sv_SE.time	invented	hand-written
 sv_SE.title	real	hand-written
 sv_SE.url	invented	hand-written paths on example hosts, with the locale's words
-sv_SE.username	invented	the locale's own words, in hand-written patterns
+sv_SE.username	invented	the locale's names and hand-written words, in hand-written patterns
 sv_SE.vat	valid	format and checksum; group weights from Bolagsverket's statistics
 sv_SE.weekday	real	Unicode CLDR's stand-alone weekday names
 sv_SE.word	real	SALDO, Språkbanken's dictionary
