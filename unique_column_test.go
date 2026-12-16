@@ -560,6 +560,28 @@ func TestUniqueColumnWeighsARowDrawnUnderTheParentRowANameHolds(t *testing.T) {
 	wantAllDifferent(t, rows)
 }
 
+// TestUniqueColumnWeighsALinkedRowOfAWeightNearTheEndsOfANumber draws a town under a region, and
+// draws a1 in 9 draws of 10. Each weight is near the largest number or near 0, so that a weight
+// times another would pass the largest number or fall to 0.
+func TestUniqueColumnWeighsALinkedRowOfAWeightNearTheEndsOfANumber(t *testing.T) {
+	for _, exponent := range []string{"199", "-200"} {
+		t.Run(exponent, func(t *testing.T) {
+			dir := writeFiles(t, map[string]string{
+				"region.json": `{"rows":"region.tsv","format":"{code}","key":"code","weight":"w"}`,
+				"region.tsv":  "code\tw\nA\t9e" + exponent + "\nB\t1e" + exponent + "\n",
+				"town.json":   `{"rows":"town.tsv","format":"{name}","parent":"region","weight":"w"}`,
+				"town.tsv":    "name\tregion\tw\na1\tA\t1e" + exponent + "\nb1\tB\t1e" + exponent + "\n",
+			})
+			var out strings.Builder
+			err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/region.town}","unique":true}`, 2))
+			wantRefusal(t, err, `"n"`, "a run takes at most 1,", "2 rows")
+			if out.Len() != 0 {
+				t.Errorf("wrote %q before the refusal, want nothing", out.String())
+			}
+		})
+	}
+}
+
 func TestUniqueColumnWeighsARepeatThatOnlySometimesPrintsASeq(t *testing.T) {
 	column := `{"format":"{c}","repeat":2,"c":[{"format":"a","weight":1000000},"{seq()}"],"unique":true}`
 	var out strings.Builder
