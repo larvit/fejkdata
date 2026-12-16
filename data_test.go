@@ -567,3 +567,11 @@ func lastAddr(p netip.Prefix) netip.Addr {
 	}
 	return netip.AddrFrom4(b)
 }
+
+func TestTheTerritoriesPrintTheirFullNames(t *testing.T) {
+	f := shippedGenerator(t)
+	got := tmpl(t, f, "{/misc.territory[US].name}|{/misc.territory[GB].name}|{/misc.territory[United Kingdom].alpha2}")
+	if want := "United States|United Kingdom|GB"; got != want {
+		t.Errorf("names of US and GB = %q, want %q, CLDR 48's English display names", got, want)
+	}
+}
