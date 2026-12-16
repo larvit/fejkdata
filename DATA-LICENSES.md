@@ -1475,9 +1475,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [male](https://dados.gov.pt/datasets/nomesmasculino-2): the 20 first names of each sex registered
   most in Portugal each year, with their counts. A name's count is the sum of the years from 2017 to
   2023 that list it. Every other first name is a language model's recall of a name common in
-  Portugal: the commoner ones are ranked on from the published ones, each with an estimated count of
-  the smallest published count times the number of published names over its rank, then the rarer
-  ones, sharing the count of the last rank
+  Portugal. The commoner ones take the ranks after the published names. With P published names, the
+  smallest of whose counts is c, the name of rank r has the estimated count c × P / r. The rarer
+  ones have the count of the last rank
 - Licence: CC BY-SA for the table, as the datasets state on dados.gov.pt. No version is named there,
   and the link they give is [opendefinition.org's](http://www.opendefinition.org/licenses/cc-by-sa)
 - Attribution: "Source: Instituto dos Registos e do Notariado, Registo de Nomes", the licence's

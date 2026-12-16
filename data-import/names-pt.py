@@ -5,21 +5,25 @@
 - The Instituto dos Registos e do Notariado publishes under CC BY-SA, as "Registo de Nomes (Feminino)" and "Registo de
   Nomes (Masculino)", the 20 female and the 20 male first names registered most in Portugal each year, with their
   counts (https://dados.gov.pt/datasets/nomesfeminino-2 and https://dados.gov.pt/datasets/nomesmasculino-2). The files
-  hold 2017 to 2023. A name's count is the sum of the years that list it, so a name listed in one year weighs less than
-  it was registered.
+  hold 2017 to 2023. A name's count is the sum of the years that list it, so it leaves out the years the name was not
+  among the 20.
 - These count the names registered in those years, not the names people living in Portugal bear. So Santiago weighs
   more than António.
 - Every other first name is a language model's recall of a name common in Portugal. Each recalled list holds the
-  commoner names from the most to the least common, then a line `=`, then the rarer ones. A commoner name, ranked on
-  from the first rank after the published ones, has the smallest published count times the number of published names
-  over its rank, and the rarer ones share the count of the last rank. These counts are estimates, not published figures.
+  commoner names from the most to the least common, then a line `=`, then the rarer ones. The commoner names
+  take the ranks after the published names. With P published names, the smallest of whose counts is c, the name of rank
+  r has the count c × P / r. The rarer names have the count of the last rank. These counts are estimates, not published
+  figures.
 - No open file of Portuguese last name counts was found. The counts found are a study of the Sociedade Portuguesa de
   Informação Económica, a private company, as
   https://pt.wikipedia.org/wiki/Lista_dos_cem_apelidos_mais_frequentes_em_Portugal reprints it, and no licence was
   found for it. So every last name is recalled: a commoner one weighs 100000 over the square root of its rank, and the
-  rarer ones share the count of the last rank. These counts are estimates too.
+  rarer ones share the count of the last rank. These counts are estimates too. The recall puts the commonest in much
+  the order that study does.
 - The registry's portal, dados.justica.gov.pt, answered 502 on 16 December 2026. The tables were built from its own
-  files as Portugal's web archive, https://arquivo.pt, had captured them, passed as --women and --men.
+  files as Portugal's web archive, https://arquivo.pt, had captured them, passed as --women and --men:
+  https://arquivo.pt/noFrame/replay/20251204152121id_/https://dados.justica.gov.pt/dataset/ef89faf2-c327-4e4b-bb33-fbfca8e4c8c0/resource/bebdfef6-24d6-4c73-9453-686bb074cc7b/download/nomesfeminino.csvcsv
+  https://arquivo.pt/noFrame/replay/20250830100016id_/https://dados.justica.gov.pt/dataset/825b6dc1-2bcd-4ccb-a6d6-98bb8c8a4781/resource/02b02260-1489-4c97-bc67-02cb34c6cc59/download/nomesmasculino.csvcsv
 - Valid while no open file of Portuguese first names below the yearly 20, or of last names, exists; one replaces the
   recall.
 """
