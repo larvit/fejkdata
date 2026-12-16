@@ -32,8 +32,8 @@ func compileColumn(v any, pos position) (tree.Node, error) {
 	return compileTemplate(rest, pos, unique)
 }
 
-// refuseUnique fails where o holds a "unique", which compileColumn has taken off the one template
-// it belongs on. Anywhere but a record's written column it fails, whatever it holds.
+// refuseUnique fails where o holds a "unique", whatever it holds, since compileColumn has taken off
+// the one a record's column holds.
 func refuseUnique(o jsonvalue.Object) error {
 	if _, written := o.Fields["unique"]; !written {
 		return nil
