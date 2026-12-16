@@ -104,3 +104,39 @@ func TestMiscEdgeNameInvalidDrawsNamesAValidatorShouldRefuseEachWithTheBeliefItB
 		}
 	}
 }
+
+func TestMiscEdgeNameScriptHoldsAHandfulOfNamesInEachScriptWithARomanizedSpelling(t *testing.T) {
+	scripts := map[string]*unicode.RangeTable{
+		"Han": unicode.Han, "Arabic": unicode.Arabic, "Cyrillic": unicode.Cyrillic, "Greek": unicode.Greek,
+		"Hebrew": unicode.Hebrew, "Devanagari": unicode.Devanagari, "Thai": unicode.Thai,
+	}
+	f := shipped(t, fejkdata.WithSeed(1))
+	drawn := map[string]map[string]bool{}
+	for range 1000 {
+		got := fejktest.FakeTemplate(t, f, "{/misc.edge-name-script as n}{n.script}\t{n}\t{n.romanized}")
+		cells := strings.Split(got, "\t")
+		if len(cells) != 3 {
+			t.Fatalf("misc.edge-name-script drew %q, want a script, a name and its romanized spelling", got)
+		}
+		script, name, romanized := cells[0], cells[1], cells[2]
+		letters, ok := scripts[script]
+		if !ok {
+			t.Fatalf("misc.edge-name-script drew %q in the script %q, want one of the seven", name, script)
+		}
+		if strings.ContainsFunc(name, func(r rune) bool { return unicode.IsLetter(r) && !unicode.Is(letters, r) }) {
+			t.Errorf("misc.edge-name-script drew %q as %s", name, script)
+		}
+		if romanized == "" || strings.ContainsFunc(romanized, func(r rune) bool { return !unicode.Is(unicode.Latin, r) && !strings.ContainsRune(" '-", r) }) {
+			t.Errorf("misc.edge-name-script drew %q romanized %q, want Latin letters", name, romanized)
+		}
+		if drawn[script] == nil {
+			drawn[script] = map[string]bool{}
+		}
+		drawn[script][name] = true
+	}
+	for script := range scripts {
+		if len(drawn[script]) < 5 {
+			t.Errorf("misc.edge-name-script drew %d names in %s, want a handful, at least 5", len(drawn[script]), script)
+		}
+	}
+}
