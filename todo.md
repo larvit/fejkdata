@@ -46,6 +46,7 @@
 | 30 | 0.10.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
 | 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 33.3 |
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
+| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -61,7 +62,6 @@
 | 672 | 0.11.0 |  |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 678 | 0.11.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 790 | 0.11.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
-| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.11.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 328 | 0.11.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 619 | 0.11.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 625 | 0.11.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
@@ -981,6 +981,29 @@ Touches:
 - `internal/engine/entry.go`: `loadOn` (small)
 - `internal/engine/doc.go`: `lines 10-26` (small)
 
+### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
+
+Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4:
+
+- a read that lands on more than one variant;
+- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
+- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
+- a member after the first of a unique draw;
+- a table format that reads its row's columns beside another read, whose cells count as draws of their own;
+- a read of a name that draws at a level no earlier read of it passes, as `{p.first}` then `{p.last}`, or a whole read of it after a read of one of its fields, as `{p.sex}` then `{p}`;
+- a read of another template's rows under `/dataset`, weighed by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value;
+- two paths that print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527.
+
+A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Either weigh each read as render draws it, or refuse the column at load where the load cannot. Then the decision "`unique` is the one word for ..." loses its sentence about the mid-run stop, and the README's "Unique" section its list.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/odds.go`
+- `README.md`: `### Unique` (small)
+- `docs/decisions.md`
+- `CHANGELOG.md`: `## Unreleased` (small)
+
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
 Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
@@ -1180,29 +1203,6 @@ Touches:
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
-
-### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
-
-Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4:
-
-- a read that lands on more than one variant;
-- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
-- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
-- a member after the first of a unique draw;
-- a table format that reads its row's columns beside another read, whose cells count as draws of their own;
-- a read of a name that draws at a level no earlier read of it passes, as `{p.first}` then `{p.last}`, or a whole read of it after a read of one of its fields, as `{p.sex}` then `{p}`;
-- a read of another template's rows under `/dataset`, weighed by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value;
-- two paths that print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527.
-
-A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Either weigh each read as render draws it, or refuse the column at load where the load cannot. Then the decision "`unique` is the one word for ..." loses its sentence about the mid-run stop, and the README's "Unique" section its list.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/odds.go`
-- `README.md`: `### Unique` (small)
-- `docs/decisions.md`
-- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 328. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
