@@ -36,7 +36,6 @@
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
-| 01a280f3-daab-75b1-b6e3-473de4ec6165 | 0.11.0 |  |  | **Finish package data's race tests well under ten minutes on CI, without dropping anything they check.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -710,12 +709,6 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `docs/locales/is_IS.md`
 - `docs/locales/lv_LV.md`
-
-### 01a280f3-daab-75b1-b6e3-473de4ec6165. Finish package data's race tests well under ten minutes on CI, without dropping anything they check.
-
-Today, under the race detector on CI (GitHub's runners, inside `docker build`), package `data` takes 390-530 s on `main`, sharing the CPU with the root package's tests (about 300 s) and `internal/shipped/generate` (about 120 s). With one more locale it passed go test's 600 s default on three runs in a row, so the race run now sets `-timeout 20m` in `Dockerfile` and `compose.yaml`. Each new locale adds to every per-locale test, and about 30 more locale items are planned, so the gate keeps growing.
-
-Locally the slowest tests are `TestSwedishBankAccount` (111 s of 530 s) and the per-locale person, phone and unique-username tests. Start there: profile them, and cut repeated loads or draws, share one load across subtests, or run subtests in parallel, keeping every value, locale and property they check today. Done when package `data`'s race tests take well under 600 s on CI, measured on three runs, and the mutation score of what they cover doesn't fall. Once they do, consider lowering `-timeout 20m` back, so a slowdown shows again.
 
 ### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.
 
