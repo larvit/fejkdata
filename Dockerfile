@@ -9,11 +9,10 @@ RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
 RUN --mount=type=cache,target=/cache \
 	go vet ./... && \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
-	go test -race -timeout 20m ./... && touch /tested
+	go test -race -p 4 ./... && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
-# run of its own: under the race detector alone, package data's tests take about ten minutes on CI, past go
-# test's default timeout, which is why the race run above sets a longer one.
+# run of its own: under the race detector, package data/sv_SE's tests take longer than go test's timeout of ten minutes.
 FROM latest AS covered
 RUN --mount=type=cache,target=/cache \
 	go test -coverpkg=./... -coverprofile=/coverage.out ./...

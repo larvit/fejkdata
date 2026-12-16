@@ -17,7 +17,6 @@ import (
 	"github.com/larvit/fejkdata/data/sv_SE"
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine"
-	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/fejktest"
 	"github.com/larvit/fejkdata/internal/shipped"
 )
@@ -170,29 +169,6 @@ func TestEachShippedPackagesModulesHoldWhatItReads(t *testing.T) {
 					j := slices.IndexFunc(modules, func(r shippedModule) bool { return r.namespace == read })
 					if j < 0 || !slices.Contains(set, modules[j].fsys) {
 						t.Errorf("%s reads %s, which its Modules leaves out", m.namespace, read)
-					}
-				})
-			}
-		})
-	}
-}
-
-func TestEachShippedPackagesModulesRender(t *testing.T) {
-	t.Parallel()
-	for _, m := range shippedModules(t) {
-		t.Run(m.namespace, func(t *testing.T) {
-			manifest, err := datafiles.FS(m.fsys).Manifest()
-			if err != nil {
-				t.Fatal(err)
-			}
-			f, err := New(WithSeed(1), onTestDay, WithDataFS(m.modules()...))
-			if err != nil {
-				t.Fatalf("New(%s's Modules) = %v", m.namespace, err)
-			}
-			for _, p := range tree.SortedNames(manifest.Index) {
-				t.Run(p, func(t *testing.T) {
-					if _, err := f.Fake(p); err != nil {
-						t.Errorf("%s's Modules: Fake(%q) = %v", m.namespace, p, err)
 					}
 				})
 			}
@@ -533,21 +509,6 @@ func TestOnDemandRendersAsTheWholeLoad(t *testing.T) {
 	b := newShippedWhole(t, WithSeed(7), onTestDay)
 	for _, p := range b.List() {
 		t.Run(p, func(t *testing.T) { fakesThreeTimesAsTheWholeLoad(t, a, b, p) })
-	}
-}
-
-func TestEveryShippedCategoryLoadsAlone(t *testing.T) {
-	t.Parallel()
-	for _, p := range tree.SortedNames(shippedIndex(t)) {
-		t.Run(p, func(t *testing.T) {
-			f, err := New(withShipped(), WithSeed(1), onTestDay)
-			if err != nil {
-				t.Fatalf("New() = %v", err)
-			}
-			if _, err := f.Fake(p); err != nil {
-				t.Errorf("Fake(%q) on a fresh New() = %v", p, err)
-			}
-		})
 	}
 }
 

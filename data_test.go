@@ -14,7 +14,7 @@ import (
 )
 
 // TestShippedDataCategories asserts en_US and sv_SE emit only well-formed values
-// for each category the shared tests over data/locales_test.go's shippedLocales don't cover for them.
+// for each category the shared tests of internal/moduletest don't cover for them.
 func TestShippedDataCategories(t *testing.T) {
 	color := regexp.MustCompile(`^(#[0-9a-f]{6}|[\pL ]+)$`)
 	url := regexp.MustCompile(`^https?://([a-z0-9-]+\.)+[a-z]{2,}(/[a-z0-9./-]*)?$`)
@@ -47,7 +47,7 @@ func TestShippedDataCategories(t *testing.T) {
 				})
 			})
 			if c.sv == nil {
-				// The shared tests over data/locales_test.go's shippedLocales cover it.
+				// The shared tests of internal/moduletest cover it.
 				return
 			}
 			t.Run("sv_SE", func(t *testing.T) {

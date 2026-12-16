@@ -18,6 +18,7 @@ import (
 	"time"
 	"unicode"
 
+	geose "github.com/larvit/fejkdata/data/geo/SE"
 	"github.com/larvit/fejkdata/data/sv_SE"
 	"github.com/larvit/fejkdata/internal/fejktest"
 	"github.com/larvit/fejkdata/internal/shipped"
@@ -545,8 +546,8 @@ type quickStartShipped struct {
 
 func loadQuickStartShipped(t *testing.T) quickStartShipped {
 	t.Helper()
-	s := quickStartShipped{firstNames: map[string]map[string]bool{}, places: fejktest.GeoPlaces(t, "data/geo/SE")}
-	for _, row := range fejktest.TSVRows(t, "data/sv_SE/first-name.tsv") {
+	s := quickStartShipped{firstNames: map[string]map[string]bool{}, places: fejktest.GeoPlaces(t, geose.FS)}
+	for _, row := range fejktest.TSVRows(t, svse.FS, "first-name.tsv") {
 		if s.firstNames[row["sex"]] == nil {
 			s.firstNames[row["sex"]] = map[string]bool{}
 		}

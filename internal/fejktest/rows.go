@@ -1,14 +1,14 @@
 package fejktest
 
 import (
-	"os"
+	"io/fs"
 	"strings"
 	"testing"
 )
 
-func TSVRows(t *testing.T, path string) []map[string]string {
+func TSVRows(t *testing.T, fsys fs.FS, path string) []map[string]string {
 	t.Helper()
-	src, err := os.ReadFile(path)
+	src, err := fs.ReadFile(fsys, path)
 	if err != nil {
 		t.Fatal(err)
 	}

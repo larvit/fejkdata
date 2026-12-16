@@ -32,6 +32,7 @@ var allowedImports = map[string][]string{
 	"internal/invariant":          nil,
 	"internal/jsonvalue":          nil,
 	"internal/mistakes":           nil,
+	"internal/moduletest":         {".", "internal/datafiles", "internal/engine/tree", "internal/fejktest"},
 	"internal/proven":             {"internal/datatype", "internal/grammar", "internal/invariant"},
 	"internal/rows":               {"internal/drawstate", "internal/grammar", "internal/invariant"},
 	"internal/runplan":            {"internal/invariant"},
@@ -42,9 +43,14 @@ var allowedImports = map[string][]string{
 var allowedTestImports = map[string][]string{
 	".":                     {"internal/engine/fence", "internal/engine/load", "internal/engine/render", "internal/fejktest", "internal/shipped"},
 	"cli":                   {"internal/grammar"},
-	"data":                  {".", "internal/fejktest"},
+	"data":                  {".", "internal/engine/tree", "internal/fejktest"},
+	"data/kl_GL":            {"data/da_DK"},
+	"data/sv_SE":            {"data/misc"},
 	"internal/engine/fence": {"internal/jsonvalue"},
 }
+
+// What the tests of each module under data/ may import.
+var allowedModuleTestImports = []string{".", "internal/fejktest", "internal/moduletest"}
 
 func moduleNamedInGoMod(t *testing.T) string {
 	t.Helper()
@@ -70,6 +76,9 @@ func (imp moduleImport) allowed() bool {
 	may := allowedImports[imp.dir]
 	if imp.testOnly {
 		may = slices.Concat(may, allowedTestImports[imp.dir])
+		if strings.HasPrefix(imp.dir, "data/") {
+			may = append(may, allowedModuleTestImports...)
+		}
 	}
 	return imp.rel == imp.dir || slices.Contains(may, imp.rel) || mayImportShippedData(imp.dir, imp.rel, imp.testOnly)
 }

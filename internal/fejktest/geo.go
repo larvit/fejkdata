@@ -2,6 +2,7 @@ package fejktest
 
 import (
 	"cmp"
+	"io/fs"
 	"testing"
 )
 
@@ -12,10 +13,10 @@ type GeoPlaceSet struct {
 	streets      map[[2]string]bool
 }
 
-// GeoPlaces reads the geo tables under dir, such as data/geo/SE, keying a locality by its code
+// GeoPlaces reads the tables of a country's geo module, keying a locality by its code
 // where its table has one, else by its name.
-func GeoPlaces(t *testing.T, dir string) GeoPlaceSet {
-	rows := func(table string) []map[string]string { return TSVRows(t, dir+"/"+table+".tsv") }
+func GeoPlaces(t *testing.T, country fs.FS) GeoPlaceSet {
+	rows := func(table string) []map[string]string { return TSVRows(t, country, table+".tsv") }
 	s := GeoPlaceSet{name: map[string]string{}, region: map[string]string{}, locality: map[string]string{}, streets: map[[2]string]bool{}}
 	region := map[string]string{}
 	for _, r := range rows("municipality") {
