@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a27cd3-4f54-75f8-92e6-0be4ec18b940 | 0.10.0 |  |  | **Make the README's `ids.json` example print what the CLI prints for its command.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3 | 12.5 |
 | 01a278fa-ccd9-7262-930e-7c3a9f0ef416 | 0.10.0 |  |  | **Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.** | 3 | 2 | 2 | 5 | 5 | 5 by 3, 1 by 2 | 10.2 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 2.1 by 2 | 16.5 |
 | 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 3.2 by 1 | 19.4 |
@@ -384,15 +383,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a27cd3-4f54-75f8-92e6-0be4ec18b940. Make the README's `ids.json` example print what the CLI prints for its command.
-
-Found while answering the review of item 838 on 2026-12-16. `README.md`'s output for `fejkdata --seed 1 --format csv --repeat 3 < ids.json` in `### Records` is checked by `TestReadmeUniqueColumnOutput`, which draws through `FakeRecord`, a stream of its own. The CLI draws each row from the seed and its row number, so it prints other values: on item 838's branch the email of row 1 reads `doot14.1@mail.example.se` in the README and `vildbjorn123.1@demo.example.se` from the CLI, though no change of that chunk touches an email. The test should render with `Write`, as the CLI does, and the README print what it renders. Item 836 rewrites the example, so it can take this too.
-
-Touches:
-
-- `readme_test.go`: `TestReadmeUniqueColumnOutput` (small)
-- `README.md`: `### Records` (small)
 
 ### 01a278fa-ccd9-7262-930e-7c3a9f0ef416. Finish every run a unique column admits: where a redrawn row keeps repeating printed values, draw the column among the values no row has printed, or refuse the run at load by its weights.
 
