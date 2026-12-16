@@ -9,6 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // LoadStruct compiles the fake tags of the struct type t as one record, loads it against root,
@@ -18,7 +19,7 @@ func LoadStruct(root *tree.Folder, t reflect.Type, label string, tags map[string
 	l := tree.NewLoadFinds()
 	n, err := load.CompileStruct(tags, l)
 	if err != nil {
-		return Record{}, fmt.Errorf("%s: %w", label, err)
+		return Record{}, mistakes.Prefix(label, err)
 	}
 	if err := loadInline(root, n, l, label, &fence.GoStruct{Label: label, Type: t, Record: n}); err != nil {
 		return Record{}, noDataNote(root, err)

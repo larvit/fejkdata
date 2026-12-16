@@ -8,7 +8,10 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"math"
+	"slices"
+	"strings"
 )
 
 // compileTemplate compiles a template object. unique is the "unique" compileColumn took off it.
@@ -100,6 +103,7 @@ func separatorOf(m map[string]any) (string, error) {
 // compileFields compiles the fields beside the options, and those the "hidden" option holds, which
 // it also names in hiddens. A key of hidden that is an option name fails, as a field cannot take it.
 // A record's fields beside the options are the columns it writes, which compileColumn compiles.
+// It reports every field it refuses, in the order of their names.
 func compileFields(m map[string]any, pos position) (fields map[string]tree.Node, hiddens map[string]bool, err error) {
 	if _, old := m["let"]; old {
 		return nil, nil, errors.New("the option let is now named hidden")
@@ -109,55 +113,62 @@ func compileFields(m map[string]any, pos position) (fields map[string]tree.Node,
 		written = compileColumn
 	}
 	fields = make(map[string]tree.Node, len(m))
-	writtenErr := compileFieldsInto(fields, m, pos, true, written)
-	hidden, hasHidden := m["hidden"]
-	if !hasHidden {
-		return fields, nil, writtenErr
+	var refused refusedFields
+	refused.compileInto(fields, m, pos, true, written)
+	if hidden, hasHidden := m["hidden"]; hasHidden {
+		held, ok := jsonvalue.Fields(hidden)
+		if !ok {
+			return nil, nil, errors.Join(refused.joined(), fmt.Errorf("hidden is an option and takes an object of fields, not %s; a field cannot be named \"hidden\"", jsonvalue.Kind(hidden)))
+		}
+		refused.compileInto(fields, held, pos, false, compileItem)
+		hiddens = make(map[string]bool, len(held))
+		for k := range held {
+			hiddens[k] = true
+		}
 	}
-	hiddens, hiddenErr := compileHidden(fields, hidden, pos)
-	if err := errors.Join(writtenErr, hiddenErr); err != nil {
+	if err := refused.joined(); err != nil {
 		return nil, nil, err
 	}
 	return fields, hiddens, nil
 }
 
-// compileHidden compiles the fields that the "hidden" option holds into fields, and names them.
-func compileHidden(fields map[string]tree.Node, hidden any, pos position) (map[string]bool, error) {
-	held, ok := jsonvalue.Fields(hidden)
-	if !ok {
-		return nil, fmt.Errorf("hidden is an option and takes an object of fields, not %s; a field cannot be named \"hidden\"", jsonvalue.Kind(hidden))
-	}
-	if err := compileFieldsInto(fields, held, pos, false, compileItem); err != nil {
-		return nil, err
-	}
-	hiddens := make(map[string]bool, len(held))
-	for k := range held {
-		hiddens[k] = true
-	}
-	return hiddens, nil
+// refusedFields is the mistakes of the fields that compileInto refused.
+type refusedFields []refusedField
+
+type refusedField struct {
+	name string
+	err  error
 }
 
-// compileFieldsInto compiles each field of raw into fields with compile, skipping the options where
-// skipOptions and refusing them otherwise. It reports every field it refuses.
-func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos position, skipOptions bool, compile func(any, position) (tree.Node, error)) error {
-	var errs []error
+// compileInto compiles each field of raw into fields with compile, skipping the options where
+// skipOptions and refusing them otherwise. A refused field stays in fields as a nil node, so a
+// twin of it is still found; the fields are dropped with the error.
+func (r *refusedFields) compileInto(fields map[string]tree.Node, raw map[string]any, pos position, skipOptions bool, compile func(any, position) (tree.Node, error)) {
 	for _, k := range tree.SortedNames(raw) {
-		n, err := compileField(fields, k, raw[k], pos, skipOptions, compile)
-		if err != nil {
-			errs = append(errs, err)
-		} else if n != nil {
-			fields[k] = n
+		if isOption(k) && skipOptions {
+			continue
 		}
+		n, err := compileField(fields, k, raw[k], pos, compile)
+		if err != nil {
+			*r = append(*r, refusedField{k, err})
+		}
+		fields[k] = n
+	}
+}
+
+// joined is each refused field's mistakes in one error, in the order of the fields' names.
+func (r refusedFields) joined() error {
+	slices.SortStableFunc(r, func(a, b refusedField) int { return strings.Compare(a.name, b.name) })
+	errs := make([]error, len(r))
+	for i, f := range r {
+		errs[i] = f.err
 	}
 	return errors.Join(errs...)
 }
 
-// compileField compiles the field k, which is nil where k is an option to skip.
-func compileField(fields map[string]tree.Node, k string, v any, pos position, skipOptions bool, compile func(any, position) (tree.Node, error)) (tree.Node, error) {
+// compileField compiles the field k of a template, or the hidden field k where k is an option.
+func compileField(fields map[string]tree.Node, k string, v any, pos position, compile func(any, position) (tree.Node, error)) (tree.Node, error) {
 	if isOption(k) {
-		if skipOptions {
-			return nil, nil
-		}
 		return nil, fmt.Errorf("hidden holds fields, and %s; name the field otherwise", optionPhrase(k))
 	}
 	if err := grammar.CheckIdentifier(k); err != nil {
@@ -167,10 +178,7 @@ func compileField(fields map[string]tree.Node, k string, v any, pos position, sk
 		return nil, fmt.Errorf("field %q is in hidden and outside it; write it once", k)
 	}
 	n, err := compile(v, pos)
-	if err != nil {
-		return nil, fmt.Errorf("field %q: %w", k, err)
-	}
-	return n, nil
+	return n, mistakes.Prefix(fmt.Sprintf("field %q", k), err)
 }
 
 // repeatOf reads a template's "repeat" (default 1): how many times its format

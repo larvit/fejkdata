@@ -11,6 +11,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // Source is one tree to load, from the root of an fs.FS. label prefixes file names in errors;
@@ -183,7 +184,7 @@ func (s Source) compileFile(dir []string, file string, rows *rowsFiles, compile 
 		return false, fmt.Errorf("%s: %w", label, err)
 	}
 	if err := compile(Category{Folders: dir, Name: name, JSON: raw, rows: rows}); err != nil {
-		return false, fmt.Errorf("%s: %w", label, err)
+		return false, mistakes.Prefix(label, err)
 	}
 	return true, nil
 }
