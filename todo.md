@@ -35,6 +35,7 @@
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
+| 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -731,10 +732,9 @@ The two scoring runs at b3ad74c1 (PR #678) left Locality at 5.75 and 5.75, Shape
 - Shape: `internal/engine/fence/unique.go:157` `descentOf`: steps back two at a time on an assumption about the steps that it never states (PR #678's runs, three seats)
 - Locality: `rowrun.go:94` `rowReader.redraw`: batches drawn ahead, predicted `{seq()}` counters and the unique redraw interlock, and the counter model lives in `drawstate` (PR #678's runs, every seat but one)
 - Locality: `internal/drawstate/drawstate.go:93` `State.Rows`: aliases the caller's counters map, and `FixRow` changes a draw far away in `rows.Table.Draw` (PR #678's first run, three seats)
-- Locality: `run.go:303` `runOf.dryLoaded`: an error's class is decided by matching its text (PR #678's runs, four seats)
 - Locality: `internal/runplan/runplan.go:37` `Plan`: nine maps filled to a fixed point from another file (PR #678's second run)
 
-Give the weighing its own state: a type that owns the memo and the name reads and that `count` takes by pointer, with the order a read is weighed in stated where it is kept. State `descentOf`'s premise about the steps in a type or a check. Put the counter model that `rowReader` and `drawstate` share in one place both name, and class a dry load's error by its type.
+Give the weighing its own state: a type that owns the memo and the name reads and that `count` takes by pointer, with the order a read is weighed in stated where it is kept. State `descentOf`'s premise about the steps in a type or a check. Put the counter model that `rowReader` and `drawstate` share in one place both name. Item 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 classes a dry load's error by its type: every load error needs a typed place for it, which is a chunk of its own.
 
 Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
 
@@ -804,6 +804,36 @@ Touches:
 - `README.md`: `### Unique` (small)
 - `docs/decisions.md`
 - `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a27f57-fca6-75a4-8b7d-e7f46e6d5355. Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.
+
+Split from item 534, whose scoring runs named this place: `run.go` `runOf.dryLoaded` decides whether a load's error is a mistake in an entry written inline by finding `runplan.EntryRoot` in the error's text, and `entryError` in `dataset.go` rewrites the same text with the regexp `entryPlace`. Four seats of PR #678's runs found the class hard to trust: a category or a value that happens to hold the words `dataset entry` changes it.
+
+Give a load error the place of its mistake as a value: the category's path, or the file a run keeps an inline entry's template in. The engine labels an error as text where it wraps it, at about 58 sites in 18 files under `internal/engine`, so each of them wraps with the typed place instead, and its `Error()` prints what it prints today. `dryLoaded` then asks the error for its place with `errors.As`, and `entryError` spells the place as `dataset.<name>` without a regexp. No error's text changes, and `ErrLoad` and `ErrTemplate` class as today: the tests of both stay as they are.
+
+Which sites wrap an error is not predictable before the type is designed, so the engine's files are listed whole.
+
+Touches:
+
+- `run.go`: lines 298-320
+- `dataset.go`: lines 118-134
+- `internal/engine/pipeline.go`
+- `internal/engine/entry.go`
+- `internal/engine/lazy.go`
+- `internal/engine/inline.go`
+- `internal/engine/index.go`
+- `internal/engine/record.go`
+- `internal/engine/struct.go`
+- `internal/engine/load/resolve.go`
+- `internal/engine/load/reference.go`
+- `internal/engine/load/table.go`
+- `internal/engine/fence/fence.go`
+- `internal/engine/fence/graph.go`
+- `internal/engine/fence/datatype.go`
+- `internal/engine/fence/field.go`
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/where.go`
+- `internal/engine/fence/names/rules.go`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
