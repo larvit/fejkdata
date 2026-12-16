@@ -630,6 +630,17 @@ func TestUniqueColumnWithASeqNeverRunsOut(t *testing.T) {
 	}
 }
 
+// TestUniqueColumnWithASeqInAFieldThatReadsANameAgainNeverRunsOut reads k, then a field that reads
+// k again beside a {seq()}, which makes every value of the field new.
+func TestUniqueColumnWithASeqInAFieldThatReadsANameAgainNeverRunsOut(t *testing.T) {
+	column := `{"format":"{w as k}{k}{t}","w":["a","b"],"t":{"format":"{k}{seq()}"},"unique":true}`
+	rows := rowsWritten(t, 1, uniqueColumn(column, 1000))
+	wantAllDifferent(t, rows)
+	if len(rows) != 1000 {
+		t.Errorf("wrote %d rows, want 1000", len(rows))
+	}
+}
+
 func TestUniqueColumnWithASeqCountsBesideACallItCannotCount(t *testing.T) {
 	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{int(1,6)}-{seq()}","unique":true}`, 300))
 	wantAllDifferent(t, rows)
