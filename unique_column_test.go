@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -307,8 +308,8 @@ func TestUniqueColumnTakesThreeQuartersOfAnEvenLargePool(t *testing.T) {
 	}
 }
 
-// heavyColumn is the column of the plan item: a is drawn in nearly every draw, so a second row
-// finds b, c or d in about one draw in 333 333, and its 101 draws fail.
+// heavyColumn draws a in nearly every draw, so a second row finds b, c or d in about one draw in
+// 333 333, and its 101 draws fail.
 const heavyColumn = `{"format":"{w where length 1}","w":[{"format":"a","weight":1000000},"b","c","d"],"unique":true}`
 
 func TestUniqueColumnRefusesARunAValueOfMostOfTheOddsWouldStop(t *testing.T) {
@@ -359,12 +360,139 @@ func TestUniqueColumnFinishesTheRunItTakesOfAMixedPool(t *testing.T) {
 
 func TestUniqueColumnRefusalNamesEachColumnAValueOfMostOfTheOddsWouldStop(t *testing.T) {
 	template := `{"columns":{"m":` + heavyColumn + `,"n":` + strings.Replace(heavyColumn, "where length 1", "where length 1 to 2", 1) +
-		`,"light":{"format":"{w where length 1}","w":["a","b","c","d"],"unique":true}},"repeat":2,"output":"csv"}`
+		`,"light":{"format":"{w where length 1}","w":["a","b","c","d"],"unique":true},"id":{"format":"x{seq()}","unique":true}},"repeat":2,"output":"csv"}`
 	var out strings.Builder
 	err := emptyGenerator(1).Write(&out, template)
-	wantRefusal(t, err, `"m"`, `"n"`)
-	if strings.Contains(fmt.Sprint(err), `"light"`) {
-		t.Errorf("error %q names column light, whose four values of even odds take two rows", err)
+	wantRefusal(t, err, `columns "m", "n" and "light" are unique`, "at most 1 of their rows", "2 rows")
+	if strings.Contains(fmt.Sprint(err), `"id"`) {
+		t.Errorf("error %q names column id, whose {seq()} makes every value new", err)
+	}
+}
+
+// halfHeavy is a column whose value a holds half of a draw. One such column takes two rows, and two
+// take one row together: the values of a first row hold half of a draw in each, which adds up to
+// more than three quarters.
+const halfHeavy = `{"format":"{w where length 1}","w":[{"format":"a","weight":2},"b","c"],"unique":true}`
+
+func TestUniqueColumnsTakeRowsTogether(t *testing.T) {
+	if rows := rowsWritten(t, 1, uniqueColumn(halfHeavy, 2)); len(rows) != 2 {
+		t.Fatalf("wrote %q, want the two rows one column takes", rows)
+	}
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, `{"columns":{"m":`+halfHeavy+`,"n":`+halfHeavy+`},"repeat":2,"output":"csv"}`)
+	wantRefusal(t, err, `columns "m" and "n" are unique`, "at most 1 of their rows", "2 rows", "likeliest value")
+	if !errors.Is(err, ErrTooManyRows) || out.Len() != 0 {
+		t.Errorf("wrote %q, then %v; want the run refused before its first row, matching ErrTooManyRows", out.String(), err)
+	}
+}
+
+// TestUniqueColumnsTakeThreeQuartersOfTwoEvenLargePoolsTogether runs two columns of 90 000 even
+// values each: the 33 750 values of the earlier rows hold three eighths of a draw in each, so
+// three quarters added up.
+func TestUniqueColumnsTakeThreeQuartersOfTwoEvenLargePoolsTogether(t *testing.T) {
+	two := func(rows int) string {
+		return `{"columns":{"m":` + largePool(true) + `,"n":` + largePool(true) + `},"repeat":` + strconv.Itoa(rows) + `,"output":"csv"}`
+	}
+	rows := rowsWritten(t, 1, two(33751))
+	if len(rows) != 33751 {
+		t.Fatalf("wrote %d rows, want 33751", len(rows))
+	}
+	for column := range 2 {
+		values := make([]string, len(rows))
+		for i, r := range rows {
+			values[i] = strings.Split(r, ",")[column]
+		}
+		wantAllDifferent(t, values)
+	}
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, two(33752)), `columns "m" and "n" are unique`, "at most 33751 of their rows", "33752 rows")
+}
+
+// gappedColumn is a column of ten values that hold 95 % of a draw, a form of a million values that
+// holds most of the rest, and a ladder of 290 rare values, each 1.045 times as likely as the next.
+// The ladder spans more odds than the load keeps apart, so the load merges some of them. Eight of
+// the ten heavy values hold more than three quarters of a draw.
+func gappedColumn() string {
+	items := make([]string, 0, 301)
+	for i := range 10 {
+		items = append(items, fmt.Sprintf(`{"format":"h%d","weight":800000000000000}`, i))
+	}
+	items = append(items, `{"format":"{x}{y}","x":`+wordList("x", 1000)+`,"y":`+wordList("y", 1000)+`,"weight":400000000000000}`)
+	for i := range 290 {
+		items = append(items, fmt.Sprintf(`{"format":"l%d","weight":%d}`, i, 2*int(0.5e8/math.Pow(1.045, float64(i)))))
+	}
+	return `{"format":"{v}","v":[` + strings.Join(items, ",") + `],"unique":true}`
+}
+
+func TestUniqueColumnTakesWhatTheHeavyValuesOfAGappedPoolLeave(t *testing.T) {
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(gappedColumn(), 2000)), `"n"`, "a run takes at most 8,", "2000 rows")
+	if rows := rowsWritten(t, 1, uniqueColumn(gappedColumn(), 8)); len(rows) != 8 {
+		t.Errorf("wrote %d rows, want 8", len(rows))
+	}
+}
+
+// weighedName draws a in 7 draws of 10 and b in nearly all the rest, so a name of it read several
+// times prints a value of a's odds, then one of b's: three rows find a new value in fewer than one
+// draw in a thousand.
+const weighedName = `[{"format":"a","weight":700},{"format":"b","weight":299},"c"]`
+
+func TestUniqueColumnWeighsANameReadTwiceAsOneValue(t *testing.T) {
+	for name, column := range map[string]string{
+		"a name read twice":                     `{"format":"{w as k}{k}{k}","w":` + weighedName + `,"unique":true}`,
+		"a field that reads a name, read twice": `{"format":"{x}-{x}","x":{"format":"{w as k}{k}","w":` + weighedName + `},"unique":true}`,
+		"a where clause's draw read twice":      `{"format":"{w where length 1 as k}{k}{k}","w":` + weighedName + `,"unique":true}`,
+		"a name read again inside a transform":  `{"format":"{w as k}{k}{uppercase(k)}","w":` + weighedName + `,"unique":true}`,
+	} {
+		var out strings.Builder
+		err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))
+		if err == nil || !strings.Contains(err.Error(), "a run takes at most 2,") || out.Len() != 0 {
+			t.Errorf("%s: wrote %q, then %v; want the run of 3 rows refused before its first row, as taking at most 2", name, out.String(), err)
+		}
+		if rows := rowsWritten(t, 1, uniqueColumn(column, 2)); len(rows) != 2 {
+			t.Errorf("%s: wrote %q, want 2 rows", name, rows)
+		}
+	}
+}
+
+func TestUniqueColumnRefusesANameOfOneMostlyHeavyValueReadTwice(t *testing.T) {
+	column := `{"format":"{w as p}{p}{p}","w":[{"format":"a","weight":40000},` + strings.TrimPrefix(wordList("w", 10000), "[") + `,"unique":true}`
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 6877)), `"n"`, "a run takes at most 1,", "its likeliest value")
+}
+
+// TestUniqueColumnWeighsTheItemsOfAChoiceEachDrawingItsOwnName reads c twice, and each read draws
+// its item's k afresh: the three likeliest values, a-a, a-a! and a!-a, hold 0.37 of a draw. Weighed
+// as one draw of k, the second {c} would print the first one's value, and its three likeliest
+// values would hold 0.85.
+func TestUniqueColumnWeighsTheItemsOfAChoiceEachDrawingItsOwnName(t *testing.T) {
+	item := func(format string) string { return `{"format":"` + format + `","w":` + weighedName + `}` }
+	column := `{"format":"{c}-{c}","c":[` + item("{w as k}{k}") + `,` + item("{w as k}{k}!") + `],"unique":true}`
+	rows := rowsWritten(t, 1, uniqueColumn(column, 4))
+	wantAllDifferent(t, rows)
+	if len(rows) != 4 {
+		t.Errorf("wrote %q, want 4 rows", rows)
+	}
+}
+
+func TestUniqueColumnWeighsTheMembersOfAUniqueDrawApart(t *testing.T) {
+	column := `{"format":"{w where length 1 unique 2 as k}{k[1]}{k[2]}","w":["a","b","c","d"],"unique":true}`
+	rows := rowsWritten(t, 1, uniqueColumn(column, 10))
+	wantAllDifferent(t, rows)
+	if len(rows) != 10 {
+		t.Errorf("wrote %d rows, want 10", len(rows))
+	}
+	var out strings.Builder
+	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 11)), `"n"`, "a run takes at most 10,", "11 rows")
+}
+
+func TestUniqueColumnWeighsARepeatThatOnlySometimesPrintsASeq(t *testing.T) {
+	column := `{"format":"{c}","repeat":2,"c":[{"format":"a","weight":1000000},"{seq()}"],"unique":true}`
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))
+	wantRefusal(t, err, `"n"`, "a run takes at most 1 of its values", "3 rows")
+	if strings.Contains(fmt.Sprint(err), "row 2") || out.Len() != 0 {
+		t.Errorf("wrote %q, then %v; want the run refused before its first row", out.String(), err)
 	}
 }
 
