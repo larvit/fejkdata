@@ -22,8 +22,8 @@ func TestLiteralSaysWhichDatatypesItsTextIs(t *testing.T) {
 		t.Run(c.text, func(t *testing.T) {
 			v := Literal(c.text)
 			eachDatatypeFromInteger(func(d datatype.DataType) {
-				if (v.Not[d] != "") != c.not[d] {
-					t.Errorf("Literal(%q).Not[%s] = %q", c.text, d, v.Not[d])
+				if (v.Is[d].Doubt() != "") != c.not[d] {
+					t.Errorf("Literal(%q).Is[%s].Doubt() = %q", c.text, d, v.Is[d].Doubt())
 				}
 			})
 		})
@@ -52,7 +52,7 @@ func TestOrKeepsTheBoundsOfBoth(t *testing.T) {
 }
 
 func TestOrKeepsTheFirstReason(t *testing.T) {
-	if v := Unproven("first").Or(Unproven("second")); v.NotOperand != "first" || v.Not[datatype.Number] != "first" {
+	if v := Unproven("first").Or(Unproven("second")); v.Operand.Doubt() != "first" || v.Is[datatype.Number].Doubt() != "first" {
 		t.Errorf("Or = %+v, want the first reason kept", v)
 	}
 }
@@ -108,19 +108,49 @@ func TestOfCalcHoldsALoneOperandToTheLimit(t *testing.T) {
 
 func TestPrintedNumberWidensItsBoundsByTheRounding(t *testing.T) {
 	v := PrintedNumber("float(0,1,1)", Bounded(0.2, 0.8, false), 1)
-	if math.Abs(v.Lo-0.15) > 1e-12 || math.Abs(v.Hi-0.85) > 1e-12 || v.Not[datatype.Integer] == "" || v.Not[datatype.Number] != "" {
+	if math.Abs(v.Lo-0.15) > 1e-12 || math.Abs(v.Hi-0.85) > 1e-12 || v.Is[datatype.Integer].Doubt() == "" || v.Is[datatype.Number].Doubt() != "" {
 		t.Errorf("PrintedNumber = %+v, want [0.15, 0.85], a number and no integer", v)
 	}
 }
 
 func TestPrintedNumberOfAWholeValueIsAnInteger(t *testing.T) {
-	if v := PrintedNumber("calc(a)", Bounded(1, 2, true), ShortestDecimals); v.Not[datatype.Integer] != "" {
+	if v := PrintedNumber("calc(a)", Bounded(1, 2, true), ShortestDecimals); v.Is[datatype.Integer].Doubt() != "" {
 		t.Errorf("PrintedNumber = %+v, want a whole value printed as an integer", v)
 	}
 }
 
 func TestPrintingNamesTheTextItPrints(t *testing.T) {
-	if v := Printing("digits(3)", datatype.String, Bounded(0, 999, true)); v.Not[datatype.Integer] != "{digits(3)} prints text, not an integer" {
-		t.Errorf("Printing = %q, want the text named", v.Not[datatype.Integer])
+	if v := Printing("digits(3)", datatype.String, Bounded(0, 999, true)); v.Is[datatype.Integer].Doubt() != "{digits(3)} prints text, not an integer" {
+		t.Errorf("Printing = %q, want the text named", v.Is[datatype.Integer].Doubt())
+	}
+}
+
+func TestTheZeroFactsClaimNothing(t *testing.T) {
+	var v Facts
+	if v.Operand.Doubt() == "" {
+		t.Error("the zero Facts claim that every render reads as a finite number")
+	}
+	for d := datatype.Integer; d < datatype.Count; d++ {
+		if v.Is[d].Doubt() == "" {
+			t.Errorf("the zero Facts claim that every render is of datatype %s", d)
+		}
+	}
+	if v.NeverNull {
+		t.Error("the zero Facts claim that no draw is null")
+	}
+	if _, doubt := OfCalc(grammar.CalcVar{Name: "a"}, func(string) Facts { return Facts{} }); doubt == "" {
+		t.Error("a calc over an operand of the zero Facts is proven")
+	}
+}
+
+func TestADoubtKeepsItsReasonAndAProofHasNone(t *testing.T) {
+	if got := Doubted("it is text").Doubt(); got != "it is text" {
+		t.Errorf("Doubted(%q).Doubt() = %q", "it is text", got)
+	}
+	if got := Proven().Doubt(); got != "" {
+		t.Errorf("Proven().Doubt() = %q, want none", got)
+	}
+	if v := Bounded(1, 2, true).Or(Facts{}); v.Operand.Doubt() == "" {
+		t.Error("a proven number or the zero Facts is proven a number")
 	}
 }
