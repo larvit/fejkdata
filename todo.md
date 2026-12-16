@@ -16,11 +16,37 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 847 | 0.10.0 |  | defect | **Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.** | 2 | 2 | 2 | 4 | 2 | 6.1 by 3 | 100.0 |
+| 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 688 | 0.10.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 689 | 0.10.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 701 | 0.10.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 713 | 0.10.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 718 | 0.10.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 719 | 0.10.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 724 | 0.10.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 725 | 0.10.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 782 | 0.10.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 778 | 0.10.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 780 | 0.10.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.1 by 3, 4 by 2 | 40.3 |
+| 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
+| 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
+| 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
+| 252 | 0.10.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
+| 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
+| 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3, 1 by 2 | 34.6 |
+| 568 | 0.10.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 2 | 34.0 |
+| 30 | 0.10.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
+| 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 33.3 |
+| 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
-| 572 | 0.11.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
-| 589 | 0.11.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
-| 569 | 0.11.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
-| 826 | 0.11.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3, 1 by 2 | 34.6 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 618 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -84,30 +110,6 @@
 | 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 4 by 4 | 12.7 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
-| 847 | 0.12.0 |  | defect | **Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.** | 2 | 2 | 2 | 4 | 2 | 6.1 by 3 | 100.0 |
-| 683 | 0.12.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 688 | 0.12.0 |  |  | **Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 689 | 0.12.0 | 688 |  | **Add `nl_NL`'s national personal id, the BSN, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 694 | 0.12.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 695 | 0.12.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 700 | 0.12.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 701 | 0.12.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 706 | 0.12.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 707 | 0.12.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 712 | 0.12.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 713 | 0.12.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 718 | 0.12.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 719 | 0.12.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 724 | 0.12.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 725 | 0.12.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 782 | 0.12.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 783 | 0.12.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 778 | 0.12.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 780 | 0.12.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.1 by 3, 4 by 2 | 40.3 |
-| 252 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
-| 568 | 0.12.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 2 | 34.0 |
-| 30 | 0.12.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
-| 534 | 0.12.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 220 | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 33.2 |
 | 730 | 0.12.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 733 | 0.12.0 |  |  | **Add `de_BE` with its given names by sex, last names and titles, and `de_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -281,7 +283,6 @@
 | 41 | 0.12.0 |  | decision | **Key every table by one key column, as the decision "A table selects by one key column, a code, never a free-form name" states.** | 4 | 1 | 3 | 6 | 7 | 1 by 1, 5 by 4 | 2.8 |
 | 129 | 0.12.0 |  | decision | **Take a template wherever the library renders, so `fake:"{/sv_SE.person.first}"` and `Fake("{/sv_SE.person}")` render, and text with no `{…}` prints as written, as the CLI already does.** | 4 | 1 | 3 | 6 | 8 | 2 by 4, 5 by 5 | 2.6 |
 | 186 | 0.12.0 |  | decision | **Load a module carrying functions through an option of its own, its functions reaching the generator's randomness and date through an interface the root declares.** | 4 | 1 | 3 | 6 | 7 | 1 by 3 | 2.1 |
-| 64 | 0.13.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 33.3 |
 | 578 | 0.13.0 |  |  | **Draw number ranges, fractions, `bis`, `ter` and `quater`, and house names as odd house numbers.** | 2 | 1 | 2 | 3 | 3 | 3.1 by 2, 1 by 3 | 28.0 |
 | 576 | 0.13.0 |  |  | **Offer a gender value that can be nonbinary, undisclosed or unknown, beside the two-valued `sex` that names and ids read.** | 2 | 1 | 2 | 3 | 3 | 1 by 3, 3.1 by 1 | 23.1 |
 | 577 | 0.13.0 |  |  | **Draw apartments, floors, staircases, c/o and company lines, PO boxes and poste restante as optional address parts in each country.** | 3 | 2 | 2 | 5 | 6 | 3.1 by 5, 1 by 4 | 10.8 |
@@ -306,7 +307,6 @@
 | 594 | 0.14.0 |  |  | **Give `misc.territory` every currency and calling code a territory uses, and add Kosovo and Antarctica.** | 3 | 2 | 2 | 5 | 5 | 4.1 by 3, 1 by 2 | 10.4 |
 | 586 | 0.14.0 |  |  | **Add transforms that make a value messy: stray spaces, doubled spaces, a case flip, a typo and broken encoding.** | 2 | 1 | 2 | 3 | 5 | 2.1 by 4 | 8.3 |
 | 472 | 0.15.0 |  | question | **Decide how the shipped data is split into files and modules before it reaches the first size wall.** | 1 | 2 | 1 | 2 | 1 | 3 by 3 | 24.2 |
-| 471 | 0.15.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
 | 473 | 0.15.0 |  | decision | **Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.** | 3 | 2 | 1 | 4 | 4 | 1 by 3, 8.2 by 3 | 19.6 |
 | 468 | 0.15.0 |  | decision | **Set the CLI's GC target to 400 unless `GOGC` is set.** | 1 | 2 | 2 | 3 | 1 | 8.2 by 3 | 17.9 |
 | 465 | 0.15.0 |  | decision | **Load a table's rows under one parent on that parent's first reach, from an index `go generate` writes beside the manifest, for every large table.** | 4 | 2 | 3 | 7 | 8 | 8.1 by 8 | 1.9 |
@@ -384,11 +384,316 @@
 
 ## Details
 
-### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
+### 847. Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.
 
-Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
+Today a record whose `format` holds `{n unique 2 joined ',' as q}` beside an integer column `n` loads, and the column writes the joined members, such as `1,3`, bare where JSON or SQL wants one number. A binding to a where clause that may print its fallback or an empty text does the same. The column holds the binding's text, not what its field renders, so the type's proof of the field doesn't cover it. The item makes the load fail and name the column and the binding. `holdsItsField` in `internal/engine/sources.go` already tells such a column, so that a run's child proves it by its cells; a pull request's auto-reviewer and the stability pass found both on item 825's chunk. Scored L 2, E 2, I 2: one check in the load's column proof, and a wrong value in one unusual template.
 
-This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
+Touches:
+- `internal/engine/load/record.go`
+- `run_test.go`
+- `CHANGELOG.md`
+
+### 683. Add `mt_MT`'s national personal id, the identity card number.
+
+Format: 7 digits and a letter for island and century, with no check (https://en.wikipedia.org/wiki/Maltese_identity_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/mt_MT/.fejkdata.json`
+- `data/mt_MT/identity-card-number.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/identitycardnumber.go`
+- `docs/locales/mt_MT.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 688. Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.
+
+Touches:
+
+- `data/nl_NL/.fejkdata.json`
+- `data/nl_NL/fs.go`
+- `data/nl_NL/first-name.json`
+- `data/nl_NL/last-name.json`
+- `data/nl_NL/person.json`
+- `data/nl_NL/sex.json`
+- `data/nl_NL/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-nl.py`
+- `docs/locales/nl_NL.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 689. Add `nl_NL`'s national personal id, the BSN, with its check digits.
+
+Format: 9 digits passing the elfproef; Logius hands out test BSNs only on request (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/nl_NL/.fejkdata.json`
+- `data/nl_NL/bsn.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/bsn.go`
+- `docs/locales/nl_NL.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
+
+Touches:
+
+- `data/pl_PL/.fejkdata.json`
+- `data/pl_PL/fs.go`
+- `data/pl_PL/first-name.json`
+- `data/pl_PL/last-name.json`
+- `data/pl_PL/person.json`
+- `data/pl_PL/sex.json`
+- `data/pl_PL/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-pl.py`
+- `docs/locales/pl_PL.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 695. Add `pl_PL`'s national personal id, the PESEL, with its check digits.
+
+Format: YYMMDDZZZXQ, X the sex and Q the check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/pl_PL/.fejkdata.json`
+- `data/pl_PL/pesel.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/pesel.go`
+- `docs/locales/pl_PL.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 700. Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.
+
+Touches:
+
+- `data/pt_PT/.fejkdata.json`
+- `data/pt_PT/fs.go`
+- `data/pt_PT/first-name.json`
+- `data/pt_PT/last-name.json`
+- `data/pt_PT/person.json`
+- `data/pt_PT/sex.json`
+- `data/pt_PT/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-pt.py`
+- `docs/locales/pt_PT.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 701. Add `pt_PT.nif`, Portugal's tax number, with its check digit.
+
+Portugal has no single national number: its constitution forbids one, so the NIF is the personal number most forms ask for (https://en.wikipedia.org/wiki/National_identification_number). The last of its nine digits is a check digit, weights 9 to 2 mod 11, as python-stdnum's `pt.nif` computes it.
+
+Touches:
+
+- `data/pt_PT/.fejkdata.json`
+- `data/pt_PT/nif.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/nif.go`
+- `docs/locales/pt_PT.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
+
+Touches:
+
+- `data/ro_RO/.fejkdata.json`
+- `data/ro_RO/fs.go`
+- `data/ro_RO/first-name.json`
+- `data/ro_RO/last-name.json`
+- `data/ro_RO/person.json`
+- `data/ro_RO/sex.json`
+- `data/ro_RO/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-ro.py`
+- `docs/locales/ro_RO.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 707. Add `ro_RO`'s national personal id, the CNP, with its check digits.
+
+Format: 13 digits, mod 11 with weights 279146358279, a remainder of 10 giving 1 (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/ro_RO/.fejkdata.json`
+- `data/ro_RO/cnp.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/cnp.go`
+- `docs/locales/ro_RO.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 712. Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.
+
+Touches:
+
+- `data/sk_SK/.fejkdata.json`
+- `data/sk_SK/fs.go`
+- `data/sk_SK/first-name.json`
+- `data/sk_SK/last-name.json`
+- `data/sk_SK/person.json`
+- `data/sk_SK/sex.json`
+- `data/sk_SK/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-sk.py`
+- `docs/locales/sk_SK.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 713. Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.
+
+Format: as Czechia's rodné číslo (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/sk_SK/.fejkdata.json`
+- `data/sk_SK/rodne-cislo.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/rodnecislo.go`
+- `docs/locales/sk_SK.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 718. Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.
+
+Touches:
+
+- `data/sl_SI/.fejkdata.json`
+- `data/sl_SI/fs.go`
+- `data/sl_SI/first-name.json`
+- `data/sl_SI/last-name.json`
+- `data/sl_SI/person.json`
+- `data/sl_SI/sex.json`
+- `data/sl_SI/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-si.py`
+- `docs/locales/sl_SI.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 719. Add `sl_SI`'s national personal id, the EMŠO, with its check digits.
+
+Format: 13 digits, DDMMYYYRRSSSX, RR 50 for Slovenia and X the check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/sl_SI/.fejkdata.json`
+- `data/sl_SI/emso.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/emso.go`
+- `docs/locales/sl_SI.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 724. Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.
+
+Touches:
+
+- `data/es_ES/.fejkdata.json`
+- `data/es_ES/fs.go`
+- `data/es_ES/first-name.json`
+- `data/es_ES/last-name.json`
+- `data/es_ES/person.json`
+- `data/es_ES/sex.json`
+- `data/es_ES/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-es.py`
+- `docs/locales/es_ES.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 725. Add `es_ES`'s national personal id, the DNI, with its check digits.
+
+Format: 8 digits and a check letter (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
+
+Touches:
+
+- `data/es_ES/.fejkdata.json`
+- `data/es_ES/dni.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/dni.go`
+- `docs/locales/es_ES.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 782. Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.
+
+Touches:
+
+- `data/fo_FO/.fejkdata.json`
+- `data/fo_FO/fs.go`
+- `data/fo_FO/first-name.json`
+- `data/fo_FO/last-name.json`
+- `data/fo_FO/person.json`
+- `data/fo_FO/sex.json`
+- `data/fo_FO/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-fo.py`
+- `docs/locales/fo_FO.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
+
+The P-tal is nine digits: DDMMYY, then three digits (https://www.taks.fo/en/individuals/tax/p-tal). It is not Denmark's ten-digit CPR. No source read says whether it carries a check digit; ask TAKS or Landsfólkayvirlitið before drawing one.
+
+Touches:
+
+- `data/fo_FO/.fejkdata.json`
+- `data/fo_FO/ptal.json`
+- `internal/builtinfunc/builtins.go`
+- `internal/builtinfunc/ptal.go`
+- `docs/locales/fo_FO.md`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 778. Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.
+
+Touches:
+
+- `data/sv_AX/.fejkdata.json`
+- `data/sv_AX/fs.go`
+- `data/sv_AX/first-name.json`
+- `data/sv_AX/last-name.json`
+- `data/sv_AX/person.json`
+- `data/sv_AX/sex.json`
+- `data/sv_AX/title.json`
+- `data/modules.go`: `shipped` (small)
+- `data-import/names-ax.py`
+- `docs/locales/sv_AX.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+
+### 780. Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.
+
+Touches:
+
+- `data/sv_AX/.fejkdata.json`
+- `data/sv_AX/phone.json`
+- `data/sv_AX/phone-mobile.json`
+- `data/sv_AX/phone-fixed.json`
+- `docs/locales/sv_AX.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `README.md`: `counts and lists` (small)
+- `data/sv_AX/henkilotunnus.json`
 
 ### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
 
@@ -432,6 +737,94 @@ Touches:
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 
+### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
+
+The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what commit `717f9f2a` dropped, as `git show 717f9f2a` lists it: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 717f9f2a^:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in `packages.yml` and `test.yml`, and the README's Install line and secret bullet. The two `--skip` lists are the one `packages.yml` sets for a tag older than the latest release, and the snapshot build's in `release-tooling/package-repos.Dockerfile`; neither applies to the latest release, so it still publishes to the AUR.
+
+Touches:
+
+- `.github/workflows/packages.yml`
+- `.github/workflows/test.yml`
+- `release-tooling/goreleaser.yaml`
+- `release-tooling/package-repos.Dockerfile`
+- `README.md`: `## Install` (small), `## Development` (small)
+
+### 471. Prove each shipped module in its own test package, so the test cache skips the data that didn't change.
+
+- `go test ./data/...` takes 57 to 61 s and 1.0 GB without `-race` today, and would take about 10 minutes at 10 times the data, an estimate.
+- Item 465's index moves the whole-table proofs to generate and test time (goal 6.3), so each module's own package must run them as a test.
+
+Which test moves to which module is not predictable, so the list names every test file of package `data` whole. The new test files in the modules' folders are left out.
+
+Touches:
+
+- `data/austrian_social_insurance_number_test.go`
+- `data/austrian_test.go`
+- `data/british_test.go`
+- `data/bulgarian_egn_test.go`
+- `data/bulgarian_test.go`
+- `data/croatian_oib_test.go`
+- `data/croatian_test.go`
+- `data/cypriot_test.go`
+- `data/czech_rodne_cislo_test.go`
+- `data/czech_test.go`
+- `data/danish_test.go`
+- `data/draw_shares_test.go`
+- `data/english_test.go`
+- `data/english_title_test.go`
+- `data/estonian_test.go`
+- `data/finnish_test.go`
+- `data/flemish_national_register_number_test.go`
+- `data/flemish_test.go`
+- `data/french_phone_test.go`
+- `data/french_test.go`
+- `data/generator_test.go`
+- `data/geo_de_test.go`
+- `data/geo_ee_test.go`
+- `data/geo_fr_test.go`
+- `data/geo_lt_test.go`
+- `data/geo_lv_test.go`
+- `data/geo_paired_test.go`
+- `data/geo_test.go`
+- `data/german_phone_test.go`
+- `data/german_test.go`
+- `data/greek_amka_test.go`
+- `data/greek_test.go`
+- `data/greenlandic_test.go`
+- `data/hungarian_personal_identification_number_test.go`
+- `data/hungarian_test.go`
+- `data/icelandic_kennitala_test.go`
+- `data/icelandic_test.go`
+- `data/irish_pps_test.go`
+- `data/irish_test.go`
+- `data/italian_codice_fiscale_test.go`
+- `data/italian_test.go`
+- `data/latvian_test.go`
+- `data/lithuanian_asmenskodas_test.go`
+- `data/lithuanian_phone_test.go`
+- `data/lithuanian_test.go`
+- `data/locale_company_test.go`
+- `data/locale_date_test.go`
+- `data/locale_email_pool_test.go`
+- `data/locale_email_test.go`
+- `data/locale_everyday_test.go`
+- `data/locale_person_test.go`
+- `data/locale_phone_test.go`
+- `data/locale_unique_test.go`
+- `data/locale_username_pool_test.go`
+- `data/locale_word_test.go`
+- `data/locales_test.go`
+- `data/luxembourgish_national_identification_number_test.go`
+- `data/luxembourgish_test.go`
+- `data/maltese_test.go`
+- `data/misc_edge_name_test.go`
+- `data/name_tables_test.go`
+- `data/norwegian_test.go`
+- `data/nynorsk_test.go`
+- `data/read_json_test.go`
+- `data/swedish_test.go`
+- `Dockerfile`
+
 ### 826. Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.
 
 Twenty's study: a country column reads `name`, and the two commonest countries come out as codes: `{/misc.territory[US].name}|{/misc.territory[SE].name}` prints `US|Sweden`. Take CLDR's English display names, which the sourcing rule needs cited, and check which source `territory.tsv`'s names follow today. A selector matches a row by key or name, so `[UK]` may stop selecting the row: keep the short form in a column of its own if a test or a shipped template reads it. It changes shipped data, so it goes in the changelog. Item 594 covers currencies and calling codes, not names.
@@ -444,6 +837,155 @@ Touches:
 - `data_test.go`: `new test at the end` (small)
 - `DATA-LICENSES.md`: `` ## `misc/territory.tsv` `` (small)
 - `docs/locales/misc.md`: `## Territories` (small)
+
+### 568. Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.
+
+Cover: a single name, one letter, `O'Brien` with both apostrophes, `St. John`, `de la Cruz`, hyphenated and spaced double surnames, Spanish two-part surnames, `Null`, `True`, `Test`, digits, inner capitals, equal first and last names, a suffix, ALL CAPS, lower case, `Last, First`, and family name first. Draw from W3C's "Personal names around the world" and the names gist, and cite them.
+
+Touches:
+
+- `data-import/edge-names.py`
+- `data/misc/edge-name.json`
+- `data/misc/edge-name.tsv`
+- `data/misc/.fejkdata.json`
+- `data/misc_edge_name_test.go`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `docs/locales/misc.md`
+- `DATA-LICENSES.md`: `new sections at the end` (small)
+
+### 30. Draw `email.local` from `username`, so the two share one handle list.
+
+Touches:
+
+- `data/da_DK/email.json`
+- `data/da_DK/username.json`
+- `data/da_DK/.fejkdata.json`
+- `data/de_DE/email.json`
+- `data/de_DE/username.json`
+- `data/de_DE/.fejkdata.json`
+- `data/en_US/email.json`
+- `data/en_US/username.json`
+- `data/en_US/.fejkdata.json`
+- `data/et_EE/email.json`
+- `data/et_EE/username.json`
+- `data/et_EE/.fejkdata.json`
+- `data/fi_FI/email.json`
+- `data/fi_FI/username.json`
+- `data/fi_FI/.fejkdata.json`
+- `data/fr_FR/email.json`
+- `data/fr_FR/username.json`
+- `data/fr_FR/.fejkdata.json`
+- `data/lt_LT/email.json`
+- `data/lt_LT/username.json`
+- `data/lt_LT/.fejkdata.json`
+- `data/lv_LV/email.json`
+- `data/lv_LV/username.json`
+- `data/lv_LV/.fejkdata.json`
+- `data/nb_NO/email.json`
+- `data/nb_NO/username.json`
+- `data/nb_NO/.fejkdata.json`
+- `data/nn_NO/email.json`
+- `data/nn_NO/username.json`
+- `data/nn_NO/.fejkdata.json`
+- `data/sv_SE/email.json`
+- `data/sv_SE/username.json`
+- `data/sv_SE/.fejkdata.json`
+- `data/locale_email_test.go`
+- `data/locale_email_pool_test.go`
+- `data/locale_username_pool_test.go`
+- `data/locale_unique_test.go`
+
+### 64. Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.
+
+Propose a goal for an entry that serves none.
+
+The entries themselves are in `docs/decisions.md`, a record every chunk writes, so the list below leaves it out.
+
+Touches:
+
+- `AGENTS.md`: `# Decisions` (small)
+
+### 534. Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.
+
+The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) at 722762ad (PR #554) and at 70dc8bbb (PR #557) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88, 6.50, 6.13 and 6.00, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63, 6.88, 6.75 and 6.63, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50, 7.13, 6.63 and 6.75 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50, 7.00, 6.63 and 6.50, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
+
+- Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: dotted string keys and `first[:atLen]` shaped to keep the render env off the heap, not by meaning
+- Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: one rule, a name keeps one pick, enforced across render, tree and fence/names that must agree
+- Locality: `internal/engine/render/pick.go:157` `readPath`: frame swaps, framesFrom's memo and steppedDown pins; unclear that sibling fields reach one memo entry
+- Locality: `internal/engine/render/render.go:32` `render`: the type switch must stay in step with tree.RenderEdges by convention only
+- Locality: `internal/engine/tree/renderedge.go:34` `RenderEdges`: a render path added without its Rendered method leaves a hole in three fences
+- Shape: `internal/engine/load/read.go:121` `compileNamedRead`: `Read.tail` is relative to the name while levels and steps span the path, and no type says which
+- Self-sufficiency: `internal/engine/fence/names/pickreads.go:73` `keyOf`: agrees with grammar's JoinSegments only for the inputs it sees, which nothing states
+- Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: early return justified by an invariant whose source wasn't found
+- Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: rendersField adds a fourth, negative condition the doc doesn't list
+- Shape: `internal/engine/tree/loadfinds.go:12` `LoadFinds`: tree holds cross-phase working state, not only node types
+- Shape: `internal/engine/fence/names/refusetwicedrawn.go:32` `readTwiceApart`: nearly the same boolean over route ends as readsFieldApart, and nothing says why they stay separate
+- Self-sufficiency: `internal/engine/tree/read.go:11` `Read`: says levels run from the head, wrong for named reads whose levels start at ""
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a nil keptDraws means fresh, invisible at the call sites
+- Shape: `internal/engine/render/pick.go:38` `namedPick`: render/pick.go would read truer as namedpick.go, with keptDraws beside it
+- Locality: `internal/engine/fence/names/refusefreshdraw.go:104` `rendersField`: a negative exception that holds only if you know how render draws a fresh read beneath a pick
+- Locality: `internal/engine/load/table.go:227` `routeThrough`: fromRow, drawsRow, past and stepUpRoute interact when a selector is followed by `..`
+- Locality: `internal/engine/entry.go:29` `loadOn`: builds a fresh LoadFinds per lazy load without saying why that is safe
+- Locality: `internal/engine/load/path.go:132` `walkEvery`: a full-slice expression keeps each variant's append from overwriting
+- Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scanner with a special case for `{x as where}`
+- Shape: `internal/engine/tree/name.go:136` `NameScope.Kind`: the same rule as `opensScope` at `internal/engine/load/name.go:54`, in another package with no comment linking them, and its check order is load-bearing
+- Shape: `internal/engine/fence/names/route.go:87` `drawsDownTo`: indexes the levels, though `route`'s doc says no rule does
+- Self-sufficiency: `internal/engine/render/render.go:150` `readSibling`: clearing the pick is what makes every `{…}` draw afresh, and nothing nearby says so
+- Locality: `internal/engine/tree/renderedge.go:9` file header: rendering a child outside the `Rendered*` methods skips the cycle check, the repeat cap and the name fence, and `render/render.go:32` doesn't repeat it (PR #550's run)
+- Shape: `internal/engine/tree/table.go:29` `RowsTable`: the pin set and the table each have two names, `rows.Pins` and `tree.PinSet` (PR #550's second run)
+
+- Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
+- Self-sufficiency: `internal/engine/fence/names/refusekeptandfreshfield.go:72` `readsFieldApart`: a reader can't tell why it is a rule apart from `refuseFreshDraw` (PR #554's second run)
+
+- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
+- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
+- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
+- Locality: `internal/engine/lazy.go:76` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
+
+The two scoring runs at b3ad74c1 (PR #678) left Locality at 5.75 and 5.75, Shape 6.13 and 6.25, Self-sufficiency 6.38 and 6.75 and Overall 6.25 and 6.25. Their seats named the code that weighs a unique column and the run's redraw:
+
+- Locality: `internal/engine/fence/unique.go:109` `poolCount.count`: passed by value while its `memo`, `inside` and `*namesRead` are shared, so whether a node weighs as certain depends on which read got there first (PR #678's runs, five seats)
+- Locality: `internal/engine/fence/namesread.go:160` `recall`: its protocol with `isolate` and `close` is split over two files (PR #678's runs)
+- Self-sufficiency: `internal/engine/fence/namesread.go:67` `nameRead.within`: a one-line test over levels, draws and up-steps that needs pick levels rebuilt from two other packages (PR #678's second run, three seats)
+- Shape: `internal/engine/fence/unique.go:157` `descentOf`: steps back two at a time on an assumption about the steps that it never states (PR #678's runs, three seats)
+- Locality: `rowrun.go:94` `rowReader.redraw`: batches drawn ahead, predicted `{seq()}` counters and the unique redraw interlock, and the counter model lives in `drawstate` (PR #678's runs, every seat but one)
+- Locality: `internal/drawstate/drawstate.go:93` `State.Rows`: aliases the caller's counters map, and `FixRow` changes a draw far away in `rows.Table.Draw` (PR #678's first run, three seats)
+- Locality: `run.go:303` `runOf.dryLoaded`: an error's class is decided by matching its text (PR #678's runs, four seats)
+- Locality: `internal/runplan/runplan.go:37` `Plan`: nine maps filled to a fixed point from another file (PR #678's second run)
+
+Give the weighing its own state: a type that owns the memo and the name reads and that `count` takes by pointer, with the order a read is weighed in stated where it is kept. State `descentOf`'s premise about the steps in a type or a check. Put the counter model that `rowReader` and `drawstate` share in one place both name, and class a dry load's error by its type.
+
+Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
+
+The release review of 0.9.0 added three places no item covered, each with the fix its architecture pass named. `load.CompileTemplates` at `internal/engine/load/resolve.go:77` runs five stages whose order only runtime panics enforce: give each stage's result its own type that the next stage takes, so the compiler holds the order. `position` at `internal/engine/load/node.go:57` never states in one place where a datatype or a null is allowed: write one table of what each `place` allows, which `position`'s methods read. `proven.Facts` at `internal/proven/proven.go:19` claims the most in its zero value, so a forgotten field proves too much: invert its fields so the zero value claims nothing. The same pass named fixes for three places listed above: one function over a table of cases that says when a path draws a row, in place of the five helpers around `routeThrough`; `cutWord`'s token rules stated as a small grammar in its doc comment, with a test for each; and one of `tree.Table` and `rows.Table` renamed, so the alias at `tree/table.go:31` goes.
+
+Touches:
+
+- `internal/engine/tree/pick.go`
+- `internal/engine/tree/renderedge.go`: `RenderEdges`, `templateEdges`, `choiceEdges`, `cellEdges`
+- `internal/engine/tree/read.go`
+- `internal/engine/fence/names/refusetwicedrawn.go`: `readTwiceApart`
+- `internal/engine/load/read.go`: `compileNamedRead`
+- `internal/engine/load/resolve.go`: `setAddressed` (small)
+- `internal/engine/render/render.go`: `render`
+- `internal/engine/render/pick.go`: `readUnder`, `namedPick.readPath`, `namedPick.framesFrom`
+- `internal/engine/render/path.go`: `drawFresh` (small)
+- `internal/engine/fence/names/pickreads.go`: `keyOf`, `pickReads.keyAt`, `pickReads.addresses`
+- `internal/engine/fence/names/route.go`: `route.placedAt`
+- `internal/engine/fence/names/routewalk.go`: `routesUnder` (small), `walkRoutes` (small)
+- `internal/engine/fence/names/refusefreshdraw.go`: `refuseFreshDraw`, `rendersField`
+- `internal/engine/fence/names/refusedrawnapart.go`: `sharedDraw`
+- `internal/engine/fence/names/refusekeptandfreshfield.go`: `drawnAfresh` (small), `freshFieldReads` (small), `readsFieldApart` (small)
+- `internal/engine/tree/name.go`: `NameScope.Kind`
+- `internal/engine/load/name.go`: `opensScope`
+- `internal/engine/entry.go`: `loadOn` (small)
+- `internal/engine/doc.go`: `lines 10-26` (small)
+
+### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
+
+Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
+
+This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
 
 ### 244. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
 
@@ -1509,401 +2051,6 @@ Touches:
 
 - `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
 - `docs/locales/fr_FR.md`: `## French companies` (small)
-
-### 847. Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.
-
-Today a record whose `format` holds `{n unique 2 joined ',' as q}` beside an integer column `n` loads, and the column writes the joined members, such as `1,3`, bare where JSON or SQL wants one number. A binding to a where clause that may print its fallback or an empty text does the same. The column holds the binding's text, not what its field renders, so the type's proof of the field doesn't cover it. The item makes the load fail and name the column and the binding. `holdsItsField` in `internal/engine/sources.go` already tells such a column, so that a run's child proves it by its cells; a pull request's auto-reviewer and the stability pass found both on item 825's chunk. Scored L 2, E 2, I 2: one check in the load's column proof, and a wrong value in one unusual template.
-
-Touches:
-- `internal/engine/load/record.go`
-- `run_test.go`
-- `CHANGELOG.md`
-
-### 683. Add `mt_MT`'s national personal id, the identity card number.
-
-Format: 7 digits and a letter for island and century, with no check (https://en.wikipedia.org/wiki/Maltese_identity_card). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/mt_MT/.fejkdata.json`
-- `data/mt_MT/identity-card-number.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/identitycardnumber.go`
-- `docs/locales/mt_MT.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 688. Add `nl_NL` with its given names by sex, last names and titles, and `nl_NL.person`.
-
-Touches:
-
-- `data/nl_NL/.fejkdata.json`
-- `data/nl_NL/fs.go`
-- `data/nl_NL/first-name.json`
-- `data/nl_NL/last-name.json`
-- `data/nl_NL/person.json`
-- `data/nl_NL/sex.json`
-- `data/nl_NL/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-nl.py`
-- `docs/locales/nl_NL.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 689. Add `nl_NL`'s national personal id, the BSN, with its check digits.
-
-Format: 9 digits passing the elfproef; Logius hands out test BSNs only on request (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/nl_NL/.fejkdata.json`
-- `data/nl_NL/bsn.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/bsn.go`
-- `docs/locales/nl_NL.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 694. Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.
-
-Touches:
-
-- `data/pl_PL/.fejkdata.json`
-- `data/pl_PL/fs.go`
-- `data/pl_PL/first-name.json`
-- `data/pl_PL/last-name.json`
-- `data/pl_PL/person.json`
-- `data/pl_PL/sex.json`
-- `data/pl_PL/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-pl.py`
-- `docs/locales/pl_PL.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 695. Add `pl_PL`'s national personal id, the PESEL, with its check digits.
-
-Format: YYMMDDZZZXQ, X the sex and Q the check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/pl_PL/.fejkdata.json`
-- `data/pl_PL/pesel.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/pesel.go`
-- `docs/locales/pl_PL.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 700. Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.
-
-Touches:
-
-- `data/pt_PT/.fejkdata.json`
-- `data/pt_PT/fs.go`
-- `data/pt_PT/first-name.json`
-- `data/pt_PT/last-name.json`
-- `data/pt_PT/person.json`
-- `data/pt_PT/sex.json`
-- `data/pt_PT/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-pt.py`
-- `docs/locales/pt_PT.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 701. Add `pt_PT.nif`, Portugal's tax number, with its check digit.
-
-Portugal has no single national number: its constitution forbids one, so the NIF is the personal number most forms ask for (https://en.wikipedia.org/wiki/National_identification_number). The last of its nine digits is a check digit, weights 9 to 2 mod 11, as python-stdnum's `pt.nif` computes it.
-
-Touches:
-
-- `data/pt_PT/.fejkdata.json`
-- `data/pt_PT/nif.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/nif.go`
-- `docs/locales/pt_PT.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
-
-Touches:
-
-- `data/ro_RO/.fejkdata.json`
-- `data/ro_RO/fs.go`
-- `data/ro_RO/first-name.json`
-- `data/ro_RO/last-name.json`
-- `data/ro_RO/person.json`
-- `data/ro_RO/sex.json`
-- `data/ro_RO/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-ro.py`
-- `docs/locales/ro_RO.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 707. Add `ro_RO`'s national personal id, the CNP, with its check digits.
-
-Format: 13 digits, mod 11 with weights 279146358279, a remainder of 10 giving 1 (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/ro_RO/.fejkdata.json`
-- `data/ro_RO/cnp.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/cnp.go`
-- `docs/locales/ro_RO.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 712. Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.
-
-Touches:
-
-- `data/sk_SK/.fejkdata.json`
-- `data/sk_SK/fs.go`
-- `data/sk_SK/first-name.json`
-- `data/sk_SK/last-name.json`
-- `data/sk_SK/person.json`
-- `data/sk_SK/sex.json`
-- `data/sk_SK/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-sk.py`
-- `docs/locales/sk_SK.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 713. Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.
-
-Format: as Czechia's rodné číslo (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/sk_SK/.fejkdata.json`
-- `data/sk_SK/rodne-cislo.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/rodnecislo.go`
-- `docs/locales/sk_SK.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 718. Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.
-
-Touches:
-
-- `data/sl_SI/.fejkdata.json`
-- `data/sl_SI/fs.go`
-- `data/sl_SI/first-name.json`
-- `data/sl_SI/last-name.json`
-- `data/sl_SI/person.json`
-- `data/sl_SI/sex.json`
-- `data/sl_SI/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-si.py`
-- `docs/locales/sl_SI.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 719. Add `sl_SI`'s national personal id, the EMŠO, with its check digits.
-
-Format: 13 digits, DDMMYYYRRSSSX, RR 50 for Slovenia and X the check digit (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/sl_SI/.fejkdata.json`
-- `data/sl_SI/emso.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/emso.go`
-- `docs/locales/sl_SI.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 724. Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.
-
-Touches:
-
-- `data/es_ES/.fejkdata.json`
-- `data/es_ES/fs.go`
-- `data/es_ES/first-name.json`
-- `data/es_ES/last-name.json`
-- `data/es_ES/person.json`
-- `data/es_ES/sex.json`
-- `data/es_ES/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-es.py`
-- `docs/locales/es_ES.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 725. Add `es_ES`'s national personal id, the DNI, with its check digits.
-
-Format: 8 digits and a check letter (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/es_ES/.fejkdata.json`
-- `data/es_ES/dni.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/dni.go`
-- `docs/locales/es_ES.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 782. Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.
-
-Touches:
-
-- `data/fo_FO/.fejkdata.json`
-- `data/fo_FO/fs.go`
-- `data/fo_FO/first-name.json`
-- `data/fo_FO/last-name.json`
-- `data/fo_FO/person.json`
-- `data/fo_FO/sex.json`
-- `data/fo_FO/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-fo.py`
-- `docs/locales/fo_FO.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
-
-The P-tal is nine digits: DDMMYY, then three digits (https://www.taks.fo/en/individuals/tax/p-tal). It is not Denmark's ten-digit CPR. No source read says whether it carries a check digit; ask TAKS or Landsfólkayvirlitið before drawing one.
-
-Touches:
-
-- `data/fo_FO/.fejkdata.json`
-- `data/fo_FO/ptal.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/ptal.go`
-- `docs/locales/fo_FO.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 778. Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.
-
-Touches:
-
-- `data/sv_AX/.fejkdata.json`
-- `data/sv_AX/fs.go`
-- `data/sv_AX/first-name.json`
-- `data/sv_AX/last-name.json`
-- `data/sv_AX/person.json`
-- `data/sv_AX/sex.json`
-- `data/sv_AX/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-ax.py`
-- `docs/locales/sv_AX.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 780. Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.
-
-Touches:
-
-- `data/sv_AX/.fejkdata.json`
-- `data/sv_AX/phone.json`
-- `data/sv_AX/phone-mobile.json`
-- `data/sv_AX/phone-fixed.json`
-- `docs/locales/sv_AX.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-- `data/sv_AX/henkilotunnus.json`
-
-### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
-
-The AUR closed new account registration on 2026-10-14, so 0.1.0's packaging shipped without it. Once an account exists, restore what commit `717f9f2a` dropped, as `git show 717f9f2a` lists it: the `aurs` block in `release-tooling/goreleaser.yaml` (`git show 717f9f2a^:release-tooling/goreleaser.yaml`), `aur` in both `--skip` lists, the `AUR_KEY` secret in `packages.yml` and `test.yml`, and the README's Install line and secret bullet. The two `--skip` lists are the one `packages.yml` sets for a tag older than the latest release, and the snapshot build's in `release-tooling/package-repos.Dockerfile`; neither applies to the latest release, so it still publishes to the AUR.
-
-### 568. Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.
-
-Cover: a single name, one letter, `O'Brien` with both apostrophes, `St. John`, `de la Cruz`, hyphenated and spaced double surnames, Spanish two-part surnames, `Null`, `True`, `Test`, digits, inner capitals, equal first and last names, a suffix, ALL CAPS, lower case, `Last, First`, and family name first. Draw from W3C's "Personal names around the world" and the names gist, and cite them.
-
-### 534. Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.
-
-The scoring runs at b0ebfb80 (PR #474), at 1909b699 (PR #489), at 347eee72 (PR #550) at 722762ad (PR #554) and at 70dc8bbb (PR #557) left Locality at 5.63, 6.38, 6.00, 6.25, 5.63, 5.88, 6.50, 6.13 and 6.00, Shape 6.63, 6.88, 6.88, 6.88, 6.25, 6.63, 6.88, 6.75 and 6.63, Self-sufficiency 6.13, 6.63, 6.63, 6.63, 6.50, 6.50, 7.13, 6.63 and 6.75 and Overall 6.25, 6.88, 6.63, 6.75, 6.25, 6.50, 7.00, 6.63 and 6.50, under the floor of 7.0. Item 462 gave a pick its own frames, and the seats moved on to how the one-pick rule is split between `tree/pick.go`, `render/pick.go` and `fence/names`, joined only by prose:
-
-- Locality: `internal/engine/tree/pick.go:86` `PlacedRead`: dotted string keys and `first[:atLen]` shaped to keep the render env off the heap, not by meaning
-- Locality: `internal/engine/tree/pick.go:123` `LandsInPick`: one rule, a name keeps one pick, enforced across render, tree and fence/names that must agree
-- Locality: `internal/engine/render/pick.go:157` `readPath`: frame swaps, framesFrom's memo and steppedDown pins; unclear that sibling fields reach one memo entry
-- Locality: `internal/engine/render/render.go:32` `render`: the type switch must stay in step with tree.RenderEdges by convention only
-- Locality: `internal/engine/tree/renderedge.go:34` `RenderEdges`: a render path added without its Rendered method leaves a hole in three fences
-- Shape: `internal/engine/load/read.go:121` `compileNamedRead`: `Read.tail` is relative to the name while levels and steps span the path, and no type says which
-- Self-sufficiency: `internal/engine/fence/names/pickreads.go:73` `keyOf`: agrees with grammar's JoinSegments only for the inputs it sees, which nothing states
-- Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: early return justified by an invariant whose source wasn't found
-- Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: rendersField adds a fourth, negative condition the doc doesn't list
-- Shape: `internal/engine/tree/loadfinds.go:12` `LoadFinds`: tree holds cross-phase working state, not only node types
-- Shape: `internal/engine/fence/names/refusetwicedrawn.go:32` `readTwiceApart`: nearly the same boolean over route ends as readsFieldApart, and nothing says why they stay separate
-- Self-sufficiency: `internal/engine/tree/read.go:11` `Read`: says levels run from the head, wrong for named reads whose levels start at ""
-- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: a nil keptDraws means fresh, invisible at the call sites
-- Shape: `internal/engine/render/pick.go:38` `namedPick`: render/pick.go would read truer as namedpick.go, with keptDraws beside it
-- Locality: `internal/engine/fence/names/refusefreshdraw.go:104` `rendersField`: a negative exception that holds only if you know how render draws a fresh read beneath a pick
-- Locality: `internal/engine/load/table.go:227` `routeThrough`: fromRow, drawsRow, past and stepUpRoute interact when a selector is followed by `..`
-- Locality: `internal/engine/entry.go:29` `loadOn`: builds a fresh LoadFinds per lazy load without saying why that is safe
-- Locality: `internal/engine/load/path.go:132` `walkEvery`: a full-slice expression keeps each variant's append from overwriting
-- Shape: `internal/grammar/where.go:59` `cutWord`: a hand-written clause scanner with a special case for `{x as where}`
-- Shape: `internal/engine/tree/name.go:136` `NameScope.Kind`: the same rule as `opensScope` at `internal/engine/load/name.go:54`, in another package with no comment linking them, and its check order is load-bearing
-- Shape: `internal/engine/fence/names/route.go:87` `drawsDownTo`: indexes the levels, though `route`'s doc says no rule does
-- Self-sufficiency: `internal/engine/render/render.go:150` `readSibling`: clearing the pick is what makes every `{…}` draw afresh, and nothing nearby says so
-- Locality: `internal/engine/tree/renderedge.go:9` file header: rendering a child outside the `Rendered*` methods skips the cycle check, the repeat cap and the name fence, and `render/render.go:32` doesn't repeat it (PR #550's run)
-- Shape: `internal/engine/tree/table.go:29` `RowsTable`: the pin set and the table each have two names, `rows.Pins` and `tree.PinSet` (PR #550's second run)
-
-- Shape: `internal/engine/load/node.go:65` `place`: the name means where a value sits here and where a node stands in a pick in `fence/names/routewalk.go:7` (PR #554's second run)
-- Self-sufficiency: `internal/engine/fence/names/refusekeptandfreshfield.go:72` `readsFieldApart`: a reader can't tell why it is a rule apart from `refuseFreshDraw` (PR #554's second run)
-
-- Locality: `internal/engine/render/env.go:27` `renderEnv`: value semantics tied to the allocation gate in `perf_test.go`, so a harmless field fails a test elsewhere (PR #557's second run)
-- Locality: `internal/rows/pins.go:55` `Pins.pin`: checks nothing, so every caller must ask `clash` first or draw inside the pinned row (PR #557's runs)
-- Locality: `internal/engine/fence/names/rules.go:54` `nameRules`: re-simulates render's walk through `route.go`, so two walks must agree and share only `LandsInPick` (PR #557's second run)
-- Locality: `internal/engine/lazy.go:76` `loadReached`: a queued batch load grows the shared tree under the generator's lock, from a read path (PR #557's runs)
-
-The two scoring runs at b3ad74c1 (PR #678) left Locality at 5.75 and 5.75, Shape 6.13 and 6.25, Self-sufficiency 6.38 and 6.75 and Overall 6.25 and 6.25. Their seats named the code that weighs a unique column and the run's redraw:
-
-- Locality: `internal/engine/fence/unique.go:109` `poolCount.count`: passed by value while its `memo`, `inside` and `*namesRead` are shared, so whether a node weighs as certain depends on which read got there first (PR #678's runs, five seats)
-- Locality: `internal/engine/fence/namesread.go:160` `recall`: its protocol with `isolate` and `close` is split over two files (PR #678's runs)
-- Self-sufficiency: `internal/engine/fence/namesread.go:67` `nameRead.within`: a one-line test over levels, draws and up-steps that needs pick levels rebuilt from two other packages (PR #678's second run, three seats)
-- Shape: `internal/engine/fence/unique.go:157` `descentOf`: steps back two at a time on an assumption about the steps that it never states (PR #678's runs, three seats)
-- Locality: `rowrun.go:94` `rowReader.redraw`: batches drawn ahead, predicted `{seq()}` counters and the unique redraw interlock, and the counter model lives in `drawstate` (PR #678's runs, every seat but one)
-- Locality: `internal/drawstate/drawstate.go:93` `State.Rows`: aliases the caller's counters map, and `FixRow` changes a draw far away in `rows.Table.Draw` (PR #678's first run, three seats)
-- Locality: `run.go:303` `runOf.dryLoaded`: an error's class is decided by matching its text (PR #678's runs, four seats)
-- Locality: `internal/runplan/runplan.go:37` `Plan`: nine maps filled to a fixed point from another file (PR #678's second run)
-
-Give the weighing its own state: a type that owns the memo and the name reads and that `count` takes by pointer, with the order a read is weighed in stated where it is kept. State `descentOf`'s premise about the steps in a type or a check. Put the counter model that `rowReader` and `drawstate` share in one place both name, and class a dry load's error by its type.
-
-Give the pick-key model one home that holds its own invariants: the keys, where a read lands and which levels a binding addresses, in one place render and the name fence both call, with a key built by one function, so `keyOf` and `JoinSegments` can't disagree. Make render reach a node's children only through what `tree.RenderEdges` lists, or check the two agree in a test that fails when a new node type skips one, so the comment at `renderedge.go:9` is enforced. Let a type say whether a read's segments count from the name or from the path's head. Have each name rule's doc state every condition its code checks, and state the invariant `sharedDraw`'s early return rests on where it is established. Say why `readTwiceApart` and `readsFieldApart` differ, or merge them, and correct `Read.levels`'s doc. Give `NameScope.Kind` and `opensScope` one rule, say why a lazy load may use its own LoadFinds, and comment `readSibling`'s clearing of the pick. No render output or seed changes, and no allocation count rises; the performance gate holds.
-
-The release review of 0.9.0 added three places no item covered, each with the fix its architecture pass named. `load.CompileTemplates` at `internal/engine/load/resolve.go:77` runs five stages whose order only runtime panics enforce: give each stage's result its own type that the next stage takes, so the compiler holds the order. `position` at `internal/engine/load/node.go:57` never states in one place where a datatype or a null is allowed: write one table of what each `place` allows, which `position`'s methods read. `proven.Facts` at `internal/proven/proven.go:19` claims the most in its zero value, so a forgotten field proves too much: invert its fields so the zero value claims nothing. The same pass named fixes for three places listed above: one function over a table of cases that says when a path draws a row, in place of the five helpers around `routeThrough`; `cutWord`'s token rules stated as a small grammar in its doc comment, with a test for each; and one of `tree.Table` and `rows.Table` renamed, so the alias at `tree/table.go:31` goes.
-
-Touches:
-
-- `internal/engine/tree/pick.go`
-- `internal/engine/tree/renderedge.go`: `RenderEdges`, `templateEdges`, `choiceEdges`, `cellEdges`
-- `internal/engine/tree/read.go`
-- `internal/engine/fence/names/refusetwicedrawn.go`: `readTwiceApart`
-- `internal/engine/load/read.go`: `compileNamedRead`
-- `internal/engine/load/resolve.go`: `setAddressed` (small)
-- `internal/engine/render/render.go`: `render`
-- `internal/engine/render/pick.go`: `readUnder`, `namedPick.readPath`, `namedPick.framesFrom`
-- `internal/engine/render/path.go`: `drawFresh` (small)
-- `internal/engine/fence/names/pickreads.go`: `keyOf`, `pickReads.keyAt`, `pickReads.addresses`
-- `internal/engine/fence/names/route.go`: `route.placedAt`
-- `internal/engine/fence/names/routewalk.go`: `routesUnder` (small), `walkRoutes` (small)
-- `internal/engine/fence/names/refusefreshdraw.go`: `refuseFreshDraw`, `rendersField`
-- `internal/engine/fence/names/refusedrawnapart.go`: `sharedDraw`
-- `internal/engine/fence/names/refusekeptandfreshfield.go`: `drawnAfresh` (small), `freshFieldReads` (small), `readsFieldApart` (small)
-- `internal/engine/tree/name.go`: `NameScope.Kind`
-- `internal/engine/load/name.go`: `opensScope`
-- `internal/engine/entry.go`: `loadOn` (small)
-- `internal/engine/doc.go`: `lines 10-26` (small)
 
 ### 730. Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.
 
@@ -3624,10 +3771,6 @@ Split it into items for the CLI, struct tags and the library before starting.
 
 Carries out the decision "The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0". Its functions get the date `WithToday` gives. `cli.Main`'s signature grows here, which a minor before 1.0 allows.
 
-### 64. Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.
-
-Propose a goal for an entry that serves none.
-
 ### 578. Draw number ranges, fractions, `bis`, `ter` and `quater`, and house names as odd house numbers.
 
 `4-6`, `12 1/2`, `0`, and a house name in place of a number. Letters and French `bis` ship. Put the shares that a register supports into the default draw, and the rest in the odd-value tables.
@@ -3736,11 +3879,6 @@ The options, for the maintainer to choose:
 2. Move the data into modules per region.
 3. Build a CLI per region.
 4. Deflate a block per parent. A spike shrank `geo/US/street.tsv` from 10.8 to 3.05 MB, but a parent's first reach took 40 to 65 µs against 13 to 24 µs, and a draw across every parent 250 to 320 ms per million against 146 to 156 ms. It needs a second loader, and the repository and the module zip carry the data twice. A binary form `go generate` derives from the TSV keeps goal 10.
-
-### 471. Prove each shipped module in its own test package, so the test cache skips the data that didn't change.
-
-- `go test ./data/...` takes 57 to 61 s and 1.0 GB without `-race` today, and would take about 10 minutes at 10 times the data, an estimate.
-- Item 465's index moves the whole-table proofs to generate and test time (goal 6.3), so each module's own package must run them as a test.
 
 ### 473. Publish a bulk-throughput benchmark beside gofakeit, faker-js, Mimesis and Faker, with the command that reproduces each row.
 
