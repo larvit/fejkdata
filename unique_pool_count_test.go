@@ -444,10 +444,16 @@ func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
 
 // oddsTables is a data folder of the tables whose reads the load weighs: with weights, with a
 // column the format doesn't read, with a cell read twice, with a format that reads its row beside
-// another category, with a row a selector picks, and linked to a parent.
+// another category, with a row a selector picks, and linked to a parent. Of the 20 areas, the one
+// under zone Y weighs ten times any of the 19 under zone Z, and each area holds one spot.
 func oddsTables(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
+	areas, spots := "code\tzone\tw\nA0\tY\t10\n", "name\tarea\nS0\tA0\n"
+	for i := 1; i <= 19; i++ {
+		areas += fmt.Sprintf("A%d\tZ\t1\n", i)
+		spots += fmt.Sprintf("S%d\tA%d\n", i, i)
+	}
 	for name, content := range map[string]string{
 		"letters.json":        `["a","b","c","d"]`,
 		"heavy.json":          `{"rows":"heavy.tsv","format":"{code}","weight":"w"}`,
@@ -463,6 +469,12 @@ func oddsTables(t *testing.T) string {
 		"region.tsv":          "code\tw\nA\t9\nB\t1\n",
 		"town.json":           `{"rows":"town.tsv","format":"{name}","parent":"region"}`,
 		"town.tsv":            "name\tregion\na1\tA\nb1\tB\nb2\tB\nb3\tB\nb4\tB\nb5\tB\nb6\tB\nb7\tB\nb8\tB\nb9\tB\n",
+		"zone.json":           `{"rows":"zone.tsv","format":"{code}","key":"code","weight":"w"}`,
+		"zone.tsv":            "code\tw\nY\t1\nZ\t1\n",
+		"area.json":           `{"rows":"area.tsv","format":"{code}","key":"code","parent":"zone","weight":"w"}`,
+		"area.tsv":            areas,
+		"spot.json":           `{"rows":"spot.tsv","format":"{name}","parent":"area"}`,
+		"spot.tsv":            spots,
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
 			t.Fatal(err)
@@ -537,8 +549,11 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a unique draw's second member":            {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false, false},
 		"a selected row":                           {`{/picked[Beta].code}`, ``, false, false},
 		"a name bound to a selected row":           {`{/picked[Beta] as r}{r.code}`, ``, false, false},
-		"a linked row under its parent":            {`{/region.town}`, ``, false, true},
+		"a linked row under its parent":            {`{/region.town}`, ``, true, false},
 		"a linked row under a name's parent row":   {`{/town as t}{t..region.town}`, ``, false, true},
+		"an only child under a drawn parent":       {`{/area.spot}`, ``, true, false},
+		"a row two generations down":               {`{/zone.spot}`, ``, true, false},
+		"a row two generations below a name":       {`{/zone as z}{z.spot}`, ``, true, false},
 		"a linked table drawn whole":               {`{/town}`, ``, true, false},
 		"a seq in a rare item":                     {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
 		"a repeat of a seq":                        {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},

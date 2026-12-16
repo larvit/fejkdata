@@ -42,6 +42,32 @@ func uniqueValues(t *testing.T, path string, rows int) []string {
 	return values
 }
 
+// TestLocaleUniqueColumnWritesAThousandRows writes a unique column of 1 000 rows of each locale's
+// street, email and person, and of a person's sex beside the whole person: each holds far more
+// values than that.
+func TestLocaleUniqueColumnWritesAThousandRows(t *testing.T) {
+	for category, reads := range map[string][]string{
+		"address": {"{/%s.address.street}"},
+		"email":   {"{/%s.email}"},
+		"person":  {"{/%s.person}", "{/%s.person as p}{p.sex}: {p}"},
+	} {
+		t.Run(category, func(t *testing.T) {
+			eachLocale(t, ships(t, category), func(t *testing.T, l shippedLocale) {
+				t.Parallel()
+				f := shipped(t)
+				for _, read := range reads {
+					read = fmt.Sprintf(read, l.name)
+					var out strings.Builder
+					err := f.Write(&out, `{"columns":{"n":{"format":"`+read+`","unique":true}},"repeat":1000,"output":"csv"}`)
+					if lines := strings.Count(out.String(), "\n"); err != nil || lines != 1001 {
+						t.Errorf("a unique column of %s wrote %d lines, then %v; want a header and 1000 rows", read, lines, err)
+					}
+				}
+			})
+		})
+	}
+}
+
 func TestLocaleEmailFillsAUniqueColumn(t *testing.T) {
 	eachLocale(t, ships(t, "email"), func(t *testing.T, l shippedLocale) {
 		for _, v := range uniqueValues(t, l.name+".email", 500) {
