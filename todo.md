@@ -38,7 +38,6 @@
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
-| 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3, 1 by 2 | 34.6 |
 | 568 | 0.10.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 2 | 34.0 |
 | 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 33.3 |
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
@@ -812,19 +811,6 @@ Touches:
 - `data/read_json_test.go`
 - `data/swedish_test.go`
 - `Dockerfile`
-
-### 826. Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.
-
-Twenty's study: a country column reads `name`, and the two commonest countries come out as codes: `{/misc.territory[US].name}|{/misc.territory[SE].name}` prints `US|Sweden`. Take CLDR's English display names, which the sourcing rule needs cited, and check which source `territory.tsv`'s names follow today. A selector matches a row by key or name, so `[UK]` may stop selecting the row: keep the short form in a column of its own if a test or a shipped template reads it. It changes shipped data, so it goes in the changelog. Item 594 covers currencies and calling codes, not names.
-
-Touches:
-
-- `data/misc/territory.tsv`: lines 75-75, lines 226-226
-- `data-import/territory.py`: `rows` (small)
-- `data-import/territory_test.py`
-- `data_test.go`: `new test at the end` (small)
-- `DATA-LICENSES.md`: `` ## `misc/territory.tsv` `` (small)
-- `docs/locales/misc.md`: `## Territories` (small)
 
 ### 568. Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.
 
