@@ -79,6 +79,18 @@ func TestIdentityCardNumberRefusesADateNotProven(t *testing.T) {
 	}
 }
 
+func TestIdentityCardNumberRefusalNamesTheCallAnOperandRenders(t *testing.T) {
+	for _, tc := range []struct{ island, birth, want string }{
+		{`"{born(0,0,'20060102')}"`, `"19680528"`, "it renders {born(0,0,'20060102')}"},
+		{`"Malta"`, `"{int(0,1)}"`, "it renders {int(0,1)}"},
+	} {
+		tmpl := `{"format":"{identitycardnumber(i,d)}","i":` + tc.island + `,"d":` + tc.birth + `}`
+		if _, err := resolved(t, tmpl); err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("compile(%s) = %v, want an error saying %s", tmpl, err, tc.want)
+		}
+	}
+}
+
 func TestIdentityCardNumberLoadsAnIslandProvenMaltaOrGozo(t *testing.T) {
 	var tmpls []string
 	for _, i := range []string{
