@@ -90,6 +90,7 @@ func (l Locale) unsetParts() []string {
 	}{
 		{hasCompany(l) && l.Company.Name == nil, "Company needs Name"},
 		{hasEveryday(l) && l.Everyday.lacksAField(), "Everyday needs Price, Time, URL, Username and Colors"},
+		{hasNames(l) && len(l.Names.OfOneSex) == 0, "Names needs OfOneSex"},
 		{hasPhone(l) && l.Phone.Fixed == nil, "Phone needs Fixed"},
 		{lacksACallingCode(l), "the locale ships phone-mobile: set CallingCode"},
 		{lacksAUsernameFold(l), "the locale ships username: set EmailFold or UsernameNames"},
