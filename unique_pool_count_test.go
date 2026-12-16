@@ -180,7 +180,6 @@ func TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "t.tsv"), []byte("name\tcode\nAlfa\t1\nBeta\t2\nGamma\t3\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	counted := regexp.MustCompile(`prints (?:at most )?(\d+) values`)
 	for name, column := range map[string]string{
 		"a where clause's fallback":      `{"format":"{v as t}{w where not t else 'none' as k}{k}","v":["a","b"],"w":["a"]}`,
 		"a where clause's empty text":    `{"format":"{v as t}{w where not t as k}<{k}>","v":["a","b"],"w":["a"]}`,
@@ -196,17 +195,8 @@ func TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints(t *testing.T) {
 		"a name bound to a filtered row": `{"format":"{/t where length 4 as r}{r}"}`,
 	} {
 		t.Run(name, func(t *testing.T) {
-			rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir, WithSeed(7)), uniqueColumn(column, 2000)), "\n"), "\n")[1:]
-			slices.Sort(rows)
-			printed := slices.Compact(rows)
-			var out strings.Builder
-			err := newGenerator(t, dir).Write(&out, uniqueColumn(strings.TrimSuffix(column, "}")+`,"unique":true}`, 1<<20))
-			m := counted.FindStringSubmatch(fmt.Sprint(err))
-			if m == nil {
-				t.Fatalf("a unique run of %d rows: %v, want a refusal naming the count", 1<<20, err)
-			}
-			if count, _ := strconv.Atoi(m[1]); count < len(printed) {
-				t.Errorf("counts %d values, and a run prints %d: %q", count, len(printed), printed)
+			if how := checkPool(t, dir, column); how != "counted" && how != "listed" {
+				t.Errorf("the load %s the column, want it counted", how)
 			}
 		})
 	}
@@ -264,7 +254,7 @@ func TestUniqueColumnDealsATablesRowsByTheirShareOfItsWeight(t *testing.T) {
 // draws: lists, weights, repeats, where clauses, names and tables.
 type poolGrammar struct {
 	rng   *rand.Rand
-	names int // the field and name pairs written so far, so that each read takes a pair of its own
+	names int // the reads written so far: each read numbers its fields and its name by it
 }
 
 // fieldReads read the field $f, and some the field $g or the name $k.
@@ -326,7 +316,7 @@ func (g *poolGrammar) read(depth int) (tokens, fields string) {
 	return strings.NewReplacer("$f", "f"+n, "$g", "g"+n, "$k", "k"+n).Replace(shape), fields
 }
 
-// list is a list of one to three items, the first of them unweighted, so that one can be drawn.
+// list is a list of one to five items, the first of them unweighted, so that one can be drawn.
 func (g *poolGrammar) list(depth int) string {
 	items := []string{g.value(depth)}
 	for range g.rng.IntN(3) {
@@ -335,7 +325,7 @@ func (g *poolGrammar) list(depth int) string {
 	return "[" + strings.Join(items[:1+g.rng.IntN(len(items))], ",") + "]"
 }
 
-// value is a list's item: a text, a read of a table, or above depth 0 a template.
+// value is a list's item: a text, one of tableReads, or above depth 0 a template.
 func (g *poolGrammar) value(depth int) string {
 	switch n := g.rng.IntN(6); {
 	case n == 0 && depth > 0:
@@ -350,7 +340,7 @@ func (g *poolGrammar) value(depth int) string {
 // text is one of a few short texts, so that two paths often print one text.
 func (g *poolGrammar) text() string { return g.pick(`"a"`, `"b"`, `"ab"`, `"ba"`, `"c"`) }
 
-// template is a template of one or two reads, a third of them repeated.
+// template is a template of one or two reads. One template in three carries a repeat.
 func (g *poolGrammar) template(depth int) string {
 	format, fields := g.read(depth)
 	if g.rng.IntN(2) == 0 {
@@ -367,27 +357,41 @@ func csvRows(out string) []string {
 	return lines[1 : len(lines)-1]
 }
 
-// checkPool draws column many times from a seed, and fails where the pool it counts or lists as
-// a unique column leaves those draws. It returns how the load took the column: "listed",
-// "counted", "refused" where the load cannot count it, or "unloaded" where the grammar wrote a
-// template that doesn't load, such as a where clause over a repeat.
+// rowSet is the different lines of a csv run of rows rows of one column, after its header.
+func rowSet(t *testing.T, f *Generator, column string, rows int) map[string]bool {
+	t.Helper()
+	set := map[string]bool{}
+	for _, row := range csvRows(written(t, f, uniqueColumn(column, rows))) {
+		set[row] = true
+	}
+	return set
+}
+
+// poolCounted is the refusal of a unique run of too many rows, with the count it names.
+var poolCounted = regexp.MustCompile(`prints (at most )?(\d+) values`)
+
+// checkPool compares column's pool as a unique column with what 5000 seeded draws of it print
+// without "unique". It fails where the count is below the values printed. Where the load lists
+// the pool, it also fails where a draw prints a value the listing lacks, or the listing holds a
+// value no draw printed. It returns how the load took the column: "listed", "counted", "refused"
+// where the load cannot count it, or "unloaded" where the grammar wrote a where clause no load
+// takes: one over values not fixed at load, or one that no value passes.
 func checkPool(t *testing.T, dir, column string) string {
 	t.Helper()
 	var draws strings.Builder
 	if err := newGenerator(t, dir, WithSeed(7)).Write(&draws, uniqueColumn(column, 5000)); err != nil {
+		if !strings.Contains(err.Error(), "where clause") {
+			t.Errorf("%s: %v, want it to load, or a where clause refused", column, err)
+		}
 		return "unloaded"
 	}
-	printed := map[string]bool{}
-	for _, row := range csvRows(draws.String()) {
-		printed[row] = true
-	}
+	printed := rowSet(t, newGenerator(t, dir, WithSeed(7)), column, 5000)
 	unique := strings.TrimSuffix(column, "}") + `,"unique":true}`
-	var out strings.Builder
-	err := newGenerator(t, dir).Write(&out, uniqueColumn(unique, 1<<22))
-	m := regexp.MustCompile(`prints (at most )?(\d+) values`).FindStringSubmatch(fmt.Sprint(err))
+	err := newGenerator(t, dir).Write(&draws, uniqueColumn(unique, 1<<22))
+	m := poolCounted.FindStringSubmatch(fmt.Sprint(err))
 	if m == nil {
 		if !strings.Contains(fmt.Sprint(err), "the load cannot count") {
-			t.Errorf("%s: a unique run of %d rows: %v, want a refusal naming the count", column, 1<<22, err)
+			t.Errorf("%s: a unique run of %d rows: %v, want a refusal that names the count or says the load cannot count", column, 1<<22, err)
 		}
 		return "refused"
 	}
@@ -398,9 +402,14 @@ func checkPool(t *testing.T, dir, column string) string {
 	if m[1] != "" {
 		return "counted"
 	}
-	listed := map[string]bool{}
-	for _, row := range csvRows(written(t, newGenerator(t, dir), uniqueColumn(unique, count))) {
-		listed[row] = true
+	wantListed(t, column, rowSet(t, newGenerator(t, dir), unique, count), printed)
+	return "listed"
+}
+
+// wantListed wants listed, every value a unique column deals, to be the values printed.
+func wantListed(t *testing.T, column string, listed, printed map[string]bool) {
+	t.Helper()
+	for row := range listed {
 		if !printed[row] {
 			t.Errorf("%s: lists %q, which no seeded draw prints", column, row)
 		}
@@ -410,7 +419,6 @@ func checkPool(t *testing.T, dir, column string) string {
 			t.Errorf("%s: a seeded draw prints %q, which the listing lacks", column, row)
 		}
 	}
-	return "listed"
 }
 
 func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
