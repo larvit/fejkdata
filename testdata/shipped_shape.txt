@@ -168,7 +168,7 @@ da_DK.url	format "https://{host}{path}"	reads da_DK.url	columns reserved host pa
 da_DK.url.host	string
 da_DK.url.path	string
 da_DK.url.reserved	string
-da_DK.username
+da_DK.username	reads da_DK.first-name da_DK.last-name
 da_DK.username.n
 da_DK.weekday	format "{name}"	key code	name name	columns code name
 da_DK.weekday.code	string
@@ -313,7 +313,7 @@ de_DE.url	format "https://{host}{path}"	reads de_DE.url	columns reserved host pa
 de_DE.url.host	string
 de_DE.url.path	string
 de_DE.url.reserved	string
-de_DE.username
+de_DE.username	reads de_DE.first-name de_DE.last-name
 de_DE.username.n
 de_DE.weekday	format "{name}"	key code	name name	columns code name
 de_DE.weekday.code	string
@@ -570,7 +570,7 @@ en_US.url	format "https://{host}{path}"	reads en_US.url	columns reserved host pa
 en_US.url.host	string
 en_US.url.path	string
 en_US.url.reserved	string
-en_US.username
+en_US.username	reads en_US.first-name en_US.last-name
 en_US.username.n
 en_US.weekday	format "{name}"	key code	name name	columns code name
 en_US.weekday.code	string
@@ -685,7 +685,7 @@ et_EE.url	format "https://{host}{path}"	reads et_EE.url	columns reserved host pa
 et_EE.url.host	string
 et_EE.url.path	string
 et_EE.url.reserved	string
-et_EE.username
+et_EE.username	reads et_EE.person
 et_EE.username.n
 et_EE.weekday	format "{name}"	key code	name name	columns code name
 et_EE.weekday.code	string
@@ -831,7 +831,7 @@ fi_FI.url	format "https://{host}{path}"	reads fi_FI.url	columns reserved host pa
 fi_FI.url.host	string
 fi_FI.url.path	string
 fi_FI.url.reserved	string
-fi_FI.username
+fi_FI.username	reads fi_FI.first-name fi_FI.last-name
 fi_FI.username.n
 fi_FI.weekday	format "{name}"	key code	name name	columns code name
 fi_FI.weekday.code	string
@@ -964,7 +964,7 @@ fr_FR.url	format "https://{host}{path}"	reads fr_FR.url	columns reserved host pa
 fr_FR.url.host	string
 fr_FR.url.path	string
 fr_FR.url.reserved	string
-fr_FR.username
+fr_FR.username	reads fr_FR.first-name fr_FR.last-name
 fr_FR.username.n
 fr_FR.weekday	format "{name}"	key code	name name	columns code name
 fr_FR.weekday.code	string
@@ -2045,7 +2045,7 @@ lt_LT.url	format "https://{host}{path}"	reads lt_LT.url	columns reserved host pa
 lt_LT.url.host	string
 lt_LT.url.path	string
 lt_LT.url.reserved	string
-lt_LT.username
+lt_LT.username	reads lt_LT.person
 lt_LT.username.n
 lt_LT.weekday	format "{name}"	key code	name name	columns code name
 lt_LT.weekday.code	string
@@ -2154,7 +2154,7 @@ lv_LV.url	format "https://{host}{path}"	reads lv_LV.url	columns reserved host pa
 lv_LV.url.host	string
 lv_LV.url.path	string
 lv_LV.url.reserved	string
-lv_LV.username
+lv_LV.username	reads lv_LV.person
 lv_LV.username.n
 lv_LV.weekday	format "{name}"	key code	name name	columns code name
 lv_LV.weekday.code	string
@@ -2418,7 +2418,7 @@ nb_NO.url	format "https://{host}{path}"	reads nb_NO.url	columns reserved host pa
 nb_NO.url.host	string
 nb_NO.url.path	string
 nb_NO.url.reserved	string
-nb_NO.username
+nb_NO.username	reads nb_NO.first-name nb_NO.last-name
 nb_NO.username.n
 nb_NO.weekday	format "{name}"	key code	name name	columns code name
 nb_NO.weekday.code	string
@@ -2552,7 +2552,7 @@ nn_NO.url	format "https://{host}{path}"	reads nn_NO.url	columns reserved host pa
 nn_NO.url.host	string
 nn_NO.url.path	string
 nn_NO.url.reserved	string
-nn_NO.username
+nn_NO.username	reads nb_NO.first-name nb_NO.last-name
 nn_NO.username.n
 nn_NO.weekday	format "{name}"	key code	name name	columns code name
 nn_NO.weekday.code	string
@@ -2822,7 +2822,7 @@ sv_SE.url	format "https://{host}{path}"	reads sv_SE.url	columns reserved host pa
 sv_SE.url.host	string
 sv_SE.url.path	string
 sv_SE.url.reserved	string
-sv_SE.username
+sv_SE.username	reads sv_SE.first-name sv_SE.last-name
 sv_SE.username.n
 sv_SE.vat	format "{.organisationsnummer.vat}"	reads sv_SE.organisationsnummer
 sv_SE.weekday	format "{name}"	key code	name name	columns code name
