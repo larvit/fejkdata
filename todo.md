@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
 | 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -376,55 +375,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 30. Draw `username`'s first and last names from each locale's name tables.
-
-Decided on 2026-12-16: `username` takes the register names, not `email.local` the hand-written ones. Filed on 2026-09-19, when both were short hand lists, the item asked to draw `email.local` from `username`. Since 2026-11-08 most locales build `email.local` from their name tables through `slugify`, while `username` still draws a hand list of 13 to 34 first names. Drawing email from username would trade register names for hand-written ones, against goal 4.1.
-
-Change the `{first}{sep}{last}{n}` entry of the 11 `username` categories so it reads names from these tables, slugged:
-
-- `da_DK`, `de_DE`, `fi_FI`, `fr_FR` and `nb_NO`: `first-name` and `last-name`, as their `email.local` does.
-- `et_EE`, `lt_LT` and `lv_LV`: `person`, as their `email.local` does. In `lt_LT` and `lv_LV` it gives a last name of the first name's sex, so each needs one such entry, not one per sex.
-- `sv_SE` and `en_US`: their own `first-name` and `last-name`, although their `email.local` still draws a hand list.
-- `nn_NO`: `nb_NO`'s tables, as `nn_NO.person` does.
-
-The `adj`/`noun` and `w` entries stay hand-written, since no register publishes handles.
-
-What the implementer needs to know:
-
-- Keep an `n` in every entry, so the manifest's paths `""` and `n` stay as they are.
-- `testdata/shipped_shape.txt` lists what each category reads, so re-pin it. `data-listing/kinds-and-sources.tsv` calls each `username` "the locale's own words, in hand-written patterns": rewrite that, run `generate` and commit what it changes.
-- `slugify` turns a compound name such as `Anna-Lena` or `Anna Lena` into `anna-lena`. About 3,000 of `sv_SE`'s first names, 3,500 of `fi_FI`'s and 2,200 of `fr_FR`'s hold a space or hyphen. The username shape the tests hold, `^[a-z0-9._]{3,}$`, refuses the `-`. Recommended: admit `-`, as `email.local`'s shape does. `slugify` is the one transform that turns a name into a handle, and the `slugify` decision chose `-` for compounds. A new transform that drops it would be a new builtin.
-- `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of every locale's `username`, counting at least 2 million values. Name tables only grow the count, and the load already admits a million unique rows of `email`, which reads names the same way. But `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`. So add `sv_SE` to `TestLocaleUsernameUniqueRunOfAMillionRows`, which runs a real million-row unique run.
-- `TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender` lists the hand-written first names. It needs to tell the sex by the names' table instead.
-- The README's `ids.json` example prints `sv_SE.username` under a seed, so its output changes. Re-pin it in its own commit. Reword the README's claim that a `username` is "made of the locale's own words", since its names will come from the name tables.
-- Add a `### Changed` bullet under `CHANGELOG.md`'s `## Unreleased`, and add `username` to `nn_NO`'s package doc, which lists what reads `nb_NO`.
-
-Touches:
-
-- `data/da_DK/username.json`
-- `data/de_DE/username.json`
-- `data/en_US/username.json`
-- `data/et_EE/username.json`
-- `data/fi_FI/username.json`
-- `data/fr_FR/username.json`
-- `data/lt_LT/username.json`
-- `data/lv_LV/username.json`
-- `data/nb_NO/username.json`
-- `data/nn_NO/username.json`
-- `data/sv_SE/username.json`
-- `data/nn_NO/fs.go`: lines 1-3 (small)
-- `data/locale_unique_test.go`: lines 11-15 (small)
-- `data/locales_test.go`: `shippedLocales` (small)
-- `data/locale_everyday_test.go`: `usernameGenderLocales`, `TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender`
-- `data/locale_username_pool_test.go`: `TestLocaleUsernameUniqueRunOfAMillionRows` (small)
-- `data-listing/kinds-and-sources.tsv`
-- `testdata/shipped_shape.txt`
-- `data-listing/paths.json`
-- `docs/shipped-paths.md`
-- `npm-package/shipped-paths.d.ts`
-- `README.md`: `### Records` (small), `### Locale categories` (small)
-- `CHANGELOG.md`: `### Changed` (small)
 
 ### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
 
