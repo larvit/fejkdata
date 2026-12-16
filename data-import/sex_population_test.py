@@ -95,6 +95,7 @@ EUROSTAT = {
 	"mt_MT": "MT",
 	"nl_BE": "BE",
 	"nl_NL": "NL",
+	"pl_PL": "PL",
 	"pt_PT": "PT",
 }
 

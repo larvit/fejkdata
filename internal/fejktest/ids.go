@@ -410,6 +410,31 @@ func egnDateExists(s string) bool {
 	return century != 0 && month != 0 && month <= 12 && d.Month() == time.Month(month) && d.Day() == day
 }
 
+// ValidPESEL is gov.pl's check of a Polish personal number: eleven digits, whose month, of the third
+// and fourth digits, is raised by 80 for the 1800s, 0 for the 1900s, 20 for the 2000s, 40 for the
+// 2100s and 60 for the 2200s, whose date exists, and whose last digit is the check digit of the first
+// ten weighted 1, 3, 7, 9, 1, 3, 7, 9, 1 and 3.
+func ValidPESEL(s string) bool {
+	if len(s) != 11 || DigitsOnly(s) != s || !peselDateExists(s) {
+		return false
+	}
+	sum := 0
+	for i, w := range [10]int{1, 3, 7, 9, 1, 3, 7, 9, 1, 3} {
+		sum += w * int(s[i]-'0')
+	}
+	return int(s[10]-'0') == (10-sum%10)%10
+}
+
+// peselDateExists is whether the first six digits of a number are a date that exists, in the century
+// their month names.
+func peselDateExists(s string) bool {
+	month, day := atoi(s[2:4]), atoi(s[4:6])
+	century := map[int]int{0: 1900, 1: 2000, 2: 2100, 3: 2200, 4: 1800}[month/20]
+	month %= 20
+	d := time.Date(century+atoi(s[:2]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
+	return month != 0 && month <= 12 && d.Month() == time.Month(month) && d.Day() == day
+}
+
 // ValidAMKA is python-stdnum's check of a Greek AMKA, its gr.amka: eleven digits that pass the
 // Luhn check, whose first six are a date, DDMMYY, that exists in 19YY or, failing that, in 20YY.
 func ValidAMKA(s string) bool {

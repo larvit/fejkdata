@@ -351,6 +351,11 @@ var shippedLocales = []shippedLocale{
 		testedElsewhere: []string{"company", "email", "person", "phone", "title"},
 	},
 	{
+		name:   "pl_PL",
+		names:  &names{map[string]string{"Katarzyna": "f", "Małgorzata": "f", "Piotr": "m", "Krzysztof": "m"}, []string{"Anna", "Maria"}},
+		person: &person{map[string]string{"f": "kobieta", "m": "mężczyzna"}, []string{"mgr", "mgr inż.", "inż.", "lic.", "dr", "prof."}},
+	},
+	{
 		name:   "pt_PT",
 		names:  &names{ofOneSex: map[string]string{"Maria": "f", "Matilde": "f", "João": "m", "Francisco": "m"}},
 		person: &person{map[string]string{"f": "mulher", "m": "homem"}, []string{"Arq.", "Arq.ª", "Dr.", "Dr.ª", "Eng.", "Eng.ª", "Prof.", "Prof.ª"}},
