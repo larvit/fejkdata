@@ -4671,3 +4671,32 @@ Read most (opens and searches):
 - `internal/builtinfunc/builtins.go` 3
 - `internal/builtinfunc/checkdigits.go` 3
 - `DATA-LICENSES.md` 2
+
+## Reading cost, chunk e27cd0a20954, finished 2026-12-16T17:49:35Z
+
+153733 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data/locales_test.go` 7
+- `data_test.go` 7
+- `data-import/sex-population.py` 6
+- `DATA-LICENSES.md` 5
+- `data-import/sex_population_test.py` 5
+- `shipped_test.go` 5
+- `data/name_tables_test.go` 4
+- `data-import/names-cz.py` 3
+- `data-import/names-fi.py` 2
+- `data-import/names_fi_test.py` 2
+
+## Reading cost, chunk 83605e69251f, finished 2026-12-16T18:20:52Z
+
+73690 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 4
+- `CHANGELOG.md` 3
+- `docs/locales/bg_BG.md` 2
+- `internal/engine/fence/iddate.go` 2
+- `internal/builtinfunc/egn.go` 1
