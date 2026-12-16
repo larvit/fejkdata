@@ -19,7 +19,7 @@ func panicOf(read func()) (r any) {
 
 func unfinishedBinding() *tree.NameBinding {
 	t := tree.NewTemplate(tree.TemplateSyntax{Format: "{x as n}"})
-	sc := tree.NewNameScope(nil, t)
+	sc := tree.NewNameScope(nil, t, tree.ScopeCategory)
 	sc.Bind(grammar.Token{Bound: "n", BoundRef: "x"}, "", t)
 	return sc.Bindings()["n"]
 }
@@ -64,7 +64,7 @@ func TestAReadOfAnUnfinishedBindingPanicsNamingThePhase(t *testing.T) {
 func TestOfReadsWhatTheLoadHoldsBeforeFinish(t *testing.T) {
 	tmpl := tree.NewTemplate(tree.TemplateSyntax{Format: "plain"})
 	l := tree.NewLoadFinds()
-	sc := tree.NewNameScope(nil, tmpl)
+	sc := tree.NewNameScope(nil, tmpl, tree.ScopeCategory)
 	l.SetNameScope(tmpl, sc)
 	if got := l.Of(tmpl).NameScope(); got != sc {
 		t.Errorf("Of(t).NameScope() = %p, want the scope set, %p", got, sc)
@@ -74,7 +74,7 @@ func TestOfReadsWhatTheLoadHoldsBeforeFinish(t *testing.T) {
 func TestAFinishedTemplateReadsWhatFinishWrote(t *testing.T) {
 	tmpl := tree.NewTemplate(tree.TemplateSyntax{Format: "plain"})
 	l := tree.NewLoadFinds()
-	sc := tree.NewNameScope(nil, tmpl)
+	sc := tree.NewNameScope(nil, tmpl, tree.ScopeCategory)
 	l.SetNameScope(tmpl, sc)
 	l.Finish()
 	if got := tmpl.NameScope(); got != sc {

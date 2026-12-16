@@ -10,11 +10,33 @@ import (
 type NameScope struct {
 	up       *NameScope
 	owner    Node // the category's root, the repeat, or the choice's item
+	kind     ScopeKind
 	bindings map[string]*NameBinding
 	order    []*NameBinding
 }
 
-func NewNameScope(up *NameScope, owner Node) *NameScope { return &NameScope{up: up, owner: owner} }
+// NewNameScope is the scope owner opens inside up, of the kind ScopeOpenedBy gives it.
+func NewNameScope(up *NameScope, owner Node, kind ScopeKind) *NameScope {
+	return &NameScope{up: up, owner: owner, kind: kind}
+}
+
+// ScopeOpenedBy is the kind of the scope n opens, and false where n opens none. Parameter root says
+// n is its category's root, and item that n is an item of a choice. It is the one rule of which
+// nodes open a scope: a template that repeats, the category's root, and a template that is a
+// choice's item. A repeat is asked first, so a root or an item that repeats opens a repeat's scope,
+// whose names take a fresh pick each iteration.
+func ScopeOpenedBy(n Node, root, item bool) (ScopeKind, bool) {
+	t, isTemplate := n.(*Template)
+	switch {
+	case isTemplate && t.Repeat() > 1:
+		return ScopeRepeat, true
+	case root:
+		return ScopeCategory, true
+	case isTemplate && item:
+		return ScopeChoiceItem, true
+	}
+	return 0, false
+}
 
 // Bind records in sc the name tok binds, in binder's format; where spells the fields reaching
 // binder, as a compile error spells them.
@@ -135,12 +157,4 @@ func (k ScopeKind) String() string {
 	return [...]string{ScopeCategory: "category", ScopeRepeat: "repeat", ScopeChoiceItem: "choice item"}[k]
 }
 
-func (sc *NameScope) Kind() ScopeKind {
-	switch t, isTemplate := sc.owner.(*Template); {
-	case isTemplate && t.syntax.Repeat > 1:
-		return ScopeRepeat
-	case sc.up == nil:
-		return ScopeCategory
-	}
-	return ScopeChoiceItem
-}
+func (sc *NameScope) Kind() ScopeKind { return sc.kind }
