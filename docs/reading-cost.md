@@ -4476,3 +4476,53 @@ Read most (opens and searches):
 - `internal/engine/tree/read.go` 3
 - `npm-package/wasm/records.go` 3
 - `rowrun.go` 3
+
+## Reading cost, chunk 4a17d683f795, finished 2026-12-16T03:21:17Z
+
+91533 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `unique_pool_count_test.go` 7
+- `uniquerows.go` 5
+- `internal/engine/fence/unique.go` 4
+- `internal/engine/load/unique.go` 4
+- `unique_column_test.go` 3
+- `README.md` 1
+- `internal/engine/load/pathvalues.go` 1
+- `internal/engine/record.go` 1
+- `write.go` 1
+
+## Reading cost, chunk 5bf4c9e414eb, finished 2026-12-16T03:35:40Z
+
+68700 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `unique_column_test.go` 4
+- `uniquerows.go` 4
+- `write.go` 4
+- `record.go` 3
+- `README.md` 2
+- `internal/engine/fence/unique.go` 2
+- `npm-package/render.test.js` 2
+- `python-package/render_test.py` 2
+- `todo.md` 2
+- `CHANGELOG.md` 1
+
+## Reading cost, chunk 890e2efddb57, finished 2026-12-16T03:46:31Z
+
+73433 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 4
+- `internal/engine/record.go` 3
+- `uniquerows.go` 3
+- `unique_pool_count_test.go` 2
+- `README.md` 1
+- `data/da_DK/email.json` 1
+- `data/generator_test.go` 1
+- `data/locale_email_pool_test.go` 1
+- `data/locale_unique_test.go` 1
+- `data/nn_NO/email.json` 1
