@@ -11,9 +11,6 @@ func identityCardNumberOf(t *testing.T, f *Generator, island, date string) strin
 	return mustRender(t, f, fmt.Sprintf(`{"format":"{identitycardnumber(i,d)}","i":"%s","d":"%s"}`, island, date))
 }
 
-// The number is five digits of the birth registration, the last two digits of the year it was
-// registered in and a letter for island and century, as the FAQ of Identità's Identity Cards Unit
-// lays it out. The FAQ gives no letter to the year 2000, which takes the one of its century.
 func TestBuiltinIdentityCardNumberWritesTheYearAndTheLetterOfIslandAndCentury(t *testing.T) {
 	f := emptyGenerator(33)
 	for _, c := range []struct{ island, date, end string }{

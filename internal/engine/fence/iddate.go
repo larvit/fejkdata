@@ -26,8 +26,8 @@ type textProof struct {
 }
 
 // checkIDOperands refuses an id call whose date or word operand is not proven one the call can use:
-// fixed text naming it, or, for a date, a date call printing in builtinfunc.IDDateLayout, read
-// directly, through a nested template or from a table column.
+// fixed text naming it, or, for a date, a date call printing in builtinfunc.IDDateLayout. Either may
+// be read directly, through a nested template or from a table column.
 func checkIDOperands(o tree.Op) error {
 	if o.Token().Kind != grammar.BuiltinCall {
 		return nil

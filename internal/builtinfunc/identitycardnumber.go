@@ -9,7 +9,7 @@ import (
 
 // identityCardLetters holds, per island, the letters that the FAQ of Identità's Identity Cards Unit
 // (https://identita.gov.mt/identity-cards-unit/faqs/) gives a birth registered in the 1800s, in the
-// 1900s and after 2000. It gives none to the year 2000, which takes the one of its century.
+// 1900s and after 2000. It gives none to the year 2000, which takes L or H.
 var identityCardLetters = map[string]string{"Malta": "BML", "Gozo": "ZGH"}
 
 // identityCardNumberPrep prints five digits of a birth registration number, the last two digits of
