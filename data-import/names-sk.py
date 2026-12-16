@@ -3,14 +3,15 @@
     data-import/names-sk.py [--cache DIR] [--out DIR]
 
 - Prešov, Trenčín and Zvolen publish how many of their residents bear each first name by sex, and Prešov and Trenčín
-  each surname by sex too, all under CC BY 4.0. The files hold the residents on the day they are read, and were read
-  on 16 December 2026: 172,586 residents for the first names and 134,007 for the surnames. A name's count is the sum of
-  its towns' counts for one sex, so a name that both sexes bear has a row under each.
+  each surname by sex too, all under CC BY 4.0. They were read on 16 December 2026. A name's count is the sum of its
+  towns' counts for one sex, so a name that both sexes bear has a row under each.
+- A name and sex that fewer than 5 residents of the towns bear is left out, since such a name can point at a
+  household.
 - Zvolen's surname file holds no sex, so it gives no surnames: a woman's surname reads wrong on a man, and a surname's
   ending does not always tell the sex.
 - Žilina publishes the same two files, but its server did not answer that day.
-- Runs of spaces in a label are made one. A label that is not a name in letters, as `tsv.NAME` says, is dropped, and
-  so is `neurčené`, "not determined".
+- Runs of spaces in a label are made one, and `’` is written `'`. A label that is not a name in letters, as `tsv.NAME`
+  says, is dropped, and so is `neurčené`, "not determined".
 - Valid while no open register counts the names of all Slovakia under a licence the project takes: one that does
   replaces the towns.
 """
@@ -35,6 +36,7 @@ LAST = (
 )
 SEX = {"žena": "f", "muž": "m"}
 UNDETERMINED = "neurčené"
+FLOOR = 5
 OUT = Path(__file__).resolve().parent.parent / "data" / "sk_SK"
 CACHE = Path(__file__).resolve().parent / "cache"
 
@@ -58,7 +60,7 @@ def read_json(body: bytes) -> list[tuple[str, str, int]]:
 
 
 def summed(rows: list[tuple[str, str, int]]) -> list[dict[str, object]]:
-	"""The rows (name, sex, count) of the towns' rows, each name and sex with the sum of its counts."""
+	"""The rows (name, sex, count) of the towns' rows, each name and sex with the sum of its counts, where that is at least FLOOR."""
 	counts: dict[tuple[str, str], int] = {}
 	for name, sex, count in rows:
 		if sex not in SEX:
@@ -66,7 +68,7 @@ def summed(rows: list[tuple[str, str, int]]) -> list[dict[str, object]]:
 		name = tsv.straight(" ".join(name.split()))
 		if name.casefold() != UNDETERMINED and tsv.NAME.match(name):
 			counts[(name, SEX[sex])] = counts.get((name, SEX[sex]), 0) + count
-	return [{"name": name, "sex": sex, "count": n} for (name, sex), n in sorted(counts.items())]
+	return [{"name": name, "sex": sex, "count": n} for (name, sex), n in sorted(counts.items()) if n >= FLOOR]
 
 
 def tables(cache: str) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
