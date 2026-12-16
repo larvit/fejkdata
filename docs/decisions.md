@@ -12,7 +12,7 @@ a fork on a personal instance. Valid while the project wants contribution from o
 ## The Gitea copy stays, as a pull mirror of GitHub
 
 2026-10-03, decided by the maintainer. Technical principle: one owner per value
-(`~/.claude/principles/technical-principles.md`). GitHub owns the history, and
+(`~/.claude/principles/technical-principles.md`), for code health. GitHub owns the history, and
 `gitea.larvit.se/larvit/fejkdata` stays as a read-only pull mirror of it, so it is never
 a second owner. It syncs every hour, and its description and website link name GitHub. The
 copy from before the move is kept private and archived as `larvit/fejkdata-pre-github`,
@@ -218,7 +218,7 @@ its references connected.
 
 ## Raising the lowest supported Go is a major
 
-2026-09-16, Lilleman auf Larv.
+2026-09-16, Lilleman auf Larv. Serves goal 1: from 1.0.0 a minor upgrade keeps a consumer's build working.
 
 A consumer building with the old lowest Go breaks, so this is a major,
 though Go's own convention is a minor. The major that raises it edits each place that
@@ -243,7 +243,8 @@ Valid while the lowest supported Go is not the latest.
 
 ## The changelog heading is the one spelling of a release; CI cuts the tag
 
-2026-09-16, Lilleman auf Larv. Applies the technical principle "one owner per value".
+2026-09-16, Lilleman auf Larv. Applies the technical principle "one owner per value", for code
+health.
 
 A tag pushed by hand is served by `go get` at once, so a tag whose commit lacks its
 heading is burnt, not fixed. The heading on a gate-passed `main` commit is the trigger
@@ -261,7 +262,8 @@ can't read, so a pull request catches one that `publish_release.py` would reject
 
 ## A `--data-path` override rebinds every reference to the category it replaces
 
-2026-09-24, Lilleman auf Larv.
+2026-09-24, Lilleman auf Larv. Serves goal 11.3: once a category replaces another, every read of
+that name reads the replacement.
 
 References bind against the merged tree, so once shipped data uses `{.person}`, a
 consumer's `sv_SE/person.json` is what every shipped reference into `person` reads, and
@@ -292,7 +294,7 @@ Valid while no shipped data comes near a render that large.
 
 ## 64-bit targets only
 
-2026-09-02, Lilleman auf Larv. Applies KISS.
+2026-09-02, Lilleman auf Larv. Applies KISS, for code health.
 
 The gate builds amd64, and the buffer sizing a render pre-computes (renders × bytes)
 assumes a 64-bit int; on a 32-bit target it could overflow and panic.
@@ -377,7 +379,7 @@ to agree. Valid while a CSV run writes one header ahead of every row.
 
 ## Null is a `null` item, not a rate
 
-2026-09-15, Lilleman auf Larv. Applies KISS.
+2026-09-15, Lilleman auf Larv. Applies KISS, for goal 5.
 
 A null is one more outcome of a column's draw, so a choice's weights skew it like any
 other; a null-rate option would be a second way to state odds. Outside a record column a
@@ -408,7 +410,7 @@ must agree on datatype, or the load fails as it does for a column's own items; o
 
 ## `Column` carries text, not a Go value
 
-2026-09-15, Lilleman auf Larv. Applies KISS.
+2026-09-15, Lilleman auf Larv. Applies KISS, for code health.
 
 `Value` is the rendered string beside `DataType` and `Null`, which each serializer
 writes as the load check proved it; a `Value any` would hand every caller a type switch.
@@ -534,7 +536,7 @@ drops the county and counts it, and drops a state with no county and names it.
 
 ## A table is a record of string columns
 
-2026-09-17, Lilleman auf Larv. Applies KISS.
+2026-09-17, Lilleman auf Larv. Applies KISS, for code health.
 
 Its columns are the CSV header and the `INSERT` column list, fixed by the TSV header, so
 a table is a record by construction; every column is a string until a typed column
@@ -542,7 +544,8 @@ option earns its place. Valid while no table needs a column that is not a string
 
 ## Two categories may name one TSV
 
-2026-09-17, Lilleman auf Larv. Applies the technical principle "one owner per value".
+2026-09-17, Lilleman auf Larv. Applies the technical principle "one owner per value", for code
+health.
 
 Each is a view of the file with its own format and options, at the cost of holding the
 rows twice, which is what a category over a register with two natural formats asks for.
