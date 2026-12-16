@@ -8,8 +8,8 @@
 //
 // person draws one last name, as daily use does, though a Portuguese person usually carries two or more.
 //
-// nif is a Portuguese tax number of a person: a first digit of 1, 2 or 3, seven digits and the check digit. Those are
-// the first digits of a person's number, 3 since June 2019; 45, which some non-residents hold, is not drawn
+// nif is a Portuguese tax number of a person: a first digit of 1, 2 or 3, seven digits and the check digit. Persons'
+// numbers use those, 3 since June 2019, and also 45 for some non-residents, which is not drawn
 // (https://pt.wikipedia.org/wiki/N%C3%BAmero_de_identifica%C3%A7%C3%A3o_fiscal). The Tax Authority was not found to
 // publish a test series, so the numbers are valid ones, which may be a living person's. Valid while none is published.
 package ptpt

@@ -10,7 +10,7 @@ No series of test numbers was found, so a drawn NIF is valid and may be a living
 
 ## Portuguese names
 
-A first name is one of two kinds. The first kind is the names counted by Portugal's registry institute, the Instituto dos Registos e do Notariado (IRN). It publishes the 20 names of each sex registered most in each year from 2017 to 2023. A name's weight is the sum of its counts over the years that list it. These count the names registered then, not the names people bear today, so `Santiago` weighs more than `António`. Every other first name, and every last name, is a language model's recall of a name common in Portugal. Its count is an estimate.
+A first name is one of two kinds. The first kind is the names counted by Portugal's registry institute, the Instituto dos Registos e do Notariado. It publishes the 20 names of each sex registered most in each year from 2017 to 2023. A name's weight is the sum of its counts over the years that list it. These count the names registered then, not the names people bear today, so `Santiago` weighs more than `António`. Every other first name, and every last name, is a language model's recall of a name common in Portugal. Its count is an estimate.
 
 `person` holds one last name, though the Portuguese usually carry two or more. `{/pt_PT.last-name.name unique 2 joined ' '}` draws two, such as `Anjos Ceia`.
 
