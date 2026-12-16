@@ -16,6 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 30 | 0.10.0 |  | question | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
 | 847 | 0.10.0 |  | defect | **Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.** | 2 | 2 | 2 | 4 | 2 | 6.1 by 3 | 100.0 |
 | 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -40,7 +41,6 @@
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
 | 826 | 0.10.0 |  |  | **Print `United States` and `United Kingdom` for `misc.territory[US].name` and `misc.territory[GB].name`, today `US` and `UK`, as every other row prints a full name.** | 2 | 2 | 2 | 4 | 2 | 4.1 by 3, 1 by 2 | 34.6 |
 | 568 | 0.10.0 |  |  | **Ship odd Latin-script names: one name, one letter, over 100 characters, particles, apostrophes, two surnames, display orders, and words such as `Null`.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 2 | 34.0 |
-| 30 | 0.10.0 |  |  | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
 | 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 33.3 |
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
@@ -381,6 +381,50 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
+
+### 30. Draw `email.local` from `username`, so the two share one handle list.
+
+Question for you: does this still hold? Filed on 2026-09-19, when `email.local` and `username` were both short hand lists. Since 2026-11-08 most locales build `email.local` from their name tables (`slugify`), while `username` still draws a hand list of about 25 names, so drawing email from username would replace register names with those. That works against goal 4.1. Recommended: drop the item, or turn it round so that `username` draws the name tables.
+
+Touches:
+
+- `data/da_DK/email.json`
+- `data/da_DK/username.json`
+- `data/da_DK/.fejkdata.json`
+- `data/de_DE/email.json`
+- `data/de_DE/username.json`
+- `data/de_DE/.fejkdata.json`
+- `data/en_US/email.json`
+- `data/en_US/username.json`
+- `data/en_US/.fejkdata.json`
+- `data/et_EE/email.json`
+- `data/et_EE/username.json`
+- `data/et_EE/.fejkdata.json`
+- `data/fi_FI/email.json`
+- `data/fi_FI/username.json`
+- `data/fi_FI/.fejkdata.json`
+- `data/fr_FR/email.json`
+- `data/fr_FR/username.json`
+- `data/fr_FR/.fejkdata.json`
+- `data/lt_LT/email.json`
+- `data/lt_LT/username.json`
+- `data/lt_LT/.fejkdata.json`
+- `data/lv_LV/email.json`
+- `data/lv_LV/username.json`
+- `data/lv_LV/.fejkdata.json`
+- `data/nb_NO/email.json`
+- `data/nb_NO/username.json`
+- `data/nb_NO/.fejkdata.json`
+- `data/nn_NO/email.json`
+- `data/nn_NO/username.json`
+- `data/nn_NO/.fejkdata.json`
+- `data/sv_SE/email.json`
+- `data/sv_SE/username.json`
+- `data/sv_SE/.fejkdata.json`
+- `data/locale_email_test.go`
+- `data/locale_email_pool_test.go`
+- `data/locale_username_pool_test.go`
+- `data/locale_unique_test.go`
 
 ### 847. Refuse at load a typed number column that a record's `format` binds to a `unique` draw or to a where clause that may fall back.
 
@@ -806,48 +850,6 @@ Touches:
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
-
-### 30. Draw `email.local` from `username`, so the two share one handle list.
-
-Touches:
-
-- `data/da_DK/email.json`
-- `data/da_DK/username.json`
-- `data/da_DK/.fejkdata.json`
-- `data/de_DE/email.json`
-- `data/de_DE/username.json`
-- `data/de_DE/.fejkdata.json`
-- `data/en_US/email.json`
-- `data/en_US/username.json`
-- `data/en_US/.fejkdata.json`
-- `data/et_EE/email.json`
-- `data/et_EE/username.json`
-- `data/et_EE/.fejkdata.json`
-- `data/fi_FI/email.json`
-- `data/fi_FI/username.json`
-- `data/fi_FI/.fejkdata.json`
-- `data/fr_FR/email.json`
-- `data/fr_FR/username.json`
-- `data/fr_FR/.fejkdata.json`
-- `data/lt_LT/email.json`
-- `data/lt_LT/username.json`
-- `data/lt_LT/.fejkdata.json`
-- `data/lv_LV/email.json`
-- `data/lv_LV/username.json`
-- `data/lv_LV/.fejkdata.json`
-- `data/nb_NO/email.json`
-- `data/nb_NO/username.json`
-- `data/nb_NO/.fejkdata.json`
-- `data/nn_NO/email.json`
-- `data/nn_NO/username.json`
-- `data/nn_NO/.fejkdata.json`
-- `data/sv_SE/email.json`
-- `data/sv_SE/username.json`
-- `data/sv_SE/.fejkdata.json`
-- `data/locale_email_test.go`
-- `data/locale_email_pool_test.go`
-- `data/locale_username_pool_test.go`
-- `data/locale_unique_test.go`
 
 ### 64. Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.
 
