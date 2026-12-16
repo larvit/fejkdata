@@ -5,8 +5,8 @@
 A burgerservicenummer (BSN) is nine digits that pass the elfproef: 9×d1 + 8×d2 + … + 2×d8 − d9 divides by 11 (RvIG,
 "Logisch Ontwerp BSN"). RvIG, which keeps the numbers, publishes under CC0 the sheet "Testdataset testnummers inclusief
 omnummertabel GBA-V". Its note says to take test cases' numbers from that table, since they can never belong to a
-person, and for general tests those that open with `99999`. The table holds each of those that passes the elfproef, so
-a draw is never a living person's number. The sheet's one `99999` number that fails it, listed for error cases, is left
+person, and for general tests those that open with `99999`. `bsn.tsv` holds each number opening with `99999` that passes
+the elfproef, so a draw is never a living person's number. The sheet's one `99999` number that fails it, listed for error cases, is left
 out. Valid while RvIG publishes the sheet.
 """
 import argparse
@@ -41,7 +41,7 @@ def numbers(body: bytes) -> list[str]:
 	cells = ("".join(c.itertext()).strip() for c in sheets[0].iter(TABLE + "table-cell"))
 	found = sorted({c for c in cells if TEST_NUMBER.fullmatch(c) and elfproef(c)})
 	if not found:
-		sys.exit(f"the sheet {SHEET} holds no number opening with 99999")
+		sys.exit(f"the sheet {SHEET} holds no number opening with 99999 that passes the elfproef")
 	return found
 
 
