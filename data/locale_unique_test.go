@@ -1,14 +1,11 @@
 package data_test
 
 import (
+	"fmt"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 	"testing"
-
-	"github.com/larvit/fejkdata"
-	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
 var (
@@ -23,53 +20,50 @@ func ships(t *testing.T, category string) func(l shippedLocale) bool {
 	return func(l shippedLocale) bool { return slices.Contains(categories[l.name], category) }
 }
 
-// uniqueDraws draws path 500 times from one generator, and checks that the i-th draw is a stem, then `.i`, then the rest.
-// Between draws it counts on the default counter and on the names `email` and `username`, which a template may use for
-// a column of its own, and checks that path leaves them counting 1, 2, 3. check judges the stem and the rest.
-func uniqueDraws(t *testing.T, path string, check func(stem, rest string)) {
+// uniqueValues writes rows rows of one unique column that reads path, and returns its values.
+func uniqueValues(t *testing.T, path string, rows int) []string {
 	t.Helper()
-	f := shipped(t, fejkdata.WithSeed(4))
-	for i := 1; i <= 500; i++ {
-		got := fejktest.Fake(t, f, path)
-		at := strings.IndexByte(got, '@')
-		if at < 0 {
-			at = len(got)
-		}
-		stem, ok := strings.CutSuffix(got[:at], "."+strconv.Itoa(i))
-		if !ok {
-			t.Fatalf("draw %d of %s is %q, want its name to end in .%d", i, path, got, i)
-		}
-		check(stem, got[at:])
-		counts := fejktest.FakeTemplate(t, f, "{seq()} {seq(email)} {seq(username)}")
-		if n := strconv.Itoa(i); counts != n+" "+n+" "+n {
-			t.Fatalf("after draw %d of %s, {seq()} {seq(email)} {seq(username)} printed %q, want %d each", i, path, counts, i)
-		}
+	template := fmt.Sprintf(`{"columns":{"v":{"format":"{/%s}","unique":true}},"repeat":%d,"output":"csv"}`, path, rows)
+	var out strings.Builder
+	if err := shipped(t).Write(&out, template); err != nil {
+		t.Fatalf("a unique column of %s, %d rows: %v", path, rows, err)
 	}
+	values := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
+	if len(values) != rows {
+		t.Fatalf("a unique column of %s wrote %d rows, want %d", path, len(values), rows)
+	}
+	seen := map[string]bool{}
+	for _, v := range values {
+		if seen[v] {
+			t.Fatalf("a unique column of %s wrote %q twice", path, v)
+		}
+		seen[v] = true
+	}
+	return values
 }
 
-func TestLocaleUniqueEmailIsTheLocalesEmailWithACount(t *testing.T) {
+func TestLocaleEmailFillsAUniqueColumn(t *testing.T) {
 	eachLocale(t, ships(t, "email"), func(t *testing.T, l shippedLocale) {
-		path := l.name + ".email.unique"
-		uniqueDraws(t, path, func(stem, rest string) {
-			domain, ok := strings.CutPrefix(rest, "@")
-			if !emailLocal.MatchString(stem) || !ok || !emailDomain.MatchString(domain) {
-				t.Fatalf("%s drew %q before its count and %q after, want a lower-case ASCII local part and @ and a domain", path, stem, rest)
+		for _, v := range uniqueValues(t, l.name+".email", 500) {
+			local, domain, ok := strings.Cut(v, "@")
+			if !ok || !emailLocal.MatchString(local) || !emailDomain.MatchString(domain) {
+				t.Fatalf("%s.email drew %q, want a lower-case ASCII local part, @ and a domain", l.name, v)
 			}
-		})
+		}
 	})
 }
 
-func TestLocaleUniqueUsernameIsTheLocalesUsernameWithACount(t *testing.T) {
+func TestLocaleUsernameFillsAUniqueColumn(t *testing.T) {
 	eachLocale(t, ships(t, "username"), func(t *testing.T, l shippedLocale) {
 		pattern := usernameShape
 		if l.everyday != nil {
 			pattern = l.everyday.username
 		}
-		path, re := l.name+".username.unique", regexp.MustCompile(pattern)
-		uniqueDraws(t, path, func(stem, rest string) {
-			if !re.MatchString(stem) || rest != "" {
-				t.Fatalf("%s drew %q before its count and %q after, want a match for %s and nothing after", path, stem, rest, pattern)
+		re := regexp.MustCompile(pattern)
+		for _, v := range uniqueValues(t, l.name+".username", 500) {
+			if !re.MatchString(v) {
+				t.Fatalf("%s.username drew %q, want a match for %s", l.name, v, pattern)
 			}
-		})
+		}
 	})
 }

@@ -190,10 +190,8 @@ func TestAClauseWordRightAfterAsIsTheNameItBinds(t *testing.T) {
 	f := emptyGenerator(1)
 	for src, want := range map[string]string{
 		`{"format":"{x as where}{where}","x":"a"}`:                              "a",
-		`{"format":"{x as unique}{unique}","x":"a"}`:                            "a",
 		`{"format":"{a distinct b}","a distinct b":"a"}`:                        "a",
 		`{"format":"{w where length 1 as where}{where}","w":["a","bb"]}`:        "a",
-		`{"format":"{w unique 1 as unique}{unique[1]}","w":["a"]}`:              "a",
 		`{"format":"{w where length 1 unique 1 as where}{where[1]}","w":["a"]}`: "a",
 	} {
 		t.Run(src, func(t *testing.T) {

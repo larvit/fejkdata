@@ -578,12 +578,23 @@ func TestUniqueIsRefusedOnAHiddenField(t *testing.T) {
 	}
 }
 
-func TestABooleanUniqueOutsideAColumnNamesTheFieldsFix(t *testing.T) {
-	for _, value := range []string{"true", "false"} {
+func TestAFieldNamedUniqueOutsideAColumnIsRefusedWhateverItHolds(t *testing.T) {
+	for _, value := range []string{"true", "false", `"kept"`, "7"} {
 		_, err := emptyGenerator(1).NewTemplate(`{"format":"{unique}","unique":` + value + `}`)
-		for _, part := range []string{`"unique": ` + value, "column", "another name", `the string "` + value + `"`} {
+		for _, part := range []string{`"unique" is an option`, "column", "another name"} {
 			if err == nil || !strings.Contains(err.Error(), part) {
-				t.Errorf("error %v does not name %q", err, part)
+				t.Errorf("unique %s: error %v does not name %q", value, err, part)
+			}
+		}
+	}
+}
+
+func TestUniqueColumnTakesTrueOrFalseOnly(t *testing.T) {
+	for _, value := range []string{`"yes"`, "1", "null", "[true]"} {
+		_, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":{"format":"a","unique":` + value + `}}}`)
+		for _, part := range []string{`"unique" is an option`, "true or false"} {
+			if err == nil || !strings.Contains(err.Error(), part) {
+				t.Errorf("unique %s: error %v does not name %q", value, err, part)
 			}
 		}
 	}
@@ -602,13 +613,6 @@ func TestUniqueColumnWithASeqCountsUnderARepeat(t *testing.T) {
 	wantAllDifferent(t, rows)
 	if len(rows) != 50 {
 		t.Errorf("wrote %d rows, want 50", len(rows))
-	}
-}
-
-func TestAFieldNamedUniqueStaysAField(t *testing.T) {
-	got, err := emptyGenerator(1).FakeTemplate(`{"format":"{unique}","unique":"kept"}`)
-	if err != nil || got != "kept" {
-		t.Errorf("FakeTemplate = %q, %v; want the field named unique rendered", got, err)
 	}
 }
 

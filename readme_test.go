@@ -818,13 +818,13 @@ func TestReadmeUniqueColumnOutput(t *testing.T) {
 	if block == nil || out == nil || !strings.Contains(src[at:], "fejkdata --seed 1 --format csv --repeat 3 < ids.json") {
 		t.Fatal("README's unique-column example lost its record, its command or its printed output")
 	}
-	f, err := New(withShipped(), WithDataPath(writeData(t, map[string]string{"ids": block[1]})), WithSeed(1), onTestDay)
+	f, err := New(withShipped(), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatal(err)
 	}
-	got := headedRecordLines(t, f, "ids", 3, (*Record).CSVHeader, (*Record).CSVLine)
-	if want := strings.TrimSpace(out[1]); strings.Join(got, "\n") != want {
-		t.Errorf("README prints %q for --seed 1 --format csv --repeat 3, it renders %q", want, strings.Join(got, "\n"))
+	template := `{"output":"csv","repeat":3,` + strings.TrimPrefix(strings.TrimSpace(block[1]), "{")
+	if got, want := written(t, f, template), strings.TrimSpace(out[1])+"\n"; got != want {
+		t.Errorf("README prints %q for --seed 1 --format csv --repeat 3, Write renders %q", want, got)
 	}
 }
 
