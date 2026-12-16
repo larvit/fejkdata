@@ -317,3 +317,48 @@ func TestADeclaredDatatypeOverAColumnRead(t *testing.T) {
 		t.Error(`50 records never read a null as "", want the string column to render one so`)
 	}
 }
+
+func TestATypedColumnBoundToAUniqueDrawOrAWhereClauseThatMayFallBackFailsToLoad(t *testing.T) {
+	f := newGenerator(t, writeData(t, map[string]string{"x": `["x"]`}))
+	ints := `"n":{"format":"{d}","d":["1","2","3"],"datatype":"integer"}`
+	for src, want := range map[string][]string{
+		`{"format":"{n unique 2 joined ',' as q}",` + ints + `}`: {
+			`field "n": the column is an integer, but the format binds it as {n unique 2 joined ',' as q}, which writes its members rather than one value; drop "datatype", or bind the whole field without "unique"`,
+		},
+		`{"format":"{t as u}{n where not u else 'none' as q}","t":["1","2"],` + ints + `}`: {
+			`field "n": the column is an integer, but the format binds it as {n where not u else 'none' as q}, which may write its else text or nothing; drop "datatype", or bind the whole field without "where"`,
+		},
+		`{"format":"{t as u}{n where not u as q}","t":["1","2"],` + ints + `}`: {
+			`{n where not u as q}, which may write its else text or nothing`,
+		},
+		`{"format":"{n unique 2 joined ',' as q}{b unique 2 joined ',' as p}",` + ints + `,"b":{"format":"{v}","v":["true","false"],"datatype":"boolean"}}`: {
+			`field "b": the column is a boolean, but the format binds it as {b unique 2 joined ',' as p}`,
+			`field "n": the column is an integer, but the format binds it as {n unique 2 joined ',' as q}`,
+		},
+	} {
+		t.Run(src, func(t *testing.T) {
+			_, err := f.NewRecordTemplate(src)
+			for _, w := range want {
+				if err == nil || !strings.Contains(err.Error(), w) {
+					t.Errorf("NewRecordTemplate = %v, want an error containing %q", err, w)
+				}
+			}
+		})
+	}
+}
+
+func TestATypedColumnBoundWholeToTextItsFieldRendersLoads(t *testing.T) {
+	f := newGenerator(t, writeData(t, map[string]string{"x": `["x"]`}))
+	ints := `"n":{"format":"{d}","d":["1","2","3"],"datatype":"integer"}`
+	for _, src := range []string{
+		`{"format":"{n as q}",` + ints + `}`,
+		`{"format":"{n where not '1' as q}",` + ints + `}`,
+		`{"format":"{n unique 2 joined ',' as q}","n":["1","2","3"]}`,
+	} {
+		t.Run(src, func(t *testing.T) {
+			if _, err := f.NewRecordTemplate(src); err != nil {
+				t.Errorf("NewRecordTemplate = %v, want it loaded", err)
+			}
+		})
+	}
+}
