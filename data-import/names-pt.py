@@ -108,7 +108,7 @@ Penedo Penha Peralta Perdigão Peres Pessoa Pestana Pimenta Pimentel Pina Pinho 
 Porto Portela Prates Prazeres Proença Quaresma Queirós Quental Quintas Quintela Raposo Rato Real Rebelo Rego Reino
 Resende Ribas Rios Rodovalho Rolo Romão Rosa Rosado Rosário Roque Rufino Ruivo Sabino Sacramento Sales Salgado
 Salvador Sampaio Sanches Santana Santiago Saraiva Sardinha Seabra Seixas Semedo Sena Serpa Serrano Serrão Severino
-Simas Sobral Sobreira Soeiro Sottomayor Taborda Tavora Teles Temudo Tenreiro Tinoco Toledo Tomé Trindade Valadas Valadão
+Simas Sobral Sobreira Soeiro Sottomayor Taborda Távora Teles Temudo Tenreiro Tinoco Toledo Tomé Trindade Valadas Valadão
 Valério Vargas Varela Vasconcelos Veiga Velez Veloso Ventura Verde Vergueiro Viana Vidal Vidigal Vilela Vilhena Vinagre
 Vinhas Vital Xavier Zagalo Zambujo
 """
