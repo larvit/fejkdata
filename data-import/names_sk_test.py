@@ -19,6 +19,10 @@ def zvolen(*rows: tuple[str, str, str]) -> str:
 	return json.dumps({"Detail": detail}, ensure_ascii=False)
 
 
+def plain(rows: list[dict[str, object]]) -> list[tuple[str, str, int]]:
+	return [(str(r["name"]), str(r["sex"]), int(str(r["count"]))) for r in rows]
+
+
 def read(files: dict[str, str]) -> tuple[list[tuple[str, str, int]], list[tuple[str, str, int]]]:
 	defaults = {
 		"presov-first.xml": xml("Krstné meno"),
@@ -31,7 +35,7 @@ def read(files: dict[str, str]) -> tuple[list[tuple[str, str, int]], list[tuple[
 		for name, text in {**defaults, **files}.items():
 			Path(cache, name).write_text(text, encoding="utf-8")
 		firsts, lasts = names_sk.tables(cache)
-	return tuple([(str(r["name"]), str(r["sex"]), int(str(r["count"]))) for r in rows] for rows in (firsts, lasts))
+	return plain(firsts), plain(lasts)
 
 
 class Tables(unittest.TestCase):
