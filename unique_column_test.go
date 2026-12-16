@@ -677,9 +677,11 @@ func TestAMisplacedUniqueIsRefusedOnEachFieldAtOnce(t *testing.T) {
 		t.Fatal("NewTemplate: want an error")
 	}
 	for _, field := range []string{`field "a"`, `field "c"`, `field "h"`} {
-		if !strings.Contains(err.Error(), field) {
-			t.Errorf("NewTemplate = %v, want it to name %s", err, field)
-		}
+		t.Run(field, func(t *testing.T) {
+			if !strings.Contains(err.Error(), field) {
+				t.Errorf("NewTemplate = %v, want it to name %s", err, field)
+			}
+		})
 	}
 }
 
@@ -691,5 +693,54 @@ func TestAStructWithTwoUniqueTagsNamesBoth(t *testing.T) {
 	err := emptyGenerator(1).FakeStruct(&s)
 	if err == nil || !strings.Contains(err.Error(), `"M"`) || !strings.Contains(err.Error(), `"N"`) {
 		t.Errorf("FakeStruct = %v, want an error naming both fields", err)
+	}
+	for _, line := range strings.Split(strings.TrimPrefix(err.Error(), "fejkdata: "), "\n") {
+		if !strings.HasPrefix(line, "struct: ") {
+			t.Errorf("line %q of %v lacks the struct's label", line, err)
+		}
+	}
+}
+
+func TestEachMistakeOfANestedFieldNamesTheFieldsAboveIt(t *testing.T) {
+	template := `{"columns":{"c":{"format":"{w}{x}","w":{"format":"d","unique":true},"x":{"format":"e","unique":true}}}}`
+	_, err := emptyGenerator(1).NewTemplate(template)
+	if err == nil {
+		t.Fatal("NewTemplate: want an error")
+	}
+	lines := strings.Split(err.Error(), "\n")
+	if len(lines) != 2 {
+		t.Fatalf("NewTemplate = %v, want one line for each of the two mistakes", err)
+	}
+	for _, line := range lines {
+		if !strings.Contains(line, `field "c": field `) {
+			t.Errorf("line %q lacks the field above it", line)
+		}
+	}
+}
+
+func TestAChoiceNamesEachItemItRefuses(t *testing.T) {
+	template := `{"columns":{"a":[{"format":"x","unique":true},{"format":"y","unique":true}]}}`
+	_, err := emptyGenerator(1).NewTemplate(template)
+	if err == nil || len(strings.Split(err.Error(), "\n")) != 2 {
+		t.Errorf("NewTemplate = %v, want one line for each of the two items", err)
+	}
+}
+
+func TestAFieldWrittenTwiceIsNamedWhereItsFirstWritingFails(t *testing.T) {
+	template := `{"format":"{w}","w":{"format":"x","unique":true},"hidden":{"w":"y"}}`
+	_, err := emptyGenerator(1).NewTemplate(template)
+	if err == nil || !strings.Contains(err.Error(), "write it once") {
+		t.Errorf("NewTemplate = %v, want it to say field w is written twice", err)
+	}
+}
+
+func TestMistakesOfWrittenAndHiddenFieldsComeInNameOrder(t *testing.T) {
+	template := `{"format":"{b}{a}","b":{"format":"x","unique":true},"hidden":{"a":{"format":"y","unique":true}}}`
+	_, err := emptyGenerator(1).NewTemplate(template)
+	if err == nil {
+		t.Fatal("NewTemplate: want an error")
+	}
+	if a, b := strings.Index(err.Error(), `field "a"`), strings.Index(err.Error(), `field "b"`); a < 0 || b < 0 || a > b {
+		t.Errorf("NewTemplate = %v, want field a before field b", err)
 	}
 }
