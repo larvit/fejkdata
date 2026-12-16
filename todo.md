@@ -16,7 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 30 | 0.10.0 |  | question | **Draw `email.local` from `username`, so the two share one handle list.** | 1 | 1 | 1 | 1 | 2 | code health by 1 | 33.3 |
+| 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables, as `email.local` does.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
 | 683 | 0.10.0 |  |  | **Add `mt_MT`'s national personal id, the identity card number.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
@@ -70,6 +70,7 @@
 | 679 | 0.11.0 |  |  | **Add `fr_LU.company`, `fr_LU.email` and `fr_LU.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 791 | 0.11.0 |  |  | **Add `kl_GL.company`, `kl_GL.email` and `kl_GL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 813 | 0.11.0 |  |  | **Add `en_GB.company`, `en_GB.email` and `en_GB.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
+| 01a27f07-1eaa-754b-b579-a32432f871c5 | 0.11.0 |  |  | **Build `sv_SE.email`'s and `en_US.email`'s name-shaped `local` from each locale's `first-name` and `last-name` tables, as the other locales do.** | 1 | 2 | 2 | 3 | 2 | 4.1 by 2, 1 by 1 | 20.4 |
 | 830 | 0.11.0 |  |  | **Let a template draw an invalid IBAN of one country and an invalid card of one brand.** | 2 | 1 | 2 | 3 | 4 | 1 by 3, 4 by 2 | 18.5 |
 | 522 | 0.11.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 4.1 by 6 | 18.4 |
 | 324 | 0.11.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
@@ -379,49 +380,41 @@
 
 ## Details
 
-### 30. Draw `email.local` from `username`, so the two share one handle list.
+### 30. Draw `username`'s first and last names from each locale's name tables, as `email.local` does.
 
-Question for you: does this still hold? Filed on 2026-09-19, when `email.local` and `username` were both short hand lists. Since 2026-11-08 most locales build `email.local` from their name tables (`slugify`), while `username` still draws a hand list of about 25 names, so drawing email from username would replace register names with those. That works against goal 4.1. Recommended: drop the item, or turn it round so that `username` draws the name tables.
+Decided on 2026-12-16: `username` takes the register names, not `email.local` the hand-written ones. Filed on 2026-09-19, the item drew `email.local` from `username`, when both were short hand lists. Since 2026-11-08 most locales build `email.local` from their name tables through `slugify`, while `username` still draws a hand list of 13 to 34 first names. Drawing email from username would trade register names for hand-written ones, against goal 4.1.
+
+In each of the 11 locales that ship `username`, the `{first}{sep}{last}{n}` entry reads the names its locale's `email.local` reads, slugged. `da_DK`, `de_DE`, `fi_FI`, `fr_FR` and `nb_NO` read `first-name` and `last-name`. `et_EE`, `lt_LT` and `lv_LV` read `person`, which in `lt_LT` and `lv_LV` gives a last name of the first name's sex; each of those two then needs one such entry, not one per sex. `sv_SE` and `en_US` read their own `first-name` and `last-name` tables, though their `email.local` still draws a hand list. `nn_NO` reads `nb_NO`'s tables, as `nn_NO.person` does. The `adj`/`noun` and `w` entries stay hand-written, since no register publishes handles.
+
+What the implementer needs to know:
+
+- Keep an `n` in every entry, so the manifest's paths `""` and `n`, `testdata/shipped_shape.txt` and the generated files stay as they are.
+- `slugify` turns a compound name such as `Anna-Lena` or `Anna Lena` into `anna-lena`. About 3,000 rows of `sv_SE`'s and 3,500 of `fi_FI`'s first names hold a space or hyphen. The username shape the tests hold, `^[a-z0-9._]{3,}$`, refuses the `-`. Recommended: admit `-`, as `email.local`'s shape does. `slugify` is the one transform that turns a name into a handle, and the `slugify` decision chose `-` for compounds. A new transform that drops it would be a new builtin.
+- `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of every locale's `username`, counting at least 2 million values. Name tables only grow the count, and the load already proves the same shape for `email`. But `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`. So add `sv_SE` to `TestLocaleUsernameUniqueRunOfAMillionRows`, which runs a real million-row unique run.
+- `TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender` lists the hand-written first names. It needs to tell the sex by the names' table instead.
+- The README's `ids.json` example prints `sv_SE.username` under a seed, so its output changes. Re-pin it in its own commit. Reword the README's claim that a `username` is "made of the locale's own words", since its names now come from the name tables.
+- Add a `### Changed` bullet under `CHANGELOG.md`'s `## Unreleased`, and add `username` to `nn_NO`'s package doc, which lists what reads `nb_NO`.
 
 Touches:
 
-- `data/da_DK/email.json`
 - `data/da_DK/username.json`
-- `data/da_DK/.fejkdata.json`
-- `data/de_DE/email.json`
 - `data/de_DE/username.json`
-- `data/de_DE/.fejkdata.json`
-- `data/en_US/email.json`
 - `data/en_US/username.json`
-- `data/en_US/.fejkdata.json`
-- `data/et_EE/email.json`
 - `data/et_EE/username.json`
-- `data/et_EE/.fejkdata.json`
-- `data/fi_FI/email.json`
 - `data/fi_FI/username.json`
-- `data/fi_FI/.fejkdata.json`
-- `data/fr_FR/email.json`
 - `data/fr_FR/username.json`
-- `data/fr_FR/.fejkdata.json`
-- `data/lt_LT/email.json`
 - `data/lt_LT/username.json`
-- `data/lt_LT/.fejkdata.json`
-- `data/lv_LV/email.json`
 - `data/lv_LV/username.json`
-- `data/lv_LV/.fejkdata.json`
-- `data/nb_NO/email.json`
 - `data/nb_NO/username.json`
-- `data/nb_NO/.fejkdata.json`
-- `data/nn_NO/email.json`
 - `data/nn_NO/username.json`
-- `data/nn_NO/.fejkdata.json`
-- `data/sv_SE/email.json`
 - `data/sv_SE/username.json`
-- `data/sv_SE/.fejkdata.json`
-- `data/locale_email_test.go`
-- `data/locale_email_pool_test.go`
-- `data/locale_username_pool_test.go`
-- `data/locale_unique_test.go`
+- `data/nn_NO/fs.go`: lines 1-3 (small)
+- `data/locale_unique_test.go`: lines 11-15 (small)
+- `data/locales_test.go`: `shippedLocales` (small)
+- `data/locale_everyday_test.go`: `usernameGenderLocales`, `TestLithuanianAndLatvianUsernamesBearALastNameOfTheFirstNamesGender`
+- `data/locale_username_pool_test.go`: `TestLocaleUsernameUniqueRunOfAMillionRows` (small)
+- `README.md`: `### Records` (small), `### Locale categories` (small)
+- `CHANGELOG.md`: `### Changed` (small)
 
 ### 683. Add `mt_MT`'s national personal id, the identity card number.
 
@@ -1331,6 +1324,20 @@ Touches:
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
+
+### 01a27f07-1eaa-754b-b579-a32432f871c5. Build `sv_SE.email`'s and `en_US.email`'s name-shaped `local` from each locale's `first-name` and `last-name` tables, as the other locales do.
+
+Today the `{first}{sep}{last}{n}` entry of `sv_SE.email`'s and `en_US.email`'s `local` draws hand-written lists of 70 and 62 first names and 59 and 85 last names. Each locale ships register tables of about 48,000 and 52,000 first names and 17,000 and 41,000 last names. The other nine locales that ship `email` have read their tables since 2026-11-08. These two were left on hand lists against goal 4.1. No item covers them, and no package doc, docstring or decision chose the lists. On 2026-12-16 two commits widened the lists' `n` to keep the million-unique promise, but neither chose to keep the lists.
+
+Follow `da_DK/email.json`: `{/sv_SE.first-name as f}{/sv_SE.last-name as l}{slugify(f.name)}{sep}{slugify(l.name)}{n}`, and the same for `en_US`. Keep `sep`, `n` and the other two entries, so the manifest's `local.n` path, `testdata/shipped_shape.txt` and the generated files stay as they are.
+
+What the implementer needs to know:
+
+- Test first: give `sv_SE` and `en_US` an `emailFold` in `shippedLocales`. `TestLocaleEmailHoldsAFirstAndALastNameInHalfItsAddresses` covers only the locales that have one, so it then checks these two too, and fails before the change.
+- `docs/decisions.md`'s entry "`unique` is the one word …" promises that the load admits a million unique rows of each locale's `email`. The tables only grow the count. `slugify` folds names the load counts apart into one text, such as `Åsa` and `Asa`, but the tables leave far more distinct texts than a million.
+- `slugify` turns `sv_SE`'s compound first names into `anna-lena`. `email.local`'s shape in the tests already admits the `-`.
+- The README's `ids.json` example prints `sv_SE.email` under a seed, so its output changes. Re-pin it in its own commit. Item 30 re-pins the same block for `username`.
+- Add a `### Changed` bullet under `CHANGELOG.md`'s `## Unreleased`.
 
 ### 830. Let a template draw an invalid IBAN of one country and an invalid card of one brand.
 
