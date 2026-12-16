@@ -19,11 +19,10 @@
   https://pt.wikipedia.org/wiki/Lista_dos_cem_apelidos_mais_frequentes_em_Portugal reprints it, and no licence was
   found for it. So every last name is recalled: a commoner one weighs 100000 over the square root of its rank, and the
   rarer ones share the count of the last rank. These counts are estimates too. The recall puts the commonest in much
-  the order that study does.
-- The registry's portal, dados.justica.gov.pt, answered 502 on 16 December 2026. The tables were built from its own
-  files as Portugal's web archive, https://arquivo.pt, had captured them, passed as --women and --men:
-  https://arquivo.pt/noFrame/replay/20251204152121id_/https://dados.justica.gov.pt/dataset/ef89faf2-c327-4e4b-bb33-fbfca8e4c8c0/resource/bebdfef6-24d6-4c73-9453-686bb074cc7b/download/nomesfeminino.csvcsv
-  https://arquivo.pt/noFrame/replay/20250830100016id_/https://dados.justica.gov.pt/dataset/825b6dc1-2bcd-4ccb-a6d6-98bb8c8a4781/resource/02b02260-1489-4c97-bc67-02cb34c6cc59/download/nomesmasculino.csvcsv
+  the order that study does, and takes none of its counts.
+- The registry's portal, dados.justica.gov.pt, answered 502 on 16 December 2026. So --women and --men default to its
+  files as Portugal's web archive, https://arquivo.pt, captured them in 2025. dados.gov.pt lists newer files, of January
+  2026, which could not be read; they replace the captures once the portal serves them.
 - Valid while no open file of Portuguese first names below the yearly 20, or of last names, exists; one replaces the
   recall.
 """
@@ -38,9 +37,9 @@ import recalled_names
 import source
 import tsv
 
-FILES = "https://dados.justica.gov.pt/dataset/"
-WOMEN = FILES + "ef89faf2-c327-4e4b-bb33-fbfca8e4c8c0/resource/e52dce08-035a-4eb5-bd2a-224f8f11e3a1/download/nomesfeminino.csvcsv"
-MEN = FILES + "825b6dc1-2bcd-4ccb-a6d6-98bb8c8a4781/resource/65175021-c8ca-4618-a04e-595c34ba15f6/download/nomesmasculino.csvcsv"
+FILES = "https://arquivo.pt/noFrame/replay/{}id_/https://dados.justica.gov.pt/dataset/"
+WOMEN = FILES.format("20251204152121") + "ef89faf2-c327-4e4b-bb33-fbfca8e4c8c0/resource/bebdfef6-24d6-4c73-9453-686bb074cc7b/download/nomesfeminino.csvcsv"
+MEN = FILES.format("20250830100016") + "825b6dc1-2bcd-4ccb-a6d6-98bb8c8a4781/resource/02b02260-1489-4c97-bc67-02cb34c6cc59/download/nomesmasculino.csvcsv"
 HEADER = ["ID", "Ano", "NOME", "TOTAL"]
 CACHE = Path(__file__).resolve().parent / "cache"
 OUT = Path(__file__).resolve().parent.parent / "data" / "pt_PT"
@@ -77,7 +76,7 @@ Felisberto Fausto Félix Firmino Flávio Florentino Fortunato Fradique Francelin
 Gilson Gregório Heitor Hélio Herculano Hermínio Horácio Humberto Iago Igor Ilídio Inácio Ismael Israel Ivan Jacinto
 Jaime Januário Jerónimo Jesualdo Joel Jonas Josué Juliano Júlio Justino Lázaro Leandro Leonardo Leopoldo Lino Lourival
 Lúcio Luciano Ludgero Marcos Mariano Martinho Matias Maurício Máximo Mauro Micael Moisés Narciso Natanael Nicolau
-Noel Norberto Octávio Olavo Osvaldo Patrício Paulino Plácido Quim Quintino Raimundo Ramiro Reinaldo 
+Noel Norberto Octávio Olavo Osvaldo Patrício Paulino Plácido Quintino Raimundo Ramiro Reinaldo 
 Roberto Rogério Romeu Ronaldo Rosendo Rufino Sabino Salomão Samuel Sandro Sebastião Serafim Severino Silvano Silvério
 Silvestre Simão Sílvio Tadeu Teodoro Teófilo Tibério Timóteo Tobias Torcato Ulisses Valdemar Valentim Valter Venâncio
 Vergílio Virgílio Vicêncio Vivaldo Wilson Xavier Zacarias Zeferino
