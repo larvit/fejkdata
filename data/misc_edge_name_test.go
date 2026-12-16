@@ -1,9 +1,11 @@
 package data_test
 
 import (
+	"slices"
 	"strings"
 	"testing"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/larvit/fejkdata"
 	"github.com/larvit/fejkdata/internal/fejktest"
@@ -31,10 +33,9 @@ func refusedAsAName(name string) bool {
 
 func TestMiscEdgeNameDrawsNamesAFormShouldAcceptEachWithTheBeliefItBreaks(t *testing.T) {
 	names := drawnEdgeNames(t, "misc.edge-name")
-	if len(names) != 10 {
-		t.Errorf("misc.edge-name drew %d names over 400 draws, want its 10 rows", len(names))
+	if len(names) != 26 {
+		t.Errorf("misc.edge-name drew %d names over 400 draws, want its 26 rows", len(names))
 	}
-	var mononym, apostrophe bool
 	for name, breaks := range names {
 		if refusedAsAName(name) {
 			t.Errorf("misc.edge-name drew %q, which a plain validator refuses", name)
@@ -42,11 +43,46 @@ func TestMiscEdgeNameDrawsNamesAFormShouldAcceptEachWithTheBeliefItBreaks(t *tes
 		if strings.TrimSpace(breaks) == "" {
 			t.Errorf("misc.edge-name drew %q with no belief it breaks", name)
 		}
-		mononym = mononym || !strings.Contains(name, " ")
-		apostrophe = apostrophe || strings.Contains(name, "'")
 	}
-	if !mononym || !apostrophe {
-		t.Errorf("misc.edge-name drew a name with no space: %v, and one with an apostrophe: %v; want both", mononym, apostrophe)
+}
+
+func holdsWord(name string, words ...string) bool {
+	return slices.ContainsFunc(strings.Fields(name), func(w string) bool { return slices.Contains(words, w) })
+}
+
+func TestMiscEdgeNameHoldsEachOddShape(t *testing.T) {
+	names := drawnEdgeNames(t, "misc.edge-name")
+	shapes := map[string]func(string) bool{
+		"a single name":               func(n string) bool { return !strings.Contains(n, " ") },
+		"one letter":                  func(n string) bool { return utf8.RuneCountInString(n) == 1 },
+		"O'Brien":                     func(n string) bool { return strings.Contains(n, "O'Brien") },
+		"O’Brien":                     func(n string) bool { return strings.Contains(n, "O’Brien") },
+		"St. John":                    func(n string) bool { return strings.Contains(n, "St. John") },
+		"de la Cruz":                  func(n string) bool { return strings.Contains(n, "de la Cruz") },
+		"a hyphenated double surname": func(n string) bool { return n == "Idris Vance-Okafor" },
+		"a spaced double surname":     func(n string) bool { return n == "Idris Vance Okafor" },
+		"two Spanish surnames":        func(n string) bool { return n == "María José Quintana Robledo" },
+		"family name first":           func(n string) bool { return n == "Nagy Borbála" },
+		"Last, First":                 func(n string) bool { return strings.Contains(n, ", ") },
+		"Null":                        func(n string) bool { return holdsWord(n, "Null") },
+		"True":                        func(n string) bool { return holdsWord(n, "True") },
+		"Test":                        func(n string) bool { return holdsWord(n, "Test") },
+		"a digit":                     func(n string) bool { return strings.ContainsFunc(n, unicode.IsDigit) },
+		"an inner capital":            func(n string) bool { return holdsWord(n, "McAllister") },
+		"equal first and last names":  func(n string) bool { f := strings.Fields(n); return len(f) == 2 && f[0] == f[1] },
+		"a suffix":                    func(n string) bool { return strings.HasSuffix(n, " Jr.") },
+		"all capitals":                func(n string) bool { return n == strings.ToUpper(n) && utf8.RuneCountInString(n) > 1 },
+		"all lower case":              func(n string) bool { return n == strings.ToLower(n) },
+		"over 100 characters":         func(n string) bool { return utf8.RuneCountInString(n) > 100 },
+	}
+	var drawn []string
+	for name := range names {
+		drawn = append(drawn, name)
+	}
+	for shape, holds := range shapes {
+		if !slices.ContainsFunc(drawn, holds) {
+			t.Errorf("misc.edge-name drew no name with %s", shape)
+		}
 	}
 }
 
