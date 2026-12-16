@@ -42,3 +42,16 @@ func TestPickSlotsPlacedFindsOnlyAReadPlacedAtThatSlot(t *testing.T) {
 		t.Errorf(`Placed of {street} at "home" is kept, though only {city} was placed there`)
 	}
 }
+
+func TestKeyOfSpellsEachLevelAsNamedLevelsDoes(t *testing.T) {
+	path := []string{"region", "[01]", "town", "..", "name"}
+	levels := NamedLevels(path)
+	for i := range levels {
+		if got := KeyOf(path[:i]); got != levels[i] {
+			t.Errorf("KeyOf(%q) = %q, want the level %q", path[:i], got, levels[i])
+		}
+	}
+	if got, want := KeyOf(path), PickKey("region[01].town..name"); got != want {
+		t.Errorf("KeyOf(%q) = %q, want %q", path, got, want)
+	}
+}
