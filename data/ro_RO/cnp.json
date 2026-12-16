@@ -1,0 +1,8 @@
+{
+  "format": "{/ro_RO.sex as s}{cnp(s.sex-digit.digit,birth)}",
+  "birth": [
+    { "format": "{born(0,17,'20060102')}", "weight": 3610644 },
+    { "format": "{born(18,64,'20060102')}", "weight": 11570353 },
+    { "format": "{born(65,99,'20060102')}", "weight": 3859361 }
+  ]
+}

@@ -898,6 +898,18 @@ pt_PT.person.prefix	real	hand-written
 pt_PT.person.sex	real	Eurostat's table demo_pjan
 pt_PT.sex	real	Eurostat's table demo_pjan
 pt_PT.title	real	hand-written
+ro_RO.cnp	valid	the check digit; no test series is published
+ro_RO.cnp.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
+ro_RO.first-name	real	a language model's recall of names common in Romania, not checked against a register
+ro_RO.last-name	real	a language model's recall of names common in Romania, not checked against a register
+ro_RO.person	real, invented	real first and last names from the locale's name tables; the pairing is invented
+ro_RO.person.first	real	a language model's recall of names common in Romania, not checked against a register
+ro_RO.person.last	real	a language model's recall of names common in Romania, not checked against a register
+ro_RO.person.prefix	real	hand-written
+ro_RO.person.sex	real	Eurostat's table demo_pjan
+ro_RO.sex	real	Eurostat's table demo_pjan
+ro_RO.sex-digit	valid	the check digit; no test series is published
+ro_RO.title	real	hand-written
 sk_SK.first-name	real	the town registers of Prešov, Trenčín and Zvolen
 sk_SK.last-name	real	the town registers of Prešov and Trenčín
 sk_SK.person	real, invented	real first and last names from the locale's name tables; the pairing is invented

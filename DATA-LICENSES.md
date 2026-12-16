@@ -1503,6 +1503,29 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-pt.py`
 
+## `ro_RO/cnp.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Romania in 2025: 19,040,358 people aged 0 to 99, 3,610,644 of them
+  under 18, 11,570,353 aged 18 to 64 and 3,859,361 aged 65 to 99, read on 16 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
+  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026"
+- Rebuild: hand-written
+
+## `ro_RO/first-name.tsv`, `last-name.tsv`
+
+- Source: a language model's recall of names common in Romania. The commoner names of each list are
+  ranked from the most to the least common, each with an estimated count of 100000 over the square
+  root of its rank, then the rarer ones, sharing the count of the last rank. The trade register's
+  list of family businesses' members on data.gov.ro is under CC BY 4.0, but the server cut every
+  download of it short, so none of its counts is used
+- Licence: the project's own [LICENSE](LICENSE)
+- Attribution: none required
+- Rebuild: `data-import/names-ro.py`
+
 ## `sk_SK/first-name.tsv`
 
 - Source: the residents of three towns by first name and sex, as each town publishes them: Prešov's
@@ -1566,11 +1589,11 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
   `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
   `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
-  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `sk_SK/title.tsv`, `misc/car.tsv`
+  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv`, `sk_SK/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
   `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
-  `it_IT/title.tsv`, `mt_MT/title.tsv` and `pl_PL/title.tsv` have no source,
+  `it_IT/title.tsv`, `mt_MT/title.tsv`, `pl_PL/title.tsv` and `ro_RO/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
   `sk_SK/title.tsv` holds eight of the abbreviations that the Slovak Wikipedia's page
@@ -1691,6 +1714,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
   `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pl_PL/sex.tsv`, `pt_PT/sex.tsv`,
+  `ro_RO/sex.tsv`,
   `sk_SK/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
@@ -1699,9 +1723,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal and
-  Slovakia on 1 January 2025, a figure Eurostat marks provisional for France and estimated and
-  provisional for Poland; the
+  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal,
+  Romania and Slovakia on 1 January 2025, a figure Eurostat marks provisional for France and
+  estimated and provisional for Poland; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),

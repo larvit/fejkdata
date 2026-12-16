@@ -1,0 +1,12 @@
+{
+	"index": {
+		"ro_RO.cnp": {"paths":["","birth"]},
+		"ro_RO.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"ro_RO.last-name": {"paths":["","count","name"]},
+		"ro_RO.person": {"paths":["","first","last","prefix","sex"]},
+		"ro_RO.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
+		"ro_RO.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
+		"ro_RO.title": {"paths":["","name","share"]}
+	},
+	"namespace": "ro_RO"
+}

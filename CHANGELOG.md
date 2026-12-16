@@ -120,6 +120,8 @@ with its replacement, and each removed path, column or flag.
 - `sk_SK`, Slovak, with `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `{/sk_SK.person}` renders e.g. `Viera Kotľárová`. The name counts are those of the residents of three towns: first names from Prešov, Trenčín and Zvolen, and last names from Prešov and Trenčín, all under CC BY 4.0. A name that fewer than 5 residents of one sex bear is left out. `žena` and `muž` weigh Eurostat's counts of Slovakia's women and men, credited "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026". `title` holds `Ing.`, `Mgr.`, `Bc.`, `MUDr.`, `MVDr.`, `JUDr.`, `PhDr.` and `RNDr.`, written before about one name in 21, with weights of ours.
 - `sk_SK.rodne-cislo` draws a Slovak rodné číslo, such as `041213/1676`, for someone born in the last hundred years. No test series was found, so such a number may be a living person's.
 - `misc.edge-string` draws strings that often break software, such as `null`, `=1+1`, a zero-width space and an SQL injection. `{/misc.edge-string-kind[sql-injection].edge-string}` draws one kind, and `misc.edge-string-control` draws strings with a tab, a line break, a NUL, or a space at either end. Most come from the Big List of Naughty Strings, and some are rude.
+- `ro_RO`, Romanian, with `first-name`, `last-name`, `person`, `sex` and `title`. `{/ro_RO.person}` renders e.g. `Ionela Fodor`. The names are a language model's recall, and their weights are estimates.
+- `ro_RO.cnp` draws a Romanian personal number, the CNP, for someone born in the last hundred years. No test series was found, so such a number may be a living person's. `{cnp(x,d)}` prints one for a sex and a birth day.
 
 ### Changed
 
