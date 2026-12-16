@@ -565,8 +565,8 @@ Save `ids.json`:
 ```text
 callsign,email,username
 T-1,doot14.1@mail.example.se,frisk_nalle.1
-T-2,ingrid_lindgren99.2@example.nu,hugoohman.2
-T-3,gustav.lindqvist.3@inkorg.example.se,glad.abborre7.3
+T-2,hugo_lindberg1990.2@example.nu,hugoohman.2
+T-3,fredrik.lindqvist.3@inkorg.example.se,glad.abborre7.3
 ```
 
 The SQL is ANSI — identifiers in double quotes, a literal quote doubled (`''`),
