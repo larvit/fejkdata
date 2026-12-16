@@ -3147,8 +3147,10 @@ A pull request that adds a locale ships, in this order:
    `moduletest.ProveLocale`, which runs the tests every locale shares. Copy
    [`data/da_DK/module_test.go`](data/da_DK/module_test.go), and set each field to what those tests should
    find in the new locale. [`internal/moduletest/locale.go`](internal/moduletest/locale.go) says what each
-   field holds. A test names each field still missing, and each module without a `module_test.go`.
-   `TestedElsewhere` is only for a category that the locale's own test files cover.
+   field holds. A test fails for each shared category that the locale ships without its field, and for
+   each module without a `module_test.go`. No test asks for a field that only turns on a further check,
+   such as `CountedBearers` or `PhoneTables`, so read through those yourself. `TestedElsewhere` is only
+   for a category that the locale's own test files cover.
 2. The locale's package, added to [`data/modules.go`](data/modules.go).
 3. Its `.fejkdata.json`, from `generate`, committed with the data.
 4. The re-pin of `testdata/shipped_shape.txt` in a commit of its own, both as

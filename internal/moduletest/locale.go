@@ -131,7 +131,8 @@ type Address struct {
 	Country fs.FS
 	// Whether the address prints its region's abbreviation, not its name.
 	RegionAbbreviated bool
-	// The locality drawn most, or "" to leave out the tests that read it.
+	// The locality drawn most. Where it is "", the tests also don't check that an address's street, postal
+	// code and locality are of one place, nor that a reference beside a name draws another address.
 	Largest string
 }
 
