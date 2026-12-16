@@ -30,7 +30,7 @@ func compileTemplate(o jsonvalue.Object, pos position, unique bool) (tree.Node, 
 	}
 	fieldPos := inFormat
 	if opts.repeat == 1 {
-		fieldPos = pos.fieldPosition()
+		fieldPos = pos.allows().field
 	}
 	fields, hiddens, err := compileFields(m, fieldPos)
 	if err != nil {
@@ -40,7 +40,7 @@ func compileTemplate(o jsonvalue.Object, pos position, unique bool) (tree.Node, 
 	if err != nil {
 		return nil, err
 	}
-	return tree.NewTemplate(tree.TemplateSyntax{Format: opts.format, Tokens: toks, Fields: fields, Written: writtenFields(o.Keys), Hiddens: hiddens, Repeat: opts.repeat, RowWeight: opts.rowWeight, Separator: opts.separator, DataType: opts.datatype, IsRecord: fieldPos.column(), Unbound: unbound, Unique: unique}), nil
+	return tree.NewTemplate(tree.TemplateSyntax{Format: opts.format, Tokens: toks, Fields: fields, Written: writtenFields(o.Keys), Hiddens: hiddens, Repeat: opts.repeat, RowWeight: opts.rowWeight, Separator: opts.separator, DataType: opts.datatype, IsRecord: fieldPos.allows().typed, Unbound: unbound, Unique: unique}), nil
 }
 
 // writtenFields is the keys of a template object that name a field, not an option, in the order written.
