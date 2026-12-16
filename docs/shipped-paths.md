@@ -2756,6 +2756,39 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>nl_NL</code>, 25 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `nl_NL.bsn` | valid | `999990317` | RvIG's test numbers, which pass the check digit and can never belong to a person |
+| `nl_NL.bsn.number` | valid | `999990317` | RvIG's test numbers, which pass the check digit and can never belong to a person |
+| `nl_NL.first-name` | real | `Willem` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.first-name.count` | real | `369` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.first-name.name` | real | `Willem` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.first-name.sex` | real | `m` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.last-name` | real | `van der Plas` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.last-name.count` | real | `44` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.last-name.name` | real | `van der Plas` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.person` | real, invented | `Gijs van der Wiel` | real first and last names from the locale's name tables; the pairing is invented |
+| `nl_NL.person.first` | real | `Pieter` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.person.last` | real | `van Beek` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.person.prefix` | real | `ing. ` | hand-written |
+| `nl_NL.person.sex` | real | `man` | Eurostat's table demo_pjan |
+| `nl_NL.sex` | real | `man` | Eurostat's table demo_pjan |
+| `nl_NL.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `nl_NL.sex.count` | real | `8978451` | Eurostat's table demo_pjan |
+| `nl_NL.sex.first-name` | real | `Rene` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.sex.first-name.count` | real | `53` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.sex.first-name.name` | real | `Rene` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.sex.first-name.sex` | real | `m` | the Electoral Council's candidate lists for the municipal elections |
+| `nl_NL.sex.name` | real | `man` | Eurostat's table demo_pjan |
+| `nl_NL.title` | real | `prof.` | hand-written |
+| `nl_NL.title.name` | real | `prof.` | hand-written |
+| `nl_NL.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>nn_NO</code>, 78 paths</summary>
 
 | Path | Kind | Example | Source |

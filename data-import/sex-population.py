@@ -163,6 +163,7 @@ LOCALES = {
 	"mt_MT": (eurostat("MT"), "mara", "raġel"),
 	"nb_NO": (norway, "kvinne", "mann"),
 	"nl_BE": (eurostat("BE"), "vrouw", "man"),
+	"nl_NL": (eurostat("NL"), "vrouw", "man"),
 	"sv_SE": (sweden, "kvinna", "man"),
 }
 
