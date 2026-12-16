@@ -18,8 +18,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
-| 713 | 0.10.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 718 | 0.10.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 719 | 0.10.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 724 | 0.10.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -39,6 +37,7 @@
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
+| 01a280f3-daab-75b1-b6e3-473de4ec6165 | 0.11.0 |  |  | **Finish package data's race tests well under ten minutes on CI, without dropping anything they check.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -101,6 +100,7 @@
 | 815 | 0.11.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 3.1 by 4, 4.2 by 2 | 13.8 |
 | 497 | 0.11.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 4.1 by 2, code health by 2 | 13.2 |
 | 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 4 by 4 | 12.7 |
+| 01a280a1-6fa8-749c-aa15-8905a6ba94e3 | 0.11.0 |  |  | **Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.** | 1 | 2 | 1 | 2 | 2 | 4.1 by 2 | 12.3 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
 | 252 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
@@ -134,7 +134,7 @@
 | 696 | 0.12.0 |  |  | **Add `pl_PL.phone`, drawn from Poland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 702 | 0.12.0 |  |  | **Add `pt_PT.phone`, drawn from Portugal's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 708 | 0.12.0 | 706 |  | **Add `ro_RO.phone`, drawn from Romania's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
-| 714 | 0.12.0 | 712 |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
+| 714 | 0.12.0 |  |  | **Add `sk_SK.phone`, drawn from Slovakia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 720 | 0.12.0 | 718 |  | **Add `sl_SI.phone`, drawn from Slovenia's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 726 | 0.12.0 | 724 |  | **Add `es_ES.phone`, drawn from Spain's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 784 | 0.12.0 | 782 |  | **Add `fo_FO.phone`, drawn from the Faroe Islands's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -175,7 +175,7 @@
 | 697 | 0.12.0 |  |  | **Add `pl_PL.company`, `pl_PL.email` and `pl_PL.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 703 | 0.12.0 |  |  | **Add `pt_PT.company`, `pt_PT.email` and `pt_PT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 709 | 0.12.0 | 706 |  | **Add `ro_RO.company`, `ro_RO.email` and `ro_RO.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
-| 715 | 0.12.0 | 712 |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
+| 715 | 0.12.0 |  |  | **Add `sk_SK.company`, `sk_SK.email` and `sk_SK.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 721 | 0.12.0 | 718 |  | **Add `sl_SI.company`, `sl_SI.email` and `sl_SI.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 727 | 0.12.0 | 724 |  | **Add `es_ES.company`, `es_ES.email` and `es_ES.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
 | 731 | 0.12.0 | 730 |  | **Add `fr_BE.company`, `fr_BE.email` and `fr_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.8 |
@@ -243,7 +243,7 @@
 | 698 | 0.12.0 |  |  | **Add `geo/PL` with Poland's places and postal codes, and `pl_PL.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
 | 704 | 0.12.0 |  |  | **Add `geo/PT` with Portugal's places and postal codes, and `pt_PT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
 | 710 | 0.12.0 | 706 |  | **Add `geo/RO` with Romania's places and postal codes, and `ro_RO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
-| 716 | 0.12.0 | 712 |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
+| 716 | 0.12.0 |  |  | **Add `geo/SK` with Slovakia's places and postal codes, and `sk_SK.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
 | 722 | 0.12.0 | 718 |  | **Add `geo/SI` with Slovenia's places and postal codes, and `sl_SI.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
 | 781 | 0.12.0 | 778 |  | **Add `geo/AX` with Åland's places, postal codes and streets, and `sv_AX.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
 | 786 | 0.12.0 | 782 |  | **Add `geo/FO` with the Faroe Islands's places and postal codes, and `fo_FO.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.6 |
@@ -407,38 +407,6 @@ Touches:
 - `internal/builtinfunc/builtins.go`
 - `internal/builtinfunc/cnp.go`
 - `docs/locales/ro_RO.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 712. Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.
-
-Touches:
-
-- `data/sk_SK/.fejkdata.json`
-- `data/sk_SK/fs.go`
-- `data/sk_SK/first-name.json`
-- `data/sk_SK/last-name.json`
-- `data/sk_SK/person.json`
-- `data/sk_SK/sex.json`
-- `data/sk_SK/title.json`
-- `data/modules.go`: `shipped` (small)
-- `data-import/names-sk.py`
-- `docs/locales/sk_SK.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-
-### 713. Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.
-
-Format: as Czechia's rodné číslo (https://en.wikipedia.org/wiki/National_identification_number). No issuer was found to publish a test series, so it draws valid ids for people born over the last hundred years, as the project principle for such ids says, and the locale's page says such an id may be a living person's.
-
-Touches:
-
-- `data/sk_SK/.fejkdata.json`
-- `data/sk_SK/rodne-cislo.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/rodnecislo.go`
-- `docs/locales/sk_SK.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
 
@@ -819,6 +787,12 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `docs/locales/is_IS.md`
 - `docs/locales/lv_LV.md`
+
+### 01a280f3-daab-75b1-b6e3-473de4ec6165. Finish package data's race tests well under ten minutes on CI, without dropping anything they check.
+
+Today, under the race detector on CI (GitHub's runners, inside `docker build`), package `data` takes 390-530 s on `main`, sharing the CPU with the root package's tests (about 300 s) and `internal/shipped/generate` (about 120 s). With one more locale it passed go test's 600 s default on three runs in a row, so the race run now sets `-timeout 20m` in `Dockerfile` and `compose.yaml`. Each new locale adds to every per-locale test, and about 30 more locale items are planned, so the gate keeps growing.
+
+Locally the slowest tests are `TestSwedishBankAccount` (111 s of 530 s) and the per-locale person, phone and unique-username tests. Start there: profile them, and cut repeated loads or draws, share one load across subtests, or run subtests in parallel, keeping every value, locale and property they check today. Done when package `data`'s race tests take well under 600 s on CI, measured on three runs, and the mutation score of what they cover doesn't fall. Once they do, consider lowering `-timeout 20m` back, so a slowdown shows again.
 
 ### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.
 
@@ -1871,6 +1845,17 @@ Touches:
 - `testdata/shipped_shape.txt`: lines 1758-1759 (small)
 
 Where the load proves the new operand is not predictable: `internal/engine/fence/idoperand.go` is listed whole for that reason.
+
+### 01a280a1-6fa8-749c-aa15-8905a6ba94e3. Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.
+
+A prose review of the sk_SK chunk (item 712) found two wrong claims in `data-listing/kinds-and-sources.tsv`, which that chunk fixed for sk_SK only.
+
+1. `person.sex` is `{n..sex.name}` in every locale: the sex of the drawn first name's row. So the split between sexes follows the first-name table's counts. Yet 29 other locales' `person.sex` rows name a population table, such as "Eurostat's table demo_pjan". For sk_SK, 100,000 draws gave 52.7% female, the name table's share, not Eurostat's 51.1%. sk_SK's row now reads "the sex of the drawn first name's row, in <the first-name source>"; follow that spelling.
+2. The `sex-digit` rows of bg_BG, cs_CZ, el_GR, et_EE, fr_FR, hu_HU, it_IT, lt_LT, nl_BE and pl_PL say "the check digit; no test series is published" or the like, though the table holds the digit of each sex, written by hand. sk_SK's row now reads "written by hand: the digit of each sex in a rodné číslo".
+
+Decide per row whether the claim is wrong before changing it: the `sex` table's own words and counts do come from the named source, so its rows stay. Then run `generate`, which rewrites `data-listing/paths.json` and `docs/shipped-paths.md` from the listing.
+
+Item 802's Eurostat licence wording is out of scope here.
 
 ### 01a2588e-7e79-748d-b1a9-f9f723e5e5fe. Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.
 

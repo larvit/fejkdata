@@ -1495,6 +1495,50 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/names-pt.py`
 
+## `sk_SK/first-name.tsv`
+
+- Source: the residents of three towns by first name and sex, as each town publishes them: Prešov's
+  [Počet občanov mesta Prešov podľa krstných mien (k aktuálnemu dátumu)](https://data.gov.sk/set/757d6495-220d-480d-9fa5-7abadee2297b),
+  Trenčín's [Počet občanov podľa krstných mien](https://data.gov.sk/set/accd3a38-aa91-4791-b63c-da32ee475b41)
+  and Zvolen's [MU ZV - Počet občanov podľa krstných mien](https://data.gov.sk/set/0927412d1957a8c3f4b3c387726f1d40),
+  read on 16 December 2026. A name's count is its sum over the three towns, and a name that fewer
+  than 5 of their residents of one sex bear is left out
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Zvolen states it for its
+  authored work and its original database, and CC0 1.0 for its database right
+- Attribution: "Source: Mesto Prešov, Mesto Trenčín and Mesto Zvolen", the three datasets' titles and
+  links, the licence's name and link, and that the data was changed: the counts are summed over the
+  towns, runs of spaces are made one, `’` is written `'`, and labels that are not names and names with
+  fewer than 5 bearers are left out
+- Rebuild: `data-import/names-sk.py`
+
+## `sk_SK/last-name.tsv`
+
+- Source: the residents of two towns by surname and sex, as each town publishes them: Prešov's
+  [Počet občanov mesta Prešov podľa priezvísk (k aktuálnemu dátumu)](https://data.gov.sk/set/72f7ac3b-b6b7-4997-a519-af2d1dcc307d)
+  and Trenčín's [Počet občanov podľa priezvisk](https://data.gov.sk/set/207dbb82-0a00-4aff-bcd7-0f716089b050),
+  read on 16 December 2026. A name's count is its sum over the two towns, and a name that fewer than
+  5 of their residents of one sex bear is left out
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Attribution: "Source: Mesto Prešov and Mesto Trenčín", the two datasets' titles and links, the
+  licence's name and link, and that the data was changed: the counts are summed over the towns, runs
+  of spaces are made one, `’` is written `'`, and labels that are not names and names with fewer than
+  5 bearers are left out
+- Rebuild: `data-import/names-sk.py`
+
+## `sk_SK/rodne-cislo.json`
+
+- Source: the weights of its three age bands: [Eurostat](https://ec.europa.eu/eurostat)'s table
+  [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
+  on 1 January by age and sex", for Slovakia in 2025: 5,418,172 people aged 0 to 99, 1,025,875 of them
+  under 18, 3,374,851 aged 18 to 64 and 1,017,446 aged 65 to 99, read on 16 December 2026
+- Licence: Eurostat's [copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice)
+  authorises reuse of its data where the source is acknowledged
+- Attribution: "Source: Eurostat,
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026", that the
+  data was changed, the single years of age being summed into three bands, and that Eurostat is not
+  responsible for the change
+- Rebuild: hand-written
+
 ## `sv_SE/bankaccount.tsv`
 
 - Source: the clearing numbers and banks of [Bankinfrastruktur i Sverige
@@ -1507,20 +1551,23 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: none required
 - Rebuild: `data-import/bankaccount-se.py`
 
-## `sv_SE/birth-number.tsv` and 26 more
+## `sv_SE/birth-number.tsv` and 27 more
 
 - Files: `sv_SE/birth-number.tsv`, `sv_SE/title.tsv`, `nb_NO/title.tsv`, `nn_NO/title.tsv`,
   `da_DK/title.tsv`, `fi_FI/title.tsv`, `de_AT/title.tsv`, `de_DE/title.tsv`, `et_EE/title.tsv`,
   `lt_LT/title.tsv`, `lv_LV/title.tsv`, `en_US/title.tsv`, `kl_GL/title.tsv`, `is_IS/title.tsv`,
   `nl_BE/title.tsv`, `bg_BG/title.tsv`, `hr_HR/title.tsv`, `el_CY/title.tsv`,
   `el_GR/title.tsv`, `cs_CZ/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`, `it_IT/title.tsv`,
-  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `misc/car.tsv`
+  `mt_MT/title.tsv`, `pl_PL/title.tsv`, `sk_SK/title.tsv`, `misc/car.tsv`
 - Source: curated; Skatteverket's test birth numbers are facts, `lt_LT/title.tsv`,
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
   `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
   `it_IT/title.tsv`, `mt_MT/title.tsv` and `pl_PL/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
+  `sk_SK/title.tsv` holds eight of the abbreviations that the Slovak Wikipedia's page
+  ["Akademický titul"](https://sk.wikipedia.org/wiki/Akademický_titul) lists for the titles written
+  before a name, citing Act No. 131/2002 Coll., on Higher Education Institutions, with weights of ours,
   `bg_BG/title.tsv` holds the abbreviations that the Bulgarian Wikipedia's page "Абревиатура" and the
   Institute for Bulgarian Language's "Езиковите съкращения – значение и означения" list for the academic
   titles, `hr_HR/title.tsv` holds the abbreviations `dr. sc.` and `dr. art.` that Article 5(2) of the
@@ -1629,13 +1676,14 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Källa: PTS"
 - Rebuild: `data-import/phone-area-se.py`
 
-## `sv_SE/sex.tsv` and 27 more
+## `sv_SE/sex.tsv` and 28 more
 
 - Files: `sv_SE/sex.tsv`, `nb_NO/sex.tsv`, `da_DK/sex.tsv`, `fi_FI/sex.tsv`, `de_DE/sex.tsv`,
   `de_AT/sex.tsv`, `et_EE/sex.tsv`, `lt_LT/sex.tsv`, `lv_LV/sex.tsv`, `fr_FR/sex.tsv`, `en_US/sex.tsv`,
   `kl_GL/sex.tsv`, `is_IS/sex.tsv`, `nl_BE/sex.tsv`, `bg_BG/sex.tsv`, `hr_HR/sex.tsv`, `el_CY/sex.tsv`,
   `el_GR/sex.tsv`, `cs_CZ/sex.tsv`, `en_IE/sex.tsv`, `hu_HU/sex.tsv`, `it_IT/sex.tsv`,
-  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pl_PL/sex.tsv`, `pt_PT/sex.tsv`
+  `fr_LU/sex.tsv`, `mt_MT/sex.tsv`, `en_GB/sex.tsv`, `nl_NL/sex.tsv`, `pl_PL/sex.tsv`, `pt_PT/sex.tsv`,
+  `sk_SK/sex.tsv`
 - Source: the people of each sex: [SCB](https://www.scb.se/) table BefolkningR1860N at the end of
   2024; [Statistics Norway](https://www.ssb.no/) StatBank table
   [07459](https://www.ssb.no/en/statbank/table/07459) on 1 January 2026; [Statistics
@@ -1643,9 +1691,9 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   2026; [Eurostat](https://ec.europa.eu/eurostat)'s table
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table) for Germany,
   Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland, Italy,
-  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland and Portugal on
-  1 January 2025, a figure Eurostat marks provisional for France and estimated and provisional for
-  Poland; the
+  Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal and
+  Slovakia on 1 January 2025, a figure Eurostat marks provisional for France and estimated and
+  provisional for Poland; the
   [Census Bureau](https://www.census.gov/)'s national population estimates by age and sex, vintage 2024,
   for 1 July 2024; [Statistics Finland](https://stat.fi/en)'s table
   [11rb](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11rb.px/),
@@ -1655,8 +1703,8 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   30 June 2025; the names are ours
 - Licence: CC0 1.0; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Norway, Denmark,
   Germany, Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, Greece, Hungary, Ireland,
-  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal
-  and Finland;
+  Italy, Malta, Lithuania, Luxembourg, Latvia, France, Iceland, the Netherlands, Poland, Portugal,
+  Slovakia and Finland;
   Statistics Greenland's "Data and content may be used with attribution."; public domain; the
   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
   for the United Kingdom
@@ -1665,7 +1713,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   being 15 November 2026 for Germany, 19 November 2026 for Estonia, Lithuania, Latvia and France,
   2 December 2026 for Austria, Belgium, Bulgaria, Croatia and Iceland, 3 December 2026 for
   Cyprus, Czechia, Greece, Hungary, Ireland, Italy, Luxembourg and Malta, and 16 December 2026 for
-  the Netherlands, Poland and Portugal;
+  the Netherlands, Poland, Portugal and Slovakia;
   "Source: Statistics Finland"; "Source:
   Statistics Greenland"; none required; "Source: Office for National Statistics licensed under the
   Open Government Licence v3.0", with a link to the licence's text

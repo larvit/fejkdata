@@ -97,6 +97,7 @@ EUROSTAT = {
 	"nl_NL": "NL",
 	"pl_PL": "PL",
 	"pt_PT": "PT",
+	"sk_SK": "SK",
 }
 
 

@@ -1,0 +1,12 @@
+{
+	"index": {
+		"sk_SK.first-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"sk_SK.last-name": {"parent":"sex","paths":["","count","name","sex"]},
+		"sk_SK.person": {"paths":["","first","last","prefix","sex"]},
+		"sk_SK.rodne-cislo": {"paths":["","birth"]},
+		"sk_SK.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
+		"sk_SK.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
+		"sk_SK.title": {"paths":["","name","share"]}
+	},
+	"namespace": "sk_SK"
+}
