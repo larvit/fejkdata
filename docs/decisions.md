@@ -216,12 +216,14 @@ one moment. An error from those checks names the category path you would type (`
 or a table cell's category and line, not the file. Valid while checking a format needs
 its references connected.
 
-## Raising the lowest supported Go is a major
+## The lowest supported Go is raised when needed, by a minor before 1.0.0 and by a major from then on
 
-2026-09-16, Lilleman auf Larv. Serves goal 1: from 1.0.0 a minor upgrade keeps a consumer's build working.
+2026-09-16, Lilleman auf Larv. Serves code health: an old Go doesn't hold the code back.
 
-A consumer building with the old lowest Go breaks, so this is a major,
-though Go's own convention is a minor. The major that raises it edits each place that
+A consumer building with the old lowest Go breaks, so raising it counts as a major,
+though Go's own convention is a minor. Before 1.0.0 a minor upgrade may break anything, so
+a minor raises it whenever needed: Lilleman auf Larv, 2026-12-16, who makes no
+version promise for now. The release that raises it edits each place that
 spells it: `go.mod`'s `go` line, the Dockerfile's `LOWEST_GO_VERSION`, the
 `matchCurrentValue` of `renovate.json`'s rule that keeps Renovate off that ARG, and the
 README's `go get` and Development lines. The `lowest` stage fails while its Go's minor is
