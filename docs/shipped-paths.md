@@ -91,7 +91,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>da_DK</code>, 125 paths</summary>
+<summary><code>da_DK</code>, 123 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -127,7 +127,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `da_DK.email.local` | invented | `floof14` | the locale's names and hand-written words, at example domains |
 | `da_DK.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `da_DK.email.reserved` | invented | `turbopanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `da_DK.email.unique` | invented | `turbopanda2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `da_DK.first-name` | real | `Valdemar` | Statistics Denmark's top 20; for every other name a language model's recall, not checked against a register |
 | `da_DK.first-name.count` | real | `6716` | Statistics Denmark's top 20; for every other name a language model's recall, not checked against a register |
 | `da_DK.first-name.name` | real | `Valdemar` | Statistics Denmark's top 20; for every other name a language model's recall, not checked against a register |
@@ -196,7 +195,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `da_DK.url.reserved` | invented | `https://butik.example.com` | hand-written paths on example hosts, with the locale's words |
 | `da_DK.username` | invented | `fizz1998` | the locale's own words, in hand-written patterns |
 | `da_DK.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `da_DK.username.unique` | invented | `dristig.elg1857.1` | the locale's own words, in hand-written patterns |
 | `da_DK.weekday` | real | `mandag` | Unicode CLDR's stand-alone weekday names |
 | `da_DK.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `da_DK.weekday.name` | real | `mandag` | Unicode CLDR's stand-alone weekday names |
@@ -257,7 +255,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>de_DE</code>, 118 paths</summary>
+<summary><code>de_DE</code>, 116 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -293,7 +291,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_DE.email.local` | invented | `boop14` | the locale's names and hand-written words, at example domains |
 | `de_DE.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `de_DE.email.reserved` | invented | `turbopanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `de_DE.email.unique` | invented | `turbopanda2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `de_DE.first-name` | real | `Victoria` | the city of Munich's newborns' names |
 | `de_DE.first-name.count` | real | `395` | the city of Munich's newborns' names |
 | `de_DE.first-name.name` | real | `Victoria` | the city of Munich's newborns' names |
@@ -359,7 +356,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_DE.url.reserved` | invented | `https://laden.example.com` | hand-written paths on example hosts, with the locale's words |
 | `de_DE.username` | invented | `blitzfuchs1998` | the locale's own words, in hand-written patterns |
 | `de_DE.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `de_DE.username.unique` | invented | `flink.fuchs1857.1` | the locale's own words, in hand-written patterns |
 | `de_DE.weekday` | real | `Montag` | Unicode CLDR's stand-alone weekday names |
 | `de_DE.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `de_DE.weekday.name` | real | `Montag` | Unicode CLDR's stand-alone weekday names |
@@ -562,7 +558,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_US</code>, 112 paths</summary>
+<summary><code>en_US</code>, 110 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -585,7 +581,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.email.local` | invented | `derpina14` | the locale's names and hand-written words, at example domains |
 | `en_US.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `en_US.email.reserved` | invented | `turboraccoon2024@webmail.example.net` | the locale's names and hand-written words, at example domains |
-| `en_US.email.unique` | invented | `turboraccoon2024.1@webmail.example.net` | the locale's names and hand-written words, at example domains |
 | `en_US.first-name` | real | `Walter` | the SSA's baby names |
 | `en_US.first-name.count` | real | `358008` | the SSA's baby names |
 | `en_US.first-name.name` | real | `Walter` | the SSA's baby names |
@@ -658,7 +653,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_US.url.reserved` | invented | `https://store.example.org` | hand-written paths on example hosts, with the locale's words |
 | `en_US.username` | invented | `derpina1998` | the locale's own words, in hand-written patterns |
 | `en_US.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `en_US.username.unique` | invented | `electricpenguin1857.1` | the locale's own words, in hand-written patterns |
 | `en_US.weekday` | real | `Monday` | Unicode CLDR's stand-alone weekday names |
 | `en_US.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `en_US.weekday.name` | real | `Monday` | Unicode CLDR's stand-alone weekday names |
@@ -682,7 +676,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>et_EE</code>, 117 paths</summary>
+<summary><code>et_EE</code>, 115 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -720,7 +714,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `et_EE.email.local` | invented | `fizz14` | the locale's names and hand-written words, at example domains |
 | `et_EE.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `et_EE.email.reserved` | invented | `metsikkonn2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `et_EE.email.unique` | invented | `metsikkonn2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `et_EE.first-name` | real | `Vilma` | a language model's recall of names common in Estonia, not checked against a register |
 | `et_EE.first-name.count` | real | `10000` | a language model's recall of names common in Estonia, not checked against a register |
 | `et_EE.first-name.name` | real | `Vilma` | a language model's recall of names common in Estonia, not checked against a register |
@@ -783,7 +776,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `et_EE.url.reserved` | invented | `https://pood.example.com` | hand-written paths on example hosts, with the locale's words |
 | `et_EE.username` | invented | `bzzz1998` | the locale's own words, in hand-written patterns |
 | `et_EE.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `et_EE.username.unique` | invented | `kuri.hunt1857.1` | the locale's own words, in hand-written patterns |
 | `et_EE.weekday` | real | `esmaspäev` | Unicode CLDR's stand-alone weekday names |
 | `et_EE.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `et_EE.weekday.name` | real | `esmaspäev` | Unicode CLDR's stand-alone weekday names |
@@ -807,7 +799,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fi_FI</code>, 146 paths</summary>
+<summary><code>fi_FI</code>, 144 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -841,7 +833,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.email.local` | invented | `floof14` | the locale's names and hand-written words, at example domains |
 | `fi_FI.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `fi_FI.email.reserved` | invented | `viisasmursu2024@mail.example.org` | the locale's names and hand-written words, at example domains |
-| `fi_FI.email.unique` | invented | `viisasmursu2024.1@mail.example.org` | the locale's names and hand-written words, at example domains |
 | `fi_FI.first-name` | real | `Vesa` | DVV's name statistics |
 | `fi_FI.first-name.count` | real | `14432` | DVV's name statistics |
 | `fi_FI.first-name.name` | real | `Vesa` | DVV's name statistics |
@@ -939,7 +930,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fi_FI.url.reserved` | invented | `https://shop.example.com` | hand-written paths on example hosts, with the locale's words |
 | `fi_FI.username` | invented | `fizz1998` | the locale's own words, in hand-written patterns |
 | `fi_FI.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `fi_FI.username.unique` | invented | `kiva.hirvi1857.1` | the locale's own words, in hand-written patterns |
 | `fi_FI.weekday` | real | `maanantai` | Unicode CLDR's stand-alone weekday names |
 | `fi_FI.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `fi_FI.weekday.name` | real | `maanantai` | Unicode CLDR's stand-alone weekday names |
@@ -961,7 +951,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fr_FR</code>, 137 paths</summary>
+<summary><code>fr_FR</code>, 135 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1006,7 +996,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.email.local` | invented | `chatcool14` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `fr_FR.email.reserved` | invented | `zenpanda2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `fr_FR.email.unique` | invented | `zenpanda2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `fr_FR.first-name` | real | `Véronique` | INSEE's Fichier des prénoms |
 | `fr_FR.first-name.count` | real | `232520` | INSEE's Fichier des prénoms |
 | `fr_FR.first-name.name` | real | `Véronique` | INSEE's Fichier des prénoms |
@@ -1082,7 +1071,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_FR.url.reserved` | invented | `https://boutique.example.com` | hand-written paths on example hosts, with the locale's words |
 | `fr_FR.username` | invented | `bzzz1998` | the locale's own words, in hand-written patterns |
 | `fr_FR.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `fr_FR.username.unique` | invented | `calme.chien1857.1` | the locale's own words, in hand-written patterns |
 | `fr_FR.weekday` | real | `lundi` | Unicode CLDR's stand-alone weekday names |
 | `fr_FR.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `fr_FR.weekday.name` | real | `lundi` | Unicode CLDR's stand-alone weekday names |
@@ -2182,7 +2170,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>lt_LT</code>, 135 paths</summary>
+<summary><code>lt_LT</code>, 133 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2220,7 +2208,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `lt_LT.email.local` | invented | `boop14` | the locale's names and hand-written words, at example domains |
 | `lt_LT.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `lt_LT.email.reserved` | invented | `miskinispiratas2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `lt_LT.email.unique` | invented | `miskinispiratas2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `lt_LT.first-name` | real | `Vytautas` | the Centre of Registers' top 50; for the rest a language model's recall, not checked against a register |
 | `lt_LT.first-name.count` | real | `64083` | the Centre of Registers' top 50; for the rest a language model's recall, not checked against a register |
 | `lt_LT.first-name.name` | real | `Vytautas` | the Centre of Registers' top 50; for the rest a language model's recall, not checked against a register |
@@ -2301,7 +2288,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `lt_LT.url.reserved` | invented | `https://parduotuve.example.com` | hand-written paths on example hosts, with the locale's words |
 | `lt_LT.username` | invented | `dovilerimkute5185` | the locale's own words, in hand-written patterns |
 | `lt_LT.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `lt_LT.username.unique` | invented | `egle.paulauskaite1857.1` | the locale's own words, in hand-written patterns |
 | `lt_LT.weekday` | real | `pirmadienis` | Unicode CLDR's stand-alone weekday names |
 | `lt_LT.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `lt_LT.weekday.name` | real | `pirmadienis` | Unicode CLDR's stand-alone weekday names |
@@ -2325,7 +2311,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>lv_LV</code>, 111 paths</summary>
+<summary><code>lv_LV</code>, 109 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2363,7 +2349,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `lv_LV.email.local` | invented | `fizz14` | the locale's names and hand-written words, at example domains |
 | `lv_LV.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `lv_LV.email.reserved` | invented | `mezonigspele2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `lv_LV.email.unique` | invented | `mezonigspele2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `lv_LV.first-name` | real | `Zane` | the Office of Citizenship and Migration Affairs' register statistics |
 | `lv_LV.first-name.count` | real | `5653` | the Office of Citizenship and Migration Affairs' register statistics |
 | `lv_LV.first-name.name` | real | `Zane` | the Office of Citizenship and Migration Affairs' register statistics |
@@ -2420,7 +2405,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `lv_LV.url.reserved` | invented | `https://veikals.example.com` | hand-written paths on example hosts, with the locale's words |
 | `lv_LV.username` | invented | `daceozola5185` | the locale's own words, in hand-written patterns |
 | `lv_LV.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `lv_LV.username.unique` | invented | `dace.krumina1857.1` | the locale's own words, in hand-written patterns |
 | `lv_LV.weekday` | real | `Pirmdiena` | Unicode CLDR's stand-alone weekday names |
 | `lv_LV.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `lv_LV.weekday.name` | real | `Pirmdiena` | Unicode CLDR's stand-alone weekday names |
@@ -2591,7 +2575,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nb_NO</code>, 136 paths</summary>
+<summary><code>nb_NO</code>, 134 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2633,7 +2617,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.email.local` | invented | `fizz14` | the locale's names and hand-written words, at example domains |
 | `nb_NO.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `nb_NO.email.reserved` | invented | `turbopirat2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `nb_NO.email.unique` | invented | `turbopirat2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `nb_NO.first-name` | real | `Vilde` | Statistics Norway's StatBank table 10501 |
 | `nb_NO.first-name.count` | real | `9356` | Statistics Norway's StatBank table 10501 |
 | `nb_NO.first-name.name` | real | `Vilde` | Statistics Norway's StatBank table 10501 |
@@ -2707,7 +2690,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nb_NO.url.reserved` | invented | `https://butikk.example.com` | hand-written paths on example hosts, with the locale's words |
 | `nb_NO.username` | invented | `floof1998` | the locale's own words, in hand-written patterns |
 | `nb_NO.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `nb_NO.username.unique` | invented | `dristig.ninja1857.1` | the locale's own words, in hand-written patterns |
 | `nb_NO.weekday` | real | `mandag` | Unicode CLDR's stand-alone weekday names |
 | `nb_NO.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `nb_NO.weekday.name` | real | `mandag` | Unicode CLDR's stand-alone weekday names |
@@ -2774,7 +2756,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nn_NO</code>, 80 paths</summary>
+<summary><code>nn_NO</code>, 78 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2793,7 +2775,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nn_NO.email.domain` | invented | `demo.example.net` | the locale's names and hand-written words, at example domains |
 | `nn_NO.email.local` | invented | `fizz14` | the locale's names and hand-written words, at example domains |
 | `nn_NO.email.reserved` | invented | `turbopirat2024@mail.example.com` | the locale's names and hand-written words, at example domains |
-| `nn_NO.email.unique` | invented | `turbopirat2024.1@mail.example.com` | the locale's names and hand-written words, at example domains |
 | `nn_NO.fodselsnummer` | valid | `03837645599` | Skatteetaten's synthetic series |
 | `nn_NO.month` | real | `januar` | Unicode CLDR's stand-alone month names |
 | `nn_NO.month.code` | real | `1` | Unicode CLDR's stand-alone month names |
@@ -2834,7 +2815,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nn_NO.url.reserved` | invented | `https://butikk.example.com` | hand-written paths on example hosts, with the locale's words |
 | `nn_NO.username` | invented | `floof1998` | the locale's own words, in hand-written patterns |
 | `nn_NO.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `nn_NO.username.unique` | invented | `hurtig.ninja1857.1` | the locale's own words, in hand-written patterns |
 | `nn_NO.weekday` | real | `måndag` | Unicode CLDR's stand-alone weekday names |
 | `nn_NO.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
 | `nn_NO.weekday.name` | real | `måndag` | Unicode CLDR's stand-alone weekday names |
@@ -2862,7 +2842,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>sv_SE</code>, 208 paths</summary>
+<summary><code>sv_SE</code>, 206 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2920,7 +2900,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sv_SE.email.local` | invented | `doot14` | the locale's names and hand-written words, at example domains |
 | `sv_SE.email.local.n` | invented | `1337` | the locale's names and hand-written words, at example domains |
 | `sv_SE.email.reserved` | invented | `varmorn2024@test.example.org` | the locale's names and hand-written words, at example domains |
-| `sv_SE.email.unique` | invented | `varmorn2024.1@test.example.org` | the locale's names and hand-written words, at example domains |
 | `sv_SE.first-name` | real | `Vinston` | SCB's names with at least two bearers |
 | `sv_SE.first-name.count` | real | `120` | SCB's names with at least two bearers |
 | `sv_SE.first-name.name` | real | `Vinston` | SCB's names with at least two bearers |
@@ -3049,7 +3028,6 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sv_SE.url.reserved` | invented | `https://butik.example.com` | hand-written paths on example hosts, with the locale's words |
 | `sv_SE.username` | invented | `fizz1998` | the locale's own words, in hand-written patterns |
 | `sv_SE.username.n` | invented | `9695` | the locale's own words, in hand-written patterns |
-| `sv_SE.username.unique` | invented | `frisk.krabba1857.1` | the locale's own words, in hand-written patterns |
 | `sv_SE.vat` | valid | `SE598669556601` | format and checksum; group weights from Bolagsverket's statistics |
 | `sv_SE.weekday` | real | `måndag` | Unicode CLDR's stand-alone weekday names |
 | `sv_SE.weekday.code` | real | `1` | Unicode CLDR's stand-alone weekday names |
