@@ -34,8 +34,8 @@ type scopeGatherer struct {
 // gather binds the names of n and of every node below it. scope is the scope around n, and item
 // says n is an item of a choice.
 func (g *scopeGatherer) gather(n tree.Node, scope *tree.NameScope, item bool, where string) error {
-	if g.opensScope(n, item) {
-		scope = tree.NewNameScope(scope, n)
+	if kind, opens := tree.ScopeOpenedBy(n, n == g.root, item); opens {
+		scope = tree.NewNameScope(scope, n, kind)
 		g.scopes = append(g.scopes, scope)
 	}
 	switch t := n.(type) {
@@ -49,11 +49,6 @@ func (g *scopeGatherer) gather(n tree.Node, scope *tree.NameScope, item bool, wh
 	}
 	_, isChoice := n.(*tree.Choice)
 	return eachContained(n, where, func(c ContainedNode, where string) error { return g.gather(c.Node, scope, isChoice, where) })
-}
-
-func (g *scopeGatherer) opensScope(n tree.Node, item bool) bool {
-	t, isTemplate := n.(*tree.Template)
-	return n == g.root || isTemplate && (t.Repeat() > 1 || item)
 }
 
 // refuseShadowed refuses a name that one of scopes binds and a scope around it binds too.
