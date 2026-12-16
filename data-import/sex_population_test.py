@@ -129,6 +129,22 @@ class Aland(unittest.TestCase):
 			self.read(self.answer({"2": "Män", "1": "Kvinnor"}))
 
 
+class Faroes(unittest.TestCase):
+	def read(self, sexes: list[str]) -> tuple[int, int]:
+		answer = {"metadata": {"TITLE": {"TABLE": "Changes in population, Population primo by sex and month"}, "VALUES": {"sex": sexes, "month": ["2024M12", "2025M01"]}}, "data": ["3", "4", "1", "2", "5", "6", ""]}
+		with tempfile.TemporaryDirectory() as cache:
+			(Path(cache) / "hagstova-population.html").write_text("savedResultText: " + json.dumps(answer) + ",")
+			result: tuple[int, int] = sex_population.faroes(cache)
+			return result
+
+	def test_it_reads_the_females_and_males_of_january_2025(self) -> None:
+		self.assertEqual(self.read(["Total (sex)", "Females", "Males"]), (2, 6))
+
+	def test_sexes_listed_another_way_exit(self) -> None:
+		with self.assertRaises(SystemExit):
+			self.read(["Total (sex)", "Males", "Females"])
+
+
 class Eurostat(unittest.TestCase):
 	def test_it_reads_the_women_and_men_of_a_country(self) -> None:
 		with mock.patch.object(sex_population.source, "fetch", return_value=demo_pjan(6012626, 5870869)):
