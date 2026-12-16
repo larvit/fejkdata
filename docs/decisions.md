@@ -106,7 +106,7 @@ template that parses as a JSON object, array, string or `null` is its JSON, so i
 is dropped, as `encoding/json` drops it. `null` stays JSON, since it is how a template
 renders nothing. A bare number or boolean gains nothing from the JSON reading, so it is a
 format string, and `echo 42` prints its newline as `echo x` does (goal 5.1).
-Valid while one input takes both a JSON template and a format string.
+Valid while one input may be either a JSON template or a format string.
 
 ## `FakeTemplate` and `NewTemplate` both stay
 
@@ -262,15 +262,14 @@ can't read, so a pull request catches one that `publish_release.py` would reject
 
 ## A `--data-path` override rebinds every reference to the category it replaces
 
-2026-09-24, Lilleman auf Larv. Serves goal 11.3: once a category replaces another, every read of
-that name reads the replacement.
+2026-09-24, Lilleman auf Larv. Serves goal 11.3: once a category replaces another, every read of its name reads the replacement.
 
 References bind against the merged tree, so once shipped data uses `{.person}`, a
 consumer's `sv_SE/person.json` is what every shipped reference into `person` reads, and
 `New` fails on shipped data the consumer never wrote when that file lacks a field those
 references read. Accepted: overriding is the point of layering, the error names the
 reference and the field, and the fix is the consumer's file carrying the fields the
-shipped tree reads. Valid while replacing shipped data is what a `--data-path` category is for.
+shipped tree reads. Valid while replacing a shipped category is a supported use of `--data-path`.
 
 A `--data-path` category replaces a shipped one without saying so, against goal 11.3, until `todo.md` item 181 ends it.
 
@@ -321,7 +320,7 @@ refuses them there too. Valid while nobody writes a divisor such as `b*c` with `
 
 `{upper(2)}` is two letters, `{uppercase(x)}` is `x` upper-cased; one name for both
 would turn on whether the argument looks like a number.
-Valid while a sample takes a length where a transform takes a value, as `{upper(2)}` and `{uppercase(x)}` do.
+Valid while only the look of an argument would tell a count from a value.
 
 ## A record is a template seen as columns; a Go struct is the one second schema
 
@@ -347,7 +346,6 @@ The fields an embedded struct promotes are the struct's own — `e.First`, as
 `encoding/json` and SQL mappers read them — so they are columns of its record and share
 its names: one tag may bind `{/person as p}{p.first}` and another read `{p.sex}` (goal 4.3),
 while a path tag draws afresh as `{/path}` does (goal 5.2).
-Valid while `New` is given no caller type, and callers expect the columns a SQL mapper would read.
 
 A tagged field that
 another field hides is refused, not dropped. A named
@@ -357,6 +355,7 @@ already being filled is left alone, since filling it would never end. `New` cann
 caller's types, so the first `FakeStruct` for a type compiles its tags and the answer,
 error included, is kept per type: a test's first call is its load, and no `NewStruct`
 handle is needed, as the cache already compiles once.
+Valid while `New` is given no caller type, and callers expect the columns a SQL mapper would read.
 
 ## A category may reference itself, and a record's fences run at load
 
