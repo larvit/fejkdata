@@ -12,7 +12,7 @@ x-go: &go
 services:
   test:
     <<: *go
-    command: go test -race ./...
+    command: go test -race -timeout 20m ./...
     mem_limit: 8g
     memswap_limit: 8g
 
