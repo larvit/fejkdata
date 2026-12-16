@@ -13,6 +13,7 @@ import (
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/invariant"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
@@ -209,7 +210,7 @@ func compileItems(items []any, pos position) (compiled []tree.Node, cum []float6
 	for i, raw := range items {
 		w, err := weightOf(raw)
 		if err != nil {
-			errs = append(errs, err)
+			errs = append(errs, mistakes.Prefix(fmt.Sprintf("item %d", i+1), err))
 			continue
 		}
 		if w != 1 {
@@ -219,7 +220,7 @@ func compileItems(items []any, pos position) (compiled []tree.Node, cum []float6
 		cum[i] = total
 		var item error
 		if compiled[i], item = compileItem(raw, pos); item != nil {
-			errs = append(errs, item)
+			errs = append(errs, mistakes.Prefix(fmt.Sprintf("item %d", i+1), item))
 		}
 	}
 	if len(errs) > 0 {
