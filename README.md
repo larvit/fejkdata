@@ -1811,12 +1811,14 @@ How a run keeps the rows apart depends on the column:
   weight gives fewer. A record's columns that are drawn again are judged together, since a row
   needs a new value in each: their shares of a draw are added, and the sum may be three in four
   at most. The load can't work out the odds of every read. It may judge a column too kindly
-  where two ways to draw a value print the same text, and where the column holds a [selected
-  row](#table) or a `..`, a `where` with `not`, `else` or a length that a name sets, a member
-  after the first of a [unique draw](#unique-draws), a table whose `format` reads its own
-  columns beside another read, or a name read at two levels, as `{p.first}` and `{p.last}` are.
-  A run of such a column may stop at a row that finds no new value in 101 draws, with an error
-  naming the row. Ask it for fewer rows, or add a `{seq()}`.
+  where two ways to draw a value print the same text, as a street name that several places share
+  does. It may also do so where the column holds a read that lands on a choice of several
+  variants, a [selected row](#table) or a `..`, a `where` with `not`, `else` or a length that a
+  name sets, a member after the first of a [unique draw](#unique-draws), a table whose `format`
+  reads its own columns beside another read, or two reads of one name that each draw a part of
+  it, as `{p.first}` and `{p.last}` do. A run of such a column may stop at a row that finds no
+  new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add a
+  `{seq()}`.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
