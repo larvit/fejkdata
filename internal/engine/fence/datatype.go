@@ -10,6 +10,40 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
+// checkBoundColumns rejects every typed column that the record's format binds to text its field
+// doesn't render, which the proof of the field then doesn't cover.
+func checkBoundColumns(s NodeSet) error {
+	var refused []error
+	_ = s(func(label string, n tree.Node) error {
+		t, ok := n.(*tree.Template)
+		if !ok {
+			return nil
+		}
+		for _, c := range t.Columns() {
+			if c.DataType() != datatype.String && !c.HoldsItsField() {
+				refused = append(refused, boundElsewhere(label, c))
+			}
+		}
+		return nil
+	})
+	return errors.Join(refused...)
+}
+
+func boundElsewhere(label string, c tree.RecordColumn) error {
+	b := c.BoundWhole()
+	writes, option := "which writes its members rather than one value", "unique"
+	if b.Unique() == nil {
+		writes, option = "which may write its else text or nothing", "where"
+	}
+	items, _ := load.ColumnItems(c.Field())
+	text := `drop "datatype"`
+	if kindOf(items[0]) != kindDeclares {
+		text = typedAs(items[0], datatype.String)
+	}
+	return fmt.Errorf(`%s: field %q: the column is %s, but the format binds it as {%s}, %s; %s, or bind the whole field without %q`,
+		label, c.Name(), datatype.Noun(c.DataType()), b.Body(), writes, text, option)
+}
+
 // checkColumns rejects a record column whose items hold different datatypes, checking a column
 // after the other categories' columns its items read, so a column read is named before its readers.
 func checkColumns(s NodeSet) error {
