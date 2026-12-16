@@ -2,10 +2,12 @@
 //
 // title holds eight of the abbreviations that Slovak Wikipedia's page "Akademický titul" lists, under
 // Act No. 131/2002 Coll., on Higher Education Institutions, for the titles written before a name. Their
-// weights are ours, and person draws a title for about one person in 21.
+// weights are ours, and person draws a title for about one person in 21. The weights are valid while no
+// open source counts the people who hold each title.
 //
 // rodne-cislo is a rodné číslo, which Slovakia writes as Czechia does: python-stdnum's sk.rc reads it
-// as cz.rc. Its ages follow Eurostat's demo_pjan, as person's sexes do.
+// as cz.rc. Its ages follow Eurostat's demo_pjan. It draws valid numbers, and that is valid while no
+// issuer publishes a series for tests.
 package sksk
 
 import (

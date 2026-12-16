@@ -100,6 +100,7 @@
 | 815 | 0.11.0 | 814 |  | **Give `geo/GB`'s places their streets.** | 2 | 2 | 2 | 4 | 5 | 1 by 1, 3.1 by 4, 4.2 by 2 | 13.8 |
 | 497 | 0.11.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 4.1 by 2, code health by 2 | 13.2 |
 | 828 | 0.11.0 | 674 |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 4 by 4 | 12.7 |
+| 01a280a1-6fa8-749c-aa15-8905a6ba94e3 | 0.11.0 |  |  | **Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.** | 1 | 2 | 1 | 2 | 2 | 4.1 by 2 | 12.3 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
 | 252 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
@@ -1836,6 +1837,17 @@ Touches:
 - `testdata/shipped_shape.txt`: lines 1758-1759 (small)
 
 Where the load proves the new operand is not predictable: `internal/engine/fence/idoperand.go` is listed whole for that reason.
+
+### 01a280a1-6fa8-749c-aa15-8905a6ba94e3. Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.
+
+A prose review of the sk_SK chunk (item 712) found two wrong claims in `data-listing/kinds-and-sources.tsv`, which that chunk fixed for sk_SK only.
+
+1. `person.sex` is `{n..sex.name}` in every locale: the sex of the drawn first name's row. So the split between sexes follows the first-name table's counts. Yet 29 other locales' `person.sex` rows name a population table, such as "Eurostat's table demo_pjan". For sk_SK, 100,000 draws gave 52.7% female, the name table's share, not Eurostat's 51.1%. sk_SK's row now reads "the sex of the drawn first name's row, in <the first-name source>"; follow that spelling.
+2. The `sex-digit` rows of bg_BG, cs_CZ, el_GR, et_EE, fr_FR, hu_HU, it_IT, lt_LT, nl_BE and pl_PL say "the check digit; no test series is published" or the like, though the table holds the digit of each sex, written by hand. sk_SK's row now reads "written by hand: the digit of each sex in a rodné číslo".
+
+Decide per row whether the claim is wrong before changing it: the `sex` table's own words and counts do come from the named source, so its rows stay. Then run `generate`, which rewrites `data-listing/paths.json` and `docs/shipped-paths.md` from the listing.
+
+Item 802's Eurostat licence wording is out of scope here.
 
 ### 01a2588e-7e79-748d-b1a9-f9f723e5e5fe. Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.
 
