@@ -4625,3 +4625,32 @@ Read most (opens and searches):
 Read most (opens and searches):
 
 - `internal/engine/load/record.go` 1
+
+## Reading cost, chunk 338c4ac5693e, finished 2026-12-16T14:23:14Z
+
+341845 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/iddate.go` 4
+- `data/icelandic_kennitala_test.go` 3
+- `idoperand_test.go` 3
+- `internal/builtinfunc/builtins.go` 3
+- `data/maltese_test.go` 2
+- `docs/locales/mt_MT.md` 2
+- `internal/builtinfunc/builtinfunc.go` 2
+- `internal/builtinfunc/idoperand.go` 2
+- `nationalidentificationnumber_test.go` 2
+- `DATA-LICENSES.md` 1
+
+## Reading cost, chunk 0a514233ad15, finished 2026-12-16T15:30:20Z
+
+151564 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `docs/decisions.md` 11
+- `docs/score-anchors.md` 2
+- `.dockerignore` 1
+- `CHANGELOG.md` 1
+- `data_licenses_test.go` 1
