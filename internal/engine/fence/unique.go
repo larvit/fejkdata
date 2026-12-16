@@ -87,14 +87,15 @@ func (p poolCount) of(a tree.Read) poolCount {
 	return p
 }
 
-// bindsPinned is true of a read through a name whose bind may pin a row of weight 0: any bind but
-// a plain draw of a rooted reference, such as {/weighed as k}.
+// bindsPinned is true of a read through a name whose bind may pin a row of weight 0: a bind of a
+// reference up a level or of a selected row. A plain draw, such as {/weighed as k}, never reaches
+// a row of weight 0.
 func bindsPinned(a tree.Read) bool {
 	if a.Kind() != tree.NamedRead {
 		return false
 	}
 	b := a.Named()
-	return !strings.HasPrefix(b.Ref(), "/") || grammar.HasSelector(b.Target().Tail())
+	return strings.HasPrefix(b.Ref(), "..") || grammar.HasSelector(b.Target().Tail())
 }
 
 func (p poolCount) countNode(n tree.Node) Pool {
