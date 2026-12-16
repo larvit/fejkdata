@@ -589,6 +589,23 @@ func TestAFieldNamedUniqueOutsideAColumnIsRefusedWhateverItHolds(t *testing.T) {
 	}
 }
 
+func TestUniqueIsNeverAFieldAColumnOrANameWhateverItHolds(t *testing.T) {
+	for name, template := range map[string]string{
+		"a top-level list":       `{"format":"{unique}","unique":["a"]}`,
+		"a field under a column": `{"columns":{"n":{"format":"{f}","f":{"format":"a","unique":"x"}}}}`,
+		"a column":               `{"columns":{"unique":"x"}}`,
+		"a hidden field":         `{"columns":{"n":"a"},"hidden":{"unique":"x"}}`,
+		"a name":                 `{"format":"{x as unique}{unique}","x":"a"}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, err := emptyGenerator(1).NewTemplate(template)
+			if err == nil || !strings.Contains(err.Error(), `"unique" is an option`) {
+				t.Errorf("NewTemplate = %v, want an error saying unique is an option", err)
+			}
+		})
+	}
+}
+
 func TestUniqueColumnTakesTrueOrFalseOnly(t *testing.T) {
 	for _, value := range []string{`"yes"`, "1", "null", "[true]"} {
 		_, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":{"format":"a","unique":` + value + `}}}`)
