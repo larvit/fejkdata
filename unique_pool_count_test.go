@@ -554,6 +554,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"an only child under a drawn parent":       {`{/area.spot}`, ``, true, false},
 		"a row two generations down":               {`{/zone.spot}`, ``, true, false},
 		"a row two generations below a name":       {`{/zone as z}{z.spot}`, ``, true, false},
+		"a row down two links":                     {`{/zone.area.spot}`, ``, true, false},
 		"a linked table drawn whole":               {`{/town}`, ``, true, false},
 		"a seq in a rare item":                     {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
 		"a repeat of a seq":                        {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},
@@ -567,6 +568,23 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 			got := weighed(t, dir, c.read, c.fields)
 			if !c.bound && got < 0.9*printed-0.1 || (c.exact || c.bound) && got > 1.1*printed+0.1 {
 				t.Errorf("the load weighs %.3f values as holding three quarters of the draws, and seeded draws print %.3f", got, printed)
+			}
+		})
+	}
+}
+
+// TestUniqueColumnRefusesTwoRowsOfTheOnlyRowUnderASelectedRow reads the one area under zone Y, and
+// the one spot under area A3. Each read prints one value, so a run of two rows is refused before
+// its first row.
+func TestUniqueColumnRefusesTwoRowsOfTheOnlyRowUnderASelectedRow(t *testing.T) {
+	dir := oddsTables(t)
+	for _, read := range []string{`{/zone[Y].area}`, `{/zone.area[A3].spot}`} {
+		t.Run(read, func(t *testing.T) {
+			var out strings.Builder
+			err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+read+`","unique":true}`, 2))
+			wantRefusal(t, err, `"n"`, "a run takes at most 1,", "2 rows")
+			if out.Len() != 0 {
+				t.Errorf("wrote %q before the refusal, want nothing", out.String())
 			}
 		})
 	}
