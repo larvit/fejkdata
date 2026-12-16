@@ -67,7 +67,7 @@ def counted(names: Iterable[str]) -> list[tuple[str, int]]:
 
 def firsts(candidates: list[tuple[str, str, str]]) -> list[dict[str, object]]:
 	"""The rows (name, sex, count)."""
-	rows = [{"name": name, "sex": sex, "count": n} for sex in ("f", "m") for name, n in counted(first for first, s, _ in candidates if s == sex)]
+	rows: list[dict[str, object]] = [{"name": name, "sex": sex, "count": n} for sex in ("f", "m") for name, n in counted(first for first, s, _ in candidates if s == sex)]
 	return sorted(rows, key=lambda r: (str(r["name"]), str(r["sex"])))
 
 
