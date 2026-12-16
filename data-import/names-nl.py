@@ -2,11 +2,13 @@
 
     data-import/names-nl.py [--cache DIR] [--out DIR]
 
-No open file of Dutch name counts was found: the Meertens Institute's first-name database and CBG's family-name
-database allow no reuse without permission, and the Social Insurance Bank states no licence for its baby names. The
-Electoral Council (Kiesraad) publishes under CC0 a row for each candidate in the municipal elections of 2022 and 2026,
-so this script counts the names of those rows. Candidates are adults who stood for a council, and more of them are men
-than women. Valid while no one publishes Dutch name counts under a licence the project takes.
+No open file of Dutch name counts was found. The Meertens Institute forbids reusing a substantial part of its
+databases, its first-name database among them, without permission (https://meertens.knaw.nl/disclaimer). CBG forbids
+reusing what its website holds without permission (https://cbg.nl/algemene-voorwaarden), and no licence was found for
+its family-name database or for the Social Insurance Bank's baby names. The Electoral Council (Kiesraad) publishes
+under CC0 a row for each candidate in the municipal elections of 2022 and 2026, so this script counts the names of
+those rows. Candidates are adults who stood for a council, and more of them are men than women. Valid while no one
+publishes Dutch name counts under a licence the project takes.
 
 - Rows with the same initials, tussenvoegsel, surname and town count as one candidate, so one who moved between the
   elections counts twice. The first name and the sex are each the newest list's, or an older one's where it states
@@ -17,7 +19,7 @@ than women. Valid while no one publishes Dutch name counts under a licence the p
   counts in any case and is written as most rows write it.
 - A name that fewer than 5 candidates bear is dropped, so no table holds a rare person's name. 5 is the fewest bearers
   Statbel publishes a first name with in a Belgian municipality.
-- A name that `tsv.NAME` refuses is dropped, but for the `'t` of a tussenvoegsel.
+- `tsv.NAME` checks a name with the `'t ` of a tussenvoegsel taken out, and a name it refuses is dropped.
 """
 import argparse
 import csv
@@ -41,7 +43,7 @@ CACHE = Path(__file__).resolve().parent / "cache"
 
 
 def people(files: Iterable[bytes]) -> list[tuple[str, str, str]]:
-	"""The candidates of the lists, oldest list first, each once, as (first name, sex, last name)."""
+	"""Each candidate once, as (first name, sex, last name), from lists given oldest first."""
 	seen: dict[tuple[str, ...], list[str]] = {}
 	for body in reversed(list(files)):
 		for row in csv.DictReader(io.StringIO(body.decode("utf-8-sig")), delimiter=";"):
