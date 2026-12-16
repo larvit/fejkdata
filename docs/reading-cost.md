@@ -4734,3 +4734,20 @@ Read most (opens and searches):
 - `data/lt_LT/email.json` 1
 - `data/lt_LT/person.json` 1
 - `data/nn_NO/email.json` 1
+
+## Reading cost, chunk 559060078294, finished 2026-12-16T20:19:05Z
+
+184246 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 7
+- `internal/drawstate/drawstate.go` 5
+- `internal/engine/render/render.go` 5
+- `internal/engine/render/pick.go` 4
+- `internal/engine/tree/pick.go` 4
+- `internal/engine/fence/names/pickreads.go` 3
+- `internal/engine/fence/names/route.go` 3
+- `internal/rows/pins.go` 3
+- `internal/engine/entry.go` 2
+- `internal/engine/fence/names/refusefreshdraw.go` 2
