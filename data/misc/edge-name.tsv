@@ -9,3 +9,19 @@ J	a name has at least two letters
 Lee Lee	a first name and a last name differ
 edwin porter iii	a name starts with a capital letter
 Mats Åberg Jr.	a name ends in a letter
+Orla O'Brien	an apostrophe in a name is a mistake
+Tadhg O’Brien	every apostrophe is the ASCII one
+Aubrey St. John	a dot marks an abbreviation
+Lucía de la Cruz	each word of a name starts with a capital
+Idris Vance-Okafor	a last name holds no hyphen
+Idris Vance Okafor	every word between the first and the last is a middle name
+María José Quintana Robledo	a person has one first name and one last name
+Nagy Borbála	the first word is the first name
+Solheim, Ingrid	a name holds no comma
+Ida Null	the word Null means there is no name
+Oskar True	the word True is a boolean, not a name
+Mira Test	a name with the word Test is test data
+Alma Verrinder 2nd	a name holds no digit
+Rhys McAllister	a capital only starts a word
+INGRID SOLHEIM	a name is written in mixed case
+Maximiliana Alexandrina Wilhelmina Theodora Christophersen-Featherstonehaugh-Montgomery-Worthington-Smythe	a name fits in 100 characters

@@ -15,6 +15,10 @@
 // together, so no render pairs a Volvo with a RAV4. Two linked tables would reach the same pairs
 // and add a selector that nobody asks for, and a make alone is misc.car.make.
 //
+// misc.edge-name's names are made up. Its shapes come from W3C's "Personal names around the world"
+// (https://www.w3.org/International/questions/qa-personal-names) and the articles on names that
+// kdeldycke/awesome-falsehood lists.
+//
 // misc.creditcard-test and misc.iban-test hold numbers published for testing, since a drawn
 // misc.creditcard or iban() number can reach a real card or account (goal 4.2). Each is keyed by
 // brand or by country code, one row per key. The cards are the brands' rows of Stripe's testing
