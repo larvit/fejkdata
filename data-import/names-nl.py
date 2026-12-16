@@ -13,10 +13,10 @@ publishes Dutch name counts under a licence the project takes.
 - Rows with the same initials, tussenvoegsel, surname and town count as one candidate, so one who moved between the
   elections counts twice. The first name and the sex are each the newest list's, or an older one's where it states
   none.
-- A first name is the `Roepnaam`, the name the candidate goes by, counted under the sex the list states. A candidate
-  whose rows state no sex counts no first name.
+- A first name is the `Roepnaam`, the name the candidate goes by, counted per sex. A candidate whose rows state no
+  sex counts no first name.
 - A last name is the `Tussenvoegsel` and the `Achternaam`, such as `van 't Hof`. Rows differ in capitals, so a name
-  counts in any case and is written as most rows write it.
+  counts in any case and is written as most of its candidates write it.
 - A name that fewer than 5 candidates bear is dropped, so no table holds a rare person's name. 5 is the fewest bearers
   Statbel publishes a first name with in a Belgian municipality.
 - `tsv.NAME` checks a name with the `'t ` of a tussenvoegsel taken out, and a name it refuses is dropped.

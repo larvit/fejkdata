@@ -3,11 +3,11 @@
     data-import/bsn-nl.py [--cache DIR] [--out DIR]
 
 A burgerservicenummer (BSN) is nine digits that pass the elfproef: 9×d1 + 8×d2 + … + 2×d8 − d9 divides by 11 (RvIG,
-"Logisch Ontwerp BSN"). RvIG, which keeps the numbers, publishes under CC0 the sheet "Testdataset testnummers inclusief
-omnummertabel GBA-V". Its note says to take test cases' numbers from that table, since they can never belong to a
-person, and for general tests those that open with `99999`. `bsn.tsv` holds each number opening with `99999` that passes
-the elfproef, so a draw is never a living person's number. The sheet's one `99999` number that fails it, listed for error cases, is left
-out. Valid while RvIG publishes the sheet.
+"Logisch Ontwerp BSN"). RvIG, which keeps the numbers, publishes under CC0 the spreadsheet "Testdataset testnummers
+inclusief omnummertabel GBA-V". Its note says to take test cases' numbers from that renumbering table, since they can
+never belong to a person, and for general tests those that open with `99999`. `bsn.tsv` holds each number opening with
+`99999` on the sheet "Test-BSN's" that passes the elfproef, so a draw is never a living person's number. The one such
+number there that fails it, listed for error cases, is left out. Valid while RvIG publishes the spreadsheet.
 """
 import argparse
 import io
