@@ -53,11 +53,10 @@ func (rows rowRun) write(draw drawRow, put func(row) error) error {
 // draw again. From there it draws each row from rows.state, past the run's last row too.
 //
 // A row that calls {seq()} or tick reads a counter, which holds what the rows before it left.
-// A worker can't know that, so it counts as if every row moved the counters as the first row
-// did: drawstate.Steps. A batch whose every row did move them so holds the rows that drawing in
-// order gives, and the counters before any row of it are the ones CountFrom sets, so a reader may
-// stop inside it. A batch with a row that didn't, as where a choice reaches a {seq()} in one row
-// of a thousand, is drawn again in order, with every row after it. So is a batch with a row that
+// A worker can't know that, so it counts by drawstate.Steps, which states the model. A batch
+// whose every row kept to it holds the rows that drawing in order gives, so a reader may stop
+// inside it. A batch with a row that didn't, as where a choice reaches a {seq()} in one row of a
+// thousand, is drawn again in order, with every row after it. So is a batch with a row that
 // failed, which then fails in its place.
 type rowReader struct {
 	rows    rowRun
@@ -86,11 +85,10 @@ func (r *rowReader) read() (row, error) {
 }
 
 // redraw draws row i again from rows.state, seeded for each attempt, until rows.unique admits
-// it. Each attempt starts from the counters before the row. The workers drew the later rows
-// as if every row moved the counters as the run's first row did. Where the redrawn row moved
-// them otherwise, the later rows are dropped, and drawn in order from the counters it left. Where
-// no attempt is admitted, the workers end there too, so rows.state keeps the counters the last
-// attempt left, as drawing in order does.
+// it. Each attempt starts from the counters before the row. The workers drew the later rows by
+// r.ahead.steps. Where the redrawn row broke that model, the later rows are dropped, and drawn in
+// order from the counters it left. Where no attempt is admitted, the workers end there too, so
+// rows.state keeps the counters the last attempt left, as drawing in order does.
 func (r *rowReader) redraw(i int, c *redrawnColumn) (row, error) {
 	state := r.rows.state
 	if r.ahead != nil {

@@ -34,8 +34,8 @@ type scopeGatherer struct {
 // gather binds the names of n and of every node below it. scope is the scope around n, and item
 // says n is an item of a choice.
 func (g *scopeGatherer) gather(n tree.Node, scope *tree.NameScope, item bool, where string) error {
-	if kind, opens := tree.ScopeOpenedBy(n, n == g.root, item); opens {
-		scope = tree.NewNameScope(scope, n, kind)
+	if opened, opens := tree.OpenScope(scope, n, n == g.root, item); opens {
+		scope = opened
 		g.scopes = append(g.scopes, scope)
 	}
 	switch t := n.(type) {
