@@ -690,6 +690,7 @@ func checkEachColumnHoldsItsField(t *testing.T, label string, tm *tree.Template)
 }
 
 func TestEveryRecordCarriesItsShapeOnceLoaded(t *testing.T) {
+	t.Parallel()
 	f := newShippedWhole(t, WithSeed(1), onTestDay)
 	records := 0
 	if err := load.EachNode(&f.root, "", func(label string, n tree.Node) error {

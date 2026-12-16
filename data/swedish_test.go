@@ -727,6 +727,7 @@ func TestShippedLastNameComposition(t *testing.T) {
 // docs/research/research-age-bands.md: 0-17 20.36%, 18-64 58.80%, 65-99 20.81%, 100 or more 0.028%.
 // Read on 2026-11-04, the bands are the birth years 2009-2026, 1962-2008, 1927-1961 and 1913-1926.
 func TestSwedishBirthDatesWeighAgesByPopulation(t *testing.T) {
+	t.Parallel()
 	inLayout := func(layout string) func(*testing.T, string) time.Time {
 		return func(t *testing.T, v string) time.Time {
 			born, err := time.Parse(layout, v[:min(len(v), len(layout))])
@@ -744,6 +745,7 @@ func TestSwedishBirthDatesWeighAgesByPopulation(t *testing.T) {
 		"sv_SE.personnummer-12": inLayout("20060102"), "sv_SE.person.birthdate": inLayout("2006-01-02"), "sv_SE.personnummer": shortForm,
 	} {
 		t.Run(path, func(t *testing.T) {
+			t.Parallel()
 			const draws = 200000
 			sv := shipped(t, fejkdata.WithToday(fejktest.DayOf(2026, 11, 4)))
 			bands := [4]int{}
@@ -789,6 +791,7 @@ func ageBandOfABirthYearReadIn2026(year int) int {
 // The law sets the + from the year the holder turns 100. Read on 2026-11-04, that is
 // everyone born in 1926 or before, back to 1913, age 113 being the oldest validated Swede's.
 func TestSwedishPersonnummerSpellsThePlusFromTheYearTheHolderTurns100(t *testing.T) {
+	t.Parallel()
 	today := fejktest.DayOf(2026, 11, 4)
 	sv := shipped(t, fejkdata.WithToday(today))
 	pluses := 0
@@ -1004,6 +1007,7 @@ func TestShippedSwedishBloodTypeFollowsItsShares(t *testing.T) {
 
 // A personnummer spells + from the year the holder turns 100: with today at 2026-11-04, a birth in 1926 or before.
 func TestSwedishPersonNumbersSpellItsBirthdateAndSex(t *testing.T) {
+	t.Parallel()
 	sv := shipped(t, fejkdata.WithToday(fejktest.DayOf(2026, 11, 4)))
 	person, err := sv.NewTemplate(`{/sv_SE.person as p}{p.birthdate}|{p.personnummer}|{p.samordningsnummer}|{p.sex}`)
 	if err != nil {
@@ -1609,6 +1613,7 @@ func fatalOnARowNotOpeningWith(t *testing.T, rows, want []string) {
 }
 
 func TestSwedishBankAccountOfEveryClearingNumberChecks(t *testing.T) {
+	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(1))
 	for _, r := range clearingRanges {
 		t.Run(fmt.Sprintf("%d-%d", r.first, r.last), func(t *testing.T) {

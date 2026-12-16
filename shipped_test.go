@@ -181,6 +181,7 @@ func TestEachShippedPackagesModulesRender(t *testing.T) {
 	t.Parallel()
 	for _, m := range shippedModules(t) {
 		t.Run(m.namespace, func(t *testing.T) {
+			t.Parallel()
 			manifest, err := datafiles.FS(m.fsys).Manifest()
 			if err != nil {
 				t.Fatal(err)
@@ -501,18 +502,6 @@ func TestNewMatchesErrLoadOnDataThatFailsToLoad(t *testing.T) {
 	}
 }
 
-func TestOnDemandListsAsTheWholeLoad(t *testing.T) {
-	t.Parallel()
-	paths := newShippedWhole(t).List()
-	lazy, err := New(withShipped(), WithSeed(1), onTestDay)
-	if err != nil {
-		t.Fatalf("New() = %v", err)
-	}
-	if got := lazy.List(); !reflect.DeepEqual(got, paths) {
-		t.Fatalf("List() on demand = %v, want %v", got, paths)
-	}
-}
-
 func fakesThreeTimesAsTheWholeLoad(t *testing.T, onDemand, whole *Generator, p string) {
 	t.Helper()
 	for range 3 {
@@ -524,14 +513,20 @@ func fakesThreeTimesAsTheWholeLoad(t *testing.T, onDemand, whole *Generator, p s
 	}
 }
 
-func TestOnDemandRendersAsTheWholeLoad(t *testing.T) {
+func TestOnDemandListsAndRendersAsTheWholeLoad(t *testing.T) {
 	t.Parallel()
 	a, err := New(withShipped(), WithSeed(7), onTestDay)
 	if err != nil {
 		t.Fatal(err)
 	}
 	b := newShippedWhole(t, WithSeed(7), onTestDay)
-	for _, p := range b.List() {
+	paths := b.List()
+	t.Run("List", func(t *testing.T) {
+		if got := shippedGenerator(t).List(); !reflect.DeepEqual(got, paths) {
+			t.Fatalf("List() on demand = %v, want %v", got, paths)
+		}
+	})
+	for _, p := range paths {
 		t.Run(p, func(t *testing.T) { fakesThreeTimesAsTheWholeLoad(t, a, b, p) })
 	}
 }
@@ -540,6 +535,7 @@ func TestEveryShippedCategoryLoadsAlone(t *testing.T) {
 	t.Parallel()
 	for _, p := range tree.SortedNames(shippedIndex(t)) {
 		t.Run(p, func(t *testing.T) {
+			t.Parallel()
 			f, err := New(withShipped(), WithSeed(1), onTestDay)
 			if err != nil {
 				t.Fatalf("New() = %v", err)

@@ -46,6 +46,7 @@ func uniqueValues(t *testing.T, path string, rows int) []string {
 // street, email and person, and of a person's sex beside the whole person: each holds far more
 // values than that.
 func TestLocaleUniqueColumnWritesAThousandRows(t *testing.T) {
+	t.Parallel()
 	for category, reads := range map[string][]string{
 		"address": {"{/%s.address.street}"},
 		"email":   {"{/%s.email}"},
@@ -69,6 +70,7 @@ func TestLocaleUniqueColumnWritesAThousandRows(t *testing.T) {
 }
 
 func TestLocaleEmailFillsAUniqueColumn(t *testing.T) {
+	t.Parallel()
 	eachLocale(t, ships(t, "email"), func(t *testing.T, l shippedLocale) {
 		for _, v := range uniqueValues(t, l.name+".email", 500) {
 			local, domain, ok := strings.Cut(v, "@")

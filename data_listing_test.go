@@ -10,6 +10,7 @@ import (
 const githubRenderLimit = 500 * 1024
 
 func TestDataListingIsCurrent(t *testing.T) {
+	t.Parallel()
 	kinds, err := os.ReadFile(shipped.KindsFile)
 	if err != nil {
 		t.Fatal(err)

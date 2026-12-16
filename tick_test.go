@@ -64,6 +64,7 @@ func TestTickDrawsTheJittersFirstAndLastSecond(t *testing.T) {
 }
 
 func TestTickRowsKeepAscendingPastTwoHundredNinetyTwoYears(t *testing.T) {
+	t.Parallel()
 	ticksMustAscend(t, drawTicks(t, readOn(t, fejktest.TestDay), `"{tick(2026-01-01,86400,0,'2006-01-02T15:04:05Z')}"`, 107000))
 }
 

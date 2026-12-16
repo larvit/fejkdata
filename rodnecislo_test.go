@@ -73,6 +73,7 @@ func TestBuiltinRodneCisloNeverDrawsASerialWhoseRemainderIsTen(t *testing.T) {
 }
 
 func TestBuiltinRodneCisloDrawsItsSerialEvenly(t *testing.T) {
+	t.Parallel()
 	for date, least := range map[string]int{"19680528": 880, "19300101": 950} {
 		f := emptyGenerator(43)
 		seen := map[string]bool{}

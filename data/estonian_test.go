@@ -165,6 +165,7 @@ func TestShippedEstonianPhoneLiesInARangeTheNumberingPlanAllocates(t *testing.T)
 }
 
 func TestShippedEstonianFixedPhoneDrawsEachOfItsThirtyStartsEvenly(t *testing.T) {
+	t.Parallel()
 	f := shipped(t, fejkdata.WithSeed(17))
 	starts := map[string]int{}
 	fejktest.EachDraw(200000, func() string { return fejktest.Fake(t, f, "et_EE.phone") }, func(n string) {
