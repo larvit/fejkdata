@@ -27,11 +27,32 @@ func TestDataLicensesLinesWrap(t *testing.T) {
 	}
 }
 
+func TestDataLicensesSayHowEachEntryIsRebuilt(t *testing.T) {
+	text, err := os.ReadFile("DATA-LICENSES.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range strings.Split(string(text), "\n## ")[1:] {
+		heading, _, _ := strings.Cut(entry, "\n")
+		m := licenseRebuild.FindStringSubmatch(entry)
+		if m == nil {
+			t.Errorf("DATA-LICENSES.md, %s: Rebuild: names no script and says neither hand-written nor curated", heading)
+			continue
+		}
+		if m[1] != "" {
+			if _, err := os.Stat(m[1]); err != nil {
+				t.Errorf("DATA-LICENSES.md, %s: Rebuild: %v", heading, err)
+			}
+		}
+	}
+}
+
 var (
-	licenseFiles = regexp.MustCompile("(?ms)^- Files: (.*?)^- ")
-	sourceWord   = regexp.MustCompile(`[^\s,;:()]+`)
-	properWord   = regexp.MustCompile(`^\p{Lu}|\d`)
-	possessive   = regexp.MustCompile(`['’]s?$`)
+	licenseRebuild = regexp.MustCompile("(?m)^- Rebuild: (?:`(data-import/[^` ]+)[^`]*`|hand-written|curated)")
+	licenseFiles   = regexp.MustCompile("(?ms)^- Files: (.*?)^- ")
+	sourceWord     = regexp.MustCompile(`[^\s,;:()]+`)
+	properWord     = regexp.MustCompile(`^\p{Lu}|\d`)
+	possessive     = regexp.MustCompile(`['’]s?$`)
 )
 
 // licenseEntries is the text of each DATA-LICENSES.md entry, by every rows file it covers. An entry
