@@ -1,6 +1,7 @@
 package builtinfunc
 
 import (
+	"slices"
 	"strconv"
 	"time"
 
@@ -20,10 +21,15 @@ const (
 
 // Words are the texts an operand of need may print, nil where need asks for no word.
 func Words(need Need) []string {
-	if need == NeedsIsland {
-		return []string{"Malta", "Gozo"}
+	if need != NeedsIsland {
+		return nil
 	}
-	return nil
+	var islands []string
+	for island := range identityCardLetters {
+		islands = append(islands, island)
+	}
+	slices.Sort(islands)
+	return islands
 }
 
 const IDDateLayout = "20060102"
