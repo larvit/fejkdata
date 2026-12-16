@@ -3337,3 +3337,103 @@ Mid A, decided by:
 Inherited architect, decided by:
 
 - Locality: `data-import/recalled_names.py:28` `ranked`: the rule that weighs a published top list and then recalled names had two copies and has one, so changing it is one edit
+
+## 2026-12-16T09:29:26Z, PR #678 at b3ad74c1
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7 | 5.5 | 6 | 6.5 | 6 |
+| Mid A | 7 | 6 | 6.5 | 6.5 | 6.5 |
+| Maintainability senior | 7 | 5.5 | 6 | 6 | 6 |
+| Inherited architect | 7 | 6 | 6 | 6.5 | 6.5 |
+| Mean | 7.00 | 5.75 | 6.13 | 6.38 | 6.25 |
+
+Junior A, hardest first:
+
+- Locality, Shape: `internal/engine/render/pick.go:13` `readUnder`: frames, scopes, picks, levels and slots to hold at once, and the load numbers the slots in another package
+- Locality: `rowrun.go:94` `rowReader.redraw`: batches drawn ahead, predicted `{seq()}` counters and the unique redraw meet in one reader
+- Locality, Shape: `internal/engine/fence/unique.go:109` `poolCount.count`: a value receiver whose `memo`, `inside` and `names` are shared and changed out of sight
+- Self-sufficiency: `internal/engine/fence/names/refusefreshdraw.go:19` `refuseFreshDraw`: the exception in `rendersField` needs a worked example
+- Locality: `run.go:303` `runOf.dryLoaded`: an error's class is decided by matching its text
+- Shape: `cli/dataset.go:117` `invocation.datasetTemplate`: about ten `xxxSet` flags on copies that value receivers return
+- Locality: `internal/engine/lazy.go:131` `loadReached`: the queue grows while it is processed, and `needs` mixes three kinds of entry
+- Locality: `internal/drawstate/drawstate.go:93` `State.Rows`: shares the counters map with its parent, and `FixRow` changes a draw far away in `rows`
+
+Mid A, hardest first:
+
+- Locality: `internal/engine/tree/pick.go:82` `PlacedRead`: the pick-key rule holds only because the load's walk mirrors render's, across three packages
+- Locality, Self-sufficiency: `internal/engine/fence/names/routewalk.go:51` `routeWalk.walk`: a third walk that must mirror render, and nothing at the place shows the rule set is complete
+- Locality, Self-sufficiency: `rowrun.go:94` `rowReader.redraw`: concurrency, counter state and the uniqueness retry in about 150 lines, with the invariant spread over two packages
+- Locality: `internal/engine/render/path.go:64` `drawAcrossTables`: two states and pins carried down, over a `pin` that relies on a precondition in prose
+- Locality: `internal/engine/lazy.go:131` `loadReached`: the queue grows while drained and `needs` over-approximates on purpose
+- Shape: `cli/template.go:25` `template`: reassigns its own value receiver inside an if-init
+- Shape, Locality: `run.go:303` `dryLoaded`: classifies an error by its text
+- Shape: `internal/builtinfunc/builtinfunc.go:28` `builtin`: about twelve optional function fields define a builtin's behaviour
+
+Maintainability senior, hardest first:
+
+- Locality, Shape: `internal/engine/fence/unique.go:109` `poolCount.count`: passed by value with shared maps and a shared `*namesRead`, and its protocol with `recall` is split over two files
+- Shape: `internal/engine/fence/unique.go:157` `descentOf`: steps back two at a time on an assumption about the steps that it never states
+- Locality, Self-sufficiency: `rowrun.go:94` `rowReader.redraw`: `next`, `batch`, `ahead`, `stopped` and `before` interlock, and the counter model lives in `drawstate`
+- Locality, Shape: `internal/drawstate/drawstate.go:93` `State.Rows`: returns a state that aliases the caller's counters map
+- Locality, Self-sufficiency: `run.go:303` `runOf.dryLoaded`: depends on the wording of errors made elsewhere, which no comment there calls load-bearing
+- Self-sufficiency: `internal/engine/render/pick.go:11` `readUnder`: needs the glossary in `internal/engine/doc.go` open beside it
+- Shape: `internal/engine/render/path.go:64` `drawAcrossTables`: a two-state walk whose helper works on a nil receiver
+- Locality: `internal/engine/lazy.go:131` `loadReached`: changes the tree from what look like read paths, safe only by a convention a comment states
+
+Inherited architect, would restructure first:
+
+- Shape, Navigation: `rowrun.go:12` `rowRun`: `rowrun.go` and `runrows.go` are near-anagrams for different jobs, and the root package mixes the API with the run machinery
+- Locality: `internal/drawstate/drawstate.go:162` `FixRow`: a fixed row keyed by path string, set in `run.go` and read in `Table.Draw`
+- Self-sufficiency: `runrows.go:111` `errReadRows`: names 512 MB in every build though only the wasm build has that limit
+- Locality: `README.md:3109` "Adding a locale": a new locale touches eight places
+- Shape: `internal/engine/doc.go:23` package doc: `internal/` holds 16 folders, six of one or two files, and the README's Layout leaves out `internal/mistakes`
+- Shape: `run.go:19` `Emit`: one run member is called template, entry, emit and category
+
+## 2026-12-16T09:31:32Z, PR #678 rerun at b3ad74c1
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7.5 | 6 | 6.5 | 7 | 6.5 |
+| Mid A | 7 | 5.5 | 6.5 | 6.5 | 6 |
+| Maintainability senior | 7 | 5.5 | 6 | 6.5 | 6 |
+| Inherited architect | 7 | 6 | 6 | 7 | 6.5 |
+| Mean | 7.13 | 5.75 | 6.25 | 6.75 | 6.25 |
+
+Junior A, hardest first:
+
+- Shape, Self-sufficiency: `internal/engine/fence/unique.go:546` `lineWeights`: `up`, `known` and `descentOf`'s steps back two at a time run through three helpers, and the comment gives only the idea
+- Self-sufficiency: `internal/engine/fence/namesread.go:67` `within`: its bounds can't be checked without the walk of a read's levels
+- Locality: `internal/engine/fence/namesread.go:160` `recall`: every copy of `poolCount` shares one `*namesRead`, so reads change out of sight under memo hits
+- Locality: `rowrun.go:94` `redraw`: the redraw, the workers' counters and the early end of the workers meet here
+- Locality: `internal/runplan/runplan.go:37` `Plan`: nine maps filled by a fixpoint in another file
+- Shape: `uniquerows.go:162` `refuseRedrawn`: a search over a slice of closures whose names `most`, `held` and `holding` blur together
+
+Mid A, hardest first:
+
+- Self-sufficiency: `internal/engine/fence/namesread.go:67` `nameRead.within`: a one-line test over levels, draws and up-steps defined elsewhere, in a comment's private dialect
+- Locality: `internal/engine/fence/unique.go:122` `countAlone`: `poolCount` is passed by value but its maps and `namesRead` are shared and changed underneath
+- Shape: `internal/engine/fence/unique.go:157` `descentOf`: steps back two at a time, explained only by `reachOf` and `drawAfter`
+- Locality: `rowrun.go:94` `rowReader.redraw`: unique redraws mix with workers that guess the counters ahead
+- Locality: `internal/engine/fence/names/refusedrawnapart.go:39` `sharedDraw`: needs helpers from sibling files, and its four exits are half explained
+- Locality: `internal/runplan/runplan.go:37` `Plan`: nine parallel maps filled to a fixed point by `inherit`
+- Locality: `run.go:303` `dryLoaded`: sorts errors by their text
+- Shape: `internal/engine/fence/namesread.go:30` `nameRead`: the name is two different types in `fence` and `fence/names`
+
+Maintainability senior, hardest first:
+
+- Self-sufficiency: `internal/engine/fence/namesread.go:67` `nameRead.within`: packs levels, draws and step-ups into one test that needs pick levels rebuilt from two other packages
+- Locality: `internal/engine/fence/unique.go:109` `poolCount.count`: whether a node weighs as certain depends on which read got there first
+- Shape: `internal/engine/fence/unique.go:157` `descentOf`: walks back over step pairs, clear only after `reachOf` and `drawAfter`
+- Locality: `rowrun.go:94` `rowReader.redraw`: restores counters, may abandon the workers, and shares counter state with them
+- Locality: `run.go:303` `dryLoaded`: a reworded message would silently change which errors count as the entry's own
+- Shape: `internal/engine/fence/unique.go:474` `ownColumnReads`: two units share the name, and `fence.poolCount` and `load.valueWalk` are two walks of what a column prints that must agree
+- Self-sufficiency: `internal/engine/fence/names/route.go:31` `route`: needs the five-rule list in `rules.go` open beside it
+
+Inherited architect, would restructure first:
+
+- Shape: `internal/engine/fence/unique.go:61` `WeighPool`: a probability model under the name "fence", which reads as a check
+- Locality, Shape: `internal/engine/fence/unique.go:122` `countAlone`: odds counted over pins and step-downs, where weighing fixes pile up
+- Locality: `internal/engine/render/table.go:9` `followStep`: a new step kind touches tree, load, fence and render, and one pick's state is split over three packages
+- Shape: `internal/engine/doc.go:16` package doc: `internal` holds 16 folders and `fence` 19 entries
+- Navigation: `README.md:2715` "Layout": accurate but 2,700 lines down, and it leaves out `internal/mistakes`
