@@ -16,6 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 01a27f2d-d00c-7159-957e-13c94638486d | 0.10.0 |  | question | **Decide whether `pt_PT`'s recalled last names may keep an order that follows an unlicensed study's.** | 1 | 2 | 2 | 3 | 2 | 4.1 by 2 | 12.3 |
 | 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
 | 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
@@ -379,6 +380,23 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
+
+### 01a27f2d-d00c-7159-957e-13c94638486d. Decide whether `pt_PT`'s recalled last names may keep an order that follows an unlicensed study's.
+
+`data/pt_PT/last-name.tsv` is built by `data-import/names-pt.py` from a language model's recall, as AGENTS.md's project principle on name tables with no open count file asks. It takes none of any study's counts, only estimated weights by rank.
+
+A reviewer found that the commonest recalled names, roughly the first 55, follow nearly rank for rank the order of a study by Sociedade Portuguesa de Informação Económica, reprinted at https://pt.wikipedia.org/wiki/Lista_dos_cem_apelidos_mais_frequentes_em_Portugal. No licence for that study was found.
+
+The question: may this order ship in the MIT-licensed project, or might the EU database right cover it?
+
+Recommendation: keep it, since which surnames are commonest is general knowledge the recall holds, and no count is taken. The other option: weigh the commonest recalled surnames so their order does not follow the study's, or weigh them evenly.
+
+The files below change only if the answer is to change the order.
+
+Touches:
+
+- `data-import/names-pt.py`
+- `data/pt_PT/last-name.tsv`
 
 ### 30. Draw `username`'s first and last names from each locale's name tables.
 
