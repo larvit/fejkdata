@@ -2577,6 +2577,35 @@ nn_NO.word.noun	string
 nn_NO.word.noun.definite
 nn_NO.word.verb	string
 nn_NO.word.verb.present
+pt_PT.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+pt_PT.first-name.count	string
+pt_PT.first-name.name	string
+pt_PT.first-name.sex	string
+pt_PT.last-name	format "{name}"	key name	weight count	columns name count
+pt_PT.last-name.count	string
+pt_PT.last-name.name	string
+pt_PT.nif	format "{int(1,3)}{digits(7)}{nif()}"
+pt_PT.person	format "{prefix}{first} {last}"	reads pt_PT.first-name pt_PT.last-name	columns first last prefix sex
+pt_PT.person.first	string
+pt_PT.person.last	string
+pt_PT.person.prefix	string null
+pt_PT.person.sex	string
+pt_PT.sex	format "{name}"	key code	name name	weight count	columns code name count
+pt_PT.sex.code	string
+pt_PT.sex.count	string
+pt_PT.sex.first-name
+pt_PT.sex.first-name.count
+pt_PT.sex.first-name.name
+pt_PT.sex.first-name.sex
+pt_PT.sex.name	string
+pt_PT.sex.title
+pt_PT.sex.title.name
+pt_PT.sex.title.sex
+pt_PT.sex.title.share
+pt_PT.title	format "{name}"	name name	weight share	parent sex	columns name sex share
+pt_PT.title.name	string
+pt_PT.title.sex	string
+pt_PT.title.share	string
 sv_SE.address	format "{/geo.SE.address as a}{a}"	reads geo.SE.address	columns street street-number postal-code locality municipality region
 sv_SE.address.locality	string
 sv_SE.address.municipality	string
