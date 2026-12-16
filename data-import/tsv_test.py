@@ -1,4 +1,6 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import tsv
 
@@ -13,6 +15,16 @@ class Name(unittest.TestCase):
 		for name in ["O", "A B", "Anna B", "J-P", "O'", "'BRIEN", "O'B", "Jean P", "O''BRIEN"]:
 			with self.subTest(name):
 				self.assertFalse(tsv.NAME.match(name))
+
+
+class Write(unittest.TestCase):
+	def test_only_a_column_named_blank_holds_an_empty_cell(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			out = Path(folder) / "t.tsv"
+			tsv.write(out, ("code", "tld"), [{"code": "EH", "tld": ""}], blank=("tld",))
+			self.assertEqual(out.read_text(encoding="utf-8"), "code\ttld\nEH\t\n")
+			with self.assertRaises(ValueError):
+				tsv.write(out, ("code", "tld"), [{"code": "", "tld": ".se"}], blank=("tld",))
 
 
 class Common(unittest.TestCase):
