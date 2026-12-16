@@ -33,8 +33,9 @@ earlier, such as an immigrant, also holds a `32` code in the register, which fej
 program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `{personaskods(d)}` prints a whole code for the `YYYYMMDD` date that `d` reads, since the date decides the century digit
-and whether the code starts with `32`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call within those years
-or a `born` call, each written `YYYYMMDD`. A `born` day outside those years prints no code. `d` is a field, path or name, never a call. The template below binds the `birth` field of `lv_LV.personas-kods` as `b`, prints it and prints
+and whether the code starts with `32`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call between fixed days
+of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`. Where a `born` call or a
+`date` call counted from today draws a day outside 1800 to 2099, it prints no code. `d` is a field, path or name, never a call. The template below binds the `birth` field of `lv_LV.personas-kods` as `b`, prints it and prints
 the code of the same date:
 
 ```json
