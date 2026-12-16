@@ -109,14 +109,13 @@ func compileFields(m map[string]any, pos position) (fields map[string]tree.Node,
 		written = compileColumn
 	}
 	fields = make(map[string]tree.Node, len(m))
-	if err := compileFieldsInto(fields, m, pos, true, written); err != nil {
-		return nil, nil, err
-	}
+	writtenErr := compileFieldsInto(fields, m, pos, true, written)
 	hidden, hasHidden := m["hidden"]
 	if !hasHidden {
-		return fields, nil, nil
+		return fields, nil, writtenErr
 	}
-	if hiddens, err = compileHidden(fields, hidden, pos); err != nil {
+	hiddens, hiddenErr := compileHidden(fields, hidden, pos)
+	if err := errors.Join(writtenErr, hiddenErr); err != nil {
 		return nil, nil, err
 	}
 	return fields, hiddens, nil
@@ -139,28 +138,39 @@ func compileHidden(fields map[string]tree.Node, hidden any, pos position) (map[s
 }
 
 // compileFieldsInto compiles each field of raw into fields with compile, skipping the options where
-// skipOptions and refusing them otherwise.
+// skipOptions and refusing them otherwise. It reports every field it refuses.
 func compileFieldsInto(fields map[string]tree.Node, raw map[string]any, pos position, skipOptions bool, compile func(any, position) (tree.Node, error)) error {
+	var errs []error
 	for _, k := range tree.SortedNames(raw) {
-		if isOption(k) {
-			if skipOptions {
-				continue
-			}
-			return fmt.Errorf("hidden holds fields, and %s; name the field otherwise", optionPhrase(k))
-		}
-		if err := grammar.CheckIdentifier(k); err != nil {
-			return fmt.Errorf("field %w", err)
-		}
-		if _, twice := fields[k]; twice {
-			return fmt.Errorf("field %q is in hidden and outside it; write it once", k)
-		}
-		n, err := compile(raw[k], pos)
+		n, err := compileField(fields, k, raw[k], pos, skipOptions, compile)
 		if err != nil {
-			return fmt.Errorf("field %q: %w", k, err)
+			errs = append(errs, err)
+		} else if n != nil {
+			fields[k] = n
 		}
-		fields[k] = n
 	}
-	return nil
+	return errors.Join(errs...)
+}
+
+// compileField compiles the field k, which is nil where k is an option to skip.
+func compileField(fields map[string]tree.Node, k string, v any, pos position, skipOptions bool, compile func(any, position) (tree.Node, error)) (tree.Node, error) {
+	if isOption(k) {
+		if skipOptions {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("hidden holds fields, and %s; name the field otherwise", optionPhrase(k))
+	}
+	if err := grammar.CheckIdentifier(k); err != nil {
+		return nil, fmt.Errorf("field %w", err)
+	}
+	if _, twice := fields[k]; twice {
+		return nil, fmt.Errorf("field %q is in hidden and outside it; write it once", k)
+	}
+	n, err := compile(v, pos)
+	if err != nil {
+		return nil, fmt.Errorf("field %q: %w", k, err)
+	}
+	return n, nil
 }
 
 // repeatOf reads a template's "repeat" (default 1): how many times its format
