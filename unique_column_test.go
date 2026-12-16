@@ -513,6 +513,39 @@ func TestUniqueColumnWeighsTheCellsOfANamesRowAsOneDraw(t *testing.T) {
 	}
 }
 
+// TestUniqueColumnWeighsARowDrawnUnderTheParentRowANameHolds draws a family name under the sex of
+// the given name g holds, as a locale's person does. Under each sex, the heavy family name is drawn
+// in 9 draws of 10. The load weighs each family name by its share under its own sex, whichever sex
+// g holds, so each given name beside a heavy family name weighs 0.0015 of a draw, and 500 of them
+// hold three quarters.
+func TestUniqueColumnWeighsARowDrawnUnderTheParentRowANameHolds(t *testing.T) {
+	given, family := "name\tsex\n", "name\tsex\tw\n"
+	for _, sex := range []string{"f", "m"} {
+		for i := range 300 {
+			given += fmt.Sprintf("g%s%d\t%s\n", sex, i, sex)
+		}
+		family += fmt.Sprintf("heavy-%s\t%s\t90\n", sex, sex)
+		for i := range 10 {
+			family += fmt.Sprintf("f%s%d\t%s\t1\n", sex, i, sex)
+		}
+	}
+	dir := writeFiles(t, map[string]string{
+		"sex.json":    `{"rows":"sex.tsv","format":"{code}","key":"code"}`,
+		"sex.tsv":     "code\nf\nm\n",
+		"given.json":  `{"rows":"given.tsv","format":"{name}","parent":"sex"}`,
+		"given.tsv":   given,
+		"family.json": `{"rows":"family.tsv","format":"{name}","parent":"sex","weight":"w"}`,
+		"family.tsv":  family,
+	})
+	template := func(repeat int) string {
+		return uniqueColumn(`{"format":"{/given as g}{g.name} {g..sex.family.name}","unique":true}`, repeat)
+	}
+	var out strings.Builder
+	wantRefusal(t, newGenerator(t, dir).Write(&out, template(502)), `"n"`, "a run takes at most 501,", "502 rows")
+	rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir), template(501)), "\n"), "\n")[1:]
+	wantAllDifferent(t, rows)
+}
+
 func TestUniqueColumnWeighsARepeatThatOnlySometimesPrintsASeq(t *testing.T) {
 	column := `{"format":"{c}","repeat":2,"c":[{"format":"a","weight":1000000},"{seq()}"],"unique":true}`
 	var out strings.Builder

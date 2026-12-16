@@ -515,31 +515,33 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	for name, c := range map[string]struct {
 		read, fields string
-		// exact is set where the load weighs the read's values as a draw does. Elsewhere it
-		// spreads some of them evenly, which can weigh them more evenly than a draw does.
-		exact bool
+		// exact is set where the load weighs the read's values as a draw does, and bound where
+		// it weighs them as a draw does or less evenly. Elsewhere it spreads some of them evenly,
+		// which can weigh them more evenly than a draw does.
+		exact, bound bool
 	}{
-		"an item's weight":                         {`{w}`, `,"w":` + weighted, true},
-		"a repeat of 0 prints one text":            {`{t}{w}`, `,"t":[{"format":"{v}","v":["p","q"],"repeat":0}],"w":` + weighted, true},
-		"an item of weight 0 is never drawn":       {`{w}`, `,"w":["x","y",{"format":"z","weight":0},{"format":"u","weight":4}]`, true},
-		"a table's row weights":                    {`{/heavy}`, ``, true},
-		"a column the format doesn't read":         {`{/spare}`, ``, true},
-		"a template cell read twice draws twice":   {`{/twice}`, ``, true},
-		"a name's bind prints where it is read":    {`{w as k}{k}`, `,"w":` + weighted, true},
-		"a name read twice prints one value twice": {`{w as k}{k}{k}`, `,"w":` + weighted, true},
-		"a format reads its row beside a category": {`{/lettered-heavy}`, ``, true},
-		"a table row read through a name":          {`{/heavy as r}{r}`, ``, true},
-		"alternatives are drawn evenly":            {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true},
-		"a where clause keeps the odds it passes":  {`{w where length 1}`, `,"w":[{"format":"x","weight":7},{"format":"y","weight":2},"z","zz"]`, true},
-		"a where clause that reads a name":         {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false},
-		"a where clause's fallback":                {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false},
-		"a unique draw's second member":            {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false},
-		"a selected row":                           {`{/picked[Beta].code}`, ``, false},
-		"a name bound to a selected row":           {`{/picked[Beta] as r}{r.code}`, ``, false},
-		"a linked row under its parent":            {`{/region.town}`, ``, false},
-		"a linked table drawn whole":               {`{/town}`, ``, false},
-		"a seq in a rare item":                     {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true},
-		"a repeat of a seq":                        {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true},
+		"an item's weight":                         {`{w}`, `,"w":` + weighted, true, false},
+		"a repeat of 0 prints one text":            {`{t}{w}`, `,"t":[{"format":"{v}","v":["p","q"],"repeat":0}],"w":` + weighted, true, false},
+		"an item of weight 0 is never drawn":       {`{w}`, `,"w":["x","y",{"format":"z","weight":0},{"format":"u","weight":4}]`, true, false},
+		"a table's row weights":                    {`{/heavy}`, ``, true, false},
+		"a column the format doesn't read":         {`{/spare}`, ``, true, false},
+		"a template cell read twice draws twice":   {`{/twice}`, ``, true, false},
+		"a name's bind prints where it is read":    {`{w as k}{k}`, `,"w":` + weighted, true, false},
+		"a name read twice prints one value twice": {`{w as k}{k}{k}`, `,"w":` + weighted, true, false},
+		"a format reads its row beside a category": {`{/lettered-heavy}`, ``, true, false},
+		"a table row read through a name":          {`{/heavy as r}{r}`, ``, true, false},
+		"alternatives are drawn evenly":            {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true, false},
+		"a where clause keeps the odds it passes":  {`{w where length 1}`, `,"w":[{"format":"x","weight":7},{"format":"y","weight":2},"z","zz"]`, true, false},
+		"a where clause that reads a name":         {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false, false},
+		"a where clause's fallback":                {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false, false},
+		"a unique draw's second member":            {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false, false},
+		"a selected row":                           {`{/picked[Beta].code}`, ``, false, false},
+		"a name bound to a selected row":           {`{/picked[Beta] as r}{r.code}`, ``, false, false},
+		"a linked row under its parent":            {`{/region.town}`, ``, false, true},
+		"a linked row under a name's parent row":   {`{/town as t}{t..region.town}`, ``, false, true},
+		"a linked table drawn whole":               {`{/town}`, ``, true, false},
+		"a seq in a rare item":                     {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
+		"a repeat of a seq":                        {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			var out strings.Builder
@@ -548,7 +550,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 			}
 			printed := likeliestPrinted(csvRows(out.String()), 0.75)
 			got := weighed(t, dir, c.read, c.fields)
-			if got < 0.9*printed-0.1 || c.exact && got > 1.1*printed+0.1 {
+			if !c.bound && got < 0.9*printed-0.1 || (c.exact || c.bound) && got > 1.1*printed+0.1 {
 				t.Errorf("the load weighs %.3f values as holding three quarters of the draws, and seeded draws print %.3f", got, printed)
 			}
 		})

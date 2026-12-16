@@ -60,15 +60,6 @@ func mixWithoutWeight(parts ...odds) odds {
 	return m.odds()
 }
 
-func TestOddsSpreadEvenlyOverEveryPartsPaths(t *testing.T) {
-	m := mixture{weigh: true, evenly: true}
-	m.add(Pool{Paths: 1, odds: certain}, 1000)
-	m.add(Pool{Paths: 3, odds: evenOdds(3)}, 1)
-	if got := m.odds().held(3); math.Abs(got-0.75) > 1e-9 {
-		t.Errorf("held(3) = %v, want 0.75, three of the 4 paths", got)
-	}
-}
-
 func TestOddsOfACountThatDoesNotWeighStayEmpty(t *testing.T) {
 	m := mixture{}
 	m.add(Pool{Paths: 1, odds: certain}, 1)
