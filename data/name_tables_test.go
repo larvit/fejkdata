@@ -54,7 +54,7 @@ func lastNameCounts(t *testing.T, locale string) map[string]int {
 }
 
 func TestNameTablesOfCountedBearersHoldNoNameUnderFiveBearers(t *testing.T) {
-	for _, locale := range []string{"en_US", "fi_FI", "fr_FR", "sv_SE"} {
+	for _, locale := range []string{"en_US", "fi_FI", "fr_FR", "pl_PL", "sv_SE"} {
 		for _, file := range []string{"first-name", "last-name"} {
 			t.Run(locale+"/"+file, func(t *testing.T) {
 				for sex, names := range nameCounts(t, locale, file) {
@@ -70,7 +70,7 @@ func TestNameTablesOfCountedBearersHoldNoNameUnderFiveBearers(t *testing.T) {
 }
 
 func TestNameTablesOfCountedBearersHoldUnder60000RowsEach(t *testing.T) {
-	for _, locale := range []string{"en_US", "fi_FI", "fr_FR", "sv_SE"} {
+	for _, locale := range []string{"en_US", "fi_FI", "fr_FR", "pl_PL", "sv_SE"} {
 		for _, file := range []string{"first-name", "last-name"} {
 			t.Run(locale+"/"+file, func(t *testing.T) {
 				var rows int
