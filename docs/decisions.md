@@ -106,7 +106,7 @@ template that parses as a JSON object, array, string or `null` is its JSON, so i
 is dropped, as `encoding/json` drops it. `null` stays JSON, since it is how a template
 renders nothing. A bare number or boolean gains nothing from the JSON reading, so it is a
 format string, and `echo 42` prints its newline as `echo x` does (goal 5.1).
-Valid while `encoding/json` drops that padding and a format string renders it.
+Valid while one input takes both a JSON template and a format string.
 
 ## `FakeTemplate` and `NewTemplate` both stay
 
@@ -270,7 +270,7 @@ consumer's `sv_SE/person.json` is what every shipped reference into `person` rea
 `New` fails on shipped data the consumer never wrote when that file lacks a field those
 references read. Accepted: overriding is the point of layering, the error names the
 reference and the field, and the fix is the consumer's file carrying the fields the
-shipped tree reads. Valid while references bind against the merged tree.
+shipped tree reads. Valid while replacing shipped data is what a `--data-path` category is for.
 
 A `--data-path` category replaces a shipped one without saying so, against goal 11.3, until `todo.md` item 181 ends it.
 
@@ -321,7 +321,7 @@ refuses them there too. Valid while nobody writes a divisor such as `b*c` with `
 
 `{upper(2)}` is two letters, `{uppercase(x)}` is `x` upper-cased; one name for both
 would turn on whether the argument looks like a number.
-Valid while a sample and a transform each take one argument, so one name would read two ways.
+Valid while a sample takes a length where a transform takes a value, as `{upper(2)}` and `{uppercase(x)}` do.
 
 ## A record is a template seen as columns; a Go struct is the one second schema
 
@@ -347,7 +347,7 @@ The fields an embedded struct promotes are the struct's own — `e.First`, as
 `encoding/json` and SQL mappers read them — so they are columns of its record and share
 its names: one tag may bind `{/person as p}{p.first}` and another read `{p.sex}` (goal 4.3),
 while a path tag draws afresh as `{/path}` does (goal 5.2).
-Valid while `encoding/json` reads a promoted field as the struct's own.
+Valid while `New` is given no caller type, and callers expect the columns a SQL mapper would read.
 
 A tagged field that
 another field hides is refused, not dropped. A named
@@ -652,7 +652,7 @@ promise that the data never will. Valid while goal 12.1 stands.
 `misc.httpmethod`, `misc.port`, `misc.httpstatus`, `misc.mimetype` and `misc.tld` weigh
 every row alike, so GET is a ninth of the methods drawn. Where a register publishes a
 frequency it is read, as `misc.timezone` reads GeoNames populations and
-`sv_SE.first-name` SCB bearers. Valid while these registers publish no frequency.
+`sv_SE.first-name` SCB bearers. Valid while the registers behind those five `misc` tables publish no frequency.
 
 ## `List` advertises direct descents only
 
