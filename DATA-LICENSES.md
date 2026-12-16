@@ -1501,12 +1501,14 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [Počet občanov mesta Prešov podľa krstných mien (k aktuálnemu dátumu)](https://data.gov.sk/set/757d6495-220d-480d-9fa5-7abadee2297b),
   Trenčín's [Počet občanov podľa krstných mien](https://data.gov.sk/set/accd3a38-aa91-4791-b63c-da32ee475b41)
   and Zvolen's [MU ZV - Počet občanov podľa krstných mien](https://data.gov.sk/set/0927412d1957a8c3f4b3c387726f1d40),
-  read on 16 December 2026. A name's count is its sum over the three towns
-- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Zvolen states it for the
-  authors' work and the original database, and CC0 1.0 for the database
+  read on 16 December 2026. A name's count is its sum over the three towns, and a name that fewer
+  than 5 of their residents of one sex bear is left out
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Zvolen states it for its
+  authored work and its original database, and CC0 1.0 for its database right
 - Attribution: "Source: Mesto Prešov, Mesto Trenčín and Mesto Zvolen", the three datasets' titles and
   links, the licence's name and link, and that the data was changed: the counts are summed over the
-  towns, runs of spaces are made one, and entries that are no name are left out
+  towns, runs of spaces are made one, `’` is written `'`, and labels that are not names and names with
+  fewer than 5 bearers are left out
 - Rebuild: `data-import/names-sk.py`
 
 ## `sk_SK/last-name.tsv`
@@ -1514,11 +1516,13 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source: the residents of two towns by surname and sex, as each town publishes them: Prešov's
   [Počet občanov mesta Prešov podľa priezvísk (k aktuálnemu dátumu)](https://data.gov.sk/set/72f7ac3b-b6b7-4997-a519-af2d1dcc307d)
   and Trenčín's [Počet občanov podľa priezvisk](https://data.gov.sk/set/207dbb82-0a00-4aff-bcd7-0f716089b050),
-  read on 16 December 2026. A name's count is its sum over the two towns
+  read on 16 December 2026. A name's count is its sum over the two towns, and a name that fewer than
+  5 of their residents of one sex bear is left out
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: "Source: Mesto Prešov and Mesto Trenčín", the two datasets' titles and links, the
   licence's name and link, and that the data was changed: the counts are summed over the towns, runs
-  of spaces are made one, and entries that are no name are left out
+  of spaces are made one, `’` is written `'`, and labels that are not names and names with fewer than
+  5 bearers are left out
 - Rebuild: `data-import/names-sk.py`
 
 ## `sk_SK/rodne-cislo.json`
@@ -1527,10 +1531,12 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   [demo_pjan](https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table), "Population
   on 1 January by age and sex", for Slovakia in 2025: 5,418,172 people aged 0 to 99, 1,025,875 of them
   under 18, 3,374,851 aged 18 to 64 and 1,017,446 aged 65 to 99, read on 16 December 2026
-- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as Eurostat's [copyright
-  notice](https://ec.europa.eu/eurostat/help/copyright-notice) states
+- Licence: Eurostat's [copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice)
+  authorises reuse of its data where the source is acknowledged
 - Attribution: "Source: Eurostat,
-  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026"
+  https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026", that the
+  data was changed, the single years of age being summed into three bands, and that Eurostat is not
+  responsible for the change
 - Rebuild: hand-written
 
 ## `sv_SE/bankaccount.tsv`

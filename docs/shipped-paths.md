@@ -2967,35 +2967,35 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `sk_SK.first-name.count` | real | `1024` | the town registers of Prešov, Trenčín and Zvolen |
 | `sk_SK.first-name.name` | real | `Ľubomír` | the town registers of Prešov, Trenčín and Zvolen |
 | `sk_SK.first-name.sex` | real | `m` | the town registers of Prešov, Trenčín and Zvolen |
-| `sk_SK.last-name` | real | `Špyrková` | the town registers of Prešov and Trenčín |
-| `sk_SK.last-name.count` | real | `4` | the town registers of Prešov and Trenčín |
-| `sk_SK.last-name.name` | real | `Špyrková` | the town registers of Prešov and Trenčín |
-| `sk_SK.last-name.sex` | real | `f` | the town registers of Prešov and Trenčín |
-| `sk_SK.person` | real, invented | `Jana Žigová` | real first and last names from the locale's name tables; the pairing is invented |
+| `sk_SK.last-name` | real | `Špes` | the town registers of Prešov and Trenčín |
+| `sk_SK.last-name.count` | real | `18` | the town registers of Prešov and Trenčín |
+| `sk_SK.last-name.name` | real | `Špes` | the town registers of Prešov and Trenčín |
+| `sk_SK.last-name.sex` | real | `m` | the town registers of Prešov and Trenčín |
+| `sk_SK.person` | real, invented | `Janka Žigová` | real first and last names from the locale's name tables; the pairing is invented |
 | `sk_SK.person.first` | real | `Rastislav` | the town registers of Prešov, Trenčín and Zvolen |
-| `sk_SK.person.last` | real | `Mamrilla` | the town registers of Prešov and Trenčín |
+| `sk_SK.person.last` | real | `Makula` | the town registers of Prešov and Trenčín |
 | `sk_SK.person.prefix` | real | `Mgr. ` | Slovak Wikipedia's list of academic titles |
-| `sk_SK.person.sex` | real | `muž` | Eurostat's table demo_pjan |
+| `sk_SK.person.sex` | real | `muž` | the sex of the drawn first name's row, in the town registers of Prešov, Trenčín and Zvolen |
 | `sk_SK.rodne-cislo` | valid | `041213/1676` | the check digit, for a birth from 1954 on; no test series is published |
 | `sk_SK.rodne-cislo.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `sk_SK.sex` | real | `muž` | Eurostat's table demo_pjan |
-| `sk_SK.sex-digit` | valid | `2` | the check digit, for a birth from 1954 on; no test series is published |
-| `sk_SK.sex-digit.digit` | valid | `2` | the check digit, for a birth from 1954 on; no test series is published |
-| `sk_SK.sex-digit.sex` | valid | `f` | the check digit, for a birth from 1954 on; no test series is published |
+| `sk_SK.sex-digit` | valid | `2` | written by hand: the digit of each sex in a rodné číslo |
+| `sk_SK.sex-digit.digit` | valid | `2` | written by hand: the digit of each sex in a rodné číslo |
+| `sk_SK.sex-digit.sex` | valid | `f` | written by hand: the digit of each sex in a rodné číslo |
 | `sk_SK.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `sk_SK.sex.count` | real | `2650949` | Eurostat's table demo_pjan |
 | `sk_SK.sex.first-name` | real | `Rastislav` | the town registers of Prešov, Trenčín and Zvolen |
 | `sk_SK.sex.first-name.count` | real | `756` | the town registers of Prešov, Trenčín and Zvolen |
 | `sk_SK.sex.first-name.name` | real | `Rastislav` | the town registers of Prešov, Trenčín and Zvolen |
 | `sk_SK.sex.first-name.sex` | real | `m` | the town registers of Prešov, Trenčín and Zvolen |
-| `sk_SK.sex.last-name` | real | `Slynko` | the town registers of Prešov and Trenčín |
-| `sk_SK.sex.last-name.count` | real | `1` | the town registers of Prešov and Trenčín |
-| `sk_SK.sex.last-name.name` | real | `Slynko` | the town registers of Prešov and Trenčín |
+| `sk_SK.sex.last-name` | real | `Skyba` | the town registers of Prešov and Trenčín |
+| `sk_SK.sex.last-name.count` | real | `5` | the town registers of Prešov and Trenčín |
+| `sk_SK.sex.last-name.name` | real | `Skyba` | the town registers of Prešov and Trenčín |
 | `sk_SK.sex.last-name.sex` | real | `m` | the town registers of Prešov and Trenčín |
 | `sk_SK.sex.name` | real | `muž` | Eurostat's table demo_pjan |
-| `sk_SK.sex.sex-digit` | valid | `1` | the check digit, for a birth from 1954 on; no test series is published |
-| `sk_SK.sex.sex-digit.digit` | valid | `1` | the check digit, for a birth from 1954 on; no test series is published |
-| `sk_SK.sex.sex-digit.sex` | valid | `m` | the check digit, for a birth from 1954 on; no test series is published |
+| `sk_SK.sex.sex-digit` | valid | `1` | written by hand: the digit of each sex in a rodné číslo |
+| `sk_SK.sex.sex-digit.digit` | valid | `1` | written by hand: the digit of each sex in a rodné číslo |
+| `sk_SK.sex.sex-digit.sex` | valid | `m` | written by hand: the digit of each sex in a rodné číslo |
 | `sk_SK.title` | real | `RNDr.` | Slovak Wikipedia's list of academic titles |
 | `sk_SK.title.name` | real | `RNDr.` | Slovak Wikipedia's list of academic titles |
 | `sk_SK.title.share` | real | `1` | Slovak Wikipedia's list of academic titles |
