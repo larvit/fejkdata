@@ -39,6 +39,7 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"picked.json":   `{"rows":"picked.tsv","format":"{code}","key":"name","weight":"w"}`,
 		"picked.tsv":    "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
 		"self.json":     `{"rows":"plain.tsv","format":"{name}-{/self.name}"}`,
+		"either.json":   `{"rows":"plain.tsv","format":"{name|code}"}`,
 	} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
 			t.Fatal(err)
@@ -66,6 +67,8 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		"a selector counts a row of weight 0 too":             {`{/picked[Beta].code}`, ``, 5},
 		"a format's read of its own table draws another row":  {`{/self}`, ``, 9},
 		"a name bound to a unique draw prints a member":       {`{/letters unique 2 as k}{k[1]}`, ``, 4},
+		"alternatives add up":                                 {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, 5},
+		"a row's alternative columns add up":                  {`{/either}`, ``, 6},
 	} {
 		t.Run(name, func(t *testing.T) {
 			pool, rows := c.want*90000, c.want*45000+1
@@ -194,5 +197,53 @@ func TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints(t *testing.T) {
 				t.Errorf("counts %d values, and a run prints %d: %q", count, len(printed), printed)
 			}
 		})
+	}
+}
+
+func TestUniqueColumnDealsATableWhoseFormatReadsItsRowOnceBesideAnotherRead(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"letters.json":  `["a","b","c","d"]`,
+		"lettered.json": `{"rows":"lettered.tsv","format":"{name} {/letters}"}`,
+		"lettered.tsv":  "name\nAlfa\nBeta\nGamma\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var out strings.Builder
+	if err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/lettered}","unique":true}`, 12)); err != nil {
+		t.Fatalf("12 rows of 12 values: %v, want every value dealt", err)
+	}
+	rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
+	wantAllDifferent(t, rows)
+	if len(rows) != 12 {
+		t.Errorf("wrote %d rows, want 12", len(rows))
+	}
+}
+
+func TestUniqueColumnDealsATablesRowsByTheirShareOfItsWeight(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"pair.json": `{"rows":"pair.tsv","format":"{code}","weight":"w"}`,
+		"pair.tsv":  "code\tw\n1\t10\n2\t10\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	template := uniqueColumn(`{"format":"{w}","w":["solo","{/pair}"],"unique":true}`, 3)
+	first := 0
+	for seed := uint64(1); seed <= 100; seed++ {
+		var out strings.Builder
+		if err := newGenerator(t, dir, WithSeed(seed)).Write(&out, template); err != nil {
+			t.Fatal(err)
+		}
+		if strings.Split(out.String(), "\n")[1] == "solo" {
+			first++
+		}
+	}
+	if first < 35 {
+		t.Errorf("solo came first %d times of 100, want about 50: the table's two rows share the other item's weight", first)
 	}
 }
