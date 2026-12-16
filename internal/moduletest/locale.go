@@ -158,39 +158,14 @@ func ships(category string) func(l Locale) bool {
 
 // ProveLocale runs Prove, and each shared test that l has the field or ships the category for.
 func ProveLocale(t *testing.T, l Locale) {
-	l.drawEachCategory(t)
 	l.categories = l.Module.categories(t)
-	t.Run("CoversEachSharedCategoryTheModuleShipsOnce", l.coversEachSharedCategoryOnce)
+	if mistakes := l.fieldMistakes(); mistakes != nil {
+		t.Fatalf("the moduletest.Locale in %s's module_test.go:\n%s", l.Namespace, strings.Join(mistakes, "\n"))
+	}
+	l.drawEachCategory(t)
 	for _, shared := range localeTests {
 		if shared.has(l) {
 			t.Run(shared.name, func(t *testing.T) { shared.test(t, l) })
 		}
-	}
-}
-
-// Each category the shared tests cover, with the check that a locale's entry runs those tests.
-var sharedCategories = map[string]func(l Locale) bool{
-	"word": hasWords, "sentence": hasWords, "paragraph": hasWords,
-	"month": hasCalendar, "weekday": hasCalendar,
-	"price": hasEveryday, "time": hasEveryday, "url": hasEveryday, "username": hasEveryday, "color": hasEveryday,
-	"first-name": hasNames, "last-name": hasNames,
-	"person": hasPerson, "sex": hasPerson, "title": hasPerson,
-	"company": hasCompany,
-	"date":    hasDate,
-	"email":   hasEmail,
-	"phone":   hasPhone,
-}
-
-func (l Locale) coversEachSharedCategoryOnce(t *testing.T) {
-	covered := slices.Clone(l.TestedElsewhere)
-	for category, has := range sharedCategories {
-		if has(l) {
-			covered = append(covered, category)
-		}
-	}
-	slices.Sort(covered)
-	heldByOtherTestsAlone := func(category string) bool { return sharedCategories[category] == nil }
-	if want := slices.DeleteFunc(slices.Clone(l.categories), heldByOtherTestsAlone); !slices.Equal(covered, want) {
-		t.Errorf("fields and TestedElsewhere cover %q, want each shared category the module ships, once: %q", covered, want)
 	}
 }

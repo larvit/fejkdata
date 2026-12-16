@@ -130,9 +130,6 @@ var phoneTests = []localeTest{
 		})
 	}},
 	{"PhoneE164IsItsInternationalFormWithoutSpacesAndItsNationalNumberBehindTheCallingCode", ships("phone-mobile"), func(t *testing.T, l Locale) {
-		if l.CallingCode == "" {
-			t.Fatal("the locale ships phone-mobile, and its entry names no CallingCode")
-		}
 		for _, path := range []string{"phone-mobile", "phone-fixed"} {
 			t.Run(path, func(t *testing.T) {
 				f := l.Generator(t, fejkdata.WithSeed(7))
