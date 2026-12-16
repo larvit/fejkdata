@@ -541,7 +541,8 @@ func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds 
 
 // lineWeights weighs each row of rows drawn down d: by its share of the rows under its parent row,
 // times what its parent row weighs, and so on up to the line's first row. That row weighs its
-// weight where d knows its odds, and 1 where it doesn't.
+// weight where d knows its odds, and 1 where it doesn't. The share is taken first, since two
+// weights multiplied may pass the largest number or fall to 0.
 func lineWeights(rows *tree.RowsTable, d descent) []float64 {
 	if d.up == 0 {
 		return firstWeights(rows, d.known)
@@ -554,7 +555,7 @@ func lineWeights(rows *tree.RowsTable, d descent) []float64 {
 	weights := make([]float64, rows.Len())
 	for row := range weights {
 		if w := rows.Weight(row); w > 0 {
-			weights[row] = parent[rows.ParentRow(row)] * w / under[rows.ParentRow(row)]
+			weights[row] = parent[rows.ParentRow(row)] * (w / under[rows.ParentRow(row)])
 		}
 	}
 	return weights
