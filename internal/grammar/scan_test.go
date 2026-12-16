@@ -25,6 +25,36 @@ func TestCutWordHonoursAQuoteOnceAClauseOpens(t *testing.T) {
 	}
 }
 
+func TestCutWordFollowsEachRuleOfItsGrammar(t *testing.T) {
+	for name, c := range map[string]struct {
+		body, word string
+		inClause   bool
+		head, rest string
+		found      bool
+	}{
+		"a keyword is a whole word":                    {"wherever where x", whereWord, false, "wherever", "x", true},
+		"a longer word holding it is no keyword":       {"a nowhere", whereWord, false, "a nowhere", "", false},
+		"a word opening the body is no keyword":        {"where x", whereWord, false, "where x", "", false},
+		"a keyword may end the body":                   {"a where", whereWord, false, "a", "", true},
+		"the word after as is the name bound":          {"x as where", whereWord, false, "x as where", "", false},
+		"a keyword may follow a name spelt like it":    {"x as where where length 3", whereWord, false, "x as where", "length 3", true},
+		"a selector holds no keyword":                  {"t[a where b]", whereWord, false, "t[a where b]", "", false},
+		"an apostrophe before the clause is text":      {"it's unique 2", uniqueWord, false, "it's", "2", true},
+		"a unique clause opens a clause for where too": {"w unique 2 joined ' where ' where x", whereWord, false, "w unique 2 joined ' where '", "x", true},
+		"a quote in a clause holds no keyword":         {"w where not ' unique '", uniqueWord, false, "w where not ' unique '", "", false},
+		"a body inside a clause quotes from its start": {"not 'a unique b' unique 2", uniqueWord, true, "not 'a unique b'", "2", true},
+		"a selector in a clause holds no keyword":      {"t[a unique b] unique 2", uniqueWord, true, "t[a unique b]", "2", true},
+		"the cut drops one space after the keyword":    {"a where  x", whereWord, false, "a", " x", true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			head, rest, found := cutWord(c.body, c.word, c.inClause)
+			if head != c.head || rest != c.rest || found != c.found {
+				t.Errorf("cutWord(%q, %q, %v) = %q, %q, %v, want %q, %q, %v", c.body, c.word, c.inClause, head, rest, found, c.head, c.rest, c.found)
+			}
+		})
+	}
+}
+
 func TestLastAsOutsideSkipsAQuotedAs(t *testing.T) {
 	before, name, found := lastAsOutside("not 'x as y' as n")
 	if !found || before != "not 'x as y'" || name != "n" {
