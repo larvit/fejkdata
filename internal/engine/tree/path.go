@@ -9,6 +9,7 @@ type PathStep struct {
 	At   int
 	Name string // StepField: the field; StepSelect: the selector; StepColumn, StepChild: the column or table stepped to
 	Row  int    // StepSelect: the row the selector names
+	Down int    // StepChild: the generations the table stepped to sits below the table stepped from
 }
 
 type StepKind uint8

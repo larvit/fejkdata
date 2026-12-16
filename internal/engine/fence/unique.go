@@ -29,18 +29,17 @@ type poolCount struct {
 	inside map[tree.Node]bool // the nodes the count is inside, since a category may reference itself
 	// pinned is set where the read counted pins its row through a selector or "..", its own or
 	// its name's bind, and so may print a row of weight 0, which a draw never does.
-	pinned bool
-	// under is set where a weighing counts a read that draws its row among the rows under a
-	// parent row.
-	under bool
-	weigh bool       // set where the count also weighs each path by the odds a draw takes it
-	names *namesRead // the reads of names a weighing has made; nil where the count doesn't weigh
+	pinned  bool
+	descent descent    // how a weighing's read draws its row under a parent row
+	weigh   bool       // set where the count also weighs each path by the odds a draw takes it
+	names   *namesRead // the reads of names a weighing has made; nil where the count doesn't weigh
 }
 
 // pooled is a node as a read reaches it: drawn over its table or under a parent row, or pinned.
 type pooled struct {
-	n             tree.Node
-	pinned, under bool
+	n       tree.Node
+	pinned  bool
+	descent descent
 }
 
 func newPoolCount() poolCount {
@@ -53,8 +52,9 @@ func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it. A
 // later read of a name weighs as certain where it draws only what earlier reads of the name drew,
 // and as a draw of its own where it draws at a level they don't pass. A row drawn under a parent
-// row weighs its share of the rows under that parent row, which bounds its odds whichever parent
-// row the draw is under. Where the load can't tell the odds, it spreads them evenly over the
+// row weighs its share of the rows under that parent row, times the parent row's odds. Where a
+// selector or a step up pins a row above it, that row's odds are taken as 1, which bounds the odds
+// of the rows under it. Where the load can't tell the odds, it spreads them evenly over the
 // paths it counts. That can weigh them more evenly than a draw does, and so make the likeliest
 // paths hold less of a draw than they do. So can a read of a name weighed as its own draw, which
 // may depend on the draws it shares with earlier reads.
@@ -107,7 +107,7 @@ func (p poolCount) checkUnique(label string, n tree.Node) error {
 }
 
 func (p poolCount) count(n tree.Node) Pool {
-	key := pooled{n, p.pinned, p.under}
+	key := pooled{n, p.pinned, p.descent}
 	v, done := p.memo[key]
 	if !done {
 		if p.inside[n] {
@@ -136,8 +136,49 @@ func (p poolCount) of(a tree.Read) poolCount {
 	p.pinned = slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
 		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent
 	})
-	p.under = p.weigh && reachOf(a.Steps()) == drawnUnder
+	p.descent = descent{}
+	if p.weigh {
+		p.descent = descentOf(a.Steps())
+	}
 	return p
+}
+
+// descent is how a read draws its row down a line of tables, each linked to the one above it: up
+// is the generations from the row's table to the line's first table, 0 where the read draws no
+// row under a parent row. known is set where a draw over that whole table picks the line's first
+// row, so the walk knows that row's odds.
+type descent struct {
+	up    int
+	known bool
+}
+
+// descentOf is how steps draw the row of their leaf: each step down to the table of a draw adds
+// its generations, back to the first draw that no step down leads to.
+func descentOf(steps []tree.PathStep) descent {
+	if reachOf(steps) != drawnUnder {
+		return descent{}
+	}
+	var d descent
+	at := lastDraw(steps)
+	for drawAfter(steps[:at]) == drawnUnder {
+		d.up += steps[at-1].Down
+		at -= 2
+		if at < 0 || steps[at].Kind != tree.StepDraw {
+			return d
+		}
+	}
+	d.known = drawAfter(steps[:at]) == drawnOver
+	return d
+}
+
+// lastDraw is the index of the last draw in steps, or -1 where they take none.
+func lastDraw(steps []tree.PathStep) int {
+	for i := len(steps) - 1; i >= 0; i-- {
+		if steps[i].Kind == tree.StepDraw {
+			return i
+		}
+	}
+	return -1
 }
 
 // reach is how a read reaches the row its leaf prints from.
@@ -486,19 +527,50 @@ func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
 }
 
 // rowOdds weighs the rows of t for countRows: by their weights where p draws over the whole table,
-// and by their shares of the rows under their parent rows where p draws under one. A row's share
-// bounds its odds whichever parent row the draw is under, so bounds is set: these odds add up to
-// the parent rows' count, not to 1.
+// and by lineWeights where p draws down a line of tables. Where a selector or a step up pins the
+// line's first row, the walk doesn't know that row's odds and weighs it 1. A row's weight then
+// bounds its odds whichever row is pinned, so bounds is set: the weights add up to the count of
+// the line's first table's rows, not to 1.
 func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds bool) {
-	rows := t.Rows()
-	if !p.under || rows.Parent() == nil {
-		return rows.Weight, false
+	if p.descent.up == 0 {
+		return t.Rows().Weight, false
 	}
-	under := make([]float64, rows.Parent().Len())
+	weights := lineWeights(t.Rows(), p.descent)
+	return func(row int) float64 { return weights[row] }, !p.descent.known
+}
+
+// lineWeights weighs each row of rows drawn down d: by its share of the rows under its parent row,
+// times what its parent row weighs, and so on up to the line's first row. That row weighs its
+// weight where d knows its odds, and 1 where it doesn't.
+func lineWeights(rows *tree.RowsTable, d descent) []float64 {
+	if d.up == 0 {
+		return firstWeights(rows, d.known)
+	}
+	parent := lineWeights(rows.Parent(), descent{up: d.up - 1, known: d.known})
+	under := make([]float64, len(parent))
 	for row := range rows.Len() {
 		under[rows.ParentRow(row)] += rows.Weight(row)
 	}
-	return func(row int) float64 { return rows.Weight(row) / under[rows.ParentRow(row)] }, true
+	weights := make([]float64, rows.Len())
+	for row := range weights {
+		if w := rows.Weight(row); w > 0 {
+			weights[row] = parent[rows.ParentRow(row)] * w / under[rows.ParentRow(row)]
+		}
+	}
+	return weights
+}
+
+// firstWeights weighs each row of rows as the first row of a line: by its weight where known is
+// set, and 1 where it isn't.
+func firstWeights(rows *tree.RowsTable, known bool) []float64 {
+	weights := make([]float64, rows.Len())
+	for row := range weights {
+		weights[row] = 1
+		if known {
+			weights[row] = rows.Weight(row)
+		}
+	}
+	return weights
 }
 
 func (p poolCount) countRow(t *tree.Table, row int, reads [][]*tree.TableColumn) Pool {
