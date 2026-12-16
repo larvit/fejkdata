@@ -1281,9 +1281,12 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 ## `misc/territory.tsv`
 
 - Source: [datasets/country-codes](https://github.com/datasets/country-codes), which holds a row
-  for each ISO 3166-1 entry
-- Licence: [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/)
-- Attribution: none required
+  for each ISO 3166-1 entry; the names of `GB` and `US` are [Unicode
+  CLDR](https://github.com/unicode-org/cldr) 48.0.0's English territory names, through
+  [cldr-json](https://github.com/unicode-org/cldr-json)
+- Licence: [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/); [Unicode License
+  v3](https://www.unicode.org/license.txt)
+- Attribution: "Copyright © 2015-2024 Unicode, Inc."
 - Rebuild: `data-import/territory.py`
 
 ## `misc/timezone.tsv`
