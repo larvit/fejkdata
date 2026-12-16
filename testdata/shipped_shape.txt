@@ -2577,6 +2577,42 @@ nn_NO.word.noun	string
 nn_NO.word.noun.definite
 nn_NO.word.verb	string
 nn_NO.word.verb.present
+pl_PL.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+pl_PL.first-name.count	string
+pl_PL.first-name.name	string
+pl_PL.first-name.sex	string
+pl_PL.last-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+pl_PL.last-name.count	string
+pl_PL.last-name.name	string
+pl_PL.last-name.sex	string
+pl_PL.person	format "{prefix}{first} {last}"	reads pl_PL.first-name pl_PL.title	columns first last prefix sex
+pl_PL.person.first	string
+pl_PL.person.last	string
+pl_PL.person.prefix	string null
+pl_PL.person.sex	string
+pl_PL.pesel	format "{/pl_PL.sex as s}{pesel(s.sex-digit.digit,birth)}"	reads pl_PL.sex	columns birth
+pl_PL.pesel.birth	string
+pl_PL.sex	format "{name}"	key code	name name	weight count	columns code name count
+pl_PL.sex-digit	format "{digit}"	parent sex	columns sex digit
+pl_PL.sex-digit.digit	string
+pl_PL.sex-digit.sex	string
+pl_PL.sex.code	string
+pl_PL.sex.count	string
+pl_PL.sex.first-name
+pl_PL.sex.first-name.count
+pl_PL.sex.first-name.name
+pl_PL.sex.first-name.sex
+pl_PL.sex.last-name
+pl_PL.sex.last-name.count
+pl_PL.sex.last-name.name
+pl_PL.sex.last-name.sex
+pl_PL.sex.name	string
+pl_PL.sex.sex-digit
+pl_PL.sex.sex-digit.digit
+pl_PL.sex.sex-digit.sex
+pl_PL.title	format "{name}"	key name	weight share	columns name share
+pl_PL.title.name	string
+pl_PL.title.share	string
 pt_PT.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 pt_PT.first-name.count	string
 pt_PT.first-name.name	string
