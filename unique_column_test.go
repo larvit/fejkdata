@@ -173,9 +173,10 @@ func TestUniqueColumnDrawsARepeatedNameAsOneValue(t *testing.T) {
 }
 
 // Seed 244 is one whose second row repeats the first through 99 redraws and differs on the 100th,
-// the last: a change to the draws' seeding moves it, and a search over seeds finds the next.
+// the last: a change to the draws' seeding moves it, and a search over seeds finds the next. The
+// column's 300 paths print a on 297 of them, which the load counts as 300 values of even odds.
 func TestUniqueColumnAdmitsARowOnItsLastRedraw(t *testing.T) {
-	template := uniqueColumn(`{"format":"{w where length 1}","w":[{"format":"a","weight":297},"b","c","d"],"unique":true}`, 2)
+	template := uniqueColumn(`{"format":"{w where length 1}","w":[`+strings.Repeat(`"a",`, 297)+`"b","c","d"],"unique":true}`, 2)
 	rows := rowsWritten(t, 244, template)
 	wantAllDifferent(t, rows)
 	if len(rows) != 2 {
@@ -292,12 +293,78 @@ func TestASpentRedrawLeavesTheSameCountersOnAnyNumberOfCPUs(t *testing.T) {
 	}
 }
 
-func TestUniqueColumnRefusesMoreRowsThanHalfALargePool(t *testing.T) {
+func TestUniqueColumnTakesThreeQuartersOfAnEvenLargePool(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(largePool(true), 67501))
+	wantAllDifferent(t, rows)
+	if len(rows) != 67501 {
+		t.Errorf("wrote %d rows, want 67501: the 67500 values of earlier rows hold three quarters of a draw", len(rows))
+	}
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(largePool(true), 45001))
-	wantRefusal(t, err, `"n"`, "90000", "45001")
+	err := emptyGenerator(1).Write(&out, uniqueColumn(largePool(true), 67502))
+	wantRefusal(t, err, `"n"`, "90000", "67501", "67502")
 	if out.Len() != 0 {
 		t.Errorf("wrote %q before the refusal, want nothing", out.String())
+	}
+}
+
+// heavyColumn is the column of the plan item: a is drawn in nearly every draw, so a second row
+// finds b, c or d in about one draw in 333 333, and its 101 draws fail.
+const heavyColumn = `{"format":"{w where length 1}","w":[{"format":"a","weight":1000000},"b","c","d"],"unique":true}`
+
+func TestUniqueColumnRefusesARunAValueOfMostOfTheOddsWouldStop(t *testing.T) {
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, uniqueColumn(heavyColumn, 2))
+	wantRefusal(t, err, `"n"`, "at most 4 values", "at most 1,", "2 rows", "likeliest")
+	if !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want the refusal to match it", err)
+	}
+	if strings.Contains(fmt.Sprint(err), "row 2") || out.Len() != 0 {
+		t.Errorf("wrote %q, then %v; want the run refused before its first row", out.String(), err)
+	}
+	if rows := rowsWritten(t, 1, uniqueColumn(heavyColumn, 1)); len(rows) != 1 {
+		t.Errorf("wrote %q, want the one row a run of one row asks for", rows)
+	}
+}
+
+func TestFakeRunRefusesARunAValueOfMostOfTheOddsWouldStop(t *testing.T) {
+	files := map[string]string{"heavy": `{"columns":{"n":` + heavyColumn + `}}`}
+	wrote := false
+	err := FakeRun([]Emit{{Template: "heavy", Count: 2}}, func(Emit, func() (*Record, error)) error {
+		wrote = true
+		return nil
+	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
+	wantRefusal(t, err, "fejkdata: heavy: ", `"n"`, "likeliest")
+	if wrote || !errors.Is(err, ErrTooManyRows) || errors.Is(err, ErrLoad) {
+		t.Errorf("wrote = %v and the error is %v, want the run refused before the first write, matching ErrTooManyRows", wrote, err)
+	}
+}
+
+// emailShapedColumn is a column shaped like a locale's email: a form of 300 values drawn in half the
+// draws, beside a form of 90 000. Its 300 heavy values and 45 000 light ones hold three quarters of
+// a draw, so a run may take 45 301 rows, past half its 90 300 paths.
+func emailShapedColumn() string {
+	return `{"format":"{w}","w":[{"format":"{s}","s":` + wordList("s", 300) + `},{"format":"{x}{y}","x":` + wordList("x", 300) + `,"y":` + wordList("y", 300) + `}],"unique":true}`
+}
+
+func TestUniqueColumnFinishesTheRunItTakesOfAMixedPool(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(emailShapedColumn(), 45301))
+	wantAllDifferent(t, rows)
+	if len(rows) != 45301 {
+		t.Errorf("wrote %d rows, want 45301", len(rows))
+	}
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, uniqueColumn(emailShapedColumn(), 45302))
+	wantRefusal(t, err, `"n"`, "90300", "45301", "45302")
+}
+
+func TestUniqueColumnRefusalNamesEachColumnAValueOfMostOfTheOddsWouldStop(t *testing.T) {
+	template := `{"columns":{"m":` + heavyColumn + `,"n":` + strings.Replace(heavyColumn, "where length 1", "where length 1 to 2", 1) +
+		`,"light":{"format":"{w where length 1}","w":["a","b","c","d"],"unique":true}},"repeat":2,"output":"csv"}`
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, template)
+	wantRefusal(t, err, `"m"`, `"n"`)
+	if strings.Contains(fmt.Sprint(err), `"light"`) {
+		t.Errorf("error %q names column light, whose four values of even odds take two rows", err)
 	}
 }
 
@@ -308,9 +375,9 @@ func filtered(v string) string {
 }
 
 func TestUniqueColumnCountsWhatAWhereClausePasses(t *testing.T) {
-	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(filtered(`["1","2"]`), 2)))
+	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(filtered(`["1","2"]`), 4)))
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","2"]`), 3)), `"n"`, "4", "3")
+	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","2"]`), 5)), `"n"`, "4", "5")
 }
 
 func TestUniqueColumnStopsAtARowNoRedrawMakesDifferent(t *testing.T) {
