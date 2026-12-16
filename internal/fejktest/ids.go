@@ -642,3 +642,30 @@ func verhoeffDigit(s string) int {
 	}
 	return inverse[c]
 }
+
+// ValidCNP is the check of a Romanian personal number, the CNP: thirteen digits, the first of 1 to
+// 6 naming the sex and century, then a date that exists as YYMMDD, then five digits and the check
+// digit of the first twelve weighted 2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7 and 9, added up, modulo 11,
+// with 10 written as 1.
+func ValidCNP(s string) bool {
+	if len(s) != 13 || DigitsOnly(s) != s || !cnpDateExists(s) {
+		return false
+	}
+	sum := 0
+	for i, w := range [12]int{2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9} {
+		sum += w * int(s[i]-'0')
+	}
+	check := sum % 11
+	if check == 10 {
+		check = 1
+	}
+	return int(s[12]-'0') == check
+}
+
+// cnpDateExists is whether the date of a CNP exists, in the century its first digit names.
+func cnpDateExists(s string) bool {
+	century := map[byte]int{'1': 1900, '2': 1900, '3': 1800, '4': 1800, '5': 2000, '6': 2000}[s[0]]
+	month, day := atoi(s[3:5]), atoi(s[5:7])
+	d := time.Date(century+atoi(s[1:3]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
+	return century != 0 && month >= 1 && month <= 12 && d.Month() == time.Month(month) && d.Day() == day
+}
