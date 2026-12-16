@@ -4,10 +4,10 @@
     {
       "format": "{first}{sep}{last}{n}",
       "weight": 3,
-      "first": ["agnes", "alice", "anders", "anna", "anton", "asa", "axel", "bjorn", "david", "ebba", "elin", "elsa", "emil", "emma", "erik", "ester", "frida", "fredrik", "gustav", "hampus", "hanna", "henrik", "hugo", "ida", "ingrid", "isak", "johan", "jonas", "julia", "karin", "kjell", "klara", "lars", "lena", "linus", "magnus", "maja", "mats", "mattias", "mikael", "moa", "nils", "olle", "oskar", "par", "patrik", "per", "pontus", "rasmus", "samuel", "sara", "sofia", "soren", "stina", "sven", "tobias", "tuva", "viktor", "wilma", "ylva"],
-      "last": ["ahlberg", "andersson", "berg", "berglund", "bergstrom", "blom", "dahlberg", "eklund", "ekstrom", "engstrom", "eriksson", "falk", "forsberg", "fredriksson", "gustafsson", "hellstrom", "holm", "holmberg", "jakobsson", "johansson", "jonsson", "karlsson", "larsson", "lind", "lindberg", "lindgren", "lindqvist", "lundberg", "lundgren", "lundqvist", "magnusson", "nilsson", "norberg", "nystrom", "olsson", "persson", "petersson", "samuelsson", "sandberg", "sjoberg", "sjogren", "strand", "strom", "sundberg", "svensson", "soderberg", "wallin", "aberg", "oberg"],
+      "first": ["agnes", "alice", "amanda", "anders", "anna", "anton", "asa", "astrid", "axel", "bjorn", "daniel", "david", "ebba", "elin", "elsa", "emil", "emma", "erik", "ester", "filip", "frida", "fredrik", "gunnar", "gustav", "hampus", "hanna", "helena", "henrik", "hugo", "ida", "ingrid", "isak", "jenny", "johan", "jonas", "julia", "karin", "kjell", "klara", "lars", "lena", "linus", "magnus", "maja", "malin", "mats", "mattias", "mikael", "moa", "nils", "nora", "olle", "oskar", "par", "patrik", "per", "pontus", "rasmus", "samuel", "sara", "simon", "sofia", "soren", "stina", "sven", "tobias", "tuva", "viktor", "wilma", "ylva"],
+      "last": ["ahlberg", "andersson", "axelsson", "bengtsson", "berg", "berglund", "bergstrom", "blom", "carlsson", "dahlberg", "eklund", "ekstrom", "engstrom", "eriksson", "falk", "forsberg", "fredriksson", "gustafsson", "hansson", "hellstrom", "holm", "holmberg", "isaksson", "jakobsson", "jansson", "johansson", "jonsson", "karlsson", "larsson", "lind", "lindberg", "lindgren", "lindqvist", "lundberg", "lundgren", "lundqvist", "magnusson", "mattsson", "nilsson", "nordin", "norberg", "nystrom", "olofsson", "olsson", "persson", "petersson", "pettersson", "samuelsson", "sandberg", "sjoberg", "sjogren", "strand", "strom", "sundberg", "svensson", "soderberg", "wallin", "aberg", "oberg"],
       "sep": [{ "format": ".", "weight": 2 }, "_", "-", ""],
-      "n": [{ "format": "", "weight": 3 }, "1", "7", "42", "88", "99"]
+      "n": [{ "format": "", "weight": 3 }, "1", "7", "12", "23", "42", "85", "88", "90", "99", "1985", "1990"]
     },
     {
       "format": "{adj}{noun}{n}",
@@ -23,7 +23,7 @@
     }
   ],
   "domain": [{ "format": "{/sv_SE.email.reserved-domain}", "weight": 4 }, "example.se", "example.nu", "example.io", "mail.example.se", "webmail.example.se", "inkorg.example.se", "post.example.se", "demo.example.se", "dev.example.se"],
-  "hidden": { "reserved-domain": ["example.com", "example.org", "example.net", "test.example.org"] },
+  "hidden": { "reserved-domain": ["example.com", "example.org", "example.net", "test.example.org", "mail.example.net", "webmail.example.org"] },
   "reserved": "{/sv_SE.email.local}@{/sv_SE.email.reserved-domain}",
   "unique": "{/sv_SE.email.local}.{seq(email.unique)}@{/sv_SE.email.domain}"
 }
