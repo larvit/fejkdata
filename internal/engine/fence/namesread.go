@@ -119,58 +119,6 @@ func (r *namesRead) mark() int {
 	return len(r.order)
 }
 
-// isolate starts the count of a node from no reads, so that the count holds wherever the node is
-// read. It returns the reads made before, which close puts back.
-func (r *namesRead) isolate() []nameRead {
-	if r == nil {
-		return nil
-	}
-	before := r.order
-	r.order = nil
-	return before
-}
-
-// close ends the count of key's node n, which isolate started. It records the reads the count
-// made, save those of names n's own scope binds, and puts back the reads made before.
-func (r *namesRead) close(key pooled, n tree.Node, before []nameRead) {
-	if r == nil {
-		return
-	}
-	own := ownScope(n)
-	kept := slices.DeleteFunc(r.order, func(read nameRead) bool { return own != nil && read.b.Scope() == own })
-	if len(kept) > 0 {
-		r.recorded[key] = kept
-	}
-	r.order = before
-}
-
-func ownScope(n tree.Node) *tree.NameScope {
-	if t, isTemplate := n.(*tree.Template); isTemplate {
-		return t.OwnScope()
-	}
-	return nil
-}
-
-// recall is v, the pool of key's node counted alone, as this read of the node weighs it: certain
-// where a read made before weighs one of the node's reads as certain, or read another member of
-// its unique draw. Weighing the node as certain can only raise the share its pool's likeliest
-// values hold. A pool whose odds hold no bucket keeps them: either a {seq()} makes each value it
-// prints new, whatever the reads before it printed, or the load can't count it. recall then adds
-// the node's reads to those made.
-func (r *namesRead) recall(key pooled, v Pool) Pool {
-	if r == nil {
-		return v
-	}
-	reads := r.recorded[key]
-	if len(v.odds.buckets) > 0 && slices.ContainsFunc(reads, r.readBefore) {
-		v.odds = certain
-	}
-	for _, read := range reads {
-		r.add(read)
-	}
-	return v
-}
-
 func (r *namesRead) readBefore(read nameRead) bool { return r.covers(read) || r.others(read) > 0 }
 
 // branch is the reads of names before a draw of one of several parts, of which a render draws
@@ -199,4 +147,11 @@ func (b *branch) close() {
 	for _, read := range b.taken {
 		b.names.add(read)
 	}
+}
+
+func ownScope(n tree.Node) *tree.NameScope {
+	if t, isTemplate := n.(*tree.Template); isTemplate {
+		return t.OwnScope()
+	}
+	return nil
 }

@@ -19,13 +19,13 @@ type Read struct {
 	// bound is how many segments the steps walk before tail: none for a fresh read, whose steps
 	// start at its head, and each segment of its name's target's tail for a named read, whose steps
 	// start where that target does. So levels[bound+i] is the level that tail[:i] ends on.
-	bound int
-	steps    []PathStep
-	leaves   []Node // every node the path may land on, one per variant it passes
-	kind     ReadKind
-	named    *NameBinding // NamedRead: the binding of the name it reads through
-	member   int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
-	slots    []int        // NamedRead: the slot of each level in the name's PickSlots
+	bound  int
+	steps  []PathStep
+	leaves []Node // every node the path may land on, one per variant it passes
+	kind   ReadKind
+	named  *NameBinding // NamedRead: the binding of the name it reads through
+	member int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
+	slots  []int        // NamedRead: the slot of each level in the name's PickSlots
 }
 
 func (a Read) Head() string { return a.head }
