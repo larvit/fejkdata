@@ -37,7 +37,7 @@
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
-| 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 1 | 2 | 1 | 2 | 4 | code health by 2 | 33.3 |
+| 64 | 0.10.0 |  |  | **Give every entry in `docs/decisions.md` the goal it serves, its date, who made it and the premise it rests on.** | 2 | 2 | 1 | 3 | 4 | code health by 2 | 33.3 |
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
