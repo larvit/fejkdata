@@ -30,10 +30,10 @@
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
-| 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
+| 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 4 | 2 | 1 | 5 | 8 | code health by 2, 1 by 1 | 3.4 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -614,6 +614,79 @@ Touches:
 - `docs/locales/misc.md`
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 
+### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
+
+The `reading-cost` tool reported on 2026-12-16 that the last 5 chunks' median is 103234 new input tokens before their first commit, against 68700 for the 5 before them. `docs/reading-cost.md` holds the figures.
+
+The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `data/locales_test.go` 4, `uniquerows.go` 4.
+
+Make these cheaper to read before a first commit: a chunk should find what it needs in a smaller part of each file. The comprehension seats found `poolCount.count` and `descentOf` in `internal/engine/fence/unique.go` hard to read; make them easier to read too. Which part of `README.md`, `docs/decisions.md`, `CHANGELOG.md` and the test files changes is not predictable before the chunk measures what its readers look for, so those are listed whole.
+
+Touches:
+- `README.md`
+- `docs/decisions.md`
+- `unique_column_test.go`
+- `internal/engine/load/template.go`
+- `data_test.go`
+- `internal/engine/fence/unique.go`: `poolCount.count`, `descentOf`
+- `CHANGELOG.md`
+- `data-import/sex_population_test.py`
+- `data/locales_test.go`
+- `uniquerows.go`
+
+### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
+
+Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4:
+
+- a read that lands on more than one variant;
+- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
+- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
+- a member after the first of a unique draw;
+- a table format that reads its row's columns beside another read, whose cells count as draws of their own;
+- a read of a name that draws at a level no earlier read of it passes, as `{p.first}` then `{p.last}`, or a whole read of it after a read of one of its fields, as `{p.sex}` then `{p}`;
+- a read of another template's rows under `/dataset`, weighed by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value;
+- two paths that print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527.
+
+A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Either weigh each read as render draws it, or refuse the column at load where the load cannot. Then the decision "`unique` is the one word for ..." loses its sentence about the mid-run stop, and the README's "Unique" section its list.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/odds.go`
+- `README.md`: `### Unique` (small)
+- `docs/decisions.md`
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a27f57-fca6-75a4-8b7d-e7f46e6d5355. Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.
+
+Split from item 534, whose scoring runs named this place: `run.go` `runOf.dryLoaded` decides whether a load's error is a mistake in an entry written inline by finding `runplan.EntryRoot` in the error's text, and `entryError` in `dataset.go` rewrites the same text with the regexp `entryPlace`. Four seats of PR #678's runs found the class hard to trust: a category or a value that happens to hold the words `dataset entry` changes it.
+
+Give a load error the place of its mistake as a value: the category's path, or the file a run keeps an inline entry's template in. The engine labels an error as text where it wraps it, at about 58 sites in 18 files under `internal/engine`, so each of them wraps with the typed place instead, and its `Error()` prints what it prints today. `dryLoaded` then asks the error for its place with `errors.As`, and `entryError` spells the place as `dataset.<name>` without a regexp. No error's text changes, and `ErrLoad` and `ErrTemplate` class as today: the tests of both stay as they are.
+
+Which sites wrap an error is not predictable before the type is designed, so the engine's files are listed whole.
+
+Touches:
+
+- `run.go`: lines 298-320
+- `dataset.go`: lines 118-134
+- `internal/engine/pipeline.go`
+- `internal/engine/entry.go`
+- `internal/engine/lazy.go`
+- `internal/engine/inline.go`
+- `internal/engine/index.go`
+- `internal/engine/record.go`
+- `internal/engine/struct.go`
+- `internal/engine/load/resolve.go`
+- `internal/engine/load/reference.go`
+- `internal/engine/load/table.go`
+- `internal/engine/fence/fence.go`
+- `internal/engine/fence/graph.go`
+- `internal/engine/fence/datatype.go`
+- `internal/engine/fence/field.go`
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/where.go`
+- `internal/engine/fence/names/rules.go`
+
 ### 471. Prove each shipped module in its own test package, so the test cache skips the data that didn't change.
 
 - `go test ./data/...` takes 57 to 61 s and 1.0 GB without `-race` today, and would take about 10 minutes at 10 times the data, an estimate.
@@ -689,79 +762,6 @@ Touches:
 - `data/read_json_test.go`
 - `data/swedish_test.go`
 - `Dockerfile`
-
-### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
-
-The `reading-cost` tool reported on 2026-12-16 that the last 5 chunks' median is 103234 new input tokens before their first commit, against 68700 for the 5 before them. `docs/reading-cost.md` holds the figures.
-
-The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `data/locales_test.go` 4, `uniquerows.go` 4.
-
-Make these cheaper to read before a first commit: a chunk should find what it needs in a smaller part of each file. The comprehension seats found `poolCount.count` and `descentOf` in `internal/engine/fence/unique.go` hard to read; make them easier to read too. Which part of `README.md`, `docs/decisions.md`, `CHANGELOG.md` and the test files changes is not predictable before the chunk measures what its readers look for, so those are listed whole.
-
-Touches:
-- `README.md`
-- `docs/decisions.md`
-- `unique_column_test.go`
-- `internal/engine/load/template.go`
-- `data_test.go`
-- `internal/engine/fence/unique.go`: `poolCount.count`, `descentOf`
-- `CHANGELOG.md`
-- `data-import/sex_population_test.py`
-- `data/locales_test.go`
-- `uniquerows.go`
-
-### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
-
-Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4:
-
-- a read that lands on more than one variant;
-- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
-- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
-- a member after the first of a unique draw;
-- a table format that reads its row's columns beside another read, whose cells count as draws of their own;
-- a read of a name that draws at a level no earlier read of it passes, as `{p.first}` then `{p.last}`, or a whole read of it after a read of one of its fields, as `{p.sex}` then `{p}`;
-- a read of another template's rows under `/dataset`, weighed by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value;
-- two paths that print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527.
-
-A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Either weigh each read as render draws it, or refuse the column at load where the load cannot. Then the decision "`unique` is the one word for ..." loses its sentence about the mid-run stop, and the README's "Unique" section its list.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/odds.go`
-- `README.md`: `### Unique` (small)
-- `docs/decisions.md`
-- `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a27f57-fca6-75a4-8b7d-e7f46e6d5355. Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.
-
-Split from item 534, whose scoring runs named this place: `run.go` `runOf.dryLoaded` decides whether a load's error is a mistake in an entry written inline by finding `runplan.EntryRoot` in the error's text, and `entryError` in `dataset.go` rewrites the same text with the regexp `entryPlace`. Four seats of PR #678's runs found the class hard to trust: a category or a value that happens to hold the words `dataset entry` changes it.
-
-Give a load error the place of its mistake as a value: the category's path, or the file a run keeps an inline entry's template in. The engine labels an error as text where it wraps it, at about 58 sites in 18 files under `internal/engine`, so each of them wraps with the typed place instead, and its `Error()` prints what it prints today. `dryLoaded` then asks the error for its place with `errors.As`, and `entryError` spells the place as `dataset.<name>` without a regexp. No error's text changes, and `ErrLoad` and `ErrTemplate` class as today: the tests of both stay as they are.
-
-Which sites wrap an error is not predictable before the type is designed, so the engine's files are listed whole.
-
-Touches:
-
-- `run.go`: lines 298-320
-- `dataset.go`: lines 118-134
-- `internal/engine/pipeline.go`
-- `internal/engine/entry.go`
-- `internal/engine/lazy.go`
-- `internal/engine/inline.go`
-- `internal/engine/index.go`
-- `internal/engine/record.go`
-- `internal/engine/struct.go`
-- `internal/engine/load/resolve.go`
-- `internal/engine/load/reference.go`
-- `internal/engine/load/table.go`
-- `internal/engine/fence/fence.go`
-- `internal/engine/fence/graph.go`
-- `internal/engine/fence/datatype.go`
-- `internal/engine/fence/field.go`
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/where.go`
-- `internal/engine/fence/names/rules.go`
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
