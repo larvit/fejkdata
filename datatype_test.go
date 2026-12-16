@@ -347,6 +347,29 @@ func TestATypedColumnBoundToAUniqueDrawOrAWhereClauseThatMayFallBackFailsToLoad(
 	}
 }
 
+func TestATypedColumnOfSeveralItemsBoundToAUniqueDrawNamesAFixThatLoads(t *testing.T) {
+	f := newGenerator(t, writeData(t, map[string]string{"num": `{"columns":{"n":{"format":"{d}","d":["1","2","3"],"datatype":"integer"}}}`}))
+	for src, c := range map[string]struct{ want, fixed string }{
+		`{"format":"{m unique 2 joined ',' as q}","m":[{"format":"5","datatype":"integer"},"{/num.n}"]}`: {
+			want:  `field "m": the column is an integer, but the format binds it as {m unique 2 joined ',' as q}, which writes its members rather than one value; drop "datatype" from "5" and write "{/num.n}" as {"format":"{/num.n}","datatype":"string"}, or bind the whole field without "unique"`,
+			fixed: `{"format":"{m unique 2 joined ',' as q}","m":[{"format":"5"},{"format":"{/num.n}","datatype":"string"}]}`,
+		},
+		`{"format":"{t as u}{m where not u else 'none' as q}","t":["1","2"],"m":[{"format":"{/num.n}","datatype":"integer"},[{"format":"7","datatype":"integer"},{"format":"{/num.n}","weight":2}]]}`: {
+			want:  `field "m": the column is an integer, but the format binds it as {m where not u else 'none' as q}, which may write its else text or nothing; give "{/num.n}" "datatype": "string" and drop "datatype" from "7", or bind the whole field without "where"`,
+			fixed: `{"format":"{t as u}{m where not u else 'none' as q}","t":["1","2"],"m":[{"format":"{/num.n}","datatype":"string"},[{"format":"7"},{"format":"{/num.n}","weight":2,"datatype":"string"}]]}`,
+		},
+	} {
+		t.Run(src, func(t *testing.T) {
+			if _, err := f.NewRecordTemplate(src); err == nil || !strings.Contains(err.Error(), c.want) {
+				t.Errorf("NewRecordTemplate = %v, want an error containing %q", err, c.want)
+			}
+			if _, err := f.NewRecordTemplate(c.fixed); err != nil {
+				t.Errorf("NewRecordTemplate(%s) = %v, want the template rewritten as the error says to load", c.fixed, err)
+			}
+		})
+	}
+}
+
 func TestATypedColumnBoundWholeToTextItsFieldRendersLoads(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{"x": `["x"]`}))
 	ints := `"n":{"format":"{d}","d":["1","2","3"],"datatype":"integer"}`
