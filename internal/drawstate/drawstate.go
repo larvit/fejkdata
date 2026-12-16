@@ -96,9 +96,12 @@ func (s *State) Rows() *State {
 	return rows
 }
 
-// Steps is how the first row of a run moved the counters: from holds each counter before that
-// row, and by how far the row moved each one it moved. While every row moves them alike, a
-// counter holds from + by × i before row i, whatever state draws that row.
+// Steps is the model by which a run's rows are drawn ahead of the rows before them: every row
+// moves the counters as the run's first row did. from holds each counter before that row, and by
+// how far the row moved each one it moved, so a counter holds from + by × i before row i, whatever
+// state draws that row. CountFrom sets a state's counters so, and CountsAt says whether a state
+// still holds them after a row. A row after which it doesn't broke the model, and the rows drawn
+// ahead of it are drawn again in order.
 type Steps struct{ from, by map[string]uint64 }
 
 // Counts is a copy of s's counters, for StepsSince to take after a row.

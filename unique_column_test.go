@@ -438,11 +438,16 @@ func TestUniqueColumnTakesWhatTheHeavyValuesOfAGappedPoolLeave(t *testing.T) {
 const weighedName = `[{"format":"a","weight":700},{"format":"b","weight":299},"c"]`
 
 func TestUniqueColumnWeighsANameReadTwiceAsOneValue(t *testing.T) {
+	// A choice of one item is that item, which opens no scope of its own, so c holds a second item
+	// a draw never takes.
+	c := `"c":[{"format":"{k}{v as j}{j}","v":["x"]},{"format":"never drawn","weight":0}]`
 	for name, column := range map[string]string{
 		"a name read twice":                     `{"format":"{w as k}{k}{k}","w":` + weighedName + `,"unique":true}`,
 		"a field that reads a name, read twice": `{"format":"{x}-{x}","x":{"format":"{w as k}{k}","w":` + weighedName + `},"unique":true}`,
 		"a where clause's draw read twice":      `{"format":"{w where length 1 as k}{k}{k}","w":` + weighedName + `,"unique":true}`,
 		"a name read again inside a transform":  `{"format":"{w as k}{k}{uppercase(k)}","w":` + weighedName + `,"unique":true}`,
+		"a name read again in an item's scope":  `{"format":"{w as k}{k}{c}",` + c + `,"w":` + weighedName + `,"unique":true}`,
+		"a name read in an item's scope, again": `{"format":"{w as k}{c}{k}",` + c + `,"w":` + weighedName + `,"unique":true}`,
 	} {
 		var out strings.Builder
 		err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))

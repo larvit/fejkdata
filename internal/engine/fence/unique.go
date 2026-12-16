@@ -544,36 +544,36 @@ func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds 
 	return func(row int) float64 { return weights[row] }, !p.descent.known
 }
 
-// lineWeights weighs each row of rs drawn down d: by its share of the rows under its parent row,
+// lineWeights weighs each row of rows drawn down d: by its share of the rows under its parent row,
 // times what its parent row weighs, and so on up to the line's first row. That row weighs its
 // weight where d knows its odds, and 1 where it doesn't. The share is taken first, since two
 // weights multiplied may pass the largest number or fall to 0.
-func lineWeights(rs *tree.Rows, d descent) []float64 {
+func lineWeights(rows *tree.Rows, d descent) []float64 {
 	if d.up == 0 {
-		return firstWeights(rs, d.known)
+		return firstWeights(rows, d.known)
 	}
-	parent := lineWeights(rs.Parent(), descent{up: d.up - 1, known: d.known})
+	parent := lineWeights(rows.Parent(), descent{up: d.up - 1, known: d.known})
 	under := make([]float64, len(parent))
-	for row := range rs.Len() {
-		under[rs.ParentRow(row)] += rs.Weight(row)
+	for row := range rows.Len() {
+		under[rows.ParentRow(row)] += rows.Weight(row)
 	}
-	weights := make([]float64, rs.Len())
+	weights := make([]float64, rows.Len())
 	for row := range weights {
-		if w := rs.Weight(row); w > 0 {
-			weights[row] = parent[rs.ParentRow(row)] * (w / under[rs.ParentRow(row)])
+		if w := rows.Weight(row); w > 0 {
+			weights[row] = parent[rows.ParentRow(row)] * (w / under[rows.ParentRow(row)])
 		}
 	}
 	return weights
 }
 
-// firstWeights weighs each row of rs as the first row of a line: by its weight where known is
+// firstWeights weighs each row of rows as the first row of a line: by its weight where known is
 // set, and 1 where it isn't.
-func firstWeights(rs *tree.Rows, known bool) []float64 {
-	weights := make([]float64, rs.Len())
+func firstWeights(rows *tree.Rows, known bool) []float64 {
+	weights := make([]float64, rows.Len())
 	for row := range weights {
 		weights[row] = 1
 		if known {
-			weights[row] = rs.Weight(row)
+			weights[row] = rows.Weight(row)
 		}
 	}
 	return weights

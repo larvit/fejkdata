@@ -6,7 +6,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-func TestScopeOpenedBySaysWhichNodesOpenAScopeAndOfWhichKind(t *testing.T) {
+func TestOpenScopeSaysWhichNodesOpenAScopeAndOfWhichKind(t *testing.T) {
 	once := tree.NewTemplate(tree.TemplateSyntax{Format: "x"})
 	repeated := tree.NewTemplate(tree.TemplateSyntax{Format: "x", Repeat: 3})
 	choice := tree.NewChoice(nil, nil, nil)
@@ -27,15 +27,12 @@ func TestScopeOpenedBySaysWhichNodesOpenAScopeAndOfWhichKind(t *testing.T) {
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
-			kind, opens := tree.ScopeOpenedBy(c.n, c.root, c.item)
-			if opens != c.opens || kind != c.kind {
-				t.Fatalf("ScopeOpenedBy = %v, %v; want %v, %v", kind, opens, c.kind, c.opens)
+			scope, opens := tree.OpenScope(nil, c.n, c.root, c.item)
+			if opens != c.opens {
+				t.Fatalf("OpenScope opens = %v, want %v", opens, c.opens)
 			}
-			if !opens {
-				return
-			}
-			if got := tree.NewNameScope(nil, c.n, kind).Kind(); got != c.kind {
-				t.Errorf("the scope's Kind = %v, want %v", got, c.kind)
+			if opens && scope.Kind() != c.kind {
+				t.Errorf("the scope's Kind = %v, want %v", scope.Kind(), c.kind)
 			}
 		})
 	}

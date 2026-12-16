@@ -15,17 +15,21 @@ type NameScope struct {
 	order    []*NameBinding
 }
 
-// NewNameScope is the scope owner opens inside up, of the kind ScopeOpenedBy gives it.
-func NewNameScope(up *NameScope, owner Node, kind ScopeKind) *NameScope {
-	return &NameScope{up: up, owner: owner, kind: kind}
+// OpenScope is the scope n opens inside up, and false where n opens none. Parameter root says n is
+// its category's root, and item that n is an item of a choice. It is the one rule of which nodes
+// open a scope, and of which kind: a template that repeats, the category's root, and a template
+// that is a choice's item. A repeat is asked first, so a root or an item that repeats opens a
+// repeat's scope, whose names take a fresh pick each iteration.
+func OpenScope(up *NameScope, n Node, root, item bool) (*NameScope, bool) {
+	kind, opens := scopeOpenedBy(n, root, item)
+	if !opens {
+		return nil, false
+	}
+	return &NameScope{up: up, owner: n, kind: kind}, true
 }
 
-// ScopeOpenedBy is the kind of the scope n opens, and false where n opens none. Parameter root says
-// n is its category's root, and item that n is an item of a choice. It is the one rule of which
-// nodes open a scope: a template that repeats, the category's root, and a template that is a
-// choice's item. A repeat is asked first, so a root or an item that repeats opens a repeat's scope,
-// whose names take a fresh pick each iteration.
-func ScopeOpenedBy(n Node, root, item bool) (ScopeKind, bool) {
+// scopeOpenedBy is the kind of the scope n opens, in the order OpenScope states.
+func scopeOpenedBy(n Node, root, item bool) (ScopeKind, bool) {
 	t, isTemplate := n.(*Template)
 	switch {
 	case isTemplate && t.Repeat() > 1:
