@@ -17,8 +17,9 @@ type namesRead struct {
 }
 
 // nameRead is a read of a name's pick, or of one member of a unique draw. levels is the levels of
-// the pick it passes. draws is the deepest of them where it draws, and up the deepest where it
-// steps up to a parent row; each is -1 where the read does neither.
+// the pick it passes. draws is the deepest of them where it draws, or len(levels) where its leaf
+// renders a draw below them all; up is the deepest where it steps up to a parent row. Each is -1
+// where the read does neither.
 type nameRead struct {
 	b         *tree.NameBinding
 	member    int
@@ -29,7 +30,7 @@ type nameRead struct {
 func newNameRead(a tree.Read) nameRead {
 	draws := deepest(a, tree.StepDraw)
 	if slices.ContainsFunc(a.Leaves(), rendersADraw) {
-		draws = len(a.Levels()) - 1
+		draws = len(a.Levels())
 	}
 	return nameRead{b: a.Named(), member: a.Member(), levels: a.Levels(), draws: draws, up: deepest(a, tree.StepParent)}
 }
@@ -57,11 +58,12 @@ func rendersADraw(n tree.Node) bool {
 
 // within is whether read weighs as certain beside earlier, an earlier read of its name and member.
 // A pick keeps one draw per level, so two reads print from the draws of the levels they share. read
-// weighs as certain where earlier printed whole a level read passes or lands on. It weighs as
-// certain too where it draws only at levels both pass, and earlier read on from the last of them
-// rather than step up from it to a parent row: earlier then printed a value of the row read prints
-// from. Weighing read as certain can only raise the share its pool's likeliest values hold. Any
-// other read weighs as a draw of its own.
+// weighs as certain where earlier printed whole a level read passes or lands on. A read that lands
+// on a table's row or cell weighs as certain too where it draws only at levels both pass, and
+// earlier read on from the last of them rather than step up from it to a parent row: earlier then
+// printed a value of the row read prints from. A read whose leaf renders a draw is never certain
+// so, since it draws below the levels it passes. Weighing read as certain can only raise the share
+// its pool's likeliest values hold. Any other read weighs as a draw of its own.
 func (read nameRead) within(earlier nameRead) bool {
 	shared := sharedLevels(read.levels, earlier.levels)
 	return shared == len(earlier.levels) || read.draws < shared && earlier.up < shared-1
