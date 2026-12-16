@@ -168,7 +168,7 @@ var disagreements = map[[2]itemKind]func(clash) error{
 func (c clash) bothDeclare() error { return errors.New(c.held) }
 
 // fits reports whether fix may hold want.
-func (c clash) fits() bool { return (&valueProof{}).proveColumnItem(c.fix).Not[c.want] == "" }
+func (c clash) fits() bool { return (&valueProof{}).proveColumnItem(c.fix).Is[c.want].Doubt() == "" }
 
 func (c clash) retypeRead() error {
 	if c.fits() {

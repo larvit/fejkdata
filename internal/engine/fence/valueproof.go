@@ -25,7 +25,7 @@ func (p *valueProof) checkDatatype(label string, n tree.Node) error {
 	if !ok || t.DataType() == nil || *t.DataType() == datatype.String {
 		return nil
 	}
-	if reason := p.proveColumnItem(t).Not[*t.DataType()]; reason != "" {
+	if reason := p.proveColumnItem(t).Is[*t.DataType()].Doubt(); reason != "" {
 		return fmt.Errorf("%s: datatype %s: %s", label, *t.DataType(), reason)
 	}
 	return nil
@@ -41,7 +41,7 @@ func (p *valueProof) proveColumn(n tree.Node) proven.Facts {
 		p.columnMemo = map[tree.Node]proven.Facts{}
 	}
 	items, nullable := load.ColumnItems(n)
-	var v proven.Facts
+	v := proven.NoRender()
 	for i, it := range items {
 		if w := p.proveColumnItem(it); i == 0 {
 			v = w
@@ -49,7 +49,7 @@ func (p *valueProof) proveColumn(n tree.Node) proven.Facts {
 			v = v.Or(w)
 		}
 	}
-	v.Nullable = v.Nullable || nullable
+	v.NeverNull = v.NeverNull && !nullable
 	p.columnMemo[n] = v
 	return v
 }
@@ -143,7 +143,7 @@ func (p *valueProof) proveTemplate(t *tree.Template) proven.Facts {
 		return proven.Literal(lit)
 	case !one:
 		v := proven.Unproven(notOneValue(t.Format(), typedCalls))
-		v.NotOperand = notOneValue(t.Format(), operandCalls)
+		v.Operand = proven.Doubted(notOneValue(t.Format(), operandCalls))
 		return v
 	}
 	return p.proveOp(o)
@@ -182,7 +182,7 @@ func (p *valueProof) proveCall(o tree.Op) proven.Facts {
 	if v, numeric := builtinfunc.ProveNumber(tok.Fn, tok.Body, tok.Args); numeric {
 		return v
 	}
-	return proven.Printing(tok.Body, datatype.String, proven.Facts{NotOperand: fmt.Sprintf("{%s} prints text, not a number", tok.Body)})
+	return proven.Printing(tok.Body, datatype.String, proven.Facts{Operand: proven.Doubted(fmt.Sprintf("{%s} prints text, not a number", tok.Body))})
 }
 
 func (p *valueProof) proveCalc(o tree.Op) proven.Facts {
@@ -225,7 +225,7 @@ func (p *valueProof) checkCalcs(label string, t *tree.Template) error {
 func (p *valueProof) checkOperands(text string, c grammar.Calc, operand func(name string) proven.Facts) error {
 	for _, name := range c.Operands {
 		if v := operand(name); v.Never {
-			return fmt.Errorf("calc(%q): operand %q is never a number: %s", text, name, v.NotOperand)
+			return fmt.Errorf("calc(%q): operand %q is never a number: %s", text, name, v.Operand.Doubt())
 		}
 	}
 	if divisor, zero := zeroDivisor(c.Expr, operand); zero {
@@ -295,7 +295,7 @@ func fallsBack(token string) proven.Facts {
 }
 
 func joinedText(token string) proven.Facts {
-	return proven.Printing(token, datatype.String, proven.Facts{NotOperand: "{" + token + "} joins several values as text", Never: true})
+	return proven.Printing(token, datatype.String, proven.Facts{Operand: proven.Doubted("{" + token + "} joins several values as text"), Never: true})
 }
 
 var typedCalls, operandCalls = builtinfunc.TypedCalls(), builtinfunc.OperandCalls()

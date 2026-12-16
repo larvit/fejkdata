@@ -26,8 +26,8 @@ func proveAddDays(label string, t *tree.Template) error {
 func proveDayCount(n tree.Read) error {
 	v := (&valueProof{}).proveRead(n)
 	switch {
-	case v.NotOperand != "":
-		return fmt.Errorf("%s is not always a whole number of days: %s; write an integer or read one {int(min,max)}", n.Spelling(), v.NotOperand)
+	case v.Operand.Doubt() != "":
+		return fmt.Errorf("%s is not always a whole number of days: %s; write an integer or read one {int(min,max)}", n.Spelling(), v.Operand.Doubt())
 	case !v.Integral:
 		return fmt.Errorf("%s is not always a whole number of days: it may print a fraction; read an {int(min,max)}", n.Spelling())
 	case math.Max(math.Abs(v.Lo), math.Abs(v.Hi)) > builtinfunc.MaxDays:

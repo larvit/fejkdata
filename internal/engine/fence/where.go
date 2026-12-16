@@ -164,8 +164,8 @@ func (v lengthProof) proveEveryDrawPasses() error {
 func lengthBounds(r tree.Read) ([2]float64, error) {
 	p := (&valueProof{}).proveRead(r)
 	switch {
-	case p.NotOperand != "":
-		return [2]float64{}, fmt.Errorf("length %s is not always a whole number: %s", r.Spelling(), p.NotOperand)
+	case p.Operand.Doubt() != "":
+		return [2]float64{}, fmt.Errorf("length %s is not always a whole number: %s", r.Spelling(), p.Operand.Doubt())
 	case !p.Integral:
 		return [2]float64{}, fmt.Errorf("length %s is not always a whole number: it may print a fraction", r.Spelling())
 	}
