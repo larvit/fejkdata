@@ -2471,6 +2471,31 @@ nl_BE.sex.sex-digit.sex
 nl_BE.title	format "{name}"	key name	weight share	columns name share
 nl_BE.title.name	string
 nl_BE.title.share	string
+nl_NL.bsn	format "{number}"	columns number
+nl_NL.bsn.number	string
+nl_NL.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+nl_NL.first-name.count	string
+nl_NL.first-name.name	string
+nl_NL.first-name.sex	string
+nl_NL.last-name	format "{name}"	key name	weight count	columns name count
+nl_NL.last-name.count	string
+nl_NL.last-name.name	string
+nl_NL.person	format "{prefix}{first} {last}"	reads nl_NL.first-name nl_NL.last-name nl_NL.title	columns first last prefix sex
+nl_NL.person.first	string
+nl_NL.person.last	string
+nl_NL.person.prefix	string null
+nl_NL.person.sex	string
+nl_NL.sex	format "{name}"	key code	name name	weight count	columns code name count
+nl_NL.sex.code	string
+nl_NL.sex.count	string
+nl_NL.sex.first-name
+nl_NL.sex.first-name.count
+nl_NL.sex.first-name.name
+nl_NL.sex.first-name.sex
+nl_NL.sex.name	string
+nl_NL.title	format "{name}"	key name	weight share	columns name share
+nl_NL.title.name	string
+nl_NL.title.share	string
 nn_NO.address	format "{/geo.NO.address as a}{a}"	reads geo.NO.address	columns street street-number postal-code locality municipality region
 nn_NO.address.locality	string
 nn_NO.address.municipality	string
