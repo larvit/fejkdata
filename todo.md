@@ -111,6 +111,7 @@
 | 255 | 0.12.0 |  |  | **Give `misc.creditcard` a row per network, with its IIN, length, CVV and expiry, and its Luhn check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 1, 4 by 3, 3 by 2 | 30.4 |
 | 168 | 0.12.0 |  | principle | **Test in the merge gate the shared steps of `data-import/`, starting with `geo.fence`, the småort steps of `geo-se.py`, and the name-shape rules of `company-no.py` and `company_names.py`.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 30.0 |
 | 457 | 0.12.0 |  |  | **Rename each script under `data-import/` to a name `import` can spell, so a test imports it like any module and the mutation tests can run on the folder.** | 3 | 1 | 1 | 3 | 5 | code health by 3 | 30.0 |
+| 01a280ec-e2e8-7033-9032-cf69141b1faf | 0.12.0 |  |  | **Add `sv_SE.organisationsnummer.sole-trader`, a sole trader's organisation number drawn from Skatteverket's test series, with its VAT number.** | 1 | 2 | 2 | 3 | 2 | 1 by 2, 4.2 by 2 | 28.1 |
 | 406 | 0.12.0 |  |  | **Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.** | 2 | 1 | 1 | 2 | 2 | 2.1 by 4 | 27.8 |
 | 570 | 0.12.0 |  |  | **Ship odd valid emails, and invalid ones under an `invalid` path.** | 1 | 1 | 1 | 1 | 3 | 1 by 3, 4 by 2 | 27.7 |
 | 257 | 0.12.0 |  |  | **Add `misc.ean`, `upc`, `gtin`, `isbn`, `issn`, `imei`, `asin` and `sku`, with their check digits, under GS1's demo prefix 952 where one applies.** | 2 | 1 | 2 | 3 | 4 | 1 by 2, 3 by 3, 4 by 3 | 27.7 |
@@ -215,6 +216,7 @@
 | 267 | 0.12.0 |  |  | **Add `misc.book` titles and authors, `misc.genre`, `misc.instrument`, and `misc.dish` and `misc.ingredient`.** | 1 | 2 | 1 | 2 | 4 | 1 by 1, 3 by 2, 4.1 by 2 | 16.9 |
 | 109 | 0.12.0 |  | principle | **Indent every script under `data-import/` with hard tabs, as `AGENTS.md` requires and `release-tooling/` does.** | 1 | 2 | 1 | 2 | 4 | code health by 1 | 16.7 |
 | 158 | 0.12.0 |  |  | **Drop a UTF-8 byte order mark that starts stdin, and say in the README how to stop PowerShell 5.1 sending `Göteborg` as `G?teborg`.** | 1 | 1 | 1 | 1 | 2 | 1 by 2 | 16.2 |
+| 01a280ec-e2f2-715f-aaba-34d1b66a44c7 | 0.12.0 |  |  | **Let `--list` take a path, as `fejkdata --list sv_SE.person`, and print only that path and the ones under it.** | 1 | 1 | 2 | 2 | 2 | 1 by 2 | 16.2 |
 | 32 | 0.12.0 |  |  | **Add `misc.browser` as the parent of `misc.useragent`, so `misc.browser[Chrome].useragent` resolves.** | 2 | 1 | 1 | 2 | 3 | 1 by 1, 3 by 2 | 16.2 |
 | 264 | 0.12.0 |  |  | **Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3 by 2 | 16.2 |
 | 268 | 0.12.0 |  |  | **Add `misc.lorem`, `hacker`, `hipster`, `catchphrase`, `buzzword` and `quote`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3 by 2 | 16.2 |
@@ -1920,6 +1922,26 @@ They cover `scb_smaorter`, `inside` and `population_of` in `geo-se.py` too, wher
 
 A script under `data-import/` is named with a hyphen, as `geo-se.py`, and a module with an underscore, as `company_names.py`. A test reaches a script only through `geo_test.script`, which loads it by file path. `mutate-changes` (mutmut 3) cannot map such a file to its mutants: on the chunk that shipped mypy it stopped with "tests recorded trampoline hits but none match any mutant key", so it tested no mutant in any Python folder. The comprehension panel names the same split as a place: "hyphen against underscore tells script from module, stated nowhere", which `geo.py`'s docstring now states. Rename the scripts, update each command the README lists and the Dockerfile's stages, drop `geo_test.script`, and check that `mutate-changes` then runs over `data-import/` and `release-tooling/`. While renaming, move the six shared modules, `cldr.py`, `company_names.py`, `geo.py`, `source.py`, `tsv.py` and `xlsx.py`, with their tests, into one folder under `data-import/` named for what it holds, and leave the scripts at the top: the 0.6.0 release review found that a reader must open each of the 44 files to tell a module from a script. Related: item 168 adds the tests the mutants need.
 
+### 01a280ec-e2e8-7033-9032-cf69141b1faf. Add `sv_SE.organisationsnummer.sole-trader`, a sole trader's organisation number drawn from Skatteverket's test series, with its VAT number.
+
+Goal 4.2. A drawn `sv_SE.organisationsnummer` may be a real organisation's. A sole trader (enskild firma) has the owner's personnummer as organisation number, and no real person is ever given one from Skatteverket's test series, so a number drawn from it is no real business's either.
+
+- The path prints an adult's test-series personnummer as `sv_SE.personnummer.adult` does, `740718-2398`, and has a `vat` of its own: `SE`, the same ten digits and `01`.
+- `docs/locales/sv_SE.md` says when to use it and what refuses it: a limited company's number has 20 or more as its third and fourth digits, so a checker that asks for that refuses a sole trader's.
+- The default draw of `sv_SE.organisationsnummer` and `sv_SE.vat` stays as it is. Item 23 covers the numbers of limited companies.
+
+Part of the work is to answer [issue #670](https://github.com/larvit/fejkdata/issues/670), which asked for this: once the change is on `main`, comment there with what changed, an example and the release that carries it. Items 23 and 01a280ec-e2f2-715f-aaba-34d1b66a44c7 answer the same issue. If neither is left in `main`'s `todo.md`, this one is the last, so close the issue with that comment. Until then no pull request or commit says `Closes #670`.
+
+Touches:
+
+- `data/sv_SE/organisationsnummer.json`
+- `data/sv_SE/.fejkdata.json`
+- `data/swedish_test.go`
+- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+- `testdata/shipped_shape.txt`
+- `docs/locales/sv_SE.md`
+- `CHANGELOG.md`
+
 ### 406. Add a transform that writes a value escaped for a JSON string, so a text template spelling JSON stays valid whatever a drawn value holds.
 
 A record's columns are flat, so a parent with an array of children renders as a text template whose format spells JSON, such as `{{"summary":"{s}"}}`. A drawn value holding `"`, `\` or a newline breaks that JSON, as a company name or a sentence may. The transform writes the value with JSON's string escapes, beside `lowercase`, `uppercase`, `ascii` and `slugify`. A writer panel picks its name.
@@ -2836,6 +2858,25 @@ Technical principle: indent with hard tabs. All 19 scripts indent with four spac
 
 A file a Windows editor saves with a BOM prints an invisible U+FEFF first, and a JSON template with one is read as a format string. PowerShell 5.1 encodes what it pipes to a program by `$OutputEncoding`, ASCII by default. Measured on a GitHub `windows-latest` runner (PowerShell 5.1.26100) while writing the README's PowerShell section: `$OutputEncoding` read US-ASCII, yet a pipe to a program still began with the bytes `EF BB BF`, so a JSON template exited 2 (`'{' inside a token in "\ufeff{…`) and a lone reference under `--format` exited 2 (`an inline record has no fields`). PowerShell 7.6.7 sent no BOM.
 
+### 01a280ec-e2f2-715f-aaba-34d1b66a44c7. Let `--list` take a path, as `fejkdata --list sv_SE.person`, and print only that path and the ones under it.
+
+`--list` prints 2,850 paths on 2026-12-16, and finding one means a `grep`. `fejkdata --list sv_SE` is refused today as an unexpected argument.
+
+- The path matches whole segments: `sv_SE.person` prints `sv_SE.person` and `sv_SE.person.first`, not `sv_SE.personnummer`.
+- The output stays one path per line, as the decision "`--list` stays a plain list of paths" asks.
+- A path that nothing in the data matches is an error that names it, not an empty list.
+- Without `--list`, an argument is refused as today.
+- Item 129 makes `--list` print each entry as a template, `{/sv_SE.person}`. Whichever of the two comes second settles how the argument is then spelled.
+
+Part of the work is to answer [issue #670](https://github.com/larvit/fejkdata/issues/670), which asked for this: once the change is on `main`, comment there with what changed, an example and the release that carries it. Items 23 and 01a280ec-e2e8-7033-9032-cf69141b1faf answer the same issue. If neither is left in `main`'s `todo.md`, this one is the last, so close the issue with that comment. Until then no pull request or commit says `Closes #670`.
+
+Touches:
+
+- `cli/cli.go`
+- `cli/flags.go`
+- `README.md`
+- `CHANGELOG.md`
+
 ### 264. Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.
 
 Tables or choices, from GitHub Linguist (MIT) and curated lists. Item 32 adds `misc.browser`.
@@ -2859,6 +2900,10 @@ Require the path step to reach a sibling category.
 ### 23. Give every other shipped category that could reach something real a path that never does.
 
 `phone` draws live PTS, NANP and Nkom ranges — PTS's five fiction series are the Swedish inert set, sourced in [research-sources-se.md](docs/research/research-sources-se.md), and the NANP and Norwegian ones still want a source — and `bankgiro`, `plusgiro` and `routing` draw live prefixes.
+
+`sv_SE.organisationsnummer` and `sv_SE.vat` may draw a real organisation's number. Find out whether Bolagsverket or Skatteverket publishes a series, or single numbers, that no limited company is ever given. Skatteverket's [test cases for 2023](https://www7.skatteverket.se/portal-wapi/open/apier-och-oppna-data/utvecklarportalen/v1/getFile/fos-testfall-inkomstar-2023) use a few fixed ones, such as 165599990743, but two searches on 2026-12-16 found no statement that they are unused. Where a source says so, ship a path that draws only those. Where none does, `docs/locales/sv_SE.md` says that none was found and points to `sv_SE.organisationsnummer.sole-trader`.
+
+Part of the work is to answer [issue #670](https://github.com/larvit/fejkdata/issues/670), which asked for this: once the change is on `main`, comment there with what changed, an example and the release that carries it. Items 01a280ec-e2e8-7033-9032-cf69141b1faf and 01a280ec-e2f2-715f-aaba-34d1b66a44c7 answer the same issue. If neither is left in `main`'s `todo.md`, this one is the last, so close the issue with that comment. Until then no pull request or commit says `Closes #670`.
 
 ### 194. Let a data author write and check their own `.fejkdata.json` index with the library or the CLI, and fail a load whose index leaves out a category file.
 
