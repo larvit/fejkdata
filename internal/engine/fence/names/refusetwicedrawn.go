@@ -29,6 +29,11 @@ func refuseTwiceDrawn(nr nameRead) error {
 //   - share a level a read of the name lands on, since reading that whole level draws what the two keep
 //
 // Two fields of a template that isn't a choice do none of these.
+//
+// readsFieldApart asks the same of a read the pick keeps and one it doesn't, and counts a shared
+// level as an end as soon as either read lands on it. Here the pick keeps both reads, so a level
+// only one of them lands on is drawn once and read by both, and it counts as an end only where both
+// land on it or a read of the name does.
 func readTwiceApart(pick pickReads, x, y route) bool {
 	shared, share := x.deepestShared(y)
 	if !share {

@@ -26,6 +26,9 @@ func parseCallerPath(path string) (string, []string, error) {
 }
 
 // loadOn loads the unloaded category segs names or passes. A failed load matches ErrLoad.
+// The load takes finds of its own, since it has nothing to share them with: a tree.LoadFinds
+// holds what one load found for the nodes it compiles, and every load before this one wrote its
+// finds into its nodes when it finished (tree.LoadFinds.Finish), where this load reads them.
 func loadOn(root *tree.Folder, segs []string) error {
 	if c, ok := categoryOn(root, segs); ok && c.unloaded() {
 		if err := loadReached(root, nil, tree.NewLoadFinds(), []categoryAt{c}); err != nil {

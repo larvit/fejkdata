@@ -55,12 +55,12 @@ func FreshLevels(head string, segs []string) []PickKey {
 
 // AddressedKeys is every key the reads of each name land on or pass, from the name's own level,
 // with the spelling of the first read reaching it.
-func AddressedKeys(reads map[*NameBinding][]*Read, l *LoadFinds) map[*NameBinding]map[PickKey]string {
+func AddressedKeys(reads map[*NameBinding][]*Read) map[*NameBinding]map[PickKey]string {
 	keys := map[*NameBinding]map[PickKey]string{}
 	for b, rs := range reads {
 		keys[b] = map[PickKey]string{}
 		for _, r := range rs {
-			for _, key := range l.Binding(b).Target().Addressed(*r) {
+			for _, key := range r.Addressed() {
 				if _, seen := keys[b][key]; !seen {
 					keys[b][key] = r.Spelling()
 				}
