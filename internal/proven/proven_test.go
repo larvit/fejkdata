@@ -154,3 +154,13 @@ func TestADoubtKeepsItsReasonAndAProofHasNone(t *testing.T) {
 		t.Error("a proven number or the zero Facts is proven a number")
 	}
 }
+
+func TestADivisionIsBoundedOnBothSidesOfZero(t *testing.T) {
+	operand := func(name string) Facts {
+		return map[string]Facts{"a": Bounded(1, 9, true), "c": Bounded(2, 4, true)}[name]
+	}
+	v, doubt := ofCalc(t, "a / c", operand)
+	if doubt != "" || v.Lo != -4.5 || v.Hi != 4.5 || v.NonZero != 0.25 {
+		t.Errorf("a / c = [%v, %v], at least %v from zero, doubt %q; want [-4.5, 4.5], at least 0.25 from zero", v.Lo, v.Hi, v.NonZero, doubt)
+	}
+}
