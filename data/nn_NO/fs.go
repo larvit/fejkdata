@@ -1,6 +1,6 @@
 // Package nnno is fejkdata's nn_NO locale module, whose categories are nn_NO.*; its company,
-// email, fodselsnummer, person, phone and username read nb_NO, which package nbno holds, and
-// its address reads geo.NO, which nbno's Modules returns.
+// email, fodselsnummer, person, phone numbers, price, time and username read nb_NO, which package
+// nbno holds, and its address reads geo.NO, which nbno's Modules returns.
 package nnno
 
 import (
