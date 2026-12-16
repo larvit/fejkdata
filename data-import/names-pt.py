@@ -19,8 +19,9 @@
   https://pt.wikipedia.org/wiki/Lista_dos_cem_apelidos_mais_frequentes_em_Portugal reprints it, and no licence was
   found for it. So every last name is recalled: a commoner one weighs 100000 over the square root of its rank, and the
   rarer ones share the count of the last rank. These counts are estimates too. The recall puts the commonest in much
-  the order that study does, and takes none of its counts. That order ships: which last names are commonest is general
-  knowledge, and no figure comes from the study. Valid while no rights holder claims the order.
+  the order that study does, and takes none of its counts. That order ships, since which last names are commonest is
+  general knowledge. Valid while no rights holder claims the order; after a claim, weigh the commonest names so that
+  they no longer follow it.
 - The registry's portal, dados.justica.gov.pt, answered 502 on 16 December 2026. So --women and --men default to its
   files as Portugal's web archive, https://arquivo.pt, captured them in 2025. dados.gov.pt lists newer files, of January
   2026, which could not be read; they replace the captures once the portal serves them.
