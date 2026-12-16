@@ -202,12 +202,9 @@ type UniqueColumn struct {
 	field  tree.Node
 }
 
-// Likeliest is how many of the column's likeliest paths hold share of its draws together, by the
-// odds fence.WeighPool weighs them with: +Inf where the paths a draw can print again hold no more
-// than share. It weighs the column on each call, so a run calls it once.
-func (u UniqueColumn) Likeliest(share float64) float64 {
-	return fence.WeighPool(u.field).Likeliest(share)
-}
+// Held weighs the column's paths by fence.WeighPool, and returns the share of draws that its n
+// likeliest paths hold together. It weighs the column on each call, so a run calls it once.
+func (u UniqueColumn) Held() func(n float64) float64 { return fence.WeighPool(u.field).Held }
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
 // run deals them rather than draws each row again on a collision. The limit is a

@@ -30,7 +30,8 @@ type poolCount struct {
 	// pinned is set where the read counted pins its row through a selector or "..", its own or
 	// its name's bind, and so may print a row of weight 0, which a draw never does.
 	pinned bool
-	weigh  bool // set where the count also weighs each path by the odds a draw takes it
+	weigh  bool       // set where the count also weighs each path by the odds a draw takes it
+	names  *namesRead // the reads of names a weighing has made; nil where the count doesn't weigh
 }
 
 // pooled is a node as a read reaches it, drawn or pinned.
@@ -46,19 +47,23 @@ func newPoolCount() poolCount {
 // CountPool counts the values n can print.
 func CountPool(n tree.Node) Pool { return newPoolCount().count(n) }
 
-// WeighPool counts the values n can print, and weighs each path by the odds a draw takes it. Where
-// the load cannot tell those odds, it spreads them evenly over the paths it counts, which never
-// makes the likeliest paths hold more of a draw together than a draw gives them.
+// WeighPool counts the values n can print, and weighs each path by the odds a draw takes it. A
+// later read of a name weighs as certain where it draws only what earlier reads of the name drew,
+// and as a draw of its own where it draws at a level they don't pass. Where the load can't tell
+// the odds, it spreads them evenly over the paths it counts. That can weigh them more evenly than
+// a draw does, and so make the likeliest paths hold less of a draw than they do. So can a read of
+// a name weighed as its own draw, which may depend on the draws it shares with earlier reads.
 func WeighPool(n tree.Node) Pool {
 	p := newPoolCount()
 	p.weigh = true
+	p.names = &namesRead{recorded: map[pooled][]nameRead{}}
 	return p.count(n)
 }
 
-// Likeliest is how many of a's likeliest paths hold share of its draws together, the last of them
-// counted by the part of its odds within share. It is +Inf where the paths a draw can print again
-// hold no more than share, and for a pool CountPool counted.
-func (a Pool) Likeliest(share float64) float64 { return a.odds.likeliest(share) }
+// Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
+// path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
+// than the share a draw gives those paths, save where WeighPool spreads odds evenly.
+func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
 	if !p.weigh {
@@ -97,14 +102,22 @@ func (p poolCount) checkUnique(label string, n tree.Node) error {
 
 func (p poolCount) count(n tree.Node) Pool {
 	key := pooled{n, p.pinned}
-	if v, done := p.memo[key]; done {
-		return v
+	v, done := p.memo[key]
+	if !done {
+		if p.inside[n] {
+			return Pool{Doubt: "it reads itself"}
+		}
+		v = p.countAlone(key, n)
 	}
-	if p.inside[n] {
-		return Pool{Doubt: "it reads itself"}
-	}
+	return p.names.recall(key, v)
+}
+
+// countAlone counts n as though no name were read before it, and keeps the count for each read of n.
+func (p poolCount) countAlone(key pooled, n tree.Node) Pool {
 	p.inside[n] = true
+	before := p.names.isolate()
 	v := p.countNode(n)
+	p.names.close(key, n, before)
 	delete(p.inside, n)
 	p.memo[key] = v
 	return v
@@ -160,12 +173,15 @@ func (p poolCount) sum(nodes []tree.Node, weights []float64) Pool {
 		return Pool{Doubt: "it reads a path the load resolves only in a run"}
 	}
 	m := p.mixture()
+	b := p.names.branch()
+	defer b.close()
 	for i, n := range nodes {
 		v := p.count(n)
 		if v.Doubt != "" {
 			return v
 		}
 		m.add(v, weightOf(weights, i))
+		b.next()
 	}
 	return Pool{Paths: m.paths, odds: m.odds()}
 }
@@ -192,7 +208,8 @@ func (a Pool) times(b Pool) Pool {
 }
 
 // countTemplate counts what t's ops print side by side. A repeat of 0 prints one text, the empty
-// one. A repeat of a seq prints a new value each time.
+// one. A repeat of a seq prints a new value each time, and weighs as its first iteration, which
+// holds as much of a draw in its likeliest values as the whole text, or more.
 func (p poolCount) countTemplate(t *tree.Template) Pool {
 	if t.Repeat() == 0 {
 		return p.one()
@@ -201,11 +218,8 @@ func (p poolCount) countTemplate(t *tree.Template) Pool {
 	for _, o := range t.Compiled().Ops() {
 		v = v.times(p.countOp(o))
 	}
-	switch {
-	case t.Repeat() == 1:
+	if t.Repeat() == 1 || v.endless() {
 		return v
-	case v.endless():
-		return Pool{Paths: v.Paths, odds: p.even(v.Paths)}
 	}
 	return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
 }
@@ -230,29 +244,61 @@ func (p poolCount) countOp(o tree.Op) Pool {
 // sumReads counts a draw of one of reads, each as likely as the others.
 func (p poolCount) sumReads(reads []tree.Read) Pool {
 	m := p.mixture()
+	b := p.names.branch()
+	defer b.close()
 	for _, a := range reads {
 		v := p.countRead(a)
 		if v.Doubt != "" {
 			return v
 		}
 		m.add(v, 1)
+		b.next()
 	}
 	return Pool{Paths: m.paths, odds: m.odds()}
 }
 
-// countRead counts what a prints: what its leaves print, or, where a reads a name bound to a
-// filtered draw, what that draw prints. The odds of a read that lands on more than one leaf, or
-// whose row is not drawn by its own weight, spread evenly over what it prints.
+// countRead counts what a prints: what its leaves print, or what the name it reads holds.
 func (p poolCount) countRead(a tree.Read) Pool {
 	switch {
 	case a.ReadsJoined():
 		return Pool{Doubt: fmt.Sprintf("{%s} prints several members joined", a.Spelling())}
-	case a.Kind() == tree.NamedRead && a.Named().Values() != nil:
-		return p.countFiltered(a.Named().Values(), a.Member() <= 1)
+	case a.Kind() == tree.NamedRead:
+		return p.countNamed(a)
 	}
+	return p.countLeaves(a)
+}
+
+// countLeaves counts what a's leaves print. The odds of a read that lands on more than one leaf, or
+// whose row is not drawn by its own weight, spread evenly over what it prints.
+func (p poolCount) countLeaves(a tree.Read) Pool {
 	v := p.of(a).sum(a.Leaves(), nil)
 	if len(a.Leaves()) > 1 || pinsOrLinks(a) {
 		v.odds = p.even(v.Paths)
+	}
+	return v
+}
+
+// countNamed counts a read of a name: what the name's filtered draw prints, where it binds one, and
+// what a's leaves print otherwise. A read that an earlier read of the name covers weighs as
+// certain. A later member of a unique draw weighs evenly over the values the members read before
+// it leave.
+func (p poolCount) countNamed(a tree.Read) Pool {
+	read := newNameRead(a)
+	again, others := p.names.covers(read), p.names.others(read)
+	p.names.add(read)
+	var v Pool
+	if values := a.Named().Values(); values != nil {
+		v = p.countFiltered(values, a.Member() <= 1)
+	} else {
+		v = p.countLeaves(a)
+	}
+	switch {
+	case !p.weigh || v.Doubt != "":
+		return v
+	case again:
+		v.odds = certain
+	case others > 0:
+		v.odds = evenOdds(max(1, v.Paths-float64(others)))
 	}
 	return v
 }
@@ -266,9 +312,10 @@ func pinsOrLinks(a tree.Read) bool {
 }
 
 // countFiltered counts what a where clause lets through: the values between its length's ends
-// where both are numbers, every value where a name sets one, and what its fallback prints. It
-// weighs them by the odds the clause draws them with only where first is set and nothing but those
-// ends filters a draw in a run: a draw of a later member leaves out the members before it.
+// where both are numbers, every value where a name sets one, and what its fallback prints. first is
+// set for a draw's first member; a later member is drawn without the members before it. The
+// clause's own odds weigh the values only for a first member whose two ends are numbers, where the
+// clause leaves out no string. Any other is weighed evenly.
 func (p poolCount) countFiltered(d *tree.ValueDraw, first bool) Pool {
 	from, to := 0, len(d.Index().Texts())
 	fixed := d.Lo().Read() == nil && d.Hi().Read() == nil
@@ -385,6 +432,8 @@ func ownColumns(t *tree.Table, o tree.Op) []*tree.TableColumn {
 func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
 	rows := p.mixture()
 	rows.evenly = p.weigh && linked(t)
+	b := p.names.branch()
+	defer b.close()
 	for row := range t.Rows().Len() {
 		if !p.pinned && t.Rows().Weight(row) == 0 {
 			continue
@@ -394,12 +443,14 @@ func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
 			return v
 		}
 		rows.add(v, t.Rows().Weight(row))
+		b.next()
 	}
 	return Pool{Paths: rows.paths, odds: rows.odds()}
 }
 
-// linked is whether t links to another table. A row of such a table is weighed evenly, not by its
-// weight: a name's pick of a linked row may hold the row that a read of t is drawn under.
+// linked is whether t links to another table. countRows weighs a draw of such a table evenly over
+// the paths of its rows, rather than by their weights: a linked row's draw depends on the row above
+// it, which a name's pick may hold, and the load doesn't follow that.
 func linked(t *tree.Table) bool { return t.Rows().Parent() != nil || len(t.ChildTables()) > 0 }
 
 func (p poolCount) countRow(t *tree.Table, row int, reads [][]*tree.TableColumn) Pool {
@@ -414,6 +465,8 @@ func (p poolCount) countRow(t *tree.Table, row int, reads [][]*tree.TableColumn)
 // many as a template cell prints.
 func (p poolCount) countCells(t *tree.Table, row int, columns []*tree.TableColumn) Pool {
 	cells := p.mixture()
+	b := p.names.branch()
+	defer b.close()
 	for _, c := range columns {
 		v := p.one()
 		if cell := t.CellTemplate(row, c.Index()); cell != nil {
@@ -423,6 +476,7 @@ func (p poolCount) countCells(t *tree.Table, row int, columns []*tree.TableColum
 			return v
 		}
 		cells.add(v, 1)
+		b.next()
 	}
 	return Pool{Paths: cells.paths, odds: cells.odds()}
 }
