@@ -12,7 +12,7 @@ x-go: &go
 services:
   test:
     <<: *go
-    # Four packages at a time: more of the modules' tests at once fill the memory limit.
+    # Four packages at a time: with 16 at a time, the tests ran past go test's timeout under this memory limit.
     command: go test -race -p 4 ./...
     mem_limit: 8g
     memswap_limit: 8g

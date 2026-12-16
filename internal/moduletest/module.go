@@ -1,9 +1,9 @@
 // Package moduletest holds the tests that each module of the shipped data runs in its own folder's
-// test package. Each module declares there what its data should hold, so go test's cache reruns
-// only the modules whose data, or whose read data, changed. A module's files are read from its
-// embedded FS, never from disk: the cache knows a file read from disk by its modification time,
-// which every checkout renews. The package imports no data package, or a change to one module
-// would rerun them all.
+// test package. Each module declares there what its data should hold, so a change to one module's
+// data reruns only the tests that import it: go test's cache answers for the rest. A module's files
+// are read from its embedded FS, never from disk: the cache knows a file read from disk by its
+// modification time, which a fresh clone sets anew. The package imports no data package, or a
+// change to one module would rerun them all.
 package moduletest
 
 import (

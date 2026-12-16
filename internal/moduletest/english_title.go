@@ -43,7 +43,7 @@ func (m Module) sexesDrawnByEnglishTitle(t *testing.T) map[string]map[string]boo
 	return seen
 }
 
-// EnglishSexIsSelectable checks that the same locale's sex and title tables are selected by their keys.
+// EnglishSexIsSelectable checks that the keys of the locale's sex and title tables select their rows.
 func (m Module) EnglishSexIsSelectable(t *testing.T) {
 	f := m.Generator(t)
 	for format, want := range map[string]string{"{/%s.sex[f]}": "female", "{/%s.sex[m]}": "male", "{/%s.sex[f].title[Mrs]}": "Mrs", "{/%s.sex[m].title[Mr]}": "Mr"} {

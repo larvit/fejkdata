@@ -12,7 +12,8 @@ RUN --mount=type=cache,target=/cache \
 	go test -race -p 4 ./... && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
-# run of its own: under the race detector, package data/sv_SE's tests take longer than go test's timeout of ten minutes.
+# run of its own: with the race detector on as well, package data/sv_SE's tests take longer than go test's timeout of
+# ten minutes.
 FROM latest AS covered
 RUN --mount=type=cache,target=/cache \
 	go test -coverpkg=./... -coverprofile=/coverage.out ./...

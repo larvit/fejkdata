@@ -22,8 +22,8 @@ func ReadJSON[T any](t *testing.T, fsys fs.FS, path string) T {
 	return out
 }
 
-// NameCounts reads a names table, such as first-name, as the count of each name, per sex for
-// first names and under "" for last names.
+// NameCounts reads a names table, such as first-name, as the count of each name, per sex, or
+// under "" where the table has no sex column.
 func NameCounts(t *testing.T, fsys fs.FS, table string) map[string]map[string]int {
 	t.Helper()
 	out := map[string]map[string]int{}
