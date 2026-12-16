@@ -748,3 +748,10 @@ func TestMistakesOfWrittenAndHiddenFieldsComeInNameOrder(t *testing.T) {
 		t.Errorf("NewTemplate = %v, want field a before field b", err)
 	}
 }
+
+func TestAChoiceNamesTheItemWhoseWeightItRefuses(t *testing.T) {
+	_, err := emptyGenerator(1).NewTemplate(`["a",{"format":"b","weight":-1}]`)
+	if err == nil || !strings.Contains(err.Error(), "item 2: ") {
+		t.Errorf("NewTemplate = %v, want an error naming item 2", err)
+	}
+}
