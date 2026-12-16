@@ -494,6 +494,20 @@ func TestUniqueColumnWeighsTheFieldsOfANameAsTheirOwnDraws(t *testing.T) {
 	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 67502)), `"n"`, "a run takes at most 67501,", "67502 rows")
 }
 
+// TestUniqueColumnWeighsAWholeReadOfANameBesideAReadOfOneOfItsFields reads p.x and p whole, in
+// either order. Where p.x comes first, the whole read still draws p's y, so in either order the
+// column prints 2 000 values evenly.
+func TestUniqueColumnWeighsAWholeReadOfANameBesideAReadOfOneOfItsFields(t *testing.T) {
+	w := `[{"format":"{x}{y}","x":["a","b"],"y":` + wordList("y", 1000) + `}]`
+	for _, format := range []string{"{w as p}{p.x}-{p}", "{w as p}{p}-{p.x}"} {
+		rows := rowsWritten(t, 1, uniqueColumn(`{"format":"`+format+`","w":`+w+`,"unique":true}`, 20))
+		wantAllDifferent(t, rows)
+		if len(rows) != 20 {
+			t.Errorf("%s: wrote %d rows, want 20", format, len(rows))
+		}
+	}
+}
+
 // TestUniqueColumnWeighsTheCellsOfANamesRowAsOneDraw reads two cells of the row c holds: the column
 // prints one value per row, four in all.
 func TestUniqueColumnWeighsTheCellsOfANamesRowAsOneDraw(t *testing.T) {
