@@ -10,12 +10,13 @@ import (
 // Per gov.pl's "Czym jest numer PESEL" and python-stdnum's pl.pesel, the check digit is 10 minus the
 // last digit of the first ten digits weighted 1, 3, 7, 9, 1, 3, 7, 9, 1 and 3 and added up, taken
 // modulo 10, and the month is raised by 80 for the 1800s, 0 for the 1900s, 20 for the 2000s, 40 for
-// the 2100s and 60 for the 2200s. gov.pl's example 02070803628 is valid, and so is 44051401359.
+// the 2100s and 60 for the 2200s. gov.pl's example 02070803628 is valid, and so is 44051401359. A number
+// with no such date is not, though its check digit is right.
 func TestValidPESELAppliesTheWeightsAndTheCenturyOfTheMonth(t *testing.T) {
 	for number, want := range map[string]bool{
 		"02070803628": true, "44051401359": true, "00810100002": true,
 		"02070803627": false, "44051401350": false, "4405140135": false, "440514013590": false, "4405140135a": false,
-		"44130100006": false, "44000100000": false, "44053200004": false, "23023000000": false,
+		"44130100007": false, "44000100001": false, "44053200000": false, "23023000008": false, "00022900003": false,
 	} {
 		if got := fejktest.ValidPESEL(number); got != want {
 			t.Errorf("ValidPESEL(%q) = %v, want %v", number, got, want)
