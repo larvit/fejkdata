@@ -2773,17 +2773,18 @@ internal/engine/fence/names/ the rules that refuse a read of a name that could n
 internal/engine/load/ compiling JSON into nodes, its formats into ops, binding names, resolving references, linking tables, and the paths List advertises
 internal/engine/render/ drawing a compiled tree: choices, format strings, expansions, paths and table steps, named picks and the frames they render in, where and reword draws, and a record's columns
 internal/engine/tree/ the node types of the template tree, what a load found for them, and the methods every other package reads or sets a node through
-internal/fejktest/ what the root's tests and data/'s tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables
+internal/fejktest/ what the root's tests and the modules' tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables
 internal/fewrows/ a template with fewer rows in each entry of its dataset, for the npm package to look up a missing module with
 internal/grammar/ how the template language is written: format tokens, where and unique clauses, paths and selectors, reference sigils, identifiers, calc syntax, and whether a string is a template or a path
 internal/invariant/ the one phrase every package panics with when an invariant breaks
 internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one input a template compiles from, and the kind an error names it by
+internal/moduletest/ the tests that every locale and every geo module shares, which each module's module_test.go runs, and the fields that say what they should find in it
 internal/proven/ what a proof knows of a value, and the bounds a calc takes from its operands
 internal/rows/  a table's rows: the TSV, the options proved over it, the links between tables, row selection and draws, and the pin set one path or one named pick fixes
 internal/runplan/ the plan of a run of linked templates: the order its templates are written in, why a run is refused, which categories wait for a template's rows, the data files that hold those rows, and each template's seed
 internal/shipped/ the files generated from the shipped data, each as bytes: a module's manifest, the listing of every shipped path with its kinds, example and source, and the pins of the shipped shape and of the listing's shape
 internal/shipped/generate/ the command `go generate` runs, which writes those files, or with -repin the two pins
-data/           the shipped modules, each a Go package embedding its categories (JSON, and a TSV per table) and its manifest; Modules, which lists them; and the tests of the shipped data
+data/           the shipped modules, each a Go package embedding its categories (JSON, and a TSV per table) and its manifest; Modules, which lists them. Each module's tests sit in its own folder
 data-import/    the scripts that rebuild each sourced table (see DATA-LICENSES.md), each run by a command under Development, and the shared modules they import
 data-listing/   the generated list of every shipped path with its kind, example and source (`paths.json`), and the hand-written kind and source of each category, and of each field that differs from its category (`kinds-and-sources.tsv`)
 dockerhub/      the Docker Hub page's short description and overview, which CI syncs from `main`
@@ -3141,11 +3142,12 @@ cannot read it and the release holds no Delete scope.
 
 A pull request that adds a locale ships, in this order:
 
-1. Its tests, in its own folder and in a commit of their own. `module_test.go` passes
-   `moduletest.ProveLocale` what the tests every locale shares should find, as
-   [`data/sv_SE/module_test.go`](data/sv_SE/module_test.go) does. It sets a field, or names the category in
-   `TestedElsewhere`, for each shared category the locale ships, and a test fails until it does, or while
-   a module in `data/modules.go` has no such file.
+1. Its tests, in its own folder and in a commit of their own. `module_test.go` calls
+   `moduletest.ProveLocale`, which runs the tests every locale shares. Copy
+   [`data/da_DK/module_test.go`](data/da_DK/module_test.go), and set each field to what those tests should
+   find in the new locale. [`internal/moduletest/locale.go`](internal/moduletest/locale.go) says what each
+   field holds. A test names each field still missing, and each module without a `module_test.go`.
+   `TestedElsewhere` is only for a category that the locale's own test files cover.
 2. The locale's package, added to [`data/modules.go`](data/modules.go).
 3. Its `.fejkdata.json`, from `generate`, committed with the data.
 4. The re-pin of `testdata/shipped_shape.txt` in a commit of its own, both as

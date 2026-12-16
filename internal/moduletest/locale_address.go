@@ -33,11 +33,6 @@ func (l Locale) eachAddress(t *testing.T, check func(a drawnAddress)) {
 }
 
 var addressTests = []localeTest{
-	{"ShipsAnAddressWithItsEntry", func(l Locale) bool { return hasAddress(l) || ships("address")(l) }, func(t *testing.T, l Locale) {
-		if hasAddress(l) != ships("address")(l) {
-			t.Errorf("the locale ships address: %v, and its entry's Address is set: %v", ships("address")(l), hasAddress(l))
-		}
-	}},
 	{"AddressIsOneNamedPick", drawsItsLargestMost, func(t *testing.T, l Locale) {
 		t.Parallel()
 		places := fejktest.GeoPlaces(t, l.Address.Country)

@@ -291,9 +291,6 @@ var wordTests = []localeTest{
 	{"WordTablesHoldTheirSourcesWordsAndForms", hasWords, func(t *testing.T, l Locale) {
 		t.Parallel()
 		eachWordPart(t, l, everyWordTable, func(t *testing.T, p wordPart) {
-			if len(p.Holds) == 0 {
-				t.Fatal("the locale's entry names no word the table holds")
-			}
 			forms := WordForms(t, l.FS, p.part)
 			for word, want := range p.Holds {
 				if got, ok := forms[word]; !ok || got != want {
