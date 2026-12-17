@@ -119,8 +119,13 @@ func (tooManyRows) Is(target error) bool { return target == ErrTooManyRows }
 
 // newUniqueRows is nil for a record with no unique column.
 func newUniqueRows(record engine.Record, seed uint64, entry string) *uniqueRows {
+	return uniqueRowsOf(record.UniqueColumns(), seed, entry)
+}
+
+// uniqueRowsOf is nil for no column.
+func uniqueRowsOf(columns []engine.UniqueColumn, seed uint64, entry string) *uniqueRows {
 	u := &uniqueRows{seed: seed, entry: entry}
-	for _, c := range record.UniqueColumns() {
+	for _, c := range columns {
 		if c.Values != nil {
 			u.dealt = append(u.dealt, &dealtColumn{UniqueColumn: c})
 		} else {
@@ -205,6 +210,10 @@ func (c *redrawnColumn) refusal(most, rows int) error {
 	why := "its likeliest value is drawn in more than three draws in four, so a row after it would find a new value in fewer than one draw in four"
 	if most > 1 {
 		why = fmt.Sprintf("its %d likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", most)
+	}
+	if c.ParentColumn != "" {
+		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; ask for fewer records per parent, or %s",
+			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, seqFix)
 	}
 	if math.IsInf(c.Paths, 1) {
 		return fmt.Errorf("column %q is unique, a run takes at most %d of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, most, rows, why, seqFix)

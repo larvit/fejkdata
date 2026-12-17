@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"slices"
+	"strings"
 
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -66,17 +67,15 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 // of its own where it draws at a level they don't pass. Such a read may depend on the draws it
 // shares with earlier reads. So weighing it alone, like weighing a where clause evenly, can spread
 // the paths more evenly than a draw does, and make the likeliest paths hold less of a draw than
-// they do. A read of another template's rows is weighed by what that template can print, though
-// a draw finds only the values its rows printed.
+// they do.
 func WeighPool(n tree.Node) Pool {
 	return newPoolCount(true).count(n)
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
-// than the share a draw gives those paths, save in the three cases WeighPool's doc ends with: a
-// read of a name weighed as its own draw, a where clause weighed evenly, and a read of another
-// template's rows.
+// than the share a draw gives those paths, save in the two cases WeighPool's doc ends with: a
+// read of a name weighed as its own draw, and a where clause weighed evenly.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
@@ -674,12 +673,9 @@ func (p poolCount) countCall(o tree.Op) Pool {
 	return v
 }
 
-// countColumn counts a column a run's template wrote by the field that wrote it, and any other
-// by its cells.
+// countColumn counts a column by its cells. So a column a run's template wrote counts the values
+// its rows printed, not those its field can print.
 func (p poolCount) countColumn(c *tree.TableColumn) Pool {
-	if field := c.WrittenBy(); field != nil {
-		return p.count(field)
-	}
 	return p.countRows(c.Table(), []rowRead{{own: []*tree.TableColumn{c}}})
 }
 
@@ -742,25 +738,73 @@ func (p poolCount) restAfter(t *tree.Table, rest []rowRead, from int, kept *rest
 
 // countRows counts each row of t a read can reach, as what reads print of its cells side by side:
 // each read of a template cell draws afresh. A draw never reaches a row of weight 0. The rows are
-// counted in order, so every load returns the doubt of the first row that has one.
+// counted in order, so every load returns the doubt of the first row that has one. Where the run
+// fixes the row, the reads print from that one row, and every row of a table a run wrote counts
+// alike, so the first stands for it.
 func (p poolCount) countRows(t *tree.Table, reads []rowRead) Pool {
+	if p.fixes(t) {
+		p.readFixed = true
+		return p.countRow(t, 0, reads)
+	}
 	rows := p.mixture()
 	weight, bounds := p.rowOdds(t)
 	rows.bounds = bounds
 	b := p.names.branch()
 	defer b.close()
+	counted := p.rowsCounted(t, reads, weight)
 	for row := range t.Rows().Len() {
-		if !p.pinned && t.Rows().Weight(row) == 0 {
+		w, counts := counted(row)
+		if !counts {
 			continue
 		}
 		v := p.countRow(t, row, reads)
 		if v.Doubt != "" {
 			return v
 		}
-		rows.add(v, weight(row))
+		rows.add(v, w)
 		b.next()
 	}
 	return Pool{Paths: rows.paths, odds: rows.odds()}
+}
+
+// rowsCounted tells of each row of t whether countRows counts it, and what it then weighs. A draw
+// never reaches a row of weight 0. In a table a run wrote, many rows may hold one text, and a read
+// finds only the texts the rows hold: the rows that hold the same text in each column reads print
+// count once, as the first of them, which weighs what they weigh together.
+func (p poolCount) rowsCounted(t *tree.Table, reads []rowRead, weight func(row int) float64) func(row int) (float64, bool) {
+	reached := func(row int) bool { return p.pinned || t.Rows().Weight(row) != 0 }
+	if !t.RunWrote() {
+		return func(row int) (float64, bool) { return weight(row), reached(row) }
+	}
+	first, together := map[string]int{}, map[int]float64{}
+	for row := range t.Rows().Len() {
+		if !reached(row) {
+			continue
+		}
+		key := printedCells(t, row, reads)
+		at, seen := first[key]
+		if !seen {
+			at, first[key] = row, row
+		}
+		together[at] += weight(row)
+	}
+	return func(row int) (float64, bool) {
+		w, isFirst := together[row]
+		return w, isFirst
+	}
+}
+
+// printedCells is the cells of row that reads print, as one string that two rows share only where
+// they hold the same text in each: a cell of a TSV holds no tab.
+func printedCells(t *tree.Table, row int, reads []rowRead) string {
+	var key strings.Builder
+	for _, r := range reads {
+		for _, c := range r.own {
+			key.WriteString(t.Rows().Cell(row, c.Index()))
+			key.WriteByte('\t')
+		}
+	}
+	return key.String()
 }
 
 // rowOdds weighs the rows of t for countRows: by their weights where p draws over the whole table,

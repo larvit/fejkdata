@@ -199,12 +199,26 @@ type UniqueColumn struct {
 	// draws through a builtin call, a clause or a name, whose values no walk lists.
 	Values []string
 	Odds   []float64
-	field  tree.Node
+	// ParentColumn names a column of the parent's row that every value holds, where the record
+	// is made per parent row and its values hold one. Alike is then how many of the record's rows
+	// read parent rows that print one text there, at most.
+	ParentColumn string
+	Alike        float64
+	field        tree.Node
+	parent       *tree.Table // the table whose row a run fixes for each record, nil for none
 }
 
-// Held weighs the column's paths by fence.WeighPool, and returns the share of draws that its n
-// likeliest paths hold together. It weighs the column on each call, so a run calls it once.
-func (u UniqueColumn) Held() func(n float64) float64 { return fence.WeighPool(u.field).Held }
+// Held weighs the column's paths by fence.WeighPool, and returns the share of draws that the
+// values of n earlier rows hold together, at most. It weighs the column on each call, so a run
+// calls it once. Under a parent row, fence.WeighUnderRow weighs what the column prints beside
+// that row, and only the Alike rows can print what a row prints.
+func (u UniqueColumn) Held() func(n float64) float64 {
+	if u.parent == nil {
+		return fence.WeighPool(u.field).Held
+	}
+	pool := fence.WeighUnderRow(u.field, u.parent)
+	return func(n float64) float64 { return pool.Held(min(n, u.Alike-1)) }
+}
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
 // run deals them rather than draws each row again on a collision. The limit is a
@@ -226,6 +240,28 @@ func (r Record) UniqueColumns() []UniqueColumn {
 			u.Values, u.Odds, _ = load.ListValues(c.Field(), ListedPool)
 		}
 		unique = append(unique, u)
+	}
+	return unique
+}
+
+// UniqueColumnsPer is r's unique columns for a run that makes each of r's rows for one row of
+// the table at parent, each rows for every one, and fixes that row before it draws. A column
+// that reads the fixed row is not listed, since a run can't deal its values: the row decides
+// what each prints.
+func (r Record) UniqueColumnsPer(root *tree.Folder, parent string, each int) []UniqueColumn {
+	t, isTable := categoryNode(root, parent).(*tree.Table)
+	if !isTable {
+		panic(invariant.Broken("%s is not a table of rows a record is made per", parent))
+	}
+	unique := r.UniqueColumns()
+	for i := range unique {
+		u := &unique[i]
+		if !fence.ReadsFixedRow(u.field, t) {
+			continue
+		}
+		u.Values, u.Odds, u.parent = nil, nil, t
+		u.ParentColumn, u.Alike = fence.HeldColumn(u.field, t)
+		u.Alike *= float64(each)
 	}
 	return unique
 }

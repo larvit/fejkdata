@@ -56,6 +56,9 @@ func (c *TableColumn) Table() *Table { return c.t }
 // by that field, since the text of a cell can't prove a date's layout.
 func (t *Table) SetWrittenBy(fields []Node) { t.writtenBy = fields }
 
+// RunWrote reports whether a template of a run wrote t's rows.
+func (t *Table) RunWrote() bool { return t.writtenBy != nil }
+
 // WrittenBy is the field that rendered c's cells, or nil where no template of a run wrote them.
 func (c *TableColumn) WrittenBy() Node {
 	if c.t.writtenBy == nil {

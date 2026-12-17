@@ -224,6 +224,9 @@ func (r *runOf) unique(e runplan.Emit, seed uint64) *uniqueRows {
 	if err != nil {
 		return nil
 	}
+	if parent := r.plan.Per(e.Name); parent != "" {
+		return uniqueRowsOf(record.UniqueColumnsPer(&r.root, runplan.TablePath(parent), r.plan.Each(e.Name)), seed, e.Name)
+	}
 	return newUniqueRows(record, seed, e.Name)
 }
 

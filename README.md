@@ -1827,7 +1827,9 @@ How a run keeps the rows apart depends on the column:
   it holds a `where`, a [name](#names), a function or a `null` item, or reads a
   [selected row](#table), a linked table, a parent row or a table cell that is itself a
   template. Nor is it dealt where it reads a table whose `format` reads the table's own columns
-  in two tokens and reads anything else too, as `{name} {code} {/city}` does.
+  in two tokens and reads anything else too, as `{name} {code} {/city}` does. Nor is it dealt
+  in an entry with a [`per`](#children-per-parent) where it reads its parent's row, since
+  that row sets what it prints.
 - **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
   earlier row printed is drawn again, the whole row, so its other columns still match it. The
   load works out how often a draw prints each of the column's values. For a run of N rows it
@@ -1840,9 +1842,15 @@ How a run keeps the rows apart depends on the column:
   at most. The load can't work out the odds of every read. It may judge a column too kindly
   where two ways to draw a value print the same text, as a street name that several places share
   does. It may also do so where the column holds two reads of one name that each draw a part
-  of it, as `{p.first}` and `{p.last}` do, or a read of [another template's rows](#linked-templates),
-  which holds only the values those rows printed. It may do so too for a `where` whose length a
-  name sets, or one `not containing` a name. A run of such a column may stop at a row that finds no
+  of it, as `{p.first}` and `{p.last}` do. It may do so too for a `where` whose length a
+  name sets, or one `not containing` a name. A read of
+  [another template's rows](#linked-templates) holds only the values those rows printed, and
+  the run counts those: a child of a one-row parent is refused where its column prints that
+  row's value alone. In an entry with a `per`, a column that reads its parent's row prints
+  what that row holds beside what it draws itself. Where every value holds one column of the
+  parent's row, as `{/dataset.customers.id}-{/letter}` does, a row is judged only against the
+  records whose parents print one value there. So one record per parent takes every parent
+  whose value is its own. A run of such a column may stop at a row that finds no
   new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add a
   `{seq()}`. A few reads depend on a value the load can't know: a `where` that leaves out a
   name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` after a
