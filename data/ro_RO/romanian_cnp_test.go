@@ -1,4 +1,4 @@
-package data_test
+package roro_test
 
 import (
 	"strconv"
@@ -13,7 +13,7 @@ const romanianCNPDraws = 20000
 
 func eachRomanianCNP(t *testing.T, check func(got string)) {
 	t.Helper()
-	f := shipped(t)
+	f := module.Generator(t)
 	fejktest.EachDraw(romanianCNPDraws, func() string { return fejktest.Fake(t, f, "ro_RO.cnp") }, check)
 }
 
@@ -71,7 +71,7 @@ func TestRomanianCNPFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 }
 
 func TestRomanianCNPAgreesWithABoundSex(t *testing.T) {
-	f := shipped(t)
+	f := module.Generator(t)
 	seen := map[string]bool{}
 	fejktest.EachDraw(500, func() string {
 		return fejktest.FakeTemplate(t, f, "{/ro_RO.sex as s}{s.code}|{/ro_RO.cnp.birth as b}{cnp(s.sex-digit.digit,b)}")

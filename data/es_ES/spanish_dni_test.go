@@ -1,4 +1,4 @@
-package data_test
+package eses_test
 
 import (
 	"regexp"
@@ -16,7 +16,7 @@ func validDNI(dni string) bool {
 
 func TestSpanishDNIIsEightDigitsAndItsCheckLetter(t *testing.T) {
 	dni := regexp.MustCompile(`^[0-9]{8}[A-Z]$`)
-	f := shipped(t)
+	f := module.Generator(t)
 	opening := map[byte]bool{}
 	fejktest.EachDraw(2000, func() string { return fejktest.Fake(t, f, "es_ES.dni") }, func(got string) {
 		if !dni.MatchString(got) || !validDNI(got) {
