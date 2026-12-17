@@ -178,10 +178,8 @@ func TestMiscEdgeStringControlReadsBackFromEveryFormat(t *testing.T) {
 				t.Errorf("%s reads %q back as %q", format, v, got)
 			}
 		}
-		if !strings.Contains(v, "\r\n") {
-			if got := readCSVRecord(t, r); got != v {
-				t.Errorf("csv reads %q back as %q", v, got)
-			}
+		if got, want := readCSVRecord(t, r), strings.ReplaceAll(v, "\r\n", "\n"); got != want {
+			t.Errorf("csv reads %q back as %q, want %q", v, got, want)
 		}
 		if got, want := readTSVRecord(r), strings.NewReplacer("\t", " ", "\r", " ", "\n", " ").Replace(v); got != want {
 			t.Errorf("tsv reads %q back as %q, want %q", v, got, want)

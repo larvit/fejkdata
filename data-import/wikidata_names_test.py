@@ -65,6 +65,17 @@ class Bearers(unittest.TestCase):
 		self.assertIn("wdt:P31/wdt:P279* wd:Q202444", text)
 		self.assertIn("?p wdt:P735 ?n; wdt:P27 wd:Q29.", text)
 
+	def test_given_bearers_asks_for_given_names(self) -> None:
+		asked: list[bytes] = []
+
+		def fetch(url: str, cache: str, name: str, magic: bytes = b"", data: bytes | None = None, headers: dict[str, str] | None = None) -> bytes:
+			assert data is not None
+			asked.append(data)
+			return answer(("José", 12))
+
+		self.assertEqual(wikidata_names.given_bearers(["José"], "es", "Q29", "cache", fetch=fetch), {"José": 12})
+		self.assertEqual([query(body) for body in asked], [query(wikidata_names.question(["José"], "es", "Q29", wikidata_names.GIVEN))])
+
 	def test_labels_over_the_batch_go_in_several_questions(self) -> None:
 		asked: list[bytes] = []
 
