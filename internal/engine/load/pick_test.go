@@ -20,8 +20,8 @@ func TestAReadLandsInAPickWhereAReadOfItsNameAddressesItsFirstLevel(t *testing.T
 		"a field no read addresses":       {"", freshRead("last"), ""},
 		"a field addressed elsewhere":     {"x", freshRead("w"), ""},
 		"a reference a read's key spells": {"k", freshRead(".x"), ""},
-		"a read through a name":           {"", tree.NewRead("", "n", nil, tree.NamedLevels([]string{"first"}), nil, nil).ThroughName(nil, 0, 0, nil), ""},
-		"a read through a name at a key":  {"", tree.NewRead("", "first", nil, tree.FreshLevels("first", nil), nil, nil).ThroughName(nil, 0, 0, nil), ""},
+		"a read through a name":           {"", tree.NewRead("", "n", nil, tree.NamedLevels([]string{"first"}), nil, nil, nil).ThroughName(nil, 0, nil), ""},
+		"a read through a name at a key":  {"", tree.NewRead("", "first", nil, tree.FreshLevels("first", nil), nil, nil, nil).ThroughName(nil, 0, nil), ""},
 	} {
 		t.Run(name, func(t *testing.T) {
 			by, lands := tree.LandsInPick(addressed, c.at, c.a)
@@ -34,7 +34,7 @@ func TestAReadLandsInAPickWhereAReadOfItsNameAddressesItsFirstLevel(t *testing.T
 
 func freshRead(spelling string) tree.Read {
 	r := splitRead(spelling, nil)
-	return tree.NewRead(spelling, r.head, r.tail, tree.FreshLevels(r.head, r.tail), nil, nil)
+	return tree.NewRead(spelling, r.head, r.tail, tree.FreshLevels(r.head, r.tail), nil, nil, nil)
 }
 
 func TestAFreshReadsLevelsAtAKeySpellThePathANamedReadKeys(t *testing.T) {

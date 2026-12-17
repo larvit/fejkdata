@@ -66,6 +66,7 @@ type compiledPath struct {
 	tail      []string
 	steps     []tree.PathStep
 	Leaves    []tree.Node
+	LeafOdds  []float64 // the odds a draw lands on each leaf, by the items of the choices the path passes
 }
 
 func (w *compiledPath) run(n tree.Node) (tree.Node, error) {
@@ -73,10 +74,15 @@ func (w *compiledPath) run(n tree.Node) (tree.Node, error) {
 }
 
 func (w *compiledPath) walk(n tree.Node, tail []string) (tree.Node, error) {
+	return w.walkVariant(n, tail, 1)
+}
+
+// walkVariant walks tail from n, a variant that a draw lands on with odds odds.
+func (w *compiledPath) walkVariant(n tree.Node, tail []string, odds float64) (tree.Node, error) {
 	at := pathPos{n: n, tail: tail}
 	for at.more() {
 		if c, ok := at.n.(*tree.Choice); ok {
-			return w.walkEvery(c, at.tail)
+			return w.walkEvery(c, at.tail, odds)
 		}
 		var err error
 		if w.steps, err = w.compileStep(&at, w.steps); err != nil {
@@ -84,6 +90,7 @@ func (w *compiledPath) walk(n tree.Node, tail []string) (tree.Node, error) {
 		}
 	}
 	w.Leaves = append(w.Leaves, at.n)
+	w.LeafOdds = append(w.LeafOdds, odds)
 	return at.n, nil
 }
 
@@ -132,7 +139,7 @@ func (w *compiledPath) compileStep(at *pathPos, steps []tree.PathStep) ([]tree.P
 
 // walkEvery walks every variant and keeps the first one's steps: every variant carries
 // the rest of the path, so each compiles to the same steps past the choice.
-func (w *compiledPath) walkEvery(c *tree.Choice, tail []string) (tree.Node, error) {
+func (w *compiledPath) walkEvery(c *tree.Choice, tail []string, odds float64) (tree.Node, error) {
 	if err := carriedByAll(c, tail); err != nil {
 		return nil, err
 	}
@@ -143,7 +150,7 @@ func (w *compiledPath) walkEvery(c *tree.Choice, tail []string) (tree.Node, erro
 	for i, item := range c.Items() {
 		var err error
 		w.steps = before
-		if last, err = w.walk(item, tail); err != nil {
+		if last, err = w.walkVariant(item, tail, odds*c.Odds(i)); err != nil {
 			return nil, err
 		}
 		if i == 0 {

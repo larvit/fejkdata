@@ -6,7 +6,7 @@ import (
 )
 
 func freshRead(head string, tail ...string) Read {
-	return NewRead("", head, tail, FreshLevels(head, tail), nil, nil)
+	return NewRead("", head, tail, FreshLevels(head, tail), nil, nil, nil)
 }
 
 func TestPickSlotsNumberAKeyOnceHoweverItIsReached(t *testing.T) {
