@@ -594,6 +594,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a row under a selected row's parent row":                                          {`{/area[A3]..zone.area}`, ``, true, false},
 		"a row under a drawn row's parent row":                                             {`{/town..region.town}`, ``, true, false},
 		"a row under a weighted drawn row's parent row":                                    {`{/area..zone.area}`, ``, true, false},
+		"a drawn row's parent row's parent row":                                            {`{/spot..area..zone.code}`, ``, true, false},
+		"a row under a drawn row's parent row's parent row":                                {`{/spot..area..zone.area}`, ``, true, false},
 		"a format reads two columns of its row":                                            {`{/paired}`, ``, true, false},
 		"a transform of a column beside another column of its row":                         {`{/slugged}`, ``, true, false},
 		"a transform of a column beside another column of a weighted row":                  {`{/slugged-heavy}`, ``, true, false},
@@ -679,5 +681,58 @@ func TestUniqueColumnRefusesTwoRowsOfTheOnlyRowUnderASelectedRow(t *testing.T) {
 				t.Errorf("wrote %q before the refusal, want nothing", out.String())
 			}
 		})
+	}
+}
+
+// TestUniqueColumnDealsTwoRowsOfADrawnRowsParentRowsParentRow steps up twice from two farms, each
+// in a shire and a land of its own, so a draw prints either land half the time.
+func TestUniqueColumnDealsTwoRowsOfADrawnRowsParentRowsParentRow(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"land.json":  `{"rows":"land.tsv","format":"{code}","key":"code"}`,
+		"land.tsv":   "code\nY\nZ\n",
+		"shire.json": `{"rows":"shire.tsv","format":"{code}","key":"code","parent":"land"}`,
+		"shire.tsv":  "code\tland\nA\tY\nB\tZ\n",
+		"farm.json":  `{"rows":"farm.tsv","format":"{name}","parent":"shire"}`,
+		"farm.tsv":   "name\tshire\nS\tA\nT\tB\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var out strings.Builder
+	if err := newGenerator(t, dir, WithSeed(7)).Write(&out, uniqueColumn(`{"format":"{/farm..shire..land.code}","unique":true}`, 2)); err != nil {
+		t.Fatal(err)
+	}
+	if got := rowSet(out.String()); !got["Y"] || !got["Z"] {
+		t.Errorf("printed %q, want Y and Z once each", out.String())
+	}
+}
+
+// TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead doubles the reads of a
+// format whose every read prints a column or one of two categories. Counting the reads after an
+// alternative again for each alternative would double the work at each read.
+func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *testing.T) {
+	load := func(reads int) float64 {
+		dir := t.TempDir()
+		for name, content := range map[string]string{
+			"a.json":     `["a"]`,
+			"b.json":     `["b"]`,
+			"mixed.json": `{"rows":"mixed.tsv","format":"` + strings.Repeat("{name|/a|/b}", reads) + `"}`,
+			"mixed.tsv":  "name\nx\n",
+		} {
+			if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		g := newGenerator(t, dir, WithSeed(7))
+		return testing.AllocsPerRun(1, func() {
+			if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 1)); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+	if few, many := load(8), load(16); many > 8*few {
+		t.Errorf("a format of 16 reads allocates %.0f times, and one of 8 reads %.0f times, want at most 8 times as many", many, few)
 	}
 }
