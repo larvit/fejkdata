@@ -16,14 +16,13 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load, as render draws them, the reads of a unique column that `fence` alone can weigh, so the load spreads none of them evenly.** | 4 | 2 | 2 | 6 | 6 | 6 by 2, code health by 2 | 13.0 |
-| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | question | **Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.** | 3 | 2 | 2 | 5 | 5 | 6 by 1 | 1.7 |
+| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | question | **Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.** | 3 | 2 | 2 | 5 | 5 | 6 by 1 | 1.7 |
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
-| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
+| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
-| 01a2832c-013b-72cd-9bf8-92a5b1595bac | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | decision | **Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.** | 3 | 2 | 2 | 5 | 5 | 6 by 1, code health by 1 | 11.7 |
+| 01a2832c-013b-72cd-9bf8-92a5b1595bac | 0.10.0 |  | decision | **Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.** | 3 | 2 | 2 | 5 | 5 | 6 by 1, code health by 1 | 11.7 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -369,27 +368,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load, as render draws them, the reads of a unique column that `fence` alone can weigh, so the load spreads none of them evenly.
-
-Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4. This item weighs the reads that `internal/engine/fence` can weigh by itself:
-
-- a read that lands on more than one variant;
-- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
-- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
-- a member after the first of a unique draw;
-- a table format that reads its row's columns beside another read, whose cells count as draws of their own.
-
-A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Weigh each read as render draws it, and compare each count with the values a seeded run prints. Remove these reads from the list in the README's "Unique" section; the list and the decision's sentence about the mid-run stop stay until the items split from this one ship.
-
-Split in four on 2026-12-17, with the human's approval, so each part is reviewed alone: this item, then a name's reads at different levels, reads under `/dataset`, and two paths that print one text. It was scored L 4 and S 8 whole. It stays L 4 after the split, since it rewrites `WeighPool`'s even spreading, whose defects are known.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/odds.go`
-- `README.md`: `### Unique` (small)
-- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.
 
