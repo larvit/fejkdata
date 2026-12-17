@@ -209,3 +209,91 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 		}
 	})
 }
+
+func TestUniqueColumnOfAPerEntryIsCappedOnlyWhereEqualValuesMeanEqualParentCells(t *testing.T) {
+	parent := `{"columns":{"id":{"format":"{/ids}","unique":true},"kind":"{/kind}"}}`
+	child := func(format string) string { return `{"columns":{"p":{"format":"` + format + `","unique":true}}}` }
+	t.Run("a run whose parents' values may run into the text beside them is refused before the first write", func(t *testing.T) {
+		grown := `["x","xx","xxx","xxxx","xxxxx","xxxxxx","xxxxxxx","xxxxxxxx"]`
+		dashed := `["a","a-a","b","b-a","c","c-a","d","d-a"]`
+		for name, c := range map[string]struct{ ids, q, format string }{
+			"a draw of any length before the value":       {grown, `["x","xx"]`, "{/q}{/dataset.parent.id}"},
+			"a draw of any length after the value":        {grown, `["x","xx"]`, "{/dataset.parent.id}{/q}"},
+			"a separator after the value that it holds":   {dashed, `["a","a-a"]`, "{/dataset.parent.id}-{/q}"},
+			"a separator before the value that it holds":  {dashed, `["a","a-a"]`, "{/q}-{/dataset.parent.id}"},
+			"a value between two draws":                   {grown, `["a","b"]`, "{/q}-{/dataset.parent.id}-{/q}"},
+			"a value of any length before another column": {grown, `["x"]`, "{/dataset.parent.id}{/dataset.parent.kind}{/q}{/q}"},
+		} {
+			files := map[string]string{"parent": parent, "child": child(c.format), "ids": c.ids, "q": c.q, "kind": `["x","xx"]`}
+			_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 8}, Emit{Template: "child", Count: 1, Per: "parent"})
+			if !errors.Is(err, ErrTooManyRows) || wrote {
+				t.Errorf("%s: the run of %s gave the error %v and wrote: %t, want it refused for its rows before it wrote", name, c.format, err, wrote)
+			}
+		}
+	})
+	t.Run("two records for each parent keep a value whose end is certain", func(t *testing.T) {
+		for name, c := range map[string]struct{ format, opens, ends string }{
+			"values of one length before a draw":        {"{/dataset.parent.id}{/pool}", "", ""},
+			"values of one length after a draw":         {"{/pool}{/dataset.parent.id}", "", ""},
+			"a literal, the value, a separator, a draw": {"id {/dataset.parent.id}-{/pool}{/pool}", "id ", ""},
+			"a draw, a separator, the value, a literal": {"{/pool}{/pool}-{/dataset.parent.id}.", "", "."},
+		} {
+			files := map[string]string{"parent": parent, "child": child(c.format), "ids": `["a","b","c","d","e","f","g","h"]`, "pool": `["a","b","c","d","e","f","g","h"]`, "kind": `["x"]`}
+			lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "child", Count: 2, Per: "parent"})
+			if err != nil {
+				t.Errorf("%s: the run of %s fails with %v", name, c.format, err)
+				continue
+			}
+			for i, line := range lines["child"] {
+				id, _, _ := strings.Cut(lines["parent"][i/2], ",")
+				if !strings.HasPrefix(line, c.opens) || !strings.HasSuffix(line, c.ends) || !strings.Contains(line, id) {
+					t.Errorf("%s: record %d holds %q, want its parent's %q between %q and %q", name, i+1, line, id, c.opens, c.ends)
+				}
+			}
+			if len(distinct(lines["child"])) != 12 {
+				t.Errorf("%s: the child holds %q, want 12 values, each once", name, lines["child"])
+			}
+		}
+	})
+	t.Run("a column that holds two of its parent's is judged by the one that tells more parents apart", func(t *testing.T) {
+		for _, format := range []string{"{/dataset.parent.kind}-{/dataset.parent.id}", "{/dataset.parent.id}-{/dataset.parent.kind}"} {
+			files := map[string]string{"parent": parent, "child": child(format), "ids": `["a","b","c","d","e","f","g","h"]`, "kind": `["x"]`}
+			lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "child", Count: 1, Per: "parent"})
+			if err != nil {
+				t.Errorf("the run of %s fails with %v", format, err)
+				continue
+			}
+			for i, line := range lines["child"] {
+				id, _, _ := strings.Cut(lines["parent"][i], ",")
+				if want := strings.NewReplacer("{/dataset.parent.kind}", "x", "{/dataset.parent.id}", id).Replace(format); line != want {
+					t.Errorf("record %d of %s holds %q, want %q", i+1, format, line, want)
+				}
+			}
+			if len(lines["child"]) != 6 {
+				t.Errorf("the run of %s holds %d records, want 6", format, len(lines["child"]))
+			}
+		}
+	})
+	t.Run("a column of another entry's rows is no column of the parent's", func(t *testing.T) {
+		files := map[string]string{
+			"other":  `{"columns":{"kind":"{/kind}"}}`,
+			"parent": parent,
+			"child":  child("{/dataset.other.kind}{/pool}-{/dataset.parent.id}"),
+			"ids":    `["a","b","c","d","e","f","g","h"]`,
+			"pool":   `["a","b","c","d","e","f","g","h"]`,
+			"kind":   `["x"]`,
+		}
+		lines, _, err := runLines(t, files, Emit{Template: "other", Count: 8}, Emit{Template: "parent", Count: 6}, Emit{Template: "child", Count: 2, Per: "parent"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range lines["child"] {
+			if id, _, _ := strings.Cut(lines["parent"][i/2], ","); !strings.HasSuffix(line, "-"+id) {
+				t.Errorf("record %d holds %q, want it to end with its parent's %q", i+1, line, id)
+			}
+		}
+		if len(distinct(lines["child"])) != 12 {
+			t.Errorf("the child holds %q, want 12 values, each once", lines["child"])
+		}
+	})
+}
