@@ -1,0 +1,166 @@
+package fejkdata
+
+import (
+	"errors"
+	"slices"
+	"strings"
+	"testing"
+)
+
+// runLines writes each emit's records, and returns each template's CSV lines. wrote reports whether the run reached its first write.
+func runLines(t *testing.T, files map[string]string, emits ...Emit) (lines map[string][]string, wrote bool, err error) {
+	t.Helper()
+	lines = map[string][]string{}
+	err = FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
+		wrote = true
+		for range e.Count {
+			r, err := fake()
+			if err != nil {
+				return err
+			}
+			lines[e.Template] = append(lines[e.Template], r.CSVLine())
+		}
+		return nil
+	}, WithDataPath(writeData(t, files)), WithSeed(7), onTestDay)
+	return lines, wrote, err
+}
+
+func distinct(lines []string) []string {
+	out := slices.Clone(lines)
+	slices.Sort(out)
+	return slices.Compact(out)
+}
+
+// manyPaths prints "aaaaaaaaaaaaaaaaa" along 1<<17 paths, more than a run lists, so a column that
+// holds it has its rows drawn again, not dealt.
+var manyPaths = strings.Repeat("{/a|/a2}", 17)
+
+const uniqueReadOfParent = `{"columns":{"p":{"format":"{/dataset.parent.id}","unique":true}}}`
+
+func TestUniqueColumnOfAnotherTemplatesRowsHoldsOnlyTheValuesThoseRowsPrinted(t *testing.T) {
+	files := map[string]string{
+		"parent": `{"columns":{"id":"{/pool}` + manyPaths + `"}}`,
+		"child":  uniqueReadOfParent,
+		"pool":   `["a","b","c","d","e","f","g","h"]`,
+		"a":      `["a"]`,
+		"a2":     `["a"]`,
+	}
+	t.Run("a child of a one-row parent is refused two rows before the first write", func(t *testing.T) {
+		_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 1}, Emit{Template: "child", Count: 2})
+		wantRefusal(t, err, "child", `"p"`, "1 value", "2 rows")
+		if wrote || errors.Is(err, ErrLoad) {
+			t.Errorf("wrote = %v and the error is %v, want the run refused before the first write, as no failed load of data", wrote, err)
+		}
+	})
+	t.Run("the count is the values a seeded run's parent printed", func(t *testing.T) {
+		parent, _, err := runLines(t, files, Emit{Template: "parent", Count: 5})
+		if err != nil {
+			t.Fatal(err)
+		}
+		printed := distinct(parent["parent"])
+		if len(printed) < 2 || len(printed) > 4 {
+			t.Fatalf("the parent printed %q, want 2 to 4 values of the pool's 8, some twice: choose another seed", parent["parent"])
+		}
+		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 5}, Emit{Template: "child", Count: len(printed)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := distinct(lines["child"]); !slices.Equal(got, printed) || len(lines["child"]) != len(printed) {
+			t.Errorf("the child holds %q, want each of the parent's %q once", lines["child"], printed)
+		}
+		_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 5}, Emit{Template: "child", Count: len(printed) + 1})
+		wantRefusal(t, err, "child", `"p"`, plural(len(printed)), string(rune(0x30+len(printed)+1))+" rows")
+		if wrote {
+			t.Error("the run wrote before it was refused")
+		}
+	})
+	t.Run("an entry with a repeat of 0 is read by no row", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 0}, Emit{Template: "child", Count: 0})
+		if err != nil || len(lines["child"]) != 0 {
+			t.Errorf("the run holds %q and fails with %v, want no record and no error", lines["child"], err)
+		}
+		_, _, err = runLines(t, files, Emit{Template: "parent", Count: 0}, Emit{Template: "child", Count: 2})
+		if !errors.Is(err, ErrRun) {
+			t.Errorf("a child of two rows fails with %v, want the run refused, since the parent holds no row to read", err)
+		}
+	})
+	t.Run("an entry with a dotted name", func(t *testing.T) {
+		dotted := map[string]string{
+			"auth/users": files["parent"],
+			"child":      strings.ReplaceAll(uniqueReadOfParent, "parent", "auth.users"),
+			"pool":       files["pool"],
+			"a":          files["a"],
+			"a2":         files["a2"],
+		}
+		_, wrote, err := runLines(t, dotted, Emit{Template: "auth.users", Count: 1}, Emit{Template: "child", Count: 2})
+		wantRefusal(t, err, "child", `"p"`, "1 value", "2 rows")
+		if wrote {
+			t.Error("the run wrote before it was refused")
+		}
+	})
+}
+
+func plural(n int) string {
+	return string(rune('0'+n)) + " values"
+}
+
+func TestUniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T) {
+	for name, paths := range map[string]string{"a parent whose values a run lists": "", "a parent whose values a run draws again": manyPaths} {
+		t.Run(name, func(t *testing.T) { uniqueColumnOfAPerEntryReadsItsParentsRow(t, paths) })
+	}
+}
+
+func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
+	files := map[string]string{
+		"parent": `{"columns":{"id":{"format":"{/pool}` + paths + `","unique":true},"kind":"{/kind}` + paths + `"}}`,
+		"one":    `{"columns":{"p":{"format":"{/dataset.parent.id}","unique":true}}}`,
+		"kinds":  `{"columns":{"p":{"format":"{/dataset.parent.kind}","unique":true}}}`,
+		"more":   `{"columns":{"p":{"format":"{/dataset.parent.id}-{/pool}","unique":true}}}`,
+		"pool":   `["a","b","c","d","e","f","g","h"]`,
+		"kind":   `["x"]`,
+		"a":      `["a"]`,
+		"a2":     `["a"]`,
+	}
+	t.Run("one record for each parent prints each parent's value, in the parents' order", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "one", Count: 1, Per: "parent"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range lines["one"] {
+			if id, _, _ := strings.Cut(lines["parent"][i], ","); line != id {
+				t.Errorf("record %d of one holds %q, want its parent's %q", i+1, line, id)
+			}
+		}
+		if len(lines["one"]) != 6 {
+			t.Errorf("one holds %d records, want 8", len(lines["one"]))
+		}
+	})
+	t.Run("two records for each parent are refused where the column prints the parent's value alone", func(t *testing.T) {
+		_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "one", Count: 2, Per: "parent"})
+		wantRefusal(t, err, "one", `"p"`)
+		if wrote {
+			t.Error("the run wrote before it was refused")
+		}
+	})
+	t.Run("two parents that print one value are refused a record each", func(t *testing.T) {
+		_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 2}, Emit{Template: "kinds", Count: 1, Per: "parent"})
+		wantRefusal(t, err, "kinds", `"p"`)
+		if wrote {
+			t.Error("the run wrote before it was refused")
+		}
+	})
+	t.Run("two records for each parent keep the parent's value beside a draw of their own", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "more", Count: 2, Per: "parent"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range lines["more"] {
+			if id, _, _ := strings.Cut(lines["parent"][i/2], ","); !strings.HasPrefix(line, id+"-") {
+				t.Errorf("record %d of more holds %q, want it to open with its parent's %q", i+1, line, id)
+			}
+		}
+		if len(distinct(lines["more"])) != 12 {
+			t.Errorf("more holds %q, want 12 values, each once", lines["more"])
+		}
+	})
+}
