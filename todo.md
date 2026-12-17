@@ -16,10 +16,34 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
+| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load, as render draws them, the reads of a unique column that `fence` alone can weigh, so the load spreads none of them evenly.** | 4 | 2 | 2 | 6 | 6 | 6 by 2, code health by 2 | 13.0 |
+| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | question | **Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.** | 3 | 2 | 2 | 5 | 5 | 6 by 1 | 1.7 |
+| 30 | 0.10.0 |  |  | **Draw `username`'s first and last names from each locale's name tables.** | 2 | 2 | 2 | 4 | 3 | 4.1 by 3, 1 by 1, code health by 1 | 44.9 |
+| 694 | 0.10.0 |  |  | **Add `pl_PL` with its given names by sex, last names and titles, and `pl_PL.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 695 | 0.10.0 | 694 |  | **Add `pl_PL`'s national personal id, the PESEL, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 700 | 0.10.0 |  |  | **Add `pt_PT` with its given names by sex, last names and titles, and `pt_PT.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 701 | 0.10.0 | 700 |  | **Add `pt_PT.nif`, Portugal's tax number, with its check digit.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 712 | 0.10.0 |  |  | **Add `sk_SK` with its given names by sex, last names and titles, and `sk_SK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 713 | 0.10.0 | 712 |  | **Add `sk_SK`'s national personal id, the rodné číslo, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 718 | 0.10.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 719 | 0.10.0 | 718 |  | **Add `sl_SI`'s national personal id, the EMŠO, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 724 | 0.10.0 |  |  | **Add `es_ES` with its given names by sex, last names and titles, and `es_ES.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 725 | 0.10.0 | 724 |  | **Add `es_ES`'s national personal id, the DNI, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 782 | 0.10.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
+| 778 | 0.10.0 |  |  | **Add `sv_AX` with Åland's given names by sex, last names and titles, and `sv_AX.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
+| 780 | 0.10.0 | 778 |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.1 by 3, 4 by 2 | 40.3 |
+| 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
+| 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
+| 569 | 0.10.0 |  |  | **Ship odd names in Han, Arabic, Cyrillic, Greek, Hebrew, Devanagari and Thai, without waiting for their locales.** | 1 | 2 | 1 | 2 | 3 | 1 by 4, 3.1 by 3 | 38.9 |
+| 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
+| 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
+| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b |  | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
+| 01a2832c-013b-72cd-9bf8-92a5b1595bac | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b |  | **Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.** | 3 | 2 | 2 | 5 | 5 | 6 by 1, code health by 1 | 11.7 |
 | 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
-| 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 4 | 2 | 2 | 6 | 8 | 6 by 3, code health by 2 | 3.8 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -365,7 +389,44 @@
 
 ## Details
 
-### 01a280f4-4754-701b-97de-313806b15def. Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.
+### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load, as render draws them, the reads of a unique column that `fence` alone can weigh, so the load spreads none of them evenly.
+
+Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4. This item weighs the reads that `internal/engine/fence` can weigh by itself:
+
+- a read that lands on more than one variant;
+- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
+- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
+- a member after the first of a unique draw;
+- a table format that reads its row's columns beside another read, whose cells count as draws of their own.
+
+A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Weigh each read as render draws it, and compare each count with the values a seeded run prints. Remove these reads from the list in the README's "Unique" section; the list and the decision's sentence about the mid-run stop stay until the items split from this one ship.
+
+Split in four on 2026-12-17, with the human's approval, so each part is reviewed alone: this item, then a name's reads at different levels, reads under `/dataset`, and two paths that print one text. It was scored L 4 and S 8 whole. It stays L 4 after the split, since it rewrites `WeighPool`'s even spreading, whose defects are known.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/odds.go`
+- `README.md`: `### Unique` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a2832c-0270-7578-a168-a5d3d5934810. Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.
+
+Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. Two paths may print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527. The load weighs each path as a value of its own, so it admits a run that stops at a row with no new value in 101 draws, against goal 6.4.
+
+The question, for the human: the item this was split from promised that no admitted run stops mid-run, and that cannot hold in full. The load can weigh by text where it can list the texts: the cells of one column, which covers the street example, or one transform of listed values. It cannot where a column joins several parts, such as `sv_SE`'s email `{first}{sep}{last}{n}` with an empty `sep`, since two different picks may join to one text and listing every joined text costs the product of the parts. Refusing every such column would refuse each locale's email, which the decision "`unique` is the one word ..." promises a large run. Recommended: weigh by text where the texts can be listed, and keep the documented mid-run stop for joined texts only, with the README's "Unique" list and the decision's sentence narrowed to that one case. The other choice is to refuse at load every unique column that joins more than one drawn part.
+
+Blocked by the item it was split from, which rewrites the weighing this one extends. Which functions change is not predictable before that rewrite lands, so the list names whole files.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/odds.go`
+- `uniquerows.go`
+- `README.md`: `### Unique` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 30. Draw `username`'s first and last names from each locale's name tables.
 
 dev-factory will make the plan check refuse a whole-number item ID, so this plan, 350 rows with a whole-number ID on 2026-12-16, would become unreadable to the loop's tools. On 2026-12-16 the human allowed this project's migration.
 
@@ -419,35 +480,37 @@ Touches:
 - `internal/moduletest/locale.go`
 - `uniquerows.go`
 
+### 01a2832c-000e-7774-a933-51eee09fca62. Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.
+
+Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. The load weighs as a draw of its own a read of a name that draws at a level no earlier read of it passes, as `{p.first}` then `{p.last}`, or a whole read of it after a read of one of its fields, as `{p.sex}` then `{p}`. Render draws the name once, so the reads share its pick. A run the load admits may then stop at a row with no new value in 101 draws, against goal 6.4, or one that would finish is refused. Weigh the reads jointly, and compare the count with the values a seeded run prints. Remove the case from the list in the README's "Unique" section. Blocked by the item it was split from, which rewrites the weighing this one extends. Which functions change is not predictable before that rewrite lands, so the list names whole files.
+
+Touches:
+
+- `internal/engine/fence/namesread.go`
+- `internal/engine/fence/unique.go`
+- `README.md`: `### Unique` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a2832c-013b-72cd-9bf8-92a5b1595bac. Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.
+
+Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. The load weighs a read of another template's rows under `/dataset` by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value. A run the load admits may then stop at a row with no new value in 101 draws, against goal 6.4. The parent's row count is known when the run starts, so weigh the read by it then, or refuse the column where that cannot be done before the first row. Compare the count with the values a seeded run prints, for an entry with `"repeat": 0`, one with a `per` and one with a dotted name. Remove the case from the list in the README's "Unique" section. Blocked by the item it was split from, which rewrites the weighing this one extends. Which functions change is not predictable before that rewrite lands, so the list names whole files.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/record.go`
+- `internal/engine/sources.go`
+- `uniquerows.go`
+- `runrows.go`
+- `README.md`: `### Unique` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
+
 ### 01a27ef8-e598-75d9-8661-545392b8b1c6. Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.
 
 Today the row says `d` loads as "a fixed day of 1800 to 2099, or a `date` or `born` call written `YYYYMMDD`", so a reader expects `{date(1700-01-01,1750-12-31,'YYYYMMDD')}` to load. It doesn't: `checkIDOperand` in `internal/engine/fence/iddate.go` takes the years from `builtinfunc.IDDateYears`, 1800 to 2099 for `egn`, and `textProof.dateCall` refuses a `date` call that `builtinfunc.DrawsOnlyYears` can't keep within them. Word it as the `{amka(x,d)}` row does: "a fixed day of 1800 to 2099, a `date` call within those years or a `born` call, each written `YYYYMMDD`". Every other id row that takes a date (amka, asmenskodas, codicefiscale, identitycardnumber, isikukood, kennitala, nationalidentificationnumber, nationalregisternumber, personalidentificationnumber, personaskods, rodnecislo, socialinsurancenumber) already says so; `cpr`, `fnr` and `hetu` take no date operand.
 
 Touches:
 - `README.md`: `### Functions` (small)
-
-### 01a27e45-6915-74a7-8d7e-0a98eb02e81b. Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.
-
-Found by the review of the weighed refusal on 2026-12-16. A redrawn unique column is refused at load by its weights, but the load weighs some reads evenly or as draws of their own, so it may admit a run that stops at a row with no new value in 101 draws, against goal 6.4:
-
-- a read that lands on more than one variant;
-- a read whose row a selector or `..` pins, spread evenly over every value the path reaches;
-- a `where` clause whose length end reads a name, or that holds `not`, `not containing` or `else`;
-- a member after the first of a unique draw;
-- a table format that reads its row's columns beside another read, whose cells count as draws of their own;
-- a read of a name that draws at a level no earlier read of it passes, as `{p.first}` then `{p.last}`, or a whole read of it after a read of one of its fields, as `{p.sex}` then `{p}`;
-- a read of another template's rows under `/dataset`, weighed by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value;
-- two paths that print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527.
-
-A row drawn under a row that a selector or `..` pins is weighed by its share under that row, as though the pinned row were certain. Under a `sex` parent, as in `{g..sex.family}`, that is about twice too high, which refuses runs early; weigh it exactly. Either weigh each read as render draws it, or refuse the column at load where the load cannot. Then the decision "`unique` is the one word for ..." loses its sentence about the mid-run stop, and the README's "Unique" section its list.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/odds.go`
-- `README.md`: `### Unique` (small)
-- `docs/decisions.md`
-- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 832. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
