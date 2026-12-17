@@ -26,8 +26,8 @@ func WeighUnderRow(n tree.Node, table *tree.Table) Pool {
 }
 
 // HeldColumn names a column of table whose cell every text of n holds, where a run fixes the row
-// of table before each draw, and alike is the most rows of table that print one text in it. The
-// cell can be read back from the text, as cutOut proves, so two draws print one text only under
+// of table before each draw, and alike is the most rows of table that print the same text in it. The
+// cell can be read back from the text, as cutOut proves, so two draws print the same text only under
 // rows alike in the column, and a draw meets at most the values of the other draws made under
 // them. Of several such columns it names the one with the fewest rows alike. Where n has none,
 // column is empty and alike +Inf: every earlier draw may then have printed what a draw prints.
@@ -91,7 +91,7 @@ func cellsOf(c *tree.TableColumn) columnCells {
 // cutOut reports whether two texts of a format that are equal hold equal cells of the column,
 // where the format reads the column between the ops before and after. They do where one side of
 // the read prints the same text in every draw, since it is literal or empty, and the cell's other
-// end is certain. A draw on both sides, or one that may run into the cell, can print one text
+// end is certain. A draw on both sides, or one that may run into the cell, can print the same text
 // around two cells: "x" before "xx" is "xx" before "x".
 func (c columnCells) cutOut(before, after []tree.Op) bool {
 	return literalOnly(before) && c.endsBefore(after) || literalOnly(after) && c.startsAfter(before)
@@ -173,7 +173,7 @@ func printedColumn(n tree.Node) *tree.TableColumn {
 	return nil
 }
 
-// mostAlike is the most rows of c's table that hold one text in c.
+// mostAlike is the most rows of c's table that hold the same text in c.
 func mostAlike(c *tree.TableColumn) int {
 	rows, most := c.Table().Rows(), 0
 	count := map[string]int{}

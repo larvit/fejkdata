@@ -201,7 +201,7 @@ type UniqueColumn struct {
 	Odds   []float64
 	// ParentColumn names a column of the parent's row that every value holds, where the record
 	// is made per parent row and its values hold one. Alike is then how many of the record's rows
-	// read parent rows that print one text there, at most, and Each how many it makes per parent row.
+	// read parent rows that print the same text there, at most, and Each how many it makes per parent row.
 	ParentColumn string
 	Alike        float64
 	Each         int

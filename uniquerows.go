@@ -205,7 +205,7 @@ func tooHeld(held []func(float64) float64, earlier int) bool {
 	return share > heldOdds*(1+1e-9)
 }
 
-// parentFixes names each change to the run's parent that gives the column more values, each
+// parentFixes names each change to the run's parent that lets the column pass, each
 // followed by a comma: a unique parent column where parents share a value, and fewer records per
 // parent where the run asks for more than one.
 func (c *redrawnColumn) parentFixes() string {

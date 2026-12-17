@@ -768,9 +768,9 @@ func (p poolCount) countRows(t *tree.Table, reads []rowRead) Pool {
 }
 
 // rowsCounted tells of each row of t whether countRows counts it, and what it then weighs: a row
-// of weight 0 isn't counted. In a table a run wrote, many rows may hold one text, and a read finds
-// only the texts the rows hold. So rows whose cells are equal in every column that reads prints
-// count once: as the first of them, with their weights added.
+// of weight 0 isn't counted. In a table a run wrote, many rows may hold the same text, and a read
+// finds only the texts the rows hold. So rows that differ in no column listed in reads count
+// once: as the first of them, with their weights added.
 func (p poolCount) rowsCounted(t *tree.Table, reads []rowRead, weight func(row int) float64) func(row int) (float64, bool) {
 	reached := func(row int) bool { return p.pinned || t.Rows().Weight(row) != 0 }
 	if !t.RunWrote() {
