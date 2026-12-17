@@ -18,7 +18,7 @@ A program showing these names credits "Elaboración propia con datos extraídos 
 
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues. A DNI holds no date or sex. It does not draw the NIE numbers of foreigners, which open with `X`, `Y` or `Z`.
 
-`{dni()}` writes the check letter over the last 8 digits emitted, so your own template can build a number:
+`{dni()}` writes the check letter over the last 8 digits emitted, and fewer digits read as if zeros came first, so your own template can build a number:
 
 ```json
 { "format": "{digits(8)}{dni()}" }
