@@ -132,7 +132,7 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 			}
 		}
 		if len(lines["one"]) != 6 {
-			t.Errorf("one holds %d records, want 8", len(lines["one"]))
+			t.Errorf("one holds %d records, want 6", len(lines["one"]))
 		}
 	})
 	t.Run("two records for each parent are refused where the column prints the parent's value alone", func(t *testing.T) {

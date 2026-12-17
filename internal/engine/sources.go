@@ -140,25 +140,25 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 
 // WrittenBy records that the record template at writer rendered the rows of the table at table.
 // A later load then proves a column of that table by the field that rendered it, a hidden field
-// included. Both paths name loaded categories. Where writer names a table, WrittenBy doesn't
-// record anything, and a load proves each column by its cells. It proves by its cells too a
+// included. Both paths name loaded categories. Where writer names a table, WrittenBy records
+// no field, and a load proves each column by its cells. It proves by its cells too a
 // column that holds what its field doesn't render, which RecordColumn.HoldsItsField tells.
 func WrittenBy(root *tree.Folder, table, writer string) {
 	t, isTable := categoryNode(root, table).(*tree.Table)
 	if !isTable {
 		panic(invariant.Broken("%s is not a table whose rows %s wrote", table, writer))
 	}
+	fields := make([]tree.Node, len(t.Rows().Header()))
+	t.SetWrittenBy(fields)
 	record, isTemplate := categoryNode(root, writer).(*tree.Template)
 	if !isTemplate {
 		return
 	}
-	fields := make([]tree.Node, len(t.Rows().Header()))
 	for _, c := range slices.Concat(record.Columns(), record.HiddenColumns()) {
 		if i := slices.Index(t.Rows().Header(), c.Name()); i >= 0 && c.HoldsItsField() {
 			fields[i] = c.Field()
 		}
 	}
-	t.SetWrittenBy(fields)
 }
 
 // categoryNode is the category that path names. It is nil where path names no category, or

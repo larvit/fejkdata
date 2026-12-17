@@ -25,6 +25,10 @@ type weighing struct {
 	inside map[tree.Node]bool // the nodes the count is inside, since a category may reference itself
 	weigh  bool               // set where the count also weighs each path by the odds a draw takes it
 	names  *namesRead         // the reads of names made so far; nil where the count doesn't weigh
+	// fixed is the table whose row the run fixes before each draw, nil for none, and readFixed is
+	// set once the count reads that row; see WeighUnderRow.
+	fixed     *tree.Table
+	readFixed bool
 }
 
 // startAlone starts the count of n from no reads of names. It returns the reads made before, which
