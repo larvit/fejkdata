@@ -34,7 +34,7 @@ func Record(s *drawstate.State, t *tree.Template, row Row, hidden bool, emit fun
 func drawColumn(s *drawstate.State, env renderEnv, c tree.RecordColumn, i int, emit func(i int, text string, null bool)) {
 	var v readValue
 	if c.BoundWhole() != nil {
-		v = readName(s, env, tree.NewRead("", "", nil, wholeLevels, nil, nil, nil).ThroughName(c.BoundWhole(), 0, wholeSlots))
+		v = readName(s, env, tree.NewRead("", "", nil, wholeLevels, nil, nil, nil).ThroughName(c.BoundWhole(), 0, 0, wholeSlots))
 	} else {
 		v = renderLeaf(s, c.Field(), env)
 	}
