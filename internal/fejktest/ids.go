@@ -370,8 +370,8 @@ func kennitalaSum(s string) int {
 	return sum
 }
 
-// ValidPTal is the check of a Faroese P-tal written DDMMYY-SSC: the date exists in a century whose
-// serials SS holds, and the last digit makes the digits, weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1,
+// ValidPTal is the check of a Faroese P-tal written DDMMYY-SSC: the date exists in a century that
+// the serial SS allows, and the last digit makes the digits, weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1,
 // add up to a multiple of 11. docs/locales/fo_FO.md states the sources.
 func ValidPTal(s string) bool {
 	if len(s) != 10 || s[6] != '-' || DigitsOnly(s) != s[:6]+s[7:] {

@@ -76,7 +76,6 @@ func TestFaroesePTalDrawsEachSexByItsPopulation(t *testing.T) {
 	}
 }
 
-// The sex digit a template reads off a picked sex gives a P-tal of that sex.
 func TestFaroeseSexDigitMakesTheLastDigitOddForAManAndEvenForAWoman(t *testing.T) {
 	f := module.Generator(t)
 	const tmpl = `{/fo_FO.sex as s}{s.code} {/fo_FO.ptal.birth as b}{ptal(s.sex-digit.digit,b)}`

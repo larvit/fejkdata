@@ -91,9 +91,9 @@ func mod11Check(s string) string {
 	return "X"
 }
 
-// mod11Check32765432 is 11 minus the sum of the first eight digits, weighted 3, 2, 7, 6, 5, 4, 3 and
-// 2, modulo 11: 0 where that is 11, and 10, which no digit writes, where it is 10. It is the check of
-// the Icelandic kennitala and the Faroese P-tal.
+// mod11Check32765432 is (11 - sum mod 11) mod 11, where sum weighs the first eight digits 3, 2, 7, 6,
+// 5, 4, 3 and 2. No digit writes it where it is 10. It is the check of the Icelandic kennitala and the
+// Faroese P-tal.
 func mod11Check32765432(digits string) int {
 	sum := 0
 	for i, w := range [8]int{3, 2, 7, 6, 5, 4, 3, 2} {
