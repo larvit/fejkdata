@@ -4799,3 +4799,24 @@ Read most (opens and searches):
 - `internal/builtinfunc/idoperand.go` 2
 - `internal/fejktest/ids.go` 2
 - `CHANGELOG.md` 1
+
+## Reading cost, chunk bcdda6d45b42, finished 2026-12-17T06:36:31Z
+
+330009 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/builtinfunc/builtins.go` 5
+- `internal/fejktest/ids.go` 4
+- `data-import/sex-population.py` 2
+- `idoperand_test.go` 2
+- `DATA-LICENSES.md` 1
+- `README.md` 1
+- `data-import/names-fo.py` 1
+- `data/da_DK/person.json` 1
+- `data/fo_FO/.fejkdata.json` 1
+- `data/fo_FO/fs.go` 1
+
+## Reading cost, chunk e603e9a5e7e0, finished 2026-12-17T16:07:49Z
+
+59334 new input tokens before the first commit.
