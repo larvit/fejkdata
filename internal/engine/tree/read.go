@@ -15,7 +15,7 @@ type Read struct {
 	levels   []PickKey // the key of each level the steps pass, from the head they start at to the leaf; a step's At indexes it
 	steps    []PathStep
 	leaves   []Node    // every node the path may land on, one per variant it passes
-	leafOdds []float64 // the odds a draw lands on each of leaves; nil where a test builds the read
+	leafOdds []float64 // the odds a draw lands on each of leaves; nil for a read built without them
 	kind     ReadKind
 	named    *NameBinding // NamedRead: the binding of the name it reads through
 	member   int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
