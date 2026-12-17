@@ -452,8 +452,8 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 }
 
 // countFiltered counts what member member of d's draw prints, counted from 1: the texts between the
-// clause's length ends, every length where an end reads a name, and what the fallback prints where
-// the clause reads a name.
+// clause's length ends, an end that reads a name left open, and what the fallback prints where the
+// clause reads a name.
 func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	from, to := d.Index().Span(endOr(d.Lo(), 0), endOr(d.Hi(), math.MaxInt))
 	v := Pool{Paths: float64(to - from), odds: p.filteredOdds(d, from, to, member)}
