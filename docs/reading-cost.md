@@ -4751,3 +4751,34 @@ Read most (opens and searches):
 - `internal/rows/pins.go` 3
 - `internal/engine/entry.go` 2
 - `internal/engine/fence/names/refusefreshdraw.go` 2
+
+## Reading cost, chunk 5f2fbfc692dc, finished 2026-12-16T22:37:02Z
+
+230688 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `data-import/names-at.py` 3
+- `data-import/recalled_names.py` 3
+- `data/cs_CZ/fs.go` 2
+- `data/modules.go` 2
+- `CHANGELOG.md` 1
+- `data-import/names-be.py` 1
+- `data-import/names-cz.py` 1
+- `data-import/names-it.py` 1
+- `data-import/names-mt.py` 1
+- `data-import/names_at_test.py` 1
+
+## Reading cost, chunk 36f124c70954, finished 2026-12-16T23:50:01Z
+
+113768 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `docs/score-anchors.md` 3
+- `data/modules.go` 2
+- `data/sv_SE/fs.go` 2
+- `README.md` 1
+- `compose.yaml` 1
+- `internal/fejktest/generator.go` 1
+- `todo.md` 1
