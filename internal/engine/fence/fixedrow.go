@@ -72,16 +72,31 @@ func readAlone(o tree.Op, table *tree.Table) *tree.TableColumn {
 	return fixedColumn(a, table)
 }
 
-// fixedColumn is the column of table that a's one leaf is, where a run that fixes the row of table
-// fixes the row a reads, or nil.
+// fixedColumn is the column of table that a's one leaf prints, where a run that fixes the row of
+// table fixes the row a reads, or nil.
 func fixedColumn(a tree.Read, table *tree.Table) *tree.TableColumn {
 	p := newPoolCount(false).of(a)
 	p.fixed = table
-	c, isColumn := a.Leaves()[0].(*tree.TableColumn)
-	if !isColumn || !p.fixes(c.Table()) {
+	c := printedColumn(a.Leaves()[0])
+	if c == nil || !p.fixes(c.Table()) {
 		return nil
 	}
 	return c
+}
+
+// printedColumn is the one column that n prints where n reads a row of a table a run wrote: n
+// itself, or the table's first column, which is such a table's format. It is nil where n is no
+// table's node.
+func printedColumn(n tree.Node) *tree.TableColumn {
+	switch n := n.(type) {
+	case *tree.TableColumn:
+		return n
+	case *tree.Table:
+		return tree.NewTableColumn(n, 0)
+	case *tree.TableRow:
+		return tree.NewTableColumn(n.Table(), 0)
+	}
+	return nil
 }
 
 // mostAlike is the most rows of c's table that hold one text in c.
