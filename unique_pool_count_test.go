@@ -444,7 +444,8 @@ func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
 
 // oddsTables is a data folder of the tables whose reads the load weighs: with weights, with a
 // column the format doesn't read, with a cell read twice, with a format that reads its row beside
-// another category, with a row a selector picks, and linked to a parent. Of the 20 areas, the one
+// another category, with a format that reads two columns of its row beside one, with a row a
+// selector picks, and linked to a parent. Of the 20 areas, the one
 // under zone Y weighs ten times any of the 19 under zone Z, and each area holds one spot.
 func oddsTables(t *testing.T) string {
 	t.Helper()
@@ -463,6 +464,8 @@ func oddsTables(t *testing.T) string {
 		"twice.json":          `{"rows":"twice.tsv","format":"{code}{code}"}`,
 		"twice.tsv":           "name\tcode\nAlfa\t{/letters}\nBeta\tZ\n",
 		"lettered-heavy.json": `{"rows":"heavy.tsv","format":"{code} {/letters}","weight":"w"}`,
+		"paired.json":         `{"rows":"paired.tsv","format":"{code}{name} {/letters}","weight":"w"}`,
+		"paired.tsv":          "code\tname\tw\nX\tx\t7\nY\ty\t3\n",
 		"picked.json":         `{"rows":"picked.tsv","format":"{code}","key":"name","weight":"w"}`,
 		"picked.tsv":          "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
 		"region.json":         `{"rows":"region.tsv","format":"{code}","key":"code","weight":"w"}`,
@@ -528,8 +531,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	for name, c := range map[string]struct {
 		read, fields string
 		// exact is set where the load weighs the read's values as a draw does, and bound where
-		// it weighs them as a draw does or less evenly. Elsewhere it spreads some of them evenly,
-		// which can weigh them more evenly than a draw does.
+		// it weighs them as a draw does or less evenly.
 		exact, bound bool
 	}{
 		"an item's weight":                         {`{w}`, `,"w":` + weighted, true, false},
@@ -544,13 +546,21 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a table row read through a name":          {`{/heavy as r}{r}`, ``, true, false},
 		"alternatives are drawn evenly":            {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true, false},
 		"a where clause keeps the odds it passes":  {`{w where length 1}`, `,"w":[{"format":"x","weight":7},{"format":"y","weight":2},"z","zz"]`, true, false},
-		"a where clause that reads a name":         {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false, false},
-		"a where clause's fallback":                {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false, false},
-		"a unique draw's second member":            {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false, false},
-		"a selected row":                           {`{/picked[Beta].code}`, ``, false, false},
-		"a name bound to a selected row":           {`{/picked[Beta] as r}{r.code}`, ``, false, false},
+		"a where clause that reads a name":         {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false, true},
+		"a where clause's fallback":                {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false, true},
+		"a unique draw's second member":            {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false, true},
+		"a selected row":                           {`{/picked[Beta].code}`, ``, true, false},
+		"a name bound to a selected row":           {`{/picked[Beta] as r}{r.code}`, ``, true, false},
 		"a linked row under its parent":            {`{/region.town}`, ``, true, false},
-		"a linked row under a name's parent row":   {`{/town as t}{t..region.town}`, ``, false, true},
+		"a linked row under a name's parent row":   {`{/town as t}{t..region.town}`, ``, true, false},
+		"a where clause that leaves out a name":    {`{v as k}{w where not k}`, `,"v":["x","y"],"w":` + weighted, false, true},
+		"a where clause that leaves out a part":    {`{v as k}{w where not containing k}`, `,"v":["x","y"],"w":` + weighted, false, true},
+		"a unique draw's second member of many":    {`{/letters unique 2 as k}{k[2]}`, ``, true, false},
+		"a read that lands on two variants":        {`{v.name}`, `,"v":[{"format":"{name}","name":["a"],"weight":3},{"format":"{name}","name":["x","y","z"]}]`, true, false},
+		"a weighted row under a name's parent row": {`{/area as a}{a..zone.area}`, ``, true, false},
+		"a name's parent row":                      {`{/area as a}{a..zone.code}`, ``, true, false},
+		"a row under a selected row's parent row":  {`{/area[A3]..zone.area}`, ``, true, false},
+		"a format reads two columns of its row":    {`{/paired}`, ``, true, false},
 		"an only child under a drawn parent":       {`{/area.spot}`, ``, true, false},
 		"a row two generations down":               {`{/zone.spot}`, ``, true, false},
 		"a row two generations below a name":       {`{/zone as z}{z.spot}`, ``, true, false},
