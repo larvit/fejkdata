@@ -988,7 +988,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fo_FO</code>, 23 paths</summary>
+<summary><code>fo_FO</code>, 31 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1004,7 +1004,12 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fo_FO.person.last` | real | `Petersen` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
 | `fo_FO.person.prefix` | real | `dr. ` | hand-written |
 | `fo_FO.person.sex` | real | `kvinna` | Statistics Faroe Islands' population table |
+| `fo_FO.ptal` | valid | `140203-823` | the check digit; no test series is published |
+| `fo_FO.ptal.birth` | invented | `19501203` | the year's weights are Statistics Faroe Islands' age bands; the day is drawn evenly |
 | `fo_FO.sex` | real | `maður` | Statistics Faroe Islands' population table |
+| `fo_FO.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `fo_FO.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `fo_FO.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
 | `fo_FO.sex.code` | real | `m` | Statistics Faroe Islands' population table |
 | `fo_FO.sex.count` | real | `28386` | Statistics Faroe Islands' population table |
 | `fo_FO.sex.first-name` | real | `Ragnar` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
@@ -1012,6 +1017,9 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fo_FO.sex.first-name.name` | real | `Ragnar` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
 | `fo_FO.sex.first-name.sex` | real | `m` | Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands |
 | `fo_FO.sex.name` | real | `maður` | Statistics Faroe Islands' population table |
+| `fo_FO.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `fo_FO.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `fo_FO.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
 | `fo_FO.title` | real | `prof.` | hand-written |
 | `fo_FO.title.name` | real | `prof.` | hand-written |
 | `fo_FO.title.share` | real | `1` | hand-written |

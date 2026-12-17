@@ -3,7 +3,9 @@
 		"fo_FO.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"fo_FO.last-name": {"paths":["","count","name"]},
 		"fo_FO.person": {"paths":["","first","last","prefix","sex"]},
-		"fo_FO.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name"]},
+		"fo_FO.ptal": {"paths":["","birth"]},
+		"fo_FO.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
+		"fo_FO.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
 		"fo_FO.title": {"paths":["","name","share"]}
 	},
 	"namespace": "fo_FO"
