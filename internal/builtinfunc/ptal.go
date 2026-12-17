@@ -18,9 +18,9 @@ import (
 // 32765432, and a check digit C that is odd for a man and even for a woman. Its example 160595-519
 // fails its own weights. The Ministry's draft order "Kunngerð um P-tøl" of 29 February 2024 says the
 // check is modulus 11, and Schedule 1 of løgtingslóg nr. 41/2007 um fólkayvirlit, in force, names the
-// check digit. That settles that a P-tal carries one, so the draw doesn't wait for an answer from
-// TAKS or Landsfólkayvirlitið. Neither the draft nor the Act gives weights, so those rest on the FAQ.
-// Valid while no rule drops the check digit.
+// check digit. That settles that a P-tal carries one, so the draw doesn't wait for the tax office
+// (TAKS) or the National Register to confirm it. Neither the draft nor the Act gives weights, so those
+// rest on the FAQ. Valid while no rule drops the check digit.
 //
 // The serial is drawn evenly, as no source says which one a register assigns, and drawn again where
 // the check digit would be 10 or of the other sex, as no source says what is issued then.
