@@ -25,17 +25,18 @@ func WeighUnderRow(n tree.Node, table *tree.Table) Pool {
 	return p.count(n)
 }
 
-// HeldColumn names a column of table that every text of n holds, where a run fixes the row of
-// table before each draw, and alike is the most rows of table that print one text in it. Two
-// draws print one text only where their rows are among such rows, so a draw meets at most the
-// values of the other draws made under them. Where n holds no such column on every path, column is
-// empty and alike +Inf: every earlier draw may then have printed what a draw prints.
+// HeldColumn names a column of table whose cell every text of n holds, where a run fixes the row
+// of table before each draw, and alike is the most rows of table that print one text in it. The
+// cell can be read back from the text, as cutOut proves, so two draws print one text only under
+// rows alike in the column, and a draw meets at most the values of the other draws made under
+// them. Of several such columns it names the one with the fewest rows alike. Where n has none,
+// column is empty and alike +Inf: every earlier draw may then have printed what a draw prints.
 func HeldColumn(n tree.Node, table *tree.Table) (column string, alike float64) {
-	c := heldColumn(n, table)
+	c, most := heldColumn(n, table)
 	if c == nil {
 		return "", math.Inf(1)
 	}
-	return c.Name(), float64(mostAlike(c))
+	return c.Name(), float64(most)
 }
 
 // fixes reports whether a run that fixes a row of p's fixed table fixes the row p reads of t: the
@@ -44,20 +45,99 @@ func (p poolCount) fixes(t *tree.Table) bool {
 	return t == p.fixed && !p.pinned && p.descent == (descent{})
 }
 
-// heldColumn is a column of table that every text of n holds, drawn over the whole table: n is a
-// template whose format reads the column as an op of its own, with no alternative beside it. It is
-// nil where n has none.
-func heldColumn(n tree.Node, table *tree.Table) *tree.TableColumn {
+// heldColumn is the column of table with the fewest rows alike, and that count, among those whose
+// cell can be read back from every text of n: n is a template whose format reads the column as an
+// op of its own, with no alternative beside it, at a place cutOut accepts. It is nil where n has
+// none.
+func heldColumn(n tree.Node, table *tree.Table) (held *tree.TableColumn, alike int) {
 	t, isTemplate := n.(*tree.Template)
 	if !isTemplate {
-		return nil
+		return nil, 0
 	}
-	for _, o := range t.Compiled().Ops() {
-		if c := readAlone(o, table); c != nil {
-			return c
+	ops := t.Compiled().Ops()
+	for i, o := range ops {
+		c := readAlone(o, table)
+		if c == nil || !cellsOf(c).cutOut(ops[:i], ops[i+1:]) {
+			continue
+		}
+		if most := mostAlike(c); held == nil || most < alike {
+			held, alike = c, most
 		}
 	}
-	return nil
+	return held, alike
+}
+
+// columnCells is what cutOut needs to know of a column's cells.
+type columnCells struct {
+	// plain: no cell holds a brace, so each prints its own bytes
+	plain bool
+	// oneLength: every cell has the same number of bytes
+	oneLength bool
+	// holds marks each byte that some cell holds
+	holds [256]bool
+}
+
+func cellsOf(c *tree.TableColumn) columnCells {
+	cells := columnCells{oneLength: true}
+	rows := c.Table().Rows()
+	for row := range rows.Len() {
+		text := rows.Cell(row, c.Index())
+		cells.oneLength = cells.oneLength && len(text) == len(rows.Cell(0, c.Index()))
+		for i := range len(text) {
+			cells.holds[text[i]] = true
+		}
+	}
+	cells.plain = !cells.holds['{'] && !cells.holds['}']
+	return cells
+}
+
+// cutOut reports whether two texts of a format that are equal hold equal cells of the column,
+// where the format reads the column between the ops before and after. They do where one side of
+// the read prints the same text in every draw, since it is literal or empty, and the cell's other
+// end is certain. A draw on both sides, or one that may run into the cell, can print one text
+// around two cells: "x" before "xx" is "xx" before "x".
+func (c columnCells) cutOut(before, after []tree.Op) bool {
+	if !c.plain {
+		return false
+	}
+	return literalOnly(before) && c.endsBefore(after) || literalOnly(after) && c.startsAfter(before)
+}
+
+// endsBefore reports whether a cell's last byte is certain in a text that prints the ops after
+// behind it: nothing follows, every cell has one length, or a literal follows whose first byte no
+// cell holds.
+func (c columnCells) endsBefore(after []tree.Op) bool {
+	if len(after) == 0 || c.oneLength {
+		return true
+	}
+	lit := literal(after[0])
+	return lit != "" && !c.holds[lit[0]]
+}
+
+// startsAfter is endsBefore for a cell's first byte and the ops before it.
+func (c columnCells) startsAfter(before []tree.Op) bool {
+	if len(before) == 0 || c.oneLength {
+		return true
+	}
+	lit := literal(before[len(before)-1])
+	return lit != "" && !c.holds[lit[len(lit)-1]]
+}
+
+func literalOnly(ops []tree.Op) bool {
+	for _, o := range ops {
+		if o.Token().Kind != grammar.LiteralRun {
+			return false
+		}
+	}
+	return true
+}
+
+// literal is the text o prints where o is a literal run, and empty for any other op.
+func literal(o tree.Op) string {
+	if o.Token().Kind != grammar.LiteralRun {
+		return ""
+	}
+	return o.Token().Lit
 }
 
 // readAlone is the column of table that o prints whatever it draws, or nil.
