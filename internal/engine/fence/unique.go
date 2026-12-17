@@ -540,7 +540,8 @@ func endOr(e tree.LengthEnd, n int) int {
 	return e.N()
 }
 
-// drawnText is one text the load counts of a draw: its index in the draw's index, and its odds.
+// drawnText is one text the load counts of a draw: the index of its first entry in the draw's
+// index, and its odds.
 type drawnText struct {
 	i    int
 	odds float64
