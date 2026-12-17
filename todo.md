@@ -15,7 +15,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | question | **Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.** | 3 | 2 | 2 | 5 | 5 | 6 by 1 | 1.7 |
-| 01a2857d-123e-7660-a195-a59b02b2481b | 0.10.0 |  | defect | **Refuse up front a unique column whose `where` read of another template's rows finds too few different texts.** | 2 | 2 | 2 | 4 | 3 | 6.4 by 1 | 25.0 |
 | 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 4 | 2 | 2 | 6 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
@@ -379,28 +378,6 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/odds.go`
 - `uniquerows.go`
-- `README.md`: `### Unique` (small)
-- `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a2857d-123e-7660-a195-a59b02b2481b. Refuse up front a unique column whose `where` read of another template's rows finds too few different texts.
-
-A finding of the chunk of item 01a27f28-ea7d-7347-b13a-b02610e13f09, outside its change.
-
-Today a plain read of another template's rows, `{/dataset.parent.v}`, is counted by `rowsCounted` in `internal/engine/fence/unique.go`: rows that printed the same text count once, with their weights added. A read with a `where` clause, or a call drawing from an alphabet, is counted by `countFiltered` and `filteredOdds`, which count each row of the draw's index on its own. So the load takes eight rows that printed `a` for eight values.
-
-To reproduce: emit the parent `{"columns":{"v":"a"}}` 8 times and the child `{"columns":{"p":{"format":"{/dataset.parent.v where length 1}","unique":true}}}` twice. The run is admitted and stops at row 2 after 101 draws. The same child without the `where` is refused before it writes anything.
-
-Done when:
-
-- `countFiltered` counts the entries of a run-written table's index that hold one text once, with their odds added, as `rowsCounted` does, and the run above is refused before it writes anything. Write that test first.
-- The README's `### Unique` no longer lists "or one on a read of another template's rows where two rows printed the same text" among the cases judged too kindly.
-- A test fails where `rowsCounted` doesn't add the weights of rows printing one text. Today the mutation run leaves `together[at] += weight(row)` alive under INVERT_ASSIGNMENTS and REMOVE_SELF_ASSIGNMENTS. A column a run deals, of 65536 values or fewer, never reads that weight, so the test needs a redrawn column.
-- `CHANGELOG.md` says under `Unreleased` that such a run is now refused at load.
-
-Touches:
-
-- `internal/engine/fence/unique.go`: `countFiltered`, `filteredOdds`, `rowsCounted` (small)
-- `unique_dataset_test.go`
 - `README.md`: `### Unique` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
 
