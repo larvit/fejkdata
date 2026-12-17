@@ -7,8 +7,8 @@ Strings and a few strings of our own.
   `blns.txt` names each section, which becomes a kind; a section this script has no kind for stops the import.
 - A table cell can't hold a tab, a line break or a NUL, and may not start or end with a space, so each such string
   goes to the JSON category edge-string-control instead.
-- The kinds `unicode`, `emoji` and `lookalike` also hold strings of our own, written below as escapes, for what the
-  list leaves out: decomposed accents, zero-width and right-to-left characters, İ and ı, lookalike letters, odd
+- `emoji` also holds strings of our own, and `unicode` and `lookalike` hold only strings of our own. They are written
+  below as escapes, for what the list leaves out: decomposed accents, zero-width and right-to-left characters, İ and ı, lookalike letters, odd
   spaces, emoji built from several code points, and text a tool may read as another type.
 """
 import argparse

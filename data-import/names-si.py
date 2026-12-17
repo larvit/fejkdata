@@ -30,7 +30,7 @@ QUERY = {
 
 
 def counts(table: str, cache: Path) -> list[tuple[str, int]]:
-	"""The rows (name, count) of a table, skipping a name no count is given for."""
+	"""The rows (name, count) of a table, skipping a name no count is given for and one that `tsv.NAME` refuses."""
 	raw = source.fetch(API.format(table), cache, f"surs-{table}.csv", magic=b'"', data=json.dumps(QUERY).encode(), headers={"Content-Type": "application/json"})
 	rows = list(csv.reader(io.StringIO(raw.decode("cp1250"))))[1:]
 	return [(spelled(name), int(count)) for name, count in rows if count != "-" and tsv.NAME.match(name)]

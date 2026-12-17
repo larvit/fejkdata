@@ -173,8 +173,8 @@ var personTests = []localeTest{
 	}},
 }
 
-// isTwoNames reports whether last is two names of the table with a space between them, which a name
-// may hold itself.
+// isTwoNames reports whether last is two names of the table with a space between them. Either name
+// may itself contain a space.
 func isTwoNames(table map[string]int, last string) bool {
 	for i, r := range last {
 		if r == ' ' && table[last[:i]] > 0 && table[last[i+1:]] > 0 {

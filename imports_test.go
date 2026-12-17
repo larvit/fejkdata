@@ -38,7 +38,7 @@ var allowedImports = map[string][]string{
 	"internal/runplan":            {"internal/invariant"},
 	"internal/shipped":            {"internal/datafiles", "internal/drawstate", "internal/engine", "internal/engine/load", "internal/engine/tree", "internal/invariant"},
 	"internal/shipped/generate":   {"data", "internal/shipped"},
-	// Åland is part of Finland, whose numbers and ids it uses.
+	// Åland is part of Finland, whose mobile numbers and ids it uses.
 	"data/sv_AX": {"data/fi_FI"},
 }
 

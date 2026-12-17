@@ -242,8 +242,9 @@ func loadPostgres(t *testing.T, format, records string) error {
 		return err
 	}
 	if format == "tsv" {
-		// COPY's text format reads a backslash as an escape, which tsv doesn't write, and no
-		// byte is free to quote a csv read of it: the odd values hold every control character.
+		// COPY's text format reads a backslash as an escape, and tsv doesn't escape one, so the
+		// test doubles them. A csv read of tsv needs a quote byte no value holds, and the odd
+		// values hold every control character.
 		records = strings.ReplaceAll(records, `\`, `\\`)
 	}
 	if _, err := psql(records, "-c", copying); err != nil {

@@ -3,9 +3,9 @@
     data-import/edge-names.py [--cache DIR] [--out-dir DIR]
 
 The names are those of Wikidata's name items (CC0), a handful of common ones per script, chosen by hand. A row's
-romanized spelling is its item's English label. The run exits unless each item still names the name, as its
-native label (P1705) or its label in the language. No open source ranks the names of these scripts alike, so
-the choice and the even weights are ours.
+romanized spelling is its item's English label. The run exits unless each item has one and still names the name,
+as its native label (P1705) or its label in the language. No open source ranks the names of all seven scripts the
+same way, so the choice and the even weights are ours.
 """
 import argparse
 import json

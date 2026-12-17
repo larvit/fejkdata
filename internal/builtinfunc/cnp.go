@@ -10,8 +10,8 @@ import (
 // check digit is their weighted sum, modulo 11, with 10 written as 1.
 var cnpWeights = [12]int{2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9}
 
-// cnpCounties is the codes of Romania's 41 counties and Bucharest, 01 to 40, of Bucharest's six
-// sectors, 41 to 46, and of Călărași, 51, and Giurgiu, 52. Each is drawn evenly, as no open source
+// cnpCounties is the county codes: 01 to 40, 39 of Romania's 41 counties and Bucharest; 41 to 46,
+// Bucharest's six sectors; and 51 and 52, Călărași and Giurgiu. Each is drawn evenly, as no open source
 // read says how many numbers each county gives out.
 var cnpCounties = append(countyCodes(1, 46), 51, 52)
 

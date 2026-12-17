@@ -672,8 +672,9 @@ func cnpDateExists(s string) bool {
 }
 
 // ValidEMSO reports whether s is a Slovenian EMŠO: 13 digits, a date written DDMMYYY, and the check
-// digit of the first twelve weighted 7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3 and 2, added up, modulo 11,
-// where a remainder of 0 gives 0, and any other 11 less it, and a remainder of 1 none.
+// digit of the first twelve weighted 7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3 and 2, added up, modulo 11.
+// The check digit is 11 less the remainder, or 0 where the remainder is 0. A remainder of 1 gives
+// no valid number.
 func ValidEMSO(s string) bool {
 	if len(s) != 13 || DigitsOnly(s) != s || !emsoDateExists(s) {
 		return false
