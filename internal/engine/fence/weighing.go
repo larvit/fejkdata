@@ -196,6 +196,20 @@ func (r *namesRead) add(read nameRead) {
 	}
 }
 
+// since is the reads made after mark from.
+func (r *namesRead) since(from int) []nameRead {
+	if r == nil {
+		return nil
+	}
+	return slices.Clone(r.order[from:])
+}
+
+func (r *namesRead) addAll(reads []nameRead) {
+	for _, read := range reads {
+		r.add(read)
+	}
+}
+
 func (r *namesRead) mark() int {
 	if r == nil {
 		return 0
