@@ -15,12 +15,10 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | question | **Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.** | 3 | 2 | 2 | 5 | 5 | 6 by 1 | 1.7 |
-| 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a2857d-123e-7660-a195-a59b02b2481b | 0.10.0 |  | defect | **Refuse up front a unique column whose `where` read of another template's rows finds too few different texts.** | 2 | 2 | 2 | 4 | 3 | 6.4 by 1 | 25.0 |
 | 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 4 | 2 | 2 | 6 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
-| 01a2832c-013b-72cd-9bf8-92a5b1595bac | 0.10.0 |  | decision | **Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.** | 3 | 2 | 2 | 5 | 5 | 6 by 1, code health by 1 | 11.7 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -384,26 +382,6 @@ Touches:
 - `README.md`: `### Unique` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
 
-### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
-
-The `reading-cost` tool reported on 2026-12-16 that the last 5 chunks' median is 103234 new input tokens before their first commit, against 68700 for the 5 before them. `docs/reading-cost.md` holds the figures.
-
-The files read most over the last 5 chunks, counting opens and searches: `README.md` 14, `docs/decisions.md` 12, `unique_column_test.go` 10, `internal/engine/load/template.go` 9, `data_test.go` 7, `internal/engine/fence/unique.go` 6, `CHANGELOG.md` 4, `data-import/sex_population_test.py` 4, `data/locales_test.go` 4, `uniquerows.go` 4.
-
-Make these cheaper to read before a first commit: a chunk should find what it needs in a smaller part of each file. The comprehension seats found `poolCount.count` and `descentOf` in `internal/engine/fence/unique.go` hard to read; make them easier to read too. Which part of `README.md`, `docs/decisions.md`, `CHANGELOG.md` and the test files changes is not predictable before the chunk measures what its readers look for, so those are listed whole.
-
-Touches:
-- `README.md`
-- `docs/decisions.md`
-- `unique_column_test.go`
-- `internal/engine/load/template.go`
-- `data_test.go`
-- `internal/engine/fence/unique.go`: `poolCount.count`, `descentOf`
-- `CHANGELOG.md`
-- `data-import/sex_population_test.py`
-- `internal/moduletest/locale.go`
-- `uniquerows.go`
-
 ### 01a2857d-123e-7660-a195-a59b02b2481b. Refuse up front a unique column whose `where` read of another template's rows finds too few different texts.
 
 A finding of the chunk of item 01a27f28-ea7d-7347-b13a-b02610e13f09, outside its change.
@@ -485,20 +463,6 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/where.go`
 - `internal/engine/fence/names/rules.go`
-
-### 01a2832c-013b-72cd-9bf8-92a5b1595bac. Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.
-
-Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. The load weighs a read of another template's rows under `/dataset` by what that template can print, though a draw finds only the values its rows printed: a one-row parent leaves a child's unique column one value. A run the load admits may then stop at a row with no new value in 101 draws, against goal 6.4. The parent's row count is known when the run starts, so weigh the read by it then, or refuse the column where that cannot be done before the first row. Compare the count with the values a seeded run prints, for an entry with `"repeat": 0`, one with a `per` and one with a dotted name. Remove the case from the list in the README's "Unique" section. Blocked by the item it was split from, which rewrites the weighing this one extends. Which functions change is not predictable before that rewrite lands, so the list names whole files.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/record.go`
-- `internal/engine/sources.go`
-- `uniquerows.go`
-- `runrows.go`
-- `README.md`: `### Unique` (small)
-- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
