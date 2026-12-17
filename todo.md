@@ -19,7 +19,6 @@
 | 01a281b8-4a47-7419-8675-94b035134c11 | 0.10.0 |  | question | **Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.** | 1 | 2 | 2 | 3 | 1 |  | 0.0 |
 | 782 | 0.10.0 |  |  | **Add `fo_FO` with its given names by sex, last names and titles, and `fo_FO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 783 | 0.10.0 | 782 |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
-| 780 | 0.10.0 |  |  | **Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.** | 1 | 2 | 2 | 3 | 2 | 1 by 1, 3.1 by 3, 4 by 2 | 40.3 |
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
 | 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
@@ -417,20 +416,6 @@ Touches:
 - `docs/locales/fo_FO.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
-
-### 780. Add `sv_AX.phone` and `sv_AX.henkilotunnus`, drawn as Finland's under Åland's area code 18.
-
-Touches:
-
-- `data/sv_AX/.fejkdata.json`
-- `data/sv_AX/phone.json`
-- `data/sv_AX/phone-mobile.json`
-- `data/sv_AX/phone-fixed.json`
-- `docs/locales/sv_AX.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
-- `data/sv_AX/henkilotunnus.json`
 
 ### 01a280f4-4754-701b-97de-313806b15def. Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.
 
