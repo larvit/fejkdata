@@ -210,6 +210,25 @@ func TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints(t *testing.T) {
 	}
 }
 
+// TestUniqueColumnRefusesATableFormatThatCallsBesideItsRow reads tables whose format holds, beside a
+// column of its row, a call that is no transform of it: one that draws from a range, and one that
+// rewords the column. The load can't count either.
+func TestUniqueColumnRefusesATableFormatThatCallsBesideItsRow(t *testing.T) {
+	dir := writeData(t, map[string]string{
+		"called":   `{"rows":"t.tsv","format":"{name}{int(1,9)}"}`,
+		"reworded": `{"rows":"t.tsv","format":"{reword(name,/letters)}"}`,
+		"letters":  `["x","y"]`,
+	})
+	if err := os.WriteFile(filepath.Join(dir, "t.tsv"), []byte("name\tcode\nAlfa\t1\nBeta\t2\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, column := range []string{`{"format":"{/called}"}`, `{"format":"{/reworded}"}`} {
+		if how := checkPool(t, dir, column); how != "refused" {
+			t.Errorf("%s: the load %s the column, want it refused", column, how)
+		}
+	}
+}
+
 func TestUniqueColumnDealsATableWhoseFormatReadsItsRowOnceBesideAnotherRead(t *testing.T) {
 	dir := t.TempDir()
 	for name, content := range map[string]string{
