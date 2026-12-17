@@ -1927,8 +1927,8 @@ A script under `data-import/` is named with a hyphen, as `geo-se.py`, and a modu
 Goal 4.2. A drawn `sv_SE.organisationsnummer` may be a real organisation's. A sole trader (enskild firma) has the owner's personnummer as organisation number, and no real person is ever given one from Skatteverket's test series, so a number drawn from it is no real business's either.
 
 - The path prints an adult's test-series personnummer as `sv_SE.personnummer.adult` does, `740718-2398`, and has a `vat` of its own: `SE`, the same ten digits and `01`.
-- `docs/locales/sv_SE.md` says when to use it and what refuses it: a limited company's number has 20 or more as its third and fourth digits, so a checker that asks for that refuses a sole trader's.
-- The default draw of `sv_SE.organisationsnummer` and `sv_SE.vat` stays as it is. Item 23 covers the numbers of limited companies.
+- `docs/locales/sv_SE.md` says when to use it and what refuses it: any other organisation's number has 20 or more as its third and fourth digits, so a checker that asks for that refuses a sole trader's.
+- The default draw of `sv_SE.organisationsnummer` and `sv_SE.vat` stays as it is. Item 23 covers the numbers it draws.
 
 Part of the work is to answer [issue #670](https://github.com/larvit/fejkdata/issues/670), which asked for this: once the change is on `main`, comment there with what changed, an example and the release that carries it. Items 23 and 01a280ec-e2f2-715f-aaba-34d1b66a44c7 answer the same issue. If neither is left in `main`'s `todo.md`, this one is the last, so close the issue with that comment. Until then no pull request or commit says `Closes #670`.
 
@@ -2874,7 +2874,7 @@ Touches:
 
 - `cli/cli.go`
 - `cli/flags.go`
-- `README.md`
+- `README.md`: `## CLI` (small), `### For coding agents` (small)
 - `CHANGELOG.md`
 
 ### 264. Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.
@@ -2901,7 +2901,7 @@ Require the path step to reach a sibling category.
 
 `phone` draws live PTS, NANP and Nkom ranges — PTS's five fiction series are the Swedish inert set, sourced in [research-sources-se.md](docs/research/research-sources-se.md), and the NANP and Norwegian ones still want a source — and `bankgiro`, `plusgiro` and `routing` draw live prefixes.
 
-`sv_SE.organisationsnummer` and `sv_SE.vat` may draw a real organisation's number. Find out whether Bolagsverket or Skatteverket publishes a series, or single numbers, that no limited company is ever given. Skatteverket's [test cases for 2023](https://www7.skatteverket.se/portal-wapi/open/apier-och-oppna-data/utvecklarportalen/v1/getFile/fos-testfall-inkomstar-2023) use a few fixed ones, such as 165599990743, but two searches on 2026-12-16 found no statement that they are unused. Where a source says so, ship a path that draws only those. Where none does, `docs/locales/sv_SE.md` says that none was found and points to `sv_SE.organisationsnummer.sole-trader`.
+`sv_SE.organisationsnummer` and `sv_SE.vat` may draw a real organisation's number. Find out whether Bolagsverket or Skatteverket publishes a series, or single numbers, that no organisation is ever given. Skatteverket's [test cases for 2023](https://www7.skatteverket.se/portal-wapi/open/apier-och-oppna-data/utvecklarportalen/v1/getFile/fos-testfall-inkomstar-2023) use a few fixed ones, such as 165599990743, but two searches on 2026-12-16 found no statement that they are unused. Where a source says so, ship a path that draws only those. Where none does, `docs/locales/sv_SE.md` says that none was found and points to `sv_SE.organisationsnummer.sole-trader`.
 
 Part of the work is to answer [issue #670](https://github.com/larvit/fejkdata/issues/670), which asked for this: once the change is on `main`, comment there with what changed, an example and the release that carries it. Items 01a280ec-e2e8-7033-9032-cf69141b1faf and 01a280ec-e2f2-715f-aaba-34d1b66a44c7 answer the same issue. If neither is left in `main`'s `todo.md`, this one is the last, so close the issue with that comment. Until then no pull request or commit says `Closes #670`.
 
