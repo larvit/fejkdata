@@ -1855,7 +1855,7 @@ How a run keeps the rows apart depends on the column:
   always gets its record. That holds where the parent's value can be told from the text. One
   side of the read must be fixed text or the text's edge. The value's other end must be
   certain too: it is the text's edge, every parent's value has one length, or fixed text
-  follows whose nearest character no parent's value holds. Any other column that reads that
+  sits next to it whose nearest character no parent's value holds. Any other column that reads that
   row is judged against every earlier record of the run. A few reads depend on a value the
   load can't know: a `where` that leaves out a
   name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` after a
