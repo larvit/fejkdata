@@ -156,8 +156,8 @@ type descent struct {
 // firstRow is how a read picks the first row of a line of tables.
 type firstRow struct {
 	how  rowPick
-	row  int             // selected: the row
-	from *tree.RowsTable // steppedUp: the table of the row the read steps up from
+	row  int        // selected: the row
+	from *tree.Rows // steppedUp: the table of the row the read steps up from
 }
 
 type rowPick uint8
@@ -218,7 +218,7 @@ func firstRowAt(steps []tree.PathStep, at int) firstRow {
 }
 
 // steppedFrom is the parent row of the row d picks in from.
-func steppedFrom(d descent, from *tree.RowsTable) firstRow {
+func steppedFrom(d descent, from *tree.Rows) firstRow {
 	switch {
 	case d.up > 0:
 		return firstRow{how: unweighed}
@@ -750,7 +750,7 @@ func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds 
 //	selected    1 for the selector's row, 0 for every other
 //	steppedUp   the weights of the rows under it in d.first.from, the table stepped up from
 //	unweighed   1 for every row, a bound, so bounds is set
-func lineWeights(rows *tree.RowsTable, d descent) (weights []float64, bounds bool) {
+func lineWeights(rows *tree.Rows, d descent) (weights []float64, bounds bool) {
 	if d.up == 0 {
 		return firstWeights(rows, d.first)
 	}
@@ -771,7 +771,7 @@ func lineWeights(rows *tree.RowsTable, d descent) (weights []float64, bounds boo
 // firstWeights weighs each row of rows as the first row of a line: 1 for the row a selector picks,
 // the weights of the rows under it for a row stepped up to, and its own weight for a row drawn over
 // the table. Any other row weighs 1, a bound.
-func firstWeights(rows *tree.RowsTable, first firstRow) (weights []float64, bounds bool) {
+func firstWeights(rows *tree.Rows, first firstRow) (weights []float64, bounds bool) {
 	weights = make([]float64, rows.Len())
 	switch first.how {
 	case selected:
