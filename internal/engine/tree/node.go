@@ -66,6 +66,19 @@ func (c *Choice) Cum() []float64 { return c.cum }
 
 func (c *Choice) Items() []Node { return c.items }
 
+// Odds is the odds a draw picks item i: its share of the weights, or of the items where c draws
+// them evenly.
+func (c *Choice) Odds(i int) float64 {
+	if c.cum == nil {
+		return 1 / float64(len(c.items))
+	}
+	before := 0.0
+	if i > 0 {
+		before = c.cum[i-1]
+	}
+	return (c.cum[i] - before) / c.cum[len(c.cum)-1]
+}
+
 func (c *Choice) NameScope() *NameScope { return c.nameScope }
 
 func (c *Choice) Shared() map[string]bool { return c.shared }

@@ -308,7 +308,7 @@ func stepOnto(t *tree.Table, r tableRoute, at int) (step tree.PathStep, ok bool)
 	switch next := r.then.n.(type) {
 	case *tree.Table:
 		if r.up {
-			return tree.PathStep{Kind: tree.StepParent, At: at}, true
+			return tree.PathStep{Kind: tree.StepParent, At: at, From: t.Rows()}, true
 		}
 		return tree.PathStep{Kind: tree.StepChild, At: at, Name: next.Rows().Segment(), Down: generations(t, next)}, next != t
 	case *tree.TableRow:

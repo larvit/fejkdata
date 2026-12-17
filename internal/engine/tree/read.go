@@ -12,20 +12,14 @@ type Read struct {
 	spelling string // as written, for messages
 	head     string
 	tail     []string
-	// levels is the key of each level the steps pass, down to the leaf; a step's At indexes it. A
-	// fresh read's levels start at its head (FreshLevels), and a named read's at the start of its
-	// name's target, keyed "" (NamedLevels).
-	levels []PickKey
-	// bound is how many segments the steps walk before tail. A fresh read's steps start at its
-	// head, so it is 0. A named read's steps start where its name's target does, so it is the
-	// length of that target's tail. So levels[bound+i] is the level that tail[:i] ends on.
-	bound  int
-	steps  []PathStep
-	leaves []Node // every node the path may land on, one per variant it passes
-	kind   ReadKind
-	named  *NameBinding // NamedRead: the binding of the name it reads through
-	member int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
-	slots  []int        // NamedRead: the slot of each level in the name's PickSlots
+	levels   []PickKey // the key of each level the steps pass, from the head they start at to the leaf; a step's At indexes it
+	steps    []PathStep
+	leaves   []Node    // every node the path may land on, one per variant it passes
+	leafOdds []float64 // the odds a draw lands on each of leaves; nil where a test builds the read
+	kind     ReadKind
+	named    *NameBinding // NamedRead: the binding of the name it reads through
+	member   int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
+	slots    []int        // NamedRead: the slot of each level in the name's PickSlots
 }
 
 func (a Read) Head() string { return a.head }
@@ -33,6 +27,10 @@ func (a Read) Head() string { return a.head }
 func (a Read) Kind() ReadKind { return a.kind }
 
 func (a Read) Leaves() []Node { return a.leaves }
+
+// LeafOdds is the odds a draw lands on each of Leaves: the share of its item's weight in each
+// choice the path passes, multiplied.
+func (a Read) LeafOdds() []float64 { return a.leafOdds }
 
 func (a Read) Levels() []PickKey { return a.levels }
 
@@ -68,8 +66,8 @@ const (
 	NamedRead                 // read through a name, kept in its pick
 )
 
-func NewRead(spelling, head string, tail []string, levels []PickKey, steps []PathStep, leaves []Node) Read {
-	return Read{spelling: spelling, head: head, tail: tail, levels: levels, steps: steps, leaves: leaves}
+func NewRead(spelling, head string, tail []string, levels []PickKey, steps []PathStep, leaves []Node, leafOdds []float64) Read {
+	return Read{spelling: spelling, head: head, tail: tail, levels: levels, steps: steps, leaves: leaves, leafOdds: leafOdds}
 }
 
 // ThroughName is a read through b's pick, of b's member where b draws unique members. bound is

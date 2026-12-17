@@ -114,7 +114,7 @@ func compileRead(t *tree.Template, spelling string, l *tree.LoadFinds) (tree.Rea
 		panic(invariant.Broken("{%s} reads a head nothing resolved", r.text))
 	}
 	w := CompilePath(start, r.tail)
-	return tree.NewRead(r.text, r.head, r.tail, tree.FreshLevels(r.head, r.tail), w.steps, w.Leaves), nil
+	return tree.NewRead(r.text, r.head, r.tail, tree.FreshLevels(r.head, r.tail), w.steps, w.Leaves, w.LeafOdds), nil
 }
 
 // compileNamedRead compiles r, a read through a name, into a path from what that name binds.
@@ -143,7 +143,7 @@ func compileNamedRead(t *tree.Template, r readSpelling, l *tree.LoadFinds) (tree
 	// A read through a name numbers its levels in the name's slots here; placeFreshReads numbers
 	// the levels of the fresh reads the name's pick keeps.
 	slots := l.Binding(b).Slots().Number(levels)
-	return tree.NewRead(r.text, r.head, tail, levels, w.steps, w.Leaves).ThroughName(b, len(target.Tail()), member, slots), nil
+	return tree.NewRead(r.text, r.head, tail, levels, w.steps, w.Leaves, w.LeafOdds).ThroughName(b, member, slots), nil
 }
 
 // memberRead is the member of b's unique draw that a reads, counted from 1, or 0 where a reads them
