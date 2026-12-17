@@ -141,14 +141,14 @@ func valueDrawOf(t *tree.Template, o *tree.Op, l *tree.LoadFinds) (*tree.ValueDr
 	if err := w.walk(start, tail, 1, "", ""); err != nil {
 		return nil, fmt.Errorf("%s values fixed at load, and %w", clause, err)
 	}
-	return newValueDraw(w.out, o.Token().Where, o.Token().Unique, o.Clause()), nil
+	return newValueDraw(w.out, w.runWrote, o.Token().Where, o.Token().Unique, o.Clause()), nil
 }
 
 // newValueDraw keeps the values that pass where's fixed conditions, shortest first, for draws of
 // unique's count, or of one value where unique is nil.
-func newValueDraw(values []weightedText, where *grammar.Where, unique *grammar.Unique, clause []tree.Read) *tree.ValueDraw {
+func newValueDraw(values []weightedText, runWrote bool, where *grammar.Where, unique *grammar.Unique, clause []tree.Read) *tree.ValueDraw {
 	lo, hi := LengthEnds(where, clause)
-	spec := tree.ValueDrawSpec{Lo: lo, Hi: hi, Clause: clause, Count: 1, Fallback: fallbackOf(where, clause, "")}
+	spec := tree.ValueDrawSpec{Lo: lo, Hi: hi, Clause: clause, RunWrote: runWrote, Count: 1, Fallback: fallbackOf(where, clause, "")}
 	if unique != nil {
 		spec.Count, spec.Sep = unique.N, unique.Sep
 	}

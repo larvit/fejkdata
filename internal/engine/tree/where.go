@@ -7,13 +7,14 @@ type ValueDraw struct{ spec ValueDrawSpec }
 
 // ValueDrawSpec is what NewValueDraw builds a ValueDraw of.
 type ValueDrawSpec struct {
-	Index   LengthIndex
-	Lo, Hi  LengthEnd
-	Clause  []Read // the op's clause: the names the where clause reads
-	Filters bool   // a where clause filters the values
-	Count   int    // how many unique values one draw takes
-	Sep     string // what prints between them
-	Strings ReadStrings
+	Index    LengthIndex
+	Lo, Hi   LengthEnd
+	Clause   []Read // the op's clause: the names the where clause reads
+	Filters  bool   // a where clause filters the values
+	Count    int    // how many unique values one draw takes
+	RunWrote bool   // some of the values are cells of rows a template of the run wrote
+	Sep      string // what prints between them
+	Strings  ReadStrings
 	// Fallback prints in place of each value a draw can't take, once a string read at render left
 	// too few
 	Fallback Fallback
@@ -38,6 +39,8 @@ func (v *ValueDraw) Hi() LengthEnd { return v.spec.Hi }
 func (v *ValueDraw) Index() *LengthIndex { return &v.spec.Index }
 
 func (v *ValueDraw) Lo() LengthEnd { return v.spec.Lo }
+
+func (v *ValueDraw) RunWrote() bool { return v.spec.RunWrote }
 
 func (v *ValueDraw) Sep() string { return v.spec.Sep }
 
