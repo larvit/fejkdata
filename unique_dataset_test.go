@@ -337,3 +337,33 @@ func TestUniqueColumnOfAPerEntryHoldsItsParentsValueWhateverTheParentsNameAndRow
 		}
 	})
 }
+
+func TestUniqueColumnOfAPerEntryIsJudgedByItsParentsColumn(t *testing.T) {
+	files := map[string]string{
+		"parent": `{"columns":{"id":{"format":"{/size}","unique":true},"kind":"x","sort":"y","brace":{"format":"{{{/size}","unique":true}}}`,
+		"dashed": `{"columns":{"p":{"format":"{/dataset.parent.id}-{/q}","unique":true}}}`,
+		"braced": `{"columns":{"p":{"format":"{/dataset.parent.brace}-{/q}","unique":true}}}`,
+		"tied":   `{"columns":{"p":{"format":"{/dataset.parent.kind}-{/dataset.parent.sort}","unique":true}}}`,
+		"size":   `["x","xx","xxx","xxxx","xxxxx","xxxxxx","xxxxxxx","xxxxxxxx"]`,
+		"q":      `["a","b"]`,
+	}
+	for _, name := range []string{"dashed", "braced"} {
+		t.Run(name+": a value of any length before a dash that no value holds keeps its record", func(t *testing.T) {
+			lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 8}, Emit{Template: name, Count: 1, Per: "parent"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := len(distinct(lines[name])); got != 8 {
+				t.Errorf("%s holds %d values in %q, want 8", name, got, lines[name])
+			}
+		})
+	}
+	t.Run("of two columns that tell as few parents apart, the refusal names the first", func(t *testing.T) {
+		_, _, err := runLines(t, files, Emit{Template: "parent", Count: 2}, Emit{Template: "tied", Count: 1, Per: "parent"})
+		wantRefusal(t, err, "tied", `its parent's "kind"`)
+	})
+	t.Run("two records each for parents that share a value are refused with both fixes", func(t *testing.T) {
+		_, _, err := runLines(t, files, Emit{Template: "parent", Count: 2}, Emit{Template: "tied", Count: 2, Per: "parent"})
+		wantRefusal(t, err, "tied", `make the parent's "kind" unique, ask for fewer records per parent, or`)
+	})
+}
