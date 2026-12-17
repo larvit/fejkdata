@@ -170,22 +170,30 @@ const (
 	unweighed                 // any other row, such as the parent row of a row drawn under a parent row
 )
 
-// descentOf is how steps pick the row of their leaf: each step down to the table of a draw adds
-// its generations, back to the first row that no step down leads to. A draw under a parent row is
-// the step right after the step down that leads to its table, which is what drawAfter reports as
-// drawnUnder. So the walk goes back two steps at a time: the draw, then its step down.
+// descentOf is how steps pick the row of their leaf: each draw under a parent row adds the
+// generations of its step down, back to the first row that no step down leads to.
 func descentOf(steps []tree.PathStep) descent {
 	var d descent
 	at := lastPick(steps)
 	if at < 0 {
 		return d
 	}
-	for at >= 0 && steps[at].Kind == tree.StepDraw && drawAfter(steps[:at]) == drawnUnder {
-		d.up += steps[at-1].Down
+	for down, under := stepDownTo(steps, at); under; down, under = stepDownTo(steps, at) {
+		d.up += down.Down
 		at -= 2
 	}
 	d.first = firstRowAt(steps, at)
 	return d
+}
+
+// stepDownTo is the step down that leads to the table of the draw at index at, where the step at
+// at is such a draw. A path lists the pair as the step down and then the draw, so the step that
+// picks a row before the pair is two steps back.
+func stepDownTo(steps []tree.PathStep, at int) (down tree.PathStep, under bool) {
+	if at < 1 || steps[at].Kind != tree.StepDraw || steps[at-1].Kind != tree.StepChild {
+		return tree.PathStep{}, false
+	}
+	return steps[at-1], true
 }
 
 // lastPick is the index of the last step of steps that picks a row, or -1 where none does.
