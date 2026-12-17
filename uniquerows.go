@@ -205,6 +205,20 @@ func tooHeld(held []func(float64) float64, earlier int) bool {
 	return share > heldOdds*(1+1e-9)
 }
 
+// parentFixes names each change to the run's parent that gives the column more values, each
+// followed by a comma: a unique parent column where parents share a value, and fewer records per
+// parent where the run asks for more than one.
+func (c *redrawnColumn) parentFixes() string {
+	fixes := ""
+	if c.Alike > float64(c.Each) {
+		fixes += fmt.Sprintf("make the parent's %q unique, ", c.ParentColumn)
+	}
+	if c.Each > 1 {
+		fixes += "ask for fewer records per parent, "
+	}
+	return fixes
+}
+
 // refusal is the error of a run of rows rows that takes at most most rows of c alone.
 func (c *redrawnColumn) refusal(most, rows int) error {
 	why := "its likeliest value is drawn in more than three draws in four, so a row after it would find a new value in fewer than one draw in four"
@@ -212,8 +226,8 @@ func (c *redrawnColumn) refusal(most, rows int) error {
 		why = fmt.Sprintf("its %d likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", most)
 	}
 	if c.ParentColumn != "" {
-		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; make the parent's %q unique, ask for fewer records per parent, or %s",
-			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, c.ParentColumn, seqFix)
+		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; %sor %s",
+			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, c.parentFixes(), seqFix)
 	}
 	if math.IsInf(c.Paths, 1) {
 		return fmt.Errorf("column %q is unique, a run takes at most %d of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, most, rows, why, seqFix)
