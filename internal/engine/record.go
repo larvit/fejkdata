@@ -244,10 +244,9 @@ func (r Record) UniqueColumns() []UniqueColumn {
 	return unique
 }
 
-// UniqueColumnsPer is r's unique columns for a run that makes each of r's rows for one row of
-// the table at parent, each rows for every one, and fixes that row before it draws. A column
-// that reads the fixed row is not listed, since a run can't deal its values: the row decides
-// what each prints.
+// UniqueColumnsPer is r's unique columns for a run that makes each rows of r for every row of the
+// table at parent, and fixes that row before it draws them. A column that reads the fixed row
+// keeps no Values, since a run can't deal them: the row decides what each prints.
 func (r Record) UniqueColumnsPer(root *tree.Folder, parent string, each int) []UniqueColumn {
 	t, isTable := categoryNode(root, parent).(*tree.Table)
 	if !isTable {
