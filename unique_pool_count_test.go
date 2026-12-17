@@ -445,9 +445,10 @@ func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
 
 // oddsTables is a data folder of the tables whose reads the load weighs: with weights, with a
 // column the format doesn't read, with a cell read twice, with a format that reads its row beside
-// another category, with a format that reads two columns of its row beside one, with a row a
-// selector picks, and linked to a parent. Of the 20 areas, the one
-// under zone Y weighs ten times any of the 19 under zone Z, and each area holds one spot.
+// another category, with a format that reads two columns of its row beside one, with a format that
+// reads a column of its row through a transform or in an alternative beside another category, with
+// a row a selector picks, and linked to a parent. Of the 20 areas, the one under zone Y weighs ten
+// times any of the 19 under zone Z, and each area holds one spot.
 func oddsTables(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -467,12 +468,18 @@ func oddsTables(t *testing.T) string {
 		"lettered-heavy.json": `{"rows":"heavy.tsv","format":"{code} {/letters}","weight":"w"}`,
 		"paired.json":         `{"rows":"paired.tsv","format":"{code}{name} {/letters}","weight":"w"}`,
 		"paired.tsv":          "code\tname\tw\nX\tx\t7\nY\ty\t3\n",
+		"slugged.json":        `{"rows":"paired.tsv","format":"{slugify(name)}{code}"}`,
+		"slugged-heavy.json":  `{"rows":"paired.tsv","format":"{slugify(name)}{code}","key":"code","weight":"w"}`,
+		"spelled.json":        `{"rows":"paired.tsv","format":"{name|/letters}","weight":"w"}`,
+		"spelled-code.json":   `{"rows":"paired.tsv","format":"{name|/letters} {code}","weight":"w"}`,
 		"picked.json":         `{"rows":"picked.tsv","format":"{code}","key":"name","weight":"w"}`,
 		"picked.tsv":          "name\tcode\tw\nAlfa\t1\t1\nBeta\t{/letters}\t0\n",
 		"region.json":         `{"rows":"region.tsv","format":"{code}","key":"code","weight":"w"}`,
 		"region.tsv":          "code\tw\nA\t9\nB\t1\n",
 		"town.json":           `{"rows":"town.tsv","format":"{name}","parent":"region"}`,
 		"town.tsv":            "name\tregion\na1\tA\nb1\tB\nb2\tB\nb3\tB\nb4\tB\nb5\tB\nb6\tB\nb7\tB\nb8\tB\nb9\tB\n",
+		"post.json":           `{"rows":"post.tsv","format":"{slugify(name)}{code}","parent":"region"}`,
+		"post.tsv":            "name\tcode\tregion\na\t1\tA\nb\t2\tB\nc\t3\tB\nd\t4\tB\n",
 		"zone.json":           `{"rows":"zone.tsv","format":"{code}","key":"code","weight":"w"}`,
 		"zone.tsv":            "code\tw\nY\t1\nZ\t1\n",
 		"area.json":           `{"rows":"area.tsv","format":"{code}","key":"code","parent":"zone","weight":"w"}`,
@@ -532,48 +539,56 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	for name, c := range map[string]struct {
 		read, fields string
 		// exact is set where the load weighs the read's values as a draw does, and bound where
-		// it weighs them as a draw does or less evenly.
+		// it weighs them as a draw does or less evenly. Where neither is set, the load weighs them
+		// as a draw does or more evenly.
 		exact, bound bool
 	}{
-		"an item's weight":                              {`{w}`, `,"w":` + weighted, true, false},
-		"a repeat of 0 prints one text":                 {`{t}{w}`, `,"t":[{"format":"{v}","v":["p","q"],"repeat":0}],"w":` + weighted, true, false},
-		"an item of weight 0 is never drawn":            {`{w}`, `,"w":["x","y",{"format":"z","weight":0},{"format":"u","weight":4}]`, true, false},
-		"a table's row weights":                         {`{/heavy}`, ``, true, false},
-		"a column the format doesn't read":              {`{/spare}`, ``, true, false},
-		"a template cell read twice draws twice":        {`{/twice}`, ``, true, false},
-		"a name's bind prints where it is read":         {`{w as k}{k}`, `,"w":` + weighted, true, false},
-		"a name read twice prints one value twice":      {`{w as k}{k}{k}`, `,"w":` + weighted, true, false},
-		"a format reads its row beside a category":      {`{/lettered-heavy}`, ``, true, false},
-		"a table row read through a name":               {`{/heavy as r}{r}`, ``, true, false},
-		"alternatives are drawn evenly":                 {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true, false},
-		"a where clause keeps the odds it passes":       {`{w where length 1}`, `,"w":[{"format":"x","weight":7},{"format":"y","weight":2},"z","zz"]`, true, false},
-		"a where clause that reads a name":              {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false, true},
-		"a where clause's fallback":                     {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false, true},
-		"a unique draw's second member":                 {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false, true},
-		"a selected row":                                {`{/picked[Beta].code}`, ``, true, false},
-		"a name bound to a selected row":                {`{/picked[Beta] as r}{r.code}`, ``, true, false},
-		"a linked row under its parent":                 {`{/region.town}`, ``, true, false},
-		"a linked row under a name's parent row":        {`{/town as t}{t..region.town}`, ``, false, true},
-		"a where clause that leaves out a name":         {`{v as k}{w where not k}`, `,"v":["x","y"],"w":` + weighted, false, true},
-		"a where clause that leaves out a part":         {`{v as k}{w where not containing k}`, `,"v":["x","y"],"w":` + weighted, false, true},
-		"a unique draw's second member of many":         {`{/letters unique 2 as k}{k[2]}`, ``, false, true},
-		"a unique draw's third member":                  {`{w unique 3 as k}{k[3]}`, `,"w":` + weighted, false, true},
-		"a read that lands on two variants":             {`{v.name}`, `,"v":[{"format":"{name}","name":["a"],"weight":3},{"format":"{name}","name":["x","y","z"]}]`, true, false},
-		"a read that passes two choices":                {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"]},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
-		"a read that passes two weighted choices":       {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"],"weight":2},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
-		"a weighted row under a name's parent row":      {`{/area as r}{r..zone.area}`, ``, false, true},
-		"a name's parent row":                           {`{/area as r}{r..zone.code}`, ``, false, true},
-		"a row under a selected row's parent row":       {`{/area[A3]..zone.area}`, ``, true, false},
-		"a row under a drawn row's parent row":          {`{/town..region.town}`, ``, true, false},
-		"a row under a weighted drawn row's parent row": {`{/area..zone.area}`, ``, true, false},
-		"a format reads two columns of its row":         {`{/paired}`, ``, true, false},
-		"an only child under a drawn parent":            {`{/area.spot}`, ``, true, false},
-		"a row two generations down":                    {`{/zone.spot}`, ``, true, false},
-		"a row two generations below a name":            {`{/zone as z}{z.spot}`, ``, true, false},
-		"a row down two links":                          {`{/zone.area.spot}`, ``, true, false},
-		"a linked table drawn whole":                    {`{/town}`, ``, true, false},
-		"a seq in a rare item":                          {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
-		"a repeat of a seq":                             {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},
+		"an item's weight":                                                                 {`{w}`, `,"w":` + weighted, true, false},
+		"a repeat of 0 prints one text":                                                    {`{t}{w}`, `,"t":[{"format":"{v}","v":["p","q"],"repeat":0}],"w":` + weighted, true, false},
+		"an item of weight 0 is never drawn":                                               {`{w}`, `,"w":["x","y",{"format":"z","weight":0},{"format":"u","weight":4}]`, true, false},
+		"a table's row weights":                                                            {`{/heavy}`, ``, true, false},
+		"a column the format doesn't read":                                                 {`{/spare}`, ``, true, false},
+		"a template cell read twice draws twice":                                           {`{/twice}`, ``, true, false},
+		"a name's bind prints where it is read":                                            {`{w as k}{k}`, `,"w":` + weighted, true, false},
+		"a name read twice prints one value twice":                                         {`{w as k}{k}{k}`, `,"w":` + weighted, true, false},
+		"a format reads its row beside a category":                                         {`{/lettered-heavy}`, ``, true, false},
+		"a table row read through a name":                                                  {`{/heavy as r}{r}`, ``, true, false},
+		"alternatives are drawn evenly":                                                    {`{v|w}`, `,"v":["a","b"],"w":["x","y","z"]`, true, false},
+		"a where clause keeps the odds it passes":                                          {`{w where length 1}`, `,"w":[{"format":"x","weight":7},{"format":"y","weight":2},"z","zz"]`, true, false},
+		"a where clause that reads a name":                                                 {`{m as k}{w where length 1 to k}`, `,"m":["1"],"w":` + weighted, false, false},
+		"a where clause's fallback":                                                        {`{v as k}{w where not k else 'none'}`, `,"v":["x","y"],"w":` + weighted, false, true},
+		"a unique draw's second member":                                                    {`{w where length 1 unique 2 as k}{k[2]}`, `,"w":` + weighted, false, true},
+		"a selected row":                                                                   {`{/picked[Beta].code}`, ``, true, false},
+		"a name bound to a selected row":                                                   {`{/picked[Beta] as r}{r.code}`, ``, true, false},
+		"a linked row under its parent":                                                    {`{/region.town}`, ``, true, false},
+		"a linked row under a name's parent row":                                           {`{/town as t}{t..region.town}`, ``, false, true},
+		"a where clause that leaves out a name":                                            {`{v as k}{w where not k}`, `,"v":["x","y"],"w":` + weighted, false, true},
+		"a where clause that leaves out a part":                                            {`{v as k}{w where not containing k}`, `,"v":["x","y"],"w":` + weighted, false, false},
+		"a unique draw's second member of many":                                            {`{/letters unique 2 as k}{k[2]}`, ``, false, true},
+		"a unique draw's third member":                                                     {`{w unique 3 as k}{k[3]}`, `,"w":` + weighted, false, true},
+		"a read that lands on two variants":                                                {`{v.name}`, `,"v":[{"format":"{name}","name":["a"],"weight":3},{"format":"{name}","name":["x","y","z"]}]`, true, false},
+		"a read that passes two choices":                                                   {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"]},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
+		"a read that passes two weighted choices":                                          {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"],"weight":2},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
+		"a weighted row under a name's parent row":                                         {`{/area as r}{r..zone.area}`, ``, false, true},
+		"a name's parent row":                                                              {`{/area as r}{r..zone.code}`, ``, false, true},
+		"a row under a selected row's parent row":                                          {`{/area[A3]..zone.area}`, ``, true, false},
+		"a row under a drawn row's parent row":                                             {`{/town..region.town}`, ``, true, false},
+		"a row under a weighted drawn row's parent row":                                    {`{/area..zone.area}`, ``, true, false},
+		"a format reads two columns of its row":                                            {`{/paired}`, ``, true, false},
+		"a transform of a column beside another column of its row":                         {`{/slugged}`, ``, true, false},
+		"a transform of a column beside another column of a weighted row":                  {`{/slugged-heavy}`, ``, true, false},
+		"a transform of a column beside another column of a selected row":                  {`{/slugged-heavy[Y]}`, ``, true, false},
+		"a transform of a column beside another column of a row under its parent row":      {`{/region.post}`, ``, true, false},
+		"a transform of a column beside another column of a row under a selected row":      {`{/region[B].post}`, ``, true, false},
+		"an alternative of a column of its row and another category":                       {`{/spelled}`, ``, true, false},
+		"an alternative of a column of its row and another category beside another column": {`{/spelled-code}`, ``, true, false},
+		"an only child under a drawn parent":                                               {`{/area.spot}`, ``, true, false},
+		"a row two generations down":                                                       {`{/zone.spot}`, ``, true, false},
+		"a row two generations below a name":                                               {`{/zone as z}{z.spot}`, ``, true, false},
+		"a row down two links":                                                             {`{/zone.area.spot}`, ``, true, false},
+		"a linked table drawn whole":                                                       {`{/town}`, ``, true, false},
+		"a seq in a rare item":                                                             {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
+		"a repeat of a seq":                                                                {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			var out strings.Builder
@@ -585,6 +600,25 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 			if !c.bound && got < 0.9*printed-0.1 || (c.exact || c.bound) && got > 1.1*printed+0.1 {
 				t.Errorf("the load weighs %.3f values as holding three quarters of the draws, and seeded draws print %.3f", got, printed)
 			}
+		})
+	}
+}
+
+// TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName reads eight texts, which a name's read
+// never leaves out, so each draw prints one of them and never the fallback.
+func TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName(t *testing.T) {
+	letters := `["a","b","c","d","e","f","g","h"]`
+	for name, column := range map[string]string{
+		"a name left out":           `{"format":"{v as k}{w where not k}","v":["x","y"],"w":` + letters + `,"unique":true}`,
+		"a name's part left out":    `{"format":"{v as k}{w where not containing k}","v":["x","y"],"w":` + letters + `,"unique":true}`,
+		"a length read from a name": `{"format":"{v as k}{w where length 1 to k}","v":["8","9"],"w":["a","bb","ccc","dddd","eeeee","ffffff","ggggggg","hhhhhhhh"],"unique":true}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			rows := rowsWritten(t, 1, uniqueColumn(column, 5))
+			if len(rows) != 5 {
+				t.Fatalf("wrote %d rows, want 5", len(rows))
+			}
+			wantAllDifferent(t, rows)
 		})
 	}
 }
