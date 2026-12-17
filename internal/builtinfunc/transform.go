@@ -98,7 +98,7 @@ func transformPrep(outer func(string) string) func([]string, parsed) Call {
 //
 // A capital that becomes more than one letter keeps the rest lower case, as Zh, Sht, Th and Ps, so ascii(uppercase(x))
 // over Желязков gives ZhELYaZKOV. The table holds the Bulgarian and Greek letters so that bg_BG, el_CY and el_GR need no
-// romanized column, which would repeat it; item 569 plans a column for the edge-case names it ships in Cyrillic.
+// romanized column, which would repeat it.
 var asciiFolds = map[rune]string{
 	'À': "A", 'Á': "A", 'Â': "A", 'Ã': "A", 'Ä': "A", 'Å': "A", 'Æ': "AE", 'Ç': "C",
 	'È': "E", 'É': "E", 'Ê': "E", 'Ë': "E", 'Ì': "I", 'Í': "I", 'Î': "I", 'Ï': "I",
