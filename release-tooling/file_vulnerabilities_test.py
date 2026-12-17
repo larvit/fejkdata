@@ -319,6 +319,10 @@ class Main(Filing):
 		self.assertEqual((fixed, err), ([], f"todo.md item {GO_ID} plans the fix.\n"))
 		self.assertIn(f"\n| {GO_ID} | 0.1.1 |  | security |", todo)
 
+	def test_plan_names_every_item_it_files(self) -> None:
+		_, err, _ = self.plan((*STDLIB, *TEXT))
+		self.assertEqual(err, f"todo.md items {GO_ID}, {TEXT_ID} plan the fix.\n")
+
 	def test_plan_drops_a_fixed_item_and_names_what_it_fixed(self) -> None:
 		self.plan(STDLIB)
 		fixed, err, todo = self.plan()
