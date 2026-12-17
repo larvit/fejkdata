@@ -295,5 +295,11 @@ func TestUniqueColumnOfAPerEntryIsCappedOnlyWhereEqualValuesMeanEqualParentCells
 		if len(distinct(lines["child"])) != 12 {
 			t.Errorf("the child holds %q, want 12 values, each once", lines["child"])
 		}
+		files["child"] = child("{/dataset.other.kind}-{/q}{/dataset.parent.id}")
+		files["ids"], files["q"] = `["x","xx","xxx","xxxx","xxxxx","xxxxxx","xxxxxxx","xxxxxxxx"]`, `["x","xx"]`
+		_, wrote, err := runLines(t, files, Emit{Template: "other", Count: 1}, Emit{Template: "parent", Count: 8}, Emit{Template: "child", Count: 1, Per: "parent"})
+		if !errors.Is(err, ErrTooManyRows) || wrote {
+			t.Errorf("a run that holds the other entry's one row gave the error %v and wrote: %t, want it refused for its rows before it wrote", err, wrote)
+		}
 	})
 }
