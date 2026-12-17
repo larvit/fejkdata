@@ -52,7 +52,8 @@ services:
     environment:
       POSTGRES_HOST_AUTH_METHOD: trust
     healthcheck:
-      # Over TCP, which the server the image initialises the database with doesn't listen on.
+      # Checks over TCP. While the image initialises the database, its temporary server listens only on the socket, so
+      # a TCP check passes only once the real server is up.
       test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
       interval: 1s
       retries: 60

@@ -4,7 +4,7 @@ names-us.py, names-fr.py and names-es.py replace a register's spelling through t
 letters alone, and INSEE and Spain's INE write names without accents, so `Obrien` and `Lefevre` would ship though most of
 their bearers write `O'Brien` and `Lefèvre`. An import gives each name's candidate spellings, and `bearers` counts the
 distinct people of the country's citizenship whose family-name item, or given-name item for `given_bearers`, carries each
-as its label, in the language or `mul`, under any kind of the name.
+as its label, in the language or `mul`. A name item of a narrower kind, such as a male given name, counts too.
 
 - A spelling replaces the name where at least `MIN_BEARERS` people have it and they are more than half of the people
   counted under all the forms tried. Otherwise the name stays as its register writes it. A floor of 3 lets two or three
@@ -35,7 +35,7 @@ Bearers = Callable[[Iterable[str], str, str, str], dict[str, int]]
 def question(labels: Sequence[str], language: str, country: str, kind: tuple[str, str] = FAMILY) -> bytes:
 	"""A SPARQL query, as a form body, counting for each label the people of the country whose name of the kind carries that label in the language or in `mul`.
 	A label is also asked with `’` for `'`, and both count as the label with `'`.
-	The query runs in the order written: Wikidata's optimizer would start from every kind of family name, and time out."""
+	The query runs in the order written: Wikidata's optimizer would start from every kind of family or given name, and time out."""
 	forms = (form for label in labels for form in dict.fromkeys([label, label.replace("'", "’")]))
 	values = " ".join(json.dumps(form, ensure_ascii=False) + "@" + tag for form in forms for tag in (language, "mul"))
 	cls, prop = kind

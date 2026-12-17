@@ -14,7 +14,7 @@ A program showing these names credits "Källa: ÅSUB" under [CC BY 4.0](https://
 
 ## Åland phone numbers
 
-A fixed number is under area code 018, Åland's, with a subscriber number of 5 to 7 digits opening with 2 to 8, as [Traficom](https://www.traficom.fi/)'s numbering regulation gives for the area. A mobile number is Finland's, as `fi_FI.phone-mobile` draws it: see [`fi_FI`](fi_FI.md#finnish-phone-numbers). `sv_AX.phone` draws ten mobile numbers for each fixed one. A drawn number may be a living person's.
+A fixed number is under area code 018, Åland's, with a subscriber number of 5 to 7 digits opening with 2 to 8, as [Traficom's numbering regulation 32 V/2025](https://www.traficom.fi/sites/default/files/media/regulation/M_32_V_2025.pdf) gives for the area. A mobile number is Finland's, as `fi_FI.phone-mobile` draws it: see [`fi_FI`](fi_FI.md#finnish-phone-numbers). `sv_AX.phone` draws ten mobile numbers for each fixed one. A drawn number may be a living person's.
 
 ## Åland henkilötunnus
 

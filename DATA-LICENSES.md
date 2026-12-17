@@ -1670,7 +1670,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   `kl_GL/title.tsv`, `is_IS/title.tsv`, `de_AT/title.tsv`, `nl_BE/title.tsv`,
   `el_CY/title.tsv`, `el_GR/title.tsv`, `en_GB/title.tsv`, `en_IE/title.tsv`, `hu_HU/title.tsv`,
   `it_IT/title.tsv`, `mt_MT/title.tsv`, `pl_PL/title.tsv`, `ro_RO/title.tsv`,
-  `sl_SI/title.tsv`, `es_ES/title.tsv` and `sv_AX/title.tsv` have no source,
+  `sl_SI/title.tsv`, `es_ES/title.tsv`, `fo_FO/title.tsv` and `sv_AX/title.tsv` have no source,
   `cs_CZ/title.tsv` holds eight of the abbreviations that §45 and §46 of Act No. 111/1998 Coll., on
   Higher Education Institutions, give for the titles, with weights of ours,
   `sk_SK/title.tsv` holds eight of the abbreviations that the Slovak Wikipedia's page

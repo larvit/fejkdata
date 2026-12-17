@@ -16,7 +16,7 @@ A program showing these names credits "Elaboración propia con datos extraídos 
 
 `es_ES.dni` is a number of a Spanish national identity card, the *Documento Nacional de Identidad* (DNI): 8 digits and a check letter, such as `62970552W`. The letter is the one at the number's remainder modulo 23 in `TRWAGMYFPDXBNJZSQVHLCKE`, as the [Interior Ministry's page on the check digit](https://web.archive.org/web/20261120012741/https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/) states. The eight digits are drawn evenly.
 
-A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues. A DNI holds no date or sex. It does not draw the NIE numbers of foreigners, which open with `X`, `Y` or `Z`.
+A number drawn here may be a living person's. No issuer was found to publish a series of numbers for tests, or a series it never issues. A DNI holds no date or sex. It does not draw the NIE numbers of foreigners, which open with `X`, `Y` or `Z`.
 
 `{dni()}` writes the check letter over the last 8 digits emitted, and fewer digits read as if zeros came first, so your own template can build a number:
 

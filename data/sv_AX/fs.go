@@ -1,12 +1,13 @@
-// Package svax is fejkdata's sv_AX locale module, whose categories are sv_AX.*; its mobile numbers
-// and henkilotunnus read fi_FI, which package fifi holds, and fixed numbers its subscriber numbers.
+// Package svax is fejkdata's sv_AX locale module, whose categories are sv_AX.*. Its mobile numbers
+// and henkilotunnus come from fi_FI, in package fifi. Its fixed numbers are Åland's own subscriber
+// numbers.
 //
 // title holds `dr` and `prof`, weighing 3 and 1; the choice and the weights are ours. It has no
 // source.
 //
 // A fixed number is under area code 018, Åland's, with a subscriber number of 5 to 7 digits
 // opening with 2 to 8, as Traficom's regulation on numbering 32 V/2025 gives for the area. A mobile
-// number is Finland's: Ålanders keep their number across Finland's operators.
+// number is Finland's: the regulation gives a mobile network a code of its own, not an area code.
 package svax
 
 import (

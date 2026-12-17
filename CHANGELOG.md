@@ -123,15 +123,16 @@ with its replacement, and each removed path, column or flag.
 - `misc.edge-string` draws strings that often break software, such as `null`, `=1+1`, a zero-width space and an SQL injection. `{/misc.edge-string-kind[sql-injection].edge-string}` draws one kind, and `misc.edge-string-control` draws strings with a tab, a line break, a NUL, or a space at either end. Most come from the Big List of Naughty Strings, and some are rude.
 - Every change to `misc`'s odd values, or to how the formats write them, is now tested against
   PostgreSQL and MySQL: each value is loaded and compared with what comes back. MySQL reads them from
-  `sql`, `csv`, `tsv` and `ndjson`. PostgreSQL reads them from `sql`, `pgcopy`, `csv` and `ndjson`, and
-  from `tsv` with its backslashes doubled. PostgreSQL refuses a NUL, and `tsv` writes a tab or a line
+  `sql`, under `ANSI_QUOTES` and `NO_BACKSLASH_ESCAPES` in its `sql_mode`, and from `csv`, `tsv` and
+  `ndjson`, loaded with `ESCAPED BY ''`. PostgreSQL reads them from `sql`, `pgcopy`, `csv` and `ndjson`,
+  and from `tsv` with its backslashes doubled. PostgreSQL refuses a NUL, and `tsv` writes a tab or a line
   break as a space.
-- `ro_RO`, Romanian, with `first-name`, `last-name`, `person`, `sex` and `title`. `{/ro_RO.person}` renders e.g. `Sabina Stoica`. The names are a language model's recall, and their weights are estimates.
+- `ro_RO`, Romanian, with `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `{/ro_RO.person}` renders e.g. `Sabina Stoica`. The names are a language model's recall, and their weights are estimates.
 - `ro_RO.cnp` draws a Romanian personal number, the CNP, for someone born in the last hundred years. No test series was found, so such a number may be a living person's. `{cnp(x,d)}` prints one for a sex and a birth day.
-- `sl_SI`, Slovene, with `first-name`, `last-name`, `person`, `sex` and `title`. `{/sl_SI.person}` renders e.g. `Silva Virtič`. The names are those of the Statistical Office of Slovenia's counts.
+- `sl_SI`, Slovene, with `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `{/sl_SI.person}` renders e.g. `Silva Virtič`. The names are those of the Statistical Office of Slovenia's counts.
 - `sl_SI.emso` draws a Slovenian personal number, the EMŠO, for someone born in the last hundred years. No test series was found, so such a number may be a living person's. `{emso(x,d)}` prints one for a sex and a birth day.
 - `es_ES`, Spanish, with `first-name`, `last-name`, `person`, `sex` and `title`. A person has two surnames, the first of each parent. The names are those of Spain's statistics office (INE), with their counts.
-- `es_ES.dni` draws a Spanish DNI number with its check letter. No test series is published, so such a number may be a living person's. `{dni()}` prints the letter of the eight digits before it; fewer digits read as if zeros came first.
+- `es_ES.dni` draws a Spanish DNI number with its check letter. No test series was found, so such a number may be a living person's. `{dni()}` prints the letter of the eight digits before it; fewer digits read as if zeros came first.
 - `sv_AX`, Swedish on Åland, with `first-name`, `last-name`, `person`, `sex` and `title`, and `phone` and `henkilotunnus`. Fixed numbers are under Åland's area code 018. The names are ÅSUB's counts, filled out with a language model's recall.
 - `fo_FO`, Faroese, with `first-name`, `last-name`, `person`, `sex` and `title`. The names are Statistics Faroe Islands' counts, filled out with a language model's recall.
 
