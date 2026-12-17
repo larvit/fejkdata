@@ -154,14 +154,20 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 	})
 	t.Run("two records for each parent are refused where the column prints the parent's value alone", func(t *testing.T) {
 		_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "one", Count: 2, Per: "parent"})
-		wantRefusal(t, err, "one", `"p"`)
+		wantRefusal(t, err, "one", `"p"`, "ask for fewer records per parent")
+		if strings.Contains(err.Error(), "make the parent's") {
+			t.Errorf("error %q asks for a unique parent column, and the parent's is unique", err)
+		}
 		if wrote {
 			t.Error("the run wrote before it was refused")
 		}
 	})
 	t.Run("two parents that print one value are refused a record each", func(t *testing.T) {
 		_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 2}, Emit{Template: "kinds", Count: 1, Per: "parent"})
-		wantRefusal(t, err, "kinds", `"p"`)
+		wantRefusal(t, err, "kinds", `"p"`, `make the parent's "kind" unique`)
+		if strings.Contains(err.Error(), "fewer records per parent") {
+			t.Errorf("error %q asks for fewer records per parent, and the run asks for one", err)
+		}
 		if wrote {
 			t.Error("the run wrote before it was refused")
 		}
