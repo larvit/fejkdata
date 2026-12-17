@@ -1,8 +1,8 @@
 """A locale's word tables: a TSV and the JSON category reading it per part of speech, and word.json, which draws from them.
 
 An import that names a language drops each word and form on LDNOOBW's list for it (CC BY 4.0), by exact match, so a
-compound and a rude word the list lacks stay. The project principle on a locale's `word` keeps rude words: item 497
-ends this filter.
+compound and a rude word the list lacks stay. The project principle on a locale's `word` keeps rude words: item
+01a2849b-6c74-7780-9cc0-e61f64f248b8 ends this filter.
 """
 import argparse
 import json

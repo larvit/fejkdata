@@ -8,7 +8,8 @@ alike.
 
 The table is to be keyed by POSIX's keyword and carry the code: a configuration writes `info`, so RFC 5424's
 `Informational` stays the `severity` column, and a flat list of names would carry neither the code a PRI encodes nor a
-selector reaching it (goal 4). The data still keys it on the code, until item 41 ships.
+selector reaching it (goal 4). The data still keys it on the code, until item 01a2849b-6c75-7224-b7a0-1d676a5558ed
+ships.
 """
 import argparse
 import html

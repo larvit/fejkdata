@@ -4,10 +4,10 @@
 // nir draws valid NIRs, which may be a living person's: INSEE publishes no test series and no
 // unassigned range, and the Sécurité sociale doesn't publish its test data. The "fictif" NIRs in
 // the SNDS documentation are a pattern seen in its data, not a series INSEE keeps. It departs from
-// goal 4.2 until todo.md's item 23 ships. The place of birth is one of 102 codes, drawn evenly:
-// INSEE's 101 departments, each with a commune code in its range that need not exist, and 99, a
-// birth abroad, with the country's code from birth-country. Corsica is always 2A or 2B. Valid
-// while INSEE publishes no test series or unassigned range.
+// goal 4.2 until todo.md's item 01a2849b-6c75-7224-b7a0-1d4190c512e2 ships. The place of birth is
+// one of 102 codes, drawn evenly: INSEE's 101 departments, each with a commune code in its range
+// that need not exist, and 99, a birth abroad, with the country's code from birth-country. Corsica
+// is always 2A or 2B. Valid while INSEE publishes no test series or unassigned range.
 //
 // nir-invalid holds two NIRs broken by hand from the example in INSEE's Courrier des statistiques,
 // each row with a breaks column naming the fault: one with a wrong key, one a character short. It

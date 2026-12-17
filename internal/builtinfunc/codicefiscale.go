@@ -21,7 +21,7 @@ const codiceFiscaleMonths = "ABCDEHLMPRST"
 // to 999, and those under M from M001 to M438. The code is drawn evenly from those 10,428 codes.
 // The list holds 7,896 comuni, so about one drawn code in four names no current comune, and a
 // checker that reads the list refuses such a code. Valid while no comune has a code past M438, and
-// until item 828 draws only the codes of current comuni.
+// until item 01a2849b-6c74-7780-9cc0-e620edbb6529 draws only the codes of current comuni.
 const (
 	codiceFiscalePlaceLetters = "ABCDEFGHIL"
 	codiceFiscaleLastM        = 438

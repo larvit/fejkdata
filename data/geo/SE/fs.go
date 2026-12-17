@@ -5,8 +5,9 @@
 // open source pairs a Swedish street with its postnummer across the country.
 // docs/research/research-geo-se.md lists files that do for single cities. Lantmäteriet's address
 // data covers the country under personal-data terms, and the maintainer ruled out applying for it,
-// expecting to be referred to third-party services whose licences the project can't take. Item 806
-// measures whether OpenStreetMap's addresses can pair the two.
+// expecting to be referred to third-party services whose licences the project can't take. Item
+// 01a2849b-6c75-7224-b7a0-1d597121d3e7 measures whether OpenStreetMap's addresses can pair the
+// two.
 package geose
 
 import (

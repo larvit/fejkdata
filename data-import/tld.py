@@ -10,7 +10,7 @@ back to the key.
 
 - The key carries the leading dot, where other tables key on a bare code. The register spells a TLD `.se`, and
   `misc.territory.tld` ships it so: a bare key would make two spellings of one fact. `{/misc.tld}` also composes onto a
-  host with no separator. So `misc.tld[se]` misses, which item 44 ends.
+  host with no separator. So `misc.tld[se]` misses, which item 01a2849b-6c75-7224-b7a0-1cf199af47da ends.
 - `misc.tld` is a table of its own, not a child of `misc.territory`, whose `tld` stays a column. A `parent` demands a
   child for every parent row, so the link would drop every root zone row that names no territory, which is most of them,
   and goal 3 wants them shipped. The loader refuses the link anyway: a table may not be named like a column of its
