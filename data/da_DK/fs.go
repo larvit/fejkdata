@@ -13,8 +13,8 @@
 // cpr draws valid CPR numbers, which may be a living person's: the CPR office publishes no test
 // series and no unassigned range, and says it never reuses a number. Digitaliseringsstyrelsen hands
 // out its test data on application and doesn't publish it. The maintainer accepted shipping cpr as
-// a departure from goal 4.2 until todo.md's item 23 ships, over holding it back. Valid while the
-// office publishes no test series or unassigned range.
+// a departure from goal 4.2 until todo.md's item 01a2849b-6c75-7224-b7a0-1d4190c512e2 ships, over
+// holding it back. Valid while the office publishes no test series or unassigned range.
 //
 // The office's own "fiktive" form, 6 added to the first day digit, is not drawn: real payroll cases
 // use it, and it fails every date check. Nor are the numbers failing the modulus 11 check that the

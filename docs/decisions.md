@@ -69,7 +69,7 @@ Stdin holding only whitespace is a format string, and renders as sent.
 
 A lone reference, `{/users}` or `"{/users}"`, names the record `users` under `--format`,
 one newline after it allowed, with `users` the default `--table`; one to nothing there
-exits 1. `todo.md` item 129 moves that reading into the library; until then it works
+exits 1. `todo.md` item 01a2849b-6c75-7224-b7a0-1d68c9929b60 moves that reading into the library; until then it works
 against code health.
 
 The CLI takes no argument but its flags: one is misuse naming the spelling that reads what
@@ -83,18 +83,18 @@ template per run.
 2026-10-07, Lilleman auf Larv; revised 2026-10-11 to name package `cli`. Serves goal 11.6: a
 CLI carrying your own modules is a few lines of Go over `cli.Main` and works just like
 `fejkdata`. `cli`'s non-test code imports nothing under `internal/`, so whatever the CLI
-does, a program of your own can do through the public API. Until `todo.md` item 129 moves
+does, a program of your own can do through the public API. Until `todo.md` item 01a2849b-6c75-7224-b7a0-1d68c9929b60 moves
 the lone-reference check into the library, the CLI cuts the reference's `{/` and `}` itself and asks
 the library's `IsLonePath` whether what is left is one path.
 Valid while goal 11.6 asks a CLI of your own to work just like `fejkdata`.
 
-## A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 129
+## A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 01a2849b-6c75-7224-b7a0-1d68c9929b60
 
 2026-09-24, Lilleman auf Larv. Serves goal 6.
 
 The whole template is the spelling under test, and `NewTemplate` compiles, links and
 validates as one step. Under the CLI's `--format`, a lone reference to nothing exits 1
-until item 129: it reads a path, and only the data is absent.
+until item 01a2849b-6c75-7224-b7a0-1d68c9929b60: it reads a path, and only the data is absent.
 Valid while `NewTemplate` compiles, links and validates a template in one step.
 
 ## Whitespace around a JSON object, array, string or null is dropped, and a bare number or boolean is a format string
@@ -120,19 +120,19 @@ Valid while compiling a template costs enough that a caller rendering it many ti
 
 ## The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 
-2026-10-04, Lilleman auf Larv; revised 2026-10-09 to put the packages in the core's Go module. Serves goals 3.2, 6.2, 9.3, 11 and 12.1. Carried out by `todo.md` items 181, 186 and 196. The CLI binary may grow to hundreds of MB.
+2026-10-04, Lilleman auf Larv; revised 2026-10-09 to put the packages in the core's Go module. Serves goals 3.2, 6.2, 9.3, 11 and 12.1. Carried out by `todo.md` items 01a2849b-6c75-7224-b7a0-1cf70df8872a, 01a2849b-6c75-7224-b7a0-1d6949e4226a and 01a2849b-6c75-7224-b7a0-1cfda27256f7. The CLI binary may grow to hundreds of MB.
 
 - One Go package per locale, one per country's `geo` tree, and one for `misc`, all in the core's Go module. A package registers nothing when imported.
 - A bare `New()` loads no data and fails, naming the option to add. `WithoutShippedData` goes.
 - A data package's `FS` is an `fs.FS` passed to `WithDataFS`, as anyone's data is, and `New` takes several. It is an exported `var FS embed.FS`, the shape `//go:embed` gives; a function returning it would only stop a program reassigning the FS variable of a package it imports. A module carrying functions loads through an option of its own, so a data module that starts carrying functions breaks its users. Such a function reaches the randomness through an interface the root declares; `internal/drawstate`'s type stays internal.
-- A module names, in a manifest, every module it reads by default, directly or through another, so the first error names the whole set to import; `todo.md` item 196 carries this out. A manifest is optional: a `--data-path` folder without one is a module. Nothing loads a default on its own.
+- A module names, in a manifest, every module it reads by default, directly or through another, so the first error names the whole set to import; `todo.md` item 01a2849b-6c75-7224-b7a0-1cfda27256f7 carries this out. A manifest is optional: a `--data-path` folder without one is a module. Nothing loads a default on its own.
 - A manifest names no fejkdata version, and `New` checks none: the shipped packages ship in the core's Go module, and a module from anyone else keeps loading across a minor or a patch, as the README's Versioning promises. The maintainer chose so on 2026-10-09.
 - In the CLI, a flag of its own says a `--data-path` replaces what it clashes with, so flags still go anywhere on the line. Data authors and hand fixture authors bench it.
 - The README asks for functions with no side effects of their own.
 - The CLI is a library call. One exported list names every shipped package, and `fejkdata`'s own `main` passes it to that call. The list lives in a package of its own, so a library importing the core links no data it did not import. A custom CLI is the same few lines with other modules added. No API and no flag exists only for custom CLIs; `Main` tells one apart only by its build info and file name, so its help and errors carry its name and its `--version` its own module's version beside fejkdata's. The maintainer chose so on 2026-10-11.
 - The help's examples and its hint for an empty stdin read no data, so each renders in any custom CLI, and both point to `--list` for the paths. Only the opening that `fejkdata`'s own `main` prints, since its data holds `sv_SE.person`, reads shipped data; a CLI another module builds on `Main` prints no opening, whatever its name. "Shipped data", in `--no-shipped-data` and in `-d`'s help, names the modules passed to `Main`, a custom CLI's own included. The audience bench's custom-CLI builder seat ruled so on 2026-10-11, before 0.1.0.
 
-Valid while the shipped data stays under 100 MiB, which `TestShippedDataStaysUnder100MiB` checks: `go get` fetches the whole Go module, and the `go` command refuses a Go module zip over 500 MiB (`MaxZipFile` in `golang.org/x/mod/zip`). Past it, `todo.md` item 193 moves the largest packages into nested Go modules that keep their import paths, each requiring the core release that drops the package, so no build sees it twice.
+Valid while the shipped data stays under 100 MiB, which `TestShippedDataStaysUnder100MiB` checks: `go get` fetches the whole Go module, and the `go` command refuses a Go module zip over 500 MiB (`MaxZipFile` in `golang.org/x/mod/zip`). Past it, `todo.md` item 01a2849b-6c75-7224-b7a0-1d669dcb3944 moves the largest packages into nested Go modules that keep their import paths, each requiring the core release that drops the package, so no build sees it twice.
 
 ## A shipped package's folder spells its namespace, its Go name is that namespace in lower case without separators, and its manifest mounts it with `namespace`
 
@@ -172,7 +172,7 @@ harder to follow (code health), and it needed every entry to list what its templ
 
 A first reach checks only a table's `parent` against its entry, so a table loads with its
 parent. Proving the rest of an index is its author's,
-with the tool `todo.md` item 194 plans.
+with the tool `todo.md` item 01a2849b-6c75-7224-b7a0-1d426f447be8 plans.
 
 Valid while CI proves the shipped set whole and each category alone.
 
@@ -273,7 +273,7 @@ references read. Accepted: overriding is the point of layering, the error names 
 reference and the field, and the fix is the consumer's file carrying the fields the
 shipped tree reads. Valid while replacing a shipped category is a supported use of `--data-path`.
 
-A `--data-path` category replaces a shipped one without saying so, against goal 11.3, until `todo.md` item 181 ends it.
+A `--data-path` category replaces a shipped one without saying so, against goal 11.3, until `todo.md` item 01a2849b-6c75-7224-b7a0-1cf70df8872a ends it.
 
 ## The repeat cap bounds renders, not bytes
 
@@ -313,7 +313,7 @@ varies, so `a/(b*c)` with `b` fixed at `0` and `c` varying loads and prints `Inf
 draw — catching it needs zero-absorbing algebra for a shape nobody writes. A [typed column](../README.md#datatype) bounds its operands
 instead and refuses a divisor it cannot keep from zero. In a string column, an operand that
 is sometimes not a number loads, and prints `NaN` on each draw where it is not one. `Inf`
-and `NaN` in a string column work against goals 6.1 and 4 until `todo.md` item 81
+and `NaN` in a string column work against goals 6.1 and 4 until `todo.md` item 01a2849b-6c75-7224-b7a0-1cf8d14b1cb5
 refuses them there too. Valid while nobody writes a divisor such as `b*c` with `b` fixed at `0`.
 
 ## Samples say what they emit, transforms what they do
@@ -517,7 +517,7 @@ table, `street`, `car` or `useragent`, carries no key and is only drawn.
   id by the postort's name, unique across Sweden as the key it replaces, give a new
   postort the next unused integer, and retire a removed or renamed one's id for good.
 
-The code still takes a `name` option and selects by it; `todo.md` item 41 brings it to this decision.
+The code still takes a `name` option and selects by it; `todo.md` item 01a2849b-6c75-7224-b7a0-1d676a5558ed brings it to this decision.
 
 ## A parent row with no child row is a load error
 
@@ -577,7 +577,7 @@ goals 6.2 and 11.2. A locale's `address` reads its country's `geo` tree, so `svs
 `geose` and `svse.Modules()` returns both: the Go import graph states the dependency, and a
 program passing `Modules()` cannot leave the places out. `svse.FS` alone loads for a stand-in
 providing `geo.SE`'s paths, and without one `sv_SE.address` fails at first reach with
-`no entry "geo"`; until `todo.md` item 196 names the missing module in that error, the bare
+`no entry "geo"`; until `todo.md` item 01a2849b-6c75-7224-b7a0-1cfda27256f7 names the missing module in that error, the bare
 `FS` works against goal 6.2. Every package exports `Modules()`, so one spelling loads any of
 them; a data package imports only the packages it reads. A locale that reads another locale of its
 own country, as `nn_NO` reads `nb_NO` (revised 2026-11-14, Lilleman auf Larv), imports that
@@ -744,8 +744,8 @@ rest of the EU filed so far is `de_DE` and `fr_FR`. The rest of the world filed 
 from the old ranking, [the Ethnologue
 200](https://www.ethnologue.com/insights/ethnologue200/) for 2026, each language in the
 country with the most speakers of it: `en_US`, `zh_CN`, `hi_IN`, `es_MX`, `ar_EG`, `bn_BD`,
-`pt_BR`, `id_ID` and `ur_PK`. Egypt and Pakistan are not yet confirmed: `todo.md` item 209
-and `todo.md` item 214 check each against Ethnologue's country pages before it ships, and
+`pt_BR`, `id_ID` and `ur_PK`. Egypt and Pakistan are not yet confirmed: `todo.md` item 01a2849b-6c75-7224-b7a0-1d8e2412bb9a
+and `todo.md` item 01a2849b-6c75-7224-b7a0-1d948196f30c check each against Ethnologue's country pages before it ships, and
 record the result here. A locale no work has started on is never planned into an earlier
 release than one of an earlier region that no work has started on either. Within a release,
 the plan's scores order the locales, whatever their region. Each locale carries goal 3.1's categories, and its `address`
@@ -811,7 +811,7 @@ A patch waits for a human, cutting nothing, and the job exits 2 until the mainta
 
 The job compares with the last release, not with the push, and runs one at a time, so a rerun cuts nothing twice and a missed run is caught up daily.
 
-A patch built with a new Go minor may drop a system the binaries ran on, such as an older macOS. That departs from the technical principles' semver, read strictly, which counts a dropped runtime version as a change to what exists. The maintainer, 2026-10-26, accepted it until 1.0.0, for goal 1.1, and the README's Versioning says so. The release job writes under Unreleased's Breaking each requirement such a minor sets on a built-for system. From 1.0.0 dropping a system is a major; `todo.md` item 348 decides how a Go minor that drops one ships then.
+A patch built with a new Go minor may drop a system the binaries ran on, such as an older macOS. That departs from the technical principles' semver, read strictly, which counts a dropped runtime version as a change to what exists. The maintainer, 2026-10-26, accepted it until 1.0.0, for goal 1.1, and the README's Versioning says so. The release job writes under Unreleased's Breaking each requirement such a minor sets on a built-for system. From 1.0.0 dropping a system is a major; `todo.md` item 01a2849b-6c75-7224-b7a0-1d96275e0ab7 decides how a Go minor that drops one ships then.
 
 Valid while a release carries only its Go, the modules `go.mod` requires and the GoReleaser that packages it.
 
@@ -1038,7 +1038,7 @@ The library's `FakeRun`, `Generator.WriteEach` and `Generator.FakeRowsEach` are 
 
 Five limits follow, and each is accepted:
 
-- A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 604 will carry those values whole. The table keeps the parent's field that rendered each column, and `adddays` proves a date column's layout by that field, since the text of a cell can't prove one. A typed column's `calc` proves a number column by that field too, so a run whose parent is a template with fields loads or fails the same under every seed. A column that may be null stays unproven. A parent that is a table keeps no field, and its columns are proven by the rows the run wrote.
+- A parent's rows reach its children as a TSV, so a child reads a null as an empty text and a tab or line break as a space. `todo.md` item 01a2849b-6c75-7224-b7a0-1d569c0ae4a5 will carry those values whole. The table keeps the parent's field that rendered each column, and `adddays` proves a date column's layout by that field, since the text of a cell can't prove one. A typed column's `calc` proves a number column by that field too, so a run whose parent is a template with fields loads or fails the same under every seed. A column that may be null stays unproven. A parent that is a table keeps no field, and its columns are proven by the rows the run wrote.
 - The run keeps in memory every row of a parent, with its first column, the column its template's `weight` names and the columns a child reads. Where those leave a row as one empty cell, it keeps every column. On 2026-11-27, keeping every column under `--format pgcopy`, a million orders over a million customers took 10.1 s and 181 MB, inside goal 8.
 - Each parent a child reads is rendered twice, and three times where its kept columns leave a row as one empty cell. Keeping its records from the first render was rejected: that holds every record of a parent in memory, beside its rows.
 - A category of an indexed source is not read for `/dataset` paths, so a run fails to load where a template of such a source reads another's rows. A table's cell may read them.
@@ -1048,27 +1048,27 @@ Valid while the README's Audience names bulk fixture authors.
 
 ## A table's parent column is read in one pass over its runs of equal cells, and a table larger than one block loads by block from a block index `go generate` writes
 
-2026-11-14, in the chunk that measured the cold start; revised the same day, after a study of bulk speed and data growth. Serves goals 8.3, that a render's cost grows only with the data it reaches, and 8.1, that the first value of any category appears in under 100 ms. Carried out by `todo.md` items 465, 470 and 472.
+2026-11-14, in the chunk that measured the cold start; revised the same day, after a study of bulk speed and data growth. Serves goals 8.3, that a render's cost grows only with the data it reaches, and 8.1, that the first value of any category appears in under 100 ms. Carried out by `todo.md` items 01a2849b-6c75-7224-b7a0-1d8440b5b8dc, 01a2849b-6c75-7224-b7a0-1d85a429e75d and 01a2849b-6c75-7224-b7a0-1d81669db326.
 
 The first reach of a country's streets is the cost; `New` and every later draw are not. At 12c96997 the CLI's first `en_US.address` took 150 ms, and a CPU profile put 72% of a first draw in loading the tables a category reads.
 
 - **One pass over the runs of equal parent cells** proves, links and indexes `geo.US`'s 475,271 street rows in 3.7 ms, where the three phases took about 57 ms. A run is a stretch of adjacent rows with the same parent cell. Chosen first: it is the smallest change and moves no format or output. A table whose rows are scattered must cost no more than before.
 - **Load a table by block, from a block index `go generate` writes beside the manifest.** A block is one parent's rows, or a fixed number of rows in a table with no parent column. Chosen second, for every table larger than one block: a spike reached one locality in 13 to 30 µs at 1, 5 and 10 times today's US street table, where the whole-table loader took 1.3 to 1.5 s at 10 times, so each country added later would make its first reach slower. The index states what the whole-table proofs prove. `go generate` and a test run them, and any module may carry an index, so a shipped module still loads as anyone else's does (goal 11.1). A stale index is a load error naming the table.
 - **Rejected:** parsing the cells and weights in two goroutines, which saves at most 12 ms; skipping the proofs for shipped data, which goal 11.1 forbids; shipping fewer streets, against goal 3; and a deflated block per parent, which triples a parent's first reach and needs a second loader.
-- **The limits the data grows towards:** GitHub blocks a file over 100 MiB, the Go module zip is limited to 500 MiB, and the GitHub Pages site holding the apt, dnf and apk repositories to 1 GB. Item 472 asks the maintainer how to split files and modules before the first of them.
+- **The limits the data grows towards:** GitHub blocks a file over 100 MiB, the Go module zip is limited to 500 MiB, and the GitHub Pages site holding the apt, dnf and apk repositories to 1 GB. Item 01a2849b-6c75-7224-b7a0-1d81669db326 asks the maintainer how to split files and modules before the first of them.
 
 Valid while a shipped table is a TSV, and the shipped data may grow by several times.
 
 ## Bulk speed comes from fewer allocations, a higher GC target and rows rendered on every CPU, and a weighted draw stays a binary search over cumulative weights
 
-2026-11-14, the agent shipping item 466, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 8.2, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 468 and 473; the rows rendered on every CPU have shipped.
+2026-11-14, the agent shipping item 466, from the study of bulk speed and data growth behind the decision above. Serves goal 1, the best fake-data tool, and goal 8.2, a million rows in under 10 seconds on one CPU, scaling with the CPUs. Carried out by `todo.md` items 01a2849b-6c75-7224-b7a0-1d836becef31 and 01a2849b-6c75-7224-b7a0-1d826bc2c712; the rows rendered on every CPU have shipped.
 
 In a CPU profile of the README's eight-column record, garbage collection took about 19%, `mallocgc` 16%, string-keyed maps about 20% and the weighted draw 3.2%. On one ten-column US record fejkdata wrote 79 to 85 thousand rows a second and gofakeit 426 to 465 thousand, whose rows don't hold together. The path, in order:
 
 - **Fewer allocations.** A pick's slots numbered at load and child rows indexed by parent row have shipped. So have a render written into one buffer the draw state keeps, with a record row copied out of it once, and a CSV line written into one builder.
-- **A GC target of 400 in the CLI**, unless `GOGC` is set, ran the README's record in 10.6 to 11.2 s where the default took 12.6 to 13.5 s, for 134 to 149 MB where 64 MB was (item 468).
+- **A GC target of 400 in the CLI**, unless `GOGC` is set, ran the README's record in 10.6 to 11.2 s where the default took 12.6 to 13.5 s, for 134 to 149 MB where 64 MB was (item 01a2849b-6c75-7224-b7a0-1d836becef31).
 - **Rows rendered on every CPU.** Every row is seeded from the run's seed and its row number, so the bytes don't depend on the number of CPUs (goal 12). A worker presets each `{seq()}` counter from the row number and what the first row added to it, and a batch with a row that added something else is drawn again in order, with every row after it. So a `{seq()}` prints what it printed on one CPU, and no load-time walk has to agree with render on how often a row counts. A template of an `--emit` run draws its rows the same way, one template at a time. Seeding each row changed seeded output once, which the README's Versioning section allows in any release. It has shipped: two million CSV rows of four `sv_SE` columns took 15.4 s on one CPU and 2.2 s on sixteen.
-- **Publishing the comparison**, with the command that reproduces each row (item 473).
+- **Publishing the comparison**, with the command that reproduces each row (item 01a2849b-6c75-7224-b7a0-1d826bc2c712).
 - **The alias method** for weighted draws gains at most 3% and changes seeded output. Rejected; a weighted draw stays a binary search over cumulative weights.
 
 Valid while a row's cost is its allocations, not its weighted draw.
@@ -1119,7 +1119,7 @@ A second panel of the same five readers chose between three outcomes: keep `mobi
 
 `en_US` can't tell the kinds apart, since mobile and fixed numbers share area codes, so `en_US.phone-fixed` reads `en_US.phone-mobile`. Each locale's `phone` keeps its columns and its shares, and gains no column for the new paths.
 
-Valid while an error for a missing path suggests no nearby path. Item 220 ends it: with a suggestion, a guessed `phone-mobile` could fail usefully instead of drawing a number.
+Valid while an error for a missing path suggests no nearby path. Item 01a2849b-6c74-7780-9cc0-e6233ad0c0ac ends it: with a suggestion, a guessed `phone-mobile` could fail usefully instead of drawing a number.
 
 ## The Swedish, Finnish, French, Polish and US name tables keep every name above a floor of bearers, set so a table holds at most 60,000 rows
 
@@ -1129,7 +1129,7 @@ Each of the five imports keeps every name borne by at least a floor of people (`
 
 No floor is below 5, since a name with fewer bearers can point at a household. A name borne under both sexes has a row for each, and a row under the minority sex weighs its real count, so a man named Anna is as rare as the register says.
 
-Valid while a name table loads whole. `todo.md` item 465 gives a flat table fixed-size blocks, and then the floors are chosen again.
+Valid while a name table loads whole. `todo.md` item 01a2849b-6c75-7224-b7a0-1d8440b5b8dc gives a flat table fixed-size blocks, and then the floors are chosen again.
 
 ## A record writes its columns in the order its template lists its fields, a table writes them in the order of its header, and both draw them in name order
 
@@ -1221,16 +1221,16 @@ fejkdata.paths();                                            // string[], what `
 isTemplate(text);                                            // a package export: needs no load
 ```
 
-- **The calls follow Go's.** `render` is `FakeTemplate` with `repeat` and `format`, `fake` is `Fake`, `records` is `FakeRows`, or `FakeRowsEach` where the template declares a `dataset`, `paths` is `List` and `isTemplate` is `IsTemplate`, so the same call means the same in both. A `fake` that takes a path and an `isTemplate` are a second spelling beside the template, against goal 2.2, as Go's are today, and item 129 ends the path spelling in both at once.
+- **The calls follow Go's.** `render` is `FakeTemplate` with `repeat` and `format`, `fake` is `Fake`, `records` is `FakeRows`, or `FakeRowsEach` where the template declares a `dataset`, `paths` is `List` and `isTemplate` is `IsTemplate`, so the same call means the same in both. A `fake` that takes a path and an `isTemplate` are a second spelling beside the template, against goal 2.2, as Go's are today, and item 01a2849b-6c75-7224-b7a0-1d68c9929b60 ends the path spelling in both at once.
 - **Stateless calls, not a generator** (3 of 5). A generator that draws the next value makes a value depend on the tests that ran before it and on parallel workers. A generator is additive, so it waits for a user who asks.
-- **Data at load.** `data` names shipped modules, and naming one loads the modules it reads, goal 11.2. `files` layers over the shipped data as `WithDataFS` does, so it replaces a shipped path of the same name without saying so, against goal 11.3, until `todo.md` item 181 ends it. A folder option was refused by 5 of 5, since it throws in a browser.
+- **Data at load.** `data` names shipped modules, and naming one loads the modules it reads, goal 11.2. `files` layers over the shipped data as `WithDataFS` does, so it replaces a shipped path of the same name without saying so, against goal 11.3, until `todo.md` item 01a2849b-6c75-7224-b7a0-1cf70df8872a ends it. A folder option was refused by 5 of 5, since it throws in a browser.
 - **Records.** Every `integer` column is a `bigint` (4 of 5): a column's type never depends on its value, and a value above 2^53 stays exact. So `records` reads the library's columns or parses the CLI's text exactly, never through `JSON.parse`.
 - **Errors.** `FejkdataError` carries `kind`: `"misuse"`, `"load"`, `"limit"` or `"other"`, set from the stage of the CLI's `Outcome`, since the exit code doesn't separate them. A test reads `kind`, not `instanceof`, since a test runner or bundler may load two copies of the package.
 - **ES modules only** (4 of 5). The Jest and CommonJS seat dissented: it holds that Jest's own loader can't import an ES module without a build change. That claim wasn't tested, and the maintainer chose ES modules only regardless, which also keeps a second copy of the package out of a bundle.
 - **Types.** `ShippedPath` is the union of the shipped paths, which `go generate` writes. Where a path stands alone the type is open, `ShippedPath | (string & {})` (5 of 5): an editor completes a path, and a path of one's own `files` still compiles. A closed type got 0 of 5.
 - **Left out**, each additive: a seed as a decimal string, a `seed` and `today` bound at `load`, and a URL for the WebAssembly. Goal 12.1 refuses a `today` that may be left out, and goal 5.1 a bare path as a record template's value.
 
-Valid while each call draws from its seed alone, with no state between calls, no user asks for a stateful generator, and item 129 has not shipped.
+Valid while each call draws from its seed alone, with no state between calls, no user asks for a stateful generator, and item 01a2849b-6c75-7224-b7a0-1d68c9929b60 has not shipped.
 
 ## One `RecordWriter` frames every record format, and a format's options are fields of its value
 
@@ -1321,6 +1321,6 @@ The founding principle: one declarative language describes every output, and the
 - **Flags generate keys.** Each output flag sets one key, replacing what the file wrote there, silently: `-n` sets `repeat`, `--separator` sets `separator`, and `--format`, `--table` and `--null-text` set `output`. `--print-template` prints the template that stdin and the flags make, and the CLI hands that template to `Write`. Text on stdin that is not a JSON object is `{ "format": <it> }`, so a first value needs nothing new (goals 9, 9.2). A JSON array or `null` can't be a `format`, so a text run makes it a field named `stdin` that the format reads. A bare number or boolean among the array's items is text when the array stands alone, and a field would refuse it as text or a typed value, so the CLI writes it into the field as the string that spells it. Every text run wraps it so, with a flag or without: the field draws other values for a seed than the array alone would, and a flag must not change what a seed draws. A flag that would change the template's shape is refused, naming both sides: `-n` beside `dataset`, and `--emit` beside a template that declares none, such as one with `columns`.
 - **Formatter, not format.** csv, sql and the rest frame and escape columns; `format` already holds a template's text, so the key is `output`.
 - **Names.** `dataset`, by a board of four readers seated as the audience, 3 to 1 over `records`, with `related`, `linked`, `entities` and `collections` behind: `related` read as ORM relation settings, `emit` and `run` say nothing of what the run does, and `tables` speaks only to databases. "Data" already means the category files a template reads (`--data-path`), so the docs and the error for an undeclared `/dataset.<name>` say it reads the rows this run wrote.
-- **A dataset.** Only the template being run declares one, beside nothing but `output`: an entry holds its own `repeat`, and the top's `output` names the one formatter of the run. An entry is a record written in place or one reference to a category, so a run needs no data directory and a folder of templates still works. Its key is the name its rows are read by, and its table and file name. `--emit T=N` sets `dataset.T.repeat`, `--emit T=N/P` the `per` beside it, and `--table T=target` the `table` of that entry's `output`; an entry the dataset lacks is added as `{ "format": "{/T}" }`. `Generator.WriteEach` writes a dataset to a writer per entry that the caller opens, since a template names no file. `FakeRun` and `Emit` stay beside it until `todo.md` item 129.
+- **A dataset.** Only the template being run declares one, beside nothing but `output`: an entry holds its own `repeat`, and the top's `output` names the one formatter of the run. An entry is a record written in place or one reference to a category, so a run needs no data directory and a folder of templates still works. Its key is the name its rows are read by, and its table and file name. `--emit T=N` sets `dataset.T.repeat`, `--emit T=N/P` the `per` beside it, and `--table T=target` the `table` of that entry's `output`; an entry the dataset lacks is added as `{ "format": "{/T}" }`. `Generator.WriteEach` writes a dataset to a writer per entry that the caller opens, since a template names no file. `FakeRun` and `Emit` stay beside it until `todo.md` item 01a2849b-6c75-7224-b7a0-1d68c9929b60.
 
 Breaking changes are allowed before 1.0.0 by the decision above. Valid while fejkdata is below 1.0.0.

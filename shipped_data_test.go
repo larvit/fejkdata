@@ -41,7 +41,7 @@ func TestShippedDataStaysUnder100MiB(t *testing.T) {
 		t.Fatal(err)
 	}
 	if size > 100<<20 {
-		t.Errorf("data/ holds %d bytes, over 100 MiB: carry out todo.md item 193, moving the largest packages into nested Go modules", size)
+		t.Errorf("data/ holds %d bytes, over 100 MiB: carry out todo.md item 01a2849b-6c75-7224-b7a0-1d669dcb3944, moving the largest packages into nested Go modules", size)
 	}
 }
 

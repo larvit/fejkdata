@@ -11,8 +11,9 @@
 - The lists include the Russian-language names many Estonians bear.
 - Statistics Estonia publishes name counts by sex and year under CC BY-SA 4.0 (stat.ee, "Principles of dissemination of
   official statistics"). The project took no share-alike data when these tables were built, so they hold none of the
-  office's counts or ranks. It takes share-alike data now: `todo.md` item 522 replaces the recall with the office's
-  counts, and until it ships both tables apply the project principle on name tables without open bulk counts.
+  office's counts or ranks. It takes share-alike data now: `todo.md` item 01a2849b-6c74-7780-9cc0-e6024aa557f0 replaces
+  the recall with the office's counts, and until it ships both tables apply the project principle on name tables
+  without open bulk counts.
 """
 import argparse
 from pathlib import Path
