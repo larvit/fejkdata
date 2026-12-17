@@ -555,6 +555,7 @@ func weighed(t *testing.T, dir, read, fields string) float64 {
 func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	dir := oddsTables(t)
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
+	people := `,"v":[{"format":"{first} {last}","first":["a"],"last":["x"]},{"format":"{first} {last}","first":["b","c"],"last":["y","z"]}]`
 	for name, c := range map[string]struct {
 		read, fields string
 		// exact is set where the load weighs the read's values as a draw does, and bound where
@@ -580,7 +581,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a selected row":                                                                   {`{/picked[Beta].code}`, ``, true, false},
 		"a name bound to a selected row":                                                   {`{/picked[Beta] as r}{r.code}`, ``, true, false},
 		"a linked row under its parent":                                                    {`{/region.town}`, ``, true, false},
-		"a linked row under a name's parent row":                                           {`{/town as t}{t..region.town}`, ``, false, true},
+		"a linked row under a name's parent row":                                           {`{/town as t}{t..region.town}`, ``, true, false},
 		"a where clause that leaves out a name":                                            {`{v as k}{w where not k}`, `,"v":["x","y"],"w":` + weighted, false, true},
 		"a where clause that leaves out a part":                                            {`{v as k}{w where not containing k}`, `,"v":["x","y"],"w":` + weighted, false, false},
 		"a where clause that leaves out a name of several copies":                          {`{v as k}{w where not k}`, `,"v":["a","z"],"w":["a","a","a","b","c","d"]`, false, true},
@@ -589,8 +590,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a read that lands on two variants":                                                {`{v.name}`, `,"v":[{"format":"{name}","name":["a"],"weight":3},{"format":"{name}","name":["x","y","z"]}]`, true, false},
 		"a read that passes two choices":                                                   {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"]},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
 		"a read that passes two weighted choices":                                          {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"],"weight":2},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
-		"a weighted row under a name's parent row":                                         {`{/area as r}{r..zone.area}`, ``, false, true},
-		"a name's parent row":                                                              {`{/area as r}{r..zone.code}`, ``, false, true},
+		"a weighted row under a name's parent row":                                         {`{/area as r}{r..zone.area}`, ``, true, false},
+		"a name's parent row":                                                              {`{/area as r}{r..zone.code}`, ``, true, false},
 		"a row under a selected row's parent row":                                          {`{/area[A3]..zone.area}`, ``, true, false},
 		"a row under a drawn row's parent row":                                             {`{/town..region.town}`, ``, true, false},
 		"a row under a weighted drawn row's parent row":                                    {`{/area..zone.area}`, ``, true, false},
@@ -609,6 +610,20 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a row two generations below a name":                                               {`{/zone as z}{z.spot}`, ``, true, false},
 		"a row down two links":                                                             {`{/zone.area.spot}`, ``, true, false},
 		"a linked table drawn whole":                                                       {`{/town}`, ``, true, false},
+		"two fields of a name's variant":                                                   {`{v as p}{p.first}{p.last}`, people, true, false},
+		"two fields of a name's weighted variant":                                          {`{v as p}{p.first}{p.last}`, `,"v":[{"format":"{first}","first":["a","b"],"last":["x","y"],"weight":3},{"format":"{first}","first":["c"],"last":["z"]},{"format":"{first}","first":["q"],"last":["q"],"weight":0}]`, true, false},
+		"a whole read of a name after a read of its field":                                 {`{v as p}{p.sex}{p}`, `,"v":[{"format":"{first}","sex":["m"],"first":["a"]},{"format":"{first}","sex":["f"],"first":["b","c"]}]`, true, false},
+		"a whole read of a name after a read of a field it prints":                         {`{w as p}{p.first}{p}`, `,"w":[{"format":"{first}{last}","first":["a","b"],"last":["x","y"]}]`, true, false},
+		"a name's field read in an item of a choice":                                       {`{v as p}{p.first}{w}`, people + `,"w":[{"format":"{p.last}"},{"format":"-{p.last}"}]`, true, false},
+		"a name's field read in one of two alternatives":                                   {`{v as p}{p.first}{p.last|p.first}`, people, true, false},
+		"two fields of each of two names":                                                  {`{v as p}{v as q}{p.first}{q.first}{p.last}{q.last}`, people, true, false},
+		"a row under a name's parent row after a cell of the name's row":                   {`{/region.town as t}{t.name}{t..region.town}`, ``, true, false},
+		"a cell of a name's row after a row under its parent row":                          {`{/region.town as t}{t..region.town}{t.name}`, ``, true, false},
+		"a cell of a name's parent row's parent row after a cell of the name's row":        {`{/spot as s}{s.name}{s..area..zone.code}`, ``, true, false},
+		"a row under a name's row after a cell of the row":                                 {`{/zone as z}{z.code}{z.area}`, ``, true, false},
+		"a row two tables under a name's row after a cell of the row between them":         {`{/zone as z}{z.area.code}{z.spot}`, ``, true, false},
+		"two cells of a row under a name's row":                                            {`{/zone as z}{z.area.code}{z.area.zone}`, ``, false, true},
+		"two rows under a name's row":                                                      {`{/zone as z}{z.area}{z.spot}`, ``, true, false},
 		"a seq in a rare item":                                                             {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
 		"a repeat of a seq":                                                                {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},
 	} {
@@ -623,6 +638,42 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 				t.Errorf("the load weighs %.3f values as holding three quarters of the draws, and seeded draws print %.3f", got, printed)
 			}
 		})
+	}
+}
+
+// TestUniqueColumnTakesTheWorstCaseOfANameWhoseRowsAreTooMany reads a cell of a name's row beside a
+// row under it, of a table of 70 000 even rows that each hold two rows under them. A draw prints
+// 140 000 values evenly, so three quarters of them would make 105 000 rows. The load counts the two
+// reads once for each row the name can hold, up to 65 536 rows. Past that it weighs the second read
+// as certain, the worst case, so it finds three quarters of the draws in 52 500 of the 70 000 rows.
+func TestUniqueColumnTakesTheWorstCaseOfANameWhoseRowsAreTooMany(t *testing.T) {
+	dir := t.TempDir()
+	var wide, leaf strings.Builder
+	wide.WriteString("code\n")
+	leaf.WriteString("name\twide\n")
+	for i := range 70000 {
+		fmt.Fprintf(&wide, "W%d\n", i)
+		fmt.Fprintf(&leaf, "a%d\tW%d\nb%d\tW%d\n", i, i, i, i)
+	}
+	for name, content := range map[string]string{
+		"wide.json": `{"rows":"wide.tsv","format":"{code}","key":"code"}`,
+		"wide.tsv":  wide.String(),
+		"leaf.json": `{"rows":"leaf.tsv","format":"{name}","parent":"wide"}`,
+		"leaf.tsv":  leaf.String(),
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	column := `{"format":"{/wide as r}{r.code}{r.leaf}{a}","a":` + wordList("a", 30) + `,"unique":true}`
+	err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(column, 1<<22))
+	m := runTaken.FindStringSubmatch(fmt.Sprint(err))
+	if m == nil {
+		t.Fatalf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<22, err)
+	}
+	rows, _ := strconv.Atoi(m[1])
+	if got := float64(rows-1) / 30; got < 0.9*52500 || got > 1.1*52500 {
+		t.Errorf("the load weighs %.0f values as holding three quarters of the draws, want the worst case, 52500", got)
 	}
 }
 
@@ -734,5 +785,24 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 	}
 	if few, many := load(8), load(16); many > 8*few {
 		t.Errorf("a format of 16 reads allocates %.0f times, and one of 8 reads %.0f times, want at most 8 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick doubles the reads of two fields of a
+// name whose category holds two variants. The load counts the reads once for each variant the name
+// can hold, so twice as many reads may not take more than a fixed factor more.
+func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
+	people := `[{"format":"{first}","first":["a"],"last":["x"]},{"format":"{first}","first":["b","c"],"last":["y","z"]}]`
+	load := func(reads int) float64 {
+		g := emptyGenerator(7)
+		column := `{"format":"{v as p}` + strings.Repeat("{p.first}{p.last}", reads) + `","v":` + people + `,"unique":true}`
+		return testing.AllocsPerRun(1, func() {
+			if err := g.Write(io.Discard, uniqueColumn(column, 1)); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+	if few, many := load(8), load(16); many > 4*few {
+		t.Errorf("a format of 16 pairs of reads allocates %.0f times, and one of 8 pairs %.0f times, want at most 4 times as many", many, few)
 	}
 }
