@@ -74,6 +74,10 @@ func TestUniqueColumnOfAnotherTemplatesRowsHoldsOnlyTheValuesThoseRowsPrinted(t 
 		if wrote {
 			t.Error("the run wrote before it was refused")
 		}
+		filtered := maps.Clone(files)
+		filtered["child"] = `{"columns":{"p":{"format":"{/dataset.parent.id where length 18}","unique":true}}}`
+		_, _, err = runLines(t, filtered, Emit{Template: "parent", Count: 5}, Emit{Template: "child", Count: len(printed) + 1})
+		wantRefusal(t, err, "child", `"p"`, plural(len(printed)))
 	})
 	t.Run("an entry with a repeat of 0 is read by no row", func(t *testing.T) {
 		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 0}, Emit{Template: "child", Count: 0})
