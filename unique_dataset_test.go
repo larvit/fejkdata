@@ -303,3 +303,31 @@ func TestUniqueColumnOfAPerEntryIsCappedOnlyWhereEqualValuesMeanEqualParentCells
 		}
 	})
 }
+
+func TestUniqueColumnOfAPerEntryHoldsItsParentsValueWhateverTheParentsNameAndRows(t *testing.T) {
+	files := map[string]string{
+		"auth/users": `{"columns":{"id":{"format":"{/pool}","unique":true}}}`,
+		"codes":      `{"columns":{"p":{"format":"{/dataset.auth.users.id}-{/pool}","unique":true}}}`,
+		"pool":       `["a","b","c","d","e","f","g","h"]`,
+	}
+	t.Run("a parent with a dotted name", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "auth.users", Count: 6}, Emit{Template: "codes", Count: 2, Per: "auth.users"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range lines["codes"] {
+			if id := lines["auth.users"][i/2]; !strings.HasPrefix(line, id+"-") {
+				t.Errorf("record %d of codes holds %q, want its parent's %q first", i+1, line, id)
+			}
+		}
+		if got := len(distinct(lines["codes"])); got != 12 {
+			t.Errorf("codes holds %d values in %q, want 12", got, lines["codes"])
+		}
+	})
+	t.Run("a parent of no rows gets no record", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "auth.users", Count: 0}, Emit{Template: "codes", Count: 2, Per: "auth.users"})
+		if err != nil || len(lines["codes"]) != 0 {
+			t.Errorf("the run holds %q and fails with %v, want no record and no error", lines["codes"], err)
+		}
+	})
+}
