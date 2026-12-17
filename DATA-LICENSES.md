@@ -552,6 +552,17 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Attribution: "Statistics Faroe Islands"
 - Rebuild: `data-import/names-fo.py`
 
+## `fo_FO/ptal.json`
+
+- Source: the weights of its three age bands: [Statistics Faroe Islands](https://hagstova.fo/en)
+  (Hagstova Føroya), the table "Population, Jan by sex, age and year" that its [page of
+  population](https://hagstova.fo/en/population/population/population) embeds, on 1 January 2024:
+  54,465 people aged 0 to 99, 14,766 of them aged 0 to 19, 29,699 aged 20 to 64 and 10,000 aged 65
+  to 99, read on 17 December 2026
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Attribution: "Statistics Faroe Islands"
+- Rebuild: hand-written
+
 ## `fr_FR/first-name.tsv`, `last-name.tsv`
 
 - Source: INSEE's open files. First names: the ["Fichier des

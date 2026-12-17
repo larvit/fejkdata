@@ -8,9 +8,6 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// kennitalaWeights are the weights of the first eight digits, per docs/locales/is_IS.md.
-var kennitalaWeights = [8]int{3, 2, 7, 6, 5, 4, 3, 2}
-
 // kennitalaSyntheticDigits are the seventh and eighth digits that Registers Iceland's synthetic data
 // (https://www.skra.is/gogn/gervigogn-thjodskrar/) marks each kennitala with, where Registers
 // Iceland gives a real person the digits from 20 up.
@@ -40,18 +37,9 @@ func kennitalaOf(d time.Time, first int) string {
 	century := string(kennitalaCenturies[(d.Year()-1800)/100])
 	for i := range kennitalaSyntheticDigits {
 		digits := d.Format(IDShortDateLayout) + kennitalaSyntheticDigits[(first+i)%len(kennitalaSyntheticDigits)]
-		if check := kennitalaCheck(digits); check < 10 {
+		if check := mod11Check32765432(digits); check < 10 {
 			return digits + fmt.Sprint(check) + century
 		}
 	}
 	panic(invariant.Broken("no check digit for a kennitala of %s", d.Format("2006-01-02")))
-}
-
-// kennitalaCheck is the check digit of the first eight digits of a kennitala, 10 where it has none.
-func kennitalaCheck(digits string) int {
-	sum := 0
-	for i, w := range kennitalaWeights {
-		sum += w * int(digits[i]-'0')
-	}
-	return (11 - sum%11) % 11
 }

@@ -359,7 +359,10 @@ fo_FO.person.first	real	Hagstova's counts for 2023, and a language model's recal
 fo_FO.person.last	real	Hagstova's counts for 2023, and a language model's recall of names common in the Faroe Islands
 fo_FO.person.prefix	real	hand-written
 fo_FO.person.sex	real	Statistics Faroe Islands' population table
+fo_FO.ptal	valid	the check digit; no test series is published
+fo_FO.ptal.birth	invented	the year's weights are Statistics Faroe Islands' age bands; the day is drawn evenly
 fo_FO.sex	real	Statistics Faroe Islands' population table
+fo_FO.sex-digit	valid	the check digit; no test series is published
 fo_FO.title	real	hand-written
 fr_FR.address	real, invented	real commune, postal code and street from INSEE and BAN; the house number is invented
 fr_FR.address.locality	real	INSEE's populations file and the Base Adresse Nationale

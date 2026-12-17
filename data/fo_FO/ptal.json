@@ -1,0 +1,8 @@
+{
+  "format": "{/fo_FO.sex as s}{ptal(s.sex-digit.digit,birth)}",
+  "birth": [
+    { "format": "{born(0,19,'20060102')}", "weight": 14766 },
+    { "format": "{born(20,64,'20060102')}", "weight": 29699 },
+    { "format": "{born(65,99,'20060102')}", "weight": 10000 }
+  ]
+}

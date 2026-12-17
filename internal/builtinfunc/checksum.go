@@ -91,6 +91,17 @@ func mod11Check(s string) string {
 	return "X"
 }
 
+// mod11Check32765432 is 11 minus the sum of the first eight digits, weighted 3, 2, 7, 6, 5, 4, 3 and
+// 2, modulo 11: 0 where that is 11, and 10, which no digit writes, where it is 10. It is the check of
+// the Icelandic kennitala and the Faroese P-tal.
+func mod11Check32765432(digits string) int {
+	sum := 0
+	for i, w := range [8]int{3, 2, 7, 6, 5, 4, 3, 2} {
+		sum += w * int(digits[i]-'0')
+	}
+	return (11 - sum%11) % 11
+}
+
 // eanCheck returns the EAN-13 / UPC-A / ISBN-13 / GTIN check digit over the
 // digits of s: weights 3 and 1 alternating from the rightmost digit, mod 10.
 func eanCheck(s string) string {
