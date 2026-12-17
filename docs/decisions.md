@@ -1103,9 +1103,9 @@ Valid while `csv` is the one record format with a free choice of null spelling.
 
 ## `pgcopy` escapes a NUL, and `csv`, `sql` and `tsv` write it as it is
 
-2026-11-26, the agent shipping item 566; kept 2026-12-17, now that `misc.edge-string-control` draws a NUL. Goal 6.4: errors surface when the data loads, never mid-render.
+2026-11-26, the agent shipping item 566; kept 2026-12-17 by the agent. Goal 6.4: errors surface when the data loads, never mid-render.
 
-PostgreSQL's text can't hold a NUL. `pgcopy` writes one as `\000`, which COPY decodes and refuses with an error naming the line; a raw NUL made `psql` cut the row short and load the next line glued to it. `sql` has no escape for a NUL, and a refusal there needs an error from a serializer that returns a string. The CLI could check each record, but that copies its columns and fails a run partway, which goal 6.4 rules out. A load can't refuse a NUL either: `json` carries one as `\u0000`, and one draw is written in every format. So `csv`, `sql` and `tsv` write a NUL as it is, and the README says what `psql` does with one. `misc.edge-string-control` draws a NUL to test what a consumer does with one, so a format that dropped or replaced it would defeat the test.
+PostgreSQL's text can't hold a NUL. `pgcopy` writes one as `\000`, which COPY decodes and refuses with an error naming the line; a raw NUL made `psql` cut the row short and load the next line glued to it. `sql` has no escape for a NUL, and a refusal there needs an error from a serializer that returns a string. The CLI could check each record, but that copies its columns and fails a run partway, which goal 6.4 rules out. A load can't refuse a NUL either: `json` carries one as `\u0000`, and one draw is written in every format. No format drops or replaces a NUL either: `misc.edge-string-control` draws one to test what a program reading the output does with it. So `csv`, `sql` and `tsv` write a NUL as it is, and the README says what `psql` does with one.
 
 Valid while a serializer returns a string.
 
