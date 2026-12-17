@@ -216,7 +216,7 @@ func steppedFrom(d descent, from *tree.RowsTable) firstRow {
 		return firstRow{how: unweighed}
 	case d.first.how == drawnWhole:
 		return firstRow{how: steppedUp, from: from}
-	case d.first.how == selected && d.first.row < from.Len():
+	case d.first.how == selected:
 		return firstRow{how: selected, row: from.ParentRow(d.first.row)}
 	}
 	return firstRow{how: unweighed}
@@ -445,7 +445,7 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 	} else {
 		v = p.countLeaves(a)
 	}
-	if p.weigh && v.Doubt == "" && again {
+	if again && v.Doubt == "" {
 		v.odds = certain
 	}
 	return v
@@ -583,14 +583,9 @@ func (p poolCount) countColumn(c *tree.TableColumn) Pool {
 	return p.countRows(c.Table(), [][]*tree.TableColumn{{c}})
 }
 
-// countTable counts a table read whole: by its rows where its format reads only its own columns,
-// and as a template where it reads anything else.
+// countTable counts a table read whole, as what its format prints.
 func (p poolCount) countTable(t *tree.Table) Pool {
-	_, reads, others := formatReads(t.FormatTemplate())
-	if len(others) > 0 {
-		return p.count(t.FormatTemplate())
-	}
-	return p.countRows(t, reads)
+	return p.count(t.FormatTemplate())
 }
 
 // ownColumns is the columns of t that o may print, or nil where o reads anything else or t is nil. A column
