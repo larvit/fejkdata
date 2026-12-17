@@ -6,8 +6,6 @@
 
 `Bar = 0`
 
-`Next ID = 848`
-
 ## Renamed
 
 - 0.8.1 renamed to 0.9.0
