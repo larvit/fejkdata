@@ -116,7 +116,7 @@ class Rows(unittest.TestCase):
 		self.assertEqual(list(xls.rows(compound(stream, backwards=True))), [["Ana"]])
 
 	def test_reads_a_table_as_excel_writes_it(self) -> None:
-		"""More uses than strings, formatting runs and phonetic data after a string, a header split between two records,
+		"""More cells that use a shared string than there are strings, formatting runs and phonetic data after a string, a header split between two records,
 		and characters split twice, the second time narrow after wide."""
 		formatted = struct.pack("<HBHI", 3, 0x0C, 2, 6) + b"Ana" + bytes(2 * 4) + bytes(6)
 		head = struct.pack("<II", 9, 3) + formatted + struct.pack("<H", 6)
