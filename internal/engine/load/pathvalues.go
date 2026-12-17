@@ -30,6 +30,8 @@ type valueWalk struct {
 	// is set for the walk of a unique column's values.
 	product bool
 	limit   int // the most values the walk lists, maxDrawValues where 0
+	// runWrote is set once the walk lists the rows of a table that a template of the run wrote.
+	runWrote bool
 }
 
 // walk lists the values of the path tail into n, each with weight times its odds, written
@@ -236,6 +238,7 @@ func ownColumn(t *tree.Table, o tree.Op) (*tree.TableColumn, bool) {
 // walkRows lists each row of t as parts spell it, weighed by the row, as a draw over the whole table
 // does: a row of weight 0 is never drawn.
 func (w *valueWalk) walkRows(t *tree.Table, parts []rowPart, weight float64, pre, suf string) error {
+	w.runWrote = w.runWrote || t.RunWrote()
 	total := 0.0
 	for r := 0; r < t.Rows().Len(); r++ {
 		total += t.Rows().Weight(r)

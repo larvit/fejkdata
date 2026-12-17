@@ -504,11 +504,12 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 // 01a283f9-05f5-75ff-9742-ad64d229fed9 weighs the clause together with the name.
 func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	from, to := d.Index().Span(endOr(d.Lo(), 0), endOr(d.Hi(), math.MaxInt))
-	v := Pool{Paths: float64(to - from)}
+	texts := drawnTexts(d, from, to)
+	v := Pool{Paths: float64(len(texts))}
 	if d.Lo().Read() != nil || d.Hi().Read() != nil || len(d.Strings().NotContaining()) > 0 {
 		return p.evenly(d, v)
 	}
-	v.odds = p.filteredOdds(d, from, to, member)
+	v.odds = p.filteredOdds(d, texts, from, to, member)
 	if !d.MayFallBack() {
 		return v
 	}
@@ -539,21 +540,48 @@ func endOr(e tree.LengthEnd, n int) int {
 	return e.N()
 }
 
-// filteredOdds weighs the texts of d's index from from to to, as member member of d's draw prints
+// drawnText is one text the load counts of a draw: its index in the draw's index, and its odds.
+type drawnText struct {
+	i    int
+	odds float64
+}
+
+// drawnTexts is the texts of d's index from from to to, as the load counts them: each entry on its
+// own. Where a run's rows are among the values, many rows may hold the same text, so the entries of
+// one text count once, with their odds added, as rowsCounted counts a plain read of those rows.
+func drawnTexts(d *tree.ValueDraw, from, to int) []drawnText {
+	x := d.Index()
+	texts := make([]drawnText, 0, to-from)
+	at := map[string]int{}
+	for i := from; i < to; i++ {
+		k, seen := at[x.Texts()[i]]
+		if seen && d.RunWrote() {
+			texts[k].odds += x.Odds(i)
+			continue
+		}
+		at[x.Texts()[i]] = len(texts)
+		texts = append(texts, drawnText{i, x.Odds(i)})
+	}
+	return texts
+}
+
+// filteredOdds weighs texts, those of d's index from from to to, as member member of d's draw prints
 // them, where d's length ends are fixed. A draw takes a text by its share of the odds of the texts
 // that pass and that no earlier member took. The load doesn't know what a name reads, nor which
 // texts the earlier members took, so it weighs each text by the largest share a draw can give it:
-// its odds over those of the span, less the most that takenBeside says the others can take.
-func (p poolCount) filteredOdds(d *tree.ValueDraw, from, to, member int) odds {
+// its odds over those of the span, less the most that takenBeside says the others can take. For a
+// text of several entries, takenBeside counts its other entries among the others, so the share is
+// still a bound.
+func (p poolCount) filteredOdds(d *tree.ValueDraw, texts []drawnText, from, to, member int) odds {
 	if !p.weigh {
 		return odds{}
 	}
 	x := d.Index()
 	span := x.Before(to) - x.Before(from)
 	taken := takenBeside(d, from, to, member)
-	parts := make([]oddsBucket, 0, to-from)
-	for i := from; i < to; i++ {
-		top := x.Odds(i) / max(x.Odds(i), span-taken(i))
+	parts := make([]oddsBucket, 0, len(texts))
+	for _, t := range texts {
+		top := t.odds / max(t.odds, span-taken(t.i))
 		parts = append(parts, oddsBucket{odds: top, top: top})
 	}
 	return merged(parts)
