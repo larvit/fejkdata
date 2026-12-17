@@ -9,8 +9,7 @@ LAST_SECTOR = 0xFFFFFFFA
 
 
 def workbook(data: bytes) -> bytes:
-	"""The stream `Workbook` of a compound file. A stream under the mini stream's cutoff is not read,
-	nor a file whose FAT needs more than the 109 sectors the header lists, some 7 MB."""
+	"""The stream `Workbook` of a compound file. A stream under the mini stream's cutoff is not read."""
 	if data[:8] != SIGNATURE:
 		raise ValueError("not an xls file: no compound file signature")
 	size = 1 << struct.unpack_from("<H", data, 30)[0]
@@ -19,7 +18,11 @@ def workbook(data: bytes) -> bytes:
 		return data[(i + 1) * size : (i + 2) * size]
 
 	fats, start = struct.unpack_from("<II", data, 44)
-	difat = struct.unpack_from("<109I", data, 76)
+	difat = list(struct.unpack_from("<109I", data, 76))
+	more = struct.unpack_from("<I", data, 68)[0]
+	while more < LAST_SECTOR and len(difat) < fats:
+		listed = struct.unpack(f"<{size // 4}I", sector(more))
+		difat, more = difat + list(listed[:-1]), listed[-1]
 	fat = [n for i in difat[:fats] for n in struct.unpack(f"<{size // 4}I", sector(i))]
 
 	def chain(i: int) -> bytes:
