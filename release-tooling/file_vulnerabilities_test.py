@@ -3,12 +3,20 @@ import json
 import os
 import tempfile
 import unittest
+import uuid
 from contextlib import redirect_stderr, redirect_stdout
 from typing import Any
+from unittest import mock
 
 import file_vulnerabilities
 
-TODO = """# todo
+PLANNED_ID = "01a27f28-ea7d-7347-b13a-b02610e13f05"
+GO_ID = "01a27f28-ea7d-7347-b13a-b02610e13f07"
+TEXT_ID = "01a27f28-ea7d-7347-b13a-b02610e13f08"
+OTHER_ID = "01a27f28-ea7d-7347-b13a-b02610e13f06"
+OUTSIDE_ID = "01a27f28-ea7d-7347-b13a-b02610e13f09"
+
+TODO = f"""# todo
 
 ## Scoring
 
@@ -16,17 +24,15 @@ TODO = """# todo
 
 `Bar = 1`
 
-`Next ID = 7`
-
 ## Items
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 5 | 0.2.0 |  |  | **Add a thing.** | 2 | 2 | 2 | 4 | 2 | 1 by 7 | 17.9 |
+| {PLANNED_ID} | 0.2.0 |  |  | **Add a thing.** | 2 | 2 | 2 | 4 | 2 | 1 by 7 | 17.9 |
 
 ## Details
 
-### 5. Add a thing.
+### {PLANNED_ID}. Add a thing.
 
 Why.
 """
@@ -75,7 +81,7 @@ def report(*findings: Finding, go: str = "go1.27.1") -> str:
 	return "\n".join(json.dumps(m, indent=2) for m in messages)
 
 
-def file(todo: str, *findings: Finding, patch: str = "0.1.1") -> tuple[str, list[int]]:
+def file(todo: str, *findings: Finding, patch: str = "0.1.1") -> tuple[str, list[str]]:
 	return file_vulnerabilities.file_items(file_vulnerabilities.vulnerable_modules(report(*findings)), todo, patch)
 
 
@@ -83,43 +89,50 @@ def rows(todo: str) -> list[str]:
 	return [line for line in todo.splitlines() if "| **" in line]
 
 
-class FileItems(unittest.TestCase):
+class Filing(unittest.TestCase):
+	"""Gives the items a test files GO_ID, TEXT_ID and OTHER_ID, in that order."""
+
+	def setUp(self) -> None:
+		minted = mock.patch.object(file_vulnerabilities, "uuid7", side_effect=map(uuid.UUID, (GO_ID, TEXT_ID, OTHER_ID)))
+		minted.start()
+		self.addCleanup(minted.stop)
+
+
+class FileItems(Filing):
 	def test_no_finding_files_nothing(self) -> None:
 		self.assertEqual(file(TODO), (TODO, []))
 
 	def test_files_one_security_item_per_module_atop_the_next_release(self) -> None:
 		todo, filed = file(TODO, *STDLIB)
-		self.assertEqual(filed, [7])
-		self.assertIn("`Next ID = 8`", todo)
-		self.assertEqual(rows(todo)[0], f"| 7 | 0.1.1 |  | security | **{GO_TAGLINE}** | 1 | 1 | 2 | 2 | 1 | 1.1 by 8 | 0.0 |")
-		self.assertTrue(rows(todo)[1].startswith("| 5 |"))
+		self.assertEqual(filed, [GO_ID])
+		self.assertEqual(rows(todo)[0], f"| {GO_ID} | 0.1.1 |  | security | **{GO_TAGLINE}** | 1 | 1 | 2 | 2 | 1 | 1.1 by 8 | 0.0 |")
+		self.assertTrue(rows(todo)[1].startswith(f"| {PLANNED_ID} |"))
 		self.assertTrue(
 			todo.split("## Details\n\n", 1)[1].startswith(
-				f"### 7. {GO_TAGLINE}\n\n"
+				f"### {GO_ID}. {GO_TAGLINE}\n\n"
 				"govulncheck found these in Go 1.27.1:\n\n"
 				"- GO-2026-0001 (CVE-2026-1): Cross-site scripting in html/template\n"
 				"- GO-2026-0002 (GHSA-2222, CVE-2026-2): Denial of service in net/http\n\n"
-				"### 5. Add a thing."
+				f"### {PLANNED_ID}. Add a thing."
 			)
 		)
 
 	def test_a_required_module_gets_its_own_item(self) -> None:
 		todo, filed = file(TODO, *STDLIB, *TEXT)
-		self.assertEqual(filed, [7, 8])
+		self.assertEqual(filed, [GO_ID, TEXT_ID])
 		self.assertIn(
-			"| 8 | 0.1.1 |  | security | **Raise `golang.org/x/text` to v0.3.8, so fejkdata requires no version"
+			f"| {TEXT_ID} | 0.1.1 |  | security | **Raise `golang.org/x/text` to v0.3.8, so fejkdata requires no version"
 			" of it with a known vulnerability.** |",
 			todo,
 		)
 		self.assertIn("govulncheck found these in `golang.org/x/text` v0.3.0:\n\n- GO-2026-0003: Panic in x/text\n", todo)
-		self.assertIn("`Next ID = 9`", todo)
-		self.assertEqual([row.split(" | ")[0] for row in rows(todo)], ["| 7", "| 8", "| 5"])
+		self.assertEqual([row.split(" | ")[0] for row in rows(todo)], [f"| {GO_ID}", f"| {TEXT_ID}", f"| {PLANNED_ID}"])
 		details = todo.split("## Details\n\n", 1)[1]
-		self.assertLess(details.index("### 7."), details.index("### 8."))
+		self.assertLess(details.index(f"### {GO_ID}."), details.index(f"### {TEXT_ID}."))
 
 	def test_a_fix_only_a_newer_go_minor_has_goes_under_the_patch(self) -> None:
 		todo, _ = file(TODO, ("GO-2026-0001", "stdlib", "v1.27.1", "v1.27.3"), ("GO-2026-0002", "stdlib", "v1.27.1", "v1.28.0"))
-		self.assertTrue(rows(todo)[0].startswith("| 7 | 0.1.1 |"))
+		self.assertTrue(rows(todo)[0].startswith(f"| {GO_ID} | 0.1.1 |"))
 
 	def test_a_vulnerability_already_planned_is_not_filed_again(self) -> None:
 		planned, _ = file(TODO, *STDLIB)
@@ -127,40 +140,36 @@ class FileItems(unittest.TestCase):
 
 	def test_a_vulnerability_whose_id_opens_a_planned_one_is_still_filed(self) -> None:
 		_, filed = file(TODO + "\nGO-2026-00011 and GO-2026-00021 are another module's.\n", *STDLIB)
-		self.assertEqual(filed, [7])
+		self.assertEqual(filed, [GO_ID])
 
 	def test_a_vulnerability_whose_id_ends_a_longer_word_is_still_filed(self) -> None:
 		_, filed = file(TODO + "\nXGO-2026-0001 and X-GO-2026-0002 are no ids of Go's.\n", *STDLIB)
-		self.assertEqual(filed, [7])
+		self.assertEqual(filed, [GO_ID])
 
 	def test_a_module_newly_vulnerable_is_filed_beside_one_already_planned(self) -> None:
 		planned, _ = file(TODO, *STDLIB)
 		todo, filed = file(planned, *STDLIB, *TEXT)
-		self.assertEqual(filed, [8])
-		self.assertIn("| 8 | 0.1.1 |  | security | **Raise `golang.org/x/text`", todo)
+		self.assertEqual(filed, [TEXT_ID])
+		self.assertIn(f"| {TEXT_ID} | 0.1.1 |  | security | **Raise `golang.org/x/text`", todo)
 
 	def test_a_vulnerability_no_version_fixes_names_no_target(self) -> None:
 		todo, _ = file(TODO, *STDLIB, ("GO-2026-0004", "stdlib", "v1.27.1", ""))
 		self.assertIn("- GO-2026-0004\n", todo)
 		self.assertIn(
-			"| 7 | 0.1.1 |  | security | **Ship no release while fejkdata carries Go 1.27.1, some of whose known"
+			f"| {GO_ID} | 0.1.1 |  | security | **Ship no release while fejkdata carries Go 1.27.1, some of whose known"
 			" vulnerabilities no version fixes yet.** |",
 			todo,
 		)
-
-	def test_a_plan_with_no_next_id_is_refused(self) -> None:
-		with self.assertRaises(ValueError):
-			file(TODO.replace("`Next ID = 7`", ""), *STDLIB)
 
 	def test_a_plan_with_no_details_heading_is_refused(self) -> None:
 		with self.assertRaises(ValueError):
 			file(TODO.replace("## Details", "## Notes"), *STDLIB)
 
 	def test_a_plan_with_no_items_takes_the_item_under_its_table(self) -> None:
-		empty = TODO.split("| 5 |")[0] + "\n## Details\n\n"
+		empty = TODO.split(f"| {PLANNED_ID} |")[0] + "\n## Details\n\n"
 		todo, filed = file(empty, *STDLIB)
-		self.assertEqual(filed, [7])
-		self.assertIn("|---|---|---|---|---|---|---|---|---|---|---|---|\n| 7 | 0.1.1 |  | security |", todo)
+		self.assertEqual(filed, [GO_ID])
+		self.assertIn(f"|---|---|---|---|---|---|---|---|---|---|---|---|\n| {GO_ID} | 0.1.1 |  | security |", todo)
 
 
 class ReleaseFor(unittest.TestCase):
@@ -168,40 +177,40 @@ class ReleaseFor(unittest.TestCase):
 		self.assertEqual(file_vulnerabilities.release_for(TODO, "0.1.1"), "0.1.1")
 
 	def test_a_planned_patch_above_the_patch_takes_the_item(self) -> None:
-		todo = TODO.replace("| 5 | 0.2.0 |", "| 5 | 0.1.2 |")
+		todo = TODO.replace(f"| {PLANNED_ID} | 0.2.0 |", f"| {PLANNED_ID} | 0.1.2 |")
 		self.assertEqual(file_vulnerabilities.release_for(todo, "0.1.1"), "0.1.2")
 
 	def test_a_row_of_another_table_names_no_release(self) -> None:
-		self.assertEqual(file_vulnerabilities.release_for(TODO.replace("## Items", "| 1 | 0.1.2 |\n\n## Items"), "0.1.1"), "0.1.1")
+		self.assertEqual(file_vulnerabilities.release_for(TODO.replace("## Items", f"| {OUTSIDE_ID} | 0.1.2 |\n\n## Items"), "0.1.1"), "0.1.1")
 
 	def test_a_plan_with_no_items_takes_the_patch(self) -> None:
-		empty = TODO.split("| 5 |")[0] + "\n## Details\n\n"
+		empty = TODO.split(f"| {PLANNED_ID} |")[0] + "\n## Details\n\n"
 		self.assertEqual(file_vulnerabilities.release_for(empty, "0.1.1"), "0.1.1")
 
 
 class Retarget(unittest.TestCase):
 	def test_a_row_under_a_patch_already_cut_moves_to_the_patch(self) -> None:
-		todo = TODO.replace("| 5 | 0.2.0 |", "| 5 | 0.1.1 |")
-		self.assertIn("\n| 5 | 0.1.2 |", file_vulnerabilities.retarget(todo, "0.1.2"))
+		todo = TODO.replace(f"| {PLANNED_ID} | 0.2.0 |", f"| {PLANNED_ID} | 0.1.1 |")
+		self.assertIn(f"\n| {PLANNED_ID} | 0.1.2 |", file_vulnerabilities.retarget(todo, "0.1.2"))
 
 	def test_a_blocked_row_under_a_patch_already_cut_moves_to_the_patch(self) -> None:
-		todo = TODO.replace("| 5 | 0.2.0 |  |", "| 5 | 0.1.1 | 3, 4 |")
-		self.assertIn("\n| 5 | 0.1.2 | 3, 4 |", file_vulnerabilities.retarget(todo, "0.1.2"))
+		todo = TODO.replace(f"| {PLANNED_ID} | 0.2.0 |  |", f"| {PLANNED_ID} | 0.1.1 | {OTHER_ID} |")
+		self.assertIn(f"\n| {PLANNED_ID} | 0.1.2 | {OTHER_ID} |", file_vulnerabilities.retarget(todo, "0.1.2"))
 
 	def test_only_the_item_table_s_rows_move_and_every_one_of_them(self) -> None:
 		todo = (
-			TODO.replace("## Items", "| 1 | 0.1.1 |\n\n## Items")
-			.replace("| 5 | 0.2.0 |", "| 5 | 0.1.1 |")
-			.replace("\n\n## Details", "\n| 6 | 0.1.1 |  |  | **Add another.** | 2 | 2 | 2 | 4 | 2 | 1 by 7 | 17.9 |\n\n## Details\n\n| 2 | 0.1.1 |")
+			TODO.replace("## Items", f"| {OUTSIDE_ID} | 0.1.1 |\n\n## Items")
+			.replace(f"| {PLANNED_ID} | 0.2.0 |", f"| {PLANNED_ID} | 0.1.1 |")
+			.replace("\n\n## Details", f"\n| {OTHER_ID} | 0.1.1 |  |  | **Add another.** | 2 | 2 | 2 | 4 | 2 | 1 by 7 | 17.9 |\n\n## Details\n\n| {OUTSIDE_ID} | 0.1.1 |")
 		)
 		moved = file_vulnerabilities.retarget(todo, "0.1.2")
-		self.assertIn("| 1 | 0.1.1 |\n\n## Items", moved)
-		self.assertIn("\n| 5 | 0.1.2 |", moved)
-		self.assertIn("\n| 6 | 0.1.2 |", moved)
-		self.assertIn("## Details\n\n| 2 | 0.1.1 |", moved)
+		self.assertIn(f"| {OUTSIDE_ID} | 0.1.1 |\n\n## Items", moved)
+		self.assertIn(f"\n| {PLANNED_ID} | 0.1.2 |", moved)
+		self.assertIn(f"\n| {OTHER_ID} | 0.1.2 |", moved)
+		self.assertIn(f"## Details\n\n| {OUTSIDE_ID} | 0.1.1 |", moved)
 
 	def test_a_row_under_an_older_minor_stays(self) -> None:
-		todo = TODO.replace("| 5 | 0.2.0 |", "| 5 | 0.1.0 |")
+		todo = TODO.replace(f"| {PLANNED_ID} | 0.2.0 |", f"| {PLANNED_ID} | 0.1.0 |")
 		self.assertEqual(file_vulnerabilities.retarget(todo, "0.1.1"), todo)
 
 	def test_a_row_under_a_later_release_stays(self) -> None:
@@ -227,17 +236,18 @@ class FixedBetween(unittest.TestCase):
 		self.assertEqual(file_vulnerabilities.fixed_between(report(*STDLIB), report(*STDLIB)), "")
 
 
-class Resolve(unittest.TestCase):
+class Resolve(Filing):
 	def setUp(self) -> None:
+		super().setUp()
 		self.planned, _ = file(TODO, *STDLIB, *TEXT)
 
 	def test_an_item_whose_vulnerabilities_are_gone_leaves_the_plan(self) -> None:
 		todo, fixed = file_vulnerabilities.resolve(self.planned, file_vulnerabilities.vulnerable_modules(report(*TEXT)))
-		self.assertNotIn("\n| 7 |", todo)
-		self.assertNotIn("### 7.", todo)
-		self.assertIn("\n| 8 |", todo)
-		self.assertIn("### 8.", todo)
-		self.assertIn("### 5. Add a thing.", todo)
+		self.assertNotIn(f"\n| {GO_ID} |", todo)
+		self.assertNotIn(f"### {GO_ID}.", todo)
+		self.assertIn(f"\n| {TEXT_ID} |", todo)
+		self.assertIn(f"### {TEXT_ID}.", todo)
+		self.assertIn(f"### {PLANNED_ID}. Add a thing.", todo)
 		self.assertEqual(
 			fixed,
 			[("Go 1.27.1", "GO-2026-0001 (CVE-2026-1), GO-2026-0002 (GHSA-2222, CVE-2026-2)")],
@@ -251,8 +261,8 @@ class Resolve(unittest.TestCase):
 
 	def test_a_fixed_item_after_one_still_open_is_dropped(self) -> None:
 		todo, fixed = file_vulnerabilities.resolve(self.planned, file_vulnerabilities.vulnerable_modules(report(*STDLIB)))
-		self.assertIn("\n| 7 |", todo)
-		self.assertNotIn("\n| 8 |", todo)
+		self.assertIn(f"\n| {GO_ID} |", todo)
+		self.assertNotIn(f"\n| {TEXT_ID} |", todo)
 		self.assertEqual(len(fixed), 1)
 
 	def test_a_summary_holding_a_colon_leaves_the_line_s_ids_whole(self) -> None:
@@ -266,8 +276,9 @@ class Resolve(unittest.TestCase):
 		self.assertEqual(fixed[1], ("`golang.org/x/text` v0.3.0", "GO-2026-0003"))
 
 
-class Main(unittest.TestCase):
+class Main(Filing):
 	def setUp(self) -> None:
+		super().setUp()
 		cwd = os.getcwd()
 		tmp = tempfile.TemporaryDirectory()
 		self.addCleanup(tmp.cleanup)
@@ -305,29 +316,29 @@ class Main(unittest.TestCase):
 
 	def test_plan_files_a_finding_under_the_patch_and_names_no_fix(self) -> None:
 		fixed, err, todo = self.plan(STDLIB)
-		self.assertEqual((fixed, err), ([], "todo.md item 7 plans the fix.\n"))
-		self.assertIn("\n| 7 | 0.1.1 |  | security |", todo)
+		self.assertEqual((fixed, err), ([], f"todo.md item {GO_ID} plans the fix.\n"))
+		self.assertIn(f"\n| {GO_ID} | 0.1.1 |  | security |", todo)
 
 	def test_plan_drops_a_fixed_item_and_names_what_it_fixed(self) -> None:
 		self.plan(STDLIB)
 		fixed, err, todo = self.plan()
 		self.assertEqual(err, "todo.md drops 1 fixed item.\n")
 		self.assertEqual(fixed, [("Go 1.27.1", "GO-2026-0001 (CVE-2026-1), GO-2026-0002 (GHSA-2222, CVE-2026-2)")])
-		self.assertNotIn("\n| 7 |", todo)
+		self.assertNotIn(f"\n| {GO_ID} |", todo)
 
 	def test_plan_drops_nothing_while_any_vulnerability_is_known(self) -> None:
 		self.plan((*STDLIB, *TEXT))
 		fixed, err, todo = self.plan(TEXT)
 		self.assertEqual((fixed, err), ([], "Nothing to plan.\n"))
-		self.assertIn("\n| 7 |", todo)
+		self.assertIn(f"\n| {GO_ID} |", todo)
 
 	def test_plan_on_a_clean_report_with_nothing_filed_changes_nothing(self) -> None:
 		self.assertEqual(self.plan()[:2], ([], "Nothing to plan.\n"))
 
 	def test_a_plan_it_cannot_read_is_refused(self) -> None:
 		with open("todo.md", "w", encoding="utf-8") as f:
-			f.write(TODO.replace("`Next ID = 7`", ""))
-		with self.assertRaisesRegex(ValueError, "todo.md has no `Next ID = N` line to number the item by"):
+			f.write(TODO.replace("## Details", ""))
+		with self.assertRaisesRegex(ValueError, "todo.md has no '## Details' heading to put the item's detail under"):
 			self.plan(STDLIB)
 
 	def test_a_missing_file_exits_2(self) -> None:
