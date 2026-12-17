@@ -124,6 +124,7 @@ In [docs/decisions.md](docs/decisions.md):
 - `New` requires `WithToday`, and `--today` defaults to the system's date
 - A table whose register publishes no frequency draws evenly
 - A path holds the `invalid` kind only where `invalid` is a whole word of its name, and `misc.edge-name` holds the odd names, `misc.edge-name-invalid` the ones a validator should refuse
+- An invalid path sits beside the valid path it breaks, with `invalid` last
 - `List` advertises direct descents only
 - A path draws through its compiled steps
 - A name lives in the category binding it, or in the repeat or choice item binding it, and is drawn on its first read
