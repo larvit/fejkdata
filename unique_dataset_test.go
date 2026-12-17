@@ -2,6 +2,7 @@ package fejkdata
 
 import (
 	"errors"
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -161,6 +162,20 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 		}
 		if len(distinct(lines["more"])) != 12 {
 			t.Errorf("more holds %q, want 12 values, each once", lines["more"])
+		}
+	})
+	t.Run("a column that may print something else than its parent's value is judged against every earlier record", func(t *testing.T) {
+		for name, format := range map[string]string{
+			"an alternative":                 "{/dataset.parent.id|/kind}",
+			"a name":                         "{/dataset.parent as r}{r.id}",
+			"a where clause before its kind": "{/dataset.parent.id where length 1 to 99}{/dataset.parent.kind}",
+		} {
+			files := maps.Clone(files)
+			files["other"] = `{"columns":{"p":{"format":"` + format + `","unique":true}}}`
+			_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 8}, Emit{Template: "other", Count: 1, Per: "parent"})
+			if !errors.Is(err, ErrTooManyRows) || wrote {
+				t.Errorf("%s: the run of %s gave the error %v and wrote: %t, want it refused for its rows before it wrote", name, format, err, wrote)
+			}
 		}
 	})
 }
