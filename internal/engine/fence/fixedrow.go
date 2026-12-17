@@ -69,8 +69,6 @@ func heldColumn(n tree.Node, table *tree.Table) (held *tree.TableColumn, alike i
 
 // columnCells is what cutOut needs to know of a column's cells.
 type columnCells struct {
-	// plain: no cell holds a brace, so each prints its own bytes
-	plain bool
 	// oneLength: every cell has the same number of bytes
 	oneLength bool
 	// holds marks each byte that some cell holds
@@ -87,7 +85,6 @@ func cellsOf(c *tree.TableColumn) columnCells {
 			cells.holds[text[i]] = true
 		}
 	}
-	cells.plain = !cells.holds['{'] && !cells.holds['}']
 	return cells
 }
 
@@ -97,9 +94,6 @@ func cellsOf(c *tree.TableColumn) columnCells {
 // end is certain. A draw on both sides, or one that may run into the cell, can print one text
 // around two cells: "x" before "xx" is "xx" before "x".
 func (c columnCells) cutOut(before, after []tree.Op) bool {
-	if !c.plain {
-		return false
-	}
 	return literalOnly(before) && c.endsBefore(after) || literalOnly(after) && c.startsAfter(before)
 }
 

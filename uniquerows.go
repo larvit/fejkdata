@@ -211,7 +211,7 @@ func tooHeld(held []func(float64) float64, earlier int) bool {
 func (c *redrawnColumn) parentFixes() string {
 	fixes := ""
 	if c.Alike > float64(c.Each) {
-		fixes += fmt.Sprintf("make the parent's %q unique, ", c.ParentColumn)
+		fixes = fmt.Sprintf("make the parent's %q unique, ", c.ParentColumn)
 	}
 	if c.Each > 1 {
 		fixes += "ask for fewer records per parent, "
