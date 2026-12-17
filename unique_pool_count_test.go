@@ -625,13 +625,16 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 }
 
 // TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName reads eight texts, which a name's read
-// never leaves out, so each draw prints one of them and never the fallback.
+// never leaves out, so each draw prints one of them and never the fallback. A clause whose length
+// a name sets is weighed evenly at either end, so a text of twenty times the others' weight
+// doesn't refuse the run.
 func TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName(t *testing.T) {
 	letters := `["a","b","c","d","e","f","g","h"]`
 	for name, column := range map[string]string{
 		"a name left out":           `{"format":"{v as k}{w where not k}","v":["x","y"],"w":` + letters + `,"unique":true}`,
 		"a name's part left out":    `{"format":"{v as k}{w where not containing k}","v":["x","y"],"w":` + letters + `,"unique":true}`,
 		"a length read from a name": `{"format":"{v as k}{w where length 1 to k}","v":["8","9"],"w":["a","bb","ccc","dddd","eeeee","ffffff","ggggggg","hhhhhhhh"],"unique":true}`,
+		"a length's lower end read from a name, over weighted texts": `{"format":"{v as k}{w where length k to 8}","v":["1"],"w":[{"format":"a","weight":20},"bb","ccc","dddd","eeeee","ffffff","ggggggg","hhhhhhhh"],"unique":true}`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			rows := rowsWritten(t, 1, uniqueColumn(column, 5))
