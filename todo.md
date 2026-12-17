@@ -3431,7 +3431,7 @@ Goal 2.2. Today a path is a second spelling of the template that reads it; after
 - A struct tag of a bare JSON number or boolean, `fake:"42"`, renders its text, as stdin and `NewTemplate` already do.
 - `grammar.CallerPath`, which strips a path's leading `/`, goes with the path spelling, and so does the README's Library line allowing it.
 - Decide whether a lone reference under `--format` draws as its path draws today or as a template draws: under one seed, drawing `users` as a path and as the template `{/users}` picks different rows.
-- This revises the decisions "A struct tag is a template by its shape", "`FakeTemplate` and `NewTemplate` both stay", "`--list` stays a plain list of paths", "The CLI renders exactly the template on its stdin, and adds nothing", and the exit-1 rule for a lone reference to nothing in "A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 01a2849b-6c75-7224-b7a0-1d68c9929b60". The README's examples and exit codes, the godoc examples in `doc.go` and `CHANGELOG.md`'s entries move to the template spelling. Delete items 40 and 01a2849b-6c75-7224-b7a0-1cf4220f32e3, which this closes.
+- This revises the decisions "A struct tag is a template by its shape", "`FakeTemplate` and `NewTemplate` both stay", "`--list` stays a plain list of paths", "The CLI renders exactly the template on its stdin, and adds nothing", and the exit-1 rule for a lone reference to nothing in "A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 01a2849b-6c75-7224-b7a0-1d68c9929b60". The README's examples and exit codes, the godoc examples in `doc.go` and `CHANGELOG.md`'s entries move to the template spelling. Delete item 01a2849b-6c75-7224-b7a0-1cf4220f32e3, which this closes.
 
 Split it into items for the CLI, struct tags and the library before starting.
 
@@ -3552,7 +3552,7 @@ The options, for the maintainer to choose:
 
 - Measured on 16 CPUs with Go 1.27.4, for a comparable ten-column US CSV row: gofakeit v7.18.4 ran at 426 to 465 thousand rows a second (6 allocations a row), fejkdata at 79 to 85 thousand, faker-js 10.6.0 at 75 to 81 thousand, Mimesis 22.2.0 at 72 to 75 thousand and Faker 40.54.0 at 3.1 thousand. gofakeit's own `BENCHMARKS.md` gives 1,084 ns for an address and 3,466 ns for a person, on an Apple M1 Max.
 - gofakeit's values don't hold together (a Texas city under the state WY, the street "South Avenuehaven"); fejkdata's do. Say so beside the numbers.
-- Run it after items 466 to 469, and state what it measures then. Pin every tool to one CPU and show fejkdata's all-CPU row beside it, labelled, so the table never sets one tool's CPUs against another's.
+- Run it after item 01a2849b-6c75-7224-b7a0-1d836becef31, and state what it measures then. Pin every tool to one CPU and show fejkdata's all-CPU row beside it, labelled, so the table never sets one tool's CPUs against another's.
 - Prose in the README or `docs/` follows the project's prose rules.
 
 ### 01a2849b-6c75-7224-b7a0-1d836becef31. Set the CLI's GC target to 400 unless `GOGC` is set.
@@ -3814,7 +3814,7 @@ A counting global allocator in the test binary stands in for Go's `testing.Alloc
 
 ### 01a2849b-6c75-7224-b7a0-1dc82902b8ca. Build @larvit/fejkdata's WebAssembly from the Rust core with wasm-bindgen, in place of the Go build item 359 makes.
 
-The owner's reasons for the move include the WebAssembly's speed, memory and size. The Go build item 359 measured runs about 4.5 times slower than native under Node's WASI. Items 360 to 363 carry over to the Rust build unchanged.
+The owner's reasons for the move include the WebAssembly's speed, memory and size. The Go build item 359 measured runs about 4.5 times slower than native under Node's WASI. Items 360, 01a2849b-6c75-7224-b7a0-1d43d3ad053c, 362 and 363 carry over to the Rust build unchanged.
 
 ### 01a2849b-6c75-7224-b7a0-1dc9d8691a04. Write MIGRATION.md, listing each change 2.0.0 makes to what a user relies on and what to do about it.
 
