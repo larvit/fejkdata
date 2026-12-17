@@ -220,3 +220,15 @@ func exactHeld(paths []float64, n float64) float64 {
 	}
 	return held
 }
+
+// TestLikeliestBesidesLeavesOutTheTextItself takes the one likeliest of texts that weigh 0.7 and
+// 0.2. Beside the text of 0.7 the likeliest other text weighs 0.2, and beside the one of 0.2 it
+// weighs 0.7.
+func TestLikeliestBesidesLeavesOutTheTextItself(t *testing.T) {
+	l := likeliest{sum: 0.7, least: 0.7, next: 0.2}
+	for o, want := range map[float64]float64{0.7: 0.2, 0.2: 0.7} {
+		if got := l.besides(o); math.Abs(got-want) > 1e-9 {
+			t.Errorf("beside a text of %v the likeliest other weighs %v, want %v", o, got, want)
+		}
+	}
+}
