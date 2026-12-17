@@ -4822,3 +4822,12 @@ Read most (opens and searches):
 59334 new input tokens before the first commit.
 
 ## Reading cost reset, 2026-12-17T16:29:34Z
+
+## Reading cost, chunk 95b400e28f78, finished 2026-12-17T21:19:11Z
+
+66462 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `docs/reading-cost.md` 1
+- `internal/engine/fence/unique.go` 1
