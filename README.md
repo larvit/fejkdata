@@ -1843,7 +1843,8 @@ How a run keeps the rows apart depends on the column:
   where two ways to draw a value print the same text, as a street name that several places share
   does. It may also do so where the column holds two reads of one name that each draw a part
   of it, as `{p.first}` and `{p.last}` do. It may do so too for a `where` whose length a
-  name sets, or one `not containing` a name. A run of such a column may stop at a row that
+  name sets, one `not containing` a name, or one on a read of another template's rows where two
+  rows printed the same text. A run of such a column may stop at a row that
   finds no new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add
   a `{seq()}`. A read of [another template's rows](#linked-templates) holds only the values
   those rows printed, and the run counts those: two children of a one-row parent are refused
