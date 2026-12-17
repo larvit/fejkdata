@@ -44,8 +44,11 @@
 - A proof over a `tree.Read` handles a read of a unique draw joined and a where clause's fallback,
   as `fence`'s `proveRead`, `textProof.read` and `digitProof.read` do. A proof that walks nodes proves each node once,
   as `valueProof.memo` does: two categories may read one, and a walk that proves it per reader doubles at each level.
+  A count that calls itself once for each alternative counts once what the alternatives share, as `fence`'s `restAfter` does,
+  and its test doubles the reads and holds the allocations to a fixed factor.
 - A count or a listing of what a draw prints follows the renderer branch by branch: a `repeat` of 0, an item or row of weight 0,
   a column a table's format doesn't read, a cell read twice, a name's bind, and a table's format that reads its row beside another read.
+  It follows a step taken twice in a row too, such as `..area..zone`, and its test reads such a path.
   Its test compares the count with the values a seeded run prints.
 
 ## Project principles
