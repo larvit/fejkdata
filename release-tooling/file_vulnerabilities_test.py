@@ -90,7 +90,7 @@ def rows(todo: str) -> list[str]:
 
 
 class Filing(unittest.TestCase):
-	"""Gives the items a test files GO_ID, TEXT_ID and OTHER_ID, in that order."""
+	"""Makes `file_items` give new items the IDs GO_ID, TEXT_ID and OTHER_ID, in that order."""
 
 	def setUp(self) -> None:
 		minted = mock.patch.object(file_vulnerabilities, "uuid7", side_effect=map(uuid.UUID, (GO_ID, TEXT_ID, OTHER_ID)))

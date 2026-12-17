@@ -7,9 +7,10 @@
 `plan` files each module's new vulnerabilities as one security item, and removes each item it
 filed once the report names no vulnerability at all. An item goes under the patch after the last
 release, or under the plan's next release when that release is a later patch. `plan` also moves
-each row under a patch already cut to the patch after the last release. A filed item's ID is a new
-UUID v7. Its Score is 0.0 until the maintainer's rank_todo.py, which this repository doesn't hold
-and CI cannot run, scores it; a security item ranks first in its release whatever it scores.
+each row under a patch already cut to the patch after the last release. A filed item gets a new
+UUID v7 as its ID, and the Score 0.0 until the maintainer's rank_todo.py, which this repository
+doesn't hold and CI cannot run, scores it; a security item ranks first in its release whatever it
+scores.
 
 What this file knows of todo.md's layout is the patterns below: the item table under its
 `| ID |` header, a row's first two cells, the `## Details` heading and the detail this file
