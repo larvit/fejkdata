@@ -559,6 +559,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a unique draw's second member of many":         {`{/letters unique 2 as k}{k[2]}`, ``, false, true},
 		"a unique draw's third member":                  {`{w unique 3 as k}{k[3]}`, `,"w":` + weighted, false, true},
 		"a read that lands on two variants":             {`{v.name}`, `,"v":[{"format":"{name}","name":["a"],"weight":3},{"format":"{name}","name":["x","y","z"]}]`, true, false},
+		"a read that passes two choices":                {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"]},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
+		"a read that passes two weighted choices":       {`{v.p.name}`, `,"v":[{"format":"{p.name}","p":[{"format":"{name}","name":["x"],"weight":2},{"format":"{name}","name":["y"]},{"format":"{name}","name":["z"]}]},{"format":"{p.name}","p":[{"format":"{name}","name":["a"]}],"weight":3}]`, true, false},
 		"a weighted row under a name's parent row":      {`{/area as r}{r..zone.area}`, ``, false, true},
 		"a name's parent row":                           {`{/area as r}{r..zone.code}`, ``, false, true},
 		"a row under a selected row's parent row":       {`{/area[A3]..zone.area}`, ``, true, false},
