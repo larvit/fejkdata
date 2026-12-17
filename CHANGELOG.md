@@ -149,6 +149,7 @@ with its replacement, and each removed path, column or flag.
 - A run of `--emit` or `FakeRun` loads the data once, where it loaded it again twice for each template. `--emit` loads it once more before its run starts. In the library's benchmark, `FakeRun` with one template that reads `en_US.address` and six that read only its rows, one record each and none written out, took 1.6 s and now takes 0.23 s. A category that reads `/dataset.<template>` now loads when a template of the run first reaches it. One that no template reaches must still compile, but a reference in it to a column its parent lacks no longer fails the run.
 - The error for `{w as l}{l.country}` over `"w": ["{/who.de}", "{/who.us}"]` now names the first reference and two fixes: a field on each item, or a table of one row per item. That path steps through a choice whose items are references, and still fails to load. The old error said that no variant carried `country`, though both categories did. The README's new "A locale per row" shows the table.
 - The README's goals have a new goal 2, that one template language covers almost any test-data job, and list the goals to maintain last at each level. Most goals have a new number, and the package docs that cite one follow. No value changes.
+- Each item of `todo.md` has a UUID as its ID instead of a number, and the Go package docs that name an open item, such as `da_DK`'s, name that ID. No value changes.
 
 ## 0.9.4 - 2026-12-11
 
