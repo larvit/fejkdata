@@ -1,5 +1,7 @@
 package tree
 
+import "github.com/larvit/fejkdata/internal/rows"
+
 // PathStep is one step of a compiled path, taken at the node the steps before it
 // reached, a choice there drawn first; At indexes the tail where it is taken, and
 // only a table's step sits past the tail's end. A step holds no node, so a
@@ -7,10 +9,10 @@ package tree
 type PathStep struct {
 	Kind StepKind
 	At   int
-	Name string // StepField: the field; StepSelect: the selector; StepColumn, StepChild: the column or table stepped to
-	Row  int    // StepSelect: the row the selector names
-	Down int    // StepChild: the generations the table stepped to sits below the table stepped from
-	From *Rows  // StepParent: the table stepped up from
+	Name string             // StepField: the field; StepSelect: the selector; StepColumn, StepChild: the column or table stepped to
+	Row  int                // StepSelect: the row the selector names
+	Down int                // StepChild: the generations the table stepped to sits below the table stepped from
+	From *rows.Rows[*Table] // StepParent: the table stepped up from; not tree.Rows, an alias that Go 1.22 refuses in this type cycle
 }
 
 type StepKind uint8
