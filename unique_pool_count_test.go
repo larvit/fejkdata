@@ -646,6 +646,25 @@ func TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName(t *testing.T) {
 	}
 }
 
+// TestUniqueColumnWeighsAFallbackByWhetherTheNamesCanLeaveOutEveryText reads a where clause that
+// leaves out a name's text, with a fallback. One name can't leave out three texts, so the fallback
+// never prints, and a run of two rows is dealt. It can leave out a text the clause holds three
+// copies of, so the fallback may print in every draw, and a run of three rows is refused before
+// its first row: the column prints that text or the fallback.
+func TestUniqueColumnWeighsAFallbackByWhetherTheNamesCanLeaveOutEveryText(t *testing.T) {
+	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{v as k}{w where not k else 'none'}","v":["x","y"],"w":["a","b","c"],"unique":true}`, 2))
+	if len(rows) != 2 {
+		t.Fatalf("wrote %d rows, want 2", len(rows))
+	}
+	wantAllDifferent(t, rows)
+	var out strings.Builder
+	err := emptyGenerator(1).Write(&out, uniqueColumn(`{"format":"{v as k}{w where not k else 'none'}","v":["a","b"],"w":["a","a","a"],"unique":true}`, 3))
+	wantRefusal(t, err, `"n"`, "3 rows")
+	if out.Len() != 0 {
+		t.Errorf("wrote %q before the refusal, want nothing", out.String())
+	}
+}
+
 // TestUniqueColumnRefusesTwoRowsOfTheOnlyRowUnderASelectedRow reads the one area under zone Y, and
 // the one spot under area A3. Each read prints one value, so a run of two rows is refused before
 // its first row.
