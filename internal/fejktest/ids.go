@@ -370,6 +370,35 @@ func kennitalaSum(s string) int {
 	return sum
 }
 
+// ValidPTal is the check of a Faroese P-tal written DDMMYY-SSC: the date exists in a century whose
+// serials SS holds, and the last digit makes the digits, weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1,
+// add up to a multiple of 11. docs/locales/fo_FO.md states the sources.
+func ValidPTal(s string) bool {
+	if len(s) != 10 || s[6] != '-' || DigitsOnly(s) != s[:6]+s[7:] {
+		return false
+	}
+	sum := 0
+	for i, w := range [9]int{3, 2, 7, 6, 5, 4, 3, 2, 1} {
+		sum += w * int(DigitsOnly(s)[i]-'0')
+	}
+	return pTalDateExists(s) && sum%11 == 0
+}
+
+func pTalDateExists(s string) bool {
+	centuries := []int{1900}
+	if atoi(s[7:9]) >= 50 {
+		centuries = []int{1800, 2000}
+	}
+	month, day := atoi(s[2:4]), atoi(s[:2])
+	for _, century := range centuries {
+		d := time.Date(century+atoi(s[4:6]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
+		if d.Month() == time.Month(month) && d.Day() == day {
+			return true
+		}
+	}
+	return false
+}
+
 // ValidNationalRegisterNumber is python-stdnum's be.nn check of a Belgian national register number:
 // eleven digits that are not all zero, a month of 0 to 12 and a check number that is 97 minus the
 // remainder of the first nine digits divided by 97. It accepts a check number computed with
