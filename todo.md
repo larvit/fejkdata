@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a281b8-4a47-7419-8675-94b035134c11 | 0.10.0 |  | question | **Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.** | 1 | 2 | 2 | 3 | 1 |  | 0.0 |
 | 783 | 0.10.0 |  |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
@@ -364,16 +363,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a281b8-4a47-7419-8675-94b035134c11. Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.
-
-The decision "`pgcopy` escapes a NUL, and `csv`, `sql` and `tsv` write it as it is" in `docs/decisions.md` is valid "while a serializer returns a string and no shipped path draws a NUL". Item 572 ships `misc.edge-string-control`, which draws one, so that premise has ended. The README already says what happens to a NUL in each format, and `dbload` checks that PostgreSQL refuses it.
-
-Recommendation: keep the behaviour, and end the premise at "while a serializer returns a string". A test set of control characters is only useful if the formats carry them.
-
-Touches:
-
-- `docs/decisions.md`
 
 ### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
 
