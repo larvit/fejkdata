@@ -7,7 +7,7 @@ COPY . .
 RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
 	{ echo "unformatted files:"; echo "$unformatted"; exit 1; }
 RUN --mount=type=cache,target=/cache \
-	go vet ./... && \
+	go vet -tags dbload ./... && \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
 	go test -race -p 4 ./... && touch /tested
 
@@ -29,7 +29,7 @@ RUN --mount=type=cache,target=/cache \
 	lowest="go$(sed -n 's/^go \([0-9]*\.[0-9]*\).*/\1/p' go.mod)" && \
 	{ test "$(go env GOVERSION | cut -d. -f1-2)" = "$lowest" || \
 		{ echo "LOWEST_GO_VERSION is not $lowest, go.mod's go line"; exit 1; }; } && \
-	go vet ./... && go test ./... && touch /tested
+	go vet -tags dbload ./... && go test ./... && touch /tested
 
 FROM golang:${GO_VERSION} AS vulnerabilities
 WORKDIR /app

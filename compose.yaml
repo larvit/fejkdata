@@ -34,10 +34,9 @@ services:
         RUN apt-get update && apt-get install -y --no-install-recommends default-mysql-client postgresql-client
     working_dir: /app
     volumes: *go-volumes
-    command: go test -count=1 -run DBLoad ./cli
+    command: go test -tags dbload -count=1 -run DBLoad ./cli
     environment:
       <<: *go-env
-      DBLOAD: 1
       PGHOST: postgres
       PGUSER: postgres
       PGCLIENTENCODING: UTF8
@@ -62,7 +61,7 @@ services:
     memswap_limit: 1g
 
   mysql:
-    image: mysql:8.4.13
+    image: mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
     command: --local-infile=1
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: 1
@@ -89,7 +88,7 @@ services:
 
   vet:
     <<: *go
-    command: go vet ./...
+    command: go vet -tags dbload ./...
     mem_limit: 4g
     memswap_limit: 4g
 

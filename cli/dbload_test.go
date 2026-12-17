@@ -1,3 +1,5 @@
+//go:build dbload
+
 package cli
 
 import (
@@ -11,10 +13,6 @@ import (
 	"strings"
 	"testing"
 )
-
-// `docker compose run --rm dbload` runs these tests against a PostgreSQL and a MySQL. They load
-// every odd value from each record format a database reads: sql, pgcopy, csv, tsv and ndjson.
-// json holds the strings ndjson does, in one array.
 
 // oddValues are the shipped paths of odd values, each with the file holding them: a TSV and the
 // column the path prints, or a JSON list.
@@ -40,15 +38,8 @@ var databases = []database{
 	{"mysql", []string{"sql", "csv", "tsv", "ndjson"}, true, loadMySQL, mysqlRows},
 }
 
-func needDatabases(t *testing.T) {
-	t.Helper()
-	if os.Getenv("DBLOAD") == "" {
-		t.Skip("docker compose run --rm dbload runs this test")
-	}
-}
-
 // drawnEveryValue is every value the path prints, each once. Its draws are weighted, so it draws
-// until it holds as many as the file does.
+// 200000 rows and fails unless they hold as many values as the file does.
 func drawnEveryValue(t *testing.T, path, file, column string) []string {
 	t.Helper()
 	code, out, stderr := runOut(`{"columns":{"v":"{/`+path+`}"}}`, "--seed", "1", "--format", "ndjson", "--repeat", "200000")
@@ -152,7 +143,6 @@ func recordsOf(t *testing.T, format string, values []string) (string, map[int]st
 }
 
 func TestDBLoadKeepsEveryOddValue(t *testing.T) {
-	needDatabases(t)
 	for _, odd := range oddValues {
 		values := drawnEveryValue(t, odd.path, odd.file, odd.column)
 		for _, db := range databases {
@@ -176,7 +166,6 @@ func TestDBLoadKeepsEveryOddValue(t *testing.T) {
 func hasNUL(v string) bool { return strings.ContainsRune(v, 0) }
 
 func TestDBLoadPostgreSQLRefusesANUL(t *testing.T) {
-	needDatabases(t)
 	withNUL := slices.DeleteFunc(drawnEveryValue(t, "misc.edge-string-control", "edge-string-control.json", ""), func(v string) bool { return !hasNUL(v) })
 	if len(withNUL) == 0 {
 		t.Fatal("no value of misc.edge-string-control holds a NUL")

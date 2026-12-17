@@ -16,6 +16,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 01a281b8-4a47-7419-8675-94b035134c11 | 0.10.0 |  | question | **Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.** | 1 | 2 | 2 | 3 | 1 |  | 0.0 |
 | 706 | 0.10.0 |  |  | **Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
 | 707 | 0.10.0 | 706 |  | **Add `ro_RO`'s national personal id, the CNP, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 718 | 0.10.0 |  |  | **Add `sl_SI` with its given names by sex, last names and titles, and `sl_SI.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -375,6 +376,16 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
+
+### 01a281b8-4a47-7419-8675-94b035134c11. Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.
+
+The decision "`pgcopy` escapes a NUL, and `csv`, `sql` and `tsv` write it as it is" in `docs/decisions.md` is valid "while a serializer returns a string and no shipped path draws a NUL". Item 572 ships `misc.edge-string-control`, which draws one, so that premise has ended. The README already says what happens to a NUL in each format, and `dbload` checks that PostgreSQL refuses it.
+
+Recommendation: keep the behaviour, and end the premise at "while a serializer returns a string". A test set of control characters is only useful if the formats carry them.
+
+Touches:
+
+- `docs/decisions.md`
 
 ### 706. Add `ro_RO` with its given names by sex, last names and titles, and `ro_RO.person`.
 

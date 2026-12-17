@@ -18,12 +18,17 @@ def bof(kind: int) -> bytes:
 	return record(0x0809, struct.pack("<HH", 0x0600, kind) + bytes(12))
 
 
+def sheet_name(name: str) -> bytes:
+	wide = any(ord(c) > 0xFF for c in name)
+	return struct.pack("<BB", len(name), wide) + name.encode("utf-16-le" if wide else "latin-1")
+
+
 def book(sheets: dict[str, list[bytes]], sst: list[bytes]) -> bytes:
 	"""A BIFF8 workbook stream of the shared string table's records and a sheet of cell records for each name."""
 	bodies = [bof(0x0010) + b"".join(cells) + record(0x000A, b"") for cells in sheets.values()]
 
 	def head(offsets: list[int]) -> bytes:
-		listed = b"".join(record(0x0085, struct.pack("<IHB", at, 0, len(name)) + b"\0" + name.encode("latin-1")) for at, name in zip(offsets, sheets))
+		listed = b"".join(record(0x0085, struct.pack("<IH", at, 0) + sheet_name(name)) for at, name in zip(offsets, sheets))
 		return bof(0x0005) + listed + b"".join(sst) + record(0x000A, b"")
 
 	at, offsets = len(head([0] * len(sheets))), []
@@ -38,15 +43,22 @@ def entry(name: str, kind: int, start: int, size: int) -> bytes:
 	return coded.ljust(64, b"\0") + struct.pack("<HBB", len(coded), kind, 1) + struct.pack("<III", FREE, FREE, FREE) + bytes(36) + struct.pack("<IQ", start, size)
 
 
-def compound(stream: bytes) -> bytes:
-	"""An OLE2 file of 512-byte sectors holding the stream `Workbook`: the FAT, the directory, then the stream."""
+def compound(stream: bytes, backwards: bool = False) -> bytes:
+	"""An OLE2 file of 512-byte sectors holding the stream `Workbook`: the FAT, the directory, then the stream, whose
+	sectors lie last to first in the file where backwards is set."""
 	stream = stream.ljust(4096, b"\0")
 	count = -(-len(stream) // 512)
+	sectors = [stream[512 * i : 512 * (i + 1)].ljust(512, b"\0") for i in range(count)]
 	fat = [FATSECT, END] + [3 + i for i in range(count - 1)] + [END]
+	first = 2
+	if backwards:
+		sectors.reverse()
+		fat = [FATSECT, END, END] + [2 + i for i in range(count - 1)]
+		first = count + 1
 	header = bytes.fromhex("D0CF11E0A1B11AE1") + bytes(16) + struct.pack("<HHHHH", 0x3E, 3, 0xFFFE, 9, 6) + bytes(10)
 	header += struct.pack("<IIIIIIII", 1, 1, 0, 4096, END, 0, END, 0) + struct.pack("<109I", 0, *[FREE] * 108)
-	directory = (entry("Root Entry", 5, END, 0) + entry("Workbook", 2, 2, len(stream))).ljust(512, b"\0")
-	return header + struct.pack("<128I", *fat, *[FREE] * (128 - len(fat))) + directory + stream.ljust(count * 512, b"\0")
+	directory = (entry("Root Entry", 5, END, 0) + entry("Workbook", 2, first, len(stream))).ljust(512, b"\0")
+	return header + struct.pack("<128I", *fat, *[FREE] * (128 - len(fat))) + directory + b"".join(sectors)
 
 
 def shared(*strings: bytes) -> bytes:
@@ -80,6 +92,40 @@ class Rows(unittest.TestCase):
 		data = compound(book({"A": [label(0, 0, 0)], "B": [label(0, 0, 1)]}, [shared(text("Ana"), text("Luis"))]))
 		self.assertEqual(list(xls.rows(data, "B")), [["Luis"]])
 		self.assertEqual(list(xls.rows(data)), [["Ana"]])
+
+	def test_reads_a_stream_of_many_sectors_in_the_order_the_fat_chains_them(self) -> None:
+		cells = [label(row, 0, row) for row in range(300)]
+		data = compound(book({"A": cells}, [shared(*[text(f"name {row}") for row in range(300)])]), backwards=True)
+		self.assertEqual(list(xls.rows(data)), [[f"name {row}"] for row in range(300)])
+
+	def test_reads_a_table_as_excel_writes_it(self) -> None:
+		"""More uses than strings, formatting runs and phonetic data after a string, a header split between two records,
+		and characters split twice, the second time narrow after wide."""
+		formatted = struct.pack("<HBHI", 3, 0x0C, 2, 6) + b"Ana" + bytes(2 * 4) + bytes(6)
+		head = struct.pack("<II", 9, 3) + formatted + struct.pack("<H", 6)
+		middle = struct.pack("<B", 1) + "Łó".encode("utf-16-le")
+		last = b"\x00dzki" + text("Sanz")
+		table = record(0x00FC, head) + record(0x003C, middle) + record(0x003C, last)
+		data = compound(book({"A": [label(0, 0, 0), label(0, 1, 1), label(0, 2, 2)]}, [table]))
+		self.assertEqual(list(xls.rows(data)), [["Ana", "Łódzki", "Sanz"]])
+
+	def test_reads_an_rk_that_holds_a_double(self) -> None:
+		def rk(col: int, value: float, hundredths: int) -> bytes:
+			packed = struct.unpack("<Q", struct.pack("<d", value))[0] >> 32 | hundredths
+			return record(0x027E, struct.pack("<HHHI", 0, col, 0, packed))
+
+		data = compound(book({"A": [rk(0, 1.5, 0), rk(1, 250.0, 1)]}, [shared()]))
+		self.assertEqual(list(xls.rows(data)), [["1.5", "2.5"]])
+
+	def test_reads_a_sheet_named_outside_latin_1(self) -> None:
+		data = compound(book({"A": [label(0, 0, 0)], "Łódź": [label(0, 0, 1)]}, [shared(text("Ana"), text("Luis"))]))
+		self.assertEqual(xls.sheet_names(data), ["A", "Łódź"])
+		self.assertEqual(list(xls.rows(data, "Łódź")), [["Luis"]])
+
+	def test_reads_a_workbook_with_no_shared_strings_and_a_continued_record_of_another_kind(self) -> None:
+		number = record(0x0203, struct.pack("<HHHd", 0, 0, 0, 7.0))
+		data = compound(book({"A": [number]}, [record(0x00EB, b"ab"), record(0x003C, b"cd")]))
+		self.assertEqual(list(xls.rows(data)), [["7"]])
 
 	def test_refuses_a_file_that_is_not_a_compound_file(self) -> None:
 		with self.assertRaisesRegex(ValueError, "not an xls"):
