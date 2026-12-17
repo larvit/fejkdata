@@ -3,7 +3,7 @@ import unittest
 
 import xls
 
-END, FATSECT, FREE = 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFF
+END, FATSECT, DIFSECT, FREE = 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFF
 
 
 def record(kind: int, body: bytes) -> bytes:
@@ -44,21 +44,34 @@ def entry(name: str, kind: int, start: int, size: int) -> bytes:
 
 
 def compound(stream: bytes, backwards: bool = False) -> bytes:
-	"""An OLE2 file of 512-byte sectors holding the stream `Workbook`: the FAT, the directory, then the stream, whose
-	sectors lie last to first in the file where backwards is set."""
+	"""An OLE2 file of 512-byte sectors holding the stream `Workbook`: the FAT, any DIFAT sectors listing FAT sectors
+	past the header's 109, the directory, then the stream, whose sectors lie last to first in the file where backwards
+	is set."""
 	stream = stream.ljust(4096, b"\0")
 	count = -(-len(stream) // 512)
+	fats, difats = 1, 0
+	while fats * 128 < fats + difats + 1 + count:
+		fats += 1
+		difats = -(-max(0, fats - 109) // 127)
+	directory_at = fats + difats
 	sectors = [stream[512 * i : 512 * (i + 1)].ljust(512, b"\0") for i in range(count)]
-	fat = [FATSECT, END] + [3 + i for i in range(count - 1)] + [END]
-	first = 2
+	chained = [directory_at + 2 + i for i in range(count - 1)] + [END]
+	first = directory_at + 1
 	if backwards:
 		sectors.reverse()
-		fat = [FATSECT, END, END] + [2 + i for i in range(count - 1)]
-		first = count + 1
+		chained = [END] + [directory_at + 1 + i for i in range(count - 1)]
+		first = directory_at + count
+	fat = [FATSECT] * fats + [DIFSECT] * difats + [END] + chained
+	listed = list(range(fats))
+	difat = b""
+	for i in range(difats):
+		more = listed[109 + 127 * i : 109 + 127 * (i + 1)]
+		difat += struct.pack("<128I", *more, *[FREE] * (127 - len(more)), fats + i + 1 if i + 1 < difats else END)
 	header = bytes.fromhex("D0CF11E0A1B11AE1") + bytes(16) + struct.pack("<HHHHH", 0x3E, 3, 0xFFFE, 9, 6) + bytes(10)
-	header += struct.pack("<IIIIIIII", 1, 1, 0, 4096, END, 0, END, 0) + struct.pack("<109I", 0, *[FREE] * 108)
+	header += struct.pack("<IIIIIIII", fats, directory_at, 0, 4096, END, 0, fats if difats else END, difats)
+	header += struct.pack("<109I", *listed[:109], *[FREE] * (109 - min(fats, 109)))
 	directory = (entry("Root Entry", 5, END, 0) + entry("Workbook", 2, first, len(stream))).ljust(512, b"\0")
-	return header + struct.pack("<128I", *fat, *[FREE] * (128 - len(fat))) + directory + b"".join(sectors)
+	return header + struct.pack(f"<{128 * fats}I", *fat, *[FREE] * (128 * fats - len(fat))) + difat + directory + b"".join(sectors)
 
 
 def shared(*strings: bytes) -> bytes:
@@ -98,13 +111,17 @@ class Rows(unittest.TestCase):
 		data = compound(book({"A": cells}, [shared(*[text(f"name {row}") for row in range(300)])]), backwards=True)
 		self.assertEqual(list(xls.rows(data)), [[f"name {row}"] for row in range(300)])
 
+	def test_reads_a_file_whose_fat_sectors_are_listed_past_the_header(self) -> None:
+		stream = book({"A": [label(0, 0, 0)]}, [shared(text("Ana"))]).ljust(7_200_000, b"\0")
+		self.assertEqual(list(xls.rows(compound(stream, backwards=True))), [["Ana"]])
+
 	def test_reads_a_table_as_excel_writes_it(self) -> None:
 		"""More uses than strings, formatting runs and phonetic data after a string, a header split between two records,
 		and characters split twice, the second time narrow after wide."""
 		formatted = struct.pack("<HBHI", 3, 0x0C, 2, 6) + b"Ana" + bytes(2 * 4) + bytes(6)
 		head = struct.pack("<II", 9, 3) + formatted + struct.pack("<H", 6)
-		middle = struct.pack("<B", 1) + "Łó".encode("utf-16-le")
-		last = b"\x00dzki" + text("Sanz")
+		middle = struct.pack("<B", 1) + "Łódz".encode("utf-16-le")
+		last = b"\x00ki" + text("Sanz")
 		table = record(0x00FC, head) + record(0x003C, middle) + record(0x003C, last)
 		data = compound(book({"A": [label(0, 0, 0), label(0, 1, 1), label(0, 2, 2)]}, [table]))
 		self.assertEqual(list(xls.rows(data)), [["Ana", "Łódzki", "Sanz"]])
