@@ -41,14 +41,16 @@
 | 471 | 0.10.0 |  | decision | **Prove each shipped module in its own test package, so the test cache skips the data that didn't change.** | 2 | 2 | 1 | 3 | 4 | code health by 2, 1 by 1 | 37.4 |
 | 534 | 0.10.0 |  | owner | **Reach the comprehension floor: lift Locality so the rule that a name keeps one pick has one home that render and the name fence both call, and render reaches each child only through the edges the fences walk.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
-| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b |  | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
-| 01a2832c-013b-72cd-9bf8-92a5b1595bac | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b |  | **Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.** | 3 | 2 | 2 | 5 | 5 | 6 by 1, code health by 1 | 11.7 |
+| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
+| 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
+| 01a2832c-013b-72cd-9bf8-92a5b1595bac | 0.10.0 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | decision | **Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.** | 3 | 2 | 2 | 5 | 5 | 6 by 1, code health by 1 | 11.7 |
 | 01a27ef8-e598-75d9-8661-545392b8b1c6 | 0.10.0 |  |  | **Say in the README's `{egn(x,d)}` row that a `date` call loads only where its fixed bounds lie within 1800 to 2099.** | 1 | 2 | 1 | 2 | 1 | 7 by 1 | 6.5 |
 | 832 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 244 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
+| 01a283f9-06c7-77e0-99c2-b023328ed62e | 0.11.0 |  |  | **Move the weighing of a unique column out of `fence` into a package named for what it weighs, so `fence` holds only checks that refuse a template.** | 3 | 1 | 2 | 4 | 5 | code health by 3 | 30.0 |
 | 326 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 618 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 624 | 0.11.0 |  |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -414,7 +416,7 @@ Touches:
 
 Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. Two paths may print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527. The load weighs each path as a value of its own, so it admits a run that stops at a row with no new value in 101 draws, against goal 6.4.
 
-The question, for the human: the item this was split from promised that no admitted run stops mid-run, and that cannot hold in full. The load can weigh by text where it can list the texts: the cells of one column, which covers the street example, or one transform of listed values. It cannot where a column joins several parts, such as `sv_SE`'s email `{first}{sep}{last}{n}` with an empty `sep`, since two different picks may join to one text and listing every joined text costs the product of the parts. Refusing every such column would refuse each locale's email, which the decision "`unique` is the one word ..." promises a large run. Recommended: weigh by text where the texts can be listed, and keep the documented mid-run stop for joined texts only, with the README's "Unique" list and the decision's sentence narrowed to that one case. The other choice is to refuse at load every unique column that joins more than one drawn part.
+The question, for the human: the item this was split from promised that no admitted run stops mid-run, and that cannot hold in full. The load can weigh by text where it can list the texts: the cells of one column, which covers the street example, or one transform of listed values. It cannot where a column joins several parts, such as `sv_SE`'s email `{first}{sep}{last}{n}` with an empty `sep`, since two different picks may join to one text and listing every joined text costs the product of the parts. Refusing every such column would refuse each locale's email, and the decision "`unique` is the one word ..." promises that a large run of emails finishes. Recommended: weigh by text where the texts can be listed, and keep the documented mid-run stop for joined texts only, with the README's "Unique" list and the decision's sentence narrowed to that one case. The other choice is to refuse at load every unique column that joins more than one drawn part.
 
 Blocked by the item it was split from, which rewrites the weighing this one extends. Which functions change is not predictable before that rewrite lands, so the list names whole files.
 
@@ -490,6 +492,25 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `README.md`: `### Unique` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a283f9-05f5-75ff-9742-ad64d229fed9. Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.
+
+Found on 2026-12-17 by the review of item 01a27e45-6915-74a7-8d7e-0a98eb02e81b. `countFiltered` in `internal/engine/fence/unique.go` spreads such a draw evenly over the texts the clause may print and its fallback (`poolCount.evenly`), as it did before that item. A draw is less even: `{word.noun where length n to 6}` prints only the texts of the length the name `n` holds, and `{word.noun where not containing k else 'x'}` prints the fallback as often as `k`'s texts leave nothing. So the likeliest values can hold more of a draw than the load counts, and a run the load lets through can stop midway on a duplicate.
+
+Weigh the clause for each value the name can hold, by the name's odds, as item 01a2832c-000e-7774-a933-51eee09fca62 weighs two reads of one name together; that item's joint weighing comes first. Where the joint weighing is too large to count, weigh a bound, as `not <name>` does (`takenBeside`, `fallbackWeight`), never an even spread. Then drop the clause from the README's list of reads the load can judge too kindly (`### Unique`), from `WeighPool`'s and `Held`'s docs, and from the decision "`unique` is the one word for …" in `docs/decisions.md`.
+
+A test compares the weighed share with the values a seeded run prints, for a length end read from a name, for `not containing <name>`, and for each with an `else`.
+
+The change touches the places `poolCount.count` and `WeighPool` that the comprehension seats found hard: make them easier to read.
+
+Touches:
+
+- `internal/engine/fence/unique.go`: `countFiltered`, `evenly`, `WeighPool` (small), `Held` (small)
+- `internal/engine/fence/odds.go`
+- `internal/engine/fence/unique_pool_count_test.go`
+- `uniquerows_test.go`
+- `README.md`: `### Unique` (small)
+- `docs/decisions.md`
 
 ### 01a2832c-013b-72cd-9bf8-92a5b1595bac. Weigh a unique column's read under `/dataset` by the rows the other template printed, so a child of a one-row parent is refused at load where its column has one value.
 
@@ -581,6 +602,24 @@ Touches:
 - `DATA-LICENSES.md`: `new sections` (small)
 - `data-listing/kinds-and-sources.tsv`: lines 168-168, `new rows` (small)
 - `README.md`: `### Locale categories` (small), `### Locale pages` (small), `## Development` (small)
+
+### 01a283f9-06c7-77e0-99c2-b023328ed62e. Move the weighing of a unique column out of `fence` into a package named for what it weighs, so `fence` holds only checks that refuse a template.
+
+Found on 2026-12-17 by the stability review of item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, at the place `WeighPool` that the comprehension seats found hard: a probability model lives under the name `fence`. `internal/engine/fence/unique.go`, `odds.go` and `namesread.go` count the values a node prints and the odds of each path; no file of them refuses anything, and `uniquerows.go` at the root does the refusing. That item's change added more of the model there (`descent`, `firstRow`, `rowRead`, `mixture`).
+
+Move the three files and their tests to a package of their own under `internal/engine/`, named for what it holds, such as `pool`, with a package doc that says what it weighs exactly, what as a bound and what too kindly; `WeighPool`'s doc then shrinks to its own contract. Keep what `fence` reads of it behind the exported names it has today (`WeighPool`, `Pool`, `Held`, and the count the fences use). Behaviour doesn't change: the tests move unchanged.
+
+It ships after the items that still change the weighing (01a2832c-000e-7774-a933-51eee09fca62 and the where-clause item filed beside this one), so they don't conflict with the move; it is scored, not blocked, so it may also go first where they wait.
+
+Touches:
+
+- `internal/engine/fence/unique.go`
+- `internal/engine/fence/odds.go`
+- `internal/engine/fence/namesread.go`
+- `internal/engine/fence/unique_pool_count_test.go`
+- `internal/engine/fence/odds_test.go`
+- `uniquerows.go`
+- `AGENTS.md`
 
 ### 326. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
