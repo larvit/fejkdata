@@ -362,7 +362,7 @@ fo_FO.person.sex	real	Statistics Faroe Islands' population table
 fo_FO.ptal	valid	the check digit; no test series is published
 fo_FO.ptal.birth	invented	the year's weights are Statistics Faroe Islands' age bands; the day is drawn evenly
 fo_FO.sex	real	Statistics Faroe Islands' population table
-fo_FO.sex-digit	valid	the check digit; no test series is published
+fo_FO.sex-digit	valid	1 for a man and 2 for a woman, written by hand; ptal draws a check digit of that sex's parity
 fo_FO.title	real	hand-written
 fr_FR.address	real, invented	real commune, postal code and street from INSEE and BAN; the house number is invented
 fr_FR.address.locality	real	INSEE's populations file and the Base Adresse Nationale
