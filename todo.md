@@ -19,8 +19,7 @@
 | 01a281b8-4a47-7419-8675-94b035134c11 | 0.10.0 |  | question | **Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.** | 1 | 2 | 2 | 3 | 1 |  | 0.0 |
 | 783 | 0.10.0 |  |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
-| 572 | 0.10.0 |  |  | **Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.** | 2 | 1 | 1 | 2 | 4 | 1 by 4, 4.1 by 1 | 19.2 |
-| 589 | 0.10.0 | 572 |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
+| 589 | 0.10.0 |  |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
@@ -222,7 +221,7 @@
 | 32 | 0.12.0 |  |  | **Add `misc.browser` as the parent of `misc.useragent`, so `misc.browser[Chrome].useragent` resolves.** | 2 | 1 | 1 | 2 | 3 | 1 by 1, 3 by 2 | 16.2 |
 | 264 | 0.12.0 |  |  | **Add `misc.programminglanguage`, `misc.os`, `misc.database`'s columns, types and engines, and `misc.fileext`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3 by 2 | 16.2 |
 | 268 | 0.12.0 |  |  | **Add `misc.lorem`, `hacker`, `hipster`, `catchphrase`, `buzzword` and `quote`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3 by 2 | 16.2 |
-| 573 | 0.12.0 | 570, 571, 572 |  | **Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 2 | 15.7 |
+| 573 | 0.12.0 | 570, 571 |  | **Map each falsehood about names, addresses, emails, dates and text to the path that tests it in `docs/edge-cases.md`, and show in the README how to mix odd values in.** | 1 | 2 | 1 | 2 | 2 | 1.1 by 2 | 15.7 |
 | 387 | 0.12.0 |  |  | **Let a template draw a number from a bounded normal distribution, so durations and start times cluster without weighted ranges.** | 2 | 1 | 2 | 3 | 3 | 2.1 by 3 | 15.6 |
 | 29 | 0.12.0 |  |  | **Let a path go from a selected row into the template beside its family: `geo.US.locality[1714000].address`.** | 3 | 1 | 2 | 4 | 4 | 2.1 by 2, 5 by 3 | 15.6 |
 | 23 | 0.12.0 |  |  | **Give every other shipped category that could reach something real a path that never does.** | 2 | 2 | 2 | 4 | 5 | 1 by 2, 4.2 by 6 | 15.6 |
@@ -430,21 +429,6 @@ Touches:
 - `shipped_data_test.go`
 - `shipped_test.go`
 - `unique_column_test.go`
-
-### 572. Ship the Big List of Naughty Strings by kind, with Unicode edge cases, complex emoji and text that looks like another type.
-
-Check the list's licence and add it to `DATA-LICENSES.md`. Unicode: decomposed accents, zero-width, right-to-left, astral, `İ` and `ı`, `ß`, lookalikes, odd spaces. Emoji: skin tones, flags, joined families, keycaps. Lookalikes: `null`, `true`, `=1+1`, `1/2`, `MARCH1`. A tab, line break or NUL needs an escape in a TSV cell, or a JSON category. Rows with brackets or quotes need item 166 where the cell is a key. A test renders every row through each format that can carry it and reads it back, and checks the refusal or the folding in the others.
-
-Touches:
-
-- `data-import/naughty.py`
-- `data/misc/edge-string.json`
-- `data/misc/edge-string.tsv`
-- `data/misc/.fejkdata.json`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `format_test.go`
-- `docs/locales/misc.md`
-- `DATA-LICENSES.md`: `new sections at the end` (small)
 
 ### 589. Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.
 
