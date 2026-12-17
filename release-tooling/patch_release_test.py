@@ -7,11 +7,13 @@ import subprocess
 import tempfile
 import unittest
 import urllib.error
+import uuid
 from contextlib import redirect_stderr, redirect_stdout
 from typing import Any
 from unittest import mock
 
 import changelog
+import file_vulnerabilities
 import go_release_notes
 import patch_release
 import publish_release
@@ -74,7 +76,10 @@ def report(*ids: str, module: str = "stdlib", version: str = "v1.27.1") -> str:
 	return "\n".join(json.dumps(m) for m in messages)
 
 
-TODO = """# todo
+PLANNED_ID = "01a27f28-ea7d-7347-b13a-b02610e13f05"
+FILED_ID = "01a27f28-ea7d-7347-b13a-b02610e13f07"
+
+TODO = f"""# todo
 
 ## Scoring
 
@@ -82,17 +87,15 @@ TODO = """# todo
 
 `Bar = 1`
 
-`Next ID = 7`
-
 ## Items
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 5 | 0.2.0 |  |  | **Add a thing.** | 2 | 2 | 2 | 4 | 2 | 1.1 by 7 | 17.9 |
+| {PLANNED_ID} | 0.2.0 |  |  | **Add a thing.** | 2 | 2 | 2 | 4 | 2 | 1.1 by 7 | 17.9 |
 
 ## Details
 
-### 5. Add a thing.
+### {PLANNED_ID}. Add a thing.
 
 Why.
 """
@@ -415,6 +418,9 @@ class Plan(Repository):
 		git("tag", "v0.1.1")
 		git("checkout", "-q", "-")
 		self.write(("todo.md", TODO))
+		minted = mock.patch.object(file_vulnerabilities, "uuid7", return_value=uuid.UUID(FILED_ID))
+		minted.start()
+		self.addCleanup(minted.stop)
 
 	def plan(self, *ids: str, last: str = "v0.1.1") -> int:
 		self.write(("report.json", report(*ids).replace("v1.27.1", "v1.27.2")))
@@ -423,18 +429,18 @@ class Plan(Repository):
 
 	def test_files_under_the_next_patch_and_reconciles_the_last_release(self) -> None:
 		self.assertEqual(self.plan("GO-2026-0009"), 0)
-		self.assertIn("\n| 7 | 0.1.2 |  | security |", self.read("todo.md"))
+		self.assertIn(f"\n| {FILED_ID} | 0.1.2 |  | security |", self.read("todo.md"))
 		self.assertEqual(self.read("CHANGELOG.md"), MAIN.replace("## 0.1.0", SECTION + "## 0.1.0"))
 
 	def test_files_while_goreleaser_yaml_names_its_systems_in_another_shape(self) -> None:
 		self.write(("release-tooling/goreleaser.yaml", "builds:\n  - goos:\n      - linux\n    goarch: [amd64]\n"))
 		self.assertEqual(self.plan("GO-2026-0009"), 0)
-		self.assertIn("\n| 7 | 0.1.2 |  | security |", self.read("todo.md"))
+		self.assertIn(f"\n| {FILED_ID} | 0.1.2 |  | security |", self.read("todo.md"))
 
 	def test_records_a_fixed_item_under_unreleased(self) -> None:
 		self.plan("GO-2026-0009")
 		self.plan()
-		self.assertNotIn("\n| 7 |", self.read("todo.md"))
+		self.assertNotIn(f"\n| {FILED_ID} |", self.read("todo.md"))
 		self.assertIn(
 			"### Security\n\n- The binaries no longer carry Go 1.27.2's known vulnerabilities: GO-2026-0009 (CVE-2026-0009).\n\n## 0.1.1",
 			self.read("CHANGELOG.md"),
@@ -460,7 +466,7 @@ class Plan(Repository):
 		self.write(("Dockerfile", DOCKERFILE.format("1.28.0")))
 		with mock.patch.object(go_release_notes, "fetch", side_effect=ValueError("cannot read Go 1.28's release notes")):
 			self.assertEqual(self.plan(), 0)
-		self.assertNotIn("\n| 7 |", self.read("todo.md"))
+		self.assertNotIn(f"\n| {FILED_ID} |", self.read("todo.md"))
 		self.assertIn("### Security\n\n- The binaries no longer carry Go 1.27.2's known vulnerabilities: GO-2026-0009", self.read("CHANGELOG.md"))
 		self.assertNotIn("### Breaking", self.read("CHANGELOG.md"))
 
