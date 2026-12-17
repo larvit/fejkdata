@@ -3040,6 +3040,45 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
+<summary><code>ro_RO</code>, 31 paths</summary>
+
+| Path | Kind | Example | Source |
+|---|---|---|---|
+| `ro_RO.cnp` | valid | `5041213096449` | the check digit; no test series is published |
+| `ro_RO.cnp.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
+| `ro_RO.first-name` | real | `Virgil` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.first-name.count` | real | `12700` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.first-name.name` | real | `Virgil` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.first-name.sex` | real | `m` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.last-name` | real | `Zaharescu` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.last-name.count` | real | `10102` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.last-name.name` | real | `Zaharescu` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.person` | real, invented | `Emanuel Ștefan` | real first and last names from the locale's name tables; the pairing is invented |
+| `ro_RO.person.first` | real | `Raul` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.person.last` | real | `Rafailă` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.person.prefix` | real | `Dr. ` | hand-written |
+| `ro_RO.person.sex` | real | `bărbat` | Eurostat's table demo_pjan |
+| `ro_RO.sex` | real | `bărbat` | Eurostat's table demo_pjan |
+| `ro_RO.sex-digit` | valid | `2` | the check digit; no test series is published |
+| `ro_RO.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
+| `ro_RO.sex-digit.sex` | valid | `f` | the check digit; no test series is published |
+| `ro_RO.sex.code` | real | `m` | Eurostat's table demo_pjan |
+| `ro_RO.sex.count` | real | `9290534` | Eurostat's table demo_pjan |
+| `ro_RO.sex.first-name` | real | `Romeo` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.sex.first-name.count` | real | `13608` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.sex.first-name.name` | real | `Romeo` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.sex.first-name.sex` | real | `m` | a language model's recall of names common in Romania, not checked against a register |
+| `ro_RO.sex.name` | real | `bărbat` | Eurostat's table demo_pjan |
+| `ro_RO.sex.sex-digit` | valid | `1` | the check digit; no test series is published |
+| `ro_RO.sex.sex-digit.digit` | valid | `1` | the check digit; no test series is published |
+| `ro_RO.sex.sex-digit.sex` | valid | `m` | the check digit; no test series is published |
+| `ro_RO.title` | real | `Ing.` | hand-written |
+| `ro_RO.title.name` | real | `Ing.` | hand-written |
+| `ro_RO.title.share` | real | `1` | hand-written |
+
+</details>
+
+<details>
 <summary><code>sk_SK</code>, 36 paths</summary>
 
 | Path | Kind | Example | Source |
