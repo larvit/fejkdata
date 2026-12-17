@@ -101,6 +101,63 @@ func TestUniqueColumnOfAnotherTemplatesRowsHoldsOnlyTheValuesThoseRowsPrinted(t 
 	})
 }
 
+func TestUniqueColumnFilteringAnotherTemplatesRowsCountsEachTextOnce(t *testing.T) {
+	for name, column := range map[string]string{
+		"a where clause":            `{/dataset.parent.v where length 1}`,
+		"a draw bound to a name":    `{/dataset.parent.v where length 1 as x}{x}`,
+		"a length that a name sets": `{/one as k}{/dataset.parent.v where length k}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			files := map[string]string{
+				"parent": `{"columns":{"v":"a"}}`,
+				"child":  `{"columns":{"p":{"format":"` + column + `","unique":true}}}`,
+				"one":    `["1"]`,
+			}
+			_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 8}, Emit{Template: "child", Count: 2})
+			wantRefusal(t, err, "child", `"p"`, "1 value", "2 rows")
+			if wrote || errors.Is(err, ErrLoad) {
+				t.Errorf("wrote = %v and the error is %v, want the run refused before the first write, as no failed load of data", wrote, err)
+			}
+		})
+	}
+}
+
+func TestUniqueColumnOfAnotherTemplatesRowsAddsTheWeightsOfRowsPrintingOneText(t *testing.T) {
+	files := map[string]string{
+		"parent": `{"columns":{"id":"{/skewed}"}}`,
+		"skewed": `[{"format":"a","weight":9},"b"]`,
+		"one":    `["1"]`,
+	}
+	parent, _, err := runLines(t, files, Emit{Template: "parent", Count: 40})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var likeliest int
+	for _, line := range parent["parent"] {
+		if line == "a" {
+			likeliest++
+		}
+	}
+	if len(distinct(parent["parent"])) != 2 || likeliest <= 30 {
+		t.Fatalf("the parent printed %q, want two texts, one on more than 30 of the 40 rows: choose another seed", parent["parent"])
+	}
+	// A run deals a column it can list, and a dealt column reads no weight: reading the bound name
+	// makes the plain read's column one it draws again.
+	for name, column := range map[string]string{
+		"a plain read":   `{/one as k}{k}{/dataset.parent.id}`,
+		"a where clause": `{/dataset.parent.id where length 1}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			files["child"] = `{"columns":{"p":{"format":"` + column + `","unique":true}}}`
+			_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 40}, Emit{Template: "child", Count: 2})
+			wantRefusal(t, err, "child", `"p"`)
+			if wrote {
+				t.Error("the run wrote before it was refused")
+			}
+		})
+	}
+}
+
 func plural(n int) string {
 	return string(rune('0'+n)) + " values"
 }
