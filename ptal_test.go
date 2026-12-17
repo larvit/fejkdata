@@ -13,6 +13,7 @@ func TestValidPTalAppliesTheWeightsAndTheCenturyOfTheSerial(t *testing.T) {
 		"160595-515": true, "010100-003": true,
 		"160595-519": false, "160595515": false, "160595-51": false, "160595-5150": false,
 		"16059a-515": false, "310295-000": false, "290200-016": false, "290200-504": true,
+		"011395-007": false, "010095-018": false,
 	} {
 		if got := fejktest.ValidPTal(number); got != want {
 			t.Errorf("ValidPTal(%q) = %v, want %v", number, got, want)
