@@ -1258,8 +1258,9 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 
 ### Shipped data
 
-- **Locales:** the `sv_SE` and `en_US` locales, `bg_BG`'s names, persons and EGNs, `cs_CZ`'s names, persons and rodná čísla, `da_DK`'s names, persons, addresses, CPR numbers, phone numbers, companies, emails and dates, `de_AT`'s names, persons and social insurance numbers, `de_DE`'s names, persons, addresses, Steuer-IDs, phone numbers, companies, emails and dates, `el_CY`'s names, persons and identity card numbers, `el_GR`'s names, persons and AMKAs, `es_ES`'s names, persons and DNIs, `en_GB`'s names, persons, national insurance numbers and phone numbers, `en_IE`'s names, persons and PPS numbers, `et_EE`'s names, persons, isikukoodid, phone numbers, companies, emails, dates and addresses, `hr_HR`'s names, persons and OIBs, `hu_HU`'s names, persons and personal identification numbers, `lt_LT`'s names, persons, asmens kodai, phone numbers, companies, emails, dates and addresses, `lv_LV`'s names, persons, personas kodi, phone numbers, companies, emails, dates and addresses, `mt_MT`'s names, persons and identity card numbers, `nb_NO`'s names, persons,
-  fødselsnummer, phone numbers, companies, emails, dates and addresses, `nn_NO`'s persons, fødselsnummer, phone numbers, companies, emails, dates, addresses, months and weekdays, `fi_FI`'s names, persons, henkilötunnus, phone numbers, companies, emails, dates and addresses, `fo_FO`'s names and persons, `fr_FR`'s names, persons, NIRs, phone numbers, companies, emails, dates and addresses, `fr_LU`'s names, persons and national identification numbers, `is_IS`'s names, persons and kennitölur, `it_IT`'s names, persons and codici fiscali, `kl_GL`'s names, persons and CPR numbers, `nl_BE`'s names, persons and national register numbers, `nl_NL`'s names, persons and BSNs, `pl_PL`'s names, persons and PESELs, `pt_PT`'s names, persons and NIFs, `ro_RO`'s names, persons and CNPs, `sk_SK`'s names, persons and rodná čísla, `sl_SI`'s names, persons and EMŠOs, and `sv_AX`'s names, persons, phone numbers and henkilötunnus, with names weighted by how common they are. Every Swedish postal town ships, and so
+- **Locales:** `sv_SE` and `en_US` carry every common category. Every other locale carries its country's persons,
+  and [Locale categories](#locale-categories) lists what else each one holds, such as ids, phone numbers, companies
+  and addresses. Names are weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
 - **Valid ids:** personnummer and samordningsnummer from Skatteverket's test series, and
@@ -3175,7 +3176,7 @@ A pull request that adds a locale ships, in this order:
    [the paragraph on a change to the shipped data](#development) says.
 5. A raised `base` in `TestNoNewAllocRegression` (`perf_test.go`), where the new manifest paths
    take `New` past its 10% slack.
-6. Its page, `docs/locales/<name>.md`, with a `#` heading naming the folder and a `##` heading per feature; its row in the "Locale pages" table, listing those headings; and its name in the "Locales" bullet of [Shipped data](#shipped-data).
+6. Its page, `docs/locales/<name>.md`, with a `#` heading naming the folder and a `##` heading per feature; its row in the "Locale pages" table, listing those headings; and its line under [Locale categories](#locale-categories).
 7. A `CHANGELOG.md` entry under `Unreleased`.
 8. A [`DATA-LICENSES.md`](DATA-LICENSES.md) entry for each dataset the locale adds.
 
