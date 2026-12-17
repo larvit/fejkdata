@@ -57,23 +57,26 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it, or
 // by a bound no lower than those odds. A row is weighed as the read picks it: drawn over its table,
-// selected, stepped up to from a row, or drawn under any of these, by its share of the rows under
-// its parent row. A where clause that leaves out the text a name reads, and a later member of a
+// selected, or stepped up to from a row. A row drawn under one of these weighs its share of the
+// rows under its parent row. A where clause that leaves out the text a name reads, and a later member of a
 // unique draw, weigh each text by the most a draw can give it, whatever the name reads and the
 // earlier members take. A where clause that reads a length end from a name, or leaves out the texts
 // that hold a name's text, weighs every text it may print and its fallback evenly. A later read of
 // a name weighs as certain where it draws only what earlier reads of the name drew, and as a draw
 // of its own where it draws at a level they don't pass. Such a read may depend on the draws it
-// shares with earlier reads. So its own draw, like an even where clause, can weigh the paths more
-// evenly than a draw does, and make the likeliest paths hold less of a draw than they do.
+// shares with earlier reads. So weighing it alone, like weighing a where clause evenly, can spread
+// the paths more evenly than a draw does, and make the likeliest paths hold less of a draw than
+// they do. A read of another template's rows is weighed by what that template can print, though
+// a draw finds only the values its rows printed.
 func WeighPool(n tree.Node) Pool {
 	return newPoolCount(true).count(n)
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
-// than the share a draw gives those paths, save where WeighPool weighs a read of a name as its own
-// draw, or a where clause evenly.
+// than the share a draw gives those paths, save in the three cases WeighPool's doc ends with: a
+// read of a name weighed as its own draw, a where clause weighed evenly, and a read of another
+// template's rows.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
@@ -123,8 +126,9 @@ func (p poolCount) count(n tree.Node) Pool {
 // of is the count of read a: pinned where a pins its row, and drawn where it draws it, under a
 // parent row where a steps down to it. A name's bind pins no row by itself: {/weighed as k} draws
 // its row, and {/picked[Beta] as k} pins one through its selector, a step of every read of k.
-// The parent row of the row a name holds isn't weighed: another read of the name may print from the
-// same row, and the two are weighed as two draws, so the bound holds whichever row the name holds.
+// The parent row of the row a name holds isn't weighed. Another read of the name may print from the
+// same row, and the two are weighed as two draws. So each row weighs 1 there, a bound that holds
+// whichever row the name holds.
 // todo.md item 01a2832c-000e-7774-a933-51eee09fca62 weighs the two together.
 func (p poolCount) of(a tree.Read) poolCount {
 	p.pinned = slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
@@ -166,7 +170,9 @@ const (
 )
 
 // descentOf is how steps pick the row of their leaf: each step down to the table of a draw adds
-// its generations, back to the first row that no step down leads to.
+// its generations, back to the first row that no step down leads to. A draw under a parent row is
+// the step right after the step down that leads to its table, which is what drawAfter reports as
+// drawnUnder. So the walk goes back two steps at a time: the draw, then its step down.
 func descentOf(steps []tree.PathStep) descent {
 	var d descent
 	at := lastPick(steps)
@@ -486,7 +492,8 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 // clause's length ends, an end that reads a name left open, and what the fallback prints where the
 // clause leaves out a name's string. Where the clause reads a length end from a name, or leaves out
 // the texts that hold a name's string, the load doesn't bound the share a draw gives a text, and
-// spreads the draw evenly, which may be more even than a draw is.
+// spreads the draw evenly, which may be more even than a draw is, until todo.md item
+// 01a283f9-05f5-75ff-9742-ad64d229fed9 weighs the clause together with the name.
 func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	from, to := d.Index().Span(endOr(d.Lo(), 0), endOr(d.Hi(), math.MaxInt))
 	v := Pool{Paths: float64(to - from)}
@@ -738,7 +745,13 @@ func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds 
 // lineWeights weighs each row of rows picked down d: by its share of the rows under its parent row,
 // times what its parent row weighs, and so on up to the line's first row, which firstWeights
 // weighs. The share is taken first, since two weights multiplied may pass the largest number or
-// fall to 0.
+// fall to 0. d.first is a row of the table d.up generations above rows, and of rows itself where
+// d.up is 0. What that row weighs, by d.first.how:
+//
+//	drawnWhole  its own weight in its table
+//	selected    1 for the selector's row, 0 for every other
+//	steppedUp   the weights of the rows under it in d.first.from, the table stepped up from
+//	unweighed   1 for every row, a bound, so bounds is set
 func lineWeights(rows *tree.RowsTable, d descent) (weights []float64, bounds bool) {
 	if d.up == 0 {
 		return firstWeights(rows, d.first)
