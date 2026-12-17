@@ -3489,3 +3489,27 @@ Inherited architect, would restructure first:
 - Shape: `internal/rows/rows.go:508` `DrawIn`: one file of about 600 lines covers parsing, linking, drawing and selecting
 - Shape: `internal/engine/tree/where.go:1` `ValueDraw`: the file is named after one of its two clients, since `unique` reads it too
 - Self-sufficiency: `runrows.go:1` `errReadRows`: its message names a 512 MB limit that exists only under js/wasm
+
+## 2026-12-17T22:29:58Z, PR #715 at 95ebdb6a, against 83e555ec
+
+Ruling: better
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | better | better | better | same | better |
+| Inherited architect | better | same | better | same | better |
+
+Mid A, decided by:
+
+- Navigation, Locality: `internal/moduletest/locale.go:169` `ProveLocale`: each module's expectations sit in its own `module_test.go`, and a failing subtest names the shared test, where the base kept one table every locale shared.
+- Locality, Shape: `internal/moduletest/locale_address.go:85` `localityParents`: a declared `Address.RegionAbbreviated` field replaces a country check inside the address test.
+- Shape: `internal/moduletest/locale_fields.go:40` `fieldMistakes`: named, documented fields replace positional literals, and a wrong field's message names it; `drawsItsLargestMost` reads less truthfully.
+- Locality: `internal/engine/fence/unique.go:773` `countRows`: sets `readFixed` on a shared weighing that `ReadsFixedRow` reads later, a flag set as a side effect of counting.
+- Shape: `internal/engine/fence/unique.go:150` `firstRow`: the file grew from 614 to 960 lines, with far more concepts to hold at once.
+
+Inherited architect, decided by:
+
+- Navigation, Shape: `data/sv_SE/module_test.go:12` `TestModule`: each module's tests sit in its own folder, where the base had one flat folder of about 95 entries.
+- Navigation: `internal/moduletest/locale.go:169` `ProveLocale`: the shared locale checks sit in one package, one file per category, so a failing check names its file.
+- Shape: `internal/engine/fence/unique.go:620` `filteredOdds`: the file holds the whole pool count and weighing and grew from 613 to 959 lines; it did not outweigh the gain in `data/`.
+- Locality: `internal/engine/fence/unique.go:773` `countRows`: `readFixed` reaches its caller only through an embedded weighing, and `WrittenBy`'s order in `internal/engine/sources.go:76` is what makes `RunWrote` true; this offsets the per-module expectations.
