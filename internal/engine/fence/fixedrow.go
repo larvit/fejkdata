@@ -49,7 +49,7 @@ func (p poolCount) fixes(t *tree.Table) bool {
 // nil where n has none.
 func heldColumn(n tree.Node, table *tree.Table) *tree.TableColumn {
 	t, isTemplate := n.(*tree.Template)
-	if !isTemplate || t.Repeat() != 1 {
+	if !isTemplate {
 		return nil
 	}
 	for _, o := range t.Compiled().Ops() {
