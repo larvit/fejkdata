@@ -891,7 +891,12 @@ fo_FO.person.first	string
 fo_FO.person.last	string
 fo_FO.person.prefix	string null
 fo_FO.person.sex	string
+fo_FO.ptal	format "{/fo_FO.sex as s}{ptal(s.sex-digit.digit,birth)}"	reads fo_FO.sex	columns birth
+fo_FO.ptal.birth	string
 fo_FO.sex	format "{name}"	key code	name name	weight count	columns code name count
+fo_FO.sex-digit	format "{digit}"	parent sex	columns sex digit
+fo_FO.sex-digit.digit	string
+fo_FO.sex-digit.sex	string
 fo_FO.sex.code	string
 fo_FO.sex.count	string
 fo_FO.sex.first-name
@@ -899,6 +904,9 @@ fo_FO.sex.first-name.count
 fo_FO.sex.first-name.name
 fo_FO.sex.first-name.sex
 fo_FO.sex.name	string
+fo_FO.sex.sex-digit
+fo_FO.sex.sex-digit.digit
+fo_FO.sex.sex-digit.sex
 fo_FO.title	format "{name}"	key name	weight share	columns name share
 fo_FO.title.name	string
 fo_FO.title.share	string
