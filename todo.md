@@ -15,7 +15,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | question | **Decide what a unique column does where two paths print one text: weigh it by text where the load can list the texts, and keep or end the mid-run stop where it cannot.** | 3 | 2 | 2 | 5 | 5 | 6 by 1 | 1.7 |
-| 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
@@ -383,42 +382,6 @@ Touches:
 - `uniquerows.go`
 - `README.md`: `### Unique` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a280f4-4754-701b-97de-313806b15def. Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.
-
-dev-factory will make the plan check refuse a whole-number item ID, so this plan, 350 rows with a whole-number ID on 2026-12-16, would become unreadable to the loop's tools. On 2026-12-16 the human allowed this project's migration.
-
-Run `todo-item migrate-ids` in the chunk's worktree. It rewrites `todo.md`, `docs/decisions.md`, the comprehension history and the score anchors, and prints one `<number> → <UUID>` line per item: put those lines in the commit's body, under the title "Give each plan item a UUID as its ID". It rewrites nothing else, so the same chunk rewrites each comment and doc line that names an open item by number, such as `todo.md` item 01a2849b-6c75-7224-b7a0-1d68c9929b60 in `cli/dataset.go`, to name its new ID. A line that names a finished item keeps its number, or drops the reference.
-
-Run it only while no other chunk of this project is open: an open chunk's branch, and its finish step, still name items by number. Several chunks were open here on 2026-12-16, so start this one once they have merged or closed, and start no other until it has merged.
-
-The release review of 0.10.0 (#682) may stay open while this runs; the chunk of `item-706`, the chunk of item 01a27e45-6915-74a7-8d7e-0a98eb02e81b and the plan pull request #702 merge first. The review cannot merge while 0.10.0 holds items, so waiting for it would stall the migration. On 2026-12-17 its branch changed none of the four files `migrate-ids` rewrites, and added no line naming an item by number.
-
-Touches:
-- `AGENTS.md`
-- `cli/dataset.go`
-- `cli/template.go`
-- `data-import/geo-de.py`
-- `data-import/geo-fr.py`
-- `data-import/geo-se.py`
-- `data-import/geo-us.py`
-- `data-import/loglevel.py`
-- `data-import/names-ee.py`
-- `data-import/tld.py`
-- `data-import/word-us.py`
-- `data-import/wordtables.py`
-- `data/da_DK/fs.go`
-- `data/et_EE/fs.go`
-- `data/fr_FR/fs.go`
-- `data/geo/SE/fs.go`
-- `data/lt_LT/fs.go`
-- `data/lv_LV/fs.go`
-- `internal/builtinfunc/codicefiscale.go`
-- `internal/builtinfunc/transform.go`
-- `release-tooling/file_vulnerabilities_test.py`
-- `shipped_data_test.go`
-- `shipped_test.go`
-- `unique_column_test.go`
 
 ### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
 
