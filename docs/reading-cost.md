@@ -4782,3 +4782,20 @@ Read most (opens and searches):
 - `compose.yaml` 1
 - `internal/fejktest/generator.go` 1
 - `todo.md` 1
+
+## Reading cost, chunk cbc18c049f43, finished 2026-12-17T03:40:28Z
+
+300984 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 5
+- `data-import/names-mt.py` 2
+- `data-import/recalled_names.py` 2
+- `data-import/sex-population.py` 2
+- `egn_test.go` 2
+- `idoperand_test.go` 2
+- `internal/builtinfunc/builtins.go` 2
+- `internal/builtinfunc/idoperand.go` 2
+- `internal/fejktest/ids.go` 2
+- `CHANGELOG.md` 1
