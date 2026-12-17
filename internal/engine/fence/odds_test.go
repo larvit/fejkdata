@@ -42,7 +42,6 @@ func TestOddsHeldIsTheShareTheLikeliestPathsHold(t *testing.T) {
 		"a seq in a tenth of the draws":     {mix(weighted{certain, 9}, weighted{endless, 1}), 1, 0.9},
 		"an item of weight 0":               {mix(weighted{certain, 3}, weighted{evenOdds(5), 0}, weighted{certain, 1}), 2, 1},
 		"a mixture of even pools":           {mix(weighted{evenOdds(2), 1}, weighted{evenOdds(3), 1}), 3.5, 0.75},
-		"parts whose weights add up to 0":   {mixWithoutWeight(evenOdds(2), evenOdds(2)), 3, 0.75},
 		"no paths":                          {heavy, 0, 0},
 		"a pool beside one that is certain": {certain.times(evenOdds(4)), 3, 0.75},
 	} {
@@ -50,14 +49,6 @@ func TestOddsHeldIsTheShareTheLikeliestPathsHold(t *testing.T) {
 			t.Errorf("%s: held(%v) = %v, want %v", name, c.n, got, c.want)
 		}
 	}
-}
-
-func mixWithoutWeight(parts ...odds) odds {
-	m := mixture{weigh: true}
-	for _, o := range parts {
-		m.add(Pool{Paths: 2, odds: o}, 0)
-	}
-	return m.odds()
 }
 
 func TestOddsOfACountThatDoesNotWeighStayEmpty(t *testing.T) {

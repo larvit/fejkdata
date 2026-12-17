@@ -123,14 +123,11 @@ func (m *mixture) add(v Pool, weight float64) {
 	}
 }
 
-// odds is the mixture's odds. Where the weights add up to 0, as where a selector reads a row of
-// weight 0, it spreads the draw evenly.
+// odds is the mixture's odds.
 func (m *mixture) odds() odds {
 	switch {
 	case !m.weigh:
 		return odds{}
-	case m.total <= 0:
-		return evenOdds(m.paths)
 	case m.bounds:
 		return merged(m.parts)
 	}

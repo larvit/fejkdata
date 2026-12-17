@@ -58,12 +58,14 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it, or
 // by a bound no lower than those odds. A row is weighed as the read picks it: drawn over its table,
 // selected, stepped up to from a row, or drawn under any of these, by its share of the rows under
-// its parent row. A where clause that reads a name, and a later member of a unique draw, weigh each
-// text by the most a draw can give it, whatever the name reads and the earlier members take. A
-// later read of a name weighs as certain where it draws only what earlier reads of the name drew,
-// and as a draw of its own where it draws at a level they don't pass. Such a read may depend on the
-// draws it shares with earlier reads, so its own draw can weigh the paths more evenly than a draw
-// does, and make the likeliest paths hold less of a draw than they do.
+// its parent row. A where clause that leaves out the text a name reads, and a later member of a
+// unique draw, weigh each text by the most a draw can give it, whatever the name reads and the
+// earlier members take. A where clause that reads a length end from a name, or leaves out the texts
+// that hold a name's text, weighs every text it may print and its fallback evenly. A later read of
+// a name weighs as certain where it draws only what earlier reads of the name drew, and as a draw
+// of its own where it draws at a level they don't pass. Such a read may depend on the draws it
+// shares with earlier reads. So its own draw, like an even where clause, can weigh the paths more
+// evenly than a draw does, and make the likeliest paths hold less of a draw than they do.
 func WeighPool(n tree.Node) Pool {
 	return newPoolCount(true).count(n)
 }
@@ -71,7 +73,7 @@ func WeighPool(n tree.Node) Pool {
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
 // than the share a draw gives those paths, save where WeighPool weighs a read of a name as its own
-// draw.
+// draw, or a where clause evenly.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
@@ -231,19 +233,6 @@ const (
 	pinnedRow               // fixed by a selector or by a step up to a parent row
 )
 
-// reachOf is how steps reach the row of their leaf: by the last step that picks a row.
-func reachOf(steps []tree.PathStep) reach {
-	for i := len(steps) - 1; i >= 0; i-- {
-		switch steps[i].Kind {
-		case tree.StepSelect, tree.StepParent:
-			return pinnedRow
-		case tree.StepDraw:
-			return drawAfter(steps[:i])
-		}
-	}
-	return drawnOver
-}
-
 // drawAfter is how a draw reaches its row after steps: under the parent row a step down starts
 // from, or at the row a selector or a step up pins, which the draw returns.
 func drawAfter(steps []tree.PathStep) reach {
@@ -336,16 +325,13 @@ func (a Pool) times(b Pool) Pool {
 // countTemplate counts what t's ops print side by side. A repeat of 0 prints one text, the empty
 // one. A repeat of a seq prints a new value each time, and weighs as its first iteration, which
 // holds as much of a draw in its likeliest values as the whole text, or more. A table's format
-// reads its row's columns from one row, so they are counted together, row by row.
+// prints its row's columns from one row, so the ops that read them are counted together.
 func (p poolCount) countTemplate(t *tree.Template) Pool {
 	if t.Repeat() == 0 {
 		return p.one()
 	}
-	v := p.one()
 	table, reads, others := formatReads(t)
-	if len(reads) > 0 {
-		v = p.countRows(table, reads)
-	}
+	v := p.countRowReads(table, reads)
 	for _, o := range others {
 		v = v.times(p.countOp(o))
 	}
@@ -355,21 +341,66 @@ func (p poolCount) countTemplate(t *tree.Template) Pool {
 	return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
 }
 
-// formatReads splits t's ops into reads, the columns each read of a column of table's row may
-// print, where t is the format of table, and others, every other op but literal text.
-func formatReads(t *tree.Template) (table *tree.Table, reads [][]*tree.TableColumn, others []tree.Op) {
+// formatReads splits t's ops into reads, those that may print a column of table's row, where t is
+// the format of table, and others, every other op but literal text.
+func formatReads(t *tree.Template) (table *tree.Table, reads []rowRead, others []tree.Op) {
 	table = formatOf(t)
 	for _, o := range t.Compiled().Ops() {
 		if o.Token().Kind == grammar.LiteralRun {
 			continue
 		}
-		if columns := ownColumns(table, o); columns != nil {
-			reads = append(reads, columns)
+		if r, readsRow := rowReadOf(table, &o); readsRow {
+			reads = append(reads, r)
 			continue
 		}
 		others = append(others, o)
 	}
 	return table, reads, others
+}
+
+// rowRead is an op of a table's format that may print a column of the format's row. A draw picks
+// one of its alternatives, each as likely as another: own holds those that print a column of the
+// row, and free the reads of anything else.
+type rowRead struct {
+	own  []*tree.TableColumn
+	free []tree.Read
+}
+
+// rowReadOf is o as a rowRead of t, where o may print a column of t's row: through a read of the
+// column, or through a transform of it, which prints one text for each text of the cell.
+func rowReadOf(t *tree.Table, o *tree.Op) (r rowRead, readsRow bool) {
+	if t == nil {
+		return rowRead{}, false
+	}
+	for _, a := range printedReads(o) {
+		if c := ownColumn(t, a); c != nil {
+			r.own = append(r.own, c)
+		} else {
+			r.free = append(r.free, a)
+		}
+	}
+	return r, len(r.own) > 0
+}
+
+// printedReads is the reads o prints one of: its alternatives, or a transform's one operand.
+func printedReads(o *tree.Op) []tree.Read {
+	switch tok := o.Token(); {
+	case tok.Kind == grammar.PathRead:
+		return o.Alternatives()
+	case tok.Kind == grammar.BuiltinCall && builtinfunc.IsTransform(tok.Fn):
+		return o.Operands()
+	}
+	return nil
+}
+
+// ownColumn is the column of t's row that a reads, or nil where a reads anything else. A column is
+// read by its name: a path through a reference, even to t itself, draws another row.
+func ownColumn(t *tree.Table, a tree.Read) *tree.TableColumn {
+	c, isColumn := t.FormatTemplate().Fields()[a.Head()].(*tree.TableColumn)
+	if !isColumn || len(a.Tail()) > 0 {
+		return nil
+	}
+	return c
 }
 
 // formatOf is the table whose format t is, or nil.
@@ -453,14 +484,36 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 
 // countFiltered counts what member member of d's draw prints, counted from 1: the texts between the
 // clause's length ends, an end that reads a name left open, and what the fallback prints where the
-// clause reads a name.
+// clause leaves out a name's string. Where the clause reads a length end from a name, or leaves out
+// the texts that hold a name's string, the load doesn't bound the share a draw gives a text, and
+// spreads the draw evenly, which may be more even than a draw is.
 func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	from, to := d.Index().Span(endOr(d.Lo(), 0), endOr(d.Hi(), math.MaxInt))
-	v := Pool{Paths: float64(to - from), odds: p.filteredOdds(d, from, to, member)}
+	v := Pool{Paths: float64(to - from)}
+	if d.Lo().Read() != nil || d.Hi().Read() != nil || len(d.Strings().NotContaining()) > 0 {
+		return p.evenly(d, v)
+	}
+	v.odds = p.filteredOdds(d, from, to, member)
 	if !d.MayFallBack() {
 		return v
 	}
-	return p.withFallback(d.Fallback(), v)
+	return p.withFallback(d.Fallback(), v, fallbackWeight(d, from, to, member))
+}
+
+// evenly counts v, what d's texts print, beside what d's fallback prints where d may fall back, and
+// spreads a draw evenly over them all.
+func (p poolCount) evenly(d *tree.ValueDraw, v Pool) Pool {
+	if d.MayFallBack() {
+		other := p.countFallback(d.Fallback())
+		if other.Doubt != "" {
+			return other
+		}
+		v.Paths += other.Paths
+	}
+	if p.weigh {
+		v.odds = evenOdds(v.Paths)
+	}
+	return v
 }
 
 // endOr is the length e holds, or n where e reads it from a name.
@@ -472,36 +525,49 @@ func endOr(e tree.LengthEnd, n int) int {
 }
 
 // filteredOdds weighs the texts of d's index from from to to, as member member of d's draw prints
-// them. A draw takes a text by its share of the odds of the texts that pass and that no earlier
-// member took. The load doesn't know what a name reads, nor which texts the earlier members took,
-// so it weighs each text by the largest share a draw can give it: its odds over those of the
-// narrowest span of lengths that holds it, less the likeliest other texts, one for each string
-// the clause leaves out by a name and one for each earlier member. Where the clause leaves out the
-// texts that contain a name's string, any text may be the only one left, and weighs 1. Where the
-// clause reads no name and the member is the first, the share is the text's odds in a draw.
+// them, where d's length ends are fixed. A draw takes a text by its share of the odds of the texts
+// that pass and that no earlier member took. The load doesn't know what a name reads, nor which
+// texts the earlier members took, so it weighs each text by the largest share a draw can give it:
+// its odds over those of the span, less the most that takenBeside says the others can take.
 func (p poolCount) filteredOdds(d *tree.ValueDraw, from, to, member int) odds {
 	if !p.weigh {
 		return odds{}
 	}
 	x := d.Index()
-	taken := likeliestOf(x, from, to, len(d.Strings().Not())+member-1)
+	span := x.Before(to) - x.Before(from)
+	taken := takenBeside(d, from, to, member)
 	parts := make([]oddsBucket, 0, to-from)
 	for i := from; i < to; i++ {
-		top := 1.0
-		if len(d.Strings().NotContaining()) == 0 {
-			top = x.Odds(i) / max(x.Odds(i), spanOdds(d, i)-taken.besides(x.Odds(i)))
-		}
+		top := x.Odds(i) / max(x.Odds(i), span-taken(i))
 		parts = append(parts, oddsBucket{odds: top, top: top})
 	}
 	return merged(parts)
 }
 
-// spanOdds is the odds of the narrowest span of lengths d's clause may pass that holds text i: an
-// end that reads a name may be the text's own length.
-func spanOdds(d *tree.ValueDraw, i int) float64 {
+// takenBeside is, for text i of d's index, the most odds of the span from from to to that the
+// strings d's clause leaves out by a name and the earlier members of member member's draw can take
+// beside it: the likeliest other texts, one for each string, and the likeliest other copies, one for
+// each member. A string leaves out every copy of the text it equals, so it takes their odds added.
+func takenBeside(d *tree.ValueDraw, from, to, member int) func(i int) float64 {
+	if len(d.Strings().Not()) == 0 && member == 1 {
+		return func(int) float64 { return 0 }
+	}
 	x := d.Index()
-	from, to := x.Span(endOr(d.Lo(), x.Lengths()[i]), endOr(d.Hi(), x.Lengths()[i]))
-	return x.Before(to) - x.Before(from)
+	texts := make(map[string]float64)
+	copies := make([]float64, 0, to-from)
+	for i := from; i < to; i++ {
+		texts[x.Texts()[i]] += x.Odds(i)
+		copies = append(copies, x.Odds(i))
+	}
+	each := make([]float64, 0, len(texts))
+	for _, o := range texts {
+		each = append(each, o)
+	}
+	left := likeliestOf(each, len(d.Strings().Not()))
+	taken := likeliestOf(copies, member-1)
+	return func(i int) float64 {
+		return left.besides(texts[x.Texts()[i]]) + taken.besides(x.Odds(i))
+	}
 }
 
 // likeliest is the likeliest of some texts: their odds added, the least of them, and the odds of
@@ -510,24 +576,20 @@ type likeliest struct {
 	sum, least, next float64
 }
 
-// likeliestOf is the k likeliest of x's texts from from to to.
-func likeliestOf(x *tree.LengthIndex, from, to, k int) likeliest {
+// likeliestOf is the k likeliest of odds, which it sorts.
+func likeliestOf(odds []float64, k int) likeliest {
 	l := likeliest{least: math.Inf(1)}
-	k = min(k, to-from)
+	k = min(k, len(odds))
 	if k <= 0 {
 		return l
 	}
-	all := make([]float64, 0, to-from)
-	for i := from; i < to; i++ {
-		all = append(all, x.Odds(i))
-	}
-	slices.SortFunc(all, func(a, b float64) int { return cmp.Compare(b, a) })
-	for _, o := range all[:k] {
+	slices.SortFunc(odds, func(a, b float64) int { return cmp.Compare(b, a) })
+	for _, o := range odds[:k] {
 		l.sum += o
 	}
-	l.least = all[k-1]
-	if k < len(all) {
-		l.next = all[k]
+	l.least = odds[k-1]
+	if k < len(odds) {
+		l.next = odds[k]
 	}
 	return l
 }
@@ -541,20 +603,42 @@ func (l likeliest) besides(o float64) float64 {
 }
 
 // withFallback counts v, what a draw's texts print, beside what fallback prints. The load doesn't
-// know how often the fallback prints, so each side keeps its odds, as a bound.
-func (p poolCount) withFallback(fallback tree.Fallback, v Pool) Pool {
-	other := p.one()
-	if r := fallback.Read(); r != nil {
-		other = p.countRead(*r)
-	}
+// know how often the fallback prints, so each side keeps its odds, as a bound, and the fallback's
+// are multiplied by weight, the most share of the draws it may print in.
+func (p poolCount) withFallback(fallback tree.Fallback, v Pool, weight float64) Pool {
+	other := p.countFallback(fallback)
 	if other.Doubt != "" {
 		return other
 	}
 	either := p.mixture()
 	either.bounds = true
 	either.add(v, 1)
-	either.add(other, 1)
+	either.add(other, weight)
 	return Pool{Paths: either.paths, odds: either.odds()}
+}
+
+// fallbackWeight bounds the odds that member member of d's draw prints the fallback: 0 where the
+// texts from from to to are more than the strings the clause leaves out by a name and the earlier
+// members can take, and 1 elsewhere. A string leaves out every copy of the text it equals, so the
+// texts are counted once each.
+func fallbackWeight(d *tree.ValueDraw, from, to, member int) float64 {
+	taken := len(d.Strings().Not()) + member - 1
+	seen := map[string]bool{}
+	for _, text := range d.Index().Texts()[from:to] {
+		seen[text] = true
+		if len(seen) > taken {
+			return 0
+		}
+	}
+	return 1
+}
+
+// countFallback counts what a where clause's fallback prints: its read, or its one text.
+func (p poolCount) countFallback(fallback tree.Fallback) Pool {
+	if r := fallback.Read(); r != nil {
+		return p.countRead(*r)
+	}
+	return p.one()
 }
 
 // countCall counts a builtin call: a seq never repeats, a transform prints at most one text per
@@ -580,7 +664,7 @@ func (p poolCount) countColumn(c *tree.TableColumn) Pool {
 	if field := c.WrittenBy(); field != nil {
 		return p.count(field)
 	}
-	return p.countRows(c.Table(), [][]*tree.TableColumn{{c}})
+	return p.countRows(c.Table(), []rowRead{{own: []*tree.TableColumn{c}}})
 }
 
 // countTable counts a table read whole, as what its format prints.
@@ -588,27 +672,38 @@ func (p poolCount) countTable(t *tree.Table) Pool {
 	return p.count(t.FormatTemplate())
 }
 
-// ownColumns is the columns of t that o may print, or nil where o reads anything else or t is nil. A column
-// is read by its name: a path through a reference, even to t itself, draws another row.
-func ownColumns(t *tree.Table, o tree.Op) []*tree.TableColumn {
-	if t == nil || o.Token().Kind != grammar.PathRead {
-		return nil
+// countRowReads counts reads printed side by side from one row of t. Where the first read prints a
+// free alternative, the text it prints is the same whatever the row, so the alternative is counted
+// once beside what the other reads print, and not once for each row.
+func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
+	if len(reads) == 0 {
+		return p.one()
 	}
-	var columns []*tree.TableColumn
-	for _, a := range o.Alternatives() {
-		c, isColumn := t.FormatTemplate().Fields()[a.Head()].(*tree.TableColumn)
-		if !isColumn || len(a.Tail()) > 0 {
-			return nil
+	first, rest := reads[0], reads[1:]
+	either := p.mixture()
+	b := p.names.branch()
+	defer b.close()
+	own := p.countRows(t, append([]rowRead{{own: first.own}}, rest...))
+	if own.Doubt != "" {
+		return own
+	}
+	either.add(own, float64(len(first.own)))
+	b.next()
+	for _, a := range first.free {
+		v := p.countRead(a).times(p.countRowReads(t, rest))
+		if v.Doubt != "" {
+			return v
 		}
-		columns = append(columns, c)
+		either.add(v, 1)
+		b.next()
 	}
-	return columns
+	return Pool{Paths: either.paths, odds: either.odds()}
 }
 
 // countRows counts each row of t a read can reach, as what reads print of its cells side by side:
 // each read of a template cell draws afresh. A draw never reaches a row of weight 0. The rows are
 // counted in order, so every load returns the doubt of the first row that has one.
-func (p poolCount) countRows(t *tree.Table, reads [][]*tree.TableColumn) Pool {
+func (p poolCount) countRows(t *tree.Table, reads []rowRead) Pool {
 	rows := p.mixture()
 	weight, bounds := p.rowOdds(t)
 	rows.bounds = bounds
@@ -664,18 +759,17 @@ func lineWeights(rows *tree.RowsTable, d descent) (weights []float64, bounds boo
 
 // firstWeights weighs each row of rows as the first row of a line: 1 for the row a selector picks,
 // the weights of the rows under it for a row stepped up to, and its own weight for a row drawn over
-// the table. Any other row weighs 1, a bound, and so does a row whose pick belongs to another
-// variant's table than rows.
+// the table. Any other row weighs 1, a bound.
 func firstWeights(rows *tree.RowsTable, first firstRow) (weights []float64, bounds bool) {
 	weights = make([]float64, rows.Len())
-	switch {
-	case first.how == selected && first.row < len(weights):
+	switch first.how {
+	case selected:
 		weights[first.row] = 1
-	case first.how == steppedUp && first.from.Parent() == rows:
+	case steppedUp:
 		for row := range first.from.Len() {
 			weights[first.from.ParentRow(row)] += first.from.Weight(row)
 		}
-	case first.how == drawnWhole:
+	case drawnWhole:
 		return rowWeights(rows.Len(), rows.Weight), false
 	default:
 		return rowWeights(rows.Len(), func(int) float64 { return 1 }), true
@@ -691,32 +785,45 @@ func rowWeights(rows int, weight func(row int) float64) []float64 {
 	return weights
 }
 
-func (p poolCount) countRow(t *tree.Table, row int, reads [][]*tree.TableColumn) Pool {
+func (p poolCount) countRow(t *tree.Table, row int, reads []rowRead) Pool {
 	v := p.one()
-	for _, columns := range reads {
-		v = v.times(p.countCells(t, row, columns))
+	for _, r := range reads {
+		v = v.times(p.countCells(t, row, r))
 	}
 	return v
 }
 
-// countCells counts a read of one of columns in row: one value for a cell of fixed text, and as
-// many as a template cell prints.
-func (p poolCount) countCells(t *tree.Table, row int, columns []*tree.TableColumn) Pool {
-	cells := p.mixture()
+// countCells counts r in row: a draw of one of its alternatives, a cell or a free read.
+func (p poolCount) countCells(t *tree.Table, row int, r rowRead) Pool {
+	either := p.mixture()
 	b := p.names.branch()
 	defer b.close()
-	for _, c := range columns {
-		v := p.one()
-		if cell := t.CellTemplate(row, c.Index()); cell != nil {
-			v = p.count(cell)
-		}
+	for _, c := range r.own {
+		v := p.countCell(t, row, c)
 		if v.Doubt != "" {
 			return v
 		}
-		cells.add(v, 1)
+		either.add(v, 1)
 		b.next()
 	}
-	return Pool{Paths: cells.paths, odds: cells.odds()}
+	for _, a := range r.free {
+		v := p.countRead(a)
+		if v.Doubt != "" {
+			return v
+		}
+		either.add(v, 1)
+		b.next()
+	}
+	return Pool{Paths: either.paths, odds: either.odds()}
+}
+
+// countCell counts the cell of c in row: one value where it holds fixed text, and as many as it
+// prints where it holds a template.
+func (p poolCount) countCell(t *tree.Table, row int, c *tree.TableColumn) Pool {
+	if cell := t.CellTemplate(row, c.Index()); cell != nil {
+		return p.count(cell)
+	}
+	return p.one()
 }
 
 // endless is true of a pool a seq makes: counted, and never spent.
