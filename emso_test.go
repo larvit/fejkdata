@@ -10,12 +10,15 @@ import (
 // Per python-stdnum's si.emso, 0101006500006 is valid. The check digit is the first twelve digits
 // weighted 7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3 and 2, added up, modulo 11: a remainder of 0 gives 0,
 // and any other the difference from 11. 1505985505002's sum of 185 leaves 9, which gives 2, and a
-// remainder of 1, as of 010199050002, gives no number.
+// remainder of 1, as of 010199050002, gives no number. A year of 800 or more is in the 1000s and
+// any other in the 2000s, so 29 February is a day of 000, the year 2000, and of neither 800, the
+// year 1800, nor 001.
 func TestValidEMSOAppliesTheWeightsAndRefusesARemainderOfOne(t *testing.T) {
 	for number, want := range map[string]bool{
 		"0101006500006": true, "1505985505002": true,
 		"0101006500007": false, "1505985505003": false, "0101990500020": false, "0101990500021": false,
 		"010100650000": false, "01010065000060": false, "010100650000a": false, "3101006500006": false,
+		"2902800500002": false, "2902000500004": true, "2902001500008": false,
 	} {
 		if got := fejktest.ValidEMSO(number); got != want {
 			t.Errorf("ValidEMSO(%q) = %v, want %v", number, got, want)
