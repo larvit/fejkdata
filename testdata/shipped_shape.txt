@@ -591,6 +591,35 @@ en_US.word.any	string
 en_US.word.noun	string
 en_US.word.verb	string
 en_US.word.verb.present
+es_ES.dni	format "{digits(8)}{dni()}"
+es_ES.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+es_ES.first-name.count	string
+es_ES.first-name.name	string
+es_ES.first-name.sex	string
+es_ES.last-name	format "{name}"	key name	weight count	columns name count
+es_ES.last-name.count	string
+es_ES.last-name.name	string
+es_ES.person	format "{prefix}{first} {last}"	reads es_ES.first-name es_ES.last-name	columns first last prefix sex
+es_ES.person.first	string
+es_ES.person.last	string
+es_ES.person.prefix	string null
+es_ES.person.sex	string
+es_ES.sex	format "{name}"	key code	name name	weight count	columns code name count
+es_ES.sex.code	string
+es_ES.sex.count	string
+es_ES.sex.first-name
+es_ES.sex.first-name.count
+es_ES.sex.first-name.name
+es_ES.sex.first-name.sex
+es_ES.sex.name	string
+es_ES.sex.title
+es_ES.sex.title.name
+es_ES.sex.title.sex
+es_ES.sex.title.share
+es_ES.title	format "{name}"	name name	weight share	parent sex	columns name sex share
+es_ES.title.name	string
+es_ES.title.sex	string
+es_ES.title.share	string
 et_EE.address	format "{/geo.EE.address as a}{a}"	reads geo.EE.address	columns street street-number postal-code locality municipality region
 et_EE.address.locality	string
 et_EE.address.municipality	string
@@ -850,6 +879,29 @@ fi_FI.word.adv	string
 fi_FI.word.any	string
 fi_FI.word.noun	string
 fi_FI.word.verb	string
+fo_FO.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+fo_FO.first-name.count	string
+fo_FO.first-name.name	string
+fo_FO.first-name.sex	string
+fo_FO.last-name	format "{name}"	key name	weight count	columns name count
+fo_FO.last-name.count	string
+fo_FO.last-name.name	string
+fo_FO.person	format "{prefix}{first} {last}"	reads fo_FO.first-name fo_FO.last-name fo_FO.title	columns first last prefix sex
+fo_FO.person.first	string
+fo_FO.person.last	string
+fo_FO.person.prefix	string null
+fo_FO.person.sex	string
+fo_FO.sex	format "{name}"	key code	name name	weight count	columns code name count
+fo_FO.sex.code	string
+fo_FO.sex.count	string
+fo_FO.sex.first-name
+fo_FO.sex.first-name.count
+fo_FO.sex.first-name.name
+fo_FO.sex.first-name.sex
+fo_FO.sex.name	string
+fo_FO.title	format "{name}"	key name	weight share	columns name share
+fo_FO.title.name	string
+fo_FO.title.share	string
 fr_FR.address	format "{/geo.FR.address as a}{a}"	reads geo.FR.address	columns street street-number postal-code locality municipality region
 fr_FR.address.locality	string
 fr_FR.address.municipality	string
@@ -2655,6 +2707,37 @@ pt_PT.title	format "{name}"	name name	weight share	parent sex	columns name sex s
 pt_PT.title.name	string
 pt_PT.title.sex	string
 pt_PT.title.share	string
+ro_RO.cnp	format "{/ro_RO.sex as s}{cnp(s.sex-digit.digit,birth)}"	reads ro_RO.sex	columns birth
+ro_RO.cnp.birth	string
+ro_RO.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+ro_RO.first-name.count	string
+ro_RO.first-name.name	string
+ro_RO.first-name.sex	string
+ro_RO.last-name	format "{name}"	key name	weight count	columns name count
+ro_RO.last-name.count	string
+ro_RO.last-name.name	string
+ro_RO.person	format "{prefix}{first} {last}"	reads ro_RO.first-name ro_RO.last-name ro_RO.title	columns first last prefix sex
+ro_RO.person.first	string
+ro_RO.person.last	string
+ro_RO.person.prefix	string null
+ro_RO.person.sex	string
+ro_RO.sex	format "{name}"	key code	name name	weight count	columns code name count
+ro_RO.sex-digit	format "{digit}"	parent sex	columns sex digit
+ro_RO.sex-digit.digit	string
+ro_RO.sex-digit.sex	string
+ro_RO.sex.code	string
+ro_RO.sex.count	string
+ro_RO.sex.first-name
+ro_RO.sex.first-name.count
+ro_RO.sex.first-name.name
+ro_RO.sex.first-name.sex
+ro_RO.sex.name	string
+ro_RO.sex.sex-digit
+ro_RO.sex.sex-digit.digit
+ro_RO.sex.sex-digit.sex
+ro_RO.title	format "{name}"	key name	weight share	columns name share
+ro_RO.title.name	string
+ro_RO.title.share	string
 sk_SK.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
 sk_SK.first-name.count	string
 sk_SK.first-name.name	string
@@ -2691,6 +2774,74 @@ sk_SK.sex.sex-digit.sex
 sk_SK.title	format "{name}"	key name	weight share	columns name share
 sk_SK.title.name	string
 sk_SK.title.share	string
+sl_SI.emso	format "{/sl_SI.sex as s}{emso(s.sex-digit.digit,birth)}"	reads sl_SI.sex	columns birth
+sl_SI.emso.birth	string
+sl_SI.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+sl_SI.first-name.count	string
+sl_SI.first-name.name	string
+sl_SI.first-name.sex	string
+sl_SI.last-name	format "{name}"	key name	weight count	columns name count
+sl_SI.last-name.count	string
+sl_SI.last-name.name	string
+sl_SI.person	format "{prefix}{first} {last}"	reads sl_SI.first-name sl_SI.last-name sl_SI.title	columns first last prefix sex
+sl_SI.person.first	string
+sl_SI.person.last	string
+sl_SI.person.prefix	string null
+sl_SI.person.sex	string
+sl_SI.sex	format "{name}"	key code	name name	weight count	columns code name count
+sl_SI.sex-digit	format "{digit}"	parent sex	columns sex digit
+sl_SI.sex-digit.digit	string
+sl_SI.sex-digit.sex	string
+sl_SI.sex.code	string
+sl_SI.sex.count	string
+sl_SI.sex.first-name
+sl_SI.sex.first-name.count
+sl_SI.sex.first-name.name
+sl_SI.sex.first-name.sex
+sl_SI.sex.name	string
+sl_SI.sex.sex-digit
+sl_SI.sex.sex-digit.digit
+sl_SI.sex.sex-digit.sex
+sl_SI.title	format "{name}"	key name	weight share	columns name share
+sl_SI.title.name	string
+sl_SI.title.share	string
+sv_AX.first-name	format "{name}"	name name	weight count	parent sex	columns name sex count
+sv_AX.first-name.count	string
+sv_AX.first-name.name	string
+sv_AX.first-name.sex	string
+sv_AX.henkilotunnus	format "{/fi_FI.henkilotunnus}"	reads fi_FI.henkilotunnus
+sv_AX.last-name	format "{name}"	key name	weight count	columns name count
+sv_AX.last-name.count	string
+sv_AX.last-name.name	string
+sv_AX.person	format "{prefix}{first} {last}"	reads sv_AX.first-name sv_AX.last-name sv_AX.title	columns first last prefix sex
+sv_AX.person.first	string
+sv_AX.person.last	string
+sv_AX.person.prefix	string null
+sv_AX.person.sex	string
+sv_AX.phone	reads sv_AX.phone-fixed sv_AX.phone-mobile
+sv_AX.phone-fixed	format "{/fi_FI.phone-subscriber.fixed-5-7 as s}{national}"	reads fi_FI.phone-subscriber	columns national international e164 national-number
+sv_AX.phone-fixed.e164	string
+sv_AX.phone-fixed.international	string
+sv_AX.phone-fixed.national	string
+sv_AX.phone-fixed.national-number	string
+sv_AX.phone-mobile	format "{/fi_FI.phone-mobile as p}{p}"	reads fi_FI.phone-mobile	columns national international e164 national-number
+sv_AX.phone-mobile.e164	string
+sv_AX.phone-mobile.international	string
+sv_AX.phone-mobile.national	string
+sv_AX.phone-mobile.national-number	string
+sv_AX.phone.international
+sv_AX.phone.national
+sv_AX.sex	format "{name}"	key code	name name	weight count	columns code name count
+sv_AX.sex.code	string
+sv_AX.sex.count	string
+sv_AX.sex.first-name
+sv_AX.sex.first-name.count
+sv_AX.sex.first-name.name
+sv_AX.sex.first-name.sex
+sv_AX.sex.name	string
+sv_AX.title	format "{name}"	key name	weight share	columns name share
+sv_AX.title.name	string
+sv_AX.title.share	string
 sv_SE.address	format "{/geo.SE.address as a}{a}"	reads geo.SE.address	columns street street-number postal-code locality municipality region
 sv_SE.address.locality	string
 sv_SE.address.municipality	string
