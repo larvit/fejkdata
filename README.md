@@ -1259,7 +1259,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
 ### Shipped data
 
 - **Locales:** `sv_SE` and `en_US` carry every common category. Every other locale carries its country's persons,
-  and [Locale categories](#locale-categories) lists what else each one holds, such as ids, phone numbers, companies
+  and [Every shipped path](#every-shipped-path) lists what else each one holds, such as ids, phone numbers, companies
   and addresses. Names are weighted by how common they are. Every Swedish postal town ships, and so
   does every Danish and Norwegian one holding a street address, and every mainland Finnish one with a street and residents, beside a sample of US places, every German
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
@@ -1828,8 +1828,8 @@ How a run keeps the rows apart depends on the column:
   [selected row](#table), a linked table, a parent row or a table cell that is itself a
   template. Nor is it dealt where it reads a table whose `format` reads the table's own columns
   in two tokens and reads anything else too, as `{name} {code} {/city}` does. Nor is it dealt
-  in an entry with a [`per`](#children-per-parent) where it reads its parent's row, since
-  that row sets what it prints.
+  in an entry with a [`per`](#children-per-parent) where it reads the row its record
+  belongs to, since that row sets what it prints.
 - **Drawn again.** Any other column is drawn as it is without `unique`. A row whose value an
   earlier row printed is drawn again, the whole row, so its other columns still match it. The
   load works out how often a draw prints each of the column's values. For a run of N rows it
@@ -1843,16 +1843,20 @@ How a run keeps the rows apart depends on the column:
   where two ways to draw a value print the same text, as a street name that several places share
   does. It may also do so where the column holds two reads of one name that each draw a part
   of it, as `{p.first}` and `{p.last}` do. It may do so too for a `where` whose length a
-  name sets, or one `not containing` a name. A read of
-  [another template's rows](#linked-templates) holds only the values those rows printed, and
-  the run counts those: a child of a one-row parent is refused where its column prints that
-  row's value alone. In an entry with a `per`, a column that reads its parent's row prints
-  what that row holds beside what it draws itself. Where every value holds one column of the
-  parent's row, as `{/dataset.customers.id}-{/letter}` does, a row is judged only against the
-  records whose parents print one value there. So one record per parent takes every parent
-  whose value is its own. A run of such a column may stop at a row that finds no
-  new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add a
-  `{seq()}`. A few reads depend on a value the load can't know: a `where` that leaves out a
+  name sets, or one `not containing` a name. A run of such a column may stop at a row that
+  finds no new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add
+  a `{seq()}`. A read of [another template's rows](#linked-templates) holds only the values
+  those rows printed, and the run counts those: two children of a one-row parent are refused
+  where their column prints that row's value alone. In an entry with a `per`, a column may
+  hold one column of the row its record belongs to, as `{/dataset.customers.id}-{/letter}`
+  does. Its row is then judged only against the records of parents that print the same value
+  in that column, so with one record per parent, a parent whose value no other parent prints
+  always gets its record. That holds where the parent's value can be told from the text. One
+  side of the read must be fixed text or the text's edge. The value's other end must be
+  certain too: it is the text's edge, every parent's value has one length, or fixed text
+  follows whose nearest character no parent's value holds. Any other column that reads that
+  row is judged against every earlier record of the run. A few reads depend on a value the
+  load can't know: a `where` that leaves out a
   name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` after a
   name, and a `..` from a row drawn under another row. There the load takes the worst case. So
   it may refuse a run of such a column that would have finished.
@@ -3184,7 +3188,7 @@ A pull request that adds a locale ships, in this order:
    [the paragraph on a change to the shipped data](#development) says.
 5. A raised `base` in `TestNoNewAllocRegression` (`perf_test.go`), where the new manifest paths
    take `New` past its 10% slack.
-6. Its page, `docs/locales/<name>.md`, with a `#` heading naming the folder and a `##` heading per feature; its row in the "Locale pages" table, listing those headings; and its line under [Locale categories](#locale-categories).
+6. Its page, `docs/locales/<name>.md`, with a `#` heading naming the folder and a `##` heading per feature; its row in the "Locale pages" table, listing those headings; and its line under "The main paths of each module" in [Every shipped path](#every-shipped-path).
 7. A `CHANGELOG.md` entry under `Unreleased`.
 8. A [`DATA-LICENSES.md`](DATA-LICENSES.md) entry for each dataset the locale adds.
 

@@ -212,8 +212,8 @@ func (c *redrawnColumn) refusal(most, rows int) error {
 		why = fmt.Sprintf("its %d likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", most)
 	}
 	if c.ParentColumn != "" {
-		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; ask for fewer records per parent, or %s",
-			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, seqFix)
+		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; make the parent's %q unique, ask for fewer records per parent, or %s",
+			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, c.ParentColumn, seqFix)
 	}
 	if math.IsInf(c.Paths, 1) {
 		return fmt.Errorf("column %q is unique, a run takes at most %d of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, most, rows, why, seqFix)
