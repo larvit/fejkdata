@@ -117,6 +117,7 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 		"one":    `{"columns":{"p":{"format":"{/dataset.parent.id}","unique":true}}}`,
 		"kinds":  `{"columns":{"p":{"format":"{/dataset.parent.kind}","unique":true}}}`,
 		"more":   `{"columns":{"p":{"format":"{/dataset.parent.id}-{/pool}","unique":true}}}`,
+		"after":  `{"columns":{"p":{"format":"{/pool}-{/dataset.parent.id}","unique":true}}}`,
 		"whole":  `{"columns":{"p":{"format":"{/dataset.parent}","unique":true}}}`,
 		"pool":   `["a","b","c","d","e","f","g","h"]`,
 		"kind":   `["x"]`,
@@ -177,6 +178,20 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 		}
 		if len(distinct(lines["more"])) != 12 {
 			t.Errorf("more holds %q, want 12 values, each once", lines["more"])
+		}
+	})
+	t.Run("two records for each parent keep the parent's value after a draw of their own", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "after", Count: 2, Per: "parent"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range lines["after"] {
+			if id, _, _ := strings.Cut(lines["parent"][i/2], ","); !strings.HasSuffix(line, "-"+id) {
+				t.Errorf("record %d of after holds %q, want it to end with its parent's %q", i+1, line, id)
+			}
+		}
+		if len(distinct(lines["after"])) != 12 {
+			t.Errorf("after holds %q, want 12 values, each once", lines["after"])
 		}
 	})
 	t.Run("a column that may print something else than its parent's value is judged against every earlier record", func(t *testing.T) {
