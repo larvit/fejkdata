@@ -400,12 +400,10 @@ func printedReads(o *tree.Op) []tree.Read {
 }
 
 // ownColumn is the column of t's row that a reads, or nil where a reads anything else. A column is
-// read by its name: a path through a reference, even to t itself, draws another row.
+// read by its name alone, since the load refuses a path that goes on after one. A path through a
+// reference, even to t itself, draws another row.
 func ownColumn(t *tree.Table, a tree.Read) *tree.TableColumn {
-	c, isColumn := t.FormatTemplate().Fields()[a.Head()].(*tree.TableColumn)
-	if !isColumn || len(a.Tail()) > 0 {
-		return nil
-	}
+	c, _ := t.FormatTemplate().Fields()[a.Head()].(*tree.TableColumn)
 	return c
 }
 
