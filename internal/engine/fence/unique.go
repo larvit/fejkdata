@@ -157,7 +157,8 @@ type descent struct {
 type firstRow struct {
 	how  rowPick
 	row  int        // selected: the row
-	from *tree.Rows // steppedUp: the table of the row the read steps up from
+	from *tree.Rows // steppedUp: the table of the row the read steps up from first
+	ups  int        // steppedUp: the generations the read steps up from that row
 }
 
 type rowPick uint8
@@ -223,7 +224,9 @@ func steppedFrom(d descent, from *tree.Rows) firstRow {
 	case d.up > 0:
 		return firstRow{how: unweighed}
 	case d.first.how == drawnWhole:
-		return firstRow{how: steppedUp, from: from}
+		return firstRow{how: steppedUp, from: from, ups: 1}
+	case d.first.how == steppedUp:
+		return firstRow{how: steppedUp, from: d.first.from, ups: d.first.ups + 1}
 	case d.first.how == selected:
 		return firstRow{how: selected, row: from.ParentRow(d.first.row)}
 	}
@@ -686,6 +689,7 @@ func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 	}
 	first, rest := reads[0], reads[1:]
 	either := p.mixture()
+	var after restCount
 	b := p.names.branch()
 	defer b.close()
 	own := p.countRows(t, append([]rowRead{{own: first.own}}, rest...))
@@ -695,7 +699,7 @@ func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 	either.add(own, float64(len(first.own)))
 	b.next()
 	for _, a := range first.free {
-		v := p.countRead(a).times(p.countRowReads(t, rest))
+		v := p.countRead(a).times(p.restAfter(t, rest, b.from, &after))
 		if v.Doubt != "" {
 			return v
 		}
@@ -703,6 +707,29 @@ func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 		b.next()
 	}
 	return Pool{Paths: either.paths, odds: either.odds()}
+}
+
+// restCount keeps the count of the reads after a row read's free alternative, for the alternatives
+// that read no name: the reads after them are counted from the same reads of names, so they count
+// the same. Counting them again for each alternative doubles the work at each read of the format.
+// After an alternative that reads a name they are counted again, since they may read that name.
+type restCount struct {
+	counted bool
+	v       Pool
+	names   []nameRead // the reads of names the count made
+}
+
+// restAfter counts rest after a free alternative, where from marks the reads of names before it.
+func (p poolCount) restAfter(t *tree.Table, rest []rowRead, from int, kept *restCount) Pool {
+	switch {
+	case p.names.mark() != from:
+		return p.countRowReads(t, rest)
+	case !kept.counted:
+		*kept = restCount{counted: true, v: p.countRowReads(t, rest), names: p.names.since(from)}
+	default:
+		p.names.addAll(kept.names)
+	}
+	return kept.v
 }
 
 // countRows counts each row of t a read can reach, as what reads print of its cells side by side:
@@ -748,7 +775,7 @@ func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds 
 //
 //	drawnWhole  its own weight in its table
 //	selected    1 for the selector's row, 0 for every other
-//	steppedUp   the weights of the rows under it in d.first.from, the table stepped up from
+//	steppedUp   the weights of the rows under it in d.first.from, the table first stepped up from
 //	unweighed   1 for every row, a bound, so bounds is set
 func lineWeights(rows *tree.Rows, d descent) (weights []float64, bounds bool) {
 	if d.up == 0 {
@@ -778,7 +805,7 @@ func firstWeights(rows *tree.Rows, first firstRow) (weights []float64, bounds bo
 		weights[first.row] = 1
 	case steppedUp:
 		for row := range first.from.Len() {
-			weights[first.from.ParentRow(row)] += first.from.Weight(row)
+			weights[ancestorRow(first.from, row, first.ups)] += first.from.Weight(row)
 		}
 	case drawnWhole:
 		return rowWeights(rows.Len(), rows.Weight), false
@@ -786,6 +813,14 @@ func firstWeights(rows *tree.Rows, first firstRow) (weights []float64, bounds bo
 		return rowWeights(rows.Len(), func(int) float64 { return 1 }), true
 	}
 	return weights, false
+}
+
+// ancestorRow is the row ups generations above row of rows.
+func ancestorRow(rows *tree.Rows, row, ups int) int {
+	for ; ups > 0; ups-- {
+		row, rows = rows.ParentRow(row), rows.Parent()
+	}
+	return row
 }
 
 func rowWeights(rows int, weight func(row int) float64) []float64 {
