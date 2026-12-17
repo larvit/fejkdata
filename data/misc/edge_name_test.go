@@ -110,7 +110,7 @@ func TestMiscEdgeNameScriptHoldsAHandfulOfNamesInEachScriptWithARomanizedSpellin
 		"Han": unicode.Han, "Arabic": unicode.Arabic, "Cyrillic": unicode.Cyrillic, "Greek": unicode.Greek,
 		"Hebrew": unicode.Hebrew, "Devanagari": unicode.Devanagari, "Thai": unicode.Thai,
 	}
-	f := shipped(t, fejkdata.WithSeed(1))
+	f := module.Generator(t, fejkdata.WithSeed(1))
 	drawn := map[string]map[string]bool{}
 	for range 1000 {
 		got := fejktest.FakeTemplate(t, f, "{/misc.edge-name-script as n}{n.script}\t{n}\t{n.romanized}")

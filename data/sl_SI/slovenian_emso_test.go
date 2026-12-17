@@ -1,4 +1,4 @@
-package data_test
+package slsi_test
 
 import (
 	"strconv"
@@ -13,7 +13,7 @@ const slovenianEMSODraws = 20000
 
 func eachSlovenianEMSO(t *testing.T, check func(got string)) {
 	t.Helper()
-	f := shipped(t)
+	f := module.Generator(t)
 	fejktest.EachDraw(slovenianEMSODraws, func() string { return fejktest.Fake(t, f, "sl_SI.emso") }, check)
 }
 
@@ -72,7 +72,7 @@ func TestSlovenianEMSOFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 }
 
 func TestSlovenianEMSOAgreesWithABoundSex(t *testing.T) {
-	f := shipped(t)
+	f := module.Generator(t)
 	seen := map[string]bool{}
 	fejktest.EachDraw(500, func() string {
 		return fejktest.FakeTemplate(t, f, "{/sl_SI.sex as s}{s.code}|{/sl_SI.emso.birth as b}{emso(s.sex-digit.digit,b)}")

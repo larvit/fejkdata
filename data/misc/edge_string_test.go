@@ -1,4 +1,4 @@
-package data_test
+package misc_test
 
 import (
 	"encoding/csv"
@@ -15,10 +15,10 @@ import (
 
 const edgeStringRecord = `{"format":"{v}","v":"{/misc.edge-string}"}`
 
-// edgeStringCells is each string of misc/edge-string.tsv, with the braces a cell doubles read back.
+// edgeStringCells is each string of edge-string.tsv, with the braces a cell doubles read back.
 func edgeStringCells(t *testing.T) []string {
 	t.Helper()
-	tsv, err := os.ReadFile("misc/edge-string.tsv")
+	tsv, err := os.ReadFile("edge-string.tsv")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +42,7 @@ func edgeStringsOfKind(t *testing.T, f *fejkdata.Generator, kind string) map[str
 }
 
 func TestMiscEdgeStringsAreSelectedByKind(t *testing.T) {
-	f := shipped(t, fejkdata.WithSeed(1))
+	f := module.Generator(t)
 	for kind, want := range map[string][]string{
 		"reserved":      {"null", "undefined"},
 		"numeric":       {"1/2", "0x0"},
@@ -66,9 +66,9 @@ func TestMiscEdgeStringsAreSelectedByKind(t *testing.T) {
 func TestMiscEdgeStringsReadBackFromEveryFormat(t *testing.T) {
 	cells := edgeStringCells(t)
 	if len(cells) < 500 {
-		t.Fatalf("misc/edge-string.tsv holds %d strings, want the Big List of Naughty Strings and more", len(cells))
+		t.Fatalf("edge-string.tsv holds %d strings, want the Big List of Naughty Strings and more", len(cells))
 	}
-	f := shipped(t, fejkdata.WithSeed(2))
+	f := module.Generator(t, fejkdata.WithSeed(2))
 	records := map[string]*fejkdata.Record{}
 	for range 60000 {
 		r, err := f.FakeRecordTemplate(edgeStringRecord)
@@ -158,7 +158,7 @@ func readTSVRecord(r *fejkdata.Record) string {
 
 // A tab, a line break and a NUL are what a TSV cell can't hold, so a JSON category draws them.
 func TestMiscEdgeStringControlReadsBackFromEveryFormat(t *testing.T) {
-	f := shipped(t, fejkdata.WithSeed(3))
+	f := module.Generator(t, fejkdata.WithSeed(3))
 	records := map[string]*fejkdata.Record{}
 	for range 400 {
 		r, err := f.FakeRecordTemplate(`{"format":"{v}","v":"{/misc.edge-string-control}"}`)

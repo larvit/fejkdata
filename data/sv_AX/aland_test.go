@@ -1,11 +1,10 @@
-package data_test
+package svax_test
 
 import (
 	"regexp"
 	"strings"
 	"testing"
 
-	"github.com/larvit/fejkdata"
 	"github.com/larvit/fejkdata/internal/fejktest"
 )
 
@@ -14,7 +13,7 @@ func alandFixedPhone(*testing.T) func(n string) bool {
 }
 
 func TestAlandFixedPhoneIsUnderAreaCode18(t *testing.T) {
-	f := shipped(t, fejkdata.WithSeed(1))
+	f := module.Generator(t)
 	national := regexp.MustCompile(`^018 [2-8][\d ]+$`)
 	fejktest.EachDraw(2000, func() string {
 		return fejktest.Fake(t, f, "sv_AX.phone-fixed")
@@ -27,7 +26,7 @@ func TestAlandFixedPhoneIsUnderAreaCode18(t *testing.T) {
 }
 
 func TestAlandHenkilotunnusIsOfTheSeriesFinlandNeverIssues(t *testing.T) {
-	f := shipped(t, fejkdata.WithSeed(1))
+	f := module.Generator(t)
 	code := regexp.MustCompile(`^\d{6}[-A]9\d{2}[0-9A-Y]$`)
 	fejktest.EachDraw(2000, func() string {
 		return fejktest.Fake(t, f, "sv_AX.henkilotunnus")

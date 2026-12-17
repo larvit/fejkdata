@@ -100,7 +100,11 @@ var personTests = []localeTest{
 	{"PersonHasAShippedLastName", hasPerson, func(t *testing.T, l Locale) {
 		last := LastNameCounts(t, l.FS)
 		l.EachPerson(t, func(p DrawnPerson) {
-			if last[p.Last] == 0 {
+			if l.Person.TwoLastNames {
+				if !isTwoNames(last, p.Last) {
+					t.Fatalf("%q: %q is not two shipped last names", p.Raw, p.Last)
+				}
+			} else if last[p.Last] == 0 {
 				t.Fatalf("%q: %q is not a shipped last name", p.Raw, p.Last)
 			}
 		})
@@ -167,4 +171,15 @@ var personTests = []localeTest{
 			}
 		}
 	}},
+}
+
+// isTwoNames reports whether last is two names of the table with a space between them, which a name
+// may hold itself.
+func isTwoNames(table map[string]int, last string) bool {
+	for i, r := range last {
+		if r == ' ' && table[last[:i]] > 0 && table[last[i+1:]] > 0 {
+			return true
+		}
+	}
+	return false
 }

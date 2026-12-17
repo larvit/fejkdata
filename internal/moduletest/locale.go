@@ -82,6 +82,8 @@ type Person struct {
 	Titles   []string
 	// Whether the last name is written before the first.
 	LastNameFirst bool
+	// Whether the last name is two names of the last-name table with a space between them.
+	TwoLastNames bool
 }
 
 type Company struct {
