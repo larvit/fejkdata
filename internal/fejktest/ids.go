@@ -352,17 +352,21 @@ func ValidKennitala(s string) bool {
 	if len(s) != 10 || DigitsOnly(s) != s || s[9] != '8' && s[9] != '9' && s[9] != '0' {
 		return false
 	}
-	return kennitalaDateExists(s) && kennitalaSum(s)%11 == 0
+	return kennitalaDateExists(s) && sum32765432(s)%11 == 0
 }
 
 func kennitalaDateExists(s string) bool {
 	year := 1800 + 100*strings.IndexByte("890", s[9]) + atoi(s[4:6])
-	month, day := atoi(s[2:4]), atoi(s[:2])
+	return dateExists(year, atoi(s[2:4]), atoi(s[:2]))
+}
+
+func dateExists(year, month, day int) bool {
 	d := time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC)
 	return d.Month() == time.Month(month) && d.Day() == day
 }
 
-func kennitalaSum(s string) int {
+// sum32765432 is the sum of nine digits weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1.
+func sum32765432(s string) int {
 	sum := 0
 	for i, w := range [9]int{3, 2, 7, 6, 5, 4, 3, 2, 1} {
 		sum += w * int(s[i]-'0')
@@ -371,17 +375,13 @@ func kennitalaSum(s string) int {
 }
 
 // ValidPTal is the check of a Faroese P-tal written DDMMYY-SSC: the date exists in a century that
-// the serial SS allows, and the last digit makes the digits, weighted 3, 2, 7, 6, 5, 4, 3, 2 and 1,
-// add up to a multiple of 11. docs/locales/fo_FO.md states the sources.
+// the serial SS allows, and sum32765432 of the digits is a multiple of 11. docs/locales/fo_FO.md
+// states the sources.
 func ValidPTal(s string) bool {
 	if len(s) != 10 || s[6] != '-' || DigitsOnly(s) != s[:6]+s[7:] {
 		return false
 	}
-	sum := 0
-	for i, w := range [9]int{3, 2, 7, 6, 5, 4, 3, 2, 1} {
-		sum += w * int(DigitsOnly(s)[i]-'0')
-	}
-	return pTalDateExists(s) && sum%11 == 0
+	return pTalDateExists(s) && sum32765432(DigitsOnly(s))%11 == 0
 }
 
 func pTalDateExists(s string) bool {
@@ -389,10 +389,8 @@ func pTalDateExists(s string) bool {
 	if atoi(s[7:9]) >= 50 {
 		centuries = []int{1800, 2000}
 	}
-	month, day := atoi(s[2:4]), atoi(s[:2])
 	for _, century := range centuries {
-		d := time.Date(century+atoi(s[4:6]), time.Month(month), day, 0, 0, 0, 0, time.UTC)
-		if d.Month() == time.Month(month) && d.Day() == day {
+		if dateExists(century+atoi(s[4:6]), atoi(s[2:4]), atoi(s[:2])) {
 			return true
 		}
 	}
