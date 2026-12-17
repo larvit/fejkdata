@@ -1840,12 +1840,13 @@ How a run keeps the rows apart depends on the column:
   where two ways to draw a value print the same text, as a street name that several places share
   does. It may also do so where the column holds two reads of one name that each draw a part
   of it, as `{p.first}` and `{p.last}` do, or a read of [another template's rows](#linked-templates),
-  which holds only the values those rows printed. A run of such a column may stop at a row that finds no
+  which holds only the values those rows printed. It may do so too for a `where` whose length a
+  name sets, or one `not containing` a name. A run of such a column may stop at a row that finds no
   new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add a
-  `{seq()}`. Some reads depend on a value the load can't know: a `where` with a `not`, an
-  `else` or a length that a name sets, a member after the first of a
-  [unique draw](#unique-draws), and a `..` after a name. There the load takes the worst case, so
-  it may refuse a run that a smaller share of the weight would have let through.
+  `{seq()}`. A few reads depend on a value the load can't know: a `where` that leaves out a
+  name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` after a
+  name, and a `..` from a row drawn under another row. There the load takes the worst case. So
+  it may refuse a run of such a column that would have finished.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
