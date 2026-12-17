@@ -19,7 +19,6 @@
 | 01a281b8-4a47-7419-8675-94b035134c11 | 0.10.0 |  | question | **Decide whether `csv`, `sql` and `tsv` still write a NUL as it is, now that a shipped path draws one.** | 1 | 2 | 2 | 3 | 1 |  | 0.0 |
 | 783 | 0.10.0 |  |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
-| 589 | 0.10.0 |  |  | **Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.** | 2 | 1 | 1 | 2 | 4 | 4 by 2, code health by 2 | 39.7 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
@@ -429,19 +428,6 @@ Touches:
 - `shipped_data_test.go`
 - `shipped_test.go`
 - `unique_column_test.go`
-
-### 589. Load every odd value into PostgreSQL and MySQL from each format that can carry it in the merge gate, and compare what comes back.
-
-The round trip today is through Python's CSV and JSON readers, run once by hand: 516 strings, no mismatch. Pin both images to a full patch version.
-
-Compare the value only where the format can carry it. Test the rest on their own: `sql` and `pgcopy` refuse a NUL, or follow whatever item 566 ships, and `tsv` turns tabs and line breaks into spaces.
-
-Touches:
-
-- `compose.yaml`
-- `.github/workflows/test.yml`
-- `cli/dbload_test.go`
-- `README.md`: `## Development`
 
 ### 01a27f28-ea7d-7347-b13a-b02610e13f09. Lower the reading cost of the files a chunk reads most before its first commit.
 
