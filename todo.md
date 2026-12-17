@@ -92,6 +92,7 @@
 | 01a280a1-6fa8-749c-aa15-8905a6ba94e3 | 0.11.0 |  |  | **Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.** | 1 | 2 | 1 | 2 | 2 | 4.1 by 2 | 12.3 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 831 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
+| 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.9 |
 | 252 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
 | 220 | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 33.2 |
 | 730 | 0.12.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -1651,6 +1652,18 @@ Touches:
 
 - `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
 - `docs/locales/fr_FR.md`: `## French companies` (small)
+
+### 01a2848d-5c3c-77a3-8fb0-25709a6d1a41. Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.
+
+Found by the outside review of the weighed refusal on 2026-12-17. `countRowReads` in `internal/engine/fence/unique.go` counts the reads after a row read's free alternative once for the alternatives that read no name (`restAfter`). After an alternative that reads a name it counts them again, since they may read that name. So a table format whose reads each hold two or more alternatives that read a name still doubles the load's work at each read: twenty such reads make about two million calls.
+
+Reuse the count wherever the reads after the alternative read none of the names it read, or key the kept count on the reads of names made. The test `TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead` in `unique_pool_count_test.go` shows the shape: double the reads and hold the allocations to a fixed factor.
+
+Touches:
+
+- `internal/engine/fence/unique.go`: `restAfter`
+- `internal/engine/fence/unique.go`: `countRowReads` (small)
+- `internal/engine/fence/weighing.go`: `namesRead` (small)
 
 ### 252. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
