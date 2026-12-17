@@ -564,6 +564,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a linked row under a name's parent row":                                           {`{/town as t}{t..region.town}`, ``, false, true},
 		"a where clause that leaves out a name":                                            {`{v as k}{w where not k}`, `,"v":["x","y"],"w":` + weighted, false, true},
 		"a where clause that leaves out a part":                                            {`{v as k}{w where not containing k}`, `,"v":["x","y"],"w":` + weighted, false, false},
+		"a where clause that leaves out a name of several copies":                          {`{v as k}{w where not k}`, `,"v":["a","z"],"w":["a","a","a","b","c","d"]`, false, true},
 		"a unique draw's second member of many":                                            {`{/letters unique 2 as k}{k[2]}`, ``, false, true},
 		"a unique draw's third member":                                                     {`{w unique 3 as k}{k[3]}`, `,"w":` + weighted, false, true},
 		"a read that lands on two variants":                                                {`{v.name}`, `,"v":[{"format":"{name}","name":["a"],"weight":3},{"format":"{name}","name":["x","y","z"]}]`, true, false},
