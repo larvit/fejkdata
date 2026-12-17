@@ -16,7 +16,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 783 | 0.10.0 |  |  | **Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 41.1 |
 | 01a280f4-4754-701b-97de-313806b15def | 0.10.0 |  |  | **Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.** | 2 | 2 | 1 | 3 | 5 | code health by 4 | 40.0 |
 | 01a27f28-ea7d-7347-b13a-b02610e13f09 | 0.10.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 3 | 2 | 2 | 5 | 6 | code health by 5 | 27.8 |
 | 01a27e45-6915-74a7-8d7e-0a98eb02e81b | 0.10.0 |  |  | **Weigh at load every read of a unique column that the load still spreads evenly, so no admitted run stops mid-run for a row that finds no new value.** | 3 | 2 | 2 | 5 | 5 | 6 by 3, code health by 2 | 25.0 |
@@ -363,26 +362,6 @@
 | 439 | 2.0.0 | 438 |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 783. Add `fo_FO.ptal`, the Faroese P-tal of nine digits, its birth date first.
-
-The P-tal is nine digits: DDMMYY, then three digits (https://www.taks.fo/en/individuals/tax/p-tal). It is not Denmark's ten-digit CPR. Whether it carries a check digit is not settled: ask TAKS or Landsfólkayvirlitið before drawing one.
-
-Read on 2026-12-16, for that question:
-
-- The ministry's draft order of 29 February 2024 (https://www.foroyalandsstyri.fo/fo/kunning/uppskot-til-ummaelis/lmr/kunngerd-um-p-toel) says the last digit is a modulus 11 check digit, odd for a man and even for a woman. OECD's page on Faroese tax numbers says the same. No adopted order was found.
-- The National Register's FAQ, archived in 2011 (https://web.archive.org/web/20110924171819/http://www.us.fo/Default.aspx?ID=11885), gives the weights 3, 2, 7, 6, 5, 4, 3, 2, and serials from 00 for births in 19xx and from 50 in 18xx and 20xx. Its own example, 160595-519, fails that check.
-- Nothing says what is issued where the check digit would be 10.
-
-Touches:
-
-- `data/fo_FO/.fejkdata.json`
-- `data/fo_FO/ptal.json`
-- `internal/builtinfunc/builtins.go`
-- `internal/builtinfunc/ptal.go`
-- `docs/locales/fo_FO.md`
-- `data-listing/kinds-and-sources.tsv`: `new rows` (small)
-- `README.md`: `counts and lists` (small)
 
 ### 01a280f4-4754-701b-97de-313806b15def. Give every plan item a UUID as its ID, and name each item by that ID wherever the repo named it by number.
 
