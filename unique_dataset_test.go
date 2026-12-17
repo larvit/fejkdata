@@ -117,6 +117,7 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 		"one":    `{"columns":{"p":{"format":"{/dataset.parent.id}","unique":true}}}`,
 		"kinds":  `{"columns":{"p":{"format":"{/dataset.parent.kind}","unique":true}}}`,
 		"more":   `{"columns":{"p":{"format":"{/dataset.parent.id}-{/pool}","unique":true}}}`,
+		"whole":  `{"columns":{"p":{"format":"{/dataset.parent}","unique":true}}}`,
 		"pool":   `["a","b","c","d","e","f","g","h"]`,
 		"kind":   `["x"]`,
 		"a":      `["a"]`,
@@ -134,6 +135,20 @@ func uniqueColumnOfAPerEntryReadsItsParentsRow(t *testing.T, paths string) {
 		}
 		if len(lines["one"]) != 6 {
 			t.Errorf("one holds %d records, want 6", len(lines["one"]))
+		}
+	})
+	t.Run("one record for each parent prints each parent's first column where it reads the rows whole", func(t *testing.T) {
+		lines, _, err := runLines(t, files, Emit{Template: "parent", Count: 6}, Emit{Template: "whole", Count: 1, Per: "parent"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range lines["whole"] {
+			if id, _, _ := strings.Cut(lines["parent"][i], ","); line != id {
+				t.Errorf("record %d of whole holds %q, want its parent's %q", i+1, line, id)
+			}
+		}
+		if len(lines["whole"]) != 6 {
+			t.Errorf("whole holds %d records, want 6", len(lines["whole"]))
 		}
 	})
 	t.Run("two records for each parent are refused where the column prints the parent's value alone", func(t *testing.T) {
