@@ -4831,3 +4831,20 @@ Read most (opens and searches):
 
 - `docs/reading-cost.md` 1
 - `internal/engine/fence/unique.go` 1
+
+## Reading cost, chunk d5771b9aba39, finished 2026-12-17T23:35:49Z
+
+114291 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 12
+- `internal/engine/load/pathvalues.go` 6
+- `README.md` 5
+- `unique_dataset_test.go` 4
+- `internal/engine/load/where.go` 3
+- `internal/engine/fence/odds.go` 2
+- `internal/engine/tree/where.go` 2
+- `internal/engine/fence/valueproof.go` 1
+- `internal/engine/record.go` 1
+- `internal/engine/render/where.go` 1
