@@ -18,6 +18,7 @@
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 01a28873-74ee-72cb-9bef-b8702934dc5e | 0.10.0 |  | owner | **Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.** | 3 | 2 | 3 | 6 | 6 | code health by 2 | 11.1 |
+| 01a2889e-8e38-7201-914f-f124085d7731 | 0.10.0 |  | owner | **Return a broken invariant as an error from every public call of the Go library, so no call panics.** | 2 | 2 | 2 | 4 | 5 | code health by 1 | 10.0 |
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a28873-74ee-72cb-9bef-b8702934dc5e | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -432,7 +433,7 @@ The human decided on 2026-12-18 that a call of a fejkdata package returns everyt
 
 Today the npm package throws a `FejkdataError` with a `kind`, and the Python package raises a `FejkdataError` with a `returncode`. Two decisions record that: "The npm package's API is `load({ data, files })` ..." and "The Python package is a wheel per platform ...". Both followed their language's convention, which the human's decision now outranks for these calls.
 
-Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. The npm package also throws a `TypeError` for a wrong argument today, such as a `data` that is no array, in `load`, `isTemplate` and the other calls: return that as an error of the result object too, so a call has one channel. A call throws only for an unrecoverable state, such as a WebAssembly file that can't be read at all, and the README names each such case. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
+Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. The npm package also throws a `TypeError` for a wrong argument today, such as a `data` that is no array, in `load`, `isTemplate` and the other calls: return that as an error of the result object too, so a call has one channel. No call throws, not even for a state the package can't recover from, such as a WebAssembly file that can't be read at all: the human decided on 2026-12-18 that such a state is an error of the result too, since whether to go on is the caller's choice. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
 
 Bench the spelling of the object's fields with readers seated as the packages' users, as the working loop asks. Revise the two decisions. The change breaks every caller of both packages, so the `CHANGELOG.md` entry names the old call and its replacement, as `AGENTS.md` asks.
 
@@ -449,6 +450,26 @@ Touches:
 - `python-package/README.md`
 - `python-package/fejkdata/__init__.py`
 - `python-package/render_test.py`
+
+### 01a2889e-8e38-7201-914f-f124085d7731. Return a broken invariant as an error from every public call of the Go library, so no call panics.
+
+The human decided on 2026-12-18 that a public call returns an error even for a state the code can't recover from: whether to go on is the caller's choice. `AGENTS.md`'s project principles state it.
+
+Today the library panics with `invariant.Broken` where its own code reaches a state the load should have ruled out, in `struct.go` and under `internal/`. A caller's program dies on it.
+
+Recover at each public call and return the broken invariant as that call's `error`, of a class a caller can tell from a refusal, so the CLI reports it as a fault of fejkdata and not of the template. Keep the panics inside: they stop the draw where it broke, and the recover at the edge is the one place that turns them into a return. A call that renders rows on several goroutines recovers in each. Write the test first: a public call whose draw breaks an invariant returns the error, on one goroutine and on several.
+
+The npm and Python packages run the CLI, so they report this error in their result object once item 01a28873-74ee-72cb-9bef-b8702934dc5e ships.
+
+Touches:
+
+- `cli/cli.go`
+- `dataset.go`
+- `fejkdata.go`
+- `inline.go`
+- `internal/invariant/invariant.go`
+- `record.go`
+- `struct.go`
 
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
 
