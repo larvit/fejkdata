@@ -433,11 +433,11 @@ The human decided on 2026-12-18 that a call of a fejkdata package returns everyt
 
 Today the npm package throws a `FejkdataError` with a `kind`, and the Python package raises a `FejkdataError` with a `returncode`. Two decisions record that: "The npm package's API is `load({ data, files })` ..." and "The Python package is a wheel per platform ...". Both followed their language's convention, which the human's decision now outranks for these calls.
 
-Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. The npm package also throws a `TypeError` for a wrong argument today, such as a `data` that is no array, in `load`, `isTemplate` and the other calls: return that as an error of the result object too, so a call has one channel. No call throws, not even for a state the package can't recover from, such as a WebAssembly file that can't be read at all: the human decided on 2026-12-18 that such a state is an error of the result too, since whether to go on is the caller's choice. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
+Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. The npm package also throws a `TypeError` for a wrong argument today, such as a `data` that is no array, in `load`, `isTemplate` and the other calls: return that as an error of the result object too, so a call has one channel. No call throws, not even for a state the package can't recover from: a WebAssembly program that doesn't start in npm, or a binary that doesn't run in Python, is an error of the result too. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
 
 Bench the spelling of the object's fields with readers seated as the packages' users, as the working loop asks. Revise the two decisions. The change breaks every caller of both packages, so the `CHANGELOG.md` entry names the old call and its replacement, as `AGENTS.md` asks.
 
-The Go library keeps Go's own form, a value and an `error`: it has one return path already.
+The Go library keeps Go's own form, a value and an `error`. Item 01a2889e-8e38-7201-914f-f124085d7731 ends its panics.
 
 Touches:
 
@@ -455,21 +455,35 @@ Touches:
 
 The human decided on 2026-12-18 that a public call returns an error even for a state the code can't recover from: whether to go on is the caller's choice. `AGENTS.md`'s project principles state it.
 
-Today the library panics with `invariant.Broken` where its own code reaches a state the load should have ruled out, in `struct.go` and under `internal/`. A caller's program dies on it.
+Today the library panics with `invariant.Broken` where its own code reaches a state the load should have ruled out, in `struct.go` and under `internal/`. No code recovers, so a caller's program dies on it.
 
-Recover at each public call and return the broken invariant as that call's `error`, of a class a caller can tell from a refusal, so the CLI reports it as a fault of fejkdata and not of the template. Keep the panics inside: they stop the draw where it broke, and the recover at the edge is the one place that turns them into a return. A call that renders rows on several goroutines recovers in each. Write the test first: a public call whose draw breaks an invariant returns the error, on one goroutine and on several.
+Recover at each public call and return the broken invariant as that call's `error`, of a class a caller can tell from a refusal. Keep the panics inside: they stop the draw where it broke, and the recover at the edge is the one place that turns them into a return. Four cases need more than a recover:
 
-The npm and Python packages run the CLI, so they report this error in their result object once item 01a28873-74ee-72cb-9bef-b8702934dc5e ships.
+- **A call with no `error`.** `(*Template).Fake` returns a string and `(*RecordTemplate).Fake` a `*Record`. Give each an `error` return, which breaks every caller: the changelog names the old call and its replacement. This is a recommendation, taken since the principle asks that the one typed return name every outcome.
+- **A draw after the call returned.** A draw function such as the `func() (*Record, error)` a call hands back recovers inside itself, and returns the broken invariant as its own `error`.
+- **Rows on several goroutines.** `rowrun.go` recovers in each goroutine and hands the error to the call that started them.
+- **A caller's own function.** Recover only a panic that carries `invariant.Broken`. A panic from a function the caller passed in, such as an `open`, `each` or `write` callback, is the caller's own and passes through: catching it would hide the caller's bug behind a fejkdata error. This is a recommendation too.
+
+The CLI reports the error as a fault of fejkdata and not of the template, in `cli/report.go`. The npm package's `fake`, `records`, `paths` and `load` call the Go library directly, and `kindOf` in `npm-package/wasm/kind.go` would class this error as `misuse`: give it a kind of its own. The Python package runs the CLI, so it reports what the CLI prints. Both put the error in their result object once item 01a28873-74ee-72cb-9bef-b8702934dc5e ships.
+
+Write the test first: a public call whose draw breaks an invariant returns the error, on one goroutine and on several, and a caller's panicking callback still panics.
 
 Touches:
 
-- `cli/cli.go`
+- `CHANGELOG.md`: `## Unreleased` (small)
+- `README.md`: `## Library`
+- `cli/report.go`
 - `dataset.go`
 - `fejkdata.go`
 - `inline.go`
 - `internal/invariant/invariant.go`
+- `npm-package/wasm/kind.go`
 - `record.go`
+- `render.go`
+- `rowrun.go`
+- `run.go`
 - `struct.go`
+- `write.go`
 
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
 
