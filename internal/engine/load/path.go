@@ -2,6 +2,7 @@ package load
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -66,7 +67,9 @@ type compiledPath struct {
 	tail      []string
 	steps     []tree.PathStep
 	Leaves    []tree.Node
-	LeafOdds  []float64 // the odds a draw lands on each leaf, by the items of the choices the path passes
+	LeafOdds  []float64          // the odds a draw lands on each leaf, by the items of the choices the path passes
+	LeafItems [][]tree.DrawnItem // the items a draw picks on its way to each leaf
+	items     []tree.DrawnItem   // the items picked on the way to the variant being walked
 }
 
 func (w *compiledPath) run(n tree.Node) (tree.Node, error) {
@@ -91,6 +94,7 @@ func (w *compiledPath) walkVariant(n tree.Node, tail []string, odds float64) (tr
 	}
 	w.Leaves = append(w.Leaves, at.n)
 	w.LeafOdds = append(w.LeafOdds, odds)
+	w.LeafItems = append(w.LeafItems, slices.Clone(w.items))
 	return at.n, nil
 }
 
@@ -147,9 +151,12 @@ func (w *compiledPath) walkEvery(c *tree.Choice, tail []string, odds float64) (t
 	// before has no spare capacity, so each variant's append copies and leaves the first variant's
 	// steps intact.
 	before, first := w.steps[:len(w.steps):len(w.steps)], w.steps
+	picked := w.items[:len(w.items):len(w.items)]
+	defer func() { w.items = picked }()
 	for i, item := range c.Items() {
 		var err error
 		w.steps = before
+		w.items = append(picked, tree.DrawnItem{Level: len(w.tail) - len(tail), Item: i})
 		if last, err = w.walkVariant(item, tail, odds*c.Odds(i)); err != nil {
 			return nil, err
 		}

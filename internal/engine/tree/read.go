@@ -19,14 +19,15 @@ type Read struct {
 	// bound is how many segments the steps walk before tail. A fresh read's steps start at its
 	// head, so it is 0. A named read's steps start where its name's target does, so it is the
 	// length of that target's tail. So levels[bound+i] is the level that tail[:i] ends on.
-	bound    int
-	steps    []PathStep
-	leaves   []Node    // every node the path may land on, one per variant it passes
-	leafOdds []float64 // the odds a draw lands on each of leaves; nil for a read built without them
-	kind     ReadKind
-	named    *NameBinding // NamedRead: the binding of the name it reads through
-	member   int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
-	slots    []int        // NamedRead: the slot of each level in the name's PickSlots
+	bound     int
+	steps     []PathStep
+	leaves    []Node        // every node the path may land on, one per variant it passes
+	leafOdds  []float64     // the odds a draw lands on each of leaves; nil for a read built without them
+	leafItems [][]DrawnItem // the items a draw picks on its way to each of leaves; nil for a read built without them
+	kind      ReadKind
+	named     *NameBinding // NamedRead: the binding of the name it reads through
+	member    int          // NamedRead of a unique draw: the member it reads, counted from 1; 0 reads them joined
+	slots     []int        // NamedRead: the slot of each level in the name's PickSlots
 }
 
 func (a Read) Head() string { return a.head }
@@ -38,6 +39,21 @@ func (a Read) Leaves() []Node { return a.leaves }
 // LeafOdds is the odds a draw lands on each of Leaves: the share of its item's weight in each
 // choice the path passes, multiplied.
 func (a Read) LeafOdds() []float64 { return a.leafOdds }
+
+// DrawnItem is the item a draw picks of the choice a path passes at Level, an index of the
+// read's Levels.
+type DrawnItem struct {
+	Level, Item int
+}
+
+// LeafItems is the items a draw picks on its way to each of Leaves, outermost choice first.
+func (a Read) LeafItems() [][]DrawnItem { return a.leafItems }
+
+// ThroughItems is a with items as its LeafItems.
+func (a Read) ThroughItems(items [][]DrawnItem) Read {
+	a.leafItems = items
+	return a
+}
 
 func (a Read) Levels() []PickKey { return a.levels }
 
@@ -54,6 +70,9 @@ func (a Read) LeafSlot() int { return LeafSlot(a.slots) }
 func (a Read) Spelling() string { return a.spelling }
 
 func (a Read) Steps() []PathStep { return a.steps }
+
+// Bound is the level a named read's name holds: the last level of the name's target.
+func (a Read) Bound() int { return a.bound }
 
 // Tail is the segments written after the head. They count from the head for a fresh read and from
 // the name for a named read, and bound says where they sit among the read's levels and steps.

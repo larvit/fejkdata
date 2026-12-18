@@ -1841,8 +1841,7 @@ How a run keeps the rows apart depends on the column:
   needs a new value in each: their shares of a draw are added, and the sum may be three in four
   at most. The load can't work out the odds of every read. It may judge a column too kindly
   where two ways to draw a value print the same text, as a street name that several places share
-  does. It may also do so where the column holds two reads of one name that each draw a part
-  of it, as `{p.first}` and `{p.last}` do. It may do so too for a `where` whose length a
+  does. It may do so too for a `where` whose length a
   name sets, or one `not containing` a name. A run of such a column may stop at a row that
   finds no new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add
   a `{seq()}`. A read of [another template's rows](#linked-templates) holds only the values
@@ -1857,8 +1856,10 @@ How a run keeps the rows apart depends on the column:
   sits next to it whose nearest character no parent's value holds. Any other column that reads that
   row is judged against every earlier record of the run. A few reads depend on a value the
   load can't know: a `where` that leaves out a
-  name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` after a
-  name, and a `..` from a row drawn under another row. There the load takes the worst case. So
+  name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` from a
+  row drawn under another row, and two reads of one [name](#names) that draw different parts of
+  it, as `{p.first}` and `{p.last}` do, where the name can hold more than 65,536 rows or a run
+  wrote its table. There the load takes the worst case. So
   it may refuse a run of such a column that would have finished.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item

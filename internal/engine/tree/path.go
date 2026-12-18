@@ -12,7 +12,7 @@ type PathStep struct {
 	Name string             // StepField: the field; StepSelect: the selector; StepColumn, StepChild: the column or table stepped to
 	Row  int                // StepSelect: the row the selector names
 	Down int                // StepChild: the generations the table stepped to sits below the table stepped from
-	From *rows.Rows[*Table] // StepParent: the table stepped up from; not tree.Rows, an alias that Go 1.22 refuses in this type cycle
+	From *rows.Rows[*Table] // StepParent: the table stepped up from; StepDraw: the table drawn from; not tree.Rows, an alias that Go 1.22 refuses in this type cycle
 }
 
 type StepKind uint8
