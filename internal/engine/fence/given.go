@@ -210,9 +210,7 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	defer func() { p.weighing.given = outer }()
 	v := p.underEach(n, plans)
 	p.names.order = reads
-	if v.Doubt == "" {
-		v.Paths = alone.Paths
-	}
+	v.Paths = alone.Paths
 	return v
 }
 
