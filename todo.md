@@ -17,7 +17,8 @@
 | 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 4 | 2 | 2 | 6 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
-| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
+| 01a28873-74ee-72cb-9bef-b8702934dc5e | 0.10.0 |  | owner | **Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.** | 3 | 2 | 3 | 6 | 6 | code health by 2 | 11.1 |
+| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a28873-74ee-72cb-9bef-b8702934dc5e | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -425,6 +426,30 @@ Touches:
 - `internal/engine/fence/where.go`
 - `internal/engine/fence/names/rules.go`
 
+### 01a28873-74ee-72cb-9bef-b8702934dc5e. Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.
+
+The human decided on 2026-12-18 that a call of a fejkdata package returns everything through one path: one typed result that names every outcome, and no thrown error where a return can carry it. Code that flows one way is easier to understand. It is the technical principle "Handle errors explicitly, as values", applied to the packages' public calls, and `AGENTS.md`'s project principles state it.
+
+Today the npm package throws a `FejkdataError` with a `kind`, and the Python package raises a `FejkdataError` with a `returncode`. Two decisions record that: "The npm package's API is `load({ data, files })` ..." and "The Python package is a wheel per platform ...". Both followed their language's convention, which the human's decision now outranks for these calls.
+
+Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. A call throws only for an unrecoverable state, such as a WebAssembly file that can't be read at all, and the README names each such case. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
+
+Bench the spelling of the object's fields with readers seated as the packages' users, as the working loop asks. Revise the two decisions. The change breaks every caller of both packages, so the `CHANGELOG.md` entry names the old call and its replacement, as `AGENTS.md` asks.
+
+The Go library keeps Go's own form, a value and an `error`: it has one return path already.
+
+Touches:
+
+- `README.md`: `### JavaScript and TypeScript tests`, `### Python tests`
+- `npm-package/README.md`
+- `npm-package/index.d.ts`
+- `npm-package/index.js`
+- `npm-package/render.test.js`
+- `npm-package/wasm/main.go`
+- `python-package/README.md`
+- `python-package/fejkdata/__init__.py`
+- `python-package/render_test.py`
+
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
 
 Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. Two paths may print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527. The load weighs each path as a value of its own, so it admits a run that stops at a row with no new value in 101 draws, against goal 6.4.
@@ -433,7 +458,7 @@ The human decided on 2026-12-18:
 
 - **Weigh by text where the load can list the texts**: the cells of one column, which covers the street example, or one transform of listed values. The load then weighs each text once, as a draw prints it, and refuses the street run above.
 - **Keep the mid-run stop where a column joins several drawn parts**, such as `sv_SE`'s email `{first}{sep}{last}{n}` with an empty `sep`. Two different picks may join to one text there, and listing every joined text costs the product of the parts. Refusing every such column was rejected: it would refuse each locale's email, and the decision "`unique` is the one word ..." promises that a large run of emails finishes.
-- **Warn at load about each such column.** The CLI writes the warning to stderr and still exits 0. The Go library, the npm package and the Python package each give the caller the same warning. None of them has a result object to add a field to: a call returns text, rows or only an error, and a failure is a Go `error` or a thrown `FejkdataError`. So the chunk picks how a caller reads a warning, and benches that spelling as the working loop asks. What the existing calls return stays as it is.
+- **Warn at load about each such column.** The CLI writes the warning to stderr and still exits 0. In the Go library, each call that loads a template returns its warnings as a list between its value and its `error`, as in `(string, warnings, error)`; a call that returns only an `error` today returns the list before it. In the npm and Python packages the warnings are the list in the result object that item 01a28873-74ee-72cb-9bef-b8702934dc5e makes every call return, which is why that item comes first. The human chose both forms on 2026-12-18.
 - **Show the warning for every unique column of joined parts**, also in a run too short to stop. The human accepted that noise.
 - **`unique` keeps comparing the text a row prints.** Comparing which value was drawn was rejected: a street of two localities would then count as two values, and the column would print one text twice.
 
@@ -441,7 +466,7 @@ The error at the mid-run stop already names the column and the row and says to a
 
 A test compares the weighed count with the values a seeded run prints, for a column of shared texts and for a transform of listed values.
 
-Which functions change is not predictable before the chunk picks how the load lists texts and how a caller reads a warning, so the list names whole files.
+Which functions change is not predictable before the chunk picks how the load lists texts, so the list names whole files.
 
 Touches:
 
