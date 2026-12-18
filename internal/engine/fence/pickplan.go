@@ -71,7 +71,7 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 	}
 	g.guide, g.level = guide, level
 	if picks := p.picksOf(&g, rest, exact, budget); picks != nil {
-		return pickPlan{g, picks}, len(picks) > 1 || len(g.certain) > 0
+		return pickPlan{g, picks}, true
 	}
 	return pickPlan{given{b: g.b, member: g.member, certain: group[1:]}, one}, true
 }
@@ -102,8 +102,8 @@ func lastShared(reads []nameRead) (guide nameRead, level int, exact bool) {
 	var partings []parting
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
-			if shared := sharedLevels(later.levels, earlier.levels); shared > 0 && !later.within(earlier) {
-				partings = append(partings, parting{earlier, shared})
+			if !later.within(earlier) {
+				partings = append(partings, parting{earlier, sharedLevels(later.levels, earlier.levels)})
 			}
 		}
 	}
