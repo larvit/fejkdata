@@ -76,12 +76,13 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 	return pickPlan{given{b: g.b, member: g.member, certain: group[1:]}, one}, true
 }
 
-// printedWhole is the reads of group that pass a level another read of group prints whole.
+// printedWhole is the reads of group that pass a level another read of group prints whole, and draw
+// no row below it.
 func printedWhole(group []nameRead) []nameRead {
 	var passing []nameRead
 	for _, read := range group {
 		if slices.ContainsFunc(group, func(whole nameRead) bool {
-			return len(whole.levels) < len(read.levels) && sharedLevels(whole.levels, read.levels) == len(whole.levels)
+			return len(whole.levels) < len(read.levels) && sharedLevels(whole.levels, read.levels) == len(whole.levels) && deepest(read.a, tree.StepDraw) < len(whole.levels)
 		}) {
 			passing = append(passing, read)
 		}
@@ -254,11 +255,12 @@ func firstPickAfter(steps []tree.PathStep, at int) tree.StepKind {
 	return 0
 }
 
-// redrawTogether is whether two of reads that draw a row after a step up to a parent row share
+// redrawTogether is whether two of reads that step down after a step up to a parent row share
 // more than shared levels. A step down after a step up is drawn once for each level, so two such
-// reads may print from one draw that the name's row doesn't fix.
+// reads may print from one draw that the name's row doesn't fix. The draw that follows a step up
+// alone is of the parent row, which the name's row fixes.
 func redrawTogether(reads []nameRead, shared int) bool {
-	redraws := func(read nameRead) bool { return read.up >= 0 && read.draws > read.up }
+	redraws := func(read nameRead) bool { return read.up >= 0 && deepest(read.a, tree.StepChild) >= read.up }
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
 			if redraws(later) && redraws(earlier) && sharedLevels(later.levels, earlier.levels) > shared {
