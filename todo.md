@@ -432,7 +432,7 @@ The human decided on 2026-12-18 that a call of a fejkdata package returns everyt
 
 Today the npm package throws a `FejkdataError` with a `kind`, and the Python package raises a `FejkdataError` with a `returncode`. Two decisions record that: "The npm package's API is `load({ data, files })` ..." and "The Python package is a wheel per platform ...". Both followed their language's convention, which the human's decision now outranks for these calls.
 
-Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. A call throws only for an unrecoverable state, such as a WebAssembly file that can't be read at all, and the README names each such case. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
+Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. The npm package also throws a `TypeError` for a wrong argument today, such as a `data` that is no array, in `load`, `isTemplate` and the other calls: return that as an error of the result object too, so a call has one channel. A call throws only for an unrecoverable state, such as a WebAssembly file that can't be read at all, and the README names each such case. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
 
 Bench the spelling of the object's fields with readers seated as the packages' users, as the working loop asks. Revise the two decisions. The change breaks every caller of both packages, so the `CHANGELOG.md` entry names the old call and its replacement, as `AGENTS.md` asks.
 
@@ -458,7 +458,7 @@ The human decided on 2026-12-18:
 
 - **Weigh by text where the load can list the texts**: the cells of one column, which covers the street example, or one transform of listed values. The load then weighs each text once, as a draw prints it, and refuses the street run above.
 - **Keep the mid-run stop where a column joins several drawn parts**, such as `sv_SE`'s email `{first}{sep}{last}{n}` with an empty `sep`. Two different picks may join to one text there, and listing every joined text costs the product of the parts. Refusing every such column was rejected: it would refuse each locale's email, and the decision "`unique` is the one word ..." promises that a large run of emails finishes.
-- **Warn at load about each such column.** The CLI writes the warning to stderr and still exits 0. In the Go library, each call that loads a template returns its warnings as a list between its value and its `error`, as in `(string, warnings, error)`; a call that returns only an `error` today returns the list before it. In the npm and Python packages the warnings are the list in the result object that item 01a28873-74ee-72cb-9bef-b8702934dc5e makes every call return, which is why that item comes first. The human chose both forms on 2026-12-18.
+- **Warn at load about each such column.** The CLI writes the warning to stderr and still exits 0. In the Go library, each call that takes a template's text returns the template's warnings as a list between its value and its `error`, as in `(string, warnings, error)`: `FakeTemplate`, `NewTemplate`, `NewRecordTemplate`, `FakeRecordTemplate` and `FakeRows`. `Write`, `WriteEach` and `FakeRowsEach` return only an `error` today, and return the list before it. `New` and the calls that take a path or a struct stay as they are, unless the chunk finds that their load can warn too. In the npm and Python packages the warnings are the list in the result object that item 01a28873-74ee-72cb-9bef-b8702934dc5e makes every call return, which is why that item comes first.
 - **Show the warning for every unique column of joined parts**, also in a run too short to stop. The human accepted that noise.
 - **`unique` keeps comparing the text a row prints.** Comparing which value was drawn was rejected: a street of two localities would then count as two values, and the column would print one text twice.
 
@@ -470,15 +470,18 @@ Which functions change is not predictable before the chunk picks how the load li
 
 Touches:
 
-- `README.md`: `### Unique` (small)
+- `README.md`: `## Library`, `### Unique` (small)
 - `cli/cli.go`
+- `dataset.go`
 - `fejkdata.go`
+- `inline.go`
 - `internal/engine/fence/odds.go`
 - `internal/engine/fence/unique.go`
 - `npm-package/index.d.ts`
 - `npm-package/index.js`
 - `npm-package/wasm/main.go`
 - `python-package/fejkdata/__init__.py`
+- `record.go`
 - `uniquerows.go`
 - `write.go`
 
