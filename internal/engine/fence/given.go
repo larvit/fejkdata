@@ -28,7 +28,6 @@ type given struct {
 	b       *tree.NameBinding
 	member  int
 	certain []nameRead // the reads that weigh as certain whatever the pick
-	count   int        // the picks the node is counted under
 	// Where the items of choices are given: guide is a read that passes level, the deepest level
 	// whose item is given, and items is the items given, of the choices at level and above it.
 	guide nameRead
@@ -53,15 +52,6 @@ func (g *given) of(read nameRead) *given {
 }
 
 func (g *given) holds(read nameRead) bool { return g.of(read) != nil }
-
-// picks is how many times a node counted under g is counted.
-func (g *given) picks() int {
-	n := 1
-	for ; g != nil; g = g.up {
-		n *= max(1, g.count)
-	}
-	return n
-}
 
 func (g *given) weighsCertain(read nameRead) bool {
 	return g != nil && slices.ContainsFunc(g.certain, read.same)
@@ -205,14 +195,14 @@ func (w *weighing) memoOf(key pooled) map[pooled]Pool {
 }
 
 // jointly is the count of n, which alone is with each read of a name weighed alone: counted again
-// under each pick of the names whose reads print from one draw, where n is where those reads are
-// weighed together. That is the node whose scope binds the name, or the node the weighing started
-// from.
+// under each pick of the names whose reads print from one draw, where n is the node the weighing
+// started from. A node counted inside it keeps its count alone, since the outermost count has made
+// every read of every name by then.
 func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
-	if p.names == nil || alone.Doubt != "" {
+	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
 	}
-	plans := p.plans(n)
+	plans := p.plans()
 	if len(plans) == 0 {
 		return alone
 	}
