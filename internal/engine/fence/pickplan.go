@@ -21,12 +21,12 @@ type pick struct {
 	odds  float64
 }
 
-// plans is a pickPlan for each name whose reads the count of n weighs together, where the reads
-// need one: see given.
-func (p poolCount) plans(n tree.Node) []pickPlan {
+// plans is a pickPlan for each name whose reads the weighing weighs together, where the reads need
+// one: see given. The names share maxPicks: each plan leaves the next its share of them.
+func (p poolCount) plans() []pickPlan {
 	var plans []pickPlan
-	budget := maxPicks / p.given.picks()
-	for _, group := range p.names.groups(ownScope(n), len(p.inside) == 1, p.given) {
+	budget := maxPicks
+	for _, group := range p.names.groups() {
 		if plan, needed := p.plan(group, budget); needed {
 			plans = append(plans, plan)
 			budget /= len(plan.picks)
@@ -36,16 +36,14 @@ func (p poolCount) plans(n tree.Node) []pickPlan {
 }
 
 // groups is the reads made so far, grouped by the name, or the member of a unique draw, they read:
-// each group of two reads or more of a name that own binds, or of any name where all is set. It
-// leaves out a name that binds a filtered draw, which countFiltered weighs, and one that outer
-// already holds.
-func (r *namesRead) groups(own *tree.NameScope, all bool, outer *given) [][]nameRead {
+// each group of two reads or more. It leaves out a name that binds a filtered draw, which
+// countFiltered weighs.
+func (r *namesRead) groups() [][]nameRead {
 	var groups [][]nameRead
 	for _, read := range r.order {
-		if !all && read.b.Scope() != own || read.b.Values() != nil || outer.holds(read) {
-			continue
+		if read.b.Values() == nil {
+			groups = grouped(groups, read)
 		}
-		groups = grouped(groups, read)
 	}
 	return slices.DeleteFunc(groups, func(g []nameRead) bool { return len(g) < 2 })
 }
@@ -64,7 +62,7 @@ func grouped(groups [][]nameRead, read nameRead) [][]nameRead {
 // plan is the pickPlan of group, the reads of one name in the order they were made. needed is unset
 // where each read is weighed as it should be alone.
 func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed bool) {
-	g := given{b: group[0].b, member: group[0].member, certain: printedWhole(group), count: 1}
+	g := given{b: group[0].b, member: group[0].member, certain: printedWhole(group)}
 	rest := slices.DeleteFunc(slices.Clone(group), g.weighsCertain)
 	one := []pick{{odds: 1}}
 	guide, level, exact := lastShared(rest)
@@ -73,10 +71,9 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 	}
 	g.guide, g.level = guide, level
 	if picks := p.picksOf(&g, rest, exact, budget); picks != nil {
-		g.count = len(picks)
 		return pickPlan{g, picks}, len(picks) > 1 || len(g.certain) > 0
 	}
-	return pickPlan{given{b: g.b, member: g.member, certain: group[1:], count: 1}, one}, true
+	return pickPlan{given{b: g.b, member: g.member, certain: group[1:]}, one}, true
 }
 
 // printedWhole is the reads of group that pass a level another read of group prints whole.
