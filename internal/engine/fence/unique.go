@@ -63,19 +63,18 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 // unique draw, weigh each text by the most a draw can give it, whatever the name reads and the
 // earlier members take. A where clause that reads a length end from a name, or leaves out the texts
 // that hold a name's text, weighs every text it may print and its fallback evenly. A later read of
-// a name weighs as certain where it draws only what earlier reads of the name drew, and as a draw
-// of its own where it draws at a level they don't pass. Such a read may depend on the draws it
-// shares with earlier reads. So weighing it alone, like weighing a where clause evenly, can spread
-// the paths more evenly than a draw does, and make the likeliest paths hold less of a draw than
-// they do.
+// a name weighs as certain where it draws only what earlier reads of the name drew. Reads of one
+// name that draw at different levels are weighed together, as given says, or as a bound where the
+// load takes no pick as given. Weighing a where clause evenly can spread the paths more evenly than a
+// draw does, and make the likeliest paths hold less of a draw than they do.
 func WeighPool(n tree.Node) Pool {
 	return newPoolCount(true).count(n)
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
-// than the share a draw gives those paths, save in the two cases WeighPool's doc ends with: a
-// read of a name weighed as its own draw, and a where clause weighed evenly.
+// than the share a draw gives those paths, save in the case WeighPool's doc ends with: a where
+// clause weighed evenly.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
@@ -110,13 +109,13 @@ func (p poolCount) checkUnique(label string, n tree.Node) error {
 // count of it, and then weighs that count against the names read before (weighing.recall).
 func (p poolCount) count(n tree.Node) Pool {
 	key := pooled{n, p.pinned, p.descent}
-	v, done := p.memo[key]
+	v, done := p.memoOf(key)[key]
 	if !done {
 		if p.inside[n] {
 			return Pool{Doubt: "it reads itself"}
 		}
 		before := p.startAlone(n)
-		v = p.countNode(n)
+		v = p.jointly(n, p.countNode(n))
 		p.keepAlone(key, n, v, before)
 	}
 	return p.recall(key, v)
@@ -125,10 +124,6 @@ func (p poolCount) count(n tree.Node) Pool {
 // of is the count of read a: pinned where a pins its row, and drawn where it draws it, under a
 // parent row where a steps down to it. A name's bind pins no row by itself: {/weighed as k} draws
 // its row, and {/picked[Beta] as k} pins one through its selector, a step of every read of k.
-// The parent row of the row a name holds isn't weighed. Another read of the name may print from the
-// same row, and the two are weighed as two draws. So each row weighs 1 there, a bound that holds
-// whichever row the name holds.
-// todo.md item 01a2832c-000e-7774-a933-51eee09fca62 weighs the two together.
 func (p poolCount) of(a tree.Read) poolCount {
 	p.pinned = slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
 		return s.Kind == tree.StepSelect || s.Kind == tree.StepParent
@@ -136,9 +131,6 @@ func (p poolCount) of(a tree.Read) poolCount {
 	p.descent = descent{}
 	if p.weigh {
 		p.descent = descentOf(a.Steps())
-	}
-	if a.Kind() == tree.NamedRead && p.descent.first.how == steppedUp {
-		p.descent.first = firstRow{how: unweighed}
 	}
 	return p
 }
@@ -167,6 +159,7 @@ const (
 	selected                  // the row a selector names, or the parent row of that row
 	steppedUp                 // the parent row of a row drawn over the whole of its table
 	unweighed                 // any other row, such as the parent row of a row drawn under a parent row
+	givenRow                  // the row a given holds, or the parent row of that row: weighed as selected
 )
 
 // descentOf is how steps pick the row of their leaf: each draw under a parent row adds the
@@ -482,13 +475,14 @@ func (p poolCount) countLeaves(a tree.Read) Pool {
 // certain.
 func (p poolCount) countNamed(a tree.Read) Pool {
 	read := newNameRead(a)
-	again := p.names.covers(read)
+	g := p.given.of(read)
+	again := p.names.covers(read) || g.weighsCertain(read)
 	p.names.add(read)
 	var v Pool
 	if values := a.Named().Values(); values != nil {
 		v = p.countFiltered(values, max(1, a.Member()))
 	} else {
-		v = p.countLeaves(a)
+		v = p.ofGiven(a, g).sum(g.leaves(a, read))
 	}
 	if again && v.Doubt == "" {
 		v.odds = certain
@@ -775,6 +769,9 @@ func (p poolCount) countRows(t *tree.Table, reads []rowRead) Pool {
 		p.readFixed = true
 		return p.countRow(t, 0, reads)
 	}
+	if p.descent.first.how == givenRow && !t.RunWrote() {
+		return p.countRowsUnder(t, reads)
+	}
 	rows := p.mixture()
 	weight, bounds := p.rowOdds(t)
 	rows.bounds = bounds
@@ -882,7 +879,7 @@ func lineWeights(rows *tree.Rows, d descent) (weights []float64, bounds bool) {
 func firstWeights(rows *tree.Rows, first firstRow) (weights []float64, bounds bool) {
 	weights = make([]float64, rows.Len())
 	switch first.how {
-	case selected:
+	case selected, givenRow:
 		weights[first.row] = 1
 	case steppedUp:
 		for row := range first.from.Len() {

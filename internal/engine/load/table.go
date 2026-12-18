@@ -295,7 +295,7 @@ func routeSteps(steps []tree.PathStep, pins *tree.Pins, t *tree.Table, r tableRo
 		at++
 	}
 	if r.draw {
-		steps = append(steps, tree.PathStep{Kind: tree.StepDraw, At: at})
+		steps = append(steps, tree.PathStep{Kind: tree.StepDraw, At: at, From: t.Rows()})
 	}
 	if step, ok := stepOnto(t, r, at); ok {
 		steps = append(steps, step)
