@@ -791,6 +791,62 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 // TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick doubles the reads of two fields of a
 // name whose category holds two variants. The load counts the reads once for each variant the name
 // can hold, so twice as many reads may not take more than a fixed factor more.
+// wideTables writes a table of rows rows under each name of names, and under it a table
+// <name>leaf of two rows per row.
+func wideTables(t *testing.T, names map[string]int) string {
+	t.Helper()
+	dir := t.TempDir()
+	for name, rows := range names {
+		var wide, leaf strings.Builder
+		wide.WriteString("code\n")
+		leaf.WriteString("name\t" + name + "\n")
+		for i := range rows {
+			fmt.Fprintf(&wide, "W%d\n", i)
+			fmt.Fprintf(&leaf, "a%d\tW%d\nb%d\tW%d\n", i, i, i, i)
+		}
+		for file, content := range map[string]string{
+			name + ".json":     `{"rows":"` + name + `.tsv","format":"{code}","key":"code"}`,
+			name + ".tsv":      wide.String(),
+			name + "leaf.json": `{"rows":"` + name + `leaf.tsv","format":"{name}","parent":"` + name + `"}`,
+			name + "leaf.tsv":  leaf.String(),
+		} {
+			if err := os.WriteFile(filepath.Join(dir, file), []byte(content), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	return dir
+}
+
+func TestUniqueColumnTakesTheWorstCaseWhereItsNamesTogetherHoldTooManyPicks(t *testing.T) {
+	dir := wideTables(t, map[string]int{"small": 100, "wide": 40000})
+	pair := `,"v":[{"format":"-","first":["a"],"last":["x"]},{"format":"-","first":["b"],"last":["y"]}]`
+	for name, c := range map[string]struct {
+		format, fields string
+		// want is how many of the column's values, each as likely as the next, hold three
+		// quarters of the draws, before the 30 words of a.
+		want float64
+	}{
+		"a name of 2 picks beside a name of 100 rows weighs both as drawn": {
+			`{v as p}{p.first}{p.last}{/small as r}{r.code}{r.smallleaf}{a}`, ``, 0.75 * 2 * 200},
+		"a name of 2 picks beside a name of 40 000 rows takes the rows' worst case": {
+			`{v as p}{p.first}{p.last}{/wide as r}{r.code}{r.wideleaf}{a}`, ``, 0.75 * 2 * 40000},
+	} {
+		t.Run(name, func(t *testing.T) {
+			column := `{"format":"` + c.format + `","a":` + wordList("a", 30) + pair + c.fields + `,"unique":true}`
+			err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(column, 1<<23))
+			m := runTaken.FindStringSubmatch(fmt.Sprint(err))
+			if m == nil {
+				t.Fatalf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<23, err)
+			}
+			rows, _ := strconv.Atoi(m[1])
+			if got := float64(rows-1) / 30; got < 0.9*c.want || got > 1.1*c.want {
+				t.Errorf("the load weighs %.0f values as holding three quarters of the draws, want %.0f", got, c.want)
+			}
+		})
+	}
+}
+
 func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 	people := `[{"format":"{first}","first":["a"],"last":["x"]},{"format":"{first}","first":["b","c"],"last":["y","z"]}]`
 	load := func(reads int) float64 {
