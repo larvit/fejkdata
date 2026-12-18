@@ -29,6 +29,11 @@ type weighing struct {
 	// set once the count reads that row; see WeighUnderRow.
 	fixed     *tree.Table
 	readFixed bool
+	// given is the picks of names the count takes as given, innermost first; nil for none.
+	given *given
+	// children is the rows of a table under each row of its parent table, for each table a count
+	// read from a given row.
+	children map[*tree.Rows][][]int
 }
 
 // startAlone starts the count of n from no reads of names. It returns the reads made before, which
@@ -43,7 +48,7 @@ func (w *weighing) startAlone(n tree.Node) []nameRead {
 func (w *weighing) keepAlone(key pooled, n tree.Node, v Pool, before []nameRead) {
 	w.names.close(key, n, before)
 	delete(w.inside, n)
-	w.memo[key] = v
+	w.memoOf(key)[key] = v
 }
 
 // recall weighs v as namesRead.recall does.
@@ -109,6 +114,7 @@ type namesRead struct {
 // renders a draw below them all; up is the deepest where it steps up to a parent row. Each is -1
 // where the read does neither.
 type nameRead struct {
+	a         tree.Read
 	b         *tree.NameBinding
 	member    int
 	levels    []tree.PickKey
@@ -120,7 +126,7 @@ func newNameRead(a tree.Read) nameRead {
 	if slices.ContainsFunc(a.Leaves(), rendersADraw) {
 		draws = len(a.Levels())
 	}
-	return nameRead{b: a.Named(), member: a.Member(), levels: a.Levels(), draws: draws, up: deepest(a, tree.StepParent)}
+	return nameRead{a: a, b: a.Named(), member: a.Member(), levels: a.Levels(), draws: draws, up: deepest(a, tree.StepParent)}
 }
 
 // deepest is the deepest of a's levels where a takes a step of kind, or -1 where it takes none.
@@ -146,7 +152,8 @@ func rendersADraw(n tree.Node) bool {
 
 // within is whether read weighs as certain beside earlier, an earlier read of its name and member.
 // A pick keeps one draw per level, so two reads print from the draws of the levels they share. read
-// weighs as certain where earlier printed whole a level read passes or lands on. A read that lands
+// weighs as certain where earlier printed whole a level read passes or lands on, and read draws no
+// row below that level: a row prints no row linked under it. A read that lands
 // on a table's row or cell weighs as certain too where it draws only at levels both pass, and
 // earlier read on from the last of them rather than step up from it to a parent row: earlier then
 // printed a value of the row read prints from. A read whose leaf renders a draw is never certain
@@ -154,7 +161,7 @@ func rendersADraw(n tree.Node) bool {
 // its pool's likeliest values hold. Any other read weighs as a draw of its own.
 func (read nameRead) within(earlier nameRead) bool {
 	shared := sharedLevels(read.levels, earlier.levels)
-	return shared == len(earlier.levels) || read.draws < shared && earlier.up < shared-1
+	return shared == len(earlier.levels) && deepest(read.a, tree.StepDraw) < shared || read.draws < shared && earlier.up < shared-1
 }
 
 // sharedLevels is how many levels a and b share from the start. Each level extends the one before
