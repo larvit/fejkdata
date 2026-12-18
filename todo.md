@@ -437,7 +437,7 @@ The human decided on 2026-12-18:
 - **Show the warning for every unique column of joined parts**, also in a run too short to stop. The human accepted that noise.
 - **`unique` keeps comparing the text a row prints.** Comparing which value was drawn was rejected: a street of two localities would then count as two values, and the column would print one text twice.
 
-The error at the mid-run stop already names the column and the row and says to ask for fewer rows (`spent` in `uniquerows.go`): leave it as it is. In the README's "Unique" list of reads the load can judge too kindly, and in the decision's sentence, replace the case of two ways to draw one text with the case of joined parts. Leave the two cases that items 01a2832c-000e-7774-a933-51eee09fca62 and 01a283f9-05f5-75ff-9742-ad64d229fed9 own. Describe the warning in the README.
+The error at the mid-run stop already names the column and the row and says to ask for fewer rows (`spent` in `uniquerows.go`): leave it as it is. In the README's "Unique" list of reads the load can judge too kindly, and in the decision's sentence, replace the case of two ways to draw one text with the case of joined parts. Take this item's ID out of the decision's clause that says when the mid-run stop ends, since the stop stays for joined parts. Leave the two cases that items 01a2832c-000e-7774-a933-51eee09fca62 and 01a283f9-05f5-75ff-9742-ad64d229fed9 own. Describe the warning in the README.
 
 A test compares the weighed count with the values a seeded run prints, for a column of shared texts and for a transform of listed values.
 
