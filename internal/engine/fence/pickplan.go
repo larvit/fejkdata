@@ -66,7 +66,7 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 	rest := slices.DeleteFunc(slices.Clone(group), g.weighsCertain)
 	one := []pick{{odds: 1}}
 	guide, level, exact := lastShared(rest)
-	if guide.levels == nil {
+	if guide.levels == nil || sharesOnlyASelectedRow(guide, level) {
 		return pickPlan{g, one}, len(g.certain) > 0
 	}
 	g.guide, g.level = guide, level
@@ -74,6 +74,15 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 		return pickPlan{g, picks}, true
 	}
 	return pickPlan{given{b: g.b, member: g.member, certain: group[1:]}, one}, true
+}
+
+// sharesOnlyASelectedRow is whether the steps of guide down to level select a row and draw none.
+// Reads that share no more than those steps share no draw, so each is weighed as it should be alone.
+func sharesOnlyASelectedRow(guide nameRead, level int) bool {
+	shares := func(kind tree.StepKind) bool {
+		return slices.ContainsFunc(guide.a.Steps(), func(s tree.PathStep) bool { return s.Kind == kind && s.At <= level })
+	}
+	return shares(tree.StepSelect) && !shares(tree.StepDraw)
 }
 
 // printedWhole is the reads of group that pass a level another read of group prints whole, and draw
@@ -130,29 +139,22 @@ func (p poolCount) picksOf(g *given, reads []nameRead, exact bool, budget int) [
 		g.from, g.drawn = steps[at].From, steps[at].At
 		return p.rowPicks(g, reads, descentOf(steps[:at+1]), budget)
 	}
-	if !exact || slices.ContainsFunc(reads, func(read nameRead) bool { return read.a.LeafItems() == nil || picksARow(read.a, g.level) }) {
+	if !exact || slices.ContainsFunc(reads, func(read nameRead) bool { return read.a.LeafItems() == nil || deepest(read.a, tree.StepDraw) >= 0 }) {
 		return nil
 	}
 	return itemPicks(g, budget)
 }
 
-// picksARow is whether a picks a row at level or above it.
-func picksARow(a tree.Read, level int) bool {
-	return slices.ContainsFunc(a.Steps(), func(s tree.PathStep) bool {
-		return s.At <= level && (s.Kind == tree.StepDraw || s.Kind == tree.StepSelect || s.Kind == tree.StepParent)
-	})
-}
-
 // rowPicks is a pick for each row of g.held a draw can pick, by the odds a draw down d, the name's
 // draw of its row, picks it or a row under it. It sets g.held, and is nil where no table's row
-// leaves the reads nothing to share, where a run wrote or fixes a table, and where the rows are
+// leaves the reads nothing to share, where a run wrote the name's table, and where the rows are
 // more than budget.
 func (p poolCount) rowPicks(g *given, reads []nameRead, d descent, budget int) []pick {
-	if !allOf(reads, g.followsRow) || redrawTogether(reads, g.drawn+1) {
+	if redrawTogether(reads, g.drawn+1) {
 		return nil
 	}
 	g.held = g.tableHeld(reads)
-	if g.held == nil || p.fixesOrWrote(g.held) || p.fixesOrWrote(g.from) {
+	if g.held == nil || g.from.Owner().RunWrote() {
 		return nil
 	}
 	weights, bounds := g.heldWeights(d)
@@ -160,29 +162,6 @@ func (p poolCount) rowPicks(g *given, reads []nameRead, d descent, budget int) [
 		return nil
 	}
 	return weightedPicks(weights, budget)
-}
-
-// fixesOrWrote is whether a run wrote rows' table, or the count holds one row of it fixed.
-func (p poolCount) fixesOrWrote(rows *tree.Rows) bool {
-	return rows.Owner().RunWrote() || rows.Owner() == p.fixed
-}
-
-func allOf(reads []nameRead, holds func(nameRead) bool) bool {
-	return !slices.ContainsFunc(reads, func(read nameRead) bool { return !holds(read) })
-}
-
-// followsRow is whether a row given of the name's table, or of one above or below it, leaves read
-// only draws of its own: read lands on one leaf, draws the name's row, and after the steps up or
-// down from it picks no row before another step up.
-func (g *given) followsRow(read nameRead) bool {
-	steps := read.a.Steps()
-	at := drawAt(steps, g.drawn, g.from)
-	if len(read.a.Leaves()) != 1 || at < 0 {
-		return false
-	}
-	last, table := lastRowAfter(steps, at)
-	next := firstPickAfter(steps, last)
-	return table != nil && next != tree.StepSelect && (next != tree.StepDraw || last > at && steps[last].Kind == tree.StepParent)
 }
 
 // tableHeld is the table whose row g gives. Two reads that draw down from the name's row print from
@@ -242,17 +221,6 @@ func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
 		weights[ancestorRow(g.from, row, ups)] += w
 	}
 	return weights, bounds
-}
-
-// firstPickAfter is the kind of the first step after at that picks a row, or 0 where none does.
-func firstPickAfter(steps []tree.PathStep, at int) tree.StepKind {
-	for _, s := range steps[at+1:] {
-		switch s.Kind {
-		case tree.StepDraw, tree.StepSelect, tree.StepParent:
-			return s.Kind
-		}
-	}
-	return 0
 }
 
 // redrawTogether is whether two of reads that step down after a step up to a parent row share
