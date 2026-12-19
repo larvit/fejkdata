@@ -100,7 +100,7 @@ RUN cd /npm-package && \
 		{ echo "this stage runs Node $(node --version), but package.json's engines minimum is $lowest"; exit 1; }; } && \
 	FEJKDATA_CLI=/fejkdata node --test && touch /tested
 
-FROM oven/bun:1.4.5 AS npm-package-bun
+FROM oven/bun:1.5.0 AS npm-package-bun
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md
 COPY testdata/is_template.json /testdata/is_template.json
