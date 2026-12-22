@@ -1014,7 +1014,7 @@ if err != nil {
 	log.Fatal(err)
 }
 v, err := f.Fake("sv_SE.address") // "Triogatan 43\n442 42 Kungälv"
-paths := f.List()                  // the paths Fake renders, sorted; direct descents only
+paths, err := f.List()               // the paths Fake renders, sorted; direct descents only
 v, err = f.FakeTemplate("name: {/sv_SE.person.last}")      // compile + render in one call
 t, err := f.NewTemplate(`{"format":"name: {x}","x":["bosse","lina"]}`) // compile once
 v, err = t.Fake()                                        // render many times, no re-parse
@@ -1053,18 +1053,20 @@ with a `format` and the columns `sv_SE.address` reads, `street`, `street-number`
 `New` refuses data that breaks the grammar, could mean two things or cannot render a valid
 value, and `NewTemplate` refuses such a template. A category of an [indexed](#indexed-sources) source is
 checked on the first call reaching it instead. Data that fails to load, in `New` or on
-that first call, gives an error matching `ErrLoad`. On a loaded generator:
+that first call, gives an error matching `ErrLoad`. On a loaded generator, apart from
+`ErrInternal`, which comes below:
 
 - `Fake` fails only for a path that names nothing, could name two things or reads one
   draw of a level carrying a `repeat`, or for data that fails to load (`ErrLoad`), with
   the same error every call.
 - `FakeStruct` fails only for a non-struct argument, a type its tags do not describe, or
   data that fails to load (`ErrLoad`), with the same error every call.
-- `Template.Fake` and `RecordTemplate.Fake` fail only as the next bullet says.
-- Any call fails with an error matching `ErrInternal` where fejkdata's own code reached a state
-  the load should have ruled out. That is a fault of fejkdata, never of the template or the
-  data, and no call panics for it, nor does a function a call returns. A panic of a function you
-  passed in, such as `Write`'s writer or `WriteEach`'s `open`, passes through unchanged.
+- `Template.Fake` and `RecordTemplate.Fake` fail only with `ErrInternal`.
+
+Any call fails with an error matching `ErrInternal` where fejkdata's own code reached a state
+it should never reach. That is a fault of fejkdata, never of the template or the data, and no
+call panics for it, nor does a function a call returns. A panic of a function you passed in,
+such as `Write`'s writer or `WriteEach`'s `open`, passes through unchanged.
 
 A path, wherever a call takes one, may start with one `/`, as a reference does.
 

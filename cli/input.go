@@ -128,8 +128,7 @@ func readStdin(stdin io.Reader, name string) (input, error) {
 	return parseInput(string(raw)), nil
 }
 
-// templateError is misuse unless the data the template reads failed to load, or fejkdata broke
-// one of its own invariants.
+// templateError is misuse unless the data the template reads failed to load.
 func templateError(err error) error {
 	if errors.Is(err, fejkdata.ErrLoad) || errors.Is(err, fejkdata.ErrInternal) {
 		return err
