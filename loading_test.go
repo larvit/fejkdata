@@ -26,7 +26,7 @@ func TestList(t *testing.T) {
 		// Only the fields every variant carries are addressable, so "extra" is not.
 		"coin": `[{"format":"{code}","code":"A","name":"Aa"},{"format":"{code}","code":"B","name":"Bb","extra":"x"}]`,
 	})
-	got := newGenerator(t, dir, WithSeed(1)).List()
+	got := newGenerator(t, dir, WithSeed(1)).listed(t)
 	want := []string{"coin", "coin.code", "coin.name", "geo.city", "greeting", "greeting.own", "person", "person.first", "person.last", "word"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("List() = %v, want %v", got, want)
@@ -46,7 +46,7 @@ func hiddenFieldData(t *testing.T) string {
 // TestListLeavesOutHiddenFields pins that a "hidden" field is left out of the listing at any depth,
 // with every path below it.
 func TestListLeavesOutHiddenFields(t *testing.T) {
-	got := newGenerator(t, hiddenFieldData(t), WithSeed(1)).List()
+	got := newGenerator(t, hiddenFieldData(t), WithSeed(1)).listed(t)
 	want := []string{"cheat", "coin", "coin.name", "ip", "ip.v4", "ver", "ver.tag"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("List() = %v, want %v", got, want)
@@ -177,7 +177,7 @@ func TestMultiPathMergesFolders(t *testing.T) {
 // tree: everything List advertises renders, every time.
 func TestListedPathsAllRender(t *testing.T) {
 	f := shippedGenerator(t, WithSeed(4))
-	for _, p := range f.List() {
+	for _, p := range f.listed(t) {
 		t.Run(p, func(t *testing.T) {
 			fejktest.EachDraw(20, func() string {
 				got, err := f.Fake(p)
@@ -191,7 +191,7 @@ func TestListedPathsAllRender(t *testing.T) {
 }
 
 func TestListAdvertisesTheSubFieldsTheDocsName(t *testing.T) {
-	paths := shippedGenerator(t, WithSeed(4)).List()
+	paths := shippedGenerator(t, WithSeed(4)).listed(t)
 	for _, p := range []string{"misc.car.make", "misc.territory.alpha2", "misc.territory.numeric", "misc.currency.symbol", "misc.httpstatus.code", "misc.mimetype.ext"} {
 		t.Run(p, func(t *testing.T) {
 			if !slices.Contains(paths, p) {
@@ -218,7 +218,7 @@ func TestHiddenEntriesAreSkipped(t *testing.T) {
 	if got := fejktest.Fake(t, f, "cat"); got != "V" {
 		t.Fatalf("cat = %q, want V", got)
 	}
-	notData := slices.DeleteFunc(slices.Clone(f.List()), func(p string) bool {
+	notData := slices.DeleteFunc(slices.Clone(f.listed(t)), func(p string) bool {
 		return !strings.HasPrefix(p, ".") && !strings.Contains(p, "empty.folder")
 	})
 	if len(notData) > 0 {

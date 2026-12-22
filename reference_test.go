@@ -125,7 +125,7 @@ func TestDotPrefixedDataEntriesAreSkipped(t *testing.T) {
 		"sv_SE/..y/ct": `"{/nope}"`,
 		".git/config":  `"not data"`,
 	}), WithSeed(1), onTestDay)
-	if got := f.List(); len(got) != 1 || got[0] != "sv_SE.ok" {
+	if got := f.listed(t); len(got) != 1 || got[0] != "sv_SE.ok" {
 		t.Fatalf("List() = %v, want only sv_SE.ok", got)
 	}
 }

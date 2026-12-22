@@ -100,8 +100,7 @@ var errNoData = errors.New(`fejkdata: no data: add fejkdata.WithDataFS(data.Modu
 // of an indexed source.
 var ErrLoad = engine.ErrLoad
 
-// ErrInternal marks a broken invariant: a state that fejkdata's own code reached, though the load
-// should have ruled it out. It is a fault of fejkdata, never of the template or the data, and
+// ErrInternal marks a broken invariant: a state that fejkdata's own code should never reach. It is a fault of fejkdata, never of the template or the data, and
 // no call panics for it. The error says what broke; a report of it helps fix it.
 var ErrInternal = invariant.Err
 
@@ -153,11 +152,12 @@ func New(opts ...Option) (*Generator, error) {
 // column and linked table below it, a direct descent at a time, listing a level
 // carrying a repeat but nothing below it. A field in a template's "hidden" is left out, though Fake
 // still renders it. A choice consumes no segment, so a path
-// continues through one only where every variant carries it.
-func (f *Generator) List() []string {
+// continues through one only where every variant carries it. The error matches ErrInternal where
+// fejkdata's own code broke an invariant, and is nil otherwise.
+func (f *Generator) List() ([]string, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return engine.List(&f.root)
+	return invariant.Return(func() ([]string, error) { return engine.List(&f.root), nil })
 }
 
 // misuse names every mistake in the options, before any data loads.

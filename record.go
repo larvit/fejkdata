@@ -289,14 +289,16 @@ func (f *Generator) NewRecordTemplate(input string) (*RecordTemplate, error) {
 	if err != nil {
 		return nil, err
 	}
-	var refused []error
-	for _, column := range t.record.UniqueColumns() {
-		refused = append(refused, fmt.Errorf("fejkdata: column %q is unique, and RecordTemplate.Fake returns no error to say that the column has no value left; draw the records with FakeRows", column.Name))
-	}
-	if len(refused) > 0 {
-		return nil, errors.Join(refused...)
-	}
-	return t, nil
+	return invariant.Return(func() (*RecordTemplate, error) {
+		var refused []error
+		for _, column := range t.record.UniqueColumns() {
+			refused = append(refused, fmt.Errorf("fejkdata: column %q is unique, and RecordTemplate.Fake returns no error to say that the column has no value left; draw the records with FakeRows", column.Name))
+		}
+		if len(refused) > 0 {
+			return nil, errors.Join(refused...)
+		}
+		return t, nil
+	})
 }
 
 func (f *Generator) newRecordTemplate(input string) (*RecordTemplate, error) {

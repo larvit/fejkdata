@@ -183,3 +183,34 @@ func TestARunOnSeveralGoroutinesReturnsABrokenInvariantAsAnError(t *testing.T) {
 		t.Errorf("write = %v after %d rows on workers, want an error matching ErrInternal after rows drawn on workers", err, onWorkers.Load())
 	}
 }
+
+type breakingOnceFS struct {
+	fs.FS
+	name   string
+	broken atomic.Bool
+}
+
+func (b *breakingOnceFS) Open(name string) (fs.File, error) {
+	if name == b.name && b.broken.CompareAndSwap(false, true) {
+		panic(invariant.Broken("a test reached a state the load rules out"))
+	}
+	return b.FS.Open(name)
+}
+
+func TestACallAfterABrokenInvariantInAReferencedCategoryRendersAsIfItNeverBroke(t *testing.T) {
+	source := &breakingOnceFS{name: "other.json", FS: fstest.MapFS{
+		".fejkdata.json": {Data: []byte(`{ "index": { "item": { "paths": [] }, "other": { "paths": [] } } }`)},
+		"item.json":      {Data: []byte(`["{/other}"]`)},
+		"other.json":     {Data: []byte(`["a"]`)},
+	}}
+	f, err := New(WithSeed(1), onTestDay, WithDataFS(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.Fake("item"); !errors.Is(err, ErrInternal) {
+		t.Fatalf("first Fake = %v, want an error matching ErrInternal", err)
+	}
+	if got, err := f.Fake("item"); err != nil || got != "a" {
+		t.Errorf("second Fake = %q, %v, want \"a\" and no error, as the source no longer breaks", got, err)
+	}
+}

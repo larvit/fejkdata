@@ -334,7 +334,11 @@ func (in invocation) writeList(modules []fs.FS, sys system, stdout io.Writer) er
 	if err != nil {
 		return err
 	}
-	return writeLines(stdout, f.List())
+	paths, err := f.List()
+	if err != nil {
+		return err
+	}
+	return writeLines(stdout, paths)
 }
 
 func writeLines(w io.Writer, lines []string) error {

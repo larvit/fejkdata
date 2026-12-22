@@ -50,7 +50,7 @@ func TestEveryShippedModuleLoads(t *testing.T) {
 	if err != nil {
 		t.Fatalf("New() = %v", err)
 	}
-	paths := f.List()
+	paths := f.listed(t)
 	for _, p := range []string{"sv_SE.person", "en_US.address", "misc.uuid"} {
 		t.Run(p, func(t *testing.T) {
 			if !slices.Contains(paths, p) {
@@ -181,7 +181,7 @@ func TestAGeneratorWithNoDataRefusesAReferenceSayingNoDataIsLoaded(t *testing.T)
 func TestADataPathAloneListsOnlyItsOwn(t *testing.T) {
 	dir := writeData(t, map[string]string{"greeting": `"hej"`})
 	f := newGenerator(t, dir, WithSeed(1))
-	if got := f.List(); !reflect.DeepEqual(got, []string{"greeting"}) {
+	if got := f.listed(t); !reflect.DeepEqual(got, []string{"greeting"}) {
 		t.Errorf("List() = %v, want only the loaded dir", got)
 	}
 }
@@ -249,7 +249,7 @@ func fakeEveryWay200Times(t *testing.T, f *Generator) {
 			t.Error(err)
 			return
 		}
-		f.List()
+		f.listed(t)
 		if _, err := f.FakeRecord("sv_SE.person"); err != nil {
 			t.Error(err)
 			return

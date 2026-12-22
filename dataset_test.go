@@ -214,7 +214,7 @@ func TestNewLoadsAndListsDataHoldingADatasetRootAsAnyOtherData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("New = %v, want data whose own dataset folder a category reads to load", err)
 	}
-	if list := f.List(); !slices.Contains(list, "greet") {
+	if list := f.listed(t); !slices.Contains(list, "greet") {
 		t.Errorf("List = %v, want greet, which reads the data's own dataset folder", list)
 	}
 	_, err = New(WithDataPath(writeData(t, map[string]string{"dataset/names": `["Bo"]`, "greet": `"hi {/dataset.nope}"`})), WithSeed(1), onTestDay)
@@ -257,7 +257,7 @@ func TestNewLoadsDataThatReadsADatasetsRowsAndADrawOutsideOneNamesTheDataset(t *
 	if got, err := f.Fake("customers.name"); err != nil || got == "" {
 		t.Errorf("Fake(customers.name) = %q, %v; want a name: customers reads no written row", got, err)
 	}
-	if list := f.List(); !slices.Contains(list, "customers.name") || slices.Contains(list, "orders") {
+	if list := f.listed(t); !slices.Contains(list, "customers.name") || slices.Contains(list, "orders") {
 		t.Errorf("List = %v, want customers.name and no orders, which no call outside a dataset renders", list)
 	}
 	_, err = f.Fake("orders")

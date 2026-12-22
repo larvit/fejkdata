@@ -126,22 +126,29 @@ func needs(root *tree.Folder, s categorySite) []categoryAt {
 
 // loadReached loads the unloaded categories among wanted, and every unloaded category they
 // or sites need, compiling each into l, the tree.LoadFinds sites were compiled into. It then runs
-// sites and all it loaded through a whole load's pipeline. On an error it puts back what it
-// loaded, so the next call fails the same way.
+// sites and all it loaded through a whole load's pipeline. On an error, or a panic, it puts back
+// what it loaded, so the next call fails the same way, or meets the same tree if the panic was
+// a broken invariant a public call returned as an error.
 func loadReached(root *tree.Folder, sites []categorySite, l *tree.LoadFinds, wanted []categoryAt) error {
 	queue := wanted
 	for _, s := range sites {
 		queue = append(queue, needs(root, s)...)
 	}
 	var b batch
-	err := b.load(root, queue, l)
-	if err == nil {
-		err = b.run(root, sites, l)
+	done := false
+	defer func() {
+		if !done {
+			b.putBack()
+		}
+	}()
+	if err := b.load(root, queue, l); err != nil {
+		return err
 	}
-	if err != nil {
-		b.putBack()
+	if err := b.run(root, sites, l); err != nil {
+		return err
 	}
-	return err
+	done = true
+	return nil
 }
 
 // batch is the categories one loadReached loaded, each beside the entry it was loaded from.

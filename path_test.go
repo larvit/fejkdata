@@ -61,7 +61,7 @@ func TestPathRefusesALevelCarryingARepeat(t *testing.T) {
 
 func TestListAdvertisesNoPathThroughALevelCarryingARepeat(t *testing.T) {
 	f := generatorOfLevelsCarryingARepeat(t)
-	for _, p := range f.List() {
+	for _, p := range f.listed(t) {
 		t.Run(p, func(t *testing.T) {
 			if _, err := f.Fake(p); err != nil {
 				t.Errorf("Fake(%q) = %v, but List() advertises it", p, err)
@@ -140,7 +140,7 @@ func TestPathKeyIsUnambiguous(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{
 		"cat": `{"format":"{a.b}","a":{"format":"{b}","b":"2"}}`,
 	}), WithSeed(1), onTestDay)
-	if !slices.Contains(f.List(), "cat.a.b") {
+	if !slices.Contains(f.listed(t), "cat.a.b") {
 		t.Error("List() omits cat.a.b, which the data carries")
 	}
 	if got := fejktest.Fake(t, f, "cat"); got != "2" {
@@ -165,7 +165,7 @@ func TestBindingKeyIsNotAPathSegment(t *testing.T) {
 		"name":  `{"format":"{/color} {w}","w":"x"}`,
 	})
 	f := newGenerator(t, dir, WithSeed(1))
-	if slices.Contains(f.List(), "name./color") {
+	if slices.Contains(f.listed(t), "name./color") {
 		t.Error("List() advertises a binding key")
 	}
 	if _, err := f.Fake("name./color"); err == nil || !strings.Contains(err.Error(), `no field "/color"`) {

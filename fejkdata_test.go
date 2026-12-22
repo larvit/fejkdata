@@ -156,3 +156,13 @@ func mustRender(t *testing.T, f *Generator, s string) string {
 	t.Helper()
 	return render.Once(f.drawState, compiled(t, s))
 }
+
+// listed returns the paths List gives, and fails the test on its error.
+func (f *Generator) listed(t testing.TB) []string {
+	t.Helper()
+	paths, err := f.List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return paths
+}
