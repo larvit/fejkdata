@@ -91,7 +91,7 @@ export interface Fejkdata {
 	/** Draws one value of a path, such as "sv_SE.address.postal-code". A template is refused. */
 	fake(path: ShippedPath | (string & {}), options: FakeOptions): Result<string>;
 	/**
-	 * Draws rows from a record template, as the result's value, given as JSON text or an object. A row is an object with a key per column, in the template's order, save that JavaScript puts a key that is a whole number, such as "2", first.
+	 * Draws rows from a record template, given as JSON text or an object. The rows are the result's value. A row is an object with a key per column, in the template's order, save that JavaScript puts a key that is a whole number, such as "2", first.
 	 * An integer column is a bigint, a number column a number, a boolean column a boolean, and any other a string. A null is null.
 	 * For a template that declares a "dataset" the value is an object of each entry's rows by the entry's name. Pass that template as an object: the type of JSON text can't tell that it declares one.
 	 */
@@ -109,12 +109,12 @@ export type FejkdataErrorKind = "misuse" | "load" | "limit" | "internal" | "othe
 
 /**
  * The error of a result: why its call gave no value. A call returns it, and never throws it. The message says what is wrong, in the CLI's words
- * where fejkdata refused a template, an argument or the data. For anything else it is the message of what the runtime threw, which cause holds.
+ * where fejkdata refused a template, an argument or the data. Where the runtime threw, it is the message of what was thrown, which cause holds.
  */
 export class FejkdataError extends Error {
 	/**
 	 * Read kind to tell a mistake, not exitCode. exitCode is 2 for misuse, and for a template that reads a module the data option left out.
-	 * It is 2 as well for an argument of a type the call can't read, and 1 for anything else. render gives 1 for those two as well where only a format finds the mistake, as the CLI does.
+	 * It is 2 as well for an argument of a type the call can't read, and 1 for anything else. render gives 1 for a mistake that only a format finds, as the CLI does, whatever its kind.
 	 */
 	readonly exitCode: number;
 	/** Where the error arose. */

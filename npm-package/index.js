@@ -29,7 +29,7 @@ export function isTemplate(text) {
 	return outcome(() => templateShaped(text));
 }
 
-// outcome and failed are the one place that catches, so no call throws. The code below throws a
+// outcome and failed are the one place that turns a throw into a result, so no call throws. The code below throws a
 // FejkdataError for what it refuses, and the runtime throws anything else, as where the WebAssembly
 // program doesn't start: a call returns either as its result's error.
 function outcome(call) {
