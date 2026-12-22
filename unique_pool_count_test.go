@@ -654,6 +654,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a row under a selected name's row beside a row under its parent row":                      {`{/mem[m3] as t}{t.kid}{t..grp.mem}`, ``, true, false},
 		"a row whose format reads two cells and a category, under a name's row after a cell of it": {`{/grp as g}{g.code}{g.duo}`, ``, true, false},
 		"a cell of a name's row after such a row under its parent row":                             {`{/duo as d}{d..grp.duo}{d.name}`, ``, true, false},
+		"two rows under one row under a name's row beside a row under another":                     {`{/grp as g}{g.mem.kid}{g.mem.wk}{g.sib.sk}`, ``, true, false},
+		"a field of one of a variant's uneven counts of items before a field of the variant":       {`{u as p}{p.box.last}{p.first}`, `,"u":[{"format":"-","first":["a","b","c","d"],"box":[{"format":"-","last":["x"]},{"format":"-","last":["y"]},{"format":"-","last":["z"]}]},{"format":"-","first":["e"],"box":[{"format":"-","last":["w"]}]}]`, true, false},
 		"two rows at two levels under the row a selector gives a name":                             {`{/grp[G1] as g}{g.mem.name}{g.mem.kid}`, ``, false, true},
 		"two rows under a row drawn anew under a name's parent row":                                {`{/mem as t}{t..grp.mem.name}{t..grp.mem.kid}`, ``, false, true},
 		"two rows under each of two rows under a name's row":                                       {`{/grp as g}{g.mem.kid}{g.mem.wk}{g.sib.sk}{g.sib.sl}`, ``, false, true},
