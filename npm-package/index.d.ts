@@ -108,8 +108,9 @@ export interface Fejkdata {
 export type FejkdataErrorKind = "misuse" | "load" | "limit" | "internal" | "other";
 
 /**
- * The error of a result: why its call gave no value. A call returns it, and never throws it. The message says what is wrong, in the CLI's words
- * where fejkdata refused a template, an argument or the data. Where the runtime threw, it is the message of what was thrown, which cause holds.
+ * The error of a result: why its call gave no value. A call returns it, and never throws it. The message says what is wrong: in the CLI's words
+ * where the CLI refused a template, an option or the data, and in the package's own where it refused an argument's type. Where the runtime
+ * threw, it is the message of what was thrown, which cause holds.
  */
 export class FejkdataError extends Error {
 	/**
