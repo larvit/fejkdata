@@ -93,7 +93,7 @@ func failure(name string, err error) Outcome {
 	case errors.As(err, &lone), errors.Is(err, fejkdata.ErrNoColumns):
 		out.Stage = StageTemplate
 	}
-	if errors.Is(err, fejkdata.ErrNoColumns) {
+	if errors.Is(err, fejkdata.ErrNoColumns) && out.Stage != StageInternal {
 		out.Advice = quotesAdvice
 	}
 	return out

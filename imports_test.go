@@ -44,7 +44,7 @@ var allowedImports = map[string][]string{
 
 var allowedTestImports = map[string][]string{
 	".":                     {"internal/engine/fence", "internal/engine/load", "internal/engine/render", "internal/fejktest", "internal/shipped"},
-	"cli":                   {"internal/grammar"},
+	"cli":                   {"internal/grammar", "internal/invariant"},
 	"data":                  {".", "internal/engine/tree", "internal/fejktest"},
 	"data/kl_GL":            {"data/da_DK"},
 	"data/sv_SE":            {"data/misc"},
