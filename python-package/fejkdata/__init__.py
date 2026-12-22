@@ -2,6 +2,8 @@
 
 import dataclasses
 import datetime
+import functools
+import inspect
 import os
 import pathlib
 import subprocess
@@ -19,14 +21,16 @@ _SHELL_ADVICE = (
 _Folders = str | os.PathLike[str] | Iterable[str | os.PathLike[str]] | None
 _BINARY = pathlib.Path(__file__).parent / "bin" / ("fejkdata.exe" if os.name == "nt" else "fejkdata")
 _T = typing.TypeVar("_T")
+_P = typing.ParamSpec("_P")
 
 
 class FejkdataError(Exception):
 	"""Why a call returned no value. A call returns it as its result's error, and never raises it.
 
-	For a call the CLI refused, message is the CLI's error text and returncode the CLI's exit code. An argument of a type
-	the call can't read has a returncode of 2, as the CLI's misuse has. Where the CLI gave no exit code, as when its binary
-	doesn't run, returncode is None, message is the text of what Python raised, and __cause__ holds what it raised.
+	For a call the CLI refused, message is the CLI's error text and returncode the CLI's exit code. Arguments the call's
+	signature refuses have a returncode of 2, as the CLI's misuse has, and so does a template or a today of the wrong type.
+	For any other failure, such as a data_path of the wrong type or a binary that doesn't run, returncode is None, message
+	is the text of what Python raised, and __cause__ holds what it raised.
 	"""
 
 	def __init__(self, message: str, returncode: int | None) -> None:
@@ -47,6 +51,25 @@ class Result(typing.Generic[_T]):
 	error: FejkdataError | None
 
 
+def _binding(call: Callable[_P, Result[_T]]) -> Callable[_P, Result[_T]]:
+	"""Makes call return, as misuse, arguments its signature refuses, such as a missing seed.
+
+	Python raises a TypeError for those before call runs, so no catch inside call sees it.
+	"""
+	signature = inspect.signature(call)
+
+	@functools.wraps(call)
+	def bound(*args: _P.args, **kwargs: _P.kwargs) -> Result[_T]:
+		try:
+			signature.bind(*args, **kwargs)
+		except TypeError as refused:
+			return Result(None, [], FejkdataError(f"fejkdata: {call.__name__}: {refused}", 2))
+		return call(*args, **kwargs)
+
+	return bound
+
+
+@_binding
 def render(
 	template: str,
 	*,
@@ -85,6 +108,7 @@ def render(
 	return _result(rendered)
 
 
+@_binding
 def paths(
 	*,
 	data_path: _Folders = None,
@@ -101,8 +125,8 @@ def paths(
 def _result(call: Callable[[], _T]) -> Result[_T]:
 	"""Returns what call returns as a result's value, and what it raises as the result's error.
 
-	This is the one place that catches, so no public call raises: not for an argument subprocess refuses, such as a
-	separator holding a NUL, nor for a binary that doesn't run.
+	With _binding, which returns the arguments a signature refuses, it keeps every public call from raising: not for an
+	argument subprocess refuses, such as a separator holding a NUL, nor for a binary that doesn't run.
 	"""
 	try:
 		return Result(call(), [], None)

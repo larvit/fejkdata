@@ -17,6 +17,7 @@
 | 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 4 | 2 | 2 | 6 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
+| 01a2a025-66ef-72b6-bbac-0866c21c74a7 | 0.10.0 |  |  | **Return a template object that `JSON.stringify` refuses from the npm package's `records` as an error of the kind `misuse`, today `other`.** | 2 | 1 | 2 | 3 | 3 | 6 by 3 | 12.6 |
 | 01a28873-74ee-72cb-9bef-b8702934dc5e | 0.10.0 |  | owner | **Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.** | 4 | 2 | 3 | 7 | 7 | code health by 2 | 5.9 |
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a28873-74ee-72cb-9bef-b8702934dc5e | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
@@ -425,6 +426,18 @@ Touches:
 - `internal/engine/fence/unique.go`
 - `internal/engine/fence/where.go`
 - `internal/engine/fence/names/rules.go`
+
+### 01a2a025-66ef-72b6-bbac-0866c21c74a7. Return a template object that `JSON.stringify` refuses from the npm package's `records` as an error of the kind `misuse`, today `other`.
+
+A template object holding a `bigint` or itself makes `JSON.stringify` throw a `TypeError` in `records` (`npm-package/index.js`). The package returns it as an error of the kind `"other"`, exit code 1, though the mistake is in the caller's argument, which every other wrong argument returns as `"misuse"`, exit code 2. The stability review of the chunk that made every call return a result found it by reading.
+
+Catch what `JSON.stringify` throws for the template and return a `misuse` that names the template. The test "a call that fails in a way the package can't recover from returns an error of the kind other" in `npm-package/render.test.js` reaches `other` by replacing `JSON.stringify`, so it needs another way in. It ships in 0.10.0 with the result object, since it changes an error's `kind` and `exitCode`. The README's list of kinds and `CHANGELOG.md` say so.
+
+Touches:
+- `npm-package/index.js`: `records`
+- `npm-package/render.test.js`
+- `npm-package/README.md`: `## Results and errors`
+- `CHANGELOG.md`: `## Unreleased`
 
 ### 01a28873-74ee-72cb-9bef-b8702934dc5e. Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.
 
