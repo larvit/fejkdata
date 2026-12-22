@@ -242,9 +242,6 @@ func (rows rowRun) handOut(jobs, ordered chan<- batchJob, stop <-chan struct{}) 
 	}
 }
 
-// drawBatch draws batch j on a worker. A batch that failed, or broke an invariant, comes back nil: the
-// reader draws it again in order, on the calling goroutine, where the same failure reaches the call
-// that started the run.
 func (rows rowRun) drawBatch(s *drawstate.State, j batchJob, draw drawRow, steps drawstate.Steps) []row {
 	batch, err := invariant.Return(func() ([]row, error) { return rows.drawRows(s, j, draw, steps), nil })
 	if err != nil {

@@ -288,7 +288,7 @@ template, an argument or the data. Its message says what is wrong, in the CLI's 
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
 - `"limit"`: the output passes 512 MB, or the rows that entries of a `dataset` read of each
   other do, counting 64 bytes a cell beside its text.
-- `"internal"`: a state fejkdata's own code reached, though the load should have ruled it out. It
+- `"internal"`: a state fejkdata's own code should never reach. It
   is a fault of fejkdata, never of the template or the data.
 - `"other"`: anything else.
 

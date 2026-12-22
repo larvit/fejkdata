@@ -375,7 +375,7 @@ func (w *entryWriters) closed(err error) error {
 
 // isEntryMistake reports whether err, which WriteEach returned before its first open, is a
 // mistake in an entry written inline: the template's, so misuse. Data that fails to load is not,
-// nor is a broken invariant of fejkdata's, and an entry with no columns is a runtime error as a lone reference with none is, until
+// and an entry with no columns is a runtime error as a lone reference with none is, until
 // todo.md item 01a2849b-6c75-7224-b7a0-1d68c9929b60.
 func isEntryMistake(err error) bool {
 	return err != nil && !errors.Is(err, fejkdata.ErrLoad) && !errors.Is(err, fejkdata.ErrInternal) && !errors.Is(err, fejkdata.ErrNoColumns)
