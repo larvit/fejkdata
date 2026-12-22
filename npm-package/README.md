@@ -295,8 +295,9 @@ result is an object with three keys:
 Check `error`, not `value`: an empty string and `false` are values too. In TypeScript,
 checking `error` narrows `value` to its type.
 
-An error's message says what is wrong. For a template or data the package refuses, it is
-the CLI's error text. Its `kind` says where the error arose:
+An error's message says what is wrong. A template or data that the `fejkdata` CLI refuses
+has the CLI's error text. An argument of the wrong type has the package's own. Its `kind`
+says where the error arose:
 
 - `"misuse"`: a mistake in the template, an argument or `load`'s options. An argument of
   the wrong type is misuse, such as a template that is neither a string nor, for `records`,
