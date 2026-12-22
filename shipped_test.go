@@ -370,7 +370,7 @@ func TestAnIndexedSourceLoadsOnFirstReachLikeTheShippedOne(t *testing.T) {
 	if got := loadedCategories(f); len(got) > 0 {
 		t.Fatalf("New() loaded %v", got)
 	}
-	if got, want := f.List(), []string{"a", "b", "sub.c", "sub.c.d"}; !reflect.DeepEqual(got, want) {
+	if got, want := f.listed(t), []string{"a", "b", "sub.c", "sub.c.d"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("List() = %v, want %v", got, want)
 	}
 	if got := fejktest.Fake(t, f, "a"); got != "x!" {
@@ -479,12 +479,12 @@ func TestNewMatchesErrLoadOnDataThatFailsToLoad(t *testing.T) {
 
 func TestOnDemandListsAsTheWholeLoad(t *testing.T) {
 	t.Parallel()
-	paths := newShippedWhole(t).List()
+	paths := newShippedWhole(t).listed(t)
 	lazy, err := New(withShipped(), WithSeed(1), onTestDay)
 	if err != nil {
 		t.Fatalf("New() = %v", err)
 	}
-	if got := lazy.List(); !reflect.DeepEqual(got, paths) {
+	if got := lazy.listed(t); !reflect.DeepEqual(got, paths) {
 		t.Fatalf("List() on demand = %v, want %v", got, paths)
 	}
 }
@@ -507,7 +507,7 @@ func TestOnDemandRendersAsTheWholeLoad(t *testing.T) {
 		t.Fatal(err)
 	}
 	b := newShippedWhole(t, WithSeed(7), onTestDay)
-	for _, p := range b.List() {
+	for _, p := range b.listed(t) {
 		t.Run(p, func(t *testing.T) { fakesThreeTimesAsTheWholeLoad(t, a, b, p) })
 	}
 }
@@ -525,7 +525,7 @@ func fakeEachBesideList(t *testing.T, f *Generator, paths ...string) {
 		}()
 		go func() {
 			defer wg.Done()
-			f.List()
+			f.listed(t)
 		}()
 	}
 	wg.Wait()

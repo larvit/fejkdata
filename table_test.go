@@ -100,7 +100,7 @@ func TestTableListsItsColumnsAndLinkedTables(t *testing.T) {
 		"municipality", "municipality.code", "municipality.locality", "municipality.locality.code", "municipality.locality.municipality", "municipality.locality.name", "municipality.name", "municipality.population", "municipality.region",
 		"region", "region.code", "region.municipality", "region.municipality.code", "region.municipality.locality", "region.municipality.locality.code", "region.municipality.locality.municipality", "region.municipality.locality.name", "region.municipality.name", "region.municipality.population", "region.municipality.region", "region.name", "region.population", "region.timezone",
 	}
-	if got := f.List(); !reflect.DeepEqual(got, want) {
+	if got := f.listed(t); !reflect.DeepEqual(got, want) {
 		t.Fatalf("List() = %v\nwant %v", got, want)
 	}
 }
@@ -445,7 +445,7 @@ func TestAStructTagStepsUpToTheRowATableLinksTo(t *testing.T) {
 }
 
 func TestListAdvertisesNoStepUp(t *testing.T) {
-	paths := generatorOfStepUpTemplates(t).List()
+	paths := generatorOfStepUpTemplates(t).listed(t)
 	if i := slices.IndexFunc(paths, func(p string) bool { return strings.Contains(p, "..") }); i >= 0 {
 		t.Fatalf("List() advertises %q; it lists direct descents only", paths[i])
 	}
@@ -617,7 +617,7 @@ func TestASiblingTableWithoutAKeyRefusesASelector(t *testing.T) {
 }
 
 func TestListAdvertisesSiblingTablesUnderTheirAncestors(t *testing.T) {
-	paths := generatorOfSiblingTablesAndAnAddress(t).List()
+	paths := generatorOfSiblingTablesAndAnAddress(t).listed(t)
 	for _, p := range []string{"locality.postal-code", "locality.street", "region.municipality.locality.street.name"} {
 		t.Run(p, func(t *testing.T) {
 			if !slices.Contains(paths, p) {
@@ -808,7 +808,7 @@ func TestTableFences(t *testing.T) {
 
 func fakesEveryListedPath(t *testing.T, name string, f *Generator) {
 	t.Helper()
-	for _, path := range f.List() {
+	for _, path := range f.listed(t) {
 		if _, err := f.Fake(path); err != nil {
 			t.Errorf("%s: Fake(%s) = %v", name, path, err)
 		}
@@ -1026,7 +1026,7 @@ func TestTableOverridesByLayering(t *testing.T) {
 	if v := fejktest.Fake(t, f, "misc.language[xx]"); v != "Nowhere" {
 		t.Fatalf("misc.language[xx] = %q, want the layered table", v)
 	}
-	if paths := f.List(); slices.Contains(paths, "misc.language.code3") {
+	if paths := f.listed(t); slices.Contains(paths, "misc.language.code3") {
 		t.Fatal("List() still offers the shipped table's columns under an overridden category")
 	}
 }

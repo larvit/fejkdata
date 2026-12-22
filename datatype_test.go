@@ -255,8 +255,8 @@ func TestNullRendersAsNoText(t *testing.T) {
 
 func TestListNamesANullColumn(t *testing.T) {
 	f := nullColumns(t)
-	if !slices.Contains(f.List(), "row.gone") {
-		t.Errorf("List() = %v, want the null column row.gone, which Fake accepts", f.List())
+	if !slices.Contains(f.listed(t), "row.gone") {
+		t.Errorf("List() = %v, want the null column row.gone, which Fake accepts", f.listed(t))
 	}
 }
 

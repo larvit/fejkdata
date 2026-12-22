@@ -73,8 +73,12 @@ func (b bridge) paths([]js.Value) any {
 	if err != nil {
 		return b.failure(err, func([]fs.FS) error { return err })
 	}
+	listed, err := f.List()
+	if err != nil {
+		return b.failure(err, func([]fs.FS) error { return err })
+	}
 	var paths []any
-	for _, path := range f.List() {
+	for _, path := range listed {
 		paths = append(paths, path)
 	}
 	return map[string]any{"paths": paths}
