@@ -23,15 +23,23 @@ func (p panickingModule) Open(name string) (fs.File, error) {
 }
 
 func TestExecuteReportsABrokenInvariantAsAFaultOfFejkdata(t *testing.T) {
-	module := panickingModule{fstest.MapFS{
-		".fejkdata.json": {Data: []byte(`{ "index": { "item": { "paths": [] } } }`)},
-		"item.json":      {Data: []byte(`["a"]`)},
-	}}
-	got := Execute([]string{"--seed", "1", "--today", "2026-01-15"}, strings.NewReader("{/item}"), io.Discard, module)
-	if got.ExitCode != 1 || got.Stage != StageInternal || !errors.Is(got.Err, fejkdata.ErrInternal) {
-		t.Fatalf("Execute = exit %d, stage %q, error %v; want exit 1, stage %q and an error matching ErrInternal", got.ExitCode, got.Stage, got.Err, StageInternal)
+	tests := []struct{ name, stdin string }{
+		{"a template", "{/item}"},
+		{"an entry of a dataset", `{ "output": "csv", "dataset": { "entry": { "repeat": 2, "columns": { "a": "{/item}" } } } }`},
 	}
-	if !strings.HasPrefix(got.Message(), "fejkdata: internal error: ") || !strings.Contains(got.Advice, "not of your template") {
-		t.Errorf("Message() = %q, Advice = %q, want the message of the library's error and advice that it is not the template's fault", got.Message(), got.Advice)
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			module := panickingModule{fstest.MapFS{
+				".fejkdata.json": {Data: []byte(`{ "index": { "item": { "paths": [] } } }`)},
+				"item.json":      {Data: []byte(`["a"]`)},
+			}}
+			got := Execute([]string{"--seed", "1", "--today", "2026-01-15"}, strings.NewReader(test.stdin), io.Discard, module)
+			if got.ExitCode != 1 || got.Stage != StageInternal || !errors.Is(got.Err, fejkdata.ErrInternal) {
+				t.Fatalf("Execute = exit %d, stage %q, error %v; want exit 1, stage %q and an error matching ErrInternal", got.ExitCode, got.Stage, got.Err, StageInternal)
+			}
+			if !strings.HasPrefix(got.Message(), "fejkdata: internal error: ") || !strings.Contains(got.Advice, "not of your template") {
+				t.Errorf("Message() = %q, Advice = %q, want the message of the library's error and advice that it is not the template's fault", got.Message(), got.Advice)
+			}
+		})
 	}
 }
