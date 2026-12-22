@@ -225,7 +225,7 @@ func TestSignup(t *testing.T) {
 
 ### Python tests
 
-`fejkdata.render` returns what the [CLI](#cli) prints for the same template, seed and day:
+`fejkdata.render` returns a result. Its `value` is what the [CLI](#cli) prints for the same template, seed and day:
 
 ```sh
 pip install fejkdata    # Python 3.11 or later, on Linux, macOS and Windows, amd64 and arm64
@@ -235,7 +235,8 @@ pip install fejkdata    # Python 3.11 or later, on Linux, macOS and Windows, amd
 import fejkdata
 
 person = '{"format": "{/sv_SE.person as p}", "first": "{p.first}", "last": "{p.last}"}'
-print(fejkdata.render(person, seed=1, today="2026-01-15", repeat=3, format="csv"), end="")
+result = fejkdata.render(person, seed=1, today="2026-01-15", repeat=3, format="csv")
+print(result.value, end="")
 ```
 
 ```text
@@ -245,13 +246,14 @@ Thomas,Nilimaa
 Jan,Nordlund
 ```
 
-`fejkdata.paths()` returns every path the data offers, as `--list` prints them. The package carries
+No call raises: a refused call sets the result's `error`, and leaves its `value` as `None`.
+The value of `fejkdata.paths()` is every path the data offers, as `--list` prints them. The package carries
 the CLI and all the shipped data, and doesn't depend on any other package.
-[Its own README](python-package/README.md) lists the arguments and the error a refused call raises.
+[Its own README](python-package/README.md) lists the arguments and what a result holds.
 
 ### JavaScript and TypeScript tests
 
-`render` returns what the [CLI](#cli) prints for the same template, seed and day:
+`render` returns a result. Its `value` is what the [CLI](#cli) prints for the same template, seed and day:
 
 ```sh
 npm install @larvit/fejkdata    # Node 22.3 or later, Bun, Deno or a browser
@@ -260,9 +262,10 @@ npm install @larvit/fejkdata    # Node 22.3 or later, Bun, Deno or a browser
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
+const { value: fejkdata } = await load();
 const person = '{"format": "{/sv_SE.person as p}", "first": "{p.first}", "last": "{p.last}"}';
-console.log(fejkdata.render(person, { seed: 1, today: "2026-01-15", repeat: 3, format: "csv" }).trimEnd());
+const { value } = fejkdata.render(person, { seed: 1, today: "2026-01-15", repeat: 3, format: "csv" });
+console.log(value.trimEnd());
 ```
 
 ```text
@@ -273,9 +276,10 @@ Jan,Nordlund
 ```
 
 The package is an ES module with TypeScript types, and doesn't depend on any other package.
-`fake` draws one value of a path, `records` returns rows as objects, and `load` takes your own
-data files. [The package's README](npm-package/README.md) lists the arguments and the error a
-refused template throws. CI runs the package's tests on Node and Bun, and checks on Deno that it
+No call throws: a refused call sets the result's `error`, and leaves its `value` undefined.
+`fake` draws one value of a path, `records` draws rows as objects, and `load` takes your own
+data files. [The package's README](npm-package/README.md) lists the arguments and what a
+result holds. CI runs the package's tests on Node and Bun, and checks on Deno that it
 loads and renders.
 
 ### Replacing real data with fakes

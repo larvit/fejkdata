@@ -130,11 +130,11 @@ jobs:
           python3 tooling/release-tooling/python_wheels.py src dist "${version:-0.0.0}" wheels
           python3 -m venv venv
           venv/bin/pip install --no-index wheels/*manylinux*x86_64*.whl
-          rendered="$(venv/bin/python -c 'import fejkdata; print(fejkdata.render("{/misc.territory[SE].alpha2}", seed=1, today="2026-01-15"))')"
+          rendered="$(venv/bin/python -c 'import fejkdata; print(fejkdata.render("{/misc.territory[SE].alpha2}", seed=1, today="2026-01-15").value)')"
           test "$rendered" = SE
           # Alpine has musl, and 3.11 is the oldest Python the wheels claim.
           docker run --rm --memory 1g --memory-swap 1g -v "$PWD/wheels:/wheels:ro" python:3.11.15-alpine sh -c \
-            'pip install --no-index --find-links /wheels fejkdata && python -c "import fejkdata; assert fejkdata.render(\"{/misc.territory[SE].alpha2}\", seed=1, today=\"2026-01-15\") == \"SE\""'
+            'pip install --no-index --find-links /wheels fejkdata && python -c "import fejkdata; assert fejkdata.render(\"{/misc.territory[SE].alpha2}\", seed=1, today=\"2026-01-15\").value == \"SE\""'
           python3 -m venv twine
           twine/bin/pip install --no-cache-dir twine==7.0.0
           twine/bin/twine check --strict wheels/*.whl
@@ -219,12 +219,12 @@ jobs:
         shell: bash
         run: |
           python -m pip install --no-index --find-links wheels fejkdata
-          python -c 'import fejkdata; assert fejkdata.render("{/misc.territory[SE].alpha2}", seed=1, today="2026-01-15") == "SE"'
+          python -c 'import fejkdata; assert fejkdata.render("{/misc.territory[SE].alpha2}", seed=1, today="2026-01-15").value == "SE"'
       - name: The same on musl
         if: matrix.runner == 'ubuntu-26.04-arm'
         run: |
           docker run --rm --memory 1g --memory-swap 1g -v "$PWD/wheels:/wheels:ro" python:3.11.15-alpine sh -c \
-            'pip install --no-index --find-links /wheels fejkdata && python -c "import fejkdata; assert fejkdata.render(\"{/misc.territory[SE].alpha2}\", seed=1, today=\"2026-01-15\") == \"SE\""'
+            'pip install --no-index --find-links /wheels fejkdata && python -c "import fejkdata; assert fejkdata.render(\"{/misc.territory[SE].alpha2}\", seed=1, today=\"2026-01-15\").value == \"SE\""'
 
   npm:
     name: The npm package on npmjs.com for ${{ inputs.tag }}

@@ -1,8 +1,8 @@
 import "./wasm_exec.js";
 
 export class FejkdataError extends Error {
-	constructor(message, exitCode, kind) {
-		super(message);
+	constructor(message, exitCode, kind, options) {
+		super(message, options);
 		this.name = "FejkdataError";
 		this.exitCode = exitCode;
 		this.kind = kind;
@@ -14,18 +14,44 @@ let shipped;
 
 export function load(options) {
 	if (options === undefined) {
-		shipped ??= open({}).catch((error) => {
-			shipped = undefined;
-			throw error;
+		shipped ??= loaded({}).then((result) => {
+			if (result.error) {
+				shipped = undefined;
+			}
+			return result;
 		});
 		return shipped;
 	}
-	return open(options);
+	return loaded(options);
 }
 
 export function isTemplate(text) {
+	return outcome(() => templateShaped(text));
+}
+
+// outcome and failed are the one place that catches, so no call throws. The code below throws a
+// FejkdataError for what it refuses, and the runtime throws anything else, as where the WebAssembly
+// program doesn't start: a call returns either as its result's error.
+function outcome(call) {
+	try {
+		return { value: call(), warnings: [], error: undefined };
+	} catch (thrown) {
+		return failed(thrown);
+	}
+}
+
+function failed(thrown) {
+	const error = thrown instanceof FejkdataError ? thrown : new FejkdataError(thrown instanceof Error ? thrown.message : String(thrown), 1, "other", { cause: thrown });
+	return { value: undefined, warnings: [], error };
+}
+
+const loaded = (options) => open(options).then((value) => ({ value, warnings: [], error: undefined }), failed);
+
+const misuse = (message) => new FejkdataError(message, 2, "misuse");
+
+function templateShaped(text) {
 	if (typeof text !== "string") {
-		throw new TypeError("fejkdata: isTemplate reads a string");
+		throw misuse("fejkdata: isTemplate reads a string");
 	}
 	if (text.includes("{")) {
 		return true;
@@ -43,14 +69,14 @@ export function isTemplate(text) {
 
 async function open(options) {
 	if (typeof options !== "object" || options === null) {
-		throw new TypeError('fejkdata: load takes an object, such as { data: ["sv_SE"] }');
+		throw misuse('fejkdata: load takes an object, such as { data: ["sv_SE"] }');
 	}
 	const { data, files = {} } = options;
 	if (data !== undefined && !(Array.isArray(data) && data.every((name) => typeof name === "string"))) {
-		throw new TypeError('fejkdata: data is an array of module names, such as ["sv_SE"]');
+		throw misuse('fejkdata: data is an array of module names, such as ["sv_SE"]');
 	}
 	if (typeof files !== "object" || files === null) {
-		throw new TypeError('fejkdata: files is an object of file names and their text, such as { "mydata/team.json": "[]" }');
+		throw misuse('fejkdata: files is an object of file names and their text, such as { "mydata/team.json": "[]" }');
 	}
 	const names = data === undefined ? null : [...data];
 	const pairs = Object.entries(files).map(([path, body]) => [path, bytes(path, body)]);
@@ -58,10 +84,10 @@ async function open(options) {
 	const opened = (call) => (...args) => bridge[call](names, pairs, ...args);
 	answer(opened("check")());
 	return {
-		render: (template, options) => render(opened("render"), template, options),
-		fake: (path, options) => fake(opened("fake"), path, options),
-		records: (template, options) => records(opened("records"), template, options),
-		paths: () => answer(opened("paths")()).paths,
+		render: (template, options) => outcome(() => render(opened("render"), template, options)),
+		fake: (path, options) => outcome(() => fake(opened("fake"), path, options)),
+		records: (template, options) => outcome(() => records(opened("records"), template, options)),
+		paths: () => outcome(() => answer(opened("paths")()).paths),
 	};
 }
 
@@ -72,7 +98,7 @@ function bytes(path, body) {
 	if (body instanceof Uint8Array) {
 		return new Uint8Array(body);
 	}
-	throw new TypeError(`fejkdata: files["${path}"] is a string or a Uint8Array`);
+	throw misuse(`fejkdata: files["${path}"] is a string or a Uint8Array`);
 }
 
 function started() {
@@ -102,7 +128,7 @@ async function compiled(url) {
 
 function drawArguments(seed, today) {
 	if (typeof seed === "number" && !Number.isSafeInteger(seed)) {
-		throw new FejkdataError(`fejkdata: seed ${seed} is not a whole number from 0 to ${Number.MAX_SAFE_INTEGER}; write a seed above ${Number.MAX_SAFE_INTEGER} as a bigint, such as 9007199254740993n`, 2, "misuse");
+		throw misuse(`fejkdata: seed ${seed} is not a whole number from 0 to ${Number.MAX_SAFE_INTEGER}; write a seed above ${Number.MAX_SAFE_INTEGER} as a bigint, such as 9007199254740993n`);
 	}
 	const day = today instanceof Date && !Number.isNaN(today.getTime()) ? today.toISOString().slice(0, 10) : String(today);
 	return [String(seed), day];
@@ -110,7 +136,7 @@ function drawArguments(seed, today) {
 
 function drawOptions(options) {
 	if (typeof options !== "object" || options === null) {
-		throw new TypeError('fejkdata: the options are missing; pass { seed, today } last, such as { seed: 1, today: "2026-01-01" }');
+		throw misuse('fejkdata: the options are missing; pass { seed, today } last, such as { seed: 1, today: "2026-01-01" }');
 	}
 	return options;
 }
@@ -120,7 +146,7 @@ const given = (option) => (option === undefined ? undefined : String(option));
 function render(run, template, options) {
 	const { seed, today, repeat, format } = drawOptions(options);
 	if (typeof template !== "string") {
-		throw new TypeError("fejkdata: a template is a string; pass an object through JSON.stringify first");
+		throw misuse("fejkdata: a template is a string; pass an object through JSON.stringify first");
 	}
 	return answer(run(...drawArguments(seed, today), given(repeat), given(format), template)).stdout;
 }
@@ -128,7 +154,7 @@ function render(run, template, options) {
 function fake(run, path, options) {
 	const { seed, today } = drawOptions(options);
 	if (typeof path !== "string") {
-		throw new TypeError("fejkdata: a path is a string, such as \"sv_SE.address.postal-code\"");
+		throw misuse("fejkdata: a path is a string, such as \"sv_SE.address.postal-code\"");
 	}
 	return answer(run(...drawArguments(seed, today), path)).value;
 }
@@ -139,7 +165,7 @@ function records(run, template, options) {
 	const { seed, today, repeat } = drawOptions(options);
 	const text = typeof template === "object" && template !== null ? JSON.stringify(template) : template;
 	if (typeof text !== "string") {
-		throw new TypeError("fejkdata: a record template is JSON text or an object");
+		throw misuse("fejkdata: a record template is JSON text or an object");
 	}
 	const drawn = answer(run(...drawArguments(seed, today), given(repeat), text));
 	return drawn.entries ? Object.fromEntries(drawn.entries.map((entry) => [entry.name, rowsOf(entry)])) : rowsOf(drawn);

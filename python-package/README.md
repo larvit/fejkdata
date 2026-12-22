@@ -14,21 +14,25 @@ doesn't put a `fejkdata` command on your path.
 ```python
 import fejkdata
 
-print(fejkdata.render("{/sv_SE.person}", seed=1, today="2026-01-15"))
+result = fejkdata.render("{/sv_SE.person}", seed=1, today="2026-01-15")
+print(result.value, result.warnings, result.error)
 ```
 
 ```text
-Robert Strandberg
+Robert Strandberg [] None
 ```
 
-`render` returns what the [fejkdata CLI](https://github.com/larvit/fejkdata#cli) prints
+No call raises. Each returns a result holding its `value`, its `warnings` and its `error`.
+[Results and errors](#results-and-errors) says what they hold.
+
+The value of `render` is what the [fejkdata CLI](https://github.com/larvit/fejkdata#cli) prints
 for the same template, seed and day. The package carries the CLI and all its data. It
 doesn't fetch anything when it runs, and it doesn't depend on any other package.
 
 ## Arguments
 
 `render(template, *, seed, today, repeat=None, format=None, table=None, data_path=None,
-no_shipped_data=False, separator=None, null_text=None)` returns a `str`.
+no_shipped_data=False, separator=None, null_text=None)` has a `str` as its value.
 
 - `template` is a string. It holds a format string or JSON text. Pass a dict through
   `json.dumps` first.
@@ -64,7 +68,7 @@ Each of the last five passes the flag of its name, such as `--null-text`, and th
 import json
 
 person = {"format": "{/sv_SE.person as p}", "first": "{p.first}", "last": "{p.last}"}
-rows = fejkdata.render(json.dumps(person), seed=1, today="2026-01-15", repeat=1000, format="csv")
+rows = fejkdata.render(json.dumps(person), seed=1, today="2026-01-15", repeat=1000, format="csv").value
 print(rows.splitlines()[:3])
 ```
 
@@ -73,7 +77,7 @@ print(rows.splitlines()[:3])
 ```
 
 ```python
-sql = fejkdata.render(json.dumps(person), seed=1, today="2026-01-15", repeat=2, format="sql", table="people")
+sql = fejkdata.render(json.dumps(person), seed=1, today="2026-01-15", repeat=2, format="sql", table="people").value
 print(sql)
 ```
 
@@ -97,7 +101,7 @@ shop = {
     },
     "output": "sql",
 }
-print(fejkdata.render(json.dumps(shop), seed=1, today="2026-01-15"))
+print(fejkdata.render(json.dumps(shop), seed=1, today="2026-01-15").value)
 ```
 
 ```text
@@ -108,23 +112,46 @@ INSERT INTO "orders" ("id", "customer") VALUES ('1', '2'),('2', '1'),('3', '2');
 
 ## Paths
 
-`paths(*, data_path=None, no_shipped_data=False)` returns every path the data offers, as a
+The value of `paths(*, data_path=None, no_shipped_data=False)` is every path the data offers, as a
 list of strings in the order `fejkdata --list` prints them. Its two arguments mean what they
 do for `render`, so a folder in `data_path` adds its paths to the list. A path has no leading
 slash: a template writes `sv_SE.person` as `{/sv_SE.person}`.
 
 ```python
-print(" ".join(path for path in fejkdata.paths() if path.startswith("sv_SE.address.")))
+print(" ".join(path for path in fejkdata.paths().value if path.startswith("sv_SE.address.")))
 ```
 
 ```text
 sv_SE.address.locality sv_SE.address.municipality sv_SE.address.postal-code sv_SE.address.region sv_SE.address.street sv_SE.address.street-number
 ```
 
-## Errors
+## Results and errors
 
-A call the CLI refuses, `render` or `paths`, raises `fejkdata.FejkdataError`. Its message is the
-CLI's error text, and its `returncode` is the CLI's exit code.
+`render` and `paths` return a `fejkdata.Result`, and never raise. A result has three fields:
+
+- `value` is what the call gives. It is `None` where `error` is set.
+- `warnings` is a list of strings. It is empty, since no call warns yet.
+- `error` is `None`, or a `fejkdata.FejkdataError` that says why the call gave no value.
+
+Check `error`, not `value`: an empty string and an empty list are values too.
+
+For a call the CLI refuses, the error's `message` is the CLI's error text, and its
+`returncode` is the CLI's exit code. A template that is no string, or a `today` that is no
+date or string, has a `returncode` of 2, as a mistake at the CLI has. For anything else, such as a binary that
+doesn't run, `returncode` is `None`, `message` is the text of what Python raised, and
+`__cause__` holds what it raised.
+
+```python
+result = fejkdata.render("{/sv_SE.persn}", seed=1, today="2026-01-15")
+if result.error:
+    print(result.value, result.error.returncode, result.error.message)
+```
+
+```text
+None 2 fejkdata: template: reference {/sv_SE.persn}: no entry "persn"
+```
+
+A `FejkdataError` is an `Exception`, so code that wants one raises it: `raise result.error`.
 
 The [README](https://github.com/larvit/fejkdata#readme) documents templates and the
 shipped data.
