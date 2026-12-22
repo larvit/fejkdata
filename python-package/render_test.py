@@ -1,5 +1,7 @@
 import contextlib
+import dataclasses
 import datetime
+import inspect
 import io
 import json
 import pathlib
@@ -302,9 +304,28 @@ class Paths(unittest.TestCase):
 		self.assertEqual(str(raised.exception), "fejkdata: data path /nonexistent: no such directory")
 		self.assertEqual(raised.exception.returncode, 1)
 
-	def test_the_arguments_are_keyword_only(self) -> None:
-		with self.assertRaises(TypeError):
-			fejkdata.paths("/tmp")  # type: ignore[call-arg]
+	def test_arguments_the_signature_refuses_are_returned_as_misuse(self) -> None:
+		refused: list[tuple[str, fejkdata.Result[typing.Any]]] = [
+			("positional", fejkdata.paths("/tmp")),  # type: ignore[call-arg]
+			("seed", fejkdata.render("x", today="2026-01-15")),  # type: ignore[call-arg]
+			("repeet", fejkdata.render("x", seed=1, today="2026-01-15", repeet=3)),  # type: ignore[call-arg]
+		]
+		for named, result in refused:
+			with self.subTest(named=named):
+				self.assertIsNone(result.value)
+				self.assertEqual(result.warnings, [])
+				assert result.error is not None
+				self.assertEqual(result.error.returncode, 2)
+				self.assertIn(named, result.error.message)
+
+	def test_a_call_keeps_its_signature(self) -> None:
+		self.assertEqual(list(inspect.signature(fejkdata.render).parameters)[:3], ["template", "seed", "today"])
+		self.assertEqual(fejkdata.render.__name__, "render")
+
+	def test_a_result_is_frozen(self) -> None:
+		result = fejkdata.render("x", seed=1, today="2026-01-15")
+		with self.assertRaises(dataclasses.FrozenInstanceError):
+			result.value = "y"  # type: ignore[misc]
 
 	def test_the_public_names_are_exported(self) -> None:
 		self.assertEqual(fejkdata.__all__, ["FejkdataError", "Result", "paths", "render"])
