@@ -6,10 +6,46 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { inspect } from "node:util";
 
-import { FejkdataError, isTemplate, load } from "./index.js";
+import * as returning from "./index.js";
+
+const { FejkdataError } = returning;
 
 const DAY = "2026-01-15";
 const PERSON = '{"format": "{/sv_SE.person as p}", "first": "{p.first}", "last": "{p.last}", "born": "{born(18,90,\'2006-01-02\')}"}';
+
+// No call of the package throws: each returns { value, warnings, error }. The tests read an outcome as
+// assert.equal and assert.throws take one, so unwrapped gives a result's value, or throws its error.
+function unwrapped(result) {
+	assert.deepEqual(Object.keys(result), ["value", "warnings", "error"]);
+	assert.deepEqual(result.warnings, []);
+	if (result.error === undefined) {
+		return result.value;
+	}
+	assert.equal(result.value, undefined);
+	assert.ok(result.error instanceof FejkdataError, result.error);
+	throw result.error;
+}
+
+// unwrapping calls call and unwraps its result. A call that throws by itself fails the test, under a
+// message no test expects.
+function unwrapping(call) {
+	const threw = () => assert.fail("the call threw, where it returns its error");
+	return (...args) => {
+		let result;
+		try {
+			result = call(...args);
+		} catch {
+			threw();
+		}
+		return result instanceof Promise ? result.then(unwrapped, threw) : unwrapped(result);
+	};
+}
+
+const isTemplate = unwrapping(returning.isTemplate);
+const load = async (...args) => {
+	const loaded = await unwrapping(returning.load)(...args);
+	return Object.fromEntries(Object.entries(loaded).map(([name, call]) => [name, unwrapping(call)]));
+};
 const fejkdata = await load();
 const OPTIONS = { seed: 1, today: DAY };
 const LISTED = goCLI("", "--list").split("\n").filter(Boolean);
@@ -58,17 +94,30 @@ test("load leaves no global of its own behind", () => {
 	assert.equal("__fejkdataRun" in globalThis, false);
 });
 
-test("a load that fails is tried again by the next call", async () => {
+// unforeseen is the message of a result whose call met a failure the package can't recover from: an
+// error of the kind "other", holding what the runtime threw as its cause. module is the import that
+// returned it, since each import of the package has a FejkdataError of its own.
+function unforeseen(result, module = returning) {
+	assert.equal(result.value, undefined);
+	assert.deepEqual(result.warnings, []);
+	assert.ok(result.error instanceof module.FejkdataError, result.error);
+	assert.deepEqual([result.error.kind, result.error.exitCode], ["other", 1]);
+	assert.ok(result.error.cause instanceof Error);
+	assert.equal(result.error.cause.message, result.error.message);
+	return result.error.message;
+}
+
+test("a load that fails returns its error, and is tried again by the next call", async () => {
 	const fresh = await import("./index.js?failing-load");
 	const { compile } = WebAssembly;
 	WebAssembly.compile = () => Promise.reject(new Error("no file"));
 	try {
-		await assert.rejects(fresh.load(), /no file/);
+		assert.match(unforeseen(await fresh.load(), fresh), /no file/);
 	} finally {
 		WebAssembly.compile = compile;
 	}
-	const loaded = await fresh.load();
-	assert.equal(loaded.render("{/sv_SE.person}", { seed: 7, today: DAY }), fejkdata.render("{/sv_SE.person}", { seed: 7, today: DAY }));
+	const loaded = unwrapped(await fresh.load());
+	assert.equal(unwrapped(loaded.render("{/sv_SE.person}", { seed: 7, today: DAY })), fejkdata.render("{/sv_SE.person}", { seed: 7, today: DAY }));
 });
 
 test("a runtime with no process.getBuiltinModule fetches the WebAssembly, as a browser does", async () => {
@@ -88,7 +137,7 @@ test("a runtime with no process.getBuiltinModule fetches the WebAssembly, as a b
 		process.getBuiltinModule = getBuiltinModule;
 	}
 	try {
-		await assert.rejects(loading, /^Error: streamed$/);
+		assert.equal(unforeseen(await loading, fresh), "streamed");
 	} finally {
 		WebAssembly.compileStreaming = compileStreaming;
 	}
@@ -106,7 +155,7 @@ test("a program that stops while loading fails the load, and leaves no global be
 	};
 	WebAssembly.instantiate = () => Promise.resolve({});
 	try {
-		await assert.rejects(fresh.load(), /stopped while loading/);
+		assert.match(unforeseen(await fresh.load(), fresh), /stopped while loading/);
 	} finally {
 		globalThis.Go = Go;
 		WebAssembly.instantiate = instantiate;
@@ -200,7 +249,7 @@ test("text outside ASCII comes back whole", () => {
 	assert.equal(fejkdata.render("Malmö 🙂 {/misc.territory[SE].alpha2}", { seed: 1, today: DAY }), "Malmö 🙂 SE");
 });
 
-test("a template that does not compile throws the Go error text and exit code 2", () => {
+test("a template that does not compile returns the Go error text and exit code 2", () => {
 	assert.throws(
 		() => fejkdata.render("{/nope.x}", { seed: 1, today: DAY }),
 		(error) => {
@@ -214,7 +263,7 @@ test("a template that does not compile throws the Go error text and exit code 2"
 	);
 });
 
-test("an option the Go build refuses throws its error text", () => {
+test("an option the Go build refuses returns its error text", () => {
 	assert.throws(
 		() => fejkdata.render("x", { seed: -1, today: DAY }),
 		(error) => error instanceof FejkdataError && error.exitCode === 2 && error.kind === "misuse" && error.message === 'fejkdata: --seed needs an unsigned integer, got "-1"',
@@ -225,12 +274,12 @@ test("a missing seed or day is refused, never filled in", () => {
 	assert.throws(() => fejkdata.render("x", { today: DAY }), FejkdataError);
 	assert.throws(() => fejkdata.render("x", { seed: 1 }), FejkdataError);
 	for (const call of [() => fejkdata.render("x"), () => fejkdata.fake("sv_SE.time"), () => fejkdata.records("{/sv_SE.person}"), () => fejkdata.render("x", null)]) {
-		assert.throws(call, (err) => err instanceof TypeError && err.message.includes("{ seed, today }"));
+		assert.throws(call, (error) => errorOf("misuse", 2)(error) && error.message.includes("{ seed, today }"));
 	}
 });
 
 test("a template that is not a string is refused, naming JSON.stringify", () => {
-	assert.throws(() => fejkdata.render({ format: "x" }, { seed: 1, today: DAY }), /JSON\.stringify/);
+	assert.throws(() => fejkdata.render({ format: "x" }, { seed: 1, today: DAY }), (error) => errorOf("misuse", 2)(error) && /JSON\.stringify/.test(error.message));
 });
 
 test("the typed formats are the ones the Go build names", () => {
@@ -253,8 +302,9 @@ test("paths lists what the Go build lists", () => {
 });
 
 test("load with no argument gives the same object each time, and load with options a new one", async () => {
-	assert.equal(await load(), fejkdata);
-	assert.notEqual(await load({}), fejkdata);
+	const { value } = await returning.load();
+	assert.equal((await returning.load()).value, value);
+	assert.notEqual((await returning.load({})).value, value);
 });
 
 test("every load shares one compile of the WebAssembly", async (t) => {
@@ -292,19 +342,19 @@ test("a module name the package doesn't ship is refused, naming every shipped on
 
 for (const options of [5, "sv_SE", null, true]) {
 	test(`load refuses options of ${inspect(options)}, naming the object it takes`, async () => {
-		await assert.rejects(load(options), { name: "TypeError", message: /load takes an object/ });
+		await assert.rejects(load(options), (error) => errorOf("misuse", 2)(error) && /load takes an object/.test(error.message));
 	});
 }
 
 for (const data of ["sv_SE", [5], ["sv_SE", 5], [5, "sv_SE"], null, {}]) {
 	test(`load refuses data of ${inspect(data)}, naming the array of module names it takes`, async () => {
-		await assert.rejects(load({ data }), { name: "TypeError", message: /data is an array of module names/ });
+		await assert.rejects(load({ data }), (error) => errorOf("misuse", 2)(error) && /data is an array of module names/.test(error.message));
 	});
 }
 
 for (const files of ["mydata/team.json", 5, null, true]) {
 	test(`load refuses files of ${inspect(files)}, naming the object of file names it takes`, async () => {
-		await assert.rejects(load({ files }), { name: "TypeError", message: /files is an object of file names/ });
+		await assert.rejects(load({ files }), (error) => errorOf("misuse", 2)(error) && /files is an object of file names/.test(error.message));
 	});
 }
 
@@ -364,7 +414,7 @@ test("a Buffer changed after load doesn't change a later draw", async () => {
 });
 
 test("a file that is no text or bytes, or whose path is none, is refused at load", async () => {
-	await assert.rejects(load({ files: { "mydata/team.json": 5 } }), { name: "TypeError", message: /files\["mydata\/team\.json"\] is a string or a Uint8Array/ });
+	await assert.rejects(load({ files: { "mydata/team.json": 5 } }), (error) => errorOf("misuse", 2)(error) && /files\["mydata\/team\.json"\] is a string or a Uint8Array/.test(error.message));
 	await assert.rejects(load({ files: { "../team.json": "[]" } }), errorOf("misuse", 2));
 });
 
@@ -403,7 +453,7 @@ test("a load keeps the data it was given, though the caller changes the array af
 });
 
 test("fake refuses a path that isn't a string", () => {
-	assert.throws(() => fejkdata.fake(5, OPTIONS), { name: "TypeError", message: /a path is a string/ });
+	assert.throws(() => fejkdata.fake(5, OPTIONS), (error) => errorOf("misuse", 2)(error) && /a path is a string/.test(error.message));
 });
 
 const TYPED = {
@@ -576,7 +626,7 @@ for (const options of [{ seed: -1, today: DAY }, { seed: 1, today: "15/01/2026" 
 
 for (const template of [5, null, undefined]) {
 	test(`records refuses a template of ${inspect(template)}, naming JSON text or an object`, () => {
-		assert.throws(() => fejkdata.records(template, OPTIONS), { name: "TypeError", message: /a record template is JSON text or an object/ });
+		assert.throws(() => fejkdata.records(template, OPTIONS), (error) => errorOf("misuse", 2)(error) && /a record template is JSON text or an object/.test(error.message));
 	});
 }
 
@@ -621,7 +671,7 @@ for (const arg of [...IS_TEMPLATE.path, ...Object.keys(IS_TEMPLATE.malformed)]) 
 
 for (const arg of [5, null, ["{"], { includes: () => true }]) {
 	test(`isTemplate refuses ${inspect(arg)}, which isn't a string`, () => {
-		assert.throws(() => isTemplate(arg), { name: "TypeError", message: /isTemplate reads a string/ });
+		assert.throws(() => isTemplate(arg), (error) => errorOf("misuse", 2)(error) && /isTemplate reads a string/.test(error.message));
 	});
 }
 
@@ -645,6 +695,21 @@ function runBlocks(markdown) {
 	});
 	return ran;
 }
+
+test("a call that fails in a way the package can't recover from returns an error of the kind other", async () => {
+	const { value } = await returning.load();
+	const { stringify } = JSON;
+	JSON.stringify = () => {
+		throw new RangeError("out of memory");
+	};
+	let result;
+	try {
+		result = value.records({ columns: { a: "x" } }, OPTIONS);
+	} finally {
+		JSON.stringify = stringify;
+	}
+	assert.equal(unforeseen(result), "out of memory");
+});
 
 test("the package's README prints what its text blocks show", () => {
 	assert.equal(runBlocks(readFileSync(new URL("./README.md", import.meta.url), "utf8")), 10);
