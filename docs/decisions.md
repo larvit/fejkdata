@@ -1214,11 +1214,11 @@ Valid while npm's trusted publishing checks the calling workflow and CI cuts no 
 A panel of five fresh readers picked each spelling over two rounds, seated as a Node and Vitest author, a Jest and CommonJS author, a browser author, a Bun and Deno author, and a coding agent that reads only the README and the `.d.ts`.
 
 ```ts
-const fejkdata = await load({ data: ["sv_SE", "misc"], files: { "mydata/users.json": "…" } }); // both optional
-fejkdata.render(template, { seed, today, repeat, format });  // text, as render is today
+const { value: fejkdata } = await load({ data: ["sv_SE", "misc"], files: { "mydata/users.json": "…" } }); // both optional
+fejkdata.render(template, { seed, today, repeat, format });  // text, as render is today; each call returns a result, { value, warnings, error }
 fejkdata.fake("sv_SE.address.postal-code", { seed, today }); // one value, as Go's Fake draws it
 fejkdata.records(template, { seed, today, repeat });         // template: JSON text or an object; rows as plain objects, by entry for a dataset
-fejkdata.paths();                                            // string[], what `fejkdata --list` prints for the same data
+fejkdata.paths();                                            // a string[] as its value, what `fejkdata --list` prints for the same data
 isTemplate(text);                                            // a package export: needs no load
 ```
 
