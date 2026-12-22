@@ -5,12 +5,12 @@ package invariant
 import (
 	"errors"
 	"fmt"
-	"strings"
 )
 
-// Broken is the panic value for a broken invariant, one phrase every break greps to.
-func Broken(format string, a ...any) string {
-	return "fejkdata: internal error: " + fmt.Sprintf(format, a...)
+// Broken is the panic value for a broken invariant, one phrase every break greps to. Its type is
+// private, so a panic a caller's own function raises, with any text, never passes for one.
+func Broken(format string, a ...any) error {
+	return brokenError("fejkdata: internal error: " + fmt.Sprintf(format, a...))
 }
 
 // Err is what a broken invariant's error matches.
@@ -22,7 +22,7 @@ func (e brokenError) Error() string { return string(e) }
 
 func (e brokenError) Is(target error) bool { return target == Err }
 
-// Return calls draw and returns its results. A panic carrying Broken's phrase comes back as an
+// Return calls draw and returns its results. A panic carrying Broken's value comes back as an
 // error matching Err, with the results left at their zero values. Any other panic, such as one
 // from a function the caller passed in, goes on unchanged.
 func Return[T any](draw func() (T, error)) (v T, err error) {
@@ -31,8 +31,8 @@ func Return[T any](draw func() (T, error)) (v T, err error) {
 		if r == nil {
 			return
 		}
-		if s, ok := r.(string); ok && strings.HasPrefix(s, Broken("")) {
-			err = brokenError(s)
+		if broken, ok := r.(brokenError); ok {
+			err = broken
 			return
 		}
 		panic(r)

@@ -24,7 +24,7 @@ func TestDisagreementRefusesTwoTextItems(t *testing.T) {
 	l.Finish()
 	text := n.(*tree.Template)
 	defer func() {
-		if r := recover(); r == nil || !strings.HasPrefix(fmt.Sprint(r), invariant.Broken("")) {
+		if r := recover(); r == nil || !strings.HasPrefix(fmt.Sprint(r), invariant.Broken("").Error()) {
 			t.Errorf("recovered %v, want the invariant reported as an internal error", r)
 		}
 	}()

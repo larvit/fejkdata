@@ -9,6 +9,7 @@ import (
 	"testing/fstest"
 
 	"github.com/larvit/fejkdata"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // panickingModule is a module whose category "item" panics with a broken invariant on its first reach,
@@ -17,7 +18,7 @@ type panickingModule struct{ fs.FS }
 
 func (p panickingModule) Open(name string) (fs.File, error) {
 	if name == "item.json" {
-		panic("fejkdata: internal error: a test reached a state the load rules out")
+		panic(invariant.Broken("a test reached a state the load rules out"))
 	}
 	return p.FS.Open(name)
 }
@@ -60,5 +61,28 @@ func TestIsEntryMistake(t *testing.T) {
 		if got := isEntryMistake(test.err); got != test.want {
 			t.Errorf("isEntryMistake(%s) = %v, want %v", test.name, got, test.want)
 		}
+	}
+}
+
+func TestABrokenInvariantJoinedWithAMistakeStaysAFaultOfFejkdata(t *testing.T) {
+	for _, mistake := range []error{fejkdata.ErrTooManyRows, fejkdata.ErrRun} {
+		joined := errors.Join(fejkdata.ErrInternal, mistake)
+		got := (&entryWriters{}).closed(joined)
+		if _, misuse := got.(inputError); misuse {
+			t.Errorf("closed(ErrInternal and %v) is misuse, want the error left as a fault of fejkdata", mistake)
+		}
+	}
+	if _, misuse := (&entryWriters{}).closed(fejkdata.ErrTooManyRows).(inputError); !misuse {
+		t.Error("closed(ErrTooManyRows) is not misuse, want it kept as misuse")
+	}
+}
+
+func TestAdviceForABrokenInvariantIsNotReplacedByTheAdviceForNoColumns(t *testing.T) {
+	got := failure("fejkdata", errors.Join(fejkdata.ErrInternal, fejkdata.ErrNoColumns))
+	if got.Stage != StageInternal || got.Advice != internalAdvice {
+		t.Errorf("failure = stage %q, advice %q, want stage %q and the advice to report it", got.Stage, got.Advice, StageInternal)
+	}
+	if got := failure("fejkdata", fejkdata.ErrNoColumns); got.Advice != quotesAdvice {
+		t.Errorf("failure(ErrNoColumns).Advice = %q, want %q", got.Advice, quotesAdvice)
 	}
 }

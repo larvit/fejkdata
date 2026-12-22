@@ -7,10 +7,10 @@ import (
 
 func TestReturnCatchesOnlyABrokenInvariant(t *testing.T) {
 	_, err := Return(func() (int, error) { panic(Broken("x")) })
-	if !errors.Is(err, Err) || err.Error() != Broken("x") {
+	if !errors.Is(err, Err) || err.Error() != Broken("x").Error() {
 		t.Errorf("Return = %v, want Err printing %q", err, Broken("x"))
 	}
-	for _, value := range []any{"plain", errors.New("an error"), 7} {
+	for _, value := range []any{"plain", Broken("x").Error(), errors.New("an error"), 7} {
 		func() {
 			defer func() {
 				if r := recover(); r != value {
