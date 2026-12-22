@@ -22,8 +22,7 @@ const (
 	StageTemplate Stage = "template"
 	// StageLoad is data that fails to load.
 	StageLoad Stage = "load"
-	// StageInternal is a state fejkdata's own code reached, though the load should have ruled it out: a
-	// fault of fejkdata, never of the template or the data.
+	// StageInternal is a state fejkdata's own code should never reach: a fault of fejkdata, never of the template or the data.
 	StageInternal Stage = "internal"
 	// StageOutput is a write that fails, such as one stdout refuses. It is the write of a render, once
 	// the template compiled over loaded data, or of the list, the help or the version.
@@ -61,13 +60,13 @@ func (o Outcome) print(stderr io.Writer) {
 	}
 }
 
-const internalAdvice = "this is a fault of fejkdata, not of your template or data; report it, with the template and --seed, at https://github.com/larvit/fejkdata/issues"
+const internalAdvice = "this is a fault of fejkdata, not of your template or data; report it, with the template, at https://github.com/larvit/fejkdata/issues"
 
 const quotesAdvice = "wrap that JSON in single quotes, which keep a shell from expanding its braces"
 
 func helpAdvice(name string) string { return "try '" + name + " --help'" }
 
-// adviceLines is every line an Outcome's Advice may hold, for the command name.
+// adviceLines is every line an Outcome's Advice may hold that helps only at a shell, for the command name.
 func adviceLines(name string) []string { return []string{helpAdvice(name), quotesAdvice} }
 
 func misuse(name string, stage Stage, err error) Outcome {
