@@ -26,7 +26,7 @@ expectSame<Same<RenderOptions, {
 expectSame<Same<FakeOptions, { seed: number | bigint; today: string | Date }>>();
 expectSame<Same<RecordsOptions, { seed: number | bigint; today: string | Date; repeat?: number }>>();
 expectSame<Same<ColumnValue, string | number | bigint | boolean | null>>();
-expectSame<Same<FejkdataErrorKind, "misuse" | "load" | "limit" | "other">>();
+expectSame<Same<FejkdataErrorKind, "misuse" | "load" | "limit" | "internal" | "other">>();
 expectSame<Same<ConstructorParameters<typeof FejkdataError>, [message: string, exitCode: number, kind: FejkdataErrorKind]>>();
 expectSame<Same<keyof FejkdataError, keyof Error | "exitCode" | "kind">>();
 expectSame<Same<FejkdataError["exitCode"], number>>();
