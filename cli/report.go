@@ -83,6 +83,11 @@ func failure(name string, err error) Outcome {
 	if errors.As(err, &te) {
 		return misuse(name, StageTemplate, te.error)
 	}
+	return fault(name, err)
+}
+
+// fault is the outcome of a run that failed past its arguments and its template's reading.
+func fault(name string, err error) Outcome {
 	out := Outcome{ExitCode: 1, Stage: StageOutput, Err: err, name: name}
 	var lone loneReferenceError
 	switch {
