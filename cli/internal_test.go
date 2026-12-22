@@ -43,3 +43,22 @@ func TestExecuteReportsABrokenInvariantAsAFaultOfFejkdata(t *testing.T) {
 		})
 	}
 }
+
+func TestIsEntryMistake(t *testing.T) {
+	tests := []struct {
+		name string
+		err  error
+		want bool
+	}{
+		{"no error", nil, false},
+		{"a mistake of the template", errors.New("fejkdata: a column has no name"), true},
+		{"data that fails to load", fejkdata.ErrLoad, false},
+		{"a broken invariant", fejkdata.ErrInternal, false},
+		{"an entry with no columns", fejkdata.ErrNoColumns, false},
+	}
+	for _, test := range tests {
+		if got := isEntryMistake(test.err); got != test.want {
+			t.Errorf("isEntryMistake(%s) = %v, want %v", test.name, got, test.want)
+		}
+	}
+}
