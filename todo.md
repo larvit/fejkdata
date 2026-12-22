@@ -18,7 +18,6 @@
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 01a28873-74ee-72cb-9bef-b8702934dc5e | 0.10.0 |  | owner | **Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.** | 3 | 2 | 3 | 6 | 6 | code health by 2 | 11.1 |
-| 01a2889e-8e38-7201-914f-f124085d7731 | 0.10.0 |  | owner | **Return a broken invariant as an error from every public call of the Go library, so no call panics.** | 2 | 2 | 2 | 4 | 5 | code health by 1 | 10.0 |
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a28873-74ee-72cb-9bef-b8702934dc5e | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -450,40 +449,6 @@ Touches:
 - `python-package/README.md`
 - `python-package/fejkdata/__init__.py`
 - `python-package/render_test.py`
-
-### 01a2889e-8e38-7201-914f-f124085d7731. Return a broken invariant as an error from every public call of the Go library, so no call panics.
-
-The human decided on 2026-12-18 that a public call returns an error even for a state the code can't recover from: whether to go on is the caller's choice. `AGENTS.md`'s project principles state it.
-
-Today the library panics with `invariant.Broken` where its own code reaches a state the load should have ruled out, in `struct.go` and under `internal/`. No code recovers, so a caller's program dies on it.
-
-Recover at each public call and return the broken invariant as that call's `error`, of a class a caller can tell from a refusal. Keep the panics inside: they stop the draw where it broke, and the recover at the edge is the one place that turns them into a return. Four cases need more than a recover:
-
-- **A call with no `error`.** `(*Template).Fake` returns a string and `(*RecordTemplate).Fake` a `*Record`. Give each an `error` return, which breaks every caller: the changelog names the old call and its replacement. This is a recommendation, taken since the principle asks that the one typed return name every outcome.
-- **A draw after the call returned.** A draw function such as the `func() (*Record, error)` a call hands back recovers inside itself, and returns the broken invariant as its own `error`.
-- **Rows on several goroutines.** `rowrun.go` recovers in each goroutine and hands the error to the call that started them.
-- **A caller's own function.** Recover only a panic that carries `invariant.Broken`. A panic from a function the caller passed in, such as an `open`, `each` or `write` callback, is the caller's own and passes through: catching it would hide the caller's bug behind a fejkdata error. This is a recommendation too.
-
-The CLI reports the error as a fault of fejkdata and not of the template, in `cli/report.go`. The npm package's `fake`, `records`, `paths` and `load` call the Go library directly, and `kindOf` in `npm-package/wasm/kind.go` would class this error as `misuse`: give it a kind of its own. The Python package runs the CLI, so it reports what the CLI prints. Both put the error in their result object once item 01a28873-74ee-72cb-9bef-b8702934dc5e ships.
-
-Write the test first: a public call whose draw breaks an invariant returns the error, on one goroutine and on several, and a caller's panicking callback still panics.
-
-Touches:
-
-- `CHANGELOG.md`: `## Unreleased` (small)
-- `README.md`: `## Library`
-- `cli/report.go`
-- `dataset.go`
-- `fejkdata.go`
-- `inline.go`
-- `internal/invariant/invariant.go`
-- `npm-package/wasm/kind.go`
-- `record.go`
-- `render.go`
-- `rowrun.go`
-- `run.go`
-- `struct.go`
-- `write.go`
 
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
 
