@@ -13,15 +13,19 @@ TypeScript types.
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
-console.log(fejkdata.render("{/sv_SE.person}", { seed: 1, today: "2026-01-15" }));
+const { value: fejkdata } = await load();
+const { value, warnings, error } = fejkdata.render("{/sv_SE.person}", { seed: 1, today: "2026-01-15" });
+console.log(value, warnings, error);
 ```
 
 ```text
-Robert Strandberg
+Robert Strandberg [] undefined
 ```
 
-`render` returns what the [fejkdata CLI](https://github.com/larvit/fejkdata#cli) prints
+No call throws. Each returns a result: an object holding its `value`, its `warnings` and its
+`error`. [Results and errors](#results-and-errors) says what they hold.
+
+The value of `render` is what the [fejkdata CLI](https://github.com/larvit/fejkdata#cli) prints
 for the same template, seed and day. The package is fejkdata built to WebAssembly, with all
 its data. It doesn't fetch anything else when it runs, and it doesn't depend on any other
 package. The [README](https://github.com/larvit/fejkdata#readme) documents templates and the
@@ -49,10 +53,10 @@ text. `records` counts 32 bytes for each cell on top of its text.
 
 ## Text
 
-`load()` gives an object with four functions: `render`, `fake`, `records` and `paths`. None
-of them keeps any state between calls.
+The value of `load()` is an object with four functions: `render`, `fake`, `records` and
+`paths`. None of them keeps any state between calls.
 
-`render(template, { seed, today, repeat, format })` returns a string.
+The value of `render(template, { seed, today, repeat, format })` is a string.
 
 - `template` is a string. It holds a format string or JSON text. Pass an object through
   `JSON.stringify` first.
@@ -72,9 +76,9 @@ You must pass `seed` and `today`. A render never reads the clock or the system's
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
+const { value: fejkdata } = await load();
 const person = { format: "{/sv_SE.person as p}", first: "{p.first}", last: "{p.last}" };
-const rows = fejkdata.render(JSON.stringify(person), { seed: 1, today: "2026-01-15", repeat: 1000, format: "csv" });
+const { value: rows } = fejkdata.render(JSON.stringify(person), { seed: 1, today: "2026-01-15", repeat: 1000, format: "csv" });
 console.log(rows.split("\n").slice(0, 3).join(" | "));
 ```
 
@@ -84,7 +88,7 @@ first,last | Maryam,Frimodig | Thomas,Nilimaa
 
 ## One value
 
-`fake(path, { seed, today })` draws one value of a path. It refuses a template, so
+`fake(path, { seed, today })` draws one value of a path, as a string. It refuses a template, so
 `sv_SE.person as p` and `sv_SE.first-name where length 3` are errors.
 
 Some paths are not where you might guess. A postcode and a city are parts of an address:
@@ -92,12 +96,12 @@ Some paths are not where you might guess. A postcode and a city are parts of an 
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
+const { value: fejkdata } = await load();
 const day = { seed: 1, today: "2026-01-15" };
 for (const path of ["sv_SE.address.postal-code", "sv_SE.address.locality", "en_US.address.postal-code", "en_US.address.region", "sv_SE.person.first"]) {
-	console.log(path, fejkdata.fake(path, day));
+	console.log(path, fejkdata.fake(path, day).value);
 }
-console.log(fejkdata.paths().includes("sv_SE.postcode"));
+console.log(fejkdata.paths().value.includes("sv_SE.postcode"));
 ```
 
 ```text
@@ -115,13 +119,13 @@ that match, draw the whole address with `records("{/sv_SE.address}", …)`, as
 
 ## Every path
 
-`paths()` returns every path the loaded data holds, as `fejkdata --list` prints them.
+The value of `paths()` is every path the loaded data holds, as `fejkdata --list` prints them.
 
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
-console.log(fejkdata.paths().filter((path) => path.startsWith("sv_SE.address.")).join(" "));
+const { value: fejkdata } = await load();
+console.log(fejkdata.paths().value.filter((path) => path.startsWith("sv_SE.address.")).join(" "));
 ```
 
 ```text
@@ -132,13 +136,14 @@ sv_SE.address.locality sv_SE.address.municipality sv_SE.address.postal-code sv_S
 
 `isTemplate(text)` tells whether a string is a template or a path. A string holding a brace
 is a template, and so is a JSON string or array. Use it to choose between `render` and
-`fake` for a string a user gave. It needs no `load`.
+`fake` for a string a user gave. It needs no `load`. Read its `value`: the result itself is
+an object, so an `if` takes it as true whatever it holds.
 
 ```js
 import { isTemplate } from "@larvit/fejkdata";
 
 for (const text of ["sv_SE.person", "{/sv_SE.person}", "Hej {/sv_SE.first-name}", '["a", "b"]']) {
-	console.log(text, isTemplate(text));
+	console.log(text, isTemplate(text).value);
 }
 ```
 
@@ -154,7 +159,7 @@ Hej {/sv_SE.first-name} true
 `records(template, { seed, today, repeat })` draws rows of a record template. The template
 is an object, the same object as JSON text, or a lone reference such as
 `"{/sv_SE.address}"`, which draws that path's record. Without the `repeat` option, the
-`repeat` at the object's top counts the rows. With neither, you get one row. Each row is an object with a key per column, in the template's
+`repeat` at the object's top counts the rows. With neither, you get one row. The value is an array of rows. Each row is an object with a key per column, in the template's
 order. JavaScript puts a key that is a whole number, such as `"2"`, before the others.
 
 A column's `datatype` sets its type in a row:
@@ -170,14 +175,14 @@ Give it a `datatype` to fix its type.
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
+const { value: fejkdata } = await load();
 const template = {
 	format: "{/sv_SE.person as p}",
 	id: { format: "{seq()}", datatype: "integer" },
 	name: "{p.first} {p.last}",
 	member: { format: "{m}", m: ["true", "false"], datatype: "boolean" },
 };
-for (const row of fejkdata.records(template, { seed: 1, today: "2026-01-15", repeat: 2 })) {
+for (const row of fejkdata.records(template, { seed: 1, today: "2026-01-15", repeat: 2 }).value) {
 	console.log(typeof row.id, row.id, row.name, typeof row.member, row.member);
 }
 ```
@@ -196,8 +201,8 @@ A lone reference gives a row with a key per field of the record it reads:
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
-const [address] = fejkdata.records("{/sv_SE.address}", { seed: 1, today: "2026-01-15" });
+const { value: fejkdata } = await load();
+const [address] = fejkdata.records("{/sv_SE.address}", { seed: 1, today: "2026-01-15" }).value;
 console.log(Object.keys(address).join(" "));
 console.log(address["postal-code"], address.locality);
 ```
@@ -213,20 +218,20 @@ string first, such as with `String(row.id)`.
 ### Linked rows
 
 A template can hold several record templates under the key `dataset`. Each one is an entry,
-and an entry can read the rows of another. `records` then returns an object with a key per
+and an entry can read the rows of another. The value of `records` is then an object with a key per
 entry, which holds that entry's rows. Each entry sets its own `repeat`, so the `repeat`
 option is refused.
 
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
+const { value: fejkdata } = await load();
 const { customers, orders } = fejkdata.records({
 	dataset: {
 		customers: { columns: { id: "{seq()}", name: "{/sv_SE.person.first}" }, repeat: 2 },
 		orders: { columns: { id: "{seq()}", customer: "{/dataset.customers.id}" }, repeat: 3 },
 	},
-}, { seed: 1, today: "2026-01-15" });
+}, { seed: 1, today: "2026-01-15" }).value;
 console.log(JSON.stringify(customers));
 console.log(JSON.stringify(orders));
 ```
@@ -248,23 +253,23 @@ rows.
 
 ## Your own data
 
-`load({ data, files })` takes two options. Each call gives a new object.
+`load({ data, files })` takes two options. Each call's value is a new object.
 
 - `data` names the shipped modules to load, such as `["sv_SE"]`. Each module loads the
   modules it reads too. `sv_SE` reads `geo.SE` for its addresses. Without `data`, every shipped
-  module loads. A name that is not a shipped module throws, and the error lists the shipped
+  module loads. A name that is not a shipped module is an error, which lists the shipped
   modules.
 - `files` maps a file name, such as `mydata/team.json`, to its text or bytes. A template
   reads that file as `{/mydata.team}`. The files lie over the shipped data, so a file at
-  `sv_SE/color.json` replaces the shipped `sv_SE.color`. A file that doesn't load makes
-  `load` throw, with the kind `"load"`.
+  `sv_SE/color.json` replaces the shipped `sv_SE.color`. A file that doesn't load is an
+  error of `load`, with the kind `"load"`.
 
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load({ data: ["sv_SE"], files: { "mydata/team.json": '["Red", "Blue"]' } });
-console.log(fejkdata.render("{/sv_SE.first-name} plays for {/mydata.team}", { seed: 1, today: "2026-01-15" }));
-console.log(fejkdata.paths().includes("en_US.person"));
+const { value: fejkdata } = await load({ data: ["sv_SE"], files: { "mydata/team.json": '["Red", "Blue"]' } });
+console.log(fejkdata.render("{/sv_SE.first-name} plays for {/mydata.team}", { seed: 1, today: "2026-01-15" }).value);
+console.log(fejkdata.paths().value.includes("en_US.person"));
 ```
 
 ```text
@@ -278,11 +283,20 @@ The TypeScript type `ShippedPath` is every path of the shipped data, such as
 `"sv_SE.first-name"`. An editor completes a string of that type. A template reads the
 path as `{/sv_SE.first-name}`.
 
-## Errors
+## Results and errors
 
-`load` and each function it gives throw a `FejkdataError` when fejkdata refuses the
-template, an argument or the data. Its message says what is wrong, in the CLI's words. Its
-`kind` says where the error arose:
+`load`, `isTemplate` and each function `load` gives return a result, and never throw. A
+result is an object with three keys:
+
+- `value` is what the call gives. It is `undefined` where `error` is set.
+- `warnings` is an array of strings. It is empty, since no call warns yet.
+- `error` is `undefined`, or a `FejkdataError` that says why the call gave no value.
+
+Check `error`, not `value`: an empty string and `false` are values too. In TypeScript,
+checking `error` narrows `value` to its type.
+
+An error's message says what is wrong, in the CLI's words. Its `kind` says where the error
+arose:
 
 - `"misuse"`: a mistake in the template, an argument or `load`'s options.
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
@@ -290,7 +304,8 @@ template, an argument or the data. Its message says what is wrong, in the CLI's 
   other do, counting 64 bytes a cell beside its text.
 - `"internal"`: a state fejkdata's own code should never reach. It
   is a fault of fejkdata, never of the template or the data.
-- `"other"`: anything else.
+- `"other"`: anything else, such as a WebAssembly program that doesn't start. Its `cause`
+  holds what the runtime threw.
 
 A test reads `kind`, not `exitCode`. `exitCode` is 2 for misuse, and for a
 template that reads a module the `data` option left out. It is 1 for anything
@@ -300,25 +315,23 @@ mistake, as the CLI does.
 A test doesn't check `instanceof FejkdataError` either. A test runner or bundler may load two
 copies of the package, and then `instanceof` fails.
 
-A template that is neither a string nor, for `records`, an object throws a `TypeError`. So
-does a call without the second argument.
+An argument of the wrong type is misuse too, such as a template that is neither a string
+nor, for `records`, an object. So is a call without the second argument.
+
+A `FejkdataError` is an `Error`, so code that wants an exception throws it: `if (error) throw error;`.
 
 ```js
 import { load } from "@larvit/fejkdata";
 
-const fejkdata = await load();
-try {
-	fejkdata.render("{/sv_SE.persn}", { seed: 1, today: "2026-01-15" });
-} catch (error) {
-	if (error.name !== "FejkdataError") {
-		throw error;
-	}
-	console.log(error.kind, error.exitCode, error.message);
+const { value: fejkdata } = await load();
+const { value, error } = fejkdata.render("{/sv_SE.persn}", { seed: 1, today: "2026-01-15" });
+if (error) {
+	console.log(value, error.kind, error.exitCode, error.message);
 }
 ```
 
 ```text
-misuse 2 fejkdata: template: reference {/sv_SE.persn}: no entry "persn"
+undefined misuse 2 fejkdata: template: reference {/sv_SE.persn}: no entry "persn"
 ```
 
 ## Globals

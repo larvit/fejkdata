@@ -74,45 +74,56 @@ export type DatasetRows<D> = {
 	-readonly [K in keyof D & string]: RowWithout<D[K], OptionKey | "per">[];
 };
 
+/**
+ * What every call returns: its value, or else the error that left it with none. No call throws. Read error before value:
+ * value is undefined exactly where error is set. warnings is empty: no call warns yet.
+ */
+export type Result<T> =
+	| { readonly value: T; readonly warnings: readonly string[]; readonly error: undefined }
+	| { readonly value: undefined; readonly warnings: readonly string[]; readonly error: FejkdataError };
+
 export interface Fejkdata {
 	/**
-	 * Renders template as `fejkdata --seed … --today …` does, with `--repeat` and `--format` where the options give them, and returns what it prints.
-	 * Throws a FejkdataError when fejkdata refuses the template or an argument.
+	 * Renders template as `fejkdata --seed … --today …` does, with `--repeat` and `--format` where the options give them. The value is what it prints.
+	 * The error is set when fejkdata refuses the template or an argument.
 	 */
-	render(template: string, options: RenderOptions): string;
+	render(template: string, options: RenderOptions): Result<string>;
 	/** Draws one value of a path, such as "sv_SE.address.postal-code". A template is refused. */
-	fake(path: ShippedPath | (string & {}), options: FakeOptions): string;
+	fake(path: ShippedPath | (string & {}), options: FakeOptions): Result<string>;
 	/**
-	 * Draws rows from a record template, given as JSON text or an object. A row is an object with a key per column, in the template's order, save that JavaScript puts a key that is a whole number, such as "2", first.
+	 * Draws rows from a record template, as the result's value, given as JSON text or an object. A row is an object with a key per column, in the template's order, save that JavaScript puts a key that is a whole number, such as "2", first.
 	 * An integer column is a bigint, a number column a number, a boolean column a boolean, and any other a string. A null is null.
-	 * For a template that declares a "dataset" it returns an object of each entry's rows by the entry's name. Pass that template as an object: the type of JSON text can't tell that it declares one.
+	 * For a template that declares a "dataset" the value is an object of each entry's rows by the entry's name. Pass that template as an object: the type of JSON text can't tell that it declares one.
 	 */
-	records(template: string, options: RecordsOptions): Record<string, ColumnValue>[];
+	records(template: string, options: RecordsOptions): Result<Record<string, ColumnValue>[]>;
 	records<const T extends { readonly [key: string]: unknown }>(
 		template: T,
 		options: T extends { dataset: unknown } ? FakeOptions : RecordsOptions,
-	): T extends { dataset: infer D } ? DatasetRows<D> : RecordRow<T>[];
+	): Result<T extends { dataset: infer D } ? DatasetRows<D> : RecordRow<T>[]>;
 	/** Every path the loaded data holds, as `fejkdata --list` prints them. */
-	paths(): string[];
+	paths(): Result<string[]>;
 }
 
-/** Where a FejkdataError arose: a mistake in a template or an argument, the data failing to load, a limit passed, a fault of fejkdata, or anything else. */
+/** Where a FejkdataError arose: a mistake in a template or an argument, the data failing to load, a limit passed, a fault of fejkdata, or anything else, such as a WebAssembly program that doesn't start. */
 export type FejkdataErrorKind = "misuse" | "load" | "limit" | "internal" | "other";
 
-/** Thrown when fejkdata refuses a template, an argument or the data. The message says what is wrong, in the CLI's words. */
+/**
+ * The error of a result: why its call gave no value. A call returns it, and never throws it. The message says what is wrong, in the CLI's words
+ * where fejkdata refused a template, an argument or the data. For anything else it is the message of what the runtime threw, which cause holds.
+ */
 export class FejkdataError extends Error {
 	/**
 	 * Read kind to tell a mistake, not exitCode. exitCode is 2 for misuse, and for a template that reads a module the data option left out.
-	 * It is 1 for anything else. render gives 1 for those two as well where only a format finds the mistake, as the CLI does.
+	 * It is 2 as well for an argument of a type the call can't read, and 1 for anything else. render gives 1 for those two as well where only a format finds the mistake, as the CLI does.
 	 */
 	readonly exitCode: number;
 	/** Where the error arose. */
 	readonly kind: FejkdataErrorKind;
-	constructor(message: string, exitCode: number, kind: FejkdataErrorKind);
+	constructor(message: string, exitCode: number, kind: FejkdataErrorKind, options?: { cause?: unknown });
 }
 
-/** Loads the WebAssembly, compiled once however often it is called. With no options it gives the same object each time. */
-export function load(options?: LoadOptions): Promise<Fejkdata>;
+/** Loads the WebAssembly, compiled once however often it is called. With no options its value is the same object each time. A load that fails is tried again by the next call. */
+export function load(options?: LoadOptions): Promise<Result<Fejkdata>>;
 
 /** Whether text is a template rather than a path, by the rule fejkdata's CLI reads an argument by. */
-export function isTemplate(text: string): boolean;
+export function isTemplate(text: string): Result<boolean>;
