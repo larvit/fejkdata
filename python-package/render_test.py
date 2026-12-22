@@ -318,9 +318,26 @@ class Paths(unittest.TestCase):
 				self.assertEqual(result.error.returncode, 2)
 				self.assertIn(named, result.error.message)
 
+	def test_every_public_call_returns_a_keyword_it_does_not_have_as_misuse(self) -> None:
+		public = {name: getattr(fejkdata, name) for name in fejkdata.__all__ if name not in ("FejkdataError", "Result")}
+		calls = {name: call for name, call in public.items() if callable(call)}
+		self.assertTrue(calls)
+		for name, call in calls.items():
+			with self.subTest(call=name):
+				result = call(no_such_keyword=True)
+				self.assertIsInstance(result, fejkdata.Result)
+				self.assertIsNone(result.value)
+				self.assertEqual(result.error.returncode, 2)
+
 	def test_a_call_keeps_its_signature(self) -> None:
 		self.assertEqual(list(inspect.signature(fejkdata.render).parameters)[:3], ["template", "seed", "today"])
 		self.assertEqual(fejkdata.render.__name__, "render")
+
+	def test_a_call_s_signature_and_annotations_say_it_returns_a_result(self) -> None:
+		for call, returned in ((fejkdata.render, fejkdata.Result[str]), (fejkdata.paths, fejkdata.Result[list[str]])):
+			with self.subTest(call=call.__name__):
+				self.assertEqual(inspect.signature(call).return_annotation, returned)
+				self.assertEqual(call.__annotations__["return"], returned)
 
 	def test_a_result_is_frozen(self) -> None:
 		result = fejkdata.render("x", seed=1, today="2026-01-15")
