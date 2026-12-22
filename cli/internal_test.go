@@ -9,7 +9,6 @@ import (
 	"testing/fstest"
 
 	"github.com/larvit/fejkdata"
-	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // panickingModule is a module whose category "item" panics with a broken invariant on its first reach,
@@ -18,7 +17,7 @@ type panickingModule struct{ fs.FS }
 
 func (p panickingModule) Open(name string) (fs.File, error) {
 	if name == "item.json" {
-		panic(invariant.Broken("a test reached a state the load rules out"))
+		panic("fejkdata: internal error: a test reached a state the load rules out")
 	}
 	return p.FS.Open(name)
 }
