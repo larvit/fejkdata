@@ -51,25 +51,40 @@ class Result(typing.Generic[_T]):
 	error: FejkdataError | None
 
 
-def _binding(call: Callable[_P, Result[_T]]) -> Callable[_P, Result[_T]]:
-	"""Makes call return, as misuse, arguments its signature refuses, such as a missing seed.
+def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
+	"""Makes call return a Result: what it returns as the value, and what it raises as the error.
 
-	Python raises a TypeError for those before call runs, so no catch inside call sees it.
+	It keeps a public call from raising, whatever goes wrong, so every public call is decorated with it. Python raises a
+	TypeError for arguments the signature refuses, such as a missing seed, before call runs, so those are bound to the
+	signature first and returned as misuse. The Result is written into the signature and the annotations, since
+	functools.wraps copies the type call itself returns, which help() would then print.
 	"""
 	signature = inspect.signature(call)
 
 	@functools.wraps(call)
-	def bound(*args: _P.args, **kwargs: _P.kwargs) -> Result[_T]:
+	def returning(*args: _P.args, **kwargs: _P.kwargs) -> Result[_T]:
 		try:
 			signature.bind(*args, **kwargs)
 		except TypeError as refused:
 			return Result(None, [], FejkdataError(f"fejkdata: {call.__name__}: {refused}", 2))
-		return call(*args, **kwargs)
+		try:
+			return Result(call(*args, **kwargs), [], None)
+		except FejkdataError as error:
+			return Result(None, [], error)
+		except Exception as raised:  # noqa: BLE001 no public call raises, whatever went wrong
+			unforeseen = FejkdataError(str(raised), None)
+			unforeseen.__cause__ = raised
+			return Result(None, [], unforeseen)
 
-	return bound
+	generic: typing.Any = Result
+	returned = generic[signature.return_annotation]
+	described: typing.Any = returning
+	described.__signature__ = signature.replace(return_annotation=returned)
+	described.__annotations__ = {**described.__annotations__, "return": returned}
+	return returning
 
 
-@_binding
+@_returning_result
 def render(
 	template: str,
 	*,
@@ -82,7 +97,7 @@ def render(
 	no_shipped_data: bool = False,
 	separator: str | None = None,
 	null_text: str | None = None,
-) -> Result[str]:
+) -> str:
 	"""Renders template as `fejkdata --seed … --today …` does. The result's value is what it prints.
 
 	today is a date, or a string such as 2026-01-15. repeat, format, table, data_path, separator and null_text pass the CLI flag
@@ -92,50 +107,30 @@ def render(
 	entries holds its own. data_path takes a folder or several, the last winning
 	on a clash. A render the CLI refuses returns a FejkdataError as the result's error, and so does every other failure.
 	"""
-
-	def rendered() -> str:
-		if not isinstance(template, str):
-			raise FejkdataError("fejkdata: a template is a str; pass a dict through json.dumps first", 2)
-		if not isinstance(today, (str, datetime.date)):
-			raise FejkdataError("fejkdata: today is a date or a str such as 2026-01-15", 2)
-		day = today if isinstance(today, str) else today.strftime("%Y-%m-%d")
-		flags = _data_flags(data_path, no_shipped_data)
-		for flag, value in (("repeat", repeat), ("format", format), ("table", table), ("separator", separator), ("null-text", null_text)):
-			if value is not None:
-				flags.append(f"--{flag}={value}")
-		return _run(["--seed", str(seed), "--today", day, *flags], template)
-
-	return _result(rendered)
+	if not isinstance(template, str):
+		raise FejkdataError("fejkdata: a template is a str; pass a dict through json.dumps first", 2)
+	if not isinstance(today, (str, datetime.date)):
+		raise FejkdataError("fejkdata: today is a date or a str such as 2026-01-15", 2)
+	day = today if isinstance(today, str) else today.strftime("%Y-%m-%d")
+	flags = _data_flags(data_path, no_shipped_data)
+	for flag, value in (("repeat", repeat), ("format", format), ("table", table), ("separator", separator), ("null-text", null_text)):
+		if value is not None:
+			flags.append(f"--{flag}={value}")
+	return _run(["--seed", str(seed), "--today", day, *flags], template)
 
 
-@_binding
+@_returning_result
 def paths(
 	*,
 	data_path: _Folders = None,
 	no_shipped_data: bool = False,
-) -> Result[list[str]]:
+) -> list[str]:
 	"""Lists every path the data offers, in the order `fejkdata --list` prints them, as the result's value.
 
 	data_path and no_shipped_data mean what they do for render. A path has no leading slash, which a reference in a template
 	adds: "sv_SE.person" is written {/sv_SE.person}. A folder the CLI refuses returns a FejkdataError as the result's error.
 	"""
-	return _result(lambda: _run(["--list", *_data_flags(data_path, no_shipped_data)], "").split("\n")[:-1])
-
-
-def _result(call: Callable[[], _T]) -> Result[_T]:
-	"""Returns what call returns as a result's value, and what it raises as the result's error.
-
-	With _binding, which returns the arguments a signature refuses, it keeps every public call from raising: not for an
-	argument subprocess refuses, such as a separator holding a NUL, nor for a binary that doesn't run.
-	"""
-	try:
-		return Result(call(), [], None)
-	except FejkdataError as error:
-		return Result(None, [], error)
-	except Exception as raised:  # noqa: BLE001 no public call raises, whatever went wrong
-		unforeseen = FejkdataError(str(raised), None)
-		unforeseen.__cause__ = raised
-		return Result(None, [], unforeseen)
+	return _run(["--list", *_data_flags(data_path, no_shipped_data)], "").split("\n")[:-1]
 
 
 def _data_flags(data_path: _Folders, no_shipped_data: bool) -> list[str]:
