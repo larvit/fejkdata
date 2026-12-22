@@ -506,7 +506,7 @@ func eachRowAndInlineRecordOfOneReference(t *testing.T, check func(r, inline *Re
 	if err != nil {
 		t.Fatal(err)
 	}
-	eachRecordOf(t, f, "row", 200, func(r *Record) { check(r, inline.Fake(), columnsByName(r)) })
+	eachRecordOf(t, f, "row", 200, func(r *Record) { check(r, fejktest.Once(t, inline.Fake), columnsByName(r)) })
 }
 
 func isOneDigit(c Column) bool { return len(c.Value) == 1 && c.Value >= "1" && c.Value <= "9" }
@@ -614,7 +614,7 @@ func TestNewRecordTemplateIsReusable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewRecordTemplate: %v", err)
 	}
-	eachRecordDrawn(20, reusable.Fake, func(got *Record) {
+	eachRecordDrawn(20, fejktest.Drawn(t, reusable.Fake), func(got *Record) {
 		if len(got.Columns()) != 2 {
 			t.Fatalf("RecordTemplate.Fake() = %v, want two columns", got.Columns())
 		}
@@ -798,7 +798,7 @@ func TestRecordHiddenFieldsWriteNoColumn(t *testing.T) {
 			t.Fatalf("CSVHeader = %q, want day,rrule", got)
 		}
 		seen[cols[0].Value] = true
-		if c := inline.Fake().Columns(); len(c) != 1 || c[0].Name != "day" {
+		if c := fejktest.Once(t, inline.Fake).Columns(); len(c) != 1 || c[0].Name != "day" {
 			t.Fatalf("inline Columns = %+v, want day only", c)
 		}
 	})

@@ -10,6 +10,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // Column is one rendered column of a record: its Name, its DataType and its Value, the
@@ -254,11 +255,13 @@ func literal(c Column, quote func(string) string, nullText string) string {
 func (f *Generator) FakeRecord(path string) (*Record, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	record, err := engine.RecordAt(f.drawState, &f.root, path)
-	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
-	}
-	return renderRecord(f.drawState, record), nil
+	return invariant.Return(func() (*Record, error) {
+		record, err := engine.RecordAt(f.drawState, &f.root, path)
+		if err != nil {
+			return nil, fmt.Errorf("fejkdata: %w", err)
+		}
+		return renderRecord(f.drawState, record), nil
+	})
 }
 
 // RecordTemplate is an inline record compiled, referenced and validated once,
@@ -268,11 +271,12 @@ type RecordTemplate struct {
 	record engine.Record
 }
 
-// Fake renders the record, one pick of each name across its columns.
-func (t *RecordTemplate) Fake() *Record {
+// Fake renders the record, one pick of each name across its columns. Its error matches
+// [ErrInternal] where the library broke one of its own invariants, and is nil otherwise.
+func (t *RecordTemplate) Fake() (*Record, error) {
 	t.g.mu.Lock()
 	defer t.g.mu.Unlock()
-	return renderRecord(t.g.drawState, t.record)
+	return invariant.Return(func() (*Record, error) { return renderRecord(t.g.drawState, t.record), nil })
 }
 
 // NewRecordTemplate compiles an inline record — a JSON object with a format and
@@ -300,11 +304,13 @@ func (f *Generator) newRecordTemplate(input string) (*RecordTemplate, error) {
 	if err != nil {
 		return nil, err
 	}
-	record, err := t.template.Record()
-	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
-	}
-	return &RecordTemplate{g: f, record: record}, nil
+	return invariant.Return(func() (*RecordTemplate, error) {
+		record, err := t.template.Record()
+		if err != nil {
+			return nil, fmt.Errorf("fejkdata: %w", err)
+		}
+		return &RecordTemplate{g: f, record: record}, nil
+	})
 }
 
 // FakeRecordTemplate compiles and renders an inline record in one call. One record alone
@@ -314,7 +320,7 @@ func (f *Generator) FakeRecordTemplate(input string) (*Record, error) {
 	if err != nil {
 		return nil, err
 	}
-	return t.Fake(), nil
+	return t.Fake()
 }
 
 // ErrNoColumns matches the error for a record with no fields, naming a choice or holding every

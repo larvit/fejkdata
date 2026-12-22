@@ -9,6 +9,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine"
+	"github.com/larvit/fejkdata/internal/invariant"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
 	"github.com/larvit/fejkdata/internal/runplan"
 )
@@ -108,12 +109,14 @@ func splitDataset(template, instead string) (engine.Dataset, error) {
 
 // eachEntry loads the run of d's entries, and calls each once per entry, parents first.
 func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake func() (*Record, error)) error) error {
-	emits, inline := entriesOf(d)
-	r, err := newRun(f.c, emits, inline)
-	if err != nil {
-		return err
-	}
-	return r.each(func(e runplan.Emit, records *runRecords) error { return each(e, records.next) })
+	return invariant.Catch(func() error {
+		emits, inline := entriesOf(d)
+		r, err := newRun(f.c, emits, inline)
+		if err != nil {
+			return err
+		}
+		return r.each(func(e runplan.Emit, records *runRecords) error { return each(e, records.next) })
+	})
 }
 
 // entryPlace matches where the engine names an entry written inline: its category's path, or the

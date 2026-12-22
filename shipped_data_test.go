@@ -259,7 +259,7 @@ func fakeEveryWay200Times(t *testing.T, f *Generator) {
 			t.Error(err)
 			return
 		}
-		tmpl.Fake()
+		fejktest.Once(t, tmpl.Fake)
 		var u struct {
 			Last string `fake:"sv_SE.person.last"`
 		}

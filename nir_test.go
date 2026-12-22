@@ -133,7 +133,7 @@ func TestNirCompletesTextReadFromATableColumnRowByRow(t *testing.T) {
 		t.Fatalf("NewTemplate(%s): %v", whole, err)
 	}
 	for range 50 {
-		if got := tp.Fake(); !fejktest.ValidNir(got) {
+		if got := fejktest.Once(t, tp.Fake); !fejktest.ValidNir(got) {
 			t.Fatalf("%s = %q, want a NIR with a valid key", whole, got)
 		}
 	}
@@ -228,7 +228,7 @@ func TestNirLoadsFieldsOfFixedDigitsHoweverManyHoldATwo(t *testing.T) {
 		t.Fatalf("NewTemplate() = %v, want fields of fixed digits to load", err)
 	}
 	for i := 0; i < 200; i++ {
-		if got := tm.Fake(); !fejktest.ValidNir(got) {
+		if got := fejktest.Once(t, tm.Fake); !fejktest.ValidNir(got) {
 			t.Fatalf("Fake() = %q, want a valid NIR", got)
 		}
 	}

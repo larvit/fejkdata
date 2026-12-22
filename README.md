@@ -365,7 +365,7 @@ A flag's key is where it writes in the [template](#data-format), replacing stdin
 
 `--name value` and `--name=value` both work, a short flag's value attaches or
 follows (`-n3`, `-n 3`) and short flags bundle (`-hn 3`). `-n=3` is refused, since `=` belongs to `--repeat=3`. Flags go anywhere, `--` ends them. Exit codes: `0` success, `1` runtime error (data
-that fails to load, a missing `-d` folder included, a lone reference to nothing under `--format`), `2` misuse — a bad flag, an argument
+that fails to load, a missing `-d` folder included, a lone reference to nothing under `--format`, a fault of fejkdata's own that the error says to report), `2` misuse — a bad flag, an argument
 other than a flag, an unreadable stdin, nothing piped in, or a
 template that does not compile. From a checkout:
 `go run ./cmd/fejkdata …`.
@@ -1017,12 +1017,12 @@ v, err := f.Fake("sv_SE.address") // "Triogatan 43\n442 42 Kungälv"
 paths := f.List()                  // the paths Fake renders, sorted; direct descents only
 v, err = f.FakeTemplate("name: {/sv_SE.person.last}")      // compile + render in one call
 t, err := f.NewTemplate(`{"format":"name: {x}","x":["bosse","lina"]}`) // compile once
-v = t.Fake()                                              // render many times, no re-parse
+v, err = t.Fake()                                        // render many times, no re-parse
 r, err := f.FakeRecord("users")           // one record: each field a column
 s := r.JSON()                             // {"first":"Ada","last":"Lovelace"}
 r, err = f.FakeRecordTemplate(`{"format":"{x}","x":["a","b"]}`) // compile + render inline
 rt, err := f.NewRecordTemplate(`{"columns":{"id":{"format":"{seq(users)}","datatype":"integer"}}}`) // compile once
-r = rt.Fake()                             // render a row; loop this for bulk output
+r, err = rt.Fake()                        // render a row; loop this for bulk output
 next, err := f.FakeRows(`{"columns":{"id":"{seq()}"}}`) // the rows Write writes, one per call
 r, err = next()                           // row 1, then row 2: each draws from the seed and its number
 err = f.FakeStruct(&user)                 // fill a struct's fake:"…" tagged fields
@@ -1060,7 +1060,11 @@ that first call, gives an error matching `ErrLoad`. On a loaded generator:
   the same error every call.
 - `FakeStruct` fails only for a non-struct argument, a type its tags do not describe, or
   data that fails to load (`ErrLoad`), with the same error every call.
-- `Template.Fake` cannot fail.
+- `Template.Fake` and `RecordTemplate.Fake` fail only as the next bullet says.
+- Any call fails with an error matching `ErrInternal` where fejkdata's own code reached a state
+  the load should have ruled out. That is a fault of fejkdata, never of the template or the
+  data, and no call panics for it, nor does a function a call returns. A panic of a function you
+  passed in, such as `Write`'s writer or `WriteEach`'s `open`, passes through unchanged.
 
 A path, wherever a call takes one, may start with one `/`, as a reference does.
 
@@ -2804,7 +2808,7 @@ internal/engine/tree/ the node types of the template tree, what a load found for
 internal/fejktest/ what the root's tests and the modules' tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables
 internal/fewrows/ a template with fewer rows in each entry of its dataset, for the npm package to look up a missing module with
 internal/grammar/ how the template language is written: format tokens, where and unique clauses, paths and selectors, reference sigils, identifiers, calc syntax, and whether a string is a template or a path
-internal/invariant/ the one phrase every package panics with when an invariant breaks
+internal/invariant/ the one phrase every package panics with when an invariant breaks, and the error a public call returns for it
 internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one input a template compiles from, and the kind an error names it by
 internal/moduletest/ the tests that every locale and every geo module shares, which each module's module_test.go runs, and the fields that say what they should find in it
 internal/proven/ what a proof knows of a value, and the bounds a calc takes from its operands

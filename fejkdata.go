@@ -13,6 +13,7 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/invariant"
 	"github.com/larvit/fejkdata/internal/runplan"
 )
 
@@ -99,6 +100,11 @@ var errNoData = errors.New(`fejkdata: no data: add fejkdata.WithDataFS(data.Modu
 // of an indexed source.
 var ErrLoad = engine.ErrLoad
 
+// ErrInternal marks a broken invariant: a state that fejkdata's own code reached, though the load
+// should have ruled it out. It is a fault of fejkdata, never of the template or the data, and
+// no call panics for it. The error says what broke; a report of it helps fix it.
+var ErrInternal = invariant.Err
+
 func configOf(opts []Option) (config, error) {
 	var c config
 	for _, opt := range opts {
@@ -126,19 +132,21 @@ func New(opts ...Option) (*Generator, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, err := engine.Compile(c.sources)
-	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
-	}
-	var readsRows map[string]bool
-	if !data.HoldsRoot("dataset") {
-		readsRows = runplan.RowReaders(categories(data.Reads()))
-	}
-	root, err := data.LoadHolding(func(path string) bool { return readsRows[path] })
-	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
-	}
-	return &Generator{drawState: drawstate.New(c.seed, c.today), root: root, c: c}, nil
+	return invariant.Return(func() (*Generator, error) {
+		data, err := engine.Compile(c.sources)
+		if err != nil {
+			return nil, fmt.Errorf("fejkdata: %w", err)
+		}
+		var readsRows map[string]bool
+		if !data.HoldsRoot("dataset") {
+			readsRows = runplan.RowReaders(categories(data.Reads()))
+		}
+		root, err := data.LoadHolding(func(path string) bool { return readsRows[path] })
+		if err != nil {
+			return nil, fmt.Errorf("fejkdata: %w", err)
+		}
+		return &Generator{drawState: drawstate.New(c.seed, c.today), root: root, c: c}, nil
+	})
 }
 
 // List returns the sorted dotted paths Fake renders: each category and every field,

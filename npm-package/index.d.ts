@@ -96,8 +96,8 @@ export interface Fejkdata {
 	paths(): string[];
 }
 
-/** Where a FejkdataError arose: a mistake in a template or an argument, the data failing to load, a limit passed, or anything else. */
-export type FejkdataErrorKind = "misuse" | "load" | "limit" | "other";
+/** Where a FejkdataError arose: a mistake in a template or an argument, the data failing to load, a limit passed, a fault of fejkdata, or anything else. */
+export type FejkdataErrorKind = "misuse" | "load" | "limit" | "internal" | "other";
 
 /** Thrown when fejkdata refuses a template, an argument or the data. The message says what is wrong, in the CLI's words. */
 export class FejkdataError extends Error {

@@ -22,6 +22,9 @@ const (
 	StageTemplate Stage = "template"
 	// StageLoad is data that fails to load.
 	StageLoad Stage = "load"
+	// StageInternal is a state fejkdata's own code reached, though the load should have ruled it out: a
+	// fault of fejkdata, never of the template or the data.
+	StageInternal Stage = "internal"
 	// StageOutput is a write that fails, such as one stdout refuses. It is the write of a render, once
 	// the template compiled over loaded data, or of the list, the help or the version.
 	StageOutput Stage = "output"
@@ -58,6 +61,8 @@ func (o Outcome) print(stderr io.Writer) {
 	}
 }
 
+const internalAdvice = "this is a fault of fejkdata, not of your template or data; report it, with the template and --seed, at https://github.com/larvit/fejkdata/issues"
+
 const quotesAdvice = "wrap that JSON in single quotes, which keep a shell from expanding its braces"
 
 func helpAdvice(name string) string { return "try '" + name + " --help'" }
@@ -82,6 +87,8 @@ func failure(name string, err error) Outcome {
 	out := Outcome{ExitCode: 1, Stage: StageOutput, Err: err, name: name}
 	var lone loneReferenceError
 	switch {
+	case errors.Is(err, fejkdata.ErrInternal):
+		out.Stage, out.Advice = StageInternal, internalAdvice
 	case errors.Is(err, fejkdata.ErrLoad):
 		out.Stage = StageLoad
 	case errors.As(err, &lone), errors.Is(err, fejkdata.ErrNoColumns):

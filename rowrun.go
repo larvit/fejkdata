@@ -5,6 +5,7 @@ import (
 	"sync"
 
 	"github.com/larvit/fejkdata/internal/drawstate"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // rowRun is the rows one Write writes, or the records of one template of a run. Row i draws from seed and i alone, as SeedRow seeds it, so
@@ -241,7 +242,18 @@ func (rows rowRun) handOut(jobs, ordered chan<- batchJob, stop <-chan struct{}) 
 	}
 }
 
+// drawBatch draws batch j on a worker. A batch that failed, or broke an invariant, comes back nil: the
+// reader draws it again in order, on the calling goroutine, where the same failure reaches the call
+// that started the run.
 func (rows rowRun) drawBatch(s *drawstate.State, j batchJob, draw drawRow, steps drawstate.Steps) []row {
+	batch, err := invariant.Return(func() ([]row, error) { return rows.drawRows(s, j, draw, steps), nil })
+	if err != nil {
+		return nil
+	}
+	return batch
+}
+
+func (rows rowRun) drawRows(s *drawstate.State, j batchJob, draw drawRow, steps drawstate.Steps) []row {
 	batch := make([]row, 0, j.count)
 	s.CountFrom(steps, j.first)
 	for i := j.first; i < j.first+j.count; i++ {

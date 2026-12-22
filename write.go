@@ -7,6 +7,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // Write writes template to w as the template itself says. Its top "repeat" is how many rows it
@@ -28,6 +29,10 @@ import (
 func (f *Generator) Write(w io.Writer, template string) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	return invariant.Catch(func() error { return f.write(w, template) })
+}
+
+func (f *Generator) write(w io.Writer, template string) error {
 	run, err := engine.LoadRun(&f.root, template, "template")
 	if err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
@@ -62,6 +67,10 @@ func (f *Generator) Write(w io.Writer, template string) error {
 func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	return invariant.Return(func() (func() (*Record, error), error) { return f.fakeRows(template) })
+}
+
+func (f *Generator) fakeRows(template string) (func() (*Record, error), error) {
 	run, err := engine.LoadRun(&f.root, template, "template")
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
@@ -76,8 +85,10 @@ func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
 	return func() (*Record, error) {
 		f.mu.Lock()
 		defer f.mu.Unlock()
-		drawn, err := reader.read()
-		return drawn.record, err
+		return invariant.Return(func() (*Record, error) {
+			drawn, err := reader.read()
+			return drawn.record, err
+		})
 	}, nil
 }
 

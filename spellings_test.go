@@ -77,7 +77,7 @@ func TestAPartWithNoEffectRendersAsWithoutIt(t *testing.T) {
 
 func TestAColumnOfDatatypeStringIsAStringColumn(t *testing.T) {
 	r, err := shippedGenerator(t).NewRecordTemplate(`{"columns":{"n":{"format":"{x}","x":["1","2"],"datatype":"string"}}}`)
-	if err != nil || r.Fake().Columns()[0].DataType != DataTypeString {
+	if err != nil || fejktest.Once(t, r.Fake).Columns()[0].DataType != DataTypeString {
 		t.Errorf("a column of datatype string = %v, want a string column", err)
 	}
 }
