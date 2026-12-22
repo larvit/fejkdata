@@ -32,7 +32,7 @@ doesn't fetch anything when it runs, and it doesn't depend on any other package.
 ## Arguments
 
 `render(template, *, seed, today, repeat=None, format=None, table=None, data_path=None,
-no_shipped_data=False, separator=None, null_text=None)` has a `str` as its value.
+no_shipped_data=False, separator=None, null_text=None)` returns a result whose value is a `str`.
 
 - `template` is a string. It holds a format string or JSON text. Pass a dict through
   `json.dumps` first.
@@ -136,9 +136,10 @@ sv_SE.address.locality sv_SE.address.municipality sv_SE.address.postal-code sv_S
 Check `error`, not `value`: an empty string and an empty list are values too.
 
 For a call the CLI refuses, the error's `message` is the CLI's error text, and its
-`returncode` is the CLI's exit code. A template that is no string, or a `today` that is no
-date or string, has a `returncode` of 2, as a mistake at the CLI has. For anything else, such as a binary that
-doesn't run, `returncode` is `None`, `message` is the text of what Python raised, and
+`returncode` is the CLI's exit code. Three mistakes have a `returncode` of 2, as a mistake
+at the CLI has: arguments the call doesn't take, such as a missing `seed`, a template that
+is no string, and a `today` that is no date or string. For anything else, such as a
+`data_path` of the wrong type or a binary that doesn't run, `returncode` is `None`, `message` is the text of what Python raised, and
 `__cause__` holds what it raised.
 
 ```python
