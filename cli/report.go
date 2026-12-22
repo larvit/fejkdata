@@ -35,7 +35,7 @@ type Outcome struct {
 	ExitCode int
 	Stage    Stage
 	Err      error
-	// Advice is a line that helps only at a shell, which the CLI prints after Message, or "".
+	// Advice is a line the CLI prints after Message, or "".
 	Advice string
 	name   string
 }
