@@ -89,6 +89,7 @@ var stageKinds = map[cli.Stage]string{
 	cli.StageArguments: "misuse",
 	cli.StageTemplate:  "misuse",
 	cli.StageLoad:      "load",
+	cli.StageInternal:  "internal",
 	cli.StageOutput:    "other",
 }
 

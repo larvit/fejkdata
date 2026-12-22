@@ -172,7 +172,7 @@ func TestAnIdCallReadsItsDateFromATableColumnOfDays(t *testing.T) {
 			if err != nil {
 				t.Fatalf("NewTemplate reading %s: %v", d, err)
 			}
-			if got := tp.Fake(); !fejktest.ValidPersonasKods(got) {
+			if got := fejktest.Once(t, tp.Fake); !fejktest.ValidPersonasKods(got) {
 				t.Errorf("personaskods reading %s = %q, want a valid code", d, got)
 			}
 		})
@@ -329,7 +329,7 @@ func TestAnIdCallCompletesTextReadFromATableColumn(t *testing.T) {
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", tmpl, err)
 			}
-			if got := tp.Fake(); valid[call] != nil && !valid[call](got) {
+			if got := fejktest.Once(t, tp.Fake); valid[call] != nil && !valid[call](got) {
 				t.Errorf("%s = %q, want a valid id", tmpl, got)
 			}
 		})

@@ -29,12 +29,14 @@ func (f *Generator) FakeStruct(v any) error {
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	shape, err := f.structShapeOf(p.Elem().Type())
-	if err != nil {
-		return fmt.Errorf("fejkdata: %w", err)
-	}
-	shape.fill(f.drawState, p.Elem())
-	return nil
+	return invariant.Catch(func() error {
+		shape, err := f.structShapeOf(p.Elem().Type())
+		if err != nil {
+			return fmt.Errorf("fejkdata: %w", err)
+		}
+		shape.fill(f.drawState, p.Elem())
+		return nil
+	})
 }
 
 type structResult struct {

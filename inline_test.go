@@ -140,7 +140,7 @@ func TestPaddedJSONIsTheJSON(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewTemplate(padded JSON) = %v, want the JSON it pads", err)
 	}
-	if got := padded.Fake(); got != "a" && got != "b" {
+	if got := fejktest.Once(t, padded.Fake); got != "a" && got != "b" {
 		t.Fatalf("padded JSON rendered %q, want a or b with no padding", got)
 	}
 }
@@ -151,7 +151,7 @@ func TestNewTemplateReusable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewTemplate: %v", err)
 	}
-	seen := fejktest.TallyDraws(50, reusable.Fake)
+	seen := fejktest.TallyDraws(50, fejktest.Drawn(t, reusable.Fake))
 	if len(seen) < 2 {
 		t.Fatalf("Template.Fake() repeated %v, want varied draws from one compile", seen)
 	}

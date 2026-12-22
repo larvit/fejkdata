@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/larvit/fejkdata/internal/engine"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // Fake generates a value for a dot path. Each segment descends one level: folder
@@ -13,9 +14,11 @@ import (
 func (f *Generator) Fake(path string) (string, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	v, err := engine.Fake(f.drawState, &f.root, path)
-	if err != nil {
-		return "", fmt.Errorf("fejkdata: %w", err)
-	}
-	return v, nil
+	return invariant.Return(func() (string, error) {
+		v, err := engine.Fake(f.drawState, &f.root, path)
+		if err != nil {
+			return "", fmt.Errorf("fejkdata: %w", err)
+		}
+		return v, nil
+	})
 }

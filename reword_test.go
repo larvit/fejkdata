@@ -75,7 +75,7 @@ func TestRewordKeepsOneFakePerWordAcrossATemplateAndTheCategoryItReads(t *testin
 	if err != nil {
 		t.Fatalf("NewTemplate: %v", err)
 	}
-	fejktest.EachDraw(20, tp.Fake, func(got string) {
+	fejktest.EachDraw(20, fejktest.Drawn(t, tp.Fake), func(got string) {
 		if halves := strings.Split(got, "|"); halves[0] != halves[1] {
 			t.Fatalf("render = %q, want Ann one fake in the template and in the category it reads", got)
 		}
@@ -120,7 +120,7 @@ func TestRewordDrawsTheShippedWords(t *testing.T) {
 		t.Fatal(err)
 	}
 	shape := regexp.MustCompile(`^\p{Lu}\p{Ll}{4}, \p{Lu}\p{Ll}{4} 2024!$`)
-	fejktest.EachDraw(50, tp.Fake, func(got string) {
+	fejktest.EachDraw(50, fejktest.Drawn(t, tp.Fake), func(got string) {
 		if !shape.MatchString(got) {
 			t.Fatalf("Fake() = %q, want two capitalized five-letter words around the kept punctuation and digits", got)
 		}

@@ -59,7 +59,7 @@ func TestUniqueFillsARecordsColumnsFromOnePick(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewRecordTemplate: %v", err)
 	}
-	fejktest.EachDraw(200, func() string { return strings.Join(columnValues(rt.Fake()), "|") }, func(joined string) {
+	fejktest.EachDraw(200, func() string { return strings.Join(columnValues(fejktest.Once(t, rt.Fake)), "|") }, func(joined string) {
 		got := strings.Split(joined, "|")
 		sorted := slices.Clone(got)
 		slices.Sort(sorted)
@@ -92,7 +92,7 @@ func TestUniqueDrawsUniqueRowsWhateverTheyPrint(t *testing.T) {
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
-			drawsExactly(t, src, tp.Fake, want...)
+			drawsExactly(t, src, fejktest.Drawn(t, tp.Fake), want...)
 		})
 	}
 }
@@ -223,10 +223,10 @@ func TestUniqueDrawCostsItsCountNotTheTable(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewTemplate: %v", err)
 	}
-	tp.Fake()
+	fejktest.Once(t, tp.Fake)
 	var before, after runtime.MemStats
 	runtime.ReadMemStats(&before)
-	fejktest.EachDraw(100, tp.Fake, func(string) {})
+	fejktest.EachDraw(100, fejktest.Drawn(t, tp.Fake), func(string) {})
 	runtime.ReadMemStats(&after)
 	if per := (after.TotalAlloc - before.TotalAlloc) / 100; per > 4096 {
 		t.Errorf("a draw of 3 unique words allocates %d bytes, want 4096 or fewer whatever the table's size", per)

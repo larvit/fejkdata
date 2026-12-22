@@ -5,6 +5,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/grammar"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // Template is an inline template compiled, referenced and validated against a
@@ -17,25 +18,28 @@ type Template struct {
 	template engine.Template
 }
 
-// Fake renders the template once; each call draws anew.
-func (t *Template) Fake() string {
+// Fake renders the template once; each call draws anew. Its error matches [ErrInternal]
+// where the library broke one of its own invariants, and is nil otherwise.
+func (t *Template) Fake() (string, error) {
 	t.g.mu.Lock()
 	defer t.g.mu.Unlock()
-	return t.template.Draw(t.g.drawState)
+	return invariant.Return(func() (string, error) { return t.template.Draw(t.g.drawState), nil })
 }
 
 // NewTemplate compiles an inline template — a format string or a JSON value — and
 // resolves its references against the loaded tree, so repeated renders pay the
 // compile and validation once. It shares [New]'s guarantees: a bad template errors
-// here, and rendering cannot fail.
+// here, and rendering fails only where the library broke one of its own invariants.
 func (f *Generator) NewTemplate(input string) (*Template, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	template, err := engine.LoadTemplate(&f.root, input, "template")
-	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
-	}
-	return &Template{g: f, template: template}, nil
+	return invariant.Return(func() (*Template, error) {
+		template, err := engine.LoadTemplate(&f.root, input, "template")
+		if err != nil {
+			return nil, fmt.Errorf("fejkdata: %w", err)
+		}
+		return &Template{g: f, template: template}, nil
+	})
 }
 
 // FakeTemplate compiles and renders an inline template in one call. It is
@@ -46,7 +50,7 @@ func (f *Generator) FakeTemplate(input string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return t.Fake(), nil
+	return t.Fake()
 }
 
 // IsTemplate reports whether arg is an inline template rather than a path, by its shape: an

@@ -9,6 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/invariant"
 	"github.com/larvit/fejkdata/internal/runplan"
 )
 
@@ -88,12 +89,14 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	if err != nil {
 		return err
 	}
-	r, err := newRun(c, planned(emits), nil)
-	if err != nil {
-		return err
-	}
-	return r.each(func(e runplan.Emit, records *runRecords) error {
-		return write(Emit{Template: e.Name, Count: e.Count, Per: e.Per}, records.next)
+	return invariant.Catch(func() error {
+		r, err := newRun(c, planned(emits), nil)
+		if err != nil {
+			return err
+		}
+		return r.each(func(e runplan.Emit, records *runRecords) error {
+			return write(Emit{Template: e.Name, Count: e.Count, Per: e.Per}, records.next)
+		})
 	})
 }
 
@@ -189,8 +192,10 @@ type runRecords struct {
 func (rs *runRecords) next() (*Record, error) {
 	rs.mu.Lock()
 	defer rs.mu.Unlock()
-	drawn, err := rs.reader.read()
-	return drawn.record, err
+	return invariant.Return(func() (*Record, error) {
+		drawn, err := rs.reader.read()
+		return drawn.record, err
+	})
 }
 
 // stop ends the drawing ahead of the last record read. next still reads the records after it.

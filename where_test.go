@@ -89,7 +89,7 @@ func TestWhereReadsALengthFromAName(t *testing.T) {
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
-			drawsExactly(t, src, tp.Fake, want...)
+			drawsExactly(t, src, fejktest.Drawn(t, tp.Fake), want...)
 		})
 	}
 }
@@ -109,7 +109,7 @@ func TestWhereFiltersATable(t *testing.T) {
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
-			drawsExactly(t, src, tp.Fake, want...)
+			drawsExactly(t, src, fejktest.Drawn(t, tp.Fake), want...)
 		})
 	}
 }
@@ -129,7 +129,7 @@ func TestAClauseDrawsWholeRowsOfATableReadingSeveralColumns(t *testing.T) {
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
-			drawsExactly(t, src, tp.Fake, want...)
+			drawsExactly(t, src, fejktest.Drawn(t, tp.Fake), want...)
 		})
 	}
 }

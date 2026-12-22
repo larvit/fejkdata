@@ -928,7 +928,7 @@ func TestSwedishPersonNumbersSpellItsBirthdateAndSex(t *testing.T) {
 	}
 	birthNumber := map[string]string{"kvinna": "238", "man": "239"}
 	pluses, days := 0, map[int]bool{}
-	fejktest.EachDraw(200000, person.Fake, func(v string) {
+	fejktest.EachDraw(200000, fejktest.Drawn(t, person.Fake), func(v string) {
 		f := strings.Split(v, "|")
 		born, err := time.Parse(time.DateOnly, f[0])
 		if err != nil || born.Year() < 1913 || born.After(fejktest.DayOf(2026, 11, 4)) {
