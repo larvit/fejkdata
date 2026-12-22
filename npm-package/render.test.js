@@ -26,8 +26,7 @@ function unwrapped(result) {
 	throw result.error;
 }
 
-// unwrapping calls call and unwraps its result. A call that throws by itself fails the test, under a
-// message no test expects.
+// A call that throws by itself fails the test, under a message no test expects.
 function unwrapping(call) {
 	const threw = () => assert.fail("the call threw, where it returns its error");
 	return (...args) => {

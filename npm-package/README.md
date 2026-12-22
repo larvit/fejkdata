@@ -295,28 +295,27 @@ result is an object with three keys:
 Check `error`, not `value`: an empty string and `false` are values too. In TypeScript,
 checking `error` narrows `value` to its type.
 
-An error's message says what is wrong, in the CLI's words. Its `kind` says where the error
-arose:
+An error's message says what is wrong. For a template or data the package refuses, it is
+the CLI's error text. Its `kind` says where the error arose:
 
-- `"misuse"`: a mistake in the template, an argument or `load`'s options.
+- `"misuse"`: a mistake in the template, an argument or `load`'s options. An argument of
+  the wrong type is misuse, such as a template that is neither a string nor, for `records`,
+  an object. So is a call without the second argument.
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
 - `"limit"`: the output passes 512 MB, or the rows that entries of a `dataset` read of each
   other do, counting 64 bytes a cell beside its text.
 - `"internal"`: a state fejkdata's own code should never reach. It
   is a fault of fejkdata, never of the template or the data.
-- `"other"`: anything else, such as a WebAssembly program that doesn't start. Its `cause`
-  holds what the runtime threw.
+- `"other"`: anything else, such as a WebAssembly program that doesn't start. Where the
+  runtime threw, the error's `cause` holds what it threw.
 
 A test reads `kind`, not `exitCode`. `exitCode` is 2 for misuse, and for a
 template that reads a module the `data` option left out. It is 1 for anything
-else. `render` gives 1 for those two as well where only a format finds the
-mistake, as the CLI does.
+else. `render` gives 1 for a mistake that only a format finds, as the CLI does, whatever
+its kind.
 
 A test doesn't check `instanceof FejkdataError` either. A test runner or bundler may load two
 copies of the package, and then `instanceof` fails.
-
-An argument of the wrong type is misuse too, such as a template that is neither a string
-nor, for `records`, an object. So is a call without the second argument.
 
 A `FejkdataError` is an `Error`, so code that wants an exception throws it: `if (error) throw error;`.
 
