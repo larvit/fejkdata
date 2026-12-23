@@ -710,6 +710,33 @@ test("a call that fails in a way the package can't recover from returns an error
 	assert.equal(unforeseen(result), "out of memory");
 });
 
+test("a thrown value whose text can't be read still comes back as an error of the kind other", async () => {
+	const { value } = await returning.load();
+	const noText = Object.create(null);
+	class NoMessage extends Error {
+		get message() {
+			throw new Error("no message");
+		}
+	}
+	for (const thrown of [noText, new NoMessage()]) {
+		const result = value.records(
+			{
+				get columns() {
+					throw thrown;
+				},
+			},
+			OPTIONS,
+		);
+		assert.equal(result.value, undefined);
+		assert.deepEqual(result.warnings, []);
+		assert.ok(result.error instanceof returning.FejkdataError);
+		assert.equal(result.error.kind, "other");
+		assert.equal(result.error.exitCode, 1);
+		assert.equal(result.error.cause, thrown);
+		assert.equal(result.error.message, "fejkdata: what was thrown has no text to read");
+	}
+});
+
 test("the package's README prints what its text blocks show", () => {
 	assert.equal(runBlocks(readFileSync(new URL("./README.md", import.meta.url), "utf8")), 10);
 });

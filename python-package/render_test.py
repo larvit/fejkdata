@@ -254,6 +254,31 @@ class Render(unittest.TestCase):
 			self.assertIsNone(result.error.returncode)
 			self.assertIsInstance(result.error.__cause__, (ValueError, TypeError))
 
+	def test_a_failure_whose_text_cannot_be_read_is_an_error_named_by_its_type(self) -> None:
+		result = fejkdata.paths(data_path=Folder(Unreadable()))
+		self.assertIsNone(result.value)
+		assert result.error is not None
+		self.assertIsNone(result.error.returncode)
+		self.assertEqual(result.error.message, "Unreadable")
+		self.assertIsInstance(result.error.__cause__, Unreadable)
+
+	def test_a_keyboard_interrupt_passes_through(self) -> None:
+		with self.assertRaises(KeyboardInterrupt):
+			fejkdata.paths(data_path=Folder(KeyboardInterrupt()))
+
+
+class Unreadable(Exception):
+	def __str__(self) -> str:
+		raise RuntimeError("no text")
+
+
+class Folder:
+	def __init__(self, raised: BaseException) -> None:
+		self.raised = raised
+
+	def __fspath__(self) -> str:
+		raise self.raised
+
 
 class Paths(unittest.TestCase):
 	def test_lists_the_shipped_paths_as_strings(self) -> None:
