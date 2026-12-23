@@ -33,14 +33,14 @@ func (rows WeighedRows) total() float64 {
 }
 
 // nameListing is what a valueWalk needs beyond ListValues to list the texts of a name. Every other
-// walk holds a nil one, which bounds nothing and draws over whole tables.
+// walk holds a nil one, which sets no bound and draws over whole tables.
 type nameListing struct {
 	rows NameRows
 	left int // the units of work the listing may still take: see ListNameTexts
 }
 
 // joinedPerUnit is the bytes of joined text that count as one unit of a nameListing's work.
-const joinedPerUnit = 64
+const joinedPerUnit = 16
 
 // ListNameTexts lists every text a read of a name prints, each once, with the odds of it. The read
 // draws one of leaves by odds, or evenly where odds is nil. It is false where the texts can't be
@@ -49,15 +49,19 @@ const joinedPerUnit = 64
 //     "..", and takes the rows of any other from the whole table.
 //   - It lists a null as an empty text, and what a cell's template prints. ListValues refuses both,
 //     so a run draws a unique column that holds one rather than deals it.
-//   - Its limit bounds the work, not only the texts, since a load may list a name again for each
-//     pick of another. Each node and each 64 bytes of joined text is one unit.
-func ListNameTexts(leaves []tree.Node, odds []float64, rows NameRows, limit int) (texts []string, textOdds []float64, listed bool) {
-	w := newListing(limit, &nameListing{rows, limit})
+//   - Its limit bounds the work, not only the texts, since many texts it goes through may be the
+//     same. One unit is an item of a choice, a row of a table, a combination of two texts joined, or
+//     16 bytes of joined text. Each piece of a row's text counts as one byte more.
+//
+// work is the units the listing took, also where it failed: limit where it needed more.
+func ListNameTexts(leaves []tree.Node, odds []float64, rows NameRows, limit int) (texts []string, textOdds []float64, work int, listed bool) {
+	name := &nameListing{rows, limit}
+	w := newListing(limit, name)
 	if err := w.walkLeaves(leaves, odds, 1, "", ""); err != nil {
-		return nil, nil, false
+		return nil, nil, limit - name.left, false
 	}
 	texts, textOdds = distinct(w.out)
-	return texts, textOdds, true
+	return texts, textOdds, limit - name.left, true
 }
 
 // walkLeaves lists a draw of one of leaves, by odds, or evenly where odds is nil.
@@ -103,20 +107,23 @@ func (l *nameListing) loneCell(t *tree.Table, r int, parts []rowPart) *tree.Temp
 	return t.CellTemplate(r, parts[0].column.Index())
 }
 
-// spend takes units out of the work left, and fails where there is too little.
+// spend takes units out of the work left. Where there is too little, it takes all of it and fails.
 func (l *nameListing) spend(units int) error {
 	if l == nil {
 		return nil
 	}
-	if l.left -= units; l.left < 0 {
+	if units > l.left {
+		l.left = 0
 		return errors.New("the name's texts take too much work to list")
 	}
+	l.left -= units
 	return nil
 }
 
 // spendJoined spends the work of joining each text of before to each of after.
 func (l *nameListing) spendJoined(before, after []weightedText) error {
-	return l.spend((bytesOf(before)*len(after) + bytesOf(after)*len(before)) / joinedPerUnit)
+	joined := bytesOf(before)*len(after) + bytesOf(after)*len(before)
+	return l.spend(len(before)*len(after) + joined/joinedPerUnit)
 }
 
 func bytesOf(texts []weightedText) int {

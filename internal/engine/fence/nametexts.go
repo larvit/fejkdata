@@ -6,10 +6,12 @@ import (
 )
 
 // nameTexts is the texts a read of a name can print, each once, with the odds of it. It isn't
-// listed where the load can't tell them all.
+// listed where the load can't tell them all. work is what trying took, in the unit of
+// load.ListNameTexts.
 type nameTexts struct {
 	texts  []nameText
 	listed bool
+	work   int
 }
 
 // single is whether the read always prints one text.
@@ -20,12 +22,14 @@ type nameText struct {
 	odds float64
 }
 
-// maxTextNodes bounds the work of listing the texts of one read, in the unit load.ListNameTexts
-// counts: a node or 64 bytes of joined text.
-const maxTextNodes = 1 << 16
+// maxTextNodes caps the work of listing the texts of one read, in the unit of load.ListNameTexts, and
+// so the number of texts too. It allows four units for each row of a table of 65 536 rows. A row takes
+// one to go through, and one or more for each time a format joins its text to another.
+const maxTextNodes = 1 << 18
 
 // textsOf lists the texts a, a read of a name, can print under the picks given. It lists none for a
-// name bound to a filtered draw. load.ListNameTexts lists them, and says which it can't list.
+// name bound to a filtered draw. load.ListNameTexts lists them, and says which it can't list. The
+// work comes out of clauseWork, since each of many clauses may list a name.
 func (p poolCount) textsOf(a tree.Read) nameTexts {
 	if a.Named().Values() != nil {
 		return nameTexts{}
@@ -33,15 +37,17 @@ func (p poolCount) textsOf(a tree.Read) nameTexts {
 	read := newNameRead(a)
 	g := p.given.of(read)
 	leaves, leafOdds := g.leaves(a, read)
-	texts, odds, listed := load.ListNameTexts(leaves, leafOdds, nameRows{p.ofGiven(a, g)}, maxTextNodes)
+	limit := min(maxTextNodes, p.clauseWork.left)
+	texts, odds, work, listed := load.ListNameTexts(leaves, leafOdds, nameRows{p.ofGiven(a, g)}, limit)
+	p.clauseWork.left -= work
 	if !listed || len(texts) == 0 {
-		return nameTexts{}
+		return nameTexts{work: work}
 	}
 	of := make([]nameText, len(texts))
 	for i, text := range texts {
 		of[i] = nameText{text, odds[i]}
 	}
-	return nameTexts{of, true}
+	return nameTexts{of, true, work}
 }
 
 // nameRows is the load.NameRows of the read that poolCount counts.
