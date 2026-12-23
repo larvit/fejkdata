@@ -3,7 +3,6 @@ package avoid
 
 import (
 	"encoding/binary"
-	"slices"
 	"strings"
 )
 
@@ -244,7 +243,13 @@ func Patterns(n int, not, containing []string) []string {
 	return append(out, containing...)
 }
 
-// HoldsAny is whether text holds any of patterns.
+// HoldsAny is whether text holds any of patterns. It is a loop, since the function that
+// slices.ContainsFunc takes would be allocated for each text on Go 1.22.
 func HoldsAny(text string, patterns []string) bool {
-	return slices.ContainsFunc(patterns, func(p string) bool { return strings.Contains(text, p) })
+	for _, p := range patterns {
+		if strings.Contains(text, p) {
+			return true
+		}
+	}
+	return false
 }
