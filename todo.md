@@ -481,8 +481,6 @@ Three seats named each of the first two; they are the item's core.
    - `run.go:230` `drawer`: `drawstate.FixRow` pins a parent's row that `rows.Rows.Draw` reads silently.
    - `internal/engine/render/path.go:64` `drawAcrossTables`: a two-state walk whose nil receiver doubles as "draw fresh".
 
-Left to other items: `run.go:303` `dryLoaded`, which classifies a mistake by its error's text, is item 01a27f57-fca6-75a4-8b7d-e7f46e6d5355.
-
 The seats also named these outside Locality; take one only where the refactor already opens its file: the near-anagram files `rowrun.go` and `runrows.go`, `internal/runplan/runplan.go:37` `Plan`'s nine maps, `internal/engine/tree/where.go` holding `ValueDraw`, which `unique` reads too, and `errReadRows`'s message naming a 512 MB limit that exists only under js/wasm.
 
 ### 01a2849b-6c74-7780-9cc0-e5e542233f22. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
