@@ -124,7 +124,7 @@ export class FejkdataError extends Error {
 }
 
 /** Loads the WebAssembly, compiled once however often it is called. With no options its value is the same object each time. A load that fails is tried again by the next call. */
-export function load(options?: LoadOptions): Promise<Result<Fejkdata>>;
+export function load(options?: LoadOptions): Promise<Result<Readonly<Fejkdata>>>;
 
 /** Whether text is a template rather than a path, by the rule fejkdata's CLI reads an argument by. */
 export function isTemplate(text: string): Result<boolean>;

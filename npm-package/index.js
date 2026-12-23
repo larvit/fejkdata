@@ -34,7 +34,7 @@ export function isTemplate(text) {
 // program doesn't start: a call returns either as its result's error.
 function outcome(call) {
 	try {
-		return { value: call(), warnings: [], error: undefined };
+		return resultOf(call());
 	} catch (thrown) {
 		return failed(thrown);
 	}
@@ -42,7 +42,7 @@ function outcome(call) {
 
 function failed(thrown) {
 	const error = thrown instanceof FejkdataError ? thrown : new FejkdataError(textOf(thrown), 1, "other", { cause: thrown });
-	return { value: undefined, warnings: [], error };
+	return resultOf(undefined, error);
 }
 
 // Reading a thrown value's message, or making it a string, runs that value's own code, which may throw too.
@@ -54,7 +54,10 @@ function textOf(thrown) {
 	}
 }
 
-const loaded = (options) => open(options).then((value) => ({ value, warnings: [], error: undefined }), failed);
+// A result and the object load gives are frozen: every caller of load() shares them.
+const resultOf = (value, error) => Object.freeze({ value, warnings: Object.freeze([]), error });
+
+const loaded = (options) => open(options).then((value) => resultOf(value), failed);
 
 const misuse = (message, options) => new FejkdataError(message, 2, "misuse", options);
 
@@ -92,12 +95,12 @@ async function open(options) {
 	const bridge = await started();
 	const opened = (call) => (...args) => bridge[call](names, pairs, ...args);
 	answer(opened("check")());
-	return {
+	return Object.freeze({
 		render: (template, options) => outcome(() => render(opened("render"), template, options)),
 		fake: (path, options) => outcome(() => fake(opened("fake"), path, options)),
 		records: (template, options) => outcome(() => records(opened("records"), template, options)),
 		paths: () => outcome(() => answer(opened("paths")()).paths),
-	};
+	});
 }
 
 function bytes(path, body) {
