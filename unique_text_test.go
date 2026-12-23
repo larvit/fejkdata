@@ -56,6 +56,11 @@ func TestUniqueColumnOfOnePartIsCountedByTheTextsItPrints(t *testing.T) {
 	}
 }
 
+func TestUniqueColumnBesideASeqInAChoiceIsNoPartOfOneText(t *testing.T) {
+	column := `{"format":"{uppercase(p)}","p":{"format":"{s}{v}","s":["{seq()}","a"],"v":["a","A"]},"unique":true}`
+	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(column, 3)))
+}
+
 func TestUniqueColumnWeighsATextByEachWayToDrawIt(t *testing.T) {
 	column := `{"format":"{uppercase(w)}","w":["a","A","a","A","b","c","d"],"unique":true}`
 	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(column, 3)))
