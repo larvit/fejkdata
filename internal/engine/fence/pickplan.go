@@ -91,7 +91,7 @@ func printedWhole(group []nameRead) []nameRead {
 	var passing []nameRead
 	for _, read := range group {
 		if slices.ContainsFunc(group, func(whole nameRead) bool {
-			return len(whole.levels) < len(read.levels) && sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
+			return sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
 		}) {
 			passing = append(passing, read)
 		}
@@ -178,19 +178,18 @@ func (p poolCount) rowPicks(g *given, reads []nameRead, d descent, budget int) [
 // tableHeld is the table whose row g gives. Two reads that draw down from the name's row print from
 // one row of each table both pass, so it is the lowest table that two such reads both pass, save a
 // read that weighs as certain beside an earlier one. Where no two do, it is the table of the first
-// row every read prints from: the name's, or the lowest one that a read steps up to. It is nil
-// where the tables that two reads both pass aren't on one line.
+// row every read prints from: the parent table of the name's where a read steps up to the parent
+// row, and the name's otherwise. It is nil where the tables that two reads both pass aren't on one
+// line.
 func (g *given) tableHeld(reads []nameRead) *tree.Rows {
 	var down []*tree.Rows
-	held, lowest := g.from, true
+	held := g.from
 	for i, read := range reads {
 		steps := g.stepsOf(read.a)
 		last, table := lastRowAfter(steps, drawAt(steps, g.drawn, g.from))
 		switch {
 		case steps[last].Kind == tree.StepParent:
-			if lowest || generations(held, table) < 0 {
-				held, lowest = table, false
-			}
+			held = table
 		case !slices.ContainsFunc(reads[:i], read.within):
 			down = append(down, table)
 		}
@@ -209,9 +208,9 @@ func lowestShared(tables []*tree.Rows) *tree.Rows {
 		for _, earlier := range tables[:j] {
 			shared := tableAbove(later, earlier)
 			switch {
-			case lowest == nil || generations(shared, lowest) >= 0:
+			case lowest == nil || atOrBelow(shared, lowest):
 				lowest = shared
-			case generations(lowest, shared) < 0:
+			case !atOrBelow(lowest, shared):
 				return nil
 			}
 		}
@@ -222,8 +221,8 @@ func lowestShared(tables []*tree.Rows) *tree.Rows {
 // heldWeights is the odds a draw picks each row of g.held, or a row under it, where d is how the
 // name draws its row.
 func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
-	if down := generations(g.held, g.from); down >= 0 {
-		return lineWeights(g.held, descent{up: d.up + down, first: d.first})
+	if atOrBelow(g.held, g.from) {
+		return lineWeights(g.held, descent{up: d.up + generations(g.held, g.from), first: d.first})
 	}
 	under, bounds := lineWeights(g.from, d)
 	ups := generations(g.from, g.held)
@@ -241,7 +240,7 @@ func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
 func (g *given) redrawTogether(reads []nameRead) bool {
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
-			if at := g.redrawAt(earlier); at >= 0 && sharedLevels(later.levels, earlier.levels) > at {
+			if at, ok := g.redrawAt(earlier); ok && sharedLevels(later.levels, earlier.levels) > at {
 				return true
 			}
 		}
@@ -250,20 +249,21 @@ func (g *given) redrawTogether(reads []nameRead) bool {
 }
 
 // redrawAt is the level of the first row that read draws by a step down after a step up, past the
-// name's draw, or -1 where it draws none so. A draw that follows a step up alone is of the parent
-// row, which the name's row fixes.
-func (g *given) redrawAt(read nameRead) int {
+// name's draw. ok is unset where it draws none so. A draw that follows a step up alone is of the
+// parent row, which the name's row fixes.
+func (g *given) redrawAt(read nameRead) (level int, ok bool) {
 	steps := g.stepsOf(read.a)
-	steps = steps[drawAt(steps, g.drawn, g.from)+1:]
-	up := slices.IndexFunc(steps, func(s tree.PathStep) bool { return s.Kind == tree.StepParent })
-	if up < 0 {
-		return -1
+	after := steps[drawAt(steps, g.drawn, g.from)+1:]
+	stepped := false
+	for i, s := range after {
+		switch {
+		case s.Kind == tree.StepParent:
+			stepped = true
+		case s.Kind == tree.StepChild && stepped:
+			return after[i+1].At, true
+		}
 	}
-	down := slices.IndexFunc(steps[up:], func(s tree.PathStep) bool { return s.Kind == tree.StepChild })
-	if down < 0 {
-		return -1
-	}
-	return steps[up+down+1].At
+	return 0, false
 }
 
 // weightedPicks is a pick for each row whose weight is above 0, with its share of the weights, or
@@ -291,16 +291,18 @@ func weightedPicks(weights []float64, budget int) []pick {
 func itemPicks(g *given, budget int) []pick {
 	var picks []pick
 	for _, leaf := range drawnLeaves(g.guide.a, g.level+1) {
+		if leaf.odds <= 0 {
+			continue
+		}
 		down := above(leaf.items, g.level+1)
 		at := slices.IndexFunc(picks, func(k pick) bool { return slices.Equal(k.items, down) })
 		if at < 0 {
+			if len(picks) == budget {
+				return nil
+			}
 			at, picks = len(picks), append(picks, pick{items: down})
 		}
 		picks[at].odds += leaf.odds
-	}
-	picks = slices.DeleteFunc(picks, func(k pick) bool { return k.odds <= 0 })
-	if len(picks) > budget {
-		return nil
 	}
 	return picks
 }
