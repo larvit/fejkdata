@@ -771,8 +771,9 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"the second member of a unique draw whose length a name sets":                                                               {`{v as k}{w where length k to 3 unique 2 as m}{m[2]}`, `,"v":["1",{"format":"2","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"a length read from a name whose text the load can't list":                                                                  {`{v as k}{w where length k and not containing 'b' else 'none'}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"the texts containing a name whose text the load can't list left out":                                                       {`{v as k}{w where not containing k else 'none'}`, `,"v":["{int(1,3)}"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
-		"a length read from a name of a filtered draw":                                                                              {`{v where not 'x' as k}{w where length k}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
-		"the texts containing a name of a filtered draw left out":                                                                   {`{v where not 'x' as k}{w where not containing k else 'none'}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
+		"a length read from a name of a filtered draw":                                                                              {`{v where not '2' as k}{w where length k}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"the texts containing a name of a filtered draw left out":                                                                   {`{v where not '2' as k}{w where not containing k else 'none'}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
+		"the texts containing the second member of a unique draw left out":                                                         {`{v unique 2 as k}{w where not containing k[2] else 'none'}`, `,"v":["1",{"format":"2","weight":6}],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
 		"the texts containing two names left out, after the names":                                                                  {`{v as k}{u as m}{k}{m}{w where not containing k and not containing m else 'none'}`, `,"v":["a","b"],"u":["d",{"format":"e","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"two clauses of one name that both can fall back":                                                                           {`{v as k}{w where not containing k else 'none'}{w where not containing k else 'none'}`, `,"v":["a",{"format":"b","weight":3}],"w":["a","ab",{"format":"b","weight":4}]`, false, true},
 	} {
@@ -1051,6 +1052,17 @@ func TestUniqueColumnWeighsAClauseOfANameOfManyTextsAtOnce(t *testing.T) {
 	}
 	if few, many := load(4000), load(8000); many > 2.5*few {
 		t.Errorf("a clause of 8000 texts and 8000 strings allocates %.0f bytes, and one of 4000 of each %.0f, want at most 2.5 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnWeighsAClauseOfTwoNamesOfManyTextsAtOnce gives a clause two names of 200 texts,
+// whose 40,000 combinations would each take a pass over the texts the clause filters.
+func TestUniqueColumnWeighsAClauseOfTwoNamesOfManyTextsAtOnce(t *testing.T) {
+	load := func(texts int) float64 {
+		return weighedBytes(t, `{"format":"{v as k}{u as l}{w where not containing k and not containing l}","v":`+wordList("a", texts)+`,"u":`+wordList("c", texts)+`,"w":`+wordList("b", 100)+`,"unique":true}`)
+	}
+	if few, many := load(1), load(200); many > 20*few {
+		t.Errorf("a clause that leaves out two names of 200 texts allocates %.0f bytes, and one of two names of one text %.0f, want at most 20 times as many", many, few)
 	}
 }
 
