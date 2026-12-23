@@ -1,6 +1,7 @@
 package fence
 
 import (
+	"encoding/binary"
 	"slices"
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -35,12 +36,20 @@ type given struct {
 	guide nameRead
 	level int
 	items []tree.DrawnItem
+	// landed is byItems of each read counted, by the read's first leaf. Every pick of the plan shares
+	// it, so a read's leaves are sorted once, not once for each pick.
+	landed map[*tree.Node]map[string]*landing
 	// Where a row is given: from is the table the name draws its row from, at the level drawn, and
 	// row is the row given, of held.
 	from, held *tree.Rows
 	drawn, row int
 	memo       map[pooled]Pool // the counts that hold under this pick and those of up
 	up         *given
+}
+
+// newGiven is a given of the name and member read reads, with no pick, where certain weigh as certain.
+func newGiven(read nameRead, certain []nameRead) given {
+	return given{b: read.b, member: read.member, certain: certain, landed: map[*tree.Node]map[string]*landing{}}
 }
 
 // of is the given that holds read's name, or nil.
@@ -73,17 +82,46 @@ func (g *given) leaves(a tree.Read, read nameRead) ([]tree.Node, []float64) {
 		return a.Leaves(), a.LeafOdds()
 	}
 	shared := g.shares(read)
-	var leaves []tree.Node
-	var odds []float64
-	for _, leaf := range drawnLeaves(a, shared) {
-		if slices.Equal(above(leaf.items, shared), above(g.items, shared)) {
-			leaves, odds = append(leaves, leaf.n), append(odds, leaf.odds)
-		}
-	}
-	if len(leaves) == 0 {
+	under := g.byItems(a, shared)[itemsKey(above(g.items, shared))]
+	if under == nil {
 		return a.Leaves(), a.LeafOdds()
 	}
-	return leaves, odds
+	return under.leaves, under.odds
+}
+
+// landing is the leaves a draw may land on under the same items, with their odds.
+type landing struct {
+	leaves []tree.Node
+	odds   []float64
+}
+
+// byItems is a's leaves by the itemsKey of the items above them at the levels before shared.
+func (g *given) byItems(a tree.Read, shared int) map[string]*landing {
+	first := &a.Leaves()[0]
+	if sorted, done := g.landed[first]; done {
+		return sorted
+	}
+	sorted := map[string]*landing{}
+	for _, leaf := range drawnLeaves(a, shared) {
+		key := itemsKey(above(leaf.items, shared))
+		if sorted[key] == nil {
+			sorted[key] = &landing{}
+		}
+		under := sorted[key]
+		under.leaves, under.odds = append(under.leaves, leaf.n), append(under.odds, leaf.odds)
+	}
+	g.landed[first] = sorted
+	return sorted
+}
+
+// itemsKey is items as a map key: two lists share one only where they hold the same items in the
+// same order.
+func itemsKey(items []tree.DrawnItem) string {
+	var key []byte
+	for _, item := range items {
+		key = binary.AppendVarint(binary.AppendVarint(key, int64(item.Level)), int64(item.Item))
+	}
+	return string(key)
 }
 
 // above is the items of items at the levels before level. A path lists its items outermost first,
