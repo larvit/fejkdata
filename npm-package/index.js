@@ -56,7 +56,7 @@ function textOf(thrown) {
 
 const loaded = (options) => open(options).then((value) => ({ value, warnings: [], error: undefined }), failed);
 
-const misuse = (message) => new FejkdataError(message, 2, "misuse");
+const misuse = (message, options) => new FejkdataError(message, 2, "misuse", options);
 
 function templateShaped(text) {
 	if (typeof text !== "string") {
@@ -172,12 +172,20 @@ const READ = { integer: BigInt, number: Number, boolean: (text) => text === "tru
 
 function records(run, template, options) {
 	const { seed, today, repeat } = drawOptions(options);
-	const text = typeof template === "object" && template !== null ? JSON.stringify(template) : template;
+	const text = typeof template === "object" && template !== null ? written(template) : template;
 	if (typeof text !== "string") {
 		throw misuse("fejkdata: a record template is JSON text or an object");
 	}
 	const drawn = answer(run(...drawArguments(seed, today), given(repeat), text));
 	return drawn.entries ? Object.fromEntries(drawn.entries.map((entry) => [entry.name, rowsOf(entry)])) : rowsOf(drawn);
+}
+
+function written(template) {
+	try {
+		return JSON.stringify(template);
+	} catch (thrown) {
+		throw misuse(`fejkdata: JSON.stringify refuses the record template: ${textOf(thrown)}`, { cause: thrown });
+	}
 }
 
 function rowsOf({ names, types, values }) {
