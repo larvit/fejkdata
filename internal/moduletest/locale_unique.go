@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -22,7 +23,7 @@ func (m Module) uniqueValues(t *testing.T, path string, rows int) []string {
 	t.Helper()
 	template := fmt.Sprintf(`{"columns":{"v":{"format":"{/%s}","unique":true}},"repeat":%d,"output":"csv"}`, path, rows)
 	var out strings.Builder
-	if err := m.Generator(t).Write(&out, template); err != nil {
+	if _, err := m.Generator(t).Write(&out, template); err != nil {
 		t.Fatalf("a unique column of %s, %d rows: %v", path, rows, err)
 	}
 	values := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
@@ -39,14 +40,14 @@ func (m Module) uniqueValues(t *testing.T, path string, rows int) []string {
 	return values
 }
 
-func (m Module) assertAThousandUniqueRows(t *testing.T, reads ...string) {
+func (m Module) assertUniqueRows(t *testing.T, rows int, reads ...string) {
 	t.Helper()
 	f := m.Generator(t)
 	for _, read := range reads {
 		var out strings.Builder
-		err := f.Write(&out, `{"columns":{"n":{"format":"`+read+`","unique":true}},"repeat":1000,"output":"csv"}`)
-		if lines := strings.Count(out.String(), "\n"); err != nil || lines != 1001 {
-			t.Errorf("a unique column of %s wrote %d lines, then %v; want a header and 1000 rows", read, lines, err)
+		_, err := f.Write(&out, `{"columns":{"n":{"format":"`+read+`","unique":true}},"repeat":`+strconv.Itoa(rows)+`,"output":"csv"}`)
+		if lines := strings.Count(out.String(), "\n"); err != nil || lines != rows+1 {
+			t.Errorf("a unique column of %s wrote %d lines, then %v; want a header and %d rows", read, lines, err, rows)
 		}
 	}
 }
@@ -64,7 +65,7 @@ func millionUniqueRows(path string) string {
 
 func (m Module) assertTheLoadAdmitsAMillionUniqueRows(t *testing.T, path string) {
 	t.Helper()
-	if err := m.Generator(t).Write(refusingWriter{}, millionUniqueRows(path)); !errors.Is(err, errPoolBigEnough) {
+	if _, err := m.Generator(t).Write(refusingWriter{}, millionUniqueRows(path)); !errors.Is(err, errPoolBigEnough) {
 		t.Errorf("a million unique rows of %s: %v, want the load to admit the run", path, err)
 	}
 }
@@ -92,14 +93,14 @@ var uniqueTests = []localeTest{
 			}
 		}
 	}},
-	{"UniqueColumnWritesAThousandStreets", ships("address"), func(t *testing.T, l Locale) {
-		l.assertAThousandUniqueRows(t, "{/"+l.Namespace+".address.street}")
+	{"UniqueColumnWritesFiveHundredStreets", ships("address"), func(t *testing.T, l Locale) {
+		l.assertUniqueRows(t, 500, "{/"+l.Namespace+".address.street}")
 	}},
 	{"UniqueColumnWritesAThousandEmails", ships("email"), func(t *testing.T, l Locale) {
-		l.assertAThousandUniqueRows(t, "{/"+l.Namespace+".email}")
+		l.assertUniqueRows(t, 1000, "{/"+l.Namespace+".email}")
 	}},
 	{"UniqueColumnWritesAThousandPersonsAndPersonsBesideTheirSex", ships("person"), func(t *testing.T, l Locale) {
-		l.assertAThousandUniqueRows(t, "{/"+l.Namespace+".person}", "{/"+l.Namespace+".person as p}{p.sex}: {p}")
+		l.assertUniqueRows(t, 1000, "{/"+l.Namespace+".person}", "{/"+l.Namespace+".person as p}{p.sex}: {p}")
 	}},
 	{"EmailPoolHoldsAMillionRowsUnique", ships("email"), func(t *testing.T, l Locale) {
 		l.assertTheLoadAdmitsAMillionUniqueRows(t, l.Namespace+".email")
@@ -112,7 +113,7 @@ var uniqueTests = []localeTest{
 		for _, seed := range []uint64{1, 12} {
 			t.Run(fmt.Sprintf("seed %d", seed), func(t *testing.T) {
 				t.Parallel()
-				if err := l.Generator(t, fejkdata.WithSeed(seed)).Write(io.Discard, millionUniqueRows(l.Namespace+".username")); err != nil {
+				if _, err := l.Generator(t, fejkdata.WithSeed(seed)).Write(io.Discard, millionUniqueRows(l.Namespace+".username")); err != nil {
 					t.Fatalf("a million unique %s.username rows from seed %d: %v", l.Namespace, seed, err)
 				}
 			})

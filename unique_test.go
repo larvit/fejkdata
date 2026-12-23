@@ -55,7 +55,7 @@ func TestUniqueMemberIsAnOperand(t *testing.T) {
 
 func TestUniqueFillsARecordsColumnsFromOnePick(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{"x": `"x"`}))
-	rt, err := f.NewRecordTemplate(`{"format":"{crew unique 4 as e}","hidden":{"crew":["ann","bo","cy","di","ed"]},"e1":"{e[1]}","e2":"{e[2]}","e3":"{e[3]}","e4":"{e[4]}"}`)
+	rt, _, err := f.NewRecordTemplate(`{"format":"{crew unique 4 as e}","hidden":{"crew":["ann","bo","cy","di","ed"]},"e1":"{e[1]}","e2":"{e[2]}","e3":"{e[3]}","e4":"{e[4]}"}`)
 	if err != nil {
 		t.Fatalf("NewRecordTemplate: %v", err)
 	}
@@ -88,7 +88,7 @@ func TestUniqueDrawsUniqueRowsWhateverTheyPrint(t *testing.T) {
 		`"{/animal unique 3 as a}{a[3]}"`:      {"cat", "horse"},
 	} {
 		t.Run(src, func(t *testing.T) {
-			tp, err := f.NewTemplate(src)
+			tp, _, err := f.NewTemplate(src)
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
@@ -135,7 +135,7 @@ func TestUniqueRefusesAtLoad(t *testing.T) {
 		`{"format":"{d as s}{w unique 2 joined ',' as e}{adddays(s,e)}","d":"{date(2026-01-01,2026-12-31,'2006-01-02')}","w":["3","4","5"]}`: "joins several values",
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {
+			if _, _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("NewTemplate(%s) = %v, want an error holding %q", src, err, want)
 			}
 		})
@@ -184,7 +184,7 @@ func TestUniqueJoinedIsNoTypedValue(t *testing.T) {
 		`{"format":"{w unique 2 joined ',' as e}","c":{"format":"{e}","datatype":"integer"},"w":["1","2","3"]}`,
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewRecordTemplate(src); err == nil || !strings.Contains(err.Error(), "prints text, not an integer") {
+			if _, _, err := f.NewRecordTemplate(src); err == nil || !strings.Contains(err.Error(), "prints text, not an integer") {
 				t.Errorf("NewRecordTemplate(%s) = %v, want an integer column of joined values refused", src, err)
 			}
 		})
@@ -219,7 +219,7 @@ func TestUniqueDrawsTheShippedWeekdays(t *testing.T) {
 
 func TestUniqueDrawCostsItsCountNotTheTable(t *testing.T) {
 	f := shippedGenerator(t)
-	tp, err := f.NewTemplate(`"{/en_US.word unique 3 joined ','}"`)
+	tp, _, err := f.NewTemplate(`"{/en_US.word unique 3 joined ','}"`)
 	if err != nil {
 		t.Fatalf("NewTemplate: %v", err)
 	}

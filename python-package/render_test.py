@@ -64,6 +64,18 @@ class Render(unittest.TestCase):
 		template = '{"columns": {"id": "{seq()}"}, "repeat": 2, "output": "csv"}'
 		self.assertEqual(render(template, seed=1, today=DAY), "id\n1\n2\n")
 
+	def test_a_result_warns_about_each_unique_column_that_joins_drawn_parts(self) -> None:
+		column = '''{"format":"{w where length 1 to 2}{v}","w":["a","aa","aaa"],"v":["a","aa"],"unique":true}'''
+		opens = 'fejkdata: column "n" is unique and joins several drawn parts'
+		written = fejkdata.render('{"columns":{"n":' + column + "}}", seed=1, today=DAY, format="csv")
+		self.assertIsNone(written.error)
+		self.assertEqual([warning[: len(opens)] for warning in written.warnings], [opens])
+		stopped = fejkdata.render('{"columns":{"n":' + column + "}}", seed=1, today=DAY, format="csv", repeat=4)
+		self.assertEqual([warning[: len(opens)] for warning in stopped.warnings], [opens])
+		self.assertIsNone(stopped.value)
+		self.assertIn("row 4", str(stopped.error))
+		self.assertNotIn("warning", str(stopped.error))
+
 	def test_a_dataset_writes_each_entry_s_rows_and_a_child_reads_its_parent_s(self) -> None:
 		template = (
 			'{"dataset": {"orders": {"columns": {"customer": "{/dataset.customers.id}"}, "per": "customers"},'

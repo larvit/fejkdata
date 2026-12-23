@@ -86,7 +86,7 @@ func TestShippedItalianTitleAgreesWithSex(t *testing.T) {
 func TestShippedItalianSexIsSelectable(t *testing.T) {
 	f := module.Generator(t)
 	for sex, want := range map[string]string{"f": "donna", "m": "uomo"} {
-		if got, err := f.FakeTemplate("{/it_IT.sex[" + sex + "]}"); err != nil || got != want {
+		if got, _, err := f.FakeTemplate("{/it_IT.sex[" + sex + "]}"); err != nil || got != want {
 			t.Errorf("it_IT.sex[%s] = %q, %v, want %q", sex, got, err, want)
 		}
 	}

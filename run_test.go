@@ -22,7 +22,7 @@ func fakeRun(t *testing.T, files map[string]string, emits ...Emit) (map[string][
 	t.Helper()
 	lines := map[string][]string{}
 	var order []string
-	err := FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
 		order = append(order, e.Template)
 		for i := 0; i < e.Count; i++ {
 			r, err := fake()
@@ -134,7 +134,7 @@ func TestFakeRunDrawsTwoTemplatesOfOneShapeApart(t *testing.T) {
 
 func TestFakeRunBothCountsZeroStillRendersAChildForItsColumns(t *testing.T) {
 	var headers []string
-	err := FakeRun([]Emit{{Template: "orders", Count: 0}, {Template: "customers", Count: 0}}, func(e Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "orders", Count: 0}, {Template: "customers", Count: 0}}, func(e Emit, fake func() (*Record, error)) error {
 		if e.Template == "customers" {
 			return nil
 		}
@@ -152,14 +152,14 @@ func TestFakeRunBothCountsZeroStillRendersAChildForItsColumns(t *testing.T) {
 
 func TestFakeRunReturnsWhatWriteReturns(t *testing.T) {
 	stop := errors.New("disk full")
-	err := FakeRun([]Emit{{Template: "customers", Count: 1}}, func(Emit, func() (*Record, error)) error { return stop }, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
+	_, err := FakeRun([]Emit{{Template: "customers", Count: 1}}, func(Emit, func() (*Record, error)) error { return stop }, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
 	if !errors.Is(err, stop) {
 		t.Errorf("FakeRun = %v, want write's error", err)
 	}
 }
 
 func TestFakeRunReturnsNewsErrorWhereAnOptionIsMissing(t *testing.T) {
-	if err := FakeRun([]Emit{{Template: "customers", Count: 1}}, func(Emit, func() (*Record, error)) error { return nil }); err == nil || errors.Is(err, ErrRun) {
+	if _, err := FakeRun([]Emit{{Template: "customers", Count: 1}}, func(Emit, func() (*Record, error)) error { return nil }); err == nil || errors.Is(err, ErrRun) {
 		t.Errorf("FakeRun with no option = %v, want New's error", err)
 	}
 }
@@ -293,7 +293,7 @@ func TestFakeRunWritesTheSameRecordsOnAnyNumberOfCPUs(t *testing.T) {
 func TestAFakeGoesOnCountingAfterItsWriteReturned(t *testing.T) {
 	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(8))
 	var later func() (*Record, error)
-	err := FakeRun([]Emit{{Template: "customers", Count: 3000}}, func(_ Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "customers", Count: 3000}}, func(_ Emit, fake func() (*Record, error)) error {
 		for range 600 {
 			if _, err := fake(); err != nil {
 				return err

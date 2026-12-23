@@ -922,7 +922,7 @@ func TestShippedSwedishBloodTypeFollowsItsShares(t *testing.T) {
 // A personnummer spells + from the year the holder turns 100: with today at 2026-11-04, a birth in 1926 or before.
 func TestSwedishPersonNumbersSpellItsBirthdateAndSex(t *testing.T) {
 	sv := module.Generator(t, fejkdata.WithToday(fejktest.DayOf(2026, 11, 4)))
-	person, err := sv.NewTemplate(`{/sv_SE.person as p}{p.birthdate}|{p.personnummer}|{p.samordningsnummer}|{p.sex}`)
+	person, _, err := sv.NewTemplate(`{/sv_SE.person as p}{p.birthdate}|{p.personnummer}|{p.samordningsnummer}|{p.sex}`)
 	if err != nil {
 		t.Fatal(err)
 	}

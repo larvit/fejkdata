@@ -93,6 +93,26 @@ test("load leaves no global of its own behind", () => {
 	assert.equal("__fejkdataRun" in globalThis, false);
 });
 
+test("a result warns about each unique column that joins drawn parts, beside a value and beside an error", async () => {
+	const { render, records } = (await returning.load()).value;
+	const joined = `{"columns":{"n":{"format":"{w where length 1 to 2}{v}","w":["a","aa","aaa"],"v":["a","aa"],"unique":true}}}`;
+	const warns = (result, opens) => {
+		assert.equal(result.warnings.length, 1);
+		assert.ok(result.warnings[0].startsWith(opens), result.warnings[0]);
+		assert.throws(() => result.warnings.push("mine"), TypeError);
+		return result;
+	};
+	const column = 'fejkdata: column "n" is unique and joins several drawn parts';
+	assert.equal(warns(render(joined, { ...OPTIONS, format: "csv" }), column).error, undefined);
+	assert.equal(warns(records(joined, OPTIONS), column).value.length, 1);
+	const dataset = `{"output":"csv","dataset":{"s":${joined}}}`;
+	assert.equal(warns(render(dataset, OPTIONS), "fejkdata: s: column").error, undefined);
+	const stopped = warns(render(joined, { ...OPTIONS, format: "csv", repeat: 4 }), column);
+	assert.match(stopped.error.message, /row 4/);
+	assert.equal(stopped.value, undefined);
+	assert.deepEqual(render("{/sv_SE.person}", OPTIONS).warnings, []);
+});
+
 test("a result, its warnings and what load gives are frozen, so no caller changes what another reads", async () => {
 	const shared = await returning.load();
 	const results = [shared, await returning.load({ data: 1 }), returning.isTemplate("{a}"), returning.isTemplate(1), shared.value.render("{", OPTIONS)];

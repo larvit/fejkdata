@@ -42,7 +42,7 @@ func eachGreenlandicCprWithASex(t *testing.T, check func(sex, number string)) {
 	t.Helper()
 	f := module.Generator(t)
 	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/kl_GL.sex as s}{s.name}|{/kl_GL.cpr.birth}-{cpr(s.individ.digit)}")
+		got, _, err := f.FakeTemplate("{/kl_GL.sex as s}{s.name}|{/kl_GL.cpr.birth}-{cpr(s.individ.digit)}")
 		if err != nil {
 			t.Fatal(err)
 		}

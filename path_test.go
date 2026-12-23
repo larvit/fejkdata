@@ -52,7 +52,7 @@ func TestPathRefusesALevelCarryingARepeat(t *testing.T) {
 			if got, err := f.Fake(path); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("Fake(%s) = %q, %v, want %s", path, got, err, want)
 			}
-			if _, err := f.NewTemplate("{/" + path + "}"); err == nil || !strings.Contains(err.Error(), fmt.Sprintf("the level %q carries a repeat", "/"+level)) {
+			if _, _, err := f.NewTemplate("{/" + path + "}"); err == nil || !strings.Contains(err.Error(), fmt.Sprintf("the level %q carries a repeat", "/"+level)) {
 				t.Errorf("NewTemplate({/%s}) = %v, want the level /%s named", path, err, level)
 			}
 		})
@@ -74,7 +74,7 @@ func TestPathThroughANameRefusesALevelCarryingARepeat(t *testing.T) {
 	f := generatorOfLevelsCarryingARepeat(t)
 	for tmpl, level := range map[string]string{"{/outer.inner as p}{p.a}": "p", "{/outer as o}{o.inner.a}": "o.inner"} {
 		t.Run(tmpl, func(t *testing.T) {
-			if _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), fmt.Sprintf("the level %q carries a repeat", level)) {
+			if _, _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), fmt.Sprintf("the level %q carries a repeat", level)) {
 				t.Errorf("NewTemplate(%s) = %v, want the level %s named", tmpl, err, level)
 			}
 		})

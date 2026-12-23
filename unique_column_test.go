@@ -104,7 +104,7 @@ func TestUniqueColumnCountsThePool(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			f := newGenerator(t, writeData(t, map[string]string{"letters": `["a","b","c","d"]`}))
 			var out strings.Builder
-			if err := f.Write(&out, uniqueColumn(c.column, c.pool)); err != nil {
+			if _, err := f.Write(&out, uniqueColumn(c.column, c.pool)); err != nil {
 				t.Fatalf("%d rows of a pool of %d: %v", c.pool, c.pool, err)
 			}
 			rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
@@ -113,7 +113,7 @@ func TestUniqueColumnCountsThePool(t *testing.T) {
 				t.Errorf("wrote %d rows, want %d", len(rows), c.pool)
 			}
 			out.Reset()
-			err := f.Write(&out, uniqueColumn(c.column, c.pool+1))
+			_, err := f.Write(&out, uniqueColumn(c.column, c.pool+1))
 			wantRefusal(t, err, `"n"`, " "+strconv.Itoa(c.pool)+" ", strconv.Itoa(c.pool+1))
 			if out.Len() != 0 {
 				t.Errorf("wrote %q before the refusal, want nothing", out.String())
@@ -173,12 +173,17 @@ func TestUniqueColumnDrawsARepeatedNameAsOneValue(t *testing.T) {
 	}
 }
 
-// Seed 244 is one whose second row repeats the first through 99 redraws and differs on the 100th,
+// Seed 17 is one whose second row repeats the first through 99 redraws and differs on the 100th,
 // the last: a change to the draws' seeding moves it, and a search over seeds finds the next. The
-// column's 300 paths print a on 297 of them, which the load counts as 300 values of even odds.
+// column joins two parts in 200 ways, which the load counts as 200 values of even odds, and the
+// transform leaves nothing of 198 of them.
 func TestUniqueColumnAdmitsARowOnItsLastRedraw(t *testing.T) {
-	template := uniqueColumn(`{"format":"{w where length 1}","w":[`+strings.Repeat(`"a",`, 297)+`"b","c","d"],"unique":true}`, 2)
-	rows := rowsWritten(t, 244, template)
+	var marks strings.Builder
+	for i := range 99 {
+		fmt.Fprintf(&marks, `,"%s"`, strings.Repeat("!", i+1))
+	}
+	template := uniqueColumn(`{"format":"x{slugify(v)}","v":{"format":"{p}{q}","p":["b"`+marks.String()+`],"q":["!","?"]},"unique":true}`, 2)
+	rows := rowsWritten(t, 17, template)
 	wantAllDifferent(t, rows)
 	if len(rows) != 2 {
 		t.Errorf("wrote %q, want two rows", rows)
@@ -256,7 +261,7 @@ func TestARedrawLeavesTheGeneratorCountingOn(t *testing.T) {
 		}()
 	}
 	g := emptyGenerator(1)
-	fake, err := g.FakeRows(first)
+	fake, _, err := g.FakeRows(first)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -283,7 +288,7 @@ func TestASpentRedrawLeavesTheSameCountersOnAnyNumberOfCPUs(t *testing.T) {
 			defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
 			g := emptyGenerator(322)
 			var out strings.Builder
-			if err := g.Write(&out, first); !errors.Is(err, ErrTooManyRows) {
+			if _, err := g.Write(&out, first); !errors.Is(err, ErrTooManyRows) {
 				t.Fatalf("on %d CPUs, a run whose row 1 is spent returns %v, want ErrTooManyRows", cpus, err)
 			}
 			ids[cpus] = strings.Join(strings.Fields(written(t, g, next))[1:], " ")
@@ -301,7 +306,7 @@ func TestUniqueColumnTakesThreeQuartersOfAnEvenLargePool(t *testing.T) {
 		t.Errorf("wrote %d rows, want 67501: the 67500 values of earlier rows hold three quarters of a draw", len(rows))
 	}
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(largePool(true), 67502))
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(largePool(true), 67502))
 	wantRefusal(t, err, `"n"`, "90000", "67501", "67502")
 	if out.Len() != 0 {
 		t.Errorf("wrote %q before the refusal, want nothing", out.String())
@@ -314,7 +319,7 @@ const heavyColumn = `{"format":"{w where length 1}","w":[{"format":"a","weight":
 
 func TestUniqueColumnRefusesARunAValueOfMostOfTheOddsWouldStop(t *testing.T) {
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(heavyColumn, 2))
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(heavyColumn, 2))
 	wantRefusal(t, err, `"n"`, "at most 4 values", "at most 1,", "2 rows", "likeliest")
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want the refusal to match it", err)
@@ -330,7 +335,7 @@ func TestUniqueColumnRefusesARunAValueOfMostOfTheOddsWouldStop(t *testing.T) {
 func TestFakeRunRefusesARunAValueOfMostOfTheOddsWouldStop(t *testing.T) {
 	files := map[string]string{"heavy": `{"columns":{"n":` + heavyColumn + `}}`}
 	wrote := false
-	err := FakeRun([]Emit{{Template: "heavy", Count: 2}}, func(Emit, func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "heavy", Count: 2}}, func(Emit, func() (*Record, error)) error {
 		wrote = true
 		return nil
 	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
@@ -354,7 +359,7 @@ func TestUniqueColumnFinishesTheRunItTakesOfAMixedPool(t *testing.T) {
 		t.Errorf("wrote %d rows, want 45301", len(rows))
 	}
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(emailShapedColumn(), 45302))
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(emailShapedColumn(), 45302))
 	wantRefusal(t, err, `"n"`, "90300", "45301", "45302")
 }
 
@@ -362,7 +367,7 @@ func TestUniqueColumnRefusalNamesEachColumnAValueOfMostOfTheOddsWouldStop(t *tes
 	template := `{"columns":{"m":` + heavyColumn + `,"n":` + strings.Replace(heavyColumn, "where length 1", "where length 1 to 2", 1) +
 		`,"light":{"format":"{w where length 1}","w":["a","b","c","d"],"unique":true},"id":{"format":"x{seq()}","unique":true}},"repeat":2,"output":"csv"}`
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, template)
+	_, err := emptyGenerator(1).Write(&out, template)
 	wantRefusal(t, err, `columns "m", "n" and "light" are unique`, "at most 1 of their rows", "2 rows")
 	if strings.Contains(fmt.Sprint(err), `"id"`) {
 		t.Errorf("error %q names column id, whose {seq()} makes every value new", err)
@@ -379,7 +384,7 @@ func TestUniqueColumnsTakeRowsTogether(t *testing.T) {
 		t.Fatalf("wrote %q, want the two rows one column takes", rows)
 	}
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, `{"columns":{"m":`+halfHeavy+`,"n":`+halfHeavy+`},"repeat":2,"output":"csv"}`)
+	_, err := emptyGenerator(1).Write(&out, `{"columns":{"m":`+halfHeavy+`,"n":`+halfHeavy+`},"repeat":2,"output":"csv"}`)
 	wantRefusal(t, err, `columns "m" and "n" are unique`, "at most 1 of their rows", "2 rows", "likeliest value")
 	if !errors.Is(err, ErrTooManyRows) || out.Len() != 0 {
 		t.Errorf("wrote %q, then %v; want the run refused before its first row, matching ErrTooManyRows", out.String(), err)
@@ -405,7 +410,7 @@ func TestUniqueColumnsTakeThreeQuartersOfTwoEvenLargePoolsTogether(t *testing.T)
 		wantAllDifferent(t, values)
 	}
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, two(33752)), `columns "m" and "n" are unique`, "at most 33751 of their rows", "33752 rows")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, two(33752))), `columns "m" and "n" are unique`, "at most 33751 of their rows", "33752 rows")
 }
 
 // gappedColumn is a column of ten values that hold 95 % of a draw, a form of a million values that
@@ -426,7 +431,7 @@ func gappedColumn() string {
 
 func TestUniqueColumnTakesWhatTheHeavyValuesOfAGappedPoolLeave(t *testing.T) {
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(gappedColumn(), 2000)), `"n"`, "a run takes at most 8,", "2000 rows")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, uniqueColumn(gappedColumn(), 2000))), `"n"`, "a run takes at most 8,", "2000 rows")
 	if rows := rowsWritten(t, 1, uniqueColumn(gappedColumn(), 8)); len(rows) != 8 {
 		t.Errorf("wrote %d rows, want 8", len(rows))
 	}
@@ -450,7 +455,7 @@ func TestUniqueColumnWeighsANameReadTwiceAsOneValue(t *testing.T) {
 		"a name read in an item's scope, again": `{"format":"{w as k}{c}{k}",` + c + `,"w":` + weighedName + `,"unique":true}`,
 	} {
 		var out strings.Builder
-		err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))
+		_, err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))
 		if err == nil || !strings.Contains(err.Error(), "a run takes at most 2,") || out.Len() != 0 {
 			t.Errorf("%s: wrote %q, then %v; want the run of 3 rows refused before its first row, as taking at most 2", name, out.String(), err)
 		}
@@ -463,7 +468,7 @@ func TestUniqueColumnWeighsANameReadTwiceAsOneValue(t *testing.T) {
 func TestUniqueColumnRefusesANameOfOneMostlyHeavyValueReadTwice(t *testing.T) {
 	column := `{"format":"{w as p}{p}{p}","w":[{"format":"a","weight":40000},` + strings.TrimPrefix(wordList("w", 10000), "[") + `,"unique":true}`
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 6877)), `"n"`, "a run takes at most 1,", "its likeliest value")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, uniqueColumn(column, 6877))), `"n"`, "a run takes at most 1,", "its likeliest value")
 }
 
 // TestUniqueColumnWeighsTheItemsOfAChoiceEachDrawingItsOwnName reads c twice, and each read draws
@@ -488,7 +493,7 @@ func TestUniqueColumnWeighsTheMembersOfAUniqueDrawApart(t *testing.T) {
 		t.Errorf("wrote %d rows, want 10", len(rows))
 	}
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 11)), `"n"`, "a run takes at most 10,", "11 rows")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, uniqueColumn(column, 11))), `"n"`, "a run takes at most 10,", "11 rows")
 }
 
 // TestUniqueColumnWeighsTheFieldsOfANameAsTheirOwnDraws reads two fields of p, each drawing one of
@@ -496,7 +501,7 @@ func TestUniqueColumnWeighsTheMembersOfAUniqueDrawApart(t *testing.T) {
 func TestUniqueColumnWeighsTheFieldsOfANameAsTheirOwnDraws(t *testing.T) {
 	column := `{"format":"{x as p}{p.a}{p.b}","x":{"format":"{a}{b}","a":` + wordList("a", 300) + `,"b":` + wordList("b", 300) + `},"unique":true}`
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(column, 67502)), `"n"`, "a run takes at most 67501,", "67502 rows")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, uniqueColumn(column, 67502))), `"n"`, "a run takes at most 67501,", "67502 rows")
 }
 
 // TestUniqueColumnWeighsAWholeReadOfANameBesideAReadOfOneOfItsFields reads p.x and p whole, in
@@ -526,7 +531,7 @@ func TestUniqueColumnWeighsTheCellsOfANamesRowAsOneDraw(t *testing.T) {
 	rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir), template(4)), "\n"), "\n")[1:]
 	wantAllDifferent(t, rows)
 	var out strings.Builder
-	wantRefusal(t, newGenerator(t, dir).Write(&out, template(5)), `"n"`, "a run takes at most 4,", "5 rows")
+	wantRefusal(t, onlyError(newGenerator(t, dir).Write(&out, template(5))), `"n"`, "a run takes at most 4,", "5 rows")
 	if out.Len() != 0 {
 		t.Errorf("wrote %q before the refusal, want nothing", out.String())
 	}
@@ -560,7 +565,7 @@ func TestUniqueColumnWeighsARowDrawnUnderTheParentRowANameHolds(t *testing.T) {
 		return uniqueColumn(`{"format":"{/given as g}{g.name} {g..sex.family.name}","unique":true}`, repeat)
 	}
 	var out strings.Builder
-	wantRefusal(t, newGenerator(t, dir).Write(&out, template(502)), `"n"`, "a run takes at most 501,", "502 rows")
+	wantRefusal(t, onlyError(newGenerator(t, dir).Write(&out, template(502))), `"n"`, "a run takes at most 501,", "502 rows")
 	rows := strings.Split(strings.TrimSuffix(written(t, newGenerator(t, dir), template(501)), "\n"), "\n")[1:]
 	wantAllDifferent(t, rows)
 }
@@ -578,7 +583,7 @@ func TestUniqueColumnWeighsALinkedRowOfAWeightNearTheEndsOfANumber(t *testing.T)
 				"town.tsv":    "name\tregion\tw\na1\tA\t1e" + exponent + "\nb1\tB\t1e" + exponent + "\n",
 			})
 			var out strings.Builder
-			err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/region.town}","unique":true}`, 2))
+			_, err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/region.town}","unique":true}`, 2))
 			wantRefusal(t, err, `"n"`, "a run takes at most 1,", "2 rows")
 			if out.Len() != 0 {
 				t.Errorf("wrote %q before the refusal, want nothing", out.String())
@@ -590,7 +595,7 @@ func TestUniqueColumnWeighsALinkedRowOfAWeightNearTheEndsOfANumber(t *testing.T)
 func TestUniqueColumnWeighsARepeatThatOnlySometimesPrintsASeq(t *testing.T) {
 	column := `{"format":"{c}","repeat":2,"c":[{"format":"a","weight":1000000},"{seq()}"],"unique":true}`
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(column, 3))
 	wantRefusal(t, err, `"n"`, "a run takes at most 1 of its values", "3 rows")
 	if strings.Contains(fmt.Sprint(err), "row 2") || out.Len() != 0 {
 		t.Errorf("wrote %q, then %v; want the run refused before its first row", out.String(), err)
@@ -606,34 +611,34 @@ func filtered(v string) string {
 func TestUniqueColumnCountsWhatAWhereClausePasses(t *testing.T) {
 	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(filtered(`["1","2"]`), 4)))
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","2"]`), 5)), `"n"`, "4", "5")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","2"]`), 5))), `"n"`, "4", "5")
 }
 
 func TestUniqueColumnStopsAtARowNoRedrawMakesDifferent(t *testing.T) {
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(filtered(`["1","1","1","1"]`), 4))
-	wantRefusal(t, err, `"n"`, "row 3", "each of 101 draws")
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(`{"format":"{w where length 1 to 2}{v}","w":["a","aa","aaa"],"v":["a","aa"],"unique":true}`, 4))
+	wantRefusal(t, err, `"n"`, "row 4", "each of 101 draws")
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("errors.Is(%v, ErrTooManyRows) = false, want the stop to match it", err)
 	}
-	if rows := strings.Count(out.String(), "\n") - 1; rows > 2 {
-		t.Errorf("wrote %d rows before the error, want no more than the 2 that differ", rows)
+	if rows := strings.Count(out.String(), "\n") - 1; rows > 3 {
+		t.Errorf("wrote %d rows before the error, want no more than the 3 that differ", rows)
 	}
 }
 
 func TestUniqueColumnRefusesAPoolItCannotCount(t *testing.T) {
 	for _, token := range []string{"{float(0,1,2)}", "{date(2000-01-01,2000-12-31,'2006-01-02')}", "{calc(1+1)}", "{int(1,6)}"} {
-		_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"x` + token + `","unique":true}}}`)
+		_, _, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"x` + token + `","unique":true}}}`)
 		wantRefusal(t, err, "unique", token)
 	}
-	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w}","w":["a","b"],"repeat":2,"unique":true}}}`)
+	_, _, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w}","w":["a","b"],"repeat":2,"unique":true}}}`)
 	wantRefusal(t, err, "unique", "repeat")
-	_, err = emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w unique 2 joined '-' as k}{uppercase(k)}","w":["a","b","c"],"unique":true}}}`)
+	_, _, err = emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{w unique 2 joined '-' as k}{uppercase(k)}","w":["a","b","c"],"unique":true}}}`)
 	wantRefusal(t, err, "unique", "joined")
 }
 
 func TestUniqueColumnRefusalNamesEachColumnItCannotCount(t *testing.T) {
-	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{` +
+	_, _, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{` +
 		`"a":{"format":"{int(1,9)}","unique":true},` +
 		`"b":{"format":"{int(1,9)}","unique":true},` +
 		`"c":{"format":"{w}","w":["x"],"unique":true}}}`)
@@ -674,7 +679,7 @@ func TestUniqueColumnWithASeqCountsBesideACallItCannotCount(t *testing.T) {
 	if len(rows) != 300 {
 		t.Errorf("wrote %d rows, want 300", len(rows))
 	}
-	_, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{pick}","pick":["{int(1,6)}","{seq()}"],"unique":true}}}`)
+	_, _, err := emptyGenerator(1).FakeRecordTemplate(`{"columns":{"n":{"format":"{pick}","pick":["{int(1,6)}","{seq()}"],"unique":true}}}`)
 	wantRefusal(t, err, "unique", "{int(1,6)}")
 }
 
@@ -686,7 +691,7 @@ func TestUniqueIsAnOptionOfARecordColumnOnly(t *testing.T) {
 		"on a template of no record": `{"format":"{w}","w":["a"],"repeat":2,"unique":true}`,
 	} {
 		t.Run(name, func(t *testing.T) {
-			_, err := emptyGenerator(1).NewTemplate(template)
+			_, _, err := emptyGenerator(1).NewTemplate(template)
 			if err == nil || !strings.Contains(err.Error(), "unique") || !strings.Contains(err.Error(), "column") {
 				t.Errorf("NewTemplate = %v, want an error saying unique marks a record's column", err)
 			}
@@ -722,7 +727,7 @@ func TestUniqueColumnRedrawsTheWholeRow(t *testing.T) {
 
 func TestFakeRowsKeepsAUniqueColumnApartAndSaysWhenThePoolIsSpent(t *testing.T) {
 	template := `{"columns":{"n":{"format":"{w}","w":["a","b","c"],"unique":true}}}`
-	next, err := emptyGenerator(1).FakeRows(template)
+	next, _, err := emptyGenerator(1).FakeRows(template)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -746,18 +751,18 @@ func TestFakeRowsKeepsAUniqueColumnApartAndSaysWhenThePoolIsSpent(t *testing.T) 
 
 func TestNewRecordTemplateRefusesAUniqueColumn(t *testing.T) {
 	template := `{"columns":{"n":{"format":"{w}","w":["a","b"],"unique":true}}}`
-	_, err := emptyGenerator(1).NewRecordTemplate(template)
+	_, _, err := emptyGenerator(1).NewRecordTemplate(template)
 	if err == nil || !strings.Contains(err.Error(), "FakeRows") || !strings.Contains(err.Error(), `"n"`) {
 		t.Errorf("NewRecordTemplate = %v, want an error naming the column and FakeRows", err)
 	}
-	if _, err := emptyGenerator(1).FakeRecordTemplate(template); err != nil {
+	if _, _, err := emptyGenerator(1).FakeRecordTemplate(template); err != nil {
 		t.Errorf("FakeRecordTemplate: %v, want one record, which no other can repeat", err)
 	}
 }
 
 func TestNewRecordTemplateNamesEachUniqueColumn(t *testing.T) {
 	template := `{"columns":{"m":{"format":"{w}","w":["a","b"],"unique":true},"n":{"format":"{w}","w":["c","d"],"unique":true}}}`
-	_, err := emptyGenerator(1).NewRecordTemplate(template)
+	_, _, err := emptyGenerator(1).NewRecordTemplate(template)
 	if err == nil || !strings.Contains(err.Error(), `"m"`) || !strings.Contains(err.Error(), `"n"`) {
 		t.Errorf("NewRecordTemplate = %v, want an error naming both unique columns", err)
 	}
@@ -781,7 +786,7 @@ func TestFakeRunKeepsEachTemplatesUniqueColumnOnItsOwn(t *testing.T) {
 		}
 	}
 	wrote := false
-	err = FakeRun([]Emit{{Template: "first", Count: 2}, {Template: "second", Count: 4}}, func(Emit, func() (*Record, error)) error {
+	_, err = FakeRun([]Emit{{Template: "first", Count: 2}, {Template: "second", Count: 4}}, func(Emit, func() (*Record, error)) error {
 		wrote = true
 		return nil
 	}, WithDataPath(writeData(t, files)), WithSeed(1), onTestDay)
@@ -789,7 +794,7 @@ func TestFakeRunKeepsEachTemplatesUniqueColumnOnItsOwn(t *testing.T) {
 	if wrote || errors.Is(err, ErrLoad) {
 		t.Errorf("wrote = %v and the error is %v, want the run refused before the first write, as no failed load of data", wrote, err)
 	}
-	err = FakeRun([]Emit{{Template: "first", Count: 3}}, func(_ Emit, fake func() (*Record, error)) error {
+	_, err = FakeRun([]Emit{{Template: "first", Count: 3}}, func(_ Emit, fake func() (*Record, error)) error {
 		for range 4 {
 			if _, err := fake(); err != nil {
 				return err
@@ -811,7 +816,7 @@ func TestUniqueColumnRefusalNamesEachColumnWithTooFewValues(t *testing.T) {
 		`"d":{"format":"{w as k}{k}","w":["x","y"],"unique":true},` +
 		`"e":{"format":"{w as q}{q}","w":["x","y","z"],"unique":true}},"repeat":4,"output":"csv"}`
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, template)
+	_, err := emptyGenerator(1).Write(&out, template)
 	wantRefusal(t, err, `"a"`, `"b"`, `"d"`, `"e"`)
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("error %q does not match ErrTooManyRows", err)
@@ -829,7 +834,7 @@ func TestUniqueColumnOfARecordThatALoneReferenceNames(t *testing.T) {
 		t.Errorf("wrote %q, want each of a, b and c once", rows)
 	}
 	var out strings.Builder
-	err := newGenerator(t, dir).Write(&out, `{"format":"{/row}","repeat":4,"output":"csv"}`)
+	_, err := newGenerator(t, dir).Write(&out, `{"format":"{/row}","repeat":4,"output":"csv"}`)
 	wantRefusal(t, err, `"n"`, "3", "4")
 }
 
@@ -852,7 +857,7 @@ func TestUniqueColumnCountsATableColumnAndATransform(t *testing.T) {
 			t.Errorf("%s: wrote %q, want one row", column, rows)
 		}
 		var out strings.Builder
-		err := newGenerator(t, dir).Write(&out, template(4))
+		_, err := newGenerator(t, dir).Write(&out, template(4))
 		wantRefusal(t, err, `"n"`, "3", "4")
 	}
 }
@@ -870,7 +875,7 @@ func TestUniqueColumnRefusalNamesTheFirstRowsCellItCannotCount(t *testing.T) {
 	for _, column := range []string{`{/city.name}`, `{/city}`} {
 		for range 40 {
 			var out strings.Builder
-			err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+column+`","unique":true}`, 1))
+			_, err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+column+`","unique":true}`, 1))
 			if err == nil || !strings.Contains(err.Error(), "{int(1,6)}") {
 				t.Fatalf("%s: error %v, want it to name {int(1,6)}, the first row's cell the load cannot count, on every load", column, err)
 			}
@@ -879,7 +884,7 @@ func TestUniqueColumnRefusalNamesTheFirstRowsCellItCannotCount(t *testing.T) {
 }
 
 func TestUniqueIsRefusedOnAHiddenField(t *testing.T) {
-	_, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":"a"},"hidden":{"h":{"format":"a","unique":true}}}`)
+	_, _, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":"a"},"hidden":{"h":{"format":"a","unique":true}}}`)
 	if err == nil || !strings.Contains(err.Error(), "unique") || !strings.Contains(err.Error(), "hidden") {
 		t.Errorf("NewTemplate = %v, want an error saying a hidden field takes no unique", err)
 	}
@@ -887,7 +892,7 @@ func TestUniqueIsRefusedOnAHiddenField(t *testing.T) {
 
 func TestAFieldNamedUniqueOutsideAColumnIsRefusedWhateverItHolds(t *testing.T) {
 	for _, value := range []string{"true", "false", `"kept"`, "7"} {
-		_, err := emptyGenerator(1).NewTemplate(`{"format":"{unique}","unique":` + value + `}`)
+		_, _, err := emptyGenerator(1).NewTemplate(`{"format":"{unique}","unique":` + value + `}`)
 		for _, part := range []string{`"unique" is an option`, "column", "another name"} {
 			if err == nil || !strings.Contains(err.Error(), part) {
 				t.Errorf("unique %s: error %v does not name %q", value, err, part)
@@ -905,7 +910,7 @@ func TestUniqueIsNeverAFieldAColumnOrANameWhateverItHolds(t *testing.T) {
 		"a name":                 `{"format":"{x as unique}{unique}","x":"a"}`,
 	} {
 		t.Run(name, func(t *testing.T) {
-			_, err := emptyGenerator(1).NewTemplate(template)
+			_, _, err := emptyGenerator(1).NewTemplate(template)
 			if err == nil || !strings.Contains(err.Error(), `"unique" is an option`) {
 				t.Errorf("NewTemplate = %v, want an error saying unique is an option", err)
 			}
@@ -915,7 +920,7 @@ func TestUniqueIsNeverAFieldAColumnOrANameWhateverItHolds(t *testing.T) {
 
 func TestUniqueColumnTakesTrueOrFalseOnly(t *testing.T) {
 	for _, value := range []string{`"yes"`, "1", "null", "[true]"} {
-		_, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":{"format":"a","unique":` + value + `}}}`)
+		_, _, err := emptyGenerator(1).NewTemplate(`{"columns":{"n":{"format":"a","unique":` + value + `}}}`)
 		for _, part := range []string{`"unique" is an option`, "true or false"} {
 			if err == nil || !strings.Contains(err.Error(), part) {
 				t.Errorf("unique %s: error %v does not name %q", value, err, part)
@@ -925,11 +930,24 @@ func TestUniqueColumnTakesTrueOrFalseOnly(t *testing.T) {
 }
 
 func TestUniqueColumnPrintsANullItemAsAnEmptyTextInOneRow(t *testing.T) {
-	rows := rowsWritten(t, 1, uniqueColumn(`{"format":"{w}","w":["a","b","c",null,null,null,null,null],"unique":true}`, 4))
-	wantAllDifferent(t, rows)
-	if len(rows) != 4 {
-		t.Errorf("wrote %d rows, want 4", len(rows))
+	template := uniqueColumn(`{"format":"{w}","w":["a","b","c","d","e","f","g",null,null],"unique":true}`, 5)
+	empty := 0
+	for seed := uint64(1); seed <= 20; seed++ {
+		rows := rowsWritten(t, seed, template)
+		wantAllDifferent(t, rows)
+		if slices.Contains(rows, `""`) || slices.Contains(rows, "") {
+			empty++
+		}
 	}
+	if empty == 0 {
+		t.Error("no seed of 20 wrote an empty text, want most to: the nulls hold two draws of nine")
+	}
+}
+
+func TestUniqueColumnCountsANullAndAnEmptyTextAsOneValue(t *testing.T) {
+	var out strings.Builder
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(`{"format":"{w}","w":["a","b","",null],"unique":true}`, 4))
+	wantRefusal(t, err, `"n"`, "3", "4 rows")
 }
 
 func TestUniqueColumnWithASeqCountsUnderARepeat(t *testing.T) {
@@ -970,7 +988,7 @@ func TestReadmeUniqueExample(t *testing.T) {
 	run := func(repeat int) (string, error) {
 		var out strings.Builder
 		entry := fmt.Sprintf(`{"repeat":%d,"output":"csv",`, repeat) + strings.TrimPrefix(strings.TrimSpace(template[1]), "{")
-		err := emptyGenerator(1).Write(&out, entry)
+		_, err := emptyGenerator(1).Write(&out, entry)
 		return out.String(), err
 	}
 	if got, err := run(6); err != nil || got != text[0][1] {
@@ -995,12 +1013,12 @@ func TestADealtAndARedrawnUniqueColumnShareARecord(t *testing.T) {
 		t.Errorf("wrote %q, want three different values in each column", rows)
 	}
 	var out strings.Builder
-	wantRefusal(t, emptyGenerator(1).Write(&out, template(4)), `"few"`, "3", "4")
+	wantRefusal(t, onlyError(emptyGenerator(1).Write(&out, template(4))), `"few"`, "3", "4")
 }
 
 func TestAMisplacedUniqueIsRefusedOnEachFieldAtOnce(t *testing.T) {
 	template := `{"columns":{"a":[{"format":"x","unique":true},"b"],"c":{"format":"{w}","w":{"format":"d","unique":true}}},"hidden":{"h":{"format":"x","unique":true}}}`
-	_, err := emptyGenerator(1).NewTemplate(template)
+	_, _, err := emptyGenerator(1).NewTemplate(template)
 	if err == nil {
 		t.Fatal("NewTemplate: want an error")
 	}
@@ -1031,7 +1049,7 @@ func TestAStructWithTwoUniqueTagsNamesBoth(t *testing.T) {
 
 func TestEachMistakeOfANestedFieldNamesTheFieldsAboveIt(t *testing.T) {
 	template := `{"columns":{"c":{"format":"{w}{x}","w":{"format":"d","unique":true},"x":{"format":"e","unique":true}}}}`
-	_, err := emptyGenerator(1).NewTemplate(template)
+	_, _, err := emptyGenerator(1).NewTemplate(template)
 	if err == nil {
 		t.Fatal("NewTemplate: want an error")
 	}
@@ -1048,7 +1066,7 @@ func TestEachMistakeOfANestedFieldNamesTheFieldsAboveIt(t *testing.T) {
 
 func TestAChoiceNamesEachItemItRefuses(t *testing.T) {
 	template := `{"columns":{"a":[{"format":"x","unique":true},"b",{"format":"y","unique":true}]}}`
-	_, err := emptyGenerator(1).NewTemplate(template)
+	_, _, err := emptyGenerator(1).NewTemplate(template)
 	if err == nil {
 		t.Fatal("NewTemplate: want an error")
 	}
@@ -1060,7 +1078,7 @@ func TestAChoiceNamesEachItemItRefuses(t *testing.T) {
 
 func TestAFieldWrittenTwiceIsNamedWhereItsFirstWritingFails(t *testing.T) {
 	template := `{"format":"{w}","w":{"format":"x","unique":true},"hidden":{"w":"y"}}`
-	_, err := emptyGenerator(1).NewTemplate(template)
+	_, _, err := emptyGenerator(1).NewTemplate(template)
 	if err == nil || !strings.Contains(err.Error(), "write it once") {
 		t.Errorf("NewTemplate = %v, want it to say field w is written twice", err)
 	}
@@ -1068,7 +1086,7 @@ func TestAFieldWrittenTwiceIsNamedWhereItsFirstWritingFails(t *testing.T) {
 
 func TestMistakesOfWrittenAndHiddenFieldsComeInNameOrder(t *testing.T) {
 	template := `{"format":"{b}{a}","b":{"format":"x","unique":true},"hidden":{"a":{"format":"y","unique":true}}}`
-	_, err := emptyGenerator(1).NewTemplate(template)
+	_, _, err := emptyGenerator(1).NewTemplate(template)
 	if err == nil {
 		t.Fatal("NewTemplate: want an error")
 	}
@@ -1078,7 +1096,7 @@ func TestMistakesOfWrittenAndHiddenFieldsComeInNameOrder(t *testing.T) {
 }
 
 func TestAChoiceNamesTheItemWhoseWeightItRefuses(t *testing.T) {
-	_, err := emptyGenerator(1).NewTemplate(`["a",{"format":"b","weight":-1}]`)
+	_, _, err := emptyGenerator(1).NewTemplate(`["a",{"format":"b","weight":-1}]`)
 	if err == nil || !strings.Contains(err.Error(), "item 2: ") {
 		t.Errorf("NewTemplate = %v, want an error naming item 2", err)
 	}

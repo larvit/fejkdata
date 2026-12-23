@@ -125,7 +125,7 @@ func BenchmarkRunChildren(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		err := FakeRun(emits, func(_ Emit, fake func() (*Record, error)) error {
+		_, err := FakeRun(emits, func(_ Emit, fake func() (*Record, error)) error {
 			_, err := fake()
 			return err
 		}, withShipped(), WithDataPath(dir), WithSeed(1), onTestDay)

@@ -808,6 +808,41 @@ func TestHelpOpensWithTheCommandsPeopleRunMost(t *testing.T) {
 	}
 }
 
+func TestAUniqueColumnOfJoinedPartsWarnsOnStderr(t *testing.T) {
+	joined := `{"columns":{"n":{"format":"{w where length 1 to 2}{v}","w":["a","aa","aaa"],"v":["a","aa"],"unique":true}}}`
+	dir := writeDataFiles(t, map[string]string{"joined.json": joined})
+	const warning = `fejkdata: warning: column "n" is unique and joins several drawn parts`
+	for name, c := range map[string]struct {
+		stdin string
+		args  []string
+		want  string
+		code  int
+	}{
+		"rows":                  {joined, []string{"--format", "csv"}, warning, 0},
+		"a lone reference":      {"{/joined}", []string{"-d", dir, "--format", "csv"}, warning, 0},
+		"an --emit":             {"", []string{"-d", dir, "--emit", "joined=1", "--format", "csv"}, "fejkdata: warning: joined: column", 0},
+		"a dataset entry":       {`{"output":"csv","dataset":{"s":` + joined + `}}`, nil, "fejkdata: warning: s: column", 0},
+		"a run that then stops": {joined, []string{"--repeat", "4", "--format", "csv"}, warning, 2},
+	} {
+		t.Run(name, func(t *testing.T) {
+			code, _, errb := runOut(c.stdin, c.args...)
+			lines := strings.Split(strings.TrimSuffix(errb, "\n"), "\n")
+			if code != c.code || !strings.HasPrefix(lines[0], c.want) || strings.Count(errb, "warning: ") != 1 {
+				t.Fatalf("exit %d, stderr %q; want exit %d and one warning, first, that opens %q", code, errb, c.code, c.want)
+			}
+			if stopped := len(lines) > 1 && strings.Contains(lines[1], "row 4"); stopped != (c.code == 2) {
+				t.Errorf("stderr %q, want the stop at row 4 after the warning only where the run stops", errb)
+			}
+		})
+	}
+	if code, _, errb := runOut(`{"columns":{"n":{"format":"{w}","w":["a","b"],"unique":true}}}`, "--format", "csv"); code != 0 || errb != "" {
+		t.Errorf("a unique column of one part = %d, stderr %q; want exit 0 and no warning", code, errb)
+	}
+	if code, _, errb := runOut(joined); code != 0 || errb != "" {
+		t.Errorf("text, which draws the column as it is without unique = %d, stderr %q; want exit 0 and no warning", code, errb)
+	}
+}
+
 func TestAUniqueColumnWithFewerValuesThanRowsIsMisuse(t *testing.T) {
 	template := `{"columns":{"n":{"format":"{w}","w":["a","b","c"],"unique":true}}}`
 	code, out, errb := runOut(template, "--repeat", "4", "--format", "csv")
@@ -818,16 +853,17 @@ func TestAUniqueColumnWithFewerValuesThanRowsIsMisuse(t *testing.T) {
 	if code, out, errb := runOut("{/codes}", "-d", dir, "--repeat", "4", "--format", "csv"); code != 2 || out != "" || !strings.Contains(errb, "{seq()}") {
 		t.Errorf("4 rows of a lone reference to it = %d, %q, %q; want exit 2, nothing written, and {seq()} named", code, out, errb)
 	}
-	stuck := writeDataFiles(t, map[string]string{"stuck.json": `{"columns":{"n":{"format":"{w where length 1}","w":["1","1","1","1"],"unique":true}}}`})
-	if code, _, errb := runOut("{/stuck}", "-d", stuck, "--repeat", "2", "--format", "csv"); code != 2 || !strings.Contains(errb, "row 2") {
-		t.Errorf("a lone reference whose second row finds no new value = %d, %q; want exit 2 and row 2 named", code, errb)
+	joined := `{"format":"{w where length 1 to 2}{v}","w":["a","aa","aaa"],"v":["a","aa"],"unique":true}`
+	stuck := writeDataFiles(t, map[string]string{"stuck.json": `{"columns":{"n":` + joined + `}}`})
+	if code, _, errb := runOut("{/stuck}", "-d", stuck, "--repeat", "4", "--format", "csv"); code != 2 || !strings.Contains(errb, "row 4") {
+		t.Errorf("a lone reference whose fourth row finds no new value = %d, %q; want exit 2 and row 4 named", code, errb)
 	}
-	if code, _, errb := runOut("", "-d", stuck, "--emit", "stuck=2", "--format", "csv"); code != 2 || !strings.Contains(errb, "fejkdata: stuck: ") || !strings.Contains(errb, "row 2") {
-		t.Errorf("an --emit whose second row finds no new value = %d, %q; want exit 2, and the entry and row 2 named", code, errb)
+	if code, _, errb := runOut("", "-d", stuck, "--emit", "stuck=4", "--format", "csv"); code != 2 || !strings.Contains(errb, "fejkdata: stuck: ") || !strings.Contains(errb, "row 4") {
+		t.Errorf("an --emit whose fourth row finds no new value = %d, %q; want exit 2, and the entry and row 4 named", code, errb)
 	}
-	dataset := `{"output":"csv","dataset":{"s":{"columns":{"n":{"format":"{w where length 1}","w":["1","1","1","1"],"unique":true}},"repeat":2}}}`
-	if code, _, errb := runOut(dataset, "--format", "csv"); code != 2 || !strings.Contains(errb, "fejkdata: s: ") || !strings.Contains(errb, "row 2") {
-		t.Errorf("a dataset entry whose second row finds no new value = %d, %q; want exit 2, and the entry and row 2 named", code, errb)
+	dataset := `{"output":"csv","dataset":{"s":{"columns":{"n":` + joined + `},"repeat":4}}}`
+	if code, _, errb := runOut(dataset, "--format", "csv"); code != 2 || !strings.Contains(errb, "fejkdata: s: ") || !strings.Contains(errb, "row 4") {
+		t.Errorf("a dataset entry whose fourth row finds no new value = %d, %q; want exit 2, and the entry and row 4 named", code, errb)
 	}
 	if code, out, errb := runOut(template, "--repeat", "3", "--format", "csv"); code != 0 || strings.Count(out, "\n") != 4 {
 		t.Errorf("3 rows of a unique column of 3 values = %d, %q, %q; want a header and 3 rows", code, out, errb)

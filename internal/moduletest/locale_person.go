@@ -143,7 +143,7 @@ var personTests = []localeTest{
 		}
 		for tmpl, want := range want {
 			t.Run(tmpl, func(t *testing.T) {
-				if got, err := f.FakeTemplate(tmpl); err != nil || got != want {
+				if got, _, err := f.FakeTemplate(tmpl); err != nil || got != want {
 					t.Errorf("FakeTemplate(%q) = %q, %v, want %q", tmpl, got, err, want)
 				}
 			})

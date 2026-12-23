@@ -37,7 +37,7 @@ func TestRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T) {
 }
 
 func TestInlineRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T) {
-	r, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":{"format":"{y}{x}","y":"2","x":"3"},"c":"4"}}`)
+	r, _, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":{"format":"{y}{x}","y":"2","x":"3"},"c":"4"}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -47,7 +47,7 @@ func TestInlineRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T
 }
 
 func TestRecordColumnOfAKeyWrittenTwiceTakesItsFirstPlaceAndItsLastValue(t *testing.T) {
-	r, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":"2","b":"3"}}`)
+	r, _, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":"2","b":"3"}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -61,11 +61,11 @@ func TestRecordDrawsTheSameValuesInWhateverOrderItsFieldsAreWritten(t *testing.T
 	inNameOrder := `{"columns":{"a":` + digits + `,"b":` + digits + `,"c":` + digits + `}}`
 	reversed := `{"columns":{"c":` + digits + `,"b":` + digits + `,"a":` + digits + `}}`
 	for seed := uint64(1); seed <= 20; seed++ {
-		want, err := newGenerator(t, writeData(t, nil), WithSeed(seed)).FakeRecordTemplate(inNameOrder)
+		want, _, err := newGenerator(t, writeData(t, nil), WithSeed(seed)).FakeRecordTemplate(inNameOrder)
 		if err != nil {
 			t.Fatal(err)
 		}
-		got, err := newGenerator(t, writeData(t, nil), WithSeed(seed)).FakeRecordTemplate(reversed)
+		got, _, err := newGenerator(t, writeData(t, nil), WithSeed(seed)).FakeRecordTemplate(reversed)
 		if err != nil {
 			t.Fatal(err)
 		}

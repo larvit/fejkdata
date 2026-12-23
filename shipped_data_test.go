@@ -148,7 +148,7 @@ func TestAGeneratorWithNoDataRendersWhatReadsNone(t *testing.T) {
 	for name, opts := range optionsHoldingNoData(t) {
 		t.Run(name, func(t *testing.T) {
 			f := newHoldingNoData(t, name, opts)
-			if v, err := f.FakeTemplate("{digits(3)}"); err != nil || len(v) != 3 {
+			if v, _, err := f.FakeTemplate("{digits(3)}"); err != nil || len(v) != 3 {
 				t.Errorf("%s: FakeTemplate = %q, %v, want three digits", name, v, err)
 			}
 		})
@@ -162,7 +162,7 @@ func TestAGeneratorWithNoDataRefusesAReferenceSayingNoDataIsLoaded(t *testing.T)
 			if _, err := f.Fake("x"); err == nil || !strings.Contains(err.Error(), "no data is loaded") {
 				t.Errorf("%s: Fake(x) = %v, want a reference to nothing refused, saying no data is loaded", name, err)
 			}
-			if _, err := f.NewTemplate("{/x}"); err == nil || !strings.Contains(err.Error(), "no data is loaded") {
+			if _, _, err := f.NewTemplate("{/x}"); err == nil || !strings.Contains(err.Error(), "no data is loaded") {
 				t.Errorf("%s: NewTemplate({/x}) = %v, want a reference to nothing refused, saying no data is loaded", name, err)
 			}
 			if _, err := f.FakeRecord("x"); err == nil || !strings.Contains(err.Error(), "no data is loaded") {
@@ -254,7 +254,7 @@ func fakeEveryWay200Times(t *testing.T, f *Generator) {
 			t.Error(err)
 			return
 		}
-		tmpl, err := f.NewTemplate("{/sv_SE.person.last}")
+		tmpl, _, err := f.NewTemplate("{/sv_SE.person.last}")
 		if err != nil {
 			t.Error(err)
 			return

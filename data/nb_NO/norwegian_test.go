@@ -157,7 +157,7 @@ func eachNorwegianFodselsnummerWithASex(t *testing.T, check func(got, sex, numbe
 	t.Helper()
 	f := module.Generator(t)
 	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/nb_NO.sex as s}{s.name}|{/nb_NO.fodselsnummer.birth}{fnr(s.individ.digit)}")
+		got, _, err := f.FakeTemplate("{/nb_NO.sex as s}{s.name}|{/nb_NO.fodselsnummer.birth}{fnr(s.individ.digit)}")
 		if err != nil {
 			t.Fatal(err)
 		}

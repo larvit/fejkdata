@@ -30,7 +30,7 @@ func TestFakeRunReadsACategoryThatReadsNoRowsOnceHoweverManyTemplatesTheRunNames
 		"visits.json":    {Data: []byte(`{ "columns": { "customer": "{/dataset.customers.town}" } }`)},
 	}, map[string]int{}}
 	var lines []string
-	err := FakeRun([]Emit{{Template: "customers", Count: 1}, {Template: "orders", Count: 1}, {Template: "visits", Count: 1}}, func(e Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "customers", Count: 1}, {Template: "orders", Count: 1}, {Template: "visits", Count: 1}}, func(e Emit, fake func() (*Record, error)) error {
 		r, err := fake()
 		if err != nil {
 			return err
@@ -98,7 +98,7 @@ func TestFakeRunLoadsATableWhoseCellReadsRowsOnlyWhenATemplateReachesIt(t *testi
 				}
 			}
 			var lines []string
-			err := FakeRun(c.emits, func(e Emit, fake func() (*Record, error)) error {
+			_, err := FakeRun(c.emits, func(e Emit, fake func() (*Record, error)) error {
 				for i := 0; i < e.Count; i++ {
 					r, err := fake()
 					if err != nil {
@@ -137,7 +137,7 @@ func TestFakeRunFailsToLoadATemplateOfAnIndexedSourceThatReadsRows(t *testing.T)
 func TestAFakeKeptAfterItsWriteReturnedStillRendersItsOwnTemplate(t *testing.T) {
 	files := map[string]string{"a": `{ "columns": { "id": "a{seq()}" } }`, "b": `{ "columns": { "id": "b{seq()}" } }`}
 	fakes := map[string]func() (*Record, error){}
-	err := FakeRun([]Emit{{Template: "a", Count: 1}, {Template: "b", Count: 1}}, func(e Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "a", Count: 1}, {Template: "b", Count: 1}}, func(e Emit, fake func() (*Record, error)) error {
 		fakes[e.Template] = fake
 		_, err := fake()
 		return err

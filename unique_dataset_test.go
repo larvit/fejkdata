@@ -12,7 +12,7 @@ import (
 func runLines(t *testing.T, files map[string]string, emits ...Emit) (lines map[string][]string, wrote bool, err error) {
 	t.Helper()
 	lines = map[string][]string{}
-	err = FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
+	_, err = FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
 		wrote = true
 		for range e.Count {
 			r, err := fake()

@@ -12,7 +12,7 @@ import (
 
 func tmpl(t *testing.T, f *Generator, input string) string {
 	t.Helper()
-	s, err := f.FakeTemplate(input)
+	s, _, err := f.FakeTemplate(input)
 	if err != nil {
 		t.Fatalf("FakeTemplate(%q): %v", input, err)
 	}
@@ -76,14 +76,14 @@ func TestFakeTemplateDeterministic(t *testing.T) {
 
 func TestFieldlessTokenHint(t *testing.T) {
 	f := shippedGenerator(t)
-	_, err := f.FakeTemplate(`{sv_SE.person.last}`)
+	_, _, err := f.FakeTemplate(`{sv_SE.person.last}`)
 	if err == nil || !strings.Contains(err.Error(), "write {/sv_SE.person.last}") {
 		t.Fatalf("FakeTemplate(bare token) = %v, want a hint naming {/sv_SE.person.last}", err)
 	}
 }
 
 func TestFieldlessObjectHintDoesNotCallItABareString(t *testing.T) {
-	_, err := shippedGenerator(t).FakeTemplate(`{"format":"{x}","repeat":2}`)
+	_, _, err := shippedGenerator(t).FakeTemplate(`{"format":"{x}","repeat":2}`)
 	if err == nil || !strings.Contains(err.Error(), `this template has none — write {/x}`) {
 		t.Errorf("FakeTemplate(fieldless object) = %v, want the hint without calling it a bare string", err)
 	}
@@ -95,7 +95,7 @@ func TestFieldlessTokenHintIsOfferedOnlyWhereTheNameIsTheWholeToken(t *testing.T
 	// transform or an alternation renders a different value, so none is offered.
 	for _, input := range []string{`{ /sv_SE.person.last }`, "{lowercase(x)}", "{x|y}"} {
 		t.Run(input, func(t *testing.T) {
-			_, err := f.FakeTemplate(input)
+			_, _, err := f.FakeTemplate(input)
 			if err == nil || strings.Contains(err.Error(), "write {") {
 				t.Errorf("FakeTemplate(%q) = %v, want no hint naming a spelling that means something else", input, err)
 			}
@@ -117,7 +117,7 @@ func TestFakeTemplateErrors(t *testing.T) {
 		{`name: {..nope}`, "write {/nope}"},
 	} {
 		t.Run(c.input, func(t *testing.T) {
-			_, err := f.FakeTemplate(c.input)
+			_, _, err := f.FakeTemplate(c.input)
 			if err == nil || !strings.Contains(err.Error(), c.want) {
 				t.Errorf("FakeTemplate(%q) = %v, want an error containing %q", c.input, err, c.want)
 			}
@@ -136,7 +136,7 @@ func TestFakeTemplateJSONString(t *testing.T) {
 func TestPaddedJSONIsTheJSON(t *testing.T) {
 	f := shippedGenerator(t)
 	in := `{"format":"{x}","x":["a","b"]}`
-	padded, err := f.NewTemplate(" \t" + in + "\n ")
+	padded, _, err := f.NewTemplate(" \t" + in + "\n ")
 	if err != nil {
 		t.Fatalf("NewTemplate(padded JSON) = %v, want the JSON it pads", err)
 	}
@@ -147,7 +147,7 @@ func TestPaddedJSONIsTheJSON(t *testing.T) {
 
 func TestNewTemplateReusable(t *testing.T) {
 	f := shippedGenerator(t)
-	reusable, err := f.NewTemplate(`{digits(2)}`)
+	reusable, _, err := f.NewTemplate(`{digits(2)}`)
 	if err != nil {
 		t.Fatalf("NewTemplate: %v", err)
 	}
@@ -206,7 +206,7 @@ func TestIsTemplateRejectsAMalformedArgument(t *testing.T) {
 
 func TestFakeTemplateRepeatBound(t *testing.T) {
 	f := shippedGenerator(t)
-	_, err := f.FakeTemplate(`{"format":"{x}","repeat":200,"x":{"format":"{y}","repeat":200,"y":{"format":"z","repeat":200}}}`)
+	_, _, err := f.FakeTemplate(`{"format":"{x}","repeat":200,"x":{"format":"{y}","repeat":200,"y":{"format":"z","repeat":200}}}`)
 	if err == nil || !strings.Contains(err.Error(), "maximum") {
 		t.Errorf("nested repeat over the cap = %v, want it rejected naming the maximum", err)
 	}

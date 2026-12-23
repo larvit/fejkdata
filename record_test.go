@@ -364,7 +364,7 @@ func TestRecordBareReferenceStaysIndependentAsAnOperand(t *testing.T) {
 	})
 	t.Run("template tokens", func(t *testing.T) {
 		sawMismatch := someDrawWithin(200, func() string {
-			v, err := f.FakeTemplate("{/cur}|{uppercase(/cur)}")
+			v, _, err := f.FakeTemplate("{/cur}|{uppercase(/cur)}")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -503,7 +503,7 @@ func eachRowAndInlineRecordOfOneReference(t *testing.T, check func(r, inline *Re
 		"src": `{"columns":{"code":[null,"200","404"],"score":[null,{"format":"{int(1,9)}","datatype":"integer"}]}}`,
 	})
 	f := newGenerator(t, dir, WithSeed(1))
-	inline, err := f.NewRecordTemplate(`{"columns":{"score":"{/src.score}"}}`)
+	inline, _, err := f.NewRecordTemplate(`{"columns":{"score":"{/src.score}"}}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -601,7 +601,7 @@ func TestRecordSQLQuotesIdentifiers(t *testing.T) {
 const twoColumnRecord = `{"format":"{x} {y}","x":["1","2"],"y":["3","4"]}`
 
 func TestFakeRecordTemplateRendersARecord(t *testing.T) {
-	want, err := recordCat(t).FakeRecordTemplate(twoColumnRecord)
+	want, _, err := recordCat(t).FakeRecordTemplate(twoColumnRecord)
 	if err != nil {
 		t.Fatalf("FakeRecordTemplate: %v", err)
 	}
@@ -611,7 +611,7 @@ func TestFakeRecordTemplateRendersARecord(t *testing.T) {
 }
 
 func TestNewRecordTemplateIsReusable(t *testing.T) {
-	reusable, err := recordCat(t).NewRecordTemplate(twoColumnRecord)
+	reusable, _, err := recordCat(t).NewRecordTemplate(twoColumnRecord)
 	if err != nil {
 		t.Fatalf("NewRecordTemplate: %v", err)
 	}
@@ -633,7 +633,7 @@ func TestInlineRecordErrors(t *testing.T) {
 		{`{"format":"{a}-","repeat":3,"separator":"|","a":["x","y"]}`, "carries repeat 3"},
 	} {
 		t.Run(c.input, func(t *testing.T) {
-			if _, err := f.FakeRecordTemplate(c.input); err == nil || !strings.Contains(err.Error(), c.want) {
+			if _, _, err := f.FakeRecordTemplate(c.input); err == nil || !strings.Contains(err.Error(), c.want) {
 				t.Errorf("FakeRecordTemplate(%q) = %v, want an error naming %q", c.input, err, c.want)
 			}
 		})
@@ -656,10 +656,10 @@ func TestRecordRejectsATopLevelRepeat(t *testing.T) {
 func TestRecordTemplateRejectsATopLevelRepeat(t *testing.T) {
 	f := recordCat(t)
 	in := `{"format":"{a}-","repeat":3,"separator":"|","a":["x","y"]}`
-	if _, err := f.NewRecordTemplate(in); err == nil || !strings.Contains(err.Error(), "carries repeat 3") {
+	if _, _, err := f.NewRecordTemplate(in); err == nil || !strings.Contains(err.Error(), "carries repeat 3") {
 		t.Errorf("NewRecordTemplate on a repeating template = %v, want an error naming the repeat", err)
 	}
-	if _, err := f.NewTemplate(in); err != nil {
+	if _, _, err := f.NewTemplate(in); err != nil {
 		t.Errorf("NewTemplate on the same input = %v, want the string view to still compile", err)
 	}
 }
@@ -676,7 +676,7 @@ func TestRecordOfAChoiceNamesTheWrapper(t *testing.T) {
 	if !errors.Is(err, ErrNoColumns) {
 		t.Errorf("FakeRecord(sv_SE.personnummer-12) = %v, want it to match ErrNoColumns", err)
 	}
-	if _, err := f.FakeRecordTemplate(`{"columns":{"personnummer-12":"{/sv_SE.personnummer-12}"}}`); err != nil {
+	if _, _, err := f.FakeRecordTemplate(`{"columns":{"personnummer-12":"{/sv_SE.personnummer-12}"}}`); err != nil {
 		t.Fatalf("the named wrapper does not render: %v", err)
 	}
 }
@@ -785,7 +785,7 @@ func recordsWithHiddenFields(t *testing.T) *Generator {
 func TestRecordHiddenFieldsWriteNoColumn(t *testing.T) {
 	t.Parallel()
 	f := recordsWithHiddenFields(t)
-	inline, err := f.NewRecordTemplate(`{"format":"{weekday as d}","hidden":{"weekday":["MO","TU"]},"day":"{d}"}`)
+	inline, _, err := f.NewRecordTemplate(`{"format":"{weekday as d}","hidden":{"weekday":["MO","TU"]},"day":"{d}"}`)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -836,7 +836,7 @@ func TestRecordHiddenErrors(t *testing.T) {
 		{`{"columns":{"b":"y"},"let":{"a":"x"}}`, `the option let is now named hidden`},
 	} {
 		t.Run(c.input, func(t *testing.T) {
-			if _, err := f.NewRecordTemplate(c.input); err == nil || !strings.Contains(err.Error(), c.want) {
+			if _, _, err := f.NewRecordTemplate(c.input); err == nil || !strings.Contains(err.Error(), c.want) {
 				t.Errorf("NewRecordTemplate(%s) = %v, want an error containing %q", c.input, err, c.want)
 			}
 		})
@@ -845,7 +845,7 @@ func TestRecordHiddenErrors(t *testing.T) {
 
 func TestRecordOfOnlyHiddenFieldsHasNoColumns(t *testing.T) {
 	t.Parallel()
-	_, err := generatorOfOneLiteral(t).NewRecordTemplate(`{"format":"","hidden":{"a":"x"}}`)
+	_, _, err := generatorOfOneLiteral(t).NewRecordTemplate(`{"format":"","hidden":{"a":"x"}}`)
 	if !errors.Is(err, ErrNoColumns) || !strings.Contains(err.Error(), `move one out of "hidden"`) {
 		t.Errorf("NewRecordTemplate(only hidden fields) = %v, want ErrNoColumns naming hidden", err)
 	}
@@ -853,7 +853,7 @@ func TestRecordOfOnlyHiddenFieldsHasNoColumns(t *testing.T) {
 
 func TestHiddenIsAnOptionNeverAField(t *testing.T) {
 	t.Parallel()
-	if _, err := generatorOfOneLiteral(t).NewTemplate(`{"format":"{hidden}"}`); err == nil || !strings.Contains(err.Error(), "option") {
+	if _, _, err := generatorOfOneLiteral(t).NewTemplate(`{"format":"{hidden}"}`); err == nil || !strings.Contains(err.Error(), "option") {
 		t.Errorf("NewTemplate reading hidden = %v, want hidden refused as an option, never a field", err)
 	}
 }
