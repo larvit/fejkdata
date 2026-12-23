@@ -6,6 +6,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 func categoryOf(head string) string { return strings.TrimPrefix(head, "/") }
@@ -31,7 +32,7 @@ func RefSegments(spelling string, folder []string) ([]string, error) {
 }
 
 // resolveRefs resolves every reference t reads.
-func resolveRefs(t *tree.Template, folder []string, label string, root map[string]tree.Node) (tree.TemplateRefs, error) {
+func resolveRefs(t *tree.Template, folder []string, at mistakes.Place, root map[string]tree.Node) (tree.TemplateRefs, error) {
 	spellings := RefSpellings(t.Tokens())
 	if len(spellings) == 0 {
 		return tree.TemplateRefs{}, nil
@@ -40,15 +41,15 @@ func resolveRefs(t *tree.Template, folder []string, label string, root map[strin
 	for _, spelling := range spellings {
 		segments, err := RefSegments(spelling, folder)
 		if err != nil {
-			return tree.TemplateRefs{}, fmt.Errorf("%s: reference {%s}: %w", label, spelling, err)
+			return tree.TemplateRefs{}, at.Errorf(": reference {%s}: %w", spelling, err)
 		}
 		categorySegs, target, tail, err := ResolveCategory(root, segments)
 		if err != nil {
-			return tree.TemplateRefs{}, fmt.Errorf("%s: reference {%s}: %w", label, spelling, err)
+			return tree.TemplateRefs{}, at.Errorf(": reference {%s}: %w", spelling, err)
 		}
 		head := "/" + strings.Join(categorySegs, ".")
 		if err := provePath(target, tail, head, 0); err != nil {
-			return tree.TemplateRefs{}, fmt.Errorf("%s: reference {%s}: %w", label, spelling, err)
+			return tree.TemplateRefs{}, at.Errorf(": reference {%s}: %w", spelling, err)
 		}
 		categories[head] = target
 		bySpelling[spelling] = tree.NewResolvedRef(head, tail)

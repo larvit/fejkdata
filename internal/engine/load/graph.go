@@ -1,35 +1,34 @@
 package load
 
 import (
-	"fmt"
-
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
-// EachNode visits n and every node inside it once, and passes fn each node with the label an
-// error uses for it: the dot path reaching it, then ", line N" for a table cell. It never
+// EachNode visits n and every node inside it once, and passes fn each node with its place
+// in an error, counted from n's own: the dot path reaching it, then ", line N" for a table cell. It never
 // crosses a reference edge — a {/path} reference is skipped — so a single inline node is
 // walked on its own.
-func EachNode(n tree.Node, label string, fn func(label string, n tree.Node) error) error {
+func EachNode(n tree.Node, at mistakes.Place, fn func(at mistakes.Place, n tree.Node) error) error {
 	seen := map[tree.Node]bool{}
-	var visit func(string, tree.Node) error
-	visit = func(label string, m tree.Node) error {
+	var visit func(mistakes.Place, tree.Node) error
+	visit = func(at mistakes.Place, m tree.Node) error {
 		if m == nil || seen[m] {
 			return nil
 		}
 		seen[m] = true
-		if err := fn(label, m); err != nil {
+		if err := fn(at, m); err != nil {
 			return err
 		}
 		for _, c := range Contained(m) {
-			if err := visit(c.labelIn(label), c.Node); err != nil {
+			if err := visit(c.placeIn(at), c.Node); err != nil {
 				return err
 			}
 		}
 		return nil
 	}
-	return visit(label, n)
+	return visit(at, n)
 }
 
 // ContainedNode is a child Contained lists, and the segment reaching it; a choice's items carry
@@ -40,11 +39,11 @@ type ContainedNode struct {
 	line int // a table cell's line in its rows file, else 0
 }
 
-func (c ContainedNode) labelIn(label string) string {
+func (c ContainedNode) placeIn(at mistakes.Place) mistakes.Place {
 	if c.line > 0 {
-		return fmt.Sprintf("%s, line %d", label, c.line)
+		return at.Line(c.line)
 	}
-	return join(label, c.name)
+	return at.Field(c.name)
 }
 
 // Contained lists the nodes n holds, each with the segment reaching it.

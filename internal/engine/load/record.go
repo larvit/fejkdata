@@ -8,11 +8,12 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // SettleRecords fixes the columns of every record in nodes.
-func SettleRecords(nodes func(fn func(label string, n tree.Node) error) error, l *tree.LoadFinds) {
-	_ = nodes(func(_ string, n tree.Node) error {
+func SettleRecords(nodes func(fn func(at mistakes.Place, n tree.Node) error) error, l *tree.LoadFinds) {
+	_ = nodes(func(_ mistakes.Place, n tree.Node) error {
 		if t, isTemplate := n.(*tree.Template); isTemplate {
 			columns, hidden := recordColumns(t, l)
 			l.SetColumns(t, columns, drawOrder(columns), hidden)

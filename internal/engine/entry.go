@@ -10,6 +10,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/render"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // MaxRepeat caps a repeat, and caps the renders nested repeats multiply to along any one path.
@@ -57,10 +58,10 @@ func Fake(s *drawstate.State, root *tree.Folder, path string) (string, error) {
 	}
 	n, pins, err := drawCallerPath(s, root, segments)
 	if err != nil {
-		return "", noDataNote(root, fmt.Errorf("%s: %w", path, err))
+		return "", noDataNote(root, mistakes.Place{Root: path}.Errorf(": %w", err))
 	}
 	if _, ok := n.(*tree.Folder); ok {
-		return "", fmt.Errorf("%s names a folder, not a value", path)
+		return "", mistakes.Place{Root: path}.Errorf(" names a folder, not a value")
 	}
 	return render.Pinned(s, n, &pins), nil
 }

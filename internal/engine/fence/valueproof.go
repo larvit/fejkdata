@@ -10,6 +10,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
@@ -20,13 +21,13 @@ type valueProof struct {
 }
 
 // checkDatatype rejects a typed column item some render of which is not text of its datatype.
-func (p *valueProof) checkDatatype(label string, n tree.Node) error {
+func (p *valueProof) checkDatatype(at mistakes.Place, n tree.Node) error {
 	t, ok := n.(*tree.Template)
 	if !ok || t.DataType() == nil || *t.DataType() == datatype.String {
 		return nil
 	}
 	if reason := p.proveColumnItem(t).Is[*t.DataType()].Doubt(); reason != "" {
-		return fmt.Errorf("%s: datatype %s: %s", label, *t.DataType(), reason)
+		return at.Errorf(": datatype %s: %s", *t.DataType(), reason)
 	}
 	return nil
 }
@@ -207,7 +208,7 @@ func (p *valueProof) operand(o tree.Op) func(name string) proven.Facts {
 
 // checkCalcs refuses each calc of t with an operand that fixed text proves never a number, or a
 // divisor that fixed values prove always zero.
-func (p *valueProof) checkCalcs(label string, t *tree.Template) error {
+func (p *valueProof) checkCalcs(at mistakes.Place, t *tree.Template) error {
 	for _, o := range t.Compiled().Ops() {
 		tok := o.Token()
 		if tok.Fn != builtinfunc.CalcName {
@@ -216,7 +217,7 @@ func (p *valueProof) checkCalcs(label string, t *tree.Template) error {
 		c, operand := builtinfunc.ParsedCalc(tok.Args[0]), p.operand(o)
 		err := p.checkOperands(tok.Args[0], c, operand)
 		if err != nil {
-			return fmt.Errorf("%s: token {%s}: %w", label, tok.Body, err)
+			return at.Errorf(": token {%s}: %w", tok.Body, err)
 		}
 	}
 	return nil

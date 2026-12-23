@@ -9,6 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // ErrLoad marks data that fails to load: in Load, or on the first call reaching a category
@@ -229,6 +230,9 @@ func categorySites(root *tree.Folder) []categorySite {
 	walk(nil, root)
 	return out
 }
+
+// place is s in the error of a mistake in it.
+func (s categorySite) place() mistakes.Place { return mistakes.Place{Root: s.path} }
 
 func siteIn(dir []string, in *tree.Folder, name string) categorySite {
 	return categorySite{categoryAt: categoryAt{dir: dir, in: in, name: name}, n: in.Children()[name], path: load.CategoryPath(dir, name)}

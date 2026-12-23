@@ -1,8 +1,6 @@
 package names
 
 import (
-	"fmt"
-
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
@@ -18,7 +16,7 @@ func RefuseReadsInsideFields(ts []load.TemplateSite) error {
 			}
 			target := b.Target()
 			if rendersInside(load.CompilePath(target.Start(), target.Tail()).Leaves, s.Template) {
-				return fmt.Errorf("%s: token {%s}: name %q is read inside %q, the field bound to it; read the name outside that field", s.Label, r.Op.Token().Body, b.Name(), b.Ref())
+				return s.Place.Errorf(": token {%s}: name %q is read inside %q, the field bound to it; read the name outside that field", r.Op.Token().Body, b.Name(), b.Ref())
 			}
 		}
 	}

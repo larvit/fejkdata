@@ -11,6 +11,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // InputValue reads an inline template as the value load.Compile takes: the JSON object, array, string
@@ -35,16 +36,16 @@ type Template struct{ n tree.Node }
 // categories it reads, and runs it through the pipeline against root. A failed lazy load
 // matches ErrLoad.
 func LoadTemplate(root *tree.Folder, input, label string) (Template, error) {
-	return loadValue(root, InputValue(input), label)
+	return loadValue(root, InputValue(input), mistakes.Place{Root: label})
 }
 
-func loadValue(root *tree.Folder, v jsonvalue.Value, label string) (Template, error) {
+func loadValue(root *tree.Folder, v jsonvalue.Value, at mistakes.Place) (Template, error) {
 	l := tree.NewLoadFinds()
 	n, err := load.Compile(v, l)
 	if err != nil {
 		return Template{}, err
 	}
-	if err := loadInline(root, n, l, label, nil); err != nil {
+	if err := loadInline(root, n, l, at, nil); err != nil {
 		return Template{}, noDataNote(root, err)
 	}
 	return Template{n}, nil
@@ -77,18 +78,19 @@ func SplitDataset(input string) (d Dataset, declared bool, err error) {
 // It refuses a template that declares a "dataset": that one writes several records' rows, each to
 // a writer of its own, which no single Run holds.
 func LoadRun(root *tree.Folder, input, label string) (Run, error) {
+	at := mistakes.Place{Root: label}
 	_, declared, err := SplitDataset(input)
 	if err != nil {
-		return Run{}, loadError{fmt.Errorf("%s: %w", label, err)}
+		return Run{}, loadError{at.Errorf(": %w", err)}
 	}
 	if declared {
-		return Run{}, loadError{fmt.Errorf(`%s declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach, or draw its records with FakeRowsEach`, label)}
+		return Run{}, loadError{at.Errorf(` declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach, or draw its records with FakeRowsEach`)}
 	}
 	split, err := load.SplitRun(InputValue(input))
 	if err != nil {
 		return Run{}, err
 	}
-	t, err := loadValue(root, split.Template, label)
+	t, err := loadValue(root, split.Template, at)
 	return Run{Template: t, Repeat: split.Repeat, Separator: split.Separator, Output: split.Output, Reference: split.Reference}, err
 }
 
@@ -104,8 +106,8 @@ func (t Template) Record() (Record, error) {
 	return Record{template: record}, nil
 }
 
-func loadInline(root *tree.Folder, n tree.Node, l *tree.LoadFinds, label string, typedBy *fence.GoStruct) error {
-	nodes := inlineNodes(n, label)
+func loadInline(root *tree.Folder, n tree.Node, l *tree.LoadFinds, at mistakes.Place, typedBy *fence.GoStruct) error {
+	nodes := inlineNodes(n, at)
 	if err := refuseFolderRefs(nodes); err != nil {
 		return err
 	}
@@ -115,7 +117,7 @@ func loadInline(root *tree.Folder, n tree.Node, l *tree.LoadFinds, label string,
 	return pipeline{
 		nodes:   nodes,
 		finds:   l,
-		resolve: func() ([]load.TemplateSite, error) { return load.ResolveInlineTemplates(n, label, root.Children(), l) },
+		resolve: func() ([]load.TemplateSite, error) { return load.ResolveInlineTemplates(n, at, root.Children(), l) },
 		typedBy: typedBy,
 	}.run()
 }
@@ -123,7 +125,7 @@ func loadInline(root *tree.Folder, n tree.Node, l *tree.LoadFinds, label string,
 // refuseFolderRefs refuses each reference in nodes not written from the root, {/x}: an
 // inline node sits in no folder.
 func refuseFolderRefs(nodes fence.NodeSet) error {
-	return nodes(func(label string, m tree.Node) error {
+	return nodes(func(at mistakes.Place, m tree.Node) error {
 		t, ok := m.(*tree.Template)
 		if !ok {
 			return nil
@@ -131,10 +133,10 @@ func refuseFolderRefs(nodes fence.NodeSet) error {
 		for _, spelling := range load.RefSpellings(t.Tokens()) {
 			sigil, rest, err := grammar.RefShape(spelling)
 			if err != nil {
-				return fmt.Errorf("%s: reference {%s}: %w", label, spelling, err)
+				return at.Errorf(": reference {%s}: %w", spelling, err)
 			}
 			if sigil != "/" {
-				return fmt.Errorf("%s: reference {%s}: an inline template has no folder; write {/%s}", label, spelling, rest)
+				return at.Errorf(": reference {%s}: an inline template has no folder; write {/%s}", spelling, rest)
 			}
 		}
 		return nil

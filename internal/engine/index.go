@@ -1,7 +1,6 @@
 package engine
 
 import (
-	"fmt"
 	"slices"
 	"sort"
 
@@ -9,6 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // IndexLine is a loaded category's dot path, what a manifest's index says of it, and the dot
@@ -42,11 +42,11 @@ func DrawnFrom(root *tree.Folder, path string) (string, error) {
 	}
 	entered, found := categoryOn(root, segments)
 	if !found {
-		return "", fmt.Errorf("%s names no category", path)
+		return "", mistakes.Place{Root: path}.Errorf(" names no category")
 	}
 	table, err := load.LastTableOn(root, segments)
 	if err != nil {
-		return "", fmt.Errorf("%s: %w", path, err)
+		return "", mistakes.Place{Root: path}.Errorf(": %w", err)
 	}
 	if table == nil {
 		return load.CategoryPath(entered.dir, entered.name), nil

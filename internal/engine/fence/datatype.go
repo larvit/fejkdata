@@ -10,20 +10,21 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // checkBoundColumns rejects every typed column that the record's format binds to text its field
 // doesn't render, which the proof of the field then doesn't cover.
 func checkBoundColumns(s NodeSet) error {
 	var refused []error
-	_ = s(func(label string, n tree.Node) error {
+	_ = s(func(at mistakes.Place, n tree.Node) error {
 		t, ok := n.(*tree.Template)
 		if !ok {
 			return nil
 		}
 		for _, c := range t.Columns() {
 			if c.DataType() != datatype.String && !c.HoldsItsField() {
-				refused = append(refused, boundElsewhere(label, c))
+				refused = append(refused, boundElsewhere(at, c))
 			}
 		}
 		return nil
@@ -31,14 +32,14 @@ func checkBoundColumns(s NodeSet) error {
 	return errors.Join(refused...)
 }
 
-func boundElsewhere(label string, c tree.RecordColumn) error {
+func boundElsewhere(at mistakes.Place, c tree.RecordColumn) error {
 	b := c.BoundWhole()
 	writes, option := "which writes its members rather than one value", "unique"
 	if b.Unique() == nil {
 		writes, option = "which may write its else text or an empty value", "where"
 	}
-	return fmt.Errorf(`%s: field %q: the column is %s, but the format binds it as {%s}, %s; %s, or bind the whole field without %q`,
-		label, c.Name(), datatype.Noun(c.DataType()), b.Body(), writes, asText(c.Field()), option)
+	return at.Errorf(`: field %q: the column is %s, but the format binds it as {%s}, %s; %s, or bind the whole field without %q`,
+		c.Name(), datatype.Noun(c.DataType()), b.Body(), writes, asText(c.Field()), option)
 }
 
 // asText names the edits that make each item of a typed column text. Every item holds the
@@ -72,44 +73,44 @@ func dropsToText(t *tree.Template) bool {
 // after the other categories' columns its items read, so a column read is named before its readers.
 func checkColumns(s NodeSet) error {
 	checked := map[tree.Node]bool{}
-	var check func(label, name string, column tree.Node) error
-	check = func(label, name string, column tree.Node) error {
+	var check func(at mistakes.Place, name string, column tree.Node) error
+	check = func(at mistakes.Place, name string, column tree.Node) error {
 		if checked[column] {
 			return nil
 		}
 		checked[column] = true
 		items, _ := load.ColumnItems(column)
-		if err := checkReadColumns(label, name, items, check); err != nil {
+		if err := checkReadColumns(at, name, items, check); err != nil {
 			return err
 		}
-		return checkItemsAgree(label, name, column, items)
+		return checkItemsAgree(at, name, column, items)
 	}
-	return s(func(label string, n tree.Node) error {
+	return s(func(at mistakes.Place, n tree.Node) error {
 		t, ok := n.(*tree.Template)
 		if !ok || !t.IsRecord() {
 			return nil
 		}
-		return checkFields(label, t, check)
+		return checkFields(at, t, check)
 	})
 }
 
-func checkFields(label string, t *tree.Template, check func(label, name string, column tree.Node) error) error {
+func checkFields(at mistakes.Place, t *tree.Template, check func(at mistakes.Place, name string, column tree.Node) error) error {
 	for _, name := range tree.SortedNames(t.Fields()) {
-		if err := check(label, name, t.Fields()[name]); err != nil {
+		if err := check(at, name, t.Fields()[name]); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func checkItemsAgree(label, name string, column tree.Node, items []*tree.Template) error {
+func checkItemsAgree(at mistakes.Place, name string, column tree.Node, items []*tree.Template) error {
 	if len(items) == 0 {
 		return nil
 	}
 	first := load.ColumnDatatype(column, (*tree.Template).ReadsColumn)
 	for _, it := range items[1:] {
 		if d := load.ItemDatatype(it, (*tree.Template).ReadsColumn); d != first {
-			return fmt.Errorf("%s: field %q: %w", label, name, disagreement(items[0], first, it, d))
+			return at.Errorf(": field %q: %w", name, disagreement(items[0], first, it, d))
 		}
 	}
 	return nil

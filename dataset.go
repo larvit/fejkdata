@@ -4,13 +4,13 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"regexp"
 	"strings"
 
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/invariant"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/runplan"
 )
 
@@ -119,19 +119,19 @@ func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake f
 	})
 }
 
-// entryPlace matches where the engine names an entry written inline: its category's path, or the
-// file the run keeps its template in. A file's name runs to the last .json before a space, which
-// no entry's name holds.
-var entryPlace = regexp.MustCompile(regexp.QuoteMeta(runplan.EntryRoot) + `(/[^ \n]*\.json|\.)`)
-
 // entryError is a mistake in an entry written inline: the template's, so it matches no ErrLoad. Its
 // text names each entry as the template writes it, dataset.<name>.
-type entryError struct{ error }
+type entryError struct {
+	error
+	inline map[string]string // the run's entries written inline, by category
+}
 
 func (e entryError) Error() string {
-	return entryPlace.ReplaceAllStringFunc(e.error.Error(), func(place string) string {
-		file := strings.TrimSuffix(strings.TrimPrefix(place, runplan.EntryRoot), ".json")
-		return "dataset" + strings.ReplaceAll(file, "/", ".")
+	return mistakes.Spell(e.error, func(at mistakes.Place) string {
+		if _, ok := e.inline[at.Root]; !ok {
+			return at.String()
+		}
+		return "dataset" + strings.TrimPrefix(at.Root, runplan.EntryRoot) + at.Within
 	})
 }
 
@@ -161,20 +161,20 @@ func (m entryMistakes) Error() string {
 
 func (m entryMistakes) Unwrap() []error { return m }
 
-// entryMistake is err, the error of e's dry load, as e's mistake. Where the entry has no columns,
-// the error names the entry by its key, and tells one with no field to give it "columns". The
-// engine's own error would name a one-column record that reads the entry's rows, which the
-// template never wrote.
-func entryMistake(e runplan.Emit, err error) error {
+// entryMistake is err, the error of e's dry load, as e's mistake. inline is the run's entries
+// written inline, by category. Where the entry has no columns, the error names the entry by its
+// key, and tells one with no field to give it "columns". The engine's own error would name a
+// one-column record that reads the entry's rows, which the template never wrote.
+func entryMistake(e runplan.Emit, inline map[string]string, err error) error {
 	var none engine.NoColumnsError
 	if !errors.As(err, &none) {
-		return entryError{err}
+		return entryError{err, inline}
 	}
 	fix := ""
 	if none.Reason == engine.ErrNoColumns {
 		fix = fmt.Sprintf(`; give it "columns", as in {%q:{"columns":{"id":"{seq()}"}}}`, e.Name)
 	}
-	return entryError{fmt.Errorf("fejkdata: dataset's %q %w%s", e.Name, none.Reason, fix)}
+	return entryError{fmt.Errorf("fejkdata: dataset's %q %w%s", e.Name, none.Reason, fix), inline}
 }
 
 // entryFiles is the source that holds inline, the template of each entry written inline by its

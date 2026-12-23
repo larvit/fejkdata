@@ -7,17 +7,18 @@ import (
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // proveAddDays proves, for each adddays of t whose day count is a read, that the count is a whole
 // number within the cap.
-func proveAddDays(label string, t *tree.Template) error {
+func proveAddDays(at mistakes.Place, t *tree.Template) error {
 	for _, o := range t.Compiled().Ops() {
 		if tok := o.Token(); tok.Kind != grammar.BuiltinCall || tok.Fn != builtinfunc.AddDaysName || len(o.Operands()) == 1 {
 			continue
 		}
 		if err := proveDayCount(o.Operands()[1]); err != nil {
-			return fmt.Errorf("%s: token {%s}: %w", label, o.Token().Body, err)
+			return at.Errorf(": token {%s}: %w", o.Token().Body, err)
 		}
 	}
 	return nil

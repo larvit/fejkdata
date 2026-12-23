@@ -1,27 +1,26 @@
 package load
 
 import (
-	"fmt"
-
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
-// TemplateSite is a template to resolve, with the folders holding its category and the label
+// TemplateSite is a template to resolve, with the folders holding its category and the place
 // its errors carry.
 type TemplateSite struct {
 	Template *tree.Template
 	Folder   []string
-	Label    string
+	Place    mistakes.Place
 }
 
-// ResolveInlineTemplates resolves every template in n, labelled from label, against the categories
+// ResolveInlineTemplates resolves every template in n, whose place is at, against the categories
 // in root.
-func ResolveInlineTemplates(n tree.Node, label string, root map[string]tree.Node, l *tree.LoadFinds) ([]TemplateSite, error) {
+func ResolveInlineTemplates(n tree.Node, at mistakes.Place, root map[string]tree.Node, l *tree.LoadFinds) ([]TemplateSite, error) {
 	var ts []TemplateSite
-	if err := EachNode(n, label, func(label string, n tree.Node) error {
+	if err := EachNode(n, at, func(at mistakes.Place, n tree.Node) error {
 		if t, isTemplate := n.(*tree.Template); isTemplate {
-			ts = append(ts, TemplateSite{Template: t, Label: label})
+			ts = append(ts, TemplateSite{Template: t, Place: at})
 		}
 		return nil
 	}); err != nil {
@@ -99,7 +98,7 @@ func CompileTemplates(ts []TemplateSite, root map[string]tree.Node, l *tree.Load
 
 func resolveAllRefs(s stage, root map[string]tree.Node) (withRefs, error) {
 	for _, site := range s.ts {
-		refs, err := resolveRefs(site.Template, site.Folder, site.Label, root)
+		refs, err := resolveRefs(site.Template, site.Folder, site.Place, root)
 		if err != nil {
 			return withRefs{}, err
 		}
@@ -119,7 +118,7 @@ func compileFormats(s withTargets) (withFormats, error) {
 	for _, site := range s.ts {
 		compiled, err := compileFormat(site.Template, s.l)
 		if err != nil {
-			return withFormats{}, fmt.Errorf("%s: %w", site.Label, err)
+			return withFormats{}, site.Place.Errorf(": %w", err)
 		}
 		s.l.SetCompiled(site.Template, compiled)
 	}
@@ -145,7 +144,7 @@ func buildOps(s withFormats) (withOps, error) {
 		for i, parts := range tl.Compiled().Ops() {
 			o, err := newOp(site.Template, parts, l, words)
 			if err != nil {
-				return withOps{}, fmt.Errorf("%s: token {%s}: %w", site.Label, parts.Token().Body, err)
+				return withOps{}, site.Place.Errorf(": token {%s}: %w", parts.Token().Body, err)
 			}
 			l.SetOp(site.Template, i, o)
 			if v, ok := o.Draw().(*tree.ValueDraw); ok && o.Token().Kind == grammar.NameBind {

@@ -3,13 +3,13 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
-	"strings"
 	"sync"
 
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/runplan"
 )
 
@@ -109,7 +109,7 @@ func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, e
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
 	if err := data.Merge(entryFiles(inline)); err != nil {
-		return nil, entryError{fmt.Errorf("fejkdata: %w", err)}
+		return nil, entryError{fmt.Errorf("fejkdata: %w", err), inline}
 	}
 	compiled, unloaded := data.References()
 	plan, err := runplan.New(emits, categories(compiled), unloaded)
@@ -285,7 +285,7 @@ func (r *runOf) load(e runplan.Emit) error {
 // each other such entry. An entry that needs the rows of a mistaken one is left unread: its own
 // mistakes show once that one is fixed.
 func (r *runOf) dryLoad() error {
-	var mistakes entryMistakes
+	var found entryMistakes
 	left := map[string]bool{}
 	for _, e := range r.plan.Emits {
 		if r.plan.Needs(e, left) {
@@ -298,21 +298,22 @@ func (r *runOf) dryLoad() error {
 		}
 		if err != nil {
 			left[e.Name] = true
-			mistakes = append(mistakes, entryMistake(e, err))
+			found = append(found, entryMistake(e, r.inline, err))
 		}
 	}
-	return mistakes.asError()
+	return found.asError()
 }
 
 // dryLoaded loads e, then renders its rows where a child reads them, and one record of it
 // otherwise. It adds those rows to the data, as the table e's children read. mistake reports
 // whether its error is one in e's own template, written inline: any but errReadRows, and that of
-// data which e reaches and which fails to load, whose text names no entry written inline.
+// data which e reaches and which fails to load, none of whose places is an entry written inline.
 func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 	inline := r.isInline(e.Category)
 	if err := r.load(e); err != nil {
 		var none engine.NoColumnsError
-		return inline && (errors.As(err, &none) || strings.Contains(err.Error(), runplan.EntryRoot)), err
+		inEntry := func(at mistakes.Place) bool { return r.isInline(at.Root) }
+		return inline && (errors.As(err, &none) || mistakes.In(err, inEntry)), err
 	}
 	if err := r.unique(e, 0).refuse(e.Count); err != nil {
 		return inline, err
