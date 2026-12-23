@@ -39,6 +39,8 @@ func TestUniqueColumnOfOnePartIsCountedByTheTextsItPrints(t *testing.T) {
 		"a transform of listed values":    `{"format":"{uppercase(w)}","w":["a","A","b","B","c"],"unique":true}`,
 		"a transform inside another":      `{"format":"{slugify(lowercase(w))}","w":["A b","a-b","c","C!","d"],"unique":true}`,
 		"two items of a choice, one text": `{"format":"{w where length 1}","w":["a","b",{"format":"{v}","v":["a","c"]}],"unique":true}`,
+		"beside a part of one value":      `{"format":"{w}{v where length 1}-{w}","v":["a","a","b","cc"],"w":"x","unique":true}`,
+		"a transform of such parts":       `{"format":"{uppercase(p)}","p":{"format":"{v}{w}","v":["a","A","b"],"w":"x"},"unique":true}`,
 		"a filter with a fallback":        `{"format":"{w where length 1 else 'a'}","w":["a","b","cc"],"unique":true}`,
 	} {
 		t.Run(name, func(t *testing.T) {
