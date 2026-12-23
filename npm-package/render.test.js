@@ -93,6 +93,18 @@ test("load leaves no global of its own behind", () => {
 	assert.equal("__fejkdataRun" in globalThis, false);
 });
 
+test("a result, its warnings and what load gives are frozen, so no caller changes what another reads", async () => {
+	const shared = await returning.load();
+	const results = [shared, await returning.load({ data: 1 }), returning.isTemplate("{a}"), returning.isTemplate(1), shared.value.render("{", OPTIONS)];
+	for (const result of results) {
+		assert.throws(() => (result.value = "mine"), TypeError);
+		assert.throws(() => result.warnings.push("mine"), TypeError);
+	}
+	assert.throws(() => (shared.value.render = () => "mine"), TypeError);
+	const again = await returning.load();
+	assert.deepEqual([Object.keys(unwrapped(again)), again.warnings], [["render", "fake", "records", "paths"], []]);
+});
+
 // unforeseen is the message of a result whose call met a failure the package can't recover from: an
 // error of the kind "other", holding what the runtime threw as its cause. module is the import that
 // returned it, since each import of the package has a FejkdataError of its own.
