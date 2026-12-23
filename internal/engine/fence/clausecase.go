@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/invariant"
 )
 
 // clauseCase is what a where clause asks for some of the texts its names can print, and odds how
@@ -102,7 +103,7 @@ func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTe
 // of also.
 func (p poolCount) unread(a tree.Read, also []*tree.NameBinding) bool {
 	b := a.Named()
-	return b.Values() == nil && !slices.Contains(also, b) && p.given.of(newNameRead(a)) == nil &&
+	return !slices.Contains(also, b) && p.given.of(newNameRead(a)) == nil &&
 		!slices.ContainsFunc(p.names.order, func(earlier nameRead) bool { return earlier.b == b })
 }
 
@@ -153,27 +154,23 @@ func rangeOf(e tree.LengthEnd, texts map[*tree.Read]nameTexts, longest int) leng
 	return lengthRange{e.Read(), cut(least), cut(most)}
 }
 
-// lengthsIn is the least and the most length that texts, those a prints, spell.
+// lengthsIn is the least and the most length that texts, those a prints, spell. The load has proven
+// that a prints whole numbers alone.
 func lengthsIn(a tree.Read, texts nameTexts) (least, most float64) {
 	if !texts.listed {
-		return provenLengths(a)
+		bounds, err := lengthBounds(a)
+		if err != nil {
+			panic(invariant.Broken("a length the load proved: %v", err))
+		}
+		return bounds[0], bounds[1]
 	}
 	least, most = math.Inf(1), math.Inf(-1)
 	for _, t := range texts.texts {
 		n, err := strconv.ParseFloat(strings.TrimSpace(t.text), 64)
 		if err != nil {
-			return provenLengths(a)
+			panic(invariant.Broken("a length the load proved: %v", err))
 		}
 		least, most = min(least, n), max(most, n)
 	}
 	return least, most
-}
-
-// provenLengths is the bounds of the lengths a prints that the load of its clause proves.
-func provenLengths(a tree.Read) (least, most float64) {
-	bounds, err := lengthBounds(a)
-	if err != nil {
-		return math.Inf(-1), math.Inf(1)
-	}
-	return bounds[0], bounds[1]
 }
