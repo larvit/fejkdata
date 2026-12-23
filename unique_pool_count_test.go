@@ -571,6 +571,10 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	dir := oddsTables(t)
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	people := `,"v":[{"format":"{first} {last}","first":["a"],"last":["x"]},{"format":"{first} {last}","first":["b","c"],"last":["y","z"]}]`
+	nested := `,"u":[[{"format":"-","first":["a"],"last":["x"]},{"format":"-","first":["b"],"last":["y"]}],[{"format":"-","first":["c"],"last":["z"]},{"format":"-","first":["d"],"last":["w"]}]]`
+	nestedMid := strings.ReplaceAll(nested, `"last"`, `"mid":["1","2"],"last"`)
+	sexes := `,"v":[{"format":"{first}","sex":["m","f"],"first":["a"]}]`
+	sixSexes := `,"v":[{"format":"{first}","sex":["1","2","3","4","5","6"],"first":["a","b"]}]`
 	for name, c := range map[string]struct {
 		read, fields string
 		// exact is set where the load weighs the read's values as a draw does, and bound where
@@ -666,6 +670,24 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a row two tables under a name's row after a cell of the row between them":                 {`{/zone as z}{z.area.code}{z.spot}`, ``, true, false},
 		"two cells of a row under a name's row":                                                    {`{/zone as z}{z.area.code}{z.area.zone}`, ``, false, true},
 		"two rows under a name's row":                                                              {`{/zone as z}{z.area}{z.spot}`, ``, true, false},
+		"a name's row read whole after a cell of its parent row":                                   {`{/mem as t}{t..grp.code}{t}`, ``, true, false},
+		"a name's row read whole after a row under its parent row":                                 {`{/mem as t}{t..grp.mem}{t}`, ``, true, false},
+		"a name's row read whole after a row under it":                                             {`{/mem as t}{t.kid}{t}`, ``, true, false},
+		"a name's top row read whole after a row under it":                                         {`{/grp as g}{g.mem}{g}`, ``, true, false},
+		"a name's top row read whole before a row under it":                                        {`{/grp as g}{g}{g.mem}`, ``, true, false},
+		"a name's row read whole between a row under it and a cell it prints":                      {`{/grp as g}{g.mem}{g}{g.code}`, ``, true, false},
+		"a name's row read whole after a weighted row under its parent row":                        {`{/kid as k}{k..mem.wk}{k}`, ``, true, false},
+		"two fields of a name's variant of a choice nested in a choice":                            {`{u as p}{p.first}{p.last}`, nested, true, false},
+		"three fields of a name's variant of a nested choice, one of them a choice":                {`{u as p}{p.first}{p.last}{p.mid}`, nestedMid, true, false},
+		"a name read whole after a field its format doesn't print":                                 {`{v as p}{p.sex}{p}`, sexes, true, false},
+		"a field a name's format doesn't print after the name read whole":                          {`{v as p}{p}{p.sex}`, sexes, true, false},
+		"a name read whole after a field of six values its format doesn't print":                   {`{v as p}{p.sex}{p}`, sixSexes, true, false},
+		"a field of six values a name's format doesn't print after the name read whole":            {`{v as p}{p}{p.sex}`, sixSexes, true, false},
+		"two rows of two tables under a name's parent row":                                         {`{/mem as t}{t..grp.mem}{t..grp.sib}`, ``, true, false},
+		"two rows of two tables under a name's parent row, then a cell of the name's row":          {`{/mem as t}{t..grp.mem}{t..grp.sib}{t.name}`, ``, true, false},
+		"a cell of a name's row, then two rows of two tables under its parent row":                 {`{/mem as t}{t.name}{t..grp.mem}{t..grp.sib}`, ``, true, false},
+		"rows under a name's grandparent row and parent row, then a cell of the name's row":        {`{/kid as k}{k..mem..grp.sib}{k..mem.wk}{k.name}`, ``, true, false},
+		"a cell of a name's row, then rows under its grandparent row and parent row":               {`{/kid as k}{k.name}{k..mem..grp.sib}{k..mem.wk}`, ``, true, false},
 		"a seq in a rare item":                                                                     {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1}]`, true, false},
 		"a repeat of a seq":                                                                        {`{w}`, `,"w":[{"format":"x","weight":9},{"format":"{seq()}","weight":1,"repeat":2,"separator":"-"}]`, true, false},
 	} {
@@ -830,9 +852,6 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 	}
 }
 
-// TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick doubles the reads of two fields of a
-// name whose category holds two variants. The load counts the reads once for each variant the name
-// can hold, so twice as many reads may not take more than a fixed factor more.
 // wideTables writes a table of rows rows under each name of names, and under it a table
 // <name>leaf of two rows per row.
 func wideTables(t *testing.T, names map[string]int) string {
@@ -889,6 +908,9 @@ func TestUniqueColumnTakesTheWorstCaseWhereItsNamesTogetherHoldTooManyPicks(t *t
 	}
 }
 
+// TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick doubles the reads of two fields of a
+// name whose category holds two variants. The load counts the reads once for each variant the name
+// can hold, so twice as many reads may not take more than a fixed factor more.
 func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 	people := `[{"format":"{first}","first":["a"],"last":["x"]},{"format":"{first}","first":["b","c"],"last":["y","z"]}]`
 	load := func(reads int) float64 {
@@ -902,5 +924,66 @@ func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 	}
 	if few, many := load(8), load(16); many > 4*few {
 		t.Errorf("a format of 16 pairs of reads allocates %.0f times, and one of 8 pairs %.0f times, want at most 4 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnLoadsANamesRowReadWholeAfterAReadThatStepsFromIt reads a name's row whole after
+// a read of it that steps up to a parent row or down to a row under it, and wants the load to weigh
+// the column.
+func TestUniqueColumnLoadsANamesRowReadWholeAfterAReadThatStepsFromIt(t *testing.T) {
+	dir := oddsTables(t)
+	for _, read := range []string{
+		`{/mem as t}{t..grp.code}{t}`,
+		`{/mem as t}{t..grp.mem}{t}`,
+		`{/mem as t}{t.kid}{t}`,
+		`{/grp as g}{g.mem}{g}`,
+		`{/grp as g}{g.mem}{g}{g.code}`,
+		`{/kid as k}{k..mem.wk}{k}`,
+	} {
+		t.Run(read, func(t *testing.T) {
+			defer func() {
+				if r := recover(); r != nil {
+					t.Errorf("the load panicked: %v", r)
+				}
+			}()
+			err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(besideALargePool(read, ``), 1<<22))
+			if !runTaken.MatchString(fmt.Sprint(err)) {
+				t.Errorf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<22, err)
+			}
+		})
+	}
+}
+
+// TestUniqueColumnWeighsTheReadsBesideANamesReadsOnce reads a name of many rows beside reads of a
+// weighted table that no read of the name reads. The load weighs those reads once, not once for
+// each row the name can hold, so a name of twice the rows adds no more allocations beside them
+// than alone.
+func TestUniqueColumnWeighsTheReadsBesideANamesReadsOnce(t *testing.T) {
+	var other strings.Builder
+	other.WriteString("code\tw\n")
+	for i := range 3000 {
+		fmt.Fprintf(&other, "O%d\t%d\n", i, i+1)
+	}
+	load := func(rows int, beside string) float64 {
+		dir := wideTables(t, map[string]int{"wide": rows})
+		for name, content := range map[string]string{
+			"other.json": `{"rows":"other.tsv","format":"{code}","weight":"w"}`,
+			"other.tsv":  other.String(),
+		} {
+			if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		g := newGenerator(t, dir, WithSeed(7))
+		column := `{"format":"{/wide as r}{r.code}{r.wideleaf}` + beside + `","w":["x{/other}","y{/other}"],"unique":true}`
+		return testing.AllocsPerRun(1, func() {
+			if err := g.Write(io.Discard, uniqueColumn(column, 2)); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+	alone := load(500, ``) - load(250, ``)
+	if beside := load(500, `{/other}{w}`) - load(250, `{/other}{w}`); beside > 1.1*alone {
+		t.Errorf("250 more rows of the name allocate %.0f more times beside the table's reads, and %.0f more times alone, want at most 1.1 times as many", beside, alone)
 	}
 }
