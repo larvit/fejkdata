@@ -86,6 +86,7 @@
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 01a2849b-6c74-7780-9cc0-e621001da100 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
 | 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.9 |
+| 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 |  |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.2 |
 | 01a2849b-6c74-7780-9cc0-e6221b57c117 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 37.6 |
 | 01a2849b-6c74-7780-9cc0-e6233ad0c0ac | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 33.2 |
 | 01a2849b-6c74-7780-9cc0-e6244e622a36 | 0.12.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 31.7 |
@@ -1555,6 +1556,23 @@ Touches:
 - `internal/engine/fence/unique.go`: `restAfter`
 - `internal/engine/fence/unique.go`: `countRowReads` (small)
 - `internal/engine/fence/weighing.go`: `namesRead` (small)
+
+### 01a2a54a-f94a-7353-bade-91ea55180f2d. Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.
+
+Found on 2026-12-24 in the chunk of item 01a2832c-0270-7578-a168-a5d3d5934810, which gave a run its warning about a `unique` column that joins several drawn parts or prints more text than the load compares. A choice can still stop a run midway with no warning, where its items read a cell of the parent row a run fixes: the load can't list those texts, so it counts equal ones apart. Two examples, each a column of a dataset entry with `"per": "p"`:
+
+- `{"format":"{w}","w":[I,I],"unique":true}`, where each `I` is `{"format":"{/dataset.p.id}-{v}","v":["b","c","d","e","f"]}`, `p` has one row and the entry has `"repeat": 7`. The run stops at row 6. With two rows of `p` it warns.
+- `{"format":"{w}","w":["a","{/dataset.p.id}"],"unique":true}`, where the parent's `id` is itself `a`. The load counts two values, and the column prints one.
+
+`mixture.pool` in `internal/engine/fence/odds.go` is the place: it knows that a pool's texts are `unlisted`, but passes on only a `Repeats` that one of the items has. Give the pool a `Repeats` of its own wording where two of its items may print one text and the load doesn't list the texts of both.
+
+Done when:
+
+- a run that draws such a column again warns, as it does for joined parts, and both examples are tests that see the warning, the first with one row of `p`;
+- a choice that a `{seq()}` makes new each time doesn't warn, and neither does one whose texts the load lists, each with a test;
+- the README's "Joined parts" section and the changelog name this case where they say when a run warns.
+
+The run still stops at the row that finds no new value; only the warning is added. Item 01a283f9-06c7-77e0-99c2-b023328ed62e moves this code to another package.
 
 ### 01a2849b-6c74-7780-9cc0-e6221b57c117. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
