@@ -738,6 +738,9 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a row two levels under the row a selector gives a name, read by two steps and then by one":                                 {`{/grp[G2] as t}{t.mem.kid}{t.kid}`, ``, false, true},
 		"two rows of two tables under the row a selector gives a name":                                                              {`{/grp[G1] as t}{t.mem}{t.sib}`, ``, true, false},
 		"two rows two levels under the row a selector gives a name, under two tables":                                               {`{/grp[G2] as t}{t.kid}{t.sk}`, ``, true, false},
+		"a name's parent row read by a step down and back up, then the row above it":                                                {`{/kid as t}{t..mem.wk..mem}{t..mem..grp}`, ``, true, false},
+		"a name's row read by two steps down and back up through each of two tables under it":                                       {`{/grp as t}{t.mem.kid..mem.wk..mem..grp.code}{t.sib.sk..sib.sl..sib..grp.code}`, ``, true, false},
+		"two rows of two tables under a row a selector gives under a row a selector gives":                                          {`{/grp[G1].mem[m2] as t}{t.wk}{t.kid}`, ``, true, false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			var out strings.Builder
