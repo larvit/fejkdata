@@ -173,7 +173,8 @@ func (l *textList) addColumn(c *tree.TableColumn, odds float64) bool {
 		return false
 	}
 	rows, weights, weighed := l.rows(t)
-	if !weighed || len(rows) > l.left {
+	l.left -= len(rows)
+	if !weighed || l.left < 0 {
 		return false
 	}
 	total := 0.0
@@ -206,9 +207,6 @@ func (l *textList) rows(t *tree.Table) (rows []int, weights []float64, weighed b
 func (l *textList) addCell(c *tree.TableColumn, row int, odds float64) bool {
 	if cell := c.Table().CellTemplate(row, c.Index()); cell != nil {
 		return l.addNode(cell, odds)
-	}
-	if l.left--; l.left < 0 {
-		return false
 	}
 	l.add(c.Table().Rows().Cell(row, c.Index()), odds)
 	return true
