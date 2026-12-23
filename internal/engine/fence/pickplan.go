@@ -66,7 +66,7 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 	rest := slices.DeleteFunc(slices.Clone(group), g.weighsCertain)
 	one := []pick{{odds: 1}}
 	guide, level, exact := lastShared(rest)
-	if guide.levels == nil || sharesOnlyASelectedRow(guide, level) {
+	if guide.levels == nil || sharesOnlyASelectedRow(guide, level) && !drawTogether(rest, -1) {
 		return pickPlan{g, one}, len(g.certain) > 0
 	}
 	g.guide, g.level = guide, level
@@ -77,7 +77,8 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 }
 
 // sharesOnlyASelectedRow is whether the steps of guide down to level select a row and draw none.
-// Reads that share no more than those steps share no draw, so each is weighed as it should be alone.
+// Reads that share no more than those steps share no draw at a level both pass, so each is weighed
+// as it should be alone, unless two of them drawTogether a row under the selected one.
 func sharesOnlyASelectedRow(guide nameRead, level int) bool {
 	shares := func(kind tree.StepKind) bool {
 		return slices.ContainsFunc(guide.a.Steps(), func(s tree.PathStep) bool { return s.Kind == kind && s.At <= level })
@@ -157,15 +158,16 @@ func nameDraw(reads []nameRead) []tree.PathStep {
 }
 
 // rowPicks is a pick for each row of g.held a draw can pick, by the odds a draw down d, the name's
-// draw of its row, picks it or a row under it. It sets g.held, and is nil where no table's row
-// leaves the reads nothing to share, where a run wrote the name's table, and where the rows are
-// more than budget.
+// draw of its row, picks it or a row under it. It sets g.held, and is nil where the load takes no
+// row as given: where two of reads drawTogether past the name's row, where no table's row leaves
+// the reads nothing to share, where a run wrote the name's table, where the counts under the rows
+// don't add up, and where the rows are more than budget.
 func (p poolCount) rowPicks(g *given, reads []nameRead, d descent, budget int) []pick {
-	if g.redrawTogether(reads) {
+	if drawTogether(reads, g.drawn) {
 		return nil
 	}
 	g.held = g.tableHeld(reads)
-	if g.held == nil || g.from.Owner().RunWrote() {
+	if g.held == nil || g.from.Owner().RunWrote() || !g.addsUp(reads, d) {
 		return nil
 	}
 	weights, bounds := g.heldWeights(d)
@@ -173,6 +175,55 @@ func (p poolCount) rowPicks(g *given, reads []nameRead, d descent, budget int) [
 		return nil
 	}
 	return weightedPicks(weights, budget)
+}
+
+// addsUp is whether the counts of reads under each row of g.held add up to what a draw prints,
+// where d is how the name draws its row. The counts are added as those of values that differ from
+// row to row. That holds where one of reads prints from the held row or a row under it, and not
+// where every read steps above it, since two rows under one parent row then print the same values.
+// Where g.held is above the name's table, a read of the name's row is counted as a row drawn under
+// the held row by the weights of the name's table. That holds where the name draws its row so, and
+// not where the name binds the parent row of a drawn row, which a draw picks by the weights of the
+// rows under it.
+func (g *given) addsUp(reads []nameRead, d descent) bool {
+	redrawn := !atOrBelow(g.held, g.from) && d.up == 0 && d.first.how != drawnWhole
+	if redrawn && slices.ContainsFunc(reads, g.readsNamesRow) {
+		return false
+	}
+	return slices.ContainsFunc(reads, g.printsUnderHeld)
+}
+
+// readsNamesRow is whether read prints from the name's row or draws down from it, rather than step
+// up from it first.
+func (g *given) readsNamesRow(read nameRead) bool {
+	table, _ := g.rowAfter(read)
+	return atOrBelow(table, g.from)
+}
+
+// printsUnderHeld is whether read prints from g.held's row or a row under it: its steps reach that
+// row, or draw down from it, and never step above it afterwards.
+func (g *given) printsUnderHeld(read nameRead) bool {
+	table, rest := g.rowAfter(read)
+	depth := generations(table, g.held)
+	for _, s := range rest {
+		switch {
+		case depth < 0:
+			return false
+		case s.Kind == tree.StepParent:
+			depth--
+		case s.Kind == tree.StepChild:
+			depth += s.Down
+		}
+	}
+	return depth >= 0
+}
+
+// rowAfter is the table of the row lastRowAfter gives for read past the name's draw, and the steps
+// read takes after it.
+func (g *given) rowAfter(read nameRead) (table *tree.Rows, rest []tree.PathStep) {
+	steps := g.stepsOf(read.a)
+	last, table := lastRowAfter(steps, drawAt(steps, g.drawn, g.from))
+	return table, steps[last+1:]
 }
 
 // tableHeld is the table whose row g gives. Two reads that draw down from the name's row print from
@@ -233,14 +284,69 @@ func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
 	return weights, bounds
 }
 
-// redrawTogether is whether two of reads print from one row that a step down draws after a step
-// up to a parent row, past the name's draw. Such a row is drawn once for its level, so the two may
-// print from one draw that the name's row doesn't fix. Two reads that share only the levels before
-// it read rows the name's row fixes.
-func (g *given) redrawTogether(reads []nameRead) bool {
+// chain is the rows a read draws by steps down that follow one another, each row under the one
+// before: at is the level of the row the first step starts from, low the table of the last row, and
+// down the generations from that first row's table to low. A step down may pass a table, and it
+// then draws a row of that table too.
+type chain struct {
+	at, down int
+	low      *tree.Rows
+}
+
+// chains is the chains read draws past its name's row. A step down that follows a step up starts a
+// chain, as the first step down does: a draw then draws afresh under the row stepped up to.
+func chains(read nameRead) []chain {
+	var out []chain
+	fresh := true
+	for _, s := range ownSteps(read) {
+		switch s.Kind {
+		case tree.StepParent:
+			fresh = true
+		case tree.StepChild:
+			if fresh {
+				out = append(out, chain{at: s.At})
+			}
+			fresh = false
+			out[len(out)-1].down += s.Down
+		case tree.StepDraw:
+			if !fresh {
+				out[len(out)-1].low = s.From
+			}
+		}
+	}
+	return out
+}
+
+// ownSteps is the steps read takes from its name's row. The steps before them bind the name, and
+// every read of the name shares those: they end at the level the name holds, where no step of
+// theirs steps up or down.
+func ownSteps(read nameRead) []tree.PathStep {
+	steps, bound := read.a.Steps(), read.a.Bound()
+	at := slices.IndexFunc(steps, func(s tree.PathStep) bool {
+		return s.At >= bound && (s.Kind == tree.StepChild || s.Kind == tree.StepParent)
+	})
+	if at < 0 {
+		return nil
+	}
+	return steps[at:]
+}
+
+// meets is whether c and other, chains of two reads that share the level c starts at, draw a row
+// of one table. A pick keeps one row of each table for the chains that start at one level, so the
+// two reads then print from one row, or from rows under it.
+func (c chain) meets(other chain) bool {
+	shared := generations(c.low, tableAbove(c.low, other.low))
+	return c.at == other.at && shared >= 0 && shared < c.down
+}
+
+// drawTogether is whether two of reads print from one row, or from rows under one row, that a
+// chain draws from a level past past, save a read that weighs as certain beside the earlier one.
+// No row of the name's table fixes such a row where its chain follows a step up, and the row a
+// selector gives a name fixes no row under it.
+func drawTogether(reads []nameRead, past int) bool {
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
-			if at, ok := g.redrawAt(earlier); ok && sharedLevels(later.levels, earlier.levels) > at {
+			if !later.within(earlier) && sharesAChain(later, earlier, past) {
 				return true
 			}
 		}
@@ -248,22 +354,17 @@ func (g *given) redrawTogether(reads []nameRead) bool {
 	return false
 }
 
-// redrawAt is the level of the first row that read draws by a step down after a step up, past the
-// name's draw. ok is unset where it draws none so. A draw that follows a step up alone is of the
-// parent row, which the name's row fixes.
-func (g *given) redrawAt(read nameRead) (level int, ok bool) {
-	steps := g.stepsOf(read.a)
-	after := steps[drawAt(steps, g.drawn, g.from)+1:]
-	stepped := false
-	for i, s := range after {
-		switch {
-		case s.Kind == tree.StepParent:
-			stepped = true
-		case s.Kind == tree.StepChild && stepped:
-			return after[i+1].At, true
+// sharesAChain is whether a chain of read meets one of other at a level past past that both reads
+// pass.
+func sharesAChain(read, other nameRead, past int) bool {
+	shared := sharedLevels(read.levels, other.levels)
+	theirs := chains(other)
+	for _, c := range chains(read) {
+		if c.at > past && c.at < shared && slices.ContainsFunc(theirs, c.meets) {
+			return true
 		}
 	}
-	return 0, false
+	return false
 }
 
 // weightedPicks is a pick for each row whose weight is above 0, with its share of the weights, or
