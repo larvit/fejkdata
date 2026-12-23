@@ -509,6 +509,8 @@ func oddsTables(t *testing.T) string {
 		"duplex.tsv":          "code\tone\ttwo\tw\nP\ta\tx\t9\nQ\td\t7\t1\n",
 		"tail.json":           `{"rows":"tail.tsv","format":"{one}{two}","parent":"region","weight":"w"}`,
 		"tail.tsv":            "one\ttwo\tregion\tw\nx\ty\tA\t5\na\tx\tB\t3\nd\t7\tB\t1\n",
+		"tip.json":            `{"rows":"tip.tsv","format":"{one}{/end}","parent":"region"}`,
+		"tip.tsv":             "one\tregion\na\tA\nd\tB\nb\tB\n",
 		"tailed.json":         `{"rows":"tailed.tsv","format":"{one}{/end}","weight":"w"}`,
 		"tailed.tsv":          "one\tw\na\t3\nb\t1\n",
 		"end.json":            `["x","Z"]`,
@@ -799,6 +801,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"the texts containing a name left out, which prints two columns of a selected row":                                          {`{v as k}{w where not containing k}`, `,"v":["{/duplex[P]}",{"format":"{/duplex[Q]}","weight":3}],"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
 		"the texts containing a name left out, which prints two columns of a row drawn under another":                               {`{/region[B].tail as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
 		"the texts containing a name left out, which prints a row's column beside another draw":                                     {`{/tailed as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, which prints a drawn row's column beside another draw, under another row":            {`{/region[B].tip as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, bound to a field that weighted items hold":                                           {`{v.x as k}{w where not containing k}`, `,"v":[{"format":"q","x":"a","weight":5},{"format":"q","x":"x","weight":2},{"format":"q","x":"Z"}],"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
 		"the texts containing a name left out, whose cell reads another row of its table":                                           {`{/hop[P].to as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
 		"the texts containing a name left out, which prints two columns of a row beside another draw":                               {`{/paired as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, false, true},
 		"the texts containing a name left out, one of whose values binds a name nothing prints":                                     {`{v as k}{w where not containing k}`, `,"v":[{"format":"{a as q}{u}","a":["p","q"],"u":{"format":"{q}","repeat":0}},"a"],"w":["ax","b"]`, false, true},
@@ -1192,6 +1196,12 @@ func TestUniqueColumnListsNoNameOfTooMuchText(t *testing.T) {
 		"a draw beside the text": func(shared string) float64 {
 			return weighedBytes(t, longTextColumn(`{"format":"`+shared+`{a}","a":`+wordList("a", 2000)+`}`))
 		},
+		"a draw before the text": func(shared string) float64 {
+			return weighedBytes(t, longTextColumn(`{"format":"{a}`+shared+`","a":`+wordList("a", 2000)+`}`))
+		},
+		"a draw beside the text or a short one": func(shared string) float64 {
+			return weighedBytes(t, longTextColumn(`{"format":"{x}{a}","x":["`+shared+`","y"],"a":`+wordList("a", 2000)+`}`))
+		},
 		"a table's rows beside the text": func(shared string) float64 {
 			g := newGenerator(t, writeFiles(t, map[string]string{
 				"wide.json": `{"rows":"wide.tsv","format":"` + shared + `{one}{two}"}`,
@@ -1203,6 +1213,19 @@ func TestUniqueColumnListsNoNameOfTooMuchText(t *testing.T) {
 		if short, long := load("x"), load(strings.Repeat("x", 50000)); long > short+20e6 {
 			t.Errorf("%s: a clause of a name whose texts share 50 000 characters allocates %.0f bytes, and one whose texts share one %.0f, want at most 20 MB more", name, long, short)
 		}
+	}
+}
+
+// TestUniqueColumnListsANameOfManyRows gives a clause a name that prints two columns of 300 rows. No
+// text of the clause contains one, so each is as likely as the rest.
+func TestUniqueColumnListsANameOfManyRows(t *testing.T) {
+	rows := "one\ttwo\n"
+	for i := range 300 {
+		rows += fmt.Sprintf("a%d\tlonger\n", i)
+	}
+	g := newGenerator(t, writeFiles(t, map[string]string{"pair.json": `{"rows":"pair.tsv","format":"{one}{two}"}`, "pair.tsv": rows}))
+	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/pair as k}{w where not containing k}","w":`+wordList("b", 50)+`,"unique":true}`, 5)); err != nil {
+		t.Error(err)
 	}
 }
 
