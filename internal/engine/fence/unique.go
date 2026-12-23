@@ -57,7 +57,10 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it, or
 // by a bound no lower than those odds, so the likeliest paths never weigh less than a draw gives
-// them. Each kind of read has its own rule:
+// them, save in two cases. Reads that step up with ".." from a row a selector fixed may weigh as
+// separate draws of one row, until item 01a2a202-677b-75c6-8c57-893788a798f8. Paths that print one
+// text weigh as separate values, until item 01a2832c-0270-7578-a168-a5d3d5934810. Each kind of
+// read has its own rule:
 //   - A row is weighed as the read picks it: drawn over its table, selected, or stepped up to from
 //     a row. A row drawn under one of these weighs its share of the rows under its parent row.
 //   - A later read of a name weighs as certain where it draws only what earlier reads of the name
@@ -72,7 +75,7 @@ func WeighPool(n tree.Node) Pool {
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
-// than the share a draw gives those paths.
+// than the share a draw gives those paths, save in the cases WeighPool's doc names.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {

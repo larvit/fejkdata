@@ -22,7 +22,7 @@ type nameText struct {
 	odds float64
 }
 
-// maxTextNodes bounds the nodes that listing the texts of one read goes through.
+// maxTextNodes bounds the nodes and rows that listing the texts of one read goes through.
 const maxTextNodes = 1 << 16
 
 // textsOf lists the texts a, a read of a name, can print under the picks given. It lists none for a
@@ -47,7 +47,7 @@ type textList struct {
 	p     poolCount
 	texts []nameText
 	at    map[string]int // where each text is in texts
-	left  int            // the nodes it may still go through
+	left  int            // the nodes and rows it may still go through
 }
 
 func (l *textList) add(text string, odds float64) {
