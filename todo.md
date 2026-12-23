@@ -18,8 +18,7 @@
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 01a2a025-66ef-72b6-bbac-0866c21c74a7 | 0.10.0 |  |  | **Return a template object that `JSON.stringify` refuses from the npm package's `records` as an error of the kind `misuse`, today `other`.** | 2 | 1 | 2 | 3 | 3 | 6 by 3 | 12.6 |
-| 01a28873-74ee-72cb-9bef-b8702934dc5e | 0.10.0 |  | owner | **Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.** | 4 | 2 | 3 | 7 | 7 | code health by 2 | 5.9 |
-| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 | 01a28873-74ee-72cb-9bef-b8702934dc5e | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
+| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -438,30 +437,6 @@ Touches:
 - `npm-package/render.test.js`
 - `npm-package/README.md`: `## Results and errors`
 - `CHANGELOG.md`: `## Unreleased`
-
-### 01a28873-74ee-72cb-9bef-b8702934dc5e. Return a result object from every call of the npm and Python packages, holding the value, the warnings and any error, so no call throws for a refusal.
-
-The human decided on 2026-12-18 that a call of a fejkdata package returns everything through one path: one typed result that names every outcome, and no thrown error where a return can carry it. Code that flows one way is easier to understand. It is the technical principle "Handle errors explicitly, as values", applied to the packages' public calls, and `AGENTS.md`'s project principles state it.
-
-Today the npm package throws a `FejkdataError` with a `kind`, and the Python package raises a `FejkdataError` with a `returncode`. Two decisions record that: "The npm package's API is `load({ data, files })` ..." and "The Python package is a wheel per platform ...". Both followed their language's convention, which the human's decision now outranks for these calls.
-
-Make each call of both packages return a result object: `render`, `fake`, `records` and `paths` in npm, with `load`, and `render` and `paths` in Python. The object holds the call's value, a list of warnings and an optional error, and the error keeps what `FejkdataError` carries today: the message, and the `kind` or the `returncode`. The npm package also throws a `TypeError` for a wrong argument today, such as a `data` that is no array, in `load`, `isTemplate` and the other calls: return that as an error of the result object too, so a call has one channel. No call throws, not even for a state the package can't recover from: a WebAssembly program that doesn't start in npm, or a binary that doesn't run in Python, is an error of the result too. The list of warnings is empty until item 01a2832c-0270-7578-a168-a5d3d5934810 adds the first warning.
-
-Bench the spelling of the object's fields with readers seated as the packages' users, as the working loop asks. Revise the two decisions. The change breaks every caller of both packages, so the `CHANGELOG.md` entry names the old call and its replacement, as `AGENTS.md` asks.
-
-The Go library keeps Go's own form, a value and an `error`. Item 01a2889e-8e38-7201-914f-f124085d7731 ends its panics.
-
-Touches:
-
-- `README.md`: `### JavaScript and TypeScript tests`, `### Python tests`
-- `npm-package/README.md`
-- `npm-package/index.d.ts`
-- `npm-package/index.js`
-- `npm-package/render.test.js`
-- `npm-package/wasm/main.go`
-- `python-package/README.md`
-- `python-package/fejkdata/__init__.py`
-- `python-package/render_test.py`
 
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
 
