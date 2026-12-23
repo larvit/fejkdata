@@ -14,11 +14,12 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  | decision | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 4 | 2 | 2 | 6 | 4 | 6 by 1, code health by 1 | 19.5 |
+| 01a2832c-000e-7774-a933-51eee09fca62 | 0.10.0 |  |  | **Weigh at load together the reads of one name that draw at different levels, so a unique column that reads a name twice is weighed as render draws it.** | 4 | 2 | 2 | 6 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 | 01a2832c-000e-7774-a933-51eee09fca62 | decision | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
+| 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
@@ -465,6 +466,15 @@ Touches:
 Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
 
 This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
+
+### 01a2a202-677b-75c6-8c57-893788a798f8. Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.
+
+Found by a probe in the chunk of the item that weighs one name's reads together at load, and the same on `main` before it. With the tables of `oddsTables` in `unique_pool_count_test.go` (`mem` and `sib` under `grp`):
+
+- `{/mem as t}{t..grp.sib}{t..grp.sib.name}` and `{/mem..grp as t}{t.sib}{t.sib.name}` fail mid-render with `fejkdata: internal error: no row of sib is pinned` (`rows.Pins.MustRow`, reached from `renderEnv.at` through `namedPick.renderAt` and `readUnder`). The same two reads in the other order render. That breaks goal 6.4.
+- Where a row is pinned, the second read prints that row, not a newly drawn one: `{/mem[m2] as t}{t..grp.mem}{t..grp.mem.name}` prints only `m2 m2`. The load weighs a unique column of such reads as two draws (1.5 against 0.75 printed), so it judges the column too kindly.
+
+Done when both reads render in either order, the test compares them with seeded draws, and a unique column of them is weighed no kinder than render prints. Decide first, against the decision "`..` steps up to the parent row, and a step down after it draws afresh, or once per name's pick", which of the two the second read should print: the row the first read drew, or a new one.
 
 ### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
 
