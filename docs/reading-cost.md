@@ -4865,3 +4865,24 @@ Read most (opens and searches):
 - `data/en_US/address.json` 1
 - `data/sv_SE/email.json` 1
 - `docs/score-anchors.md` 1
+
+## Reading cost, chunk db811b208924, finished 2026-12-23T01:35:43Z
+
+41705 new input tokens before the first commit.
+
+## Reading cost, chunk 39e7393b0895, finished 2026-12-23T02:08:27Z
+
+107328 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `npm-package/index.js` 6
+- `npm-package/render.test.js` 5
+- `npm-package/index.d.ts` 4
+- `python-package/fejkdata/__init__.py` 4
+- `python-package/render_test.py` 4
+- `README.md` 3
+- `npm-package/README.md` 3
+- `python-package/README.md` 3
+- `docs/score-anchors.md` 1
+- `npm-package/wasm/main.go` 1
