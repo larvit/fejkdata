@@ -34,7 +34,7 @@ type weighing struct {
 	// children is the rows of a table under each row of its parent table, for each table a count
 	// read from a given row.
 	children map[*tree.Rows][][]int
-	// clauseWork is the texts that weighing where clauses case by case may still go through.
+	// clauseWork is what is left of maxClauseWork.
 	clauseWork int
 }
 
@@ -84,7 +84,8 @@ func (w *weighing) weighsCertain(read nameRead) bool {
 // besideClause is whether read and a read made before are of one name, and a where clause makes one
 // of the two. The clause that reads a name first weighs its texts by the odds of what the name
 // prints, so what depends on the name after it weighs as certain. Under a pick given of the name,
-// the clause weighs its texts for that pick, or as a bound, and nothing after it needs to.
+// the clause weighs its texts for that pick, or as a bound, so the reads after it don't have to
+// weigh as certain.
 func (w *weighing) besideClause(read nameRead) bool {
 	return w.names != nil && w.given.of(read) == nil && slices.ContainsFunc(w.names.order, func(earlier nameRead) bool {
 		return earlier.b == read.b && (earlier.inClause() || read.inClause())
@@ -130,7 +131,7 @@ type namesRead struct {
 // the pick it passes. draws is the deepest of them where it draws, or len(levels) where its leaf
 // renders a draw below them all; up is the deepest where it steps up to a parent row. Each is -1
 // where the read does neither. clauseWork is 0 for a read that prints. For a read a where clause
-// makes, it is the texts that weighing the clause goes through, those of every clause that makes
+// makes, it is the work of weighing the clause in one case, that of every clause that makes
 // the same read added up, maxClauseWork at most.
 type nameRead struct {
 	a          tree.Read
@@ -189,7 +190,8 @@ func (read nameRead) within(earlier nameRead) bool {
 }
 
 // sharesPick is whether read has to be weighed together with earlier, an earlier read of its name
-// and member: where neither prints for the other. A read a where clause makes prints nothing.
+// and member: where neither prints for the other. A read that a where clause makes doesn't
+// print anything.
 func (read nameRead) sharesPick(earlier nameRead) bool {
 	return read.inClause() || earlier.inClause() || !read.within(earlier)
 }
@@ -218,7 +220,8 @@ func (read nameRead) same(other nameRead) bool {
 	return read.b == other.b && read.member == other.member && read.inClause() == other.inClause() && slices.Equal(read.levels, other.levels)
 }
 
-// covers is whether a read that prints, made before read, weighs it as certain, where read prints.
+// covers is whether an earlier read weighs read as certain. Both must print: a read that a where
+// clause makes neither covers nor is covered.
 func (r *namesRead) covers(read nameRead) bool {
 	return r != nil && slices.ContainsFunc(r.order, func(earlier nameRead) bool {
 		return earlier.b == read.b && earlier.member == read.member && !read.sharesPick(earlier)
