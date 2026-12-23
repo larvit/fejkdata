@@ -12,7 +12,8 @@ import (
 
 // maxClauseWork bounds the work of weighing the where clauses in one phase of a count: listing the
 // texts of the names a clause reads, caseWork for each case it is weighed in, and the parts
-// leftOutByEach cuts texts into.
+// leftOutByEach cuts texts into. A clause that needs more than what is left is weighed in one case, its
+// worst, which still goes through the clause's texts.
 const maxClauseWork = 1 << 21
 
 // clauseBudget is what is left of maxClauseWork in one phase of a count. A count has up to three
@@ -252,7 +253,7 @@ func (p poolCount) leftOutByEach(s *passing, names nameTexts) (by map[string]*le
 			continue
 		}
 		text := x.Texts()[s.from+i]
-		if !p.clauseWork.take(len(text) * len(sizes)) {
+		if !p.clauseWork.take(lookUpWork(text, sizes)) {
 			return nil, false
 		}
 		for one := range heldIn(text, sizes, by) {
@@ -274,6 +275,17 @@ func byText(texts []nameText) (by map[string]*leftOutBy, sizes map[int]bool) {
 		}
 	}
 	return by, sizes
+}
+
+// lookUpWork is the work of heldIn, in the unit of maxClauseWork: the text's length for each size, and
+// for each part it looks up, one unit per 16 bytes, since a look-up reads the whole part.
+func lookUpWork(text string, sizes map[int]bool) int {
+	const bytesPerUnit = 16
+	work := len(text) * len(sizes)
+	for size := range sizes {
+		work += max(0, len(text)-size+1) * (size / bytesPerUnit)
+	}
+	return work
 }
 
 // heldIn is those of by that text holds, whose texts are as long as one of sizes.

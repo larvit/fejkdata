@@ -70,6 +70,9 @@ func (w *valueWalk) walkLeaves(leaves []tree.Node, odds []float64, weight float6
 	if len(leaves) == 0 {
 		return errors.New("the load resolves the path only in a run")
 	}
+	if len(leaves) > w.name.left {
+		return w.name.spend(len(leaves))
+	}
 	var cum []float64
 	total := 0.0
 	for _, o := range odds {
