@@ -42,9 +42,10 @@ func (l textList) paidBy(b *workBudget, more int) bool {
 	return true
 }
 
-// always is the one text a prints, and false where it may print another, prints a null, or has no list.
+// always is the one text a prints, and false where it may print another or has no list. A null's text
+// is the empty one.
 func (a Pool) always() (text string, one bool) {
-	if a.varies() || len(a.texts.texts) != 1 || a.texts.texts[0].null {
+	if a.varies() || len(a.texts.texts) != 1 {
 		return "", false
 	}
 	return a.texts.texts[0].text, true
@@ -129,6 +130,9 @@ func (p poolCount) rewritten(a Pool, rewrite func(string) string) Pool {
 
 // asCertain is a weighed as one value, which an earlier read may have fixed.
 func (a Pool) asCertain() Pool {
+	if _, one := a.always(); one {
+		return a
+	}
 	a.odds, a.texts = certain, textList{}
 	return a
 }
