@@ -1871,9 +1871,9 @@ How a run keeps the rows apart depends on the column:
   reads of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
   do, in three cases. A run wrote the name's table. The two reads share a draw under the
   name's own that the load doesn't follow: a row drawn under the row a selector gave the name,
-  a row drawn after a `..`, or two such rows or items side by side. Or the picks of the
-  column's names, their rows and items, make more than 65 536 combinations. So
-  it may refuse a run of such a column that would have finished.
+  a row drawn after a `..`, or two rows or two items under the name's own, each read twice.
+  Or the picks of the column's names, their rows and items, make more than 65 536
+  combinations. So it may refuse a run of such a column that would have finished.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.

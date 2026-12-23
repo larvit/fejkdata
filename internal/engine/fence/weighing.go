@@ -158,7 +158,7 @@ func rendersADraw(n tree.Node) bool {
 // step up from it to a parent row: earlier then printed a value of the row read prints from. A
 // read whose leaf renders a draw is never certain so, since it draws below the levels it passes.
 // Weighing read as certain can only raise the share its pool's likeliest values hold. Any other
-// read weighs as a draw of its own.
+// read is weighed together with the earlier reads, as WeighPool's doc says.
 func (read nameRead) within(earlier nameRead) bool {
 	shared := sharedLevels(read.levels, earlier.levels)
 	printsWithin := shared == len(earlier.levels) && (shared == len(read.levels) || earlier.keeps(read))
