@@ -1,13 +1,13 @@
 package fence
 
 import (
-	"fmt"
 	"math"
 	"reflect"
 
 	"github.com/larvit/fejkdata/internal/datatype"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
@@ -16,7 +16,7 @@ func (g *GoStruct) checkFields() error {
 	proof := &valueProof{}
 	for _, c := range g.Record.Columns() {
 		sf, _ := g.Type.FieldByName(c.Name())
-		if err := proof.checkField(g.Label+"."+c.Name(), sf.Type, c.Field()); err != nil {
+		if err := proof.checkField(g.Place.Field(c.Name()), sf.Type, c.Field()); err != nil {
 			return err
 		}
 	}
@@ -25,30 +25,30 @@ func (g *GoStruct) checkFields() error {
 
 // checkField rejects a column a field of Go type ft cannot fill: a datatype other than the one the
 // Go type sets, a null outside a pointer, or a value its kind's datatype or range refuses.
-func (p *valueProof) checkField(label string, ft reflect.Type, column tree.Node) error {
+func (p *valueProof) checkField(at mistakes.Place, ft reflect.Type, column tree.Node) error {
 	elem := ft
 	if ft.Kind() == reflect.Pointer {
 		elem = ft.Elem()
 	}
 	kind := FieldKinds[elem.Kind()]
 	items, _ := load.ColumnItems(column)
-	if err := refuseDeclaredDatatype(label, ft, kind, items); err != nil {
+	if err := refuseDeclaredDatatype(at, ft, kind, items); err != nil {
 		return err
 	}
 	if ft.Kind() != reflect.Pointer && !p.proveColumn(column).NeverNull {
-		return fmt.Errorf("%s: its tag can draw null, which %s cannot hold; make it *%s", label, ft, ft)
+		return at.Errorf(": its tag can draw null, which %s cannot hold; make it *%s", ft, ft)
 	}
 	if kind.Datatype == datatype.String {
 		return nil
 	}
-	return p.checkFieldValues(label, ft, elem.Kind(), items)
+	return p.checkFieldValues(at, ft, elem.Kind(), items)
 }
 
 // refuseDeclaredDatatype rejects an item that declares a datatype other than the one ft's kind sets.
-func refuseDeclaredDatatype(label string, ft reflect.Type, kind FieldKind, items []*tree.Template) error {
+func refuseDeclaredDatatype(at mistakes.Place, ft reflect.Type, kind FieldKind, items []*tree.Template) error {
 	for _, it := range items {
 		if it.DataType() != nil && *it.DataType() != kind.Datatype {
-			return fmt.Errorf("%s: its Go type %s sets the datatype %s; drop \"datatype\"", label, ft, kind.Datatype)
+			return at.Errorf(": its Go type %s sets the datatype %s; drop \"datatype\"", ft, kind.Datatype)
 		}
 	}
 	return nil
@@ -56,15 +56,15 @@ func refuseDeclaredDatatype(label string, ft reflect.Type, kind FieldKind, items
 
 // checkFieldValues rejects an item that a field of Go type ft, of the non-string kind k, cannot
 // hold: one not proven of k's datatype, or not proven within k's range.
-func (p *valueProof) checkFieldValues(label string, ft reflect.Type, k reflect.Kind, items []*tree.Template) error {
+func (p *valueProof) checkFieldValues(at mistakes.Place, ft reflect.Type, k reflect.Kind, items []*tree.Template) error {
 	kind := FieldKinds[k]
 	for _, it := range items {
 		v := p.proveColumnItem(it)
 		if reason := v.Is[kind.Datatype].Doubt(); reason != "" {
-			return fmt.Errorf("%s (%s): %s", label, ft, reason)
+			return at.Errorf(" (%s): %s", ft, reason)
 		}
 		if !kind.holds(v) {
-			return fmt.Errorf("%s (%s): %q is not proven within %s; narrow it to that range, or make the field %s", label, ft, it.Format(), k, kind.wider)
+			return at.Errorf(" (%s): %q is not proven within %s; narrow it to that range, or make the field %s", ft, it.Format(), k, kind.wider)
 		}
 	}
 	return nil

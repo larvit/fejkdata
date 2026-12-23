@@ -1,10 +1,9 @@
 package fence
 
 import (
-	"fmt"
-
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // RenderCounts holds, per node, the renders its costliest path down multiplies to, its own
@@ -31,9 +30,9 @@ func (m RenderCounts) renderCount(n tree.Node) int {
 // RepeatCheck bounds the renders a repeat multiplies to along any root-to-leaf
 // path, so nested repeats cannot build what one repeat may not.
 // docs/decisions.md#the-repeat-cap-bounds-renders-not-bytes
-func RepeatCheck(label string, n tree.Node, mem RenderCounts) error {
+func RepeatCheck(at mistakes.Place, n tree.Node, mem RenderCounts) error {
 	if t, ok := n.(*tree.Template); ok && t.Repeat() > 1 && mem.renderCount(n) > load.MaxRepeat {
-		return fmt.Errorf("%s: repeat %d multiplies to %d renders along one path, above the maximum %d", label, t.Repeat(), mem.renderCount(n), load.MaxRepeat)
+		return at.Errorf(": repeat %d multiplies to %d renders along one path, above the maximum %d", t.Repeat(), mem.renderCount(n), load.MaxRepeat)
 	}
 	return nil
 }
@@ -50,7 +49,7 @@ func checkNoCycles(s NodeSet) error {
 		black = 2
 	)
 	inSet := map[tree.Node]bool{}
-	_ = s(func(_ string, n tree.Node) error {
+	_ = s(func(_ mistakes.Place, n tree.Node) error {
 		inSet[n] = true
 		if t, isTable := n.(*tree.Table); isTable {
 			inSet[t.RowNode()] = true // a selector lands on it, and Contained lists it nowhere
@@ -58,25 +57,25 @@ func checkNoCycles(s NodeSet) error {
 		return nil
 	})
 	color := map[tree.Node]int{}
-	var visit func(n tree.Node, label string) error
-	visit = func(n tree.Node, label string) error {
+	var visit func(n tree.Node, at mistakes.Place) error
+	visit = func(n tree.Node, at mistakes.Place) error {
 		if !inSet[n] {
 			return nil // loaded before these nodes and proven then, so it never reaches back into it
 		}
 		switch color[n] {
 		case grey:
-			return fmt.Errorf("reference cycle: %s", label)
+			return at.ErrorAfter("reference cycle: ")
 		case black:
 			return nil
 		}
 		color[n] = grey
 		for _, e := range tree.RenderEdges(n) {
-			if err := visit(e.To, label+" -> "+e.Label); err != nil {
+			if err := visit(e.To, at.Rendering(e.Label)); err != nil {
 				return err
 			}
 		}
 		color[n] = black
 		return nil
 	}
-	return s(func(label string, n tree.Node) error { return visit(n, label) })
+	return s(func(at mistakes.Place, n tree.Node) error { return visit(n, at) })
 }

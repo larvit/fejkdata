@@ -1,17 +1,16 @@
 package engine
 
 import (
-	"fmt"
-
 	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 func siteNodes(sites []categorySite) fence.NodeSet {
-	return func(fn func(label string, n tree.Node) error) error {
+	return func(fn func(at mistakes.Place, n tree.Node) error) error {
 		for _, s := range sites {
-			if err := load.EachNode(s.n, s.path, fn); err != nil {
+			if err := load.EachNode(s.n, s.place(), fn); err != nil {
 				return err
 			}
 		}
@@ -19,8 +18,8 @@ func siteNodes(sites []categorySite) fence.NodeSet {
 	}
 }
 
-func inlineNodes(n tree.Node, label string) fence.NodeSet {
-	return func(fn func(label string, m tree.Node) error) error { return load.EachNode(n, label, fn) }
+func inlineNodes(n tree.Node, at mistakes.Place) fence.NodeSet {
+	return func(fn func(at mistakes.Place, m tree.Node) error) error { return load.EachNode(n, at, fn) }
 }
 
 // pipeline is the one load pipeline, run over a set of nodes and the finds the compile of those nodes began;
@@ -65,7 +64,7 @@ func linkTables(sites []categorySite) error {
 	for _, s := range sites {
 		if t, isTable := s.n.(*tree.Table); isTable {
 			if err := load.LinkTable(t, s.in.Children()); err != nil {
-				return fmt.Errorf("%s: %w", s.path, err)
+				return s.place().Errorf(": %w", err)
 			}
 		}
 	}
@@ -77,9 +76,9 @@ func linkTables(sites []categorySite) error {
 func resolveCategoryTemplates(sites []categorySite, root map[string]tree.Node, l *tree.LoadFinds) ([]load.TemplateSite, error) {
 	var ts []load.TemplateSite
 	for _, s := range sites {
-		if err := load.EachNode(s.n, s.path, func(label string, n tree.Node) error {
+		if err := load.EachNode(s.n, s.place(), func(at mistakes.Place, n tree.Node) error {
 			if t, isTemplate := n.(*tree.Template); isTemplate {
-				ts = append(ts, load.TemplateSite{Template: t, Folder: s.dir, Label: label})
+				ts = append(ts, load.TemplateSite{Template: t, Folder: s.dir, Place: at})
 			}
 			return nil
 		}); err != nil {

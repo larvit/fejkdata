@@ -10,6 +10,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/invariant"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 func TestDisagreementRefusesTwoTextItems(t *testing.T) {
@@ -18,7 +19,7 @@ func TestDisagreementRefusesTwoTextItems(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := load.ResolveInlineTemplates(n, "template", nil, l); err != nil {
+	if _, err := load.ResolveInlineTemplates(n, mistakes.Place{Root: "template"}, nil, l); err != nil {
 		t.Fatal(err)
 	}
 	l.Finish()

@@ -1,7 +1,6 @@
 package engine
 
 import (
-	"fmt"
 	"reflect"
 
 	"github.com/larvit/fejkdata/internal/datatype"
@@ -16,17 +15,18 @@ import (
 // and proves each column holds only what its field's Go type can. A failed lazy load matches
 // ErrLoad.
 func LoadStruct(root *tree.Folder, t reflect.Type, label string, tags map[string]jsonvalue.Value) (Record, error) {
+	at := mistakes.Place{Root: label}
 	l := tree.NewLoadFinds()
 	n, err := load.CompileStruct(tags, l)
 	if err != nil {
-		return Record{}, mistakes.Prefix(label, err)
+		return Record{}, at.Prefix(err)
 	}
-	if err := loadInline(root, n, l, label, &fence.GoStruct{Label: label, Type: t, Record: n}); err != nil {
+	if err := loadInline(root, n, l, at, &fence.GoStruct{Place: at, Type: t, Record: n}); err != nil {
 		return Record{}, noDataNote(root, err)
 	}
 	record, err := recordOf(n)
 	if err != nil {
-		return Record{}, fmt.Errorf("%s: %w", label, err)
+		return Record{}, at.Errorf(": %w", err)
 	}
 	return Record{template: record}, nil
 }

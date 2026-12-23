@@ -2,7 +2,6 @@
 package names
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/larvit/fejkdata/internal/engine/load"
@@ -16,7 +15,7 @@ func RefuseReads(ts []load.TemplateSite) error {
 	for _, s := range ts {
 		for _, r := range load.NamedReads(s.Template.Compiled()) {
 			if err := checkNameRead(s.Template, r.Read, names); err != nil {
-				return fmt.Errorf("%s: token {%s}: %w", s.Label, r.Op.Token().Body, err)
+				return s.Place.Errorf(": token {%s}: %w", r.Op.Token().Body, err)
 			}
 		}
 	}

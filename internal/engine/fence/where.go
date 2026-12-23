@@ -16,7 +16,7 @@ func refuseFilteredTails(ts []load.TemplateSite) error {
 	for _, s := range ts {
 		for _, r := range load.NamedReads(s.Template.Compiled()) {
 			if r.Read.Named().Values() != nil && len(r.Read.Tail()) > 0 {
-				return fmt.Errorf("%s: token {%s}: name %q holds a filtered draw, which is read whole: {%s}", s.Label, r.Op.Token().Body, r.Read.Head(), r.Read.Head())
+				return s.Place.Errorf(": token {%s}: name %q holds a filtered draw, which is read whole: {%s}", r.Op.Token().Body, r.Read.Head(), r.Read.Head())
 			}
 		}
 	}
@@ -50,7 +50,7 @@ func refuseSelfReadIn(s load.TemplateSite, o tree.Op) error {
 		if a.Named() != b {
 			via = fmt.Sprintf(", and drawing %q reads %q", a.Head(), b.Name())
 		}
-		return fmt.Errorf("%s: token {%s}: its where clause reads %q%s, the name it binds, so the draw would read itself; bind what the clause reads to another name", s.Label, o.Token().Body, a.Head(), via)
+		return s.Place.Errorf(": token {%s}: its where clause reads %q%s, the name it binds, so the draw would read itself; bind what the clause reads to another name", o.Token().Body, a.Head(), via)
 	}
 	return nil
 }
@@ -115,7 +115,7 @@ func proveDrawLengths(ts []load.TemplateSite) error {
 				continue
 			}
 			if err := p.proveEveryDrawPasses(); err != nil {
-				return fmt.Errorf("%s: token {%s}: %w", s.Label, o.Token().Body, err)
+				return s.Place.Errorf(": token {%s}: %w", o.Token().Body, err)
 			}
 		}
 	}

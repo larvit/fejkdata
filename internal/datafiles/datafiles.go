@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/larvit/fejkdata/internal/grammar"
@@ -170,21 +171,21 @@ func (s Source) compileFile(dir []string, file string, rows *rowsFiles, compile 
 	if !strings.HasSuffix(file, ".json") {
 		return false, nil
 	}
-	label := s.labelled(dir, file)
 	name := strings.TrimSuffix(file, ".json")
+	at := mistakes.Place{Root: strings.Join(append(slices.Clone(dir), name), "."), File: s.labelled(dir, file)}
 	if err := grammar.CheckIdentifier(name); err != nil {
-		return false, fmt.Errorf("%s: category %w", label, err)
+		return false, at.Errorf(": category %w", err)
 	}
 	b, err := fs.ReadFile(s.fsys, s.filePath(dir, file))
 	if err != nil {
-		return false, fmt.Errorf("%s: %w", label, err)
+		return false, at.Errorf(": %w", err)
 	}
 	raw, err := jsonvalue.Decode(b)
 	if err != nil {
-		return false, fmt.Errorf("%s: %w", label, err)
+		return false, at.Errorf(": %w", err)
 	}
 	if err := compile(Category{Folders: dir, Name: name, JSON: raw, rows: rows}); err != nil {
-		return false, mistakes.Prefix(label, err)
+		return false, at.Prefix(err)
 	}
 	return true, nil
 }

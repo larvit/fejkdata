@@ -10,16 +10,17 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/fence/names"
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // NodeSet is the set of nodes one fence covers, walked by calling it with fn.
-type NodeSet = func(fn func(label string, n tree.Node) error) error
+type NodeSet = func(fn func(at mistakes.Place, n tree.Node) error) error
 
 // GoStruct is the Go struct a record was loaded for. Each field of Type sets the datatype of
-// its column of Record, which a datatype option sets in a record loaded from data. Label names
+// its column of Record, which a datatype option sets in a record loaded from data. Place names
 // the struct in an error.
 type GoStruct struct {
-	Label  string
+	Place  mistakes.Place
 	Type   reflect.Type
 	Record *tree.Template
 }
@@ -67,13 +68,13 @@ func Templates(ts []load.TemplateSite) error {
 func proveCallOperands(ts []load.TemplateSite) error {
 	proof := &valueProof{}
 	for _, s := range ts {
-		if err := proof.checkCalcs(s.Label, s.Template); err != nil {
+		if err := proof.checkCalcs(s.Place, s.Template); err != nil {
 			return err
 		}
-		if err := proveAddDays(s.Label, s.Template); err != nil {
+		if err := proveAddDays(s.Place, s.Template); err != nil {
 			return err
 		}
-		if err := proof.proveIDCalls(s.Label, s.Template); err != nil {
+		if err := proof.proveIDCalls(s.Place, s.Template); err != nil {
 			return err
 		}
 	}
@@ -85,7 +86,7 @@ func proveCallOperands(ts []load.TemplateSite) error {
 // reports every unique column it refuses.
 func checkNodes(s NodeSet) error {
 	mem := RenderCounts{}
-	if err := s(func(label string, n tree.Node) error { return RepeatCheck(label, n, mem) }); err != nil {
+	if err := s(func(at mistakes.Place, n tree.Node) error { return RepeatCheck(at, n, mem) }); err != nil {
 		return err
 	}
 	if err := s((&valueProof{}).checkDatatype); err != nil {
@@ -96,8 +97,8 @@ func checkNodes(s NodeSet) error {
 	}
 	p := newPoolCount(false)
 	var refused []error
-	_ = s(func(label string, n tree.Node) error {
-		refused = append(refused, p.checkUnique(label, n))
+	_ = s(func(at mistakes.Place, n tree.Node) error {
+		refused = append(refused, p.checkUnique(at, n))
 		return nil
 	})
 	return errors.Join(refused...)

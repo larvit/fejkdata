@@ -2,22 +2,23 @@ package fence
 
 import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
 // checkReadColumns runs check on the column of another category that each of items reads, and on
-// the choice of columns that an item of the column name of label reads through a choice.
-func checkReadColumns(label, name string, items []*tree.Template, check func(label, name string, column tree.Node) error) error {
+// the choice of columns that an item of its own column, the one called name, reads through a choice.
+func checkReadColumns(at mistakes.Place, name string, items []*tree.Template, check func(at mistakes.Place, name string, column tree.Node) error) error {
 	for _, it := range items {
 		r := it.ReadsColumn()
 		switch {
 		case r == nil:
 		case r.Category() != "":
-			if err := check(r.Category(), r.Field(), r.Column()); err != nil {
+			if err := check(mistakes.Place{Root: r.Category()}, r.Field(), r.Column()); err != nil {
 				return err
 			}
 		case r.Spread():
-			if err := check(label, name, r.Column()); err != nil {
+			if err := check(at, name, r.Column()); err != nil {
 				return err
 			}
 		}

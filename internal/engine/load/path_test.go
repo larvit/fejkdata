@@ -6,6 +6,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // compiled compiles a JSON fragment and resolves it against no data.
@@ -20,7 +21,7 @@ func compiled(t *testing.T, s string) tree.Node {
 	if err != nil {
 		t.Fatalf("compile %q: %v", s, err)
 	}
-	if _, err := ResolveInlineTemplates(n, "template", nil, l); err != nil {
+	if _, err := ResolveInlineTemplates(n, mistakes.Place{Root: "template"}, nil, l); err != nil {
 		t.Fatalf("resolve %q: %v", s, err)
 	}
 	l.Finish()

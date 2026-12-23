@@ -7,6 +7,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // CategoryReads is a category Compile compiles, and the path from the root of each reference its
@@ -99,7 +100,7 @@ func boundRefs(dir []string, nodes fence.NodeSet) map[string][][]string {
 }
 
 func eachTemplate(nodes fence.NodeSet, fn func(t *tree.Template)) {
-	_ = nodes(func(_ string, n tree.Node) error {
+	_ = nodes(func(_ mistakes.Place, n tree.Node) error {
 		if t, isTemplate := n.(*tree.Template); isTemplate {
 			fn(t)
 		}

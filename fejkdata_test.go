@@ -16,6 +16,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/fejktest"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 func withShipped() Option { return WithDataFS(data.Modules()...) }
@@ -134,7 +135,7 @@ func resolved(t *testing.T, s string) (tree.Node, error) {
 	if err != nil {
 		return nil, err
 	}
-	ts, err := load.ResolveInlineTemplates(n, "template", nil, l)
+	ts, err := load.ResolveInlineTemplates(n, mistakes.Place{Root: "template"}, nil, l)
 	if err != nil {
 		return n, err
 	}

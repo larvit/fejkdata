@@ -12,6 +12,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // Column is one drawn column of a record.
@@ -79,17 +80,18 @@ func RecordAt(s *drawstate.State, root *tree.Folder, path string) (Record, error
 	if err != nil {
 		return Record{}, err
 	}
+	at := mistakes.Place{Root: path}
 	_, n, tail, err := load.ResolveCategory(root.Children(), segments)
 	if err != nil {
-		return Record{}, noDataNote(root, fmt.Errorf("%s: %w", path, err))
+		return Record{}, noDataNote(root, at.Errorf(": %w", err))
 	}
 	var row render.Row
 	if t, isTable := n.(*tree.Table); isTable {
 		if n, row, err = tableRecord(s, t, tail); err != nil {
-			return Record{}, fmt.Errorf("%s: %w", path, err)
+			return Record{}, at.Errorf(": %w", err)
 		}
 	} else if len(tail) > 0 {
-		return Record{}, fmt.Errorf("%s descends into %q, a field; only a category-level template is a record", path, tail[0])
+		return Record{}, at.Errorf(" descends into %q, a field; only a category-level template is a record", tail[0])
 	}
 	return recordAtNode(path, segments, n, row)
 }
@@ -102,7 +104,7 @@ func recordAtNode(path string, segments []string, n tree.Node, row render.Row) (
 		return Record{}, NoColumnsError{Path: path, Reason: err, leaf: ns[len(ns)-1]}
 	}
 	if err != nil {
-		return Record{}, fmt.Errorf("%s %w", path, err)
+		return Record{}, mistakes.Place{Root: path}.Errorf(" %w", err)
 	}
 	return Record{template: record, row: row}, nil
 }

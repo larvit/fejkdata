@@ -8,6 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/fejktest"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 func TestAnOptionOfTheWrongKindIsNamedByItsJSONKind(t *testing.T) {
@@ -123,7 +124,7 @@ func TestEveryFormatCompilesAtResolve(t *testing.T) {
 			t.Errorf("%s compiled before resolve", format)
 		}
 	})
-	if _, err := load.ResolveInlineTemplates(n, "t", map[string]tree.Node{"w": w}, l); err != nil {
+	if _, err := load.ResolveInlineTemplates(n, mistakes.Place{Root: "t"}, map[string]tree.Node{"w": w}, l); err != nil {
 		t.Fatal(err)
 	}
 	eachTemplateFormatUnder(t, n, l, func(format string, has bool) {
@@ -135,10 +136,10 @@ func TestEveryFormatCompilesAtResolve(t *testing.T) {
 
 func eachTemplateFormatUnder(t *testing.T, n tree.Node, l *tree.LoadFinds, check func(format string, compiled bool)) {
 	t.Helper()
-	if err := load.EachNode(n, "t", func(label string, m tree.Node) error {
+	if err := load.EachNode(n, mistakes.Place{Root: "t"}, func(at mistakes.Place, m tree.Node) error {
 		if tm, ok := m.(*tree.Template); ok {
 			tl := l.Of(tm)
-			check(label+" "+tm.Format(), tl != nil && tl.Compiled().Ops() != nil)
+			check(at.String()+" "+tm.Format(), tl != nil && tl.Compiled().Ops() != nil)
 		}
 		return nil
 	}); err != nil {

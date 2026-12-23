@@ -7,6 +7,7 @@ import (
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/datatype"
 	"github.com/larvit/fejkdata/internal/engine/tree"
+	"github.com/larvit/fejkdata/internal/mistakes"
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
@@ -24,7 +25,7 @@ var digitNeeds = map[builtinfunc.Need]struct {
 // An operand the load can't prove fails the load: a template that reads the wrong field would
 // otherwise load, write a short id or none into every row, and exit 0. Only a day counted from
 // today, a date the load doesn't see, loads unproven.
-func (p *valueProof) proveIDCalls(label string, t *tree.Template) error {
+func (p *valueProof) proveIDCalls(at mistakes.Place, t *tree.Template) error {
 	ops := t.Compiled().Ops()
 	for i, o := range ops {
 		err := checkIDOperands(o)
@@ -35,7 +36,7 @@ func (p *valueProof) proveIDCalls(label string, t *tree.Template) error {
 			err = p.proveIDDigits(o)
 		}
 		if err != nil {
-			return fmt.Errorf("%s: token {%s}: %w", label, o.Token().Body, err)
+			return at.Errorf(": token {%s}: %w", o.Token().Body, err)
 		}
 	}
 	return nil

@@ -13,6 +13,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/fejktest"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 func recordCat(t *testing.T) *Generator {
@@ -692,16 +693,16 @@ func checkEachColumnHoldsItsField(t *testing.T, label string, tm *tree.Template)
 func TestEveryRecordCarriesItsShapeOnceLoaded(t *testing.T) {
 	f := newShippedWhole(t, WithSeed(1), onTestDay)
 	records := 0
-	if err := load.EachNode(&f.root, "", func(label string, n tree.Node) error {
+	if err := load.EachNode(&f.root, mistakes.Place{}, func(at mistakes.Place, n tree.Node) error {
 		tm, isTemplate := n.(*tree.Template)
 		if !isTemplate || !tm.IsRecord() || len(tm.Fields()) == 0 {
 			return nil
 		}
 		records++
 		if want := len(tm.Fields()) - len(tm.Hiddens()); len(tm.Columns()) != want {
-			t.Errorf("%s: %d record columns, want one per field outside hidden, %d", label, len(tm.Columns()), want)
+			t.Errorf("%s: %d record columns, want one per field outside hidden, %d", at, len(tm.Columns()), want)
 		}
-		checkEachColumnHoldsItsField(t, label, tm)
+		checkEachColumnHoldsItsField(t, at.String(), tm)
 		return nil
 	}); err != nil {
 		t.Fatal(err)
