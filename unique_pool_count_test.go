@@ -773,9 +773,10 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"the texts containing a name whose text the load can't list left out":                                                       {`{v as k}{w where not containing k else 'none'}`, `,"v":["{int(1,3)}"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
 		"a length's lower end read from a name whose text the load can't list":                                                      {`{v as k}{w where length k to 4}`, `,"v":["{int(1,3)}"],"w":["a","bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"the texts containing a cell the load can only bound left out":                                                              {`{v as k}{w where not containing k}`, `,"v":["{/wp.wc..wp.code}"],"w":["P1a","P1b","P1c","P1d","P1e","P2"]`, false, true},
+		"the texts containing a name that prints after the clause, whose likeliest item prints two texts":                           {`{v as k}{w where not containing k}{k}`, `,"v":[{"format":"{a|b}","weight":8,"a":"1","b":"2"},"3"],"w":["1x","2y"]`, false, true},
 		"a length read from a name one of whose texts the load can't list":                                                          {`{v as k}{w where length k}`, `,"v":["1","{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
 		"a length read from a name whose text the load can't list, whose middle length has no text":                                 {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"b","v":["{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
-		"a length read from a name whose text the load can't list, whose last length has no text":                                   {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"c","v":["{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
+		"a length read from a name whose text the load can't list, whose last length has no text":                                   {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"q","v":["{int(1,2)}"],"w":["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q1"]`, false, true},
 		"the texts containing two members of one name left out, with a fallback that prints":                                        {`{v unique 2 as k}{w where not containing k[1] and not containing k[2] else 'z'}`, `,"v":["1","2","3"],"w":["1a","2b"]`, false, true},
 		"a length read from a name that prints one of two fields":                                                                   {`{v as k}{w where length k}`, `,"v":[{"format":"{a|b}","weight":6,"a":"1","b":["1","2"]},"3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
 		"a length read from a name that prints an earlier name":                                                                     {`{u as q}{q}{v as k}{w where length k}`, `,"u":["1",{"format":"2","weight":6},"3"],"v":["{q}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
@@ -1146,6 +1147,15 @@ func TestUniqueColumnRefusesAClauseOfANameThatReadsTooManyRows(t *testing.T) {
 	}
 }
 
+// TestUniqueColumnAdmitsAnEvenDrawBesideALikelyText leaves a name out of texts of which one is far
+// likelier than the rest, so the name can take little beside that one.
+func TestUniqueColumnAdmitsAnEvenDrawBesideALikelyText(t *testing.T) {
+	column := `{"format":"{v as k}{w where not k}","v":["a","b0"],"w":[{"format":"a","weight":50},` + strings.TrimPrefix(wordList("b", 50), "[") + `,"unique":true}`
+	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 3)); err != nil {
+		t.Error(err)
+	}
+}
+
 // TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText gives columns whose clause has more cases
 // than the load goes through, where weighing it as if it had few would admit the run.
 func TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText(t *testing.T) {
@@ -1173,13 +1183,21 @@ func TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText(t *testing.T) {
 			"{v as k}{k}{w where not containing k}{w where not containing k}",
 			weighted("a", 100000, weighted("b", 100000, wordList("z", 1000))), weighted("q", 160, wordList("a", 1500)), 3,
 		},
+		"a printed name beside three clauses, one of whose texts leaves out all values but one": {
+			"{v as k}{k}{w where not containing k}{w where not containing k}{w where not containing k}",
+			weighted("a", 100000, weighted("b", 100000, wordList("z", 600))), weighted("q", 160, wordList("a", 1500)), 3,
+		},
+		"likely texts of two names that together leave every value out": {
+			`{v as k}{u as l}{w where not containing k and not containing l else 'z'}","u":` + weighted("c", 10000, wordList("d", 1000)) + `,"x":"`,
+			weighted("b", 10000, wordList("a", 1000)), strings.TrimSuffix(wordList("b", 1100), "]") + "," + strings.TrimPrefix(wordList("c", 1100), "["), 2,
+		},
 		"two printed names, each beside a clause one of whose texts leaves out all values but one": {
 			"{v as k}{k}{w where not containing k}{v as l}{l}{w where not containing l}",
 			weighted("a", 100000, weighted("b", 100000, wordList("z", 1000))), weighted("q", 160, wordList("a", 1500)), 5,
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
-			column := fmt.Sprintf(`{"format":%q,"v":%s,"w":%s,"unique":true}`, c.format, c.v, c.w)
+			column := fmt.Sprintf(`{"format":"%s","v":%s,"w":%s,"unique":true}`, c.format, c.v, c.w)
 			if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, c.rows)); !errors.Is(err, ErrTooManyRows) {
 				t.Errorf("got %v, want the run refused", err)
 			}
