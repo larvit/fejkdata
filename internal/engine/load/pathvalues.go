@@ -32,6 +32,8 @@ type valueWalk struct {
 	limit   int // the most values the walk lists, maxDrawValues where 0
 	// runWrote is set once the walk lists the rows of a table that a template of the run wrote.
 	runWrote bool
+	// name is set where the walk lists the texts of a name for ListNameTexts, and nil otherwise.
+	name *nameListing
 }
 
 // walk lists the values of the path tail into n, each with weight times its odds, written
@@ -39,6 +41,9 @@ type valueWalk struct {
 func (w *valueWalk) walk(n tree.Node, tail []string, weight float64, pre, suf string) error {
 	if w.seen[n] {
 		return errors.New("the path reads itself")
+	}
+	if err := w.name.spend(1); err != nil {
+		return err
 	}
 	w.seen[n] = true
 	defer delete(w.seen, n)
@@ -51,41 +56,61 @@ func (w *valueWalk) walkNode(n tree.Node, tail []string, weight float64, pre, su
 	case *tree.Choice:
 		return w.walkChoice(n, tail, weight, pre, suf)
 	case *tree.Template:
-		if len(tail) > 0 {
-			return w.walk(n.Fields()[tail[0]], tail[1:], weight, pre, suf)
-		}
-		return w.walkTemplate(n, weight, pre, suf)
+		return w.walkTemplate(n, tail, weight, pre, suf)
 	case *tree.Table:
 		return w.walkTable(n, tail, weight, pre, suf)
+	case *tree.TableRow:
+		return w.walkTable(n.Table(), nil, weight, pre, suf)
 	case *tree.TableColumn:
 		return w.walkRows(n.Table(), []rowPart{{column: n}}, weight, pre, suf)
 	case *tree.NullItem:
-		return errors.New("the path may draw a null")
+		return w.walkNull(weight, pre, suf)
 	}
 	panic(invariant.Broken("a value walk reaches %T", n))
 }
 
-func (w *valueWalk) walkChoice(c *tree.Choice, tail []string, weight float64, pre, suf string) error {
-	total, prev := float64(len(c.Items())), 0.0
-	if c.Cum() != nil {
-		total = c.Cum()[len(c.Cum())-1]
+// walkNull lists a null as the empty text a name prints for it. Any other walk refuses it.
+func (w *valueWalk) walkNull(weight float64, pre, suf string) error {
+	if w.name == nil {
+		return errors.New("the path may draw a null")
 	}
-	for i, item := range c.Items() {
+	return w.emit(pre+suf, weight)
+}
+
+func (w *valueWalk) walkChoice(c *tree.Choice, tail []string, weight float64, pre, suf string) error {
+	return w.walkOneOf(c.Items(), c.Cum(), tail, weight, pre, suf)
+}
+
+// walkOneOf lists the values of tail into a draw of one of nodes, by the running total cum of their
+// weights, or evenly where cum is nil.
+func (w *valueWalk) walkOneOf(nodes []tree.Node, cum []float64, tail []string, weight float64, pre, suf string) error {
+	total, prev := float64(len(nodes)), 0.0
+	if cum != nil {
+		total = cum[len(cum)-1]
+	}
+	for i, n := range nodes {
 		odds := 1.0
-		if c.Cum() != nil {
-			odds, prev = c.Cum()[i]-prev, c.Cum()[i]
+		if cum != nil {
+			odds, prev = cum[i]-prev, cum[i]
 		}
 		if odds == 0 {
 			continue
 		}
-		if err := w.walk(item, tail, weight*odds/total, pre, suf); err != nil {
+		if err := w.walk(n, tail, weight*odds/total, pre, suf); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (w *valueWalk) walkTemplate(t *tree.Template, weight float64, pre, suf string) error {
+func (w *valueWalk) walkTemplate(t *tree.Template, tail []string, weight float64, pre, suf string) error {
+	if len(tail) > 0 {
+		return w.walk(t.Fields()[tail[0]], tail[1:], weight, pre, suf)
+	}
+	return w.walkFormat(t, weight, pre, suf)
+}
+
+func (w *valueWalk) walkFormat(t *tree.Template, weight float64, pre, suf string) error {
 	if t.Repeat() == 0 {
 		return w.emit(pre+suf, weight)
 	}
@@ -158,6 +183,9 @@ func refuseOwnDraw(t *tree.Template, tok grammar.Token) error {
 // walkRead walks one alternative a of the op t reads through: a path from a field or a reference, or through a
 // name t binds itself; that name's one read draws as a fresh read would.
 func (w *valueWalk) walkRead(t *tree.Template, a tree.Read, weight float64, pre, suf string) error {
+	if w.name != nil {
+		return w.walkNameRead(t, a, weight, pre, suf)
+	}
 	if a.Kind() != tree.NamedRead {
 		return w.walk(t.StartOf(a.Head(), w.finds.Of(t).Refs()), a.Tail(), weight, pre, suf)
 	}
@@ -236,26 +264,45 @@ func ownColumn(t *tree.Table, o tree.Op) (*tree.TableColumn, bool) {
 }
 
 // walkRows lists each row of t as parts spell it, weighed by the row, as a draw over the whole table
-// does: a row of weight 0 is never drawn.
+// does: a row of weight 0 is never drawn. The listing of a name's texts takes the rows and their
+// weights from its NameRows instead.
 func (w *valueWalk) walkRows(t *tree.Table, parts []rowPart, weight float64, pre, suf string) error {
 	w.runWrote = w.runWrote || t.RunWrote()
-	total := 0.0
-	for r := 0; r < t.Rows().Len(); r++ {
-		total += t.Rows().Weight(r)
+	rows, known := w.name.rowsOf(t)
+	if !known {
+		return fmt.Errorf("the load can't tell how often a draw reaches each row of %s", t.Rows().Segment())
 	}
-	for r := 0; r < t.Rows().Len(); r++ {
-		if t.Rows().Weight(r) == 0 {
+	drawn, total := rows.drawn()
+	if err := w.name.spend(drawn); err != nil {
+		return err
+	}
+	for i := range rows.N {
+		r, rowWeight := rows.At(i)
+		if rowWeight == 0 {
 			continue
 		}
-		text, err := rowText(t, r, parts)
-		if err != nil {
-			return err
-		}
-		if err := w.emit(pre+text+suf, weight*t.Rows().Weight(r)/total); err != nil {
+		if err := w.walkRow(t, r, parts, weight*rowWeight/total, pre, suf); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func (w *valueWalk) walkRow(t *tree.Table, r int, parts []rowPart, weight float64, pre, suf string) error {
+	if cell := w.name.loneCell(t, r, parts); cell != nil {
+		return w.walk(cell, nil, weight, pre, suf)
+	}
+	text, err := rowText(t, r, parts)
+	if err != nil {
+		return err
+	}
+	if len(parts) > 1 {
+		err = w.name.spend(len(text) / joinedPerUnit)
+	}
+	if err != nil {
+		return err
+	}
+	return w.emit(pre+text+suf, weight)
 }
 
 // rowText is row r of t as parts spell it, refusing a cell that is not fixed text.

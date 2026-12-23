@@ -1871,9 +1871,10 @@ How a run keeps the rows apart depends on the column:
     [unique draw](#unique-draws), and a `..` from a row drawn under another row.
   - A `where` whose length a name sets, or one `not containing` a name, where the load can't weigh
     it for each text the name prints. Common causes:
-    - A value of the name is neither fixed text nor one draw alone: it joins draws, puts text beside
-      one, repeats one, reads another name or a call such as `{int()}`, or holds a `where` or
-      `unique` of its own.
+    - A value of the name repeats, reads another name or a call such as `{int()}`, or holds a
+      `where` or `unique` of its own.
+    - The name prints a table whose `format` reads two columns beside another draw, or puts text or
+      another column beside a cell that holds a `{…}`.
     - Another `where` reads the same name, or the column prints only a part of it, as `{k.first}`.
     - There is too much to weigh. The column's clauses may go through about two million texts in
       all, each counted once for each text of the names, and a long text counts as several.

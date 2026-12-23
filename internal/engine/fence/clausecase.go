@@ -43,7 +43,8 @@ func (p poolCount) eachClauseCase(d *tree.ValueDraw, visit func(clauseCase)) {
 	for _, r := range reads {
 		texts[r] = p.textsOf(*r)
 	}
-	exact := p.weighsExactly(reads, texts, work)
+	cases, exact := p.weighsExactly(reads, texts)
+	exact = exact && p.clauseWork.take(cases*work)
 	for _, r := range reads {
 		p.recordInClause(*r, max(work, len(texts[r].texts)))
 	}
@@ -87,27 +88,26 @@ func (p poolCount) recordInClause(a tree.Read, work int) {
 		return
 	}
 	read := newNameRead(a)
-	read.clauseWork = min(work, maxClauseWork)
+	read.inClause, read.clauseWork = true, min(work, maxClauseWork)
 	p.names.add(read)
 }
 
-// weighsExactly is whether a clause that makes reads has a case for each of their texts, where each
-// case takes work. Where it has, it takes the cases' work out of what the count may still do.
-func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTexts, work int) bool {
-	cases := 1
+// weighsExactly is whether a clause that makes reads can have a case for each of their texts, and how
+// many cases that takes. It is false past maxClauseWork cases, since each takes some work.
+func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTexts) (cases int, exact bool) {
+	cases = 1
 	var several []*tree.NameBinding
 	for _, r := range reads {
 		if texts[r].single() {
 			continue
 		}
 		cases *= len(texts[r].texts)
-		if !texts[r].listed || cases*work > p.clauseWork || !p.unread(*r, several) {
-			return false
+		if !texts[r].listed || cases > maxClauseWork || !p.unread(*r, several) {
+			return 0, false
 		}
 		several = append(several, r.Named())
 	}
-	p.weighing.clauseWork -= cases * work
-	return true
+	return cases, true
 }
 
 // unread is whether nothing counted so far depends on the pick of the name a reads, which isn't one

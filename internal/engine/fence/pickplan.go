@@ -49,7 +49,7 @@ func (p poolCount) pickBudget(n tree.Node) int {
 // readsUnderPicks is the reads of names that n makes in what splitOps counts under each pick of the
 // names that a plan may weigh together: those that two reads or more read, one of which prints.
 func (p poolCount) readsUnderPicks(n tree.Node) []nameRead {
-	if !slices.ContainsFunc(p.names.order, nameRead.inClause) {
+	if !slices.ContainsFunc(p.names.order, func(read nameRead) bool { return read.inClause }) {
 		return nil
 	}
 	ops := opsBeside(n)
@@ -73,7 +73,7 @@ func (p poolCount) readsUnderPicks(n tree.Node) []nameRead {
 }
 
 func allInClauses(group []nameRead) bool {
-	return !slices.ContainsFunc(group, func(read nameRead) bool { return !read.inClause() })
+	return !slices.ContainsFunc(group, func(read nameRead) bool { return !read.inClause })
 }
 
 // groups is the reads made so far, grouped by the name, or the member of a unique draw, they read:
@@ -105,7 +105,7 @@ func grouped(groups [][]nameRead, read nameRead) [][]nameRead {
 // where clauses make, the reads that print are weighed together without them, and each clause weighs
 // as a bound under the pick.
 func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed bool) {
-	printing := slices.DeleteFunc(slices.Clone(group), nameRead.inClause)
+	printing := slices.DeleteFunc(slices.Clone(group), func(read nameRead) bool { return read.inClause })
 	switch {
 	case len(printing) == 0:
 		return pickPlan{}, false
@@ -150,7 +150,7 @@ func printedWhole(group []nameRead) []nameRead {
 	var passing []nameRead
 	for _, read := range group {
 		if slices.ContainsFunc(group, func(whole nameRead) bool {
-			return !whole.inClause() && sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
+			return !whole.inClause && sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
 		}) {
 			passing = append(passing, read)
 		}
@@ -206,7 +206,7 @@ func (p poolCount) picksOf(g *given, reads []nameRead, exact bool, budget int) [
 	if !exact || slices.ContainsFunc(reads, func(read nameRead) bool { return read.a.LeafItems() == nil || deepest(read.a, tree.StepDraw) >= 0 }) {
 		return nil
 	}
-	if !slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause() && g.shares(read) == g.level+1 }) {
+	if !slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause && g.shares(read) == g.level+1 }) {
 		return nil
 	}
 	return itemPicks(g, budget)
@@ -259,7 +259,7 @@ func (g *given) addsUp(reads []nameRead, d descent) bool {
 	if redrawn && slices.ContainsFunc(reads, g.readsNamesRow) {
 		return false
 	}
-	return slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause() && g.printsUnderHeld(read) })
+	return slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause && g.printsUnderHeld(read) })
 }
 
 // readsNamesRow is whether read prints from the name's row or draws down from it, rather than step

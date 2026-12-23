@@ -14,6 +14,22 @@ import (
 // clause is weighed in, and the parts leftOutByEach cuts texts into.
 const maxClauseWork = 1 << 21
 
+// clauseBudget is what is left of maxClauseWork in one phase of a count. A count has up to three
+// phases, each with the whole of it: the count of each read by itself, the count that plans the
+// picks to weigh reads together under, and the count under those picks.
+type clauseBudget struct{ left int }
+
+func (b *clauseBudget) startPhase() { b.left = maxClauseWork }
+
+// take spends work, or spends nothing and returns false where less than work is left.
+func (b *clauseBudget) take(work int) bool {
+	if work > b.left {
+		return false
+	}
+	b.left -= work
+	return true
+}
+
 // countFiltered counts what member member of d's draw prints, counted from 1: the texts between the
 // clause's length ends, an end that reads a name left open, and what the fallback prints where the
 // clause leaves out a name's string. It weighs them in each of the clause's cases.
@@ -234,11 +250,9 @@ func (p poolCount) leftOutByEach(s *passing, names nameTexts) (by map[string]*le
 			continue
 		}
 		text := x.Texts()[s.from+i]
-		parts := len(text) * len(sizes)
-		if parts > p.clauseWork {
+		if !p.clauseWork.take(len(text) * len(sizes)) {
 			return nil, false
 		}
-		p.weighing.clauseWork -= parts
 		for one := range heldIn(text, sizes, by) {
 			one.odds += x.Odds(s.from + i)
 			one.entries++

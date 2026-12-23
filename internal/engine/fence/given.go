@@ -283,19 +283,21 @@ func (w *weighing) memoOf(key pooled) map[pooled]Pool {
 // itself. A node counted inside that count keeps the pool alone, since the outermost count has
 // made every read of every name by then. Where the count under a pick is in doubt, n keeps the pool
 // alone too: a repeat's count is in doubt under a pick that prints none of its seqs, though the
-// pool alone counts the seqs of every pick.
+// pool alone counts the seqs of every pick. The first phase jointly starts is the count that plans
+// the picks, and the second the count under them, so what one spends on where clauses doesn't leave
+// the next to weigh them as a bound.
 func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
 	}
-	p.weighing.clauseWork = maxClauseWork
+	p.clauseWork.startPhase()
 	plans := p.plans(p.pickBudget(n))
 	if len(plans) == 0 {
 		return alone
 	}
 	outer, reads := p.given, p.names.order
 	defer func() { p.weighing.given = outer }()
-	p.weighing.clauseWork = maxClauseWork
+	p.clauseWork.startPhase()
 	named, free := p.splitOps(n, plans)
 	v := p.underEach(named, plans).times(free)
 	p.names.order = reads

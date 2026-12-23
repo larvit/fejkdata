@@ -43,14 +43,28 @@ func refuseUnique(o jsonvalue.Object) error {
 
 // ListValues lists every text n prints, each once, with the odds of a draw printing it, in the
 // order a walk of n first reaches them. It is false where n prints more than limit texts, or where
-// a walk cannot list them: n draws through a builtin call, a clause or a name.
+// a walk cannot list them: n draws through a builtin call, a clause or a name. A run deals a unique
+// column from the list. ListNameTexts lists what a name prints, by the same walk, and its doc says
+// how the two differ.
 func ListValues(n tree.Node, limit int) (texts []string, odds []float64, listed bool) {
-	w := &valueWalk{finds: tree.NewLoadFinds(), seen: map[tree.Node]bool{}, product: true, limit: limit}
+	w := newListing(limit, nil)
 	if err := w.walk(n, nil, 1, "", ""); err != nil {
 		return nil, nil, false
 	}
-	at := make(map[string]int, len(w.out))
-	for _, v := range w.out {
+	texts, odds = distinct(w.out)
+	return texts, odds, true
+}
+
+// newListing is a walk of a finished tree that lists at most limit texts. Parameter name is nil but
+// for ListNameTexts.
+func newListing(limit int, name *nameListing) *valueWalk {
+	return &valueWalk{finds: tree.NewLoadFinds(), seen: map[tree.Node]bool{}, product: true, limit: limit, name: name}
+}
+
+// distinct is each text of values once, in order, with its weights added.
+func distinct(values []weightedText) (texts []string, odds []float64) {
+	at := make(map[string]int, len(values))
+	for _, v := range values {
 		i, twice := at[v.text]
 		if !twice {
 			i, at[v.text] = len(texts), len(texts)
@@ -58,7 +72,7 @@ func ListValues(n tree.Node, limit int) (texts []string, odds []float64, listed 
 		}
 		odds[i] += v.weight
 	}
-	return texts, odds, true
+	return texts, odds
 }
 
 // walkProduct lists t's format as every combination of what its tokens print.
@@ -72,6 +86,9 @@ func (w *valueWalk) walkProduct(t *tree.Template, weight float64, pre, suf strin
 		}
 		if len(texts)*len(part) > w.most() {
 			return fmt.Errorf("%q renders more than %d values", t.Format(), w.most())
+		}
+		if err := w.name.spendJoined(texts, part); err != nil {
+			return err
 		}
 		texts = combined(texts, part)
 	}
@@ -94,7 +111,7 @@ func (w *valueWalk) partValues(t *tree.Template, o *tree.Op) ([]weightedText, er
 	if err := refuseOwnDraw(t, tok); err != nil {
 		return nil, err
 	}
-	part := &valueWalk{finds: w.finds, seen: w.seen, product: true, limit: w.limit}
+	part := &valueWalk{finds: w.finds, seen: w.seen, product: true, limit: w.limit, name: w.name}
 	for _, a := range o.Alternatives() {
 		if tok.Kind != grammar.PathRead || a.Kind() == tree.NamedRead {
 			return nil, fmt.Errorf("%q reads {%s} through a name, which keeps one draw for a whole render", t.Format(), tok.Body)
