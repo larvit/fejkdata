@@ -132,6 +132,30 @@ func wantWarnings(t *testing.T, warnings []string, starts ...string) {
 	}
 }
 
+func TestARunWarnsAboutAColumnThatJoinsTwoReadsOfOneName(t *testing.T) {
+	column := `{"format":"{p as k}{k.a}{k.b}","p":[{"format":"{a}","a":["a","aa","aaa"],"b":["a","aa","aaa"]},{"format":"{b}","a":["b","c"],"b":["d","e"]}],"unique":true}`
+	warnings, err := emptyGenerator(1).Write(io.Discard, uniqueColumn(column, 2))
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantWarnings(t, warnings, `fejkdata: column "n" is unique and joins several drawn parts`)
+}
+
+func TestARunWarnsAboutAColumnThatJoinsTheParentsCellWithADrawnPart(t *testing.T) {
+	item := `{"format":"{/dataset.p.id}-{v}","v":["b","c","d","e","f"]}`
+	warnings, err := emptyGenerator(1).WriteEach(`{"output":"csv","dataset":{"p":{"columns":{"id":{"format":"{v}","v":["P","Q"],"unique":true}},"repeat":2},"c":{"columns":{"n":{"format":"{w}","w":[`+item+`,`+item+`],"unique":true}},"per":"p","repeat":2}}}`, func(string) (io.Writer, error) { return io.Discard, nil })
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantWarnings(t, warnings, `fejkdata: c: column "n" is unique and joins several drawn parts`)
+}
+
+func TestUniqueColumnCountsTheEqualItemsOfAChoiceOnceBesideAJoinedOne(t *testing.T) {
+	column := `{"format":"{w}{e where length 0}","e":"","w":["a","a",{"format":"{x}{y}","x":["b","bb"],"y":["b","bb"]}],"unique":true}`
+	_, err := emptyGenerator(1).Write(io.Discard, uniqueColumn(column, 50))
+	wantRefusal(t, err, "at most 5 values", "50 rows")
+}
+
 func TestARunWarnsAboutNoColumnWhosePartsButOneWeighAsOneText(t *testing.T) {
 	column := `{"format":"{v where length 1}{w}","v":["a","b","c","d","e"],"w":["x","x"],"unique":true}`
 	warnings, err := emptyGenerator(1).Write(io.Discard, uniqueColumn(column, 2))
