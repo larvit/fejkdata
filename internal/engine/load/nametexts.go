@@ -22,14 +22,14 @@ type WeighedRows struct {
 	At func(i int) (row int, weight float64)
 }
 
-// drawn is how many of the rows a draw reaches, and their weights added up.
-func (rows WeighedRows) drawn() (n int, total float64) {
+// total is the weights of the rows added up.
+func (rows WeighedRows) total() float64 {
+	total := 0.0
 	for i := range rows.N {
-		if _, w := rows.At(i); w != 0 {
-			n, total = n+1, total+w
-		}
+		_, w := rows.At(i)
+		total += w
 	}
-	return n, total
+	return total
 }
 
 // nameListing is what a valueWalk needs beyond ListValues to list the texts of a name. Every other
@@ -50,7 +50,7 @@ const joinedPerUnit = 64
 //   - It lists a null as an empty text, and what a cell's template prints. ListValues refuses both,
 //     so a run draws a unique column that holds one rather than deals it.
 //   - Its limit bounds the work, not only the texts, since a load may list a name again for each
-//     pick of another. Each node, each row and each 64 bytes of joined text is one unit.
+//     pick of another. Each node and each 64 bytes of joined text is one unit.
 func ListNameTexts(leaves []tree.Node, odds []float64, rows NameRows, limit int) (texts []string, textOdds []float64, listed bool) {
 	w := newListing(limit, &nameListing{rows, limit})
 	if err := w.walkLeaves(leaves, odds, 1, "", ""); err != nil {

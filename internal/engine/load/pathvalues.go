@@ -272,10 +272,7 @@ func (w *valueWalk) walkRows(t *tree.Table, parts []rowPart, weight float64, pre
 	if !known {
 		return fmt.Errorf("the load can't tell how often a draw reaches each row of %s", t.Rows().Segment())
 	}
-	drawn, total := rows.drawn()
-	if err := w.name.spend(drawn); err != nil {
-		return err
-	}
+	total := rows.total()
 	for i := range rows.N {
 		r, rowWeight := rows.At(i)
 		if rowWeight == 0 {

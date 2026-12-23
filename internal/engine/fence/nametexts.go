@@ -21,7 +21,7 @@ type nameText struct {
 }
 
 // maxTextNodes bounds the work of listing the texts of one read, in the unit load.ListNameTexts
-// counts: a node, a row or 64 bytes of joined text.
+// counts: a node or 64 bytes of joined text.
 const maxTextNodes = 1 << 16
 
 // textsOf lists the texts a, a read of a name, can print under the picks given. It lists none for a
