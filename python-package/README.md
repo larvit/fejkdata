@@ -154,5 +154,7 @@ None 2 fejkdata: template: reference {/sv_SE.persn}: no entry "persn"
 
 A `FejkdataError` is an `Exception`, so code that wants one raises it: `raise result.error`.
 
+Ctrl-C still stops your program: a `KeyboardInterrupt` passes through a call.
+
 The [README](https://github.com/larvit/fejkdata#readme) documents templates and the
 shipped data.

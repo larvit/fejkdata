@@ -58,6 +58,9 @@ def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
 	TypeError for arguments the signature refuses, such as a missing seed, before call runs, so those are bound to the
 	signature first and returned as misuse. The Result is written into the signature and the annotations, since
 	functools.wraps copies the type call itself returns, which help() would then print.
+
+	What Python raises to stop the program passes through, such as a KeyboardInterrupt: it is no outcome of the call, and
+	returned as an error it would let a loop of calls run on after Ctrl-C.
 	"""
 	signature = inspect.signature(call)
 
@@ -72,7 +75,7 @@ def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
 		except FejkdataError as error:
 			return Result(None, [], error)
 		except Exception as raised:  # noqa: BLE001 no public call raises, whatever went wrong
-			unforeseen = FejkdataError(str(raised), None)
+			unforeseen = FejkdataError(_text(raised), None)
 			unforeseen.__cause__ = raised
 			return Result(None, [], unforeseen)
 
@@ -82,6 +85,14 @@ def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
 	described.__signature__ = signature.replace(return_annotation=returned)
 	described.__annotations__ = {**described.__annotations__, "return": returned}
 	return returning
+
+
+def _text(raised: Exception) -> str:
+	"""The text of raised, or the name of its type where reading the text raises too."""
+	try:
+		return str(raised)
+	except Exception:  # noqa: BLE001 no public call raises, whatever went wrong
+		return type(raised).__name__
 
 
 @_returning_result
