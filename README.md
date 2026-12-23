@@ -1866,8 +1866,8 @@ How a run keeps the rows apart depends on the column:
   row is judged against every earlier record of the run. A few reads depend on a value the
   load can't know: a `where` that leaves out a name with `not`, a member after the first of a
   [unique draw](#unique-draws), and a `..` from a row drawn under another row. There the load
-  takes the worst case. It takes it too for a `where` whose length a name sets, or one `not
-  containing` a name, in three cases. The load can't list what the name prints: the name joins
+  takes the worst case. It takes it too for a `where` whose length a name sets, or one
+  `not containing` a name, in three cases. The load can't list what the name prints: the name joins
   several draws, repeats one, reads a call such as `{int()}`, or holds a `where` or `unique`
   of its own. The clause reads two parts of one name. Or the values and the names' texts make
   more than about two million combinations. It takes the worst case too for two reads of one
