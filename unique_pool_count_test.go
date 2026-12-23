@@ -1125,6 +1125,17 @@ func TestUniqueColumnWeighsAPrintedNameBesideTwoLargeClausesAtOnce(t *testing.T)
 	}
 }
 
+// TestUniqueColumnWeighsManyClausesOfARepeatAtOnce repeats a printed name of 600 texts beside clauses
+// that read it. Two of them can be weighed again for each text of the name, and six are too much.
+func TestUniqueColumnWeighsManyClausesOfARepeatAtOnce(t *testing.T) {
+	load := func(clauses int) float64 {
+		return weighedBytes(t, `{"format":"{v as k}{k}{seq()}`+strings.Repeat("{w where not containing k}", clauses)+`","repeat":2,"v":`+wordList("a", 600)+`,"w":`+wordList("b", 1500)+`,"unique":true}`)
+	}
+	if two, six := load(2), load(6); six > two {
+		t.Errorf("a repeat of 6 clauses allocates %.0f bytes, and one of 2 clauses %.0f, want no more", six, two)
+	}
+}
+
 // TestUniqueColumnTakesTheWorstCaseOfANameReadManyWays gives a name 2^40 ways to its two texts, since each
 // of its 40 categories reads the next one in two items.
 func TestUniqueColumnTakesTheWorstCaseOfANameReadManyWays(t *testing.T) {
