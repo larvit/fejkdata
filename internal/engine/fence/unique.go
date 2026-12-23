@@ -1,7 +1,6 @@
 package fence
 
 import (
-	"cmp"
 	"errors"
 	"fmt"
 	"math"
@@ -46,7 +45,7 @@ type pooled struct {
 }
 
 func newPoolCount(weigh bool) poolCount {
-	w := &weighing{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}, weigh: weigh}
+	w := &weighing{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}, weigh: weigh, clauseWork: maxClauseWork}
 	if weigh {
 		w.names = &namesRead{recorded: map[pooled][]nameRead{}}
 	}
@@ -57,24 +56,23 @@ func newPoolCount(weigh bool) poolCount {
 func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 
 // WeighPool counts the values n can print, and weighs each path by the odds a draw takes it, or
-// by a bound no lower than those odds. A row is weighed as the read picks it: drawn over its table,
-// selected, or stepped up to from a row. A row drawn under one of these weighs its share of the
-// rows under its parent row. A where clause that leaves out the text a name reads, and a later member of a
-// unique draw, weigh each text by the most a draw can give it, whatever the name reads and the
-// earlier members take. A where clause that reads a length end from a name, or leaves out the texts
-// that hold a name's text, weighs every text it may print and its fallback evenly. A later read of
-// a name weighs as certain where it draws only what earlier reads of the name drew. Reads of one
-// name that draw at different levels are weighed together, as the type given's doc says, or as a bound where the
-// load follows no pick. Weighing a where clause evenly can spread the paths more evenly than a
-// draw does, and make the likeliest paths hold less of a draw than they do.
+// by a bound no lower than those odds, so the likeliest paths never weigh less than a draw gives
+// them. Each kind of read has its own rule:
+//   - A row is weighed as the read picks it: drawn over its table, selected, or stepped up to from
+//     a row. A row drawn under one of these weighs its share of the rows under its parent row.
+//   - A later read of a name weighs as certain where it draws only what earlier reads of the name
+//     drew. Reads of one name that draw at different levels are weighed together, as the type
+//     given's doc says, or as a bound where the load follows no pick.
+//   - A where clause is weighed for each text the names it reads can print, or as a bound: the type
+//     clauseCase's doc says when. A name it leaves out with "not", and the earlier members of a
+//     unique draw, always weigh as a bound.
 func WeighPool(n tree.Node) Pool {
 	return newPoolCount(true).count(n)
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
 // path's odds counted where n is not whole. It is for a pool WeighPool weighed, and is never less
-// than the share a draw gives those paths, save in the case WeighPool's doc ends with: a where
-// clause weighed evenly.
+// than the share a draw gives those paths.
 func (a Pool) Held(n float64) float64 { return a.odds.held(n) }
 
 func (p poolCount) one() Pool {
@@ -476,7 +474,7 @@ func (p poolCount) countLeaves(a tree.Read) Pool {
 func (p poolCount) countNamed(a tree.Read) Pool {
 	read := newNameRead(a)
 	g := p.given.of(read)
-	again := p.names.covers(read) || g.weighsCertain(read)
+	again := p.weighsCertain(read)
 	p.names.add(read)
 	var v Pool
 	if values := a.Named().Values(); values != nil {
@@ -488,195 +486,6 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 		v.odds = certain
 	}
 	return v
-}
-
-// countFiltered counts what member member of d's draw prints, counted from 1: the texts between the
-// clause's length ends, an end that reads a name left open, and what the fallback prints where the
-// clause leaves out a name's string. Where the clause reads a length end from a name, or leaves out
-// the texts that hold a name's string, the load doesn't bound the share a draw gives a text, and
-// spreads the draw evenly, which may be more even than a draw is, until todo.md item
-// 01a283f9-05f5-75ff-9742-ad64d229fed9 weighs the clause together with the name.
-func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
-	from, to := d.Index().Span(endOr(d.Lo(), 0), endOr(d.Hi(), math.MaxInt))
-	texts := drawnTexts(d, from, to)
-	v := Pool{Paths: float64(len(texts))}
-	if d.Lo().Read() != nil || d.Hi().Read() != nil || len(d.Strings().NotContaining()) > 0 {
-		return p.evenly(d, v)
-	}
-	v.odds = p.filteredOdds(d, texts, from, to, member)
-	if !d.MayFallBack() {
-		return v
-	}
-	return p.withFallback(d.Fallback(), v, fallbackWeight(d, from, to, member))
-}
-
-// evenly counts v, what d's texts print, beside what d's fallback prints where d may fall back, and
-// spreads a draw evenly over them all.
-func (p poolCount) evenly(d *tree.ValueDraw, v Pool) Pool {
-	if d.MayFallBack() {
-		other := p.countFallback(d.Fallback())
-		if other.Doubt != "" {
-			return other
-		}
-		v.Paths += other.Paths
-	}
-	if p.weigh {
-		v.odds = evenOdds(v.Paths)
-	}
-	return v
-}
-
-// endOr is the length e holds, or n where e reads it from a name.
-func endOr(e tree.LengthEnd, n int) int {
-	if e.Read() != nil {
-		return n
-	}
-	return e.N()
-}
-
-// drawnText is one text the load counts of a draw: the index of its first entry in the draw's
-// index, and its odds.
-type drawnText struct {
-	i    int
-	odds float64
-}
-
-// drawnTexts is the texts of d's index from from to to, as the load counts them: each entry on its
-// own. Where a run's rows are among the values, many rows may hold the same text, so the entries of
-// one text count once, with their odds added, as rowsCounted counts a plain read of those rows.
-func drawnTexts(d *tree.ValueDraw, from, to int) []drawnText {
-	x := d.Index()
-	texts := make([]drawnText, 0, to-from)
-	at := map[string]int{}
-	for i := from; i < to; i++ {
-		k, seen := at[x.Texts()[i]]
-		if seen && d.RunWrote() {
-			texts[k].odds += x.Odds(i)
-			continue
-		}
-		at[x.Texts()[i]] = len(texts)
-		texts = append(texts, drawnText{i, x.Odds(i)})
-	}
-	return texts
-}
-
-// filteredOdds weighs texts, those of d's index from from to to, as member member of d's draw prints
-// them, where d's length ends are fixed. A draw takes a text by its share of the odds of the texts
-// that pass and that no earlier member took. The load doesn't know what a name reads, nor which
-// texts the earlier members took, so it weighs each text by the largest share a draw can give it:
-// its odds over those of the span, less the most that takenBeside says the others can take. For a
-// text of several entries, takenBeside counts its other entries among the others, so the share is
-// still a bound.
-func (p poolCount) filteredOdds(d *tree.ValueDraw, texts []drawnText, from, to, member int) odds {
-	if !p.weigh {
-		return odds{}
-	}
-	x := d.Index()
-	span := x.Before(to) - x.Before(from)
-	taken := takenBeside(d, from, to, member)
-	parts := make([]oddsBucket, 0, len(texts))
-	for _, t := range texts {
-		top := t.odds / max(t.odds, span-taken(t.i))
-		parts = append(parts, oddsBucket{odds: top, top: top})
-	}
-	return merged(parts)
-}
-
-// takenBeside is, for text i of d's index, the most odds of the span from from to to that the
-// strings d's clause leaves out by a name and the earlier members of member member's draw can take
-// beside it: the likeliest other texts, one for each string, and the likeliest other copies, one for
-// each member. A string leaves out every copy of the text it equals, so it takes their odds added.
-func takenBeside(d *tree.ValueDraw, from, to, member int) func(i int) float64 {
-	if len(d.Strings().Not()) == 0 && member == 1 {
-		return func(int) float64 { return 0 }
-	}
-	x := d.Index()
-	texts := make(map[string]float64)
-	copies := make([]float64, 0, to-from)
-	for i := from; i < to; i++ {
-		texts[x.Texts()[i]] += x.Odds(i)
-		copies = append(copies, x.Odds(i))
-	}
-	each := make([]float64, 0, len(texts))
-	for _, o := range texts {
-		each = append(each, o)
-	}
-	left := likeliestOf(each, len(d.Strings().Not()))
-	taken := likeliestOf(copies, member-1)
-	return func(i int) float64 {
-		return left.besides(texts[x.Texts()[i]]) + taken.besides(x.Odds(i))
-	}
-}
-
-// likeliest is the likeliest of some texts: their odds added, the least of them, and the odds of
-// the likeliest text after them.
-type likeliest struct {
-	sum, least, next float64
-}
-
-// likeliestOf is the k likeliest of odds, which it sorts.
-func likeliestOf(odds []float64, k int) likeliest {
-	l := likeliest{least: math.Inf(1)}
-	k = min(k, len(odds))
-	if k <= 0 {
-		return l
-	}
-	slices.SortFunc(odds, func(a, b float64) int { return cmp.Compare(b, a) })
-	for _, o := range odds[:k] {
-		l.sum += o
-	}
-	l.least = odds[k-1]
-	if k < len(odds) {
-		l.next = odds[k]
-	}
-	return l
-}
-
-// besides is the odds of the likeliest texts beside one of odds o, which may be one of them.
-func (l likeliest) besides(o float64) float64 {
-	if o >= l.least {
-		return l.sum - o + l.next
-	}
-	return l.sum
-}
-
-// withFallback counts v, what a draw's texts print, beside what fallback prints. The load doesn't
-// know how often the fallback prints, so each side keeps its odds, as a bound, and the fallback's
-// are multiplied by weight, the most share of the draws it may print in.
-func (p poolCount) withFallback(fallback tree.Fallback, v Pool, weight float64) Pool {
-	other := p.countFallback(fallback)
-	if other.Doubt != "" {
-		return other
-	}
-	either := p.mixture()
-	either.bounds = true
-	either.add(v, 1)
-	either.add(other, weight)
-	return Pool{Paths: either.paths, odds: either.odds()}
-}
-
-// fallbackWeight bounds the odds that member member of d's draw prints the fallback: 0 where the
-// texts from from to to are more than the strings the clause leaves out by a name and the earlier
-// members can take, and 1 elsewhere. A string leaves out every copy of the text it equals, so the
-// texts are counted once each.
-func fallbackWeight(d *tree.ValueDraw, from, to, member int) float64 {
-	taken := len(d.Strings().Not()) + member - 1
-	seen := map[string]bool{}
-	for _, text := range d.Index().Texts()[from:to] {
-		seen[text] = true
-		if len(seen) > taken {
-			return 0
-		}
-	}
-	return 1
-}
-
-// countFallback counts what a where clause's fallback prints: its read, or its one text.
-func (p poolCount) countFallback(fallback tree.Fallback) Pool {
-	if r := fallback.Read(); r != nil {
-		return p.countRead(*r)
-	}
-	return p.one()
 }
 
 // countCall counts a builtin call: a seq never repeats, a transform prints at most one text per
