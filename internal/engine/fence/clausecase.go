@@ -12,9 +12,10 @@ import (
 
 // clauseCase is what a where clause asks for some of the texts its names can print, and odds how
 // often a draw meets those texts. A clause has a case of its own for each text its names can print
-// where the load weighs it exactly: each name's texts are listed, and nothing counted before prints
-// or reads the same pick of a name of several texts. What prints beside the clause's draw
-// and depends on such a pick then weighs as certain; see besideClause.
+// where the load weighs it exactly. That takes three things: each name's texts are listed, no other read
+// of the clause and nothing counted before depends on the pick of a name of several texts, and the
+// cases fit in what is left of maxClauseWork. What prints beside the clause's draw and depends on
+// such a pick then weighs as certain; see besideClause.
 //
 // Any other clause has one case that covers every text its names can print. Its odds are 1, and a
 // text weighs the most that any of those texts gives it. That also holds beside a text of the name
@@ -22,8 +23,8 @@ import (
 type clauseCase struct {
 	odds    float64
 	lo, hi  lengthRange
-	without []string    // the strings the clause leaves out the texts containing
-	either  []nameTexts // for each other such string, the texts it may be
+	without []string    // strings from names: a text that contains one doesn't pass
+	either  []nameTexts // for each string that may be one of several, the texts it may be
 }
 
 // lengthRange is the lengths one end of a clause's length may take. read is the read of a name the
@@ -33,26 +34,38 @@ type lengthRange struct {
 	least, most int
 }
 
-// clauseCases is the cases d's clause is weighed in. It records the clause's reads of names.
-func (p poolCount) clauseCases(d *tree.ValueDraw) []clauseCase {
-	size := len(d.Index().Texts())
+// eachClauseCase visits the cases d's clause is weighed in, one at a time, since two names may make
+// a million of them. It records the clause's reads of names.
+func (p poolCount) eachClauseCase(d *tree.ValueDraw, visit func(clauseCase)) {
+	work := caseWork(d)
 	reads := clauseReads(d)
 	texts := make(map[*tree.Read]nameTexts, len(reads))
 	for _, r := range reads {
 		texts[r] = p.textsOf(*r)
 	}
-	exact := p.weighsExactly(reads, texts, size)
+	exact := p.weighsExactly(reads, texts, work)
 	for _, r := range reads {
-		p.recordInClause(*r, max(size, len(texts[r].texts)))
+		p.recordInClause(*r, max(work, len(texts[r].texts)))
 	}
 	if !exact {
-		return []clauseCase{caseOf(d, texts, 1)}
+		visit(caseOf(d, texts, 1))
+		return
 	}
-	var cases []clauseCase
 	eachCase(reads, texts, 1, func(one map[*tree.Read]nameTexts, odds float64) {
-		cases = append(cases, caseOf(d, one, odds))
+		visit(caseOf(d, one, odds))
 	})
-	return cases
+}
+
+// caseWork is the work of weighing d's clause in one case, in the unit of maxClauseWork: going
+// through each text of the draw, looking for each "not containing" string in it, and what a case
+// takes however few the texts.
+func caseWork(d *tree.ValueDraw) int {
+	const perCase, bytesPerUnit = 8, 16
+	work := perCase
+	for _, text := range d.Index().Texts() {
+		work += 1 + len(text)*len(d.Strings().NotContaining())/bytesPerUnit
+	}
+	return work
 }
 
 // clauseReads is the reads of names d's clause takes a length or a "not containing" string from,
@@ -67,7 +80,7 @@ func clauseReads(d *tree.ValueDraw) []*tree.Read {
 	return reads
 }
 
-// recordInClause records that a clause whose weighing goes through work texts makes read a. The
+// recordInClause records that a clause that takes work to weigh in one case makes read a. The
 // texts of a name bound to a filtered draw are never a pick to weigh reads together under.
 func (p poolCount) recordInClause(a tree.Read, work int) {
 	if a.Named().Values() != nil {
@@ -79,8 +92,8 @@ func (p poolCount) recordInClause(a tree.Read, work int) {
 }
 
 // weighsExactly is whether a clause that makes reads has a case for each of their texts, where each
-// case goes through size texts. It takes that work out of what the count may still do.
-func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTexts, size int) bool {
+// case takes work. Where it has, it takes the cases' work out of what the count may still do.
+func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTexts, work int) bool {
 	cases := 1
 	var several []*tree.NameBinding
 	for _, r := range reads {
@@ -88,12 +101,12 @@ func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTe
 			continue
 		}
 		cases *= len(texts[r].texts)
-		if !texts[r].listed || cases*size > p.clauseWork || !p.unread(*r, several) {
+		if !texts[r].listed || cases*work > p.clauseWork || !p.unread(*r, several) {
 			return false
 		}
 		several = append(several, r.Named())
 	}
-	p.weighing.clauseWork -= cases * size
+	p.weighing.clauseWork -= cases * work
 	return true
 }
 
@@ -141,8 +154,9 @@ func caseOf(d *tree.ValueDraw, texts map[*tree.Read]nameTexts, odds float64) cla
 	return c
 }
 
-// rangeOf is the lengths e takes where its read prints one of texts. A length beyond any text's is
-// cut to -1 or to one more than longest, which hold as few texts and as many.
+// rangeOf is the lengths e takes where its read prints one of texts. A length below 0 is cut
+// to -1, and one above longest to longest+1. No text has either length, so the range holds the same
+// texts as before the cut.
 func rangeOf(e tree.LengthEnd, texts map[*tree.Read]nameTexts, longest int) lengthRange {
 	least, most := float64(e.N()), float64(e.N())
 	if r := e.Read(); r != nil {

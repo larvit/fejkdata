@@ -10,8 +10,8 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-// maxClauseWork bounds the texts that weighing the where clauses of a count goes through: a
-// clause's texts, once for each case it is weighed in.
+// maxClauseWork bounds the work of weighing the where clauses of a count: caseWork for each case a
+// clause is weighed in, and the parts leftOutByEach cuts texts into.
 const maxClauseWork = 1 << 21
 
 // countFiltered counts what member member of d's draw prints, counted from 1: the texts between the
@@ -20,15 +20,13 @@ const maxClauseWork = 1 << 21
 func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	texts := drawnTexts(d)
 	v := Pool{Paths: float64(len(texts))}
-	var cases []clauseCase
-	if p.weigh {
-		cases = p.clauseCases(d)
-	}
 	shares, fallsBack := make([]float64, len(texts)), 0.0
-	for _, c := range cases {
-		passing := passingIn(d, c)
-		passing.addShares(shares, texts, member)
-		fallsBack += c.odds * passing.fallbackWeight(member)
+	if p.weigh {
+		p.eachClauseCase(d, func(c clauseCase) {
+			passing := p.passingIn(d, c)
+			passing.addShares(shares, texts, member)
+			fallsBack += c.odds * passing.fallbackWeight(member)
+		})
 	}
 	parts := make([]oddsBucket, 0, len(texts))
 	for _, share := range shares {
@@ -105,8 +103,9 @@ type passing struct {
 }
 
 // leftOut bounds what a string leaves out of the entries that pass, where the string may be any of
-// several: at most entries of them. by is the odds of the entries each of the strings leaves out,
-// most first, with every, the odds of all the entries that pass, where the load can't tell.
+// several. entries is the most entries one of them leaves out. by is what each of them leaves out,
+// the highest odds first. Where the load can't tell, by is empty, and every is the odds of all the
+// entries that pass.
 type leftOut struct {
 	entries int
 	every   float64
@@ -129,7 +128,7 @@ func (l leftOut) beside(text string) float64 {
 	return l.every
 }
 
-func passingIn(d *tree.ValueDraw, c clauseCase) *passing {
+func (p poolCount) passingIn(d *tree.ValueDraw, c clauseCase) *passing {
 	x := d.Index()
 	from, to := x.Span(c.lo.least, c.hi.most)
 	to = max(from, to)
@@ -142,7 +141,7 @@ func passingIn(d *tree.ValueDraw, c clauseCase) *passing {
 		s.cum = append(s.cum, s.cum[i]+odds)
 	}
 	for _, texts := range c.either {
-		s.left = append(s.left, s.leftOutOf(texts))
+		s.left = append(s.left, p.leftOutOf(s, texts))
 	}
 	return s
 }
@@ -206,9 +205,9 @@ func (s *passing) takenBeside(member int) func(i int) float64 {
 	}
 }
 
-// leftOutOf bounds what one of names leaves out of the entries that pass.
-func (s *passing) leftOutOf(names nameTexts) leftOut {
-	by, counted := s.leftOutByEach(names)
+// leftOutOf bounds what one of names leaves out of the entries of s that pass.
+func (p poolCount) leftOutOf(s *passing, names nameTexts) leftOut {
+	by, counted := p.leftOutByEach(s, names)
 	if !counted {
 		return leftOut{entries: len(s.holds), every: s.cum[len(s.holds)]}
 	}
@@ -221,23 +220,25 @@ func (s *passing) leftOutOf(names nameTexts) leftOut {
 	return left
 }
 
-// leftOutByEach is what each of names that an entry holds leaves out. It cuts each entry's text into
+// leftOutByEach is what each of names that an entry of s holds leaves out. It cuts each entry's text into
 // its parts as long as one of names, so it doesn't compare each text with each name. It isn't
-// counted where names aren't listed, or where the parts are more than maxClauseWork.
-func (s *passing) leftOutByEach(names nameTexts) (by map[string]*leftOutBy, counted bool) {
+// counted where names aren't listed, or where the parts are more than what is left of maxClauseWork.
+func (p poolCount) leftOutByEach(s *passing, names nameTexts) (by map[string]*leftOutBy, counted bool) {
 	if !names.listed {
 		return nil, false
 	}
 	by, sizes := byText(names.texts)
-	x, parts := s.d.Index(), 0
+	x := s.d.Index()
 	for i, holds := range s.holds {
 		if !holds {
 			continue
 		}
 		text := x.Texts()[s.from+i]
-		if parts += len(text) * len(sizes); parts > maxClauseWork {
+		parts := len(text) * len(sizes)
+		if parts > p.clauseWork {
 			return nil, false
 		}
+		p.weighing.clauseWork -= parts
 		for one := range heldIn(text, sizes, by) {
 			one.odds += x.Odds(s.from + i)
 			one.entries++
@@ -246,7 +247,7 @@ func (s *passing) leftOutByEach(names nameTexts) (by map[string]*leftOutBy, coun
 	return by, true
 }
 
-// byText is a leftOutBy for each of texts, which leaves nothing out yet, and the lengths of texts.
+// byText is an empty leftOutBy for each of texts, by its text, and the lengths of texts.
 // The clause ignores an empty string.
 func byText(texts []nameText) (by map[string]*leftOutBy, sizes map[int]bool) {
 	by, sizes = map[string]*leftOutBy{}, map[int]bool{}

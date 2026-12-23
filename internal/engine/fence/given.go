@@ -23,7 +23,7 @@ const maxPicks = 1 << 16
 // rows above it. So the row given is of the highest table whose row leaves the reads nothing to
 // share: each read then prints from a row above the given one, or draws down from one on its own.
 // Where the reads share anything else, where the counts under the rows don't add up to what a draw
-// prints, where the picks are more than maxPicks, and where a run wrote the table, every read after
+// prints, where the picks are more than pickBudget, and where a run wrote the table, every read after
 // the first weighs as certain instead. A read weighs as certain too where another read of the name,
 // before or after it, lands on a level it passes and keeps a draw it takes below that level.
 // Weighing a read as certain can only raise the share its pool's likeliest values hold.
@@ -288,7 +288,8 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
 	}
-	plans := p.plans()
+	p.weighing.clauseWork = maxClauseWork
+	plans := p.plans(p.pickBudget(n))
 	if len(plans) == 0 {
 		return alone
 	}
@@ -310,12 +311,15 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 // pick of plans changes free, so it is counted once rather than under each pick. n is a unique
 // column's template, never a table's format. Where it repeats, named counts it whole.
 func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func() Pool, free Pool) {
-	t, isTemplate := n.(*tree.Template)
-	if !isTemplate || t.Repeat() != 1 {
+	ops := opsBeside(n)
+	if ops == nil {
 		return func() Pool { return p.countNode(n) }, p.one()
 	}
-	ops := t.Compiled().Ops()
-	picked := pickedOps(p.namesOfOps(ops), plans)
+	var names []*tree.NameBinding
+	for _, plan := range plans {
+		names = append(names, plan.given.b)
+	}
+	picked := pickedOps(p.readsOfOps(ops), names)
 	var mine, rest []tree.Op
 	for i, o := range ops {
 		if picked[i] {
@@ -328,33 +332,38 @@ func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func() Pool, f
 	return func() Pool { return p.countOps(mine) }, p.countOps(rest)
 }
 
-// namesOfOps is the names each of ops reads: those its count, made from no reads, adds.
-func (p poolCount) namesOfOps(ops []tree.Op) [][]*tree.NameBinding {
-	names := make([][]*tree.NameBinding, len(ops))
+// opsBeside is the ops n prints side by side, or nil where n is no template or repeats.
+func opsBeside(n tree.Node) []tree.Op {
+	t, isTemplate := n.(*tree.Template)
+	if !isTemplate || t.Repeat() != 1 {
+		return nil
+	}
+	return t.Compiled().Ops()
+}
+
+// readsOfOps is the reads of names each of ops makes: those its count, made from no reads, adds.
+func (p poolCount) readsOfOps(ops []tree.Op) [][]nameRead {
+	reads := make([][]nameRead, len(ops))
 	for i, o := range ops {
 		p.names.order = nil
 		p.countOp(o)
-		for _, read := range p.names.order {
-			names[i] = append(names[i], read.b)
-		}
+		reads[i] = p.names.order
 	}
-	return names
+	return reads
 }
 
-// pickedOps is, for each op, whether it reads a name of plans or a name another such op reads,
-// where read holds the names each op reads.
-func pickedOps(read [][]*tree.NameBinding, plans []pickPlan) []bool {
-	var names []*tree.NameBinding
-	for _, plan := range plans {
-		names = append(names, plan.given.b)
-	}
+// pickedOps is, for each op, whether it reads one of names or a name another such op reads, where
+// read holds the reads each op makes.
+func pickedOps(read [][]nameRead, names []*tree.NameBinding) []bool {
 	picked := make([]bool, len(read))
 	for grown := true; grown; {
 		grown = false
 		for i, of := range read {
-			if !picked[i] && slices.ContainsFunc(of, func(b *tree.NameBinding) bool { return slices.Contains(names, b) }) {
+			if !picked[i] && slices.ContainsFunc(of, func(r nameRead) bool { return slices.Contains(names, r.b) }) {
 				picked[i], grown = true, true
-				names = append(names, of...)
+				for _, r := range of {
+					names = append(names, r.b)
+				}
 			}
 		}
 	}
