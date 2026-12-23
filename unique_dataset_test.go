@@ -162,6 +162,35 @@ func TestUniqueColumnOfAnotherTemplatesRowsAddsTheWeightsOfRowsPrintingOneText(t
 	}
 }
 
+// TestUniqueColumnReadingANameOfAnotherTemplatesRowTwiceIsWeighedByItsTexts reads a cell of one row
+// of a table the run writes, then the row itself, which prints its first column. Most of the 40 rows
+// hold one pair of texts, so a second record would rarely find a new value, though each of the 40 is
+// a row of its own.
+func TestUniqueColumnReadingANameOfAnotherTemplatesRowTwiceIsWeighedByItsTexts(t *testing.T) {
+	files := map[string]string{
+		"parent": `{"columns":{"a":"{/skewed}","b":"{/skewed}"}}`,
+		"skewed": `[{"format":"a","weight":19},"b"]`,
+		"child":  `{"columns":{"p":{"format":"{/dataset.parent as q}{q.b}{q}","unique":true}}}`,
+	}
+	parent, _, err := runLines(t, files, Emit{Template: "parent", Count: 40})
+	if err != nil {
+		t.Fatal(err)
+	}
+	counts, likeliest := map[string]int{}, 0
+	for _, line := range parent["parent"] {
+		counts[line]++
+		likeliest = max(likeliest, counts[line])
+	}
+	if len(counts) < 2 || likeliest <= 30 {
+		t.Fatalf("the parent printed %v, want two pairs or more, one on more than 30 of the 40 rows: choose another seed", counts)
+	}
+	_, wrote, err := runLines(t, files, Emit{Template: "parent", Count: 40}, Emit{Template: "child", Count: 2})
+	wantRefusal(t, err, "child", `"p"`)
+	if wrote {
+		t.Error("the run wrote before it was refused")
+	}
+}
+
 func plural(n int) string {
 	return string(rune('0'+n)) + " values"
 }
