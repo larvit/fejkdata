@@ -1221,8 +1221,10 @@ func TestUniqueColumnListsNoNameOfTooMuchText(t *testing.T) {
 func TestUniqueColumnBoundsTheWorkOfListingANamesTexts(t *testing.T) {
 	load := func(rows int, column string) float64 {
 		g := newGenerator(t, writeFiles(t, map[string]string{
-			"wide.json": `{"rows":"wide.tsv","format":"{same}"}`,
-			"wide.tsv":  "same\n" + strings.Repeat("x\n", rows),
+			"wide.json":  `{"rows":"wide.tsv","format":"{same}"}`,
+			"wide.tsv":   "same\n" + strings.Repeat("x\n", rows),
+			"blank.json": `{"rows":"blank.tsv","format":"{same}` + strings.Repeat("{none}", 100) + `"}`,
+			"blank.tsv":  "none\tsame\n" + strings.Repeat("\tx\n", rows),
 		}))
 		return weighedBytesOn(t, g, column)
 	}
@@ -1250,6 +1252,9 @@ func TestUniqueColumnBoundsTheWorkOfListingANamesTexts(t *testing.T) {
 			t.Errorf("%s: twice both sizes allocates %.0f bytes, and once %.0f, want at most 2.5 times as many", name, many, few)
 		}
 	}
+	if one, many := underPicks("{/wide}")(1), underPicks("{/blank}")(1); many > 2.5*one {
+		t.Errorf("a row of many blank cells allocates %.0f bytes, and one of a single cell %.0f, want at most 2.5 times as many", many, one)
+	}
 }
 
 // TestUniqueColumnListsANameOfManyRows gives a clause a name that prints a table of many rows. No text
@@ -1259,7 +1264,7 @@ func TestUniqueColumnListsANameOfManyRows(t *testing.T) {
 		rows   int
 		format string
 	}{
-		"two columns":                     {300, "{one}{two}"},
+		"two columns":                     {3000, "{one}{two}"},
 		"a format that reads 65 536 rows": {1 << 16, "{one}"},
 	} {
 		var rows strings.Builder
@@ -1271,6 +1276,22 @@ func TestUniqueColumnListsANameOfManyRows(t *testing.T) {
 		if err := g.Write(io.Discard, uniqueColumn(`{"format":"{v as k}{w where not containing k}","v":"{/pair}","w":`+wordList("b", 50)+`,"unique":true}`, 5)); err != nil {
 			t.Errorf("%s: %v", name, err)
 		}
+	}
+}
+
+// TestUniqueColumnWeighsAClauseAfterManyNamesTheLoadCantList puts clauses of names that print a call
+// before one whose name can be listed. The first ones take little work, so the last is still weighed
+// for each text of its name, which leaves every text as likely as the rest.
+func TestUniqueColumnWeighsAClauseAfterManyNamesTheLoadCantList(t *testing.T) {
+	words := make([]string, 200)
+	for i := range words {
+		words[i] = fmt.Sprintf(`"w%d-%d"`, i%2, i)
+	}
+	unlisted := `{"format":"{v as k}{w where not containing k}","v":"{int(1,9)}","w":["b","c"],"weight":0.0001},`
+	last := `{"format":"{v as k}{w where not containing k}","v":["w0","w1"],"w":[` + strings.Join(words, ",") + `]}`
+	column := `{"format":"{x}","x":[` + strings.Repeat(unlisted, 20) + last + `],"unique":true}`
+	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 100)); err != nil {
+		t.Error(err)
 	}
 }
 
