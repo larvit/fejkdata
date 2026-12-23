@@ -6,9 +6,10 @@ import (
 	"github.com/larvit/fejkdata/internal/proven"
 )
 
-// checkReadColumns runs check on each column that items, the items of the column name at the place
-// at, read: a column of another category at that category's place, and a choice of columns, read
-// through a choice, as the column name itself.
+// checkReadColumns runs check on two kinds of column that items read: a column of another category,
+// and a choice of columns reached through a choice in their own record. items are those of one column,
+// called name, and at is the place of its record. check gets the other category's place and column
+// name for the first kind, and at and name for the second.
 func checkReadColumns(at mistakes.Place, name string, items []*tree.Template, check func(at mistakes.Place, name string, column tree.Node) error) error {
 	for _, it := range items {
 		r := it.ReadsColumn()
