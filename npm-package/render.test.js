@@ -629,13 +629,14 @@ for (const template of [5, null, undefined]) {
 	});
 }
 
-test("records refuses a template object that JSON.stringify refuses, naming the template", () => {
-	const cyclic = { columns: { a: "x" } };
-	cyclic.self = cyclic;
-	for (const template of [{ columns: { a: "x" }, repeat: 2n }, cyclic]) {
+const cyclic = { columns: { a: "x" } };
+cyclic.self = cyclic;
+
+for (const [held, template] of [["a bigint", { columns: { a: "x" }, repeat: 2n }], ["itself", cyclic]]) {
+	test(`records refuses a template object holding ${held}, naming the template`, () => {
 		assert.throws(() => fejkdata.records(template, OPTIONS), (error) => errorOf("misuse", 2)(error) && /record template/.test(error.message) && error.cause instanceof TypeError);
-	}
-});
+	});
+}
 
 test("records tells whitespace around a lone reference, as render does", () => {
 	const written = () => fejkdata.render(" {/sv_SE.address} ", { ...OPTIONS, format: "ndjson" });

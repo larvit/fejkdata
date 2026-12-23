@@ -110,7 +110,7 @@ export type FejkdataErrorKind = "misuse" | "load" | "limit" | "internal" | "othe
 /**
  * The error of a result: why its call gave no value. A call returns it, and never throws it. The message says what is wrong: in the CLI's words
  * where the CLI refused a template, an option or the data, and in the package's own where it refused an argument's type. Where the runtime
- * threw, it is the message of what was thrown, which cause holds.
+ * threw, cause holds what it threw, and the message carries its text.
  */
 export class FejkdataError extends Error {
 	/**
