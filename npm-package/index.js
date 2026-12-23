@@ -54,7 +54,8 @@ function textOf(thrown) {
 	}
 }
 
-// A result and the object load gives are frozen: every caller of load() shares them.
+// A result and the object load gives are frozen, since every load() without options shares them. An error
+// stays writable, so that a caller can add to its message.
 const resultOf = (value, error) => Object.freeze({ value, warnings: Object.freeze([]), error });
 
 const loaded = (options) => open(options).then((value) => resultOf(value), failed);

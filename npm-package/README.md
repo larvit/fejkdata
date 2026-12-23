@@ -292,11 +292,12 @@ result is an object with three keys:
 - `warnings` is an array of strings. It is empty, since no call warns yet.
 - `error` is `undefined`, or a `FejkdataError` that says why the call gave no value.
 
-A result and its `warnings` are frozen, and so is the object `load` gives. No caller can
-change what another reads, such as through the one object every `load()` shares.
-
 Check `error`, not `value`: an empty string and `false` are values too. In TypeScript,
 checking `error` narrows `value` to its type.
+
+A result and its `warnings` are frozen. So is the object in the `value` of `load`, which
+holds `render`, `fake`, `records` and `paths`. A write to any of them throws in a module or
+other strict code.
 
 An error's message says what is wrong. A template or data that the `fejkdata` CLI refuses
 has the CLI's error text. An argument of the wrong type has the package's own. Its `kind`
