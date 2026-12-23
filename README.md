@@ -1869,10 +1869,12 @@ How a run keeps the rows apart depends on the column:
   name with `not`, a member after the first of a [unique draw](#unique-draws), and a `..` from a
   row drawn under another row. There the load takes the worst case. It takes it too for two
   reads of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
-  do, in three cases. A run wrote the name's table. The two reads share a draw under the
+  do, in four cases. A run wrote the name's table. The two reads share a draw under the
   name's own that the load doesn't follow: a row drawn under the row a selector gave the name,
-  a row drawn after a `..`, or two rows or two items under the name's own, each read twice.
-  Or the picks of the column's names, their rows and items, make more than 65 536
+  a row drawn after a `..`, a row under the name's own that both reads leave again with a `..`,
+  or two rows or two items under the name's own, each read twice. The name is bound after a
+  `..`, as `t` is in `{/street..town as t}`, and one read prints from its row while another
+  steps up from it. Or the picks of the column's names, their rows and items, make more than 65 536
   combinations. So it may refuse a run of such a column that would have finished.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
