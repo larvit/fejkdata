@@ -629,6 +629,14 @@ for (const template of [5, null, undefined]) {
 	});
 }
 
+test("records refuses a template object that JSON.stringify refuses, naming the template", () => {
+	const cyclic = { columns: { a: "x" } };
+	cyclic.self = cyclic;
+	for (const template of [{ columns: { a: "x" }, repeat: 2n }, cyclic]) {
+		assert.throws(() => fejkdata.records(template, OPTIONS), (error) => errorOf("misuse", 2)(error) && /record template/.test(error.message) && error.cause instanceof TypeError);
+	}
+});
+
 test("records tells whitespace around a lone reference, as render does", () => {
 	const written = () => fejkdata.render(" {/sv_SE.address} ", { ...OPTIONS, format: "ndjson" });
 	const drawn = () => fejkdata.records(" {/sv_SE.address} ", OPTIONS);
@@ -697,15 +705,15 @@ function runBlocks(markdown) {
 
 test("a call that fails in a way the package can't recover from returns an error of the kind other", async () => {
 	const { value } = await returning.load();
-	const { stringify } = JSON;
-	JSON.stringify = () => {
+	const { fromEntries } = Object;
+	Object.fromEntries = () => {
 		throw new RangeError("out of memory");
 	};
 	let result;
 	try {
 		result = value.records({ columns: { a: "x" } }, OPTIONS);
 	} finally {
-		JSON.stringify = stringify;
+		Object.fromEntries = fromEntries;
 	}
 	assert.equal(unforeseen(result), "out of memory");
 });
@@ -720,12 +728,12 @@ test("a thrown value whose text can't be read still comes back as an error of th
 	}
 	for (const thrown of [noText, new NoMessage()]) {
 		const result = value.records(
+			{ columns: { a: "x" } },
 			{
-				get columns() {
+				get seed() {
 					throw thrown;
 				},
 			},
-			OPTIONS,
 		);
 		assert.equal(result.value, undefined);
 		assert.deepEqual(result.warnings, []);
