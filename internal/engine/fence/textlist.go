@@ -3,9 +3,11 @@ package fence
 import "cmp"
 
 // textList is the texts a draw of a pool prints, each once, with the odds the weighing gives it.
-// known is false where the load doesn't list them: a draw joins several parts, reads the row a run
-// fixes, weighs as certain beside an earlier read, or needs more of maxListWork than is left. Then
-// the odds are those of the pool's paths, and two paths may print one text. A {seq()}'s texts are left out, since each is new.
+// known is false where the load doesn't list them all: a draw joins several parts, reads the row a
+// run fixes, weighs as certain beside an earlier read, needs more of maxListWork than is left, or
+// picks an item that does one of these. Then the odds are those of the pool's paths, and two paths
+// may print one text, but the items of a choice that are listed still weigh by text. A {seq()}'s
+// texts are left out, since each is new.
 type textList struct {
 	known bool
 	texts []weighedText
