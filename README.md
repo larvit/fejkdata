@@ -1866,12 +1866,13 @@ How a run keeps the rows apart depends on the column:
   sits next to it whose nearest character no parent's value holds. Any other column that reads that
   row is judged against every earlier record of the run. A few reads depend on a value the
   load can't know: a `where` that leaves out a
-  name with `not`, a member after the first of a [unique draw](#unique-draws), a `..` from a
-  row drawn under another row, and two reads of one [name](#names) that draw different parts of
-  it, as `{p.first}` and `{p.last}` do, where a run wrote the name's table, where the two share a
-  second pick that the load doesn't follow, such as a row drawn under the row a selector gave the
-  name, or where the column's names can hold more than 65,536 combinations of rows between them.
-  There the load takes the worst case. So
+  name with `not`, a member after the first of a [unique draw](#unique-draws), and a `..` from a
+  row drawn under another row. There the load takes the worst case. It takes it too for two
+  reads of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
+  do, in three cases. A run wrote the name's table. The two reads share a draw under the
+  name's own that the load doesn't follow: a row drawn under the row a selector gave the name,
+  a row drawn after a `..`, or two such rows or items side by side. Or the picks of the
+  column's names, their rows and items, make more than 65 536 combinations. So
   it may refuse a run of such a column that would have finished.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
