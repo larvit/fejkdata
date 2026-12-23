@@ -289,7 +289,7 @@ path as `{/sv_SE.first-name}`.
 result is an object with three keys:
 
 - `value` is what the call gives. It is `undefined` where `error` is set.
-- `warnings` is an array of strings. It is empty unless a template marks a column `unique` that joins several
+- `warnings` is an array of strings. It is empty unless a template written as records marks a column `unique` that joins several
   drawn parts, such as `{first}{last}` or `{/sv_SE.email}`, or that prints more text than fejkdata compares. A run of many rows
   of such a column may stop with an `error`, since two rows may print the same text.
 - `error` is `undefined`, or a `FejkdataError` that says why the call gave no value.

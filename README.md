@@ -1939,7 +1939,7 @@ A run whose output is text doesn't warn either, since text may repeat a unique c
 A column of one part is counted by the ways to draw it too where it prints too much text to
 compare: more than about 750,000 texts of ten letters, or fewer longer ones. A run of two rows or
 more then warns that the column prints more text than the load compares. Go's `FakeRows` and the npm
-package's `records` of a single template don't give that warning, since they count no rows.
+package's `records` of a single template don't give that warning.
 
 ### Table
 
