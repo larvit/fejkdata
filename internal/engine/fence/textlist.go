@@ -11,10 +11,9 @@ type textList struct {
 	texts []weighedText
 }
 
-// weighedText is one text of a textList. A null is no text, not even the empty one.
+// weighedText is one text of a textList.
 type weighedText struct {
 	text string
-	null bool
 	odds float64
 }
 
@@ -42,8 +41,7 @@ func (l textList) paidBy(b *workBudget, more int) bool {
 	return true
 }
 
-// always is the one text a prints, and false where it may print another or has no list. A null's text
-// is the empty one.
+// always is the one text a prints, and false where it may print another or has no list.
 func (a Pool) always() (text string, one bool) {
 	if a.varies() || len(a.texts.texts) != 1 {
 		return "", false
@@ -75,19 +73,14 @@ func (p poolCount) surrounded(v Pool, printed textList, pre, suf string) Pool {
 
 // merged is l with the odds of equal texts added up into the first of them.
 func (l textList) merged() textList {
-	type printed struct {
-		text string
-		null bool
-	}
-	at := make(map[printed]int, len(l.texts))
+	at := make(map[string]int, len(l.texts))
 	out := textList{known: l.known, texts: make([]weighedText, 0, len(l.texts))}
 	for _, t := range l.texts {
-		key := printed{t.text, t.null}
-		if i, twice := at[key]; twice {
+		if i, twice := at[t.text]; twice {
 			out.texts[i].odds += t.odds
 			continue
 		}
-		at[key] = len(out.texts)
+		at[t.text] = len(out.texts)
 		out.texts = append(out.texts, t)
 	}
 	return out

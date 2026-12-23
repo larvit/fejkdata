@@ -81,8 +81,7 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 //
 // A null counts as the empty text, which is what a unique column prints for it.
 func WeighPool(n tree.Node) Pool {
-	p := newPoolCount(true)
-	return p.rewritten(p.count(n), func(text string) string { return text })
+	return newPoolCount(true).count(n)
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
@@ -98,12 +97,10 @@ func (p poolCount) one() Pool {
 }
 
 // text is the pool of a node that always prints text.
-func (p poolCount) text(text string) Pool { return p.always(weighedText{text: text, odds: 1}) }
-
-func (p poolCount) always(t weighedText) Pool {
+func (p poolCount) text(text string) Pool {
 	v := p.one()
 	if p.weigh {
-		v.texts = textList{known: true, texts: []weighedText{t}}
+		v.texts = textList{known: true, texts: []weighedText{{text: text, odds: 1}}}
 	}
 	return v
 }
@@ -294,7 +291,7 @@ func (p poolCount) countNode(n tree.Node) Pool {
 	case *tree.TableRow:
 		return p.countTable(n.Table())
 	case *tree.NullItem:
-		return p.always(weighedText{null: true, odds: 1})
+		return p.text("")
 	}
 	panic(invariant.Broken("countNode has no case for node %T", n))
 }
@@ -396,9 +393,8 @@ func (p poolCount) countTemplate(t *tree.Template) Pool {
 	return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
 }
 
-// countOpsBeside counts what ops print beside v. fixed holds the text of each of several ops that
-// always prints the same one, by the op's body: an op alone keeps its list, which tells a null. printed is the texts of the last of the others that prints, or
-// v's where none does.
+// countOpsBeside counts what ops print beside v. fixed holds the text of each op that always prints
+// the same one, by the op's body. printed is the texts of the last of the others that prints, or v's where none does.
 func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed textList, fixed map[string]string) {
 	printed, fixed = v.texts, map[string]string{}
 	for _, o := range ops {
@@ -408,7 +404,7 @@ func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed text
 		if tok.Kind == grammar.NameBind {
 			continue
 		}
-		if text, always := part.always(); always && len(ops) > 1 {
+		if text, always := part.always(); always {
 			fixed[tok.Body] = text
 			continue
 		}
@@ -640,9 +636,6 @@ func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 		}
 		either.add(v, 1)
 		b.next()
-	}
-	if len(rest) > 0 {
-		return either.pool()
 	}
 	return p.rewritten(either.pool(), first.rewrite)
 }
