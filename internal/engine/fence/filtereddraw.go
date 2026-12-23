@@ -1,0 +1,340 @@
+package fence
+
+import (
+	"cmp"
+	"math"
+	"slices"
+	"strings"
+
+	"github.com/larvit/fejkdata/internal/avoid"
+	"github.com/larvit/fejkdata/internal/engine/tree"
+)
+
+// maxClauseWork bounds the texts that weighing the where clauses of a count goes through: a
+// clause's texts, once for each case it is weighed in.
+const maxClauseWork = 1 << 21
+
+// countFiltered counts what member member of d's draw prints, counted from 1: the texts between the
+// clause's length ends, an end that reads a name left open, and what the fallback prints where the
+// clause leaves out a name's string. It weighs them in each of the clause's cases.
+func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
+	texts := drawnTexts(d)
+	v := Pool{Paths: float64(len(texts))}
+	var cases []clauseCase
+	if p.weigh {
+		cases = p.clauseCases(d)
+	}
+	shares, fallsBack := make([]float64, len(texts)), 0.0
+	for _, c := range cases {
+		passing := passingIn(d, c)
+		passing.addShares(shares, texts, member)
+		fallsBack += c.odds * passing.fallbackWeight(member)
+	}
+	parts := make([]oddsBucket, 0, len(texts))
+	for _, share := range shares {
+		parts = append(parts, oddsBucket{odds: share, top: share})
+	}
+	if d.MayFallBack() {
+		other := p.countFallback(d.Fallback())
+		if other.Doubt != "" {
+			return other
+		}
+		v.Paths += other.Paths
+		parts = addPart(parts, other.odds, fallsBack)
+	}
+	v.odds = merged(parts)
+	return v
+}
+
+// countFallback counts what a where clause's fallback prints: its read, or its one text.
+func (p poolCount) countFallback(fallback tree.Fallback) Pool {
+	if r := fallback.Read(); r != nil {
+		return p.countRead(*r)
+	}
+	return p.one()
+}
+
+// drawnText is one text the load counts of a draw: the index of its first entry in the draw's
+// index, and its odds.
+type drawnText struct {
+	i    int
+	odds float64
+}
+
+// drawnTexts is the texts of d's index between the clause's length ends, an end that reads a name
+// left open, as the load counts them: each entry on its own. Where a run's rows are among the
+// values, many rows may hold the same text, so the entries of one text count once, with their odds
+// added, as rowsCounted counts a plain read of those rows.
+func drawnTexts(d *tree.ValueDraw) []drawnText {
+	x := d.Index()
+	from, to := x.Span(endOr(d.Lo(), 0), endOr(d.Hi(), math.MaxInt))
+	texts := make([]drawnText, 0, to-from)
+	at := map[string]int{}
+	for i := from; i < to; i++ {
+		if !d.RunWrote() {
+			texts = append(texts, drawnText{i, x.Odds(i)})
+			continue
+		}
+		k, seen := at[x.Texts()[i]]
+		if seen {
+			texts[k].odds += x.Odds(i)
+			continue
+		}
+		at[x.Texts()[i]] = len(texts)
+		texts = append(texts, drawnText{i, x.Odds(i)})
+	}
+	return texts
+}
+
+// endOr is the length e holds, or n where e reads it from a name.
+func endOr(e tree.LengthEnd, n int) int {
+	if e.Read() != nil {
+		return n
+	}
+	return e.N()
+}
+
+// passing is the texts of a draw that may pass its clause in one case.
+type passing struct {
+	d     *tree.ValueDraw
+	in    clauseCase
+	from  int       // the first entry of the widest span the case allows
+	cum   []float64 // the odds of the entries that pass before entry from+i
+	holds []bool    // whether entry from+i passes
+	left  []leftOut // what each string the case doesn't fix leaves out
+}
+
+// leftOut bounds what a string leaves out of the entries that pass, where the string may be any of
+// several: at most entries of them. by is the odds of the entries each of the strings leaves out,
+// most first, with every, the odds of all the entries that pass, where the load can't tell.
+type leftOut struct {
+	entries int
+	every   float64
+	by      []leftOutBy
+}
+
+type leftOutBy struct {
+	text    string
+	odds    float64
+	entries int
+}
+
+// beside is the most odds the string leaves out where text prints, so where text doesn't hold it.
+func (l leftOut) beside(text string) float64 {
+	for _, by := range l.by {
+		if !strings.Contains(text, by.text) {
+			return by.odds
+		}
+	}
+	return l.every
+}
+
+func passingIn(d *tree.ValueDraw, c clauseCase) *passing {
+	x := d.Index()
+	from, to := x.Span(c.lo.least, c.hi.most)
+	to = max(from, to)
+	s := &passing{d: d, in: c, from: from, cum: make([]float64, 1, to-from+1), holds: make([]bool, to-from)}
+	for i := range s.holds {
+		odds := 0.0
+		if !avoid.HoldsAny(x.Texts()[from+i], c.without) {
+			s.holds[i], odds = true, x.Odds(from+i)
+		}
+		s.cum = append(s.cum, s.cum[i]+odds)
+	}
+	for _, texts := range c.either {
+		s.left = append(s.left, s.leftOutOf(texts))
+	}
+	return s
+}
+
+// addShares adds to shares what each of texts weighs as member member of the draw, times the odds of
+// the case. A draw takes a text by its share of the odds of the texts that pass and that no earlier
+// member took. Where the load doesn't know which those are, a text weighs the largest share a draw
+// can give it: its odds over those of the narrowest span that holds its length, less the most the
+// other texts left out and taken can hold. For a text of several entries, takenBeside counts its
+// other entries among the others, so the share is still a bound.
+func (s *passing) addShares(shares []float64, texts []drawnText, member int) {
+	taken := s.takenBeside(member)
+	x := s.d.Index()
+	first, _ := slices.BinarySearchFunc(texts, s.from, func(t drawnText, from int) int { return cmp.Compare(t.i, from) })
+	for k, t := range texts[first:] {
+		if t.i >= s.from+len(s.holds) {
+			return
+		}
+		if s.holds[t.i-s.from] {
+			beside := s.spanOdds(x.Lengths()[t.i]) - taken(t.i)
+			for _, left := range s.left {
+				beside -= left.beside(x.Texts()[t.i])
+			}
+			shares[first+k] += s.in.odds * t.odds / max(t.odds, beside)
+		}
+	}
+}
+
+// spanOdds is the odds of the texts that pass in the narrowest span the case allows that holds length n.
+func (s *passing) spanOdds(n int) float64 {
+	from, to := s.d.Index().Span(min(n, s.in.lo.most), max(n, s.in.hi.least))
+	return s.cum[to-s.from] - s.cum[from-s.from]
+}
+
+// takenBeside is, for text i of the draw's index, the most odds that the strings the clause leaves
+// out by "not" and the earlier members of member member's draw can take beside it: the likeliest
+// other texts, one for each string, and the likeliest other entries, one for each member. A string
+// leaves out every entry of the text it equals, so it takes their odds added.
+func (s *passing) takenBeside(member int) func(i int) float64 {
+	nots := len(s.d.Strings().Not())
+	if nots == 0 && member == 1 {
+		return func(int) float64 { return 0 }
+	}
+	x := s.d.Index()
+	texts := make(map[string]float64)
+	var entries []float64
+	for i, holds := range s.holds {
+		if holds {
+			texts[x.Texts()[s.from+i]] += x.Odds(s.from + i)
+			entries = append(entries, x.Odds(s.from+i))
+		}
+	}
+	each := make([]float64, 0, len(texts))
+	for _, o := range texts {
+		each = append(each, o)
+	}
+	left := likeliestOf(each, nots)
+	taken := likeliestOf(entries, member-1)
+	return func(i int) float64 {
+		return left.besides(texts[x.Texts()[i]]) + taken.besides(x.Odds(i))
+	}
+}
+
+// leftOutOf bounds what one of names leaves out of the entries that pass.
+func (s *passing) leftOutOf(names nameTexts) leftOut {
+	by, counted := s.leftOutByEach(names)
+	if !counted {
+		return leftOut{entries: len(s.holds), every: s.cum[len(s.holds)]}
+	}
+	var left leftOut
+	for _, one := range by {
+		left.entries = max(left.entries, one.entries)
+		left.by = append(left.by, *one)
+	}
+	slices.SortFunc(left.by, func(a, b leftOutBy) int { return cmp.Or(cmp.Compare(b.odds, a.odds), cmp.Compare(a.text, b.text)) })
+	return left
+}
+
+// leftOutByEach is what each of names that an entry holds leaves out. It cuts each entry's text into
+// its parts as long as one of names, so it doesn't compare each text with each name. It isn't
+// counted where names aren't listed, or where the parts are more than maxClauseWork.
+func (s *passing) leftOutByEach(names nameTexts) (by map[string]*leftOutBy, counted bool) {
+	if !names.listed {
+		return nil, false
+	}
+	by, sizes := byText(names.texts)
+	x, parts := s.d.Index(), 0
+	for i, holds := range s.holds {
+		if !holds {
+			continue
+		}
+		text := x.Texts()[s.from+i]
+		if parts += len(text) * len(sizes); parts > maxClauseWork {
+			return nil, false
+		}
+		for one := range heldIn(text, sizes, by) {
+			one.odds += x.Odds(s.from + i)
+			one.entries++
+		}
+	}
+	return by, true
+}
+
+// byText is a leftOutBy for each of texts, which leaves nothing out yet, and the lengths of texts.
+// The clause ignores an empty string.
+func byText(texts []nameText) (by map[string]*leftOutBy, sizes map[int]bool) {
+	by, sizes = map[string]*leftOutBy{}, map[int]bool{}
+	for _, t := range texts {
+		if t.text != "" {
+			by[t.text] = &leftOutBy{text: t.text}
+			sizes[len(t.text)] = true
+		}
+	}
+	return by, sizes
+}
+
+// heldIn is those of by that text holds, whose texts are as long as one of sizes.
+func heldIn(text string, sizes map[int]bool, by map[string]*leftOutBy) map[*leftOutBy]bool {
+	held := map[*leftOutBy]bool{}
+	for size := range sizes {
+		for at := 0; at+size <= len(text); at++ {
+			if one := by[text[at:at+size]]; one != nil {
+				held[one] = true
+			}
+		}
+	}
+	return held
+}
+
+// fallbackWeight bounds the odds that member member of the draw prints the fallback: 0 where every
+// span the case allows holds more texts than the clause's strings and the earlier members can take,
+// and 1 elsewhere. A string leaves out every entry of the text it equals, so the texts are counted
+// once each.
+func (s *passing) fallbackWeight(member int) float64 {
+	taken := len(s.d.Strings().Not()) + member - 1
+	for _, left := range s.left {
+		taken += left.entries
+	}
+	if s.in.lo.read == nil || s.in.lo.read != s.in.hi.read {
+		return s.spentWeight(s.in.lo.most, s.in.hi.least, taken)
+	}
+	for n := s.in.lo.least; n <= s.in.lo.most; n++ {
+		if s.spentWeight(n, n, taken) > 0 {
+			return 1
+		}
+	}
+	return 0
+}
+
+// spentWeight is 0 where more than taken texts lo to hi long pass, and 1 elsewhere.
+func (s *passing) spentWeight(lo, hi, taken int) float64 {
+	from, to := s.d.Index().Span(lo, hi)
+	seen := map[string]bool{}
+	for i := from; i < to; i++ {
+		if s.holds[i-s.from] {
+			seen[s.d.Index().Texts()[i]] = true
+		}
+		if len(seen) > taken {
+			return 0
+		}
+	}
+	return 1
+}
+
+// likeliest is the likeliest of some texts: their odds added, the least of them, and the odds of
+// the likeliest text after them.
+type likeliest struct {
+	sum, least, next float64
+}
+
+// likeliestOf is the k likeliest of odds, which it sorts.
+func likeliestOf(odds []float64, k int) likeliest {
+	l := likeliest{least: math.Inf(1)}
+	k = min(k, len(odds))
+	if k <= 0 {
+		return l
+	}
+	slices.SortFunc(odds, func(a, b float64) int { return cmp.Compare(b, a) })
+	for _, o := range odds[:k] {
+		l.sum += o
+	}
+	l.least = odds[k-1]
+	if k < len(odds) {
+		l.next = odds[k]
+	}
+	return l
+}
+
+// besides is the odds of the likeliest texts beside one of odds o, which may be one of them.
+func (l likeliest) besides(o float64) float64 {
+	if o >= l.least {
+		return l.sum - o + l.next
+	}
+	return l.sum
+}

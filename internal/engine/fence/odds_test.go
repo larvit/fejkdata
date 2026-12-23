@@ -220,3 +220,11 @@ func TestLikeliestBesidesLeavesOutTheTextItself(t *testing.T) {
 		}
 	}
 }
+
+// evenOdds is the odds of n paths a draw takes evenly, and of a {seq()} where n is endless.
+func evenOdds(n float64) odds {
+	if math.IsInf(n, 1) {
+		return odds{}
+	}
+	return odds{buckets: []oddsBucket{{key: oddsKey(1 / n), odds: 1, top: 1 / n}}}
+}

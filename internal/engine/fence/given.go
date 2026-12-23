@@ -294,6 +294,7 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	}
 	outer, reads := p.given, p.names.order
 	defer func() { p.weighing.given = outer }()
+	p.weighing.clauseWork = maxClauseWork
 	named, free := p.splitOps(n, plans)
 	v := p.underEach(named, plans).times(free)
 	p.names.order = reads

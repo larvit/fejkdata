@@ -25,7 +25,7 @@ type pick struct {
 // one: see given. The names share maxPicks: each plan leaves the next its share of them.
 func (p poolCount) plans() []pickPlan {
 	var plans []pickPlan
-	budget := maxPicks
+	budget := p.names.pickBudget()
 	for _, group := range p.names.groups() {
 		if plan, needed := p.plan(group, budget); needed {
 			plans = append(plans, plan)
@@ -33,6 +33,16 @@ func (p poolCount) plans() []pickPlan {
 		}
 	}
 	return plans
+}
+
+// pickBudget is the most picks the reads made so far are counted under: maxPicks, or fewer where the
+// where clauses among them would go through more than maxClauseWork texts.
+func (r *namesRead) pickBudget() int {
+	work := 0
+	for _, read := range r.order {
+		work += read.clauseWork
+	}
+	return min(maxPicks, max(1, maxClauseWork/max(1, work)))
 }
 
 // groups is the reads made so far, grouped by the name, or the member of a unique draw, they read:
@@ -60,8 +70,25 @@ func grouped(groups [][]nameRead, read nameRead) [][]nameRead {
 }
 
 // plan is the pickPlan of group, the reads of one name in the order they were made. needed is unset
-// where each read is weighed as it should be alone.
+// where each read is weighed as it should be alone. Where no pick can be given for the reads that
+// where clauses make, the reads that print are weighed together without them, and each clause weighs
+// as a bound under the pick.
 func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed bool) {
+	printing := slices.DeleteFunc(slices.Clone(group), nameRead.inClause)
+	switch {
+	case len(printing) == 0:
+		return pickPlan{}, false
+	case len(printing) < len(group):
+		if plan, needed := p.planOf(group, budget); needed && len(plan.picks) > 1 {
+			return plan, true
+		}
+		return p.planOf(printing, budget)
+	}
+	return p.planOf(group, budget)
+}
+
+// planOf is plan for group whether its reads print or not.
+func (p poolCount) planOf(group []nameRead, budget int) (plan pickPlan, needed bool) {
 	g := newGiven(group[0], printedWhole(group))
 	rest := slices.DeleteFunc(slices.Clone(group), g.weighsCertain)
 	one := []pick{{odds: 1}}
@@ -87,12 +114,12 @@ func sharesOnlyASelectedRow(guide nameRead, level int) bool {
 }
 
 // printedWhole is the reads of group that pass the level another read of group lands on, where
-// that read keeps a draw they take below it.
+// that read prints and keeps a draw they take below it.
 func printedWhole(group []nameRead) []nameRead {
 	var passing []nameRead
 	for _, read := range group {
 		if slices.ContainsFunc(group, func(whole nameRead) bool {
-			return sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
+			return !whole.inClause() && sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
 		}) {
 			passing = append(passing, read)
 		}
@@ -127,7 +154,7 @@ func lastShared(reads []nameRead) (guide nameRead, level int, exact bool) {
 func eachParting(reads []nameRead, visit func(earlier nameRead, shared int)) {
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
-			if !later.within(earlier) {
+			if later.sharesPick(earlier) {
 				visit(earlier, sharedLevels(later.levels, earlier.levels))
 			}
 		}
@@ -137,7 +164,8 @@ func eachParting(reads []nameRead, visit func(earlier nameRead, shared int)) {
 // picksOf is the picks that reads, the reads g doesn't weigh as certain, are counted under: the
 // rows of the deepest table they draw down to from the name's row, or the items of the choices they
 // pass down to g's level. It sets g's table where the picks are rows, and is nil where the load
-// takes no pick as given.
+// takes no pick as given. The counts under the items are added as those of values that differ from
+// item to item, so a read that prints must pass every level given.
 func (p poolCount) picksOf(g *given, reads []nameRead, exact bool, budget int) []pick {
 	if steps := nameDraw(reads); steps != nil {
 		draw := steps[len(steps)-1]
@@ -145,6 +173,9 @@ func (p poolCount) picksOf(g *given, reads []nameRead, exact bool, budget int) [
 		return p.rowPicks(g, reads, descentOf(steps), budget)
 	}
 	if !exact || slices.ContainsFunc(reads, func(read nameRead) bool { return read.a.LeafItems() == nil || deepest(read.a, tree.StepDraw) >= 0 }) {
+		return nil
+	}
+	if !slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause() && g.shares(read) == g.level+1 }) {
 		return nil
 	}
 	return itemPicks(g, budget)
@@ -197,7 +228,7 @@ func (g *given) addsUp(reads []nameRead, d descent) bool {
 	if redrawn && slices.ContainsFunc(reads, g.readsNamesRow) {
 		return false
 	}
-	return slices.ContainsFunc(reads, g.printsUnderHeld)
+	return slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause() && g.printsUnderHeld(read) })
 }
 
 // readsNamesRow is whether read prints from the name's row or draws down from it, rather than step
@@ -248,7 +279,7 @@ func (g *given) tableHeld(reads []nameRead) *tree.Rows {
 		switch {
 		case steps[last].Kind == tree.StepParent:
 			held = table
-		case !slices.ContainsFunc(reads[:i], read.within):
+		case !slices.ContainsFunc(reads[:i], func(earlier nameRead) bool { return !read.sharesPick(earlier) }):
 			down = append(down, table)
 		}
 	}

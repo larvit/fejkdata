@@ -34,6 +34,8 @@ type weighing struct {
 	// children is the rows of a table under each row of its parent table, for each table a count
 	// read from a given row.
 	children map[*tree.Rows][][]int
+	// clauseWork is the texts that weighing where clauses case by case may still go through.
+	clauseWork int
 }
 
 // startAlone starts the count of n from no reads of names. It returns the reads made before, which
@@ -51,8 +53,43 @@ func (w *weighing) keepAlone(key pooled, n tree.Node, v Pool, before []nameRead)
 	w.memoOf(key)[key] = v
 }
 
-// recall weighs v as namesRead.recall does.
-func (w *weighing) recall(key pooled, v Pool) Pool { return w.names.recall(key, v) }
+// recall is v, the pool of key's node counted alone, as this read of the node weighs it: certain
+// where a read made before weighs one of the node's reads as certain, or read another member of
+// its unique draw. Weighing the node as certain can only raise the share its pool's likeliest
+// values hold. A pool whose odds hold no bucket keeps them: either a {seq()} makes each value it
+// prints new, whatever the reads before it printed, or the load can't count it. recall then adds
+// the node's reads to those made.
+func (w *weighing) recall(key pooled, v Pool) Pool {
+	if w.names == nil {
+		return v
+	}
+	reads := w.names.recorded[key]
+	if len(v.odds.buckets) > 0 && slices.ContainsFunc(reads, w.readBefore) {
+		v.odds = certain
+	}
+	w.names.addAll(reads)
+	return v
+}
+
+func (w *weighing) readBefore(read nameRead) bool {
+	return w.names.covers(read) || w.names.others(read) > 0 || w.besideClause(read)
+}
+
+// weighsCertain is whether read, a read that prints, weighs as certain beside the reads made
+// before it, or under the pick given of its name.
+func (w *weighing) weighsCertain(read nameRead) bool {
+	return w.given.of(read).weighsCertain(read) || w.names.covers(read) || w.besideClause(read)
+}
+
+// besideClause is whether read and a read made before are of one name, and a where clause makes one
+// of the two. The clause that reads a name first weighs its texts by the odds of what the name
+// prints, so what depends on the name after it weighs as certain. Under a pick given of the name,
+// the clause weighs its texts for that pick, or as a bound, and nothing after it needs to.
+func (w *weighing) besideClause(read nameRead) bool {
+	return w.names != nil && w.given.of(read) == nil && slices.ContainsFunc(w.names.order, func(earlier nameRead) bool {
+		return earlier.b == read.b && (earlier.inClause() || read.inClause())
+	})
+}
 
 // isolate starts the count of a node from no reads, so that the count holds wherever the node is
 // read. It returns the reads made before, which close puts back.
@@ -79,26 +116,6 @@ func (r *namesRead) close(key pooled, n tree.Node, before []nameRead) {
 	r.order = before
 }
 
-// recall is v, the pool of key's node counted alone, as this read of the node weighs it: certain
-// where a read made before weighs one of the node's reads as certain, or read another member of
-// its unique draw. Weighing the node as certain can only raise the share its pool's likeliest
-// values hold. A pool whose odds hold no bucket keeps them: either a {seq()} makes each value it
-// prints new, whatever the reads before it printed, or the load can't count it. recall then adds
-// the node's reads to those made.
-func (r *namesRead) recall(key pooled, v Pool) Pool {
-	if r == nil {
-		return v
-	}
-	reads := r.recorded[key]
-	if len(v.odds.buckets) > 0 && slices.ContainsFunc(reads, r.readBefore) {
-		v.odds = certain
-	}
-	for _, read := range reads {
-		r.add(read)
-	}
-	return v
-}
-
 // namesRead is the reads of names a weighing has made on its way to the node it weighs. A name
 // keeps its pick, so a later read of it may print what an earlier read printed. A count that
 // doesn't weigh anything holds a nil namesRead, which every method leaves as it is.
@@ -112,14 +129,19 @@ type namesRead struct {
 // nameRead is a read of a name's pick, or of one member of a unique draw. levels is the levels of
 // the pick it passes. draws is the deepest of them where it draws, or len(levels) where its leaf
 // renders a draw below them all; up is the deepest where it steps up to a parent row. Each is -1
-// where the read does neither.
+// where the read does neither. clauseWork is 0 for a read that prints. For a read a where clause
+// makes, it is the texts that weighing the clause goes through, those of every clause that makes
+// the same read added up, maxClauseWork at most.
 type nameRead struct {
-	a         tree.Read
-	b         *tree.NameBinding
-	member    int
-	levels    []tree.PickKey
-	draws, up int
+	a          tree.Read
+	b          *tree.NameBinding
+	member     int
+	levels     []tree.PickKey
+	draws, up  int
+	clauseWork int
 }
+
+func (read nameRead) inClause() bool { return read.clauseWork > 0 }
 
 func newNameRead(a tree.Read) nameRead {
 	draws := deepest(a, tree.StepDraw)
@@ -166,6 +188,12 @@ func (read nameRead) within(earlier nameRead) bool {
 	return printsWithin || readsOn
 }
 
+// sharesPick is whether read has to be weighed together with earlier, an earlier read of its name
+// and member: where neither prints for the other. A read a where clause makes prints nothing.
+func (read nameRead) sharesPick(earlier nameRead) bool {
+	return read.inClause() || earlier.inClause() || !read.within(earlier)
+}
+
 // keeps is whether the pick keeps, where whole lands, a draw that read takes below that level, so
 // that whole prints it. whole lands on a level read passes. The pick keeps a draw of a template's
 // read only where a read of the name addresses it, so a field the whole read's format doesn't
@@ -187,13 +215,13 @@ func sharedLevels(a, b []tree.PickKey) int {
 }
 
 func (read nameRead) same(other nameRead) bool {
-	return read.b == other.b && read.member == other.member && slices.Equal(read.levels, other.levels)
+	return read.b == other.b && read.member == other.member && read.inClause() == other.inClause() && slices.Equal(read.levels, other.levels)
 }
 
-// covers is whether a read made before read weighs it as certain.
+// covers is whether a read that prints, made before read, weighs it as certain, where read prints.
 func (r *namesRead) covers(read nameRead) bool {
 	return r != nil && slices.ContainsFunc(r.order, func(earlier nameRead) bool {
-		return earlier.b == read.b && earlier.member == read.member && read.within(earlier)
+		return earlier.b == read.b && earlier.member == read.member && !read.sharesPick(earlier)
 	})
 }
 
@@ -212,9 +240,15 @@ func (r *namesRead) others(read nameRead) int {
 }
 
 func (r *namesRead) add(read nameRead) {
-	if r != nil && !slices.ContainsFunc(r.order, read.same) {
-		r.order = append(r.order, read)
+	if r == nil {
+		return
 	}
+	at := slices.IndexFunc(r.order, read.same)
+	if at < 0 {
+		r.order = append(r.order, read)
+		return
+	}
+	r.order[at].clauseWork = min(r.order[at].clauseWork+read.clauseWork, maxClauseWork)
 }
 
 // since is the reads made after mark from.
@@ -237,8 +271,6 @@ func (r *namesRead) mark() int {
 	}
 	return len(r.order)
 }
-
-func (r *namesRead) readBefore(read nameRead) bool { return r.covers(read) || r.others(read) > 0 }
 
 // branch is the reads of names before a draw of one of several parts, of which a render draws
 // one. Each part's count starts from those reads.

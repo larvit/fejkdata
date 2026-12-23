@@ -39,14 +39,6 @@ func oddsKey(top float64) int {
 // certain is the odds of a pool of one path. No caller changes it.
 var certain = odds{buckets: []oddsBucket{{key: 0, odds: 1, top: 1}}}
 
-// evenOdds is the odds of n paths a draw takes evenly, and of a {seq()} where n is endless.
-func evenOdds(n float64) odds {
-	if math.IsInf(n, 1) {
-		return odds{}
-	}
-	return odds{buckets: []oddsBucket{{key: oddsKey(1 / n), odds: 1, top: 1 / n}}}
-}
-
 // times is the odds of a and b printed side by side: each path of one beside each path of the
 // other. A value beside a {seq()}'s is new.
 func (a odds) times(b odds) odds {
