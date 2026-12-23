@@ -292,6 +292,9 @@ result is an object with three keys:
 - `warnings` is an array of strings. It is empty, since no call warns yet.
 - `error` is `undefined`, or a `FejkdataError` that says why the call gave no value.
 
+A result and its `warnings` are frozen, and so is the object `load` gives. No caller can
+change what another reads, such as through the one object every `load()` shares.
+
 Check `error`, not `value`: an empty string and `false` are values too. In TypeScript,
 checking `error` narrows `value` to its type.
 
