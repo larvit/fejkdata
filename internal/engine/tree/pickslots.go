@@ -1,6 +1,10 @@
 package tree
 
-import "github.com/larvit/fejkdata/internal/invariant"
+import (
+	"slices"
+
+	"github.com/larvit/fejkdata/internal/invariant"
+)
 
 // PickSlots numbers every key one name's pick can keep a draw under, so a render keeps the pick's
 // draws in a slice a slot indexes, and builds no key. Slot 0 is the key "", where the name's target
@@ -61,6 +65,26 @@ func (p *PickSlots) Place(at int, a Read) []int {
 	slots := p.Number(ReadAt(p.keys[at], a).Levels())
 	p.placed[at] = append(p.placed[at], placedRead{key: a.Key(), slots: slots})
 	return slots
+}
+
+// Keeps is whether a render at slot at keeps a draw at any of slots: under a read the load placed
+// there, or placed where the leaf of such a read renders.
+func (p *PickSlots) Keeps(at int, slots []int) bool {
+	return p.keeps(at, slots, make([]bool, len(p.keys)))
+}
+
+// keeps is Keeps, walking each slot once: two placed reads may lead to one slot.
+func (p *PickSlots) keeps(at int, slots []int, seen []bool) bool {
+	if seen[at] {
+		return false
+	}
+	seen[at] = true
+	for _, r := range p.placed[at] {
+		if slices.ContainsFunc(r.slots, func(s int) bool { return slices.Contains(slots, s) }) || p.keeps(LeafSlot(r.slots), slots, seen) {
+			return true
+		}
+	}
+	return false
 }
 
 // Placed is the slot of each level of a, a fresh read in a template rendering at slot at, and

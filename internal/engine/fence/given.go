@@ -22,8 +22,9 @@ const maxPicks = 1 << 16
 // share: each read then prints from a row above the given one, or draws down from one on its own.
 // Where the reads share anything else, where the picks are more than maxPicks, and where a run
 // wrote the table, every read after the first weighs as certain instead. A read weighs as certain
-// too where another read of the name, before or after it, prints whole a level it passes. Weighing
-// a read as certain can only raise the share its pool's likeliest values hold.
+// too where another read of the name, before or after it, lands on a level it passes and keeps a
+// draw it takes below that level. Weighing a read as certain can only raise the share its pool's
+// likeliest values hold.
 type given struct {
 	b       *tree.NameBinding
 	member  int
@@ -63,8 +64,9 @@ func (g *given) shares(read nameRead) int {
 	return min(g.level+1, sharedLevels(read.levels, g.guide.levels))
 }
 
-// leaves is the leaves of a that a draw may land on under g's items, with their odds. Every leaf
-// stays where g gives no item a passes.
+// leaves is the leaves of a that a draw may land on under g's items, with their odds. A leaf that
+// is a choice at a level g gives stands for the item g gives of it. Every leaf stays where g gives
+// no item a passes.
 func (g *given) leaves(a tree.Read, read nameRead) ([]tree.Node, []float64) {
 	if g == nil || g.from != nil || g.guide.levels == nil {
 		return a.Leaves(), a.LeafOdds()
@@ -72,9 +74,9 @@ func (g *given) leaves(a tree.Read, read nameRead) ([]tree.Node, []float64) {
 	shared := g.shares(read)
 	var leaves []tree.Node
 	var odds []float64
-	for i, items := range a.LeafItems() {
-		if under(items, g.items, shared) {
-			leaves, odds = append(leaves, a.Leaves()[i]), append(odds, a.LeafOdds()[i])
+	for _, leaf := range drawnLeaves(a, shared) {
+		if slices.Equal(above(leaf.items, shared), above(g.items, shared)) {
+			leaves, odds = append(leaves, leaf.n), append(odds, leaf.odds)
 		}
 	}
 	if len(leaves) == 0 {
@@ -83,27 +85,69 @@ func (g *given) leaves(a tree.Read, read nameRead) ([]tree.Node, []float64) {
 	return leaves, odds
 }
 
-// under is whether a leaf reached through items is reached under given, of the levels before
-// shared.
-func under(items, given []tree.DrawnItem, shared int) bool {
-	for _, item := range items {
-		if item.Level < shared && !slices.Contains(given, item) {
-			return false
-		}
+// above is the items of items at the levels before level. A path lists its items outermost first,
+// so they lead the list. Two choices nested straight in one another share a level, so the items
+// are compared in their places, not as a set.
+func above(items []tree.DrawnItem, level int) []tree.DrawnItem {
+	n := slices.IndexFunc(items, func(item tree.DrawnItem) bool { return item.Level >= level })
+	if n < 0 {
+		return items
 	}
-	return true
+	return items[:n]
 }
 
-// steps is a's steps as g's row leaves them. ok is unset where g gives no row that a draws.
+// drawnLeaf is a leaf a draw lands on, the items it picks on its way there, and the odds it lands
+// there.
+type drawnLeaf struct {
+	n     tree.Node
+	items []tree.DrawnItem
+	odds  float64
+}
+
+// drawnLeaves is a's leaves, where each leaf that is a choice at a level before bound is taken
+// apart into the items a draw can pick of it. A read lands on a choice whole, and prints the item
+// the pick keeps at that level, so a pick of the level gives the item.
+func drawnLeaves(a tree.Read, bound int) []drawnLeaf {
+	level := len(a.Levels()) - 1
+	var leaves []drawnLeaf
+	for i, items := range a.LeafItems() {
+		leaves = appendDrawn(leaves, drawnLeaf{a.Leaves()[i], items, a.LeafOdds()[i]}, level, level < bound)
+	}
+	return leaves
+}
+
+// appendDrawn is leaves with leaf added, or, where apart is set and leaf is a choice, each item of
+// it a draw can pick, taken apart in turn.
+func appendDrawn(leaves []drawnLeaf, leaf drawnLeaf, level int, apart bool) []drawnLeaf {
+	c, isChoice := leaf.n.(*tree.Choice)
+	if !apart || !isChoice {
+		return append(leaves, leaf)
+	}
+	for i, item := range c.Items() {
+		if odds := c.Odds(i); odds > 0 {
+			items := append(slices.Clip(leaf.items), tree.DrawnItem{Level: level, Item: i})
+			leaves = appendDrawn(leaves, drawnLeaf{item, items, leaf.odds * odds}, level, apart)
+		}
+	}
+	return leaves
+}
+
+// steps is a's steps as g's row leaves them. ok is unset where g gives no row.
 func (g *given) steps(a tree.Read) (steps []tree.PathStep, ok bool) {
 	if g == nil || g.from == nil {
 		return nil, false
 	}
-	at := drawAt(a.Steps(), g.drawn, g.from)
-	if at < 0 {
-		return nil, false
+	steps = g.stepsOf(a)
+	return g.rowSteps(steps, drawAt(steps, g.drawn, g.from)), true
+}
+
+// stepsOf is a's steps, where a read of the name whole, with no step, stands for the draw of the
+// name's row.
+func (g *given) stepsOf(a tree.Read) []tree.PathStep {
+	if len(a.Steps()) == 0 {
+		return []tree.PathStep{{Kind: tree.StepDraw, At: g.drawn, From: g.from}}
 	}
-	return g.rowSteps(a.Steps(), at), true
+	return a.Steps()
 }
 
 // rowSteps is steps, whose step at at draws the name's row, as g's row leaves them. The steps up
@@ -208,17 +252,84 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	}
 	outer, reads := p.given, p.names.order
 	defer func() { p.weighing.given = outer }()
-	v := p.underEach(n, plans)
+	named, free := p.splitOps(n, plans)
+	v := p.underEach(named, plans).times(free)
 	p.names.order = reads
 	v.Paths = alone.Paths
 	return v
 }
 
-// underEach counts n under each pick of plans' first, and under each of the rest inside it.
-func (p poolCount) underEach(n tree.Node, plans []pickPlan) Pool {
+// splitOps is n's count in two parts printed side by side: named, which counts the ops of n that
+// read a name of plans or a name another such op reads, and free, the count of the other ops. No
+// pick of plans changes free, so it is counted once rather than under each pick. Where n isn't a
+// template whose ops print side by side once, named counts n whole.
+func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func() Pool, free Pool) {
+	t, isTemplate := n.(*tree.Template)
+	if !isTemplate || t.Repeat() != 1 || formatOf(t) != nil {
+		return func() Pool { return p.countNode(n) }, p.one()
+	}
+	ops := t.Compiled().Ops()
+	picked := pickedOps(p.namesOfOps(ops), plans)
+	var mine, rest []tree.Op
+	for i, o := range ops {
+		if picked[i] {
+			mine = append(mine, o)
+		} else {
+			rest = append(rest, o)
+		}
+	}
+	p.names.order = nil
+	return func() Pool { return p.countOps(mine) }, p.countOps(rest)
+}
+
+// namesOfOps is the names each of ops reads: those its count, made from no reads, adds.
+func (p poolCount) namesOfOps(ops []tree.Op) [][]*tree.NameBinding {
+	names := make([][]*tree.NameBinding, len(ops))
+	for i, o := range ops {
+		p.names.order = nil
+		p.countOp(o)
+		for _, read := range p.names.order {
+			names[i] = append(names[i], read.b)
+		}
+	}
+	return names
+}
+
+// pickedOps is, for each op, whether it reads a name of plans or a name another such op reads,
+// where read holds the names each op reads.
+func pickedOps(read [][]*tree.NameBinding, plans []pickPlan) []bool {
+	var names []*tree.NameBinding
+	for _, plan := range plans {
+		names = append(names, plan.given.b)
+	}
+	picked := make([]bool, len(read))
+	for grown := true; grown; {
+		grown = false
+		for i, of := range read {
+			if !picked[i] && slices.ContainsFunc(of, func(b *tree.NameBinding) bool { return slices.Contains(names, b) }) {
+				picked[i], grown = true, true
+				names = append(names, of...)
+			}
+		}
+	}
+	return picked
+}
+
+// countOps counts what ops print side by side.
+func (p poolCount) countOps(ops []tree.Op) Pool {
+	v := p.one()
+	for _, o := range ops {
+		v = v.times(p.countOp(o))
+	}
+	return v
+}
+
+// underEach counts, with count, under each pick of plans' first, and under each of the rest inside
+// it. Each count starts from no reads of names.
+func (p poolCount) underEach(count func() Pool, plans []pickPlan) Pool {
 	if len(plans) == 0 {
 		p.names.order = nil
-		return p.countNode(n)
+		return count()
 	}
 	outer := p.given
 	var parts []oddsBucket
@@ -226,7 +337,7 @@ func (p poolCount) underEach(n tree.Node, plans []pickPlan) Pool {
 		g := plans[0].given
 		g.row, g.items, g.memo, g.up = pick.row, pick.items, map[pooled]Pool{}, outer
 		p.weighing.given = &g
-		v := p.underEach(n, plans[1:])
+		v := p.underEach(count, plans[1:])
 		if v.Doubt != "" {
 			return v
 		}
