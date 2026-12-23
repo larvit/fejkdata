@@ -11,6 +11,7 @@
 - Until the repository has 10 GitHub stars, CodeRabbit reviews a pull request only when
   asked: once a PR is marked ready, comment `@coderabbitai review`. Its verdict lands in the
   `CodeRabbit` check and its walkthrough comment, and any finding as a review comment.
+  `main` requires every review thread resolved, so reply to each with the commit that fixes or the reason that declines it, and resolve it before `chunk-pr merge`.
 - A locale with names or a `sex` table adds its source to the README's "Names and sex" passage, which names every source and date.
 - Hard tabs. No comment by default; delete a restatement, history, a file preamble, or a rationale other than a choice the next rule puts there.
 - A choice about one import, one locale, one `geo` or `misc` package, one builtin or one internal package is recorded at that place, never in `docs/decisions.md`, which holds only a choice made in more than one place. The text states the choice, its reason and its "valid while" premise, and names any `todo.md` item that ends it. Text moved to a place is checked as new text is: against the code beside it, and against the source it names. Where it goes:
