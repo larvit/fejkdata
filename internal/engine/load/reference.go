@@ -65,7 +65,7 @@ func ResolveCategory(root map[string]tree.Node, segments []string) (categorySegs
 	case i == len(segments):
 		return nil, nil, nil, fmt.Errorf("names a folder, not a value")
 	case grammar.IsSelector(segments[i]):
-		return nil, nil, nil, fmt.Errorf("%s is a folder, not a table, so it has no row to select", strings.Join(segments[:i], "."))
+		return nil, nil, nil, fmt.Errorf("%w is a folder, not a table, so it has no row to select", mistakes.Place{Root: strings.Join(segments[:i], ".")}.Name())
 	}
 	n, ok := g.Children()[segments[i]]
 	if !ok && i == 0 {

@@ -9,6 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // ChildNamed is the child tree.Child finds, else an error saying why seg names nothing under n.
@@ -98,8 +99,16 @@ func (w *compiledPath) walkVariant(n tree.Node, tail []string, odds float64) (tr
 	return at.n, nil
 }
 
-func repeatLevelError(level string) error {
-	return fmt.Errorf("the level %q carries a repeat, so a path cannot read one draw of it; read %q whole", level, level)
+// repeatLevelError refuses a read into the level that within reaches from head, a name or the "/" and
+// path of a category.
+func repeatLevelError(head, within string) error {
+	category, isRef := strings.CutPrefix(head, "/")
+	lead := ""
+	if isRef {
+		lead = "/"
+	}
+	level := mistakes.Place{Root: category}.Field(within).Quoted(lead)
+	return fmt.Errorf("the level %w carries a repeat, so a path cannot read one draw of it; read %w whole", level, level)
 }
 
 // pathPos is where a walk stands: the node reached, the tail left to walk from it, and fromRow,
@@ -129,7 +138,7 @@ func (w *compiledPath) compileStep(at *pathPos, steps []tree.PathStep) ([]tree.P
 		return routeSteps(steps, &w.pins, x, r, i)
 	case *tree.Template:
 		if x.Repeat() > 1 && !grammar.IsSelector(at.tail[0]) {
-			return steps, repeatLevelError(join(w.head, grammar.JoinSegments(w.tail[w.headSpans:i])))
+			return steps, repeatLevelError(w.head, grammar.JoinSegments(w.tail[w.headSpans:i]))
 		}
 	}
 	next, err := ChildNamed(at.n, at.tail[0])
