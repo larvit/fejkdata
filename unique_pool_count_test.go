@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -975,6 +976,52 @@ func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 	}
 	if few, many := load(8), load(16); many > 4*few {
 		t.Errorf("a format of 16 pairs of reads allocates %.0f times, and one of 8 pairs %.0f times, want at most 4 times as many", many, few)
+	}
+}
+
+// weighedBytes is the bytes allocated by a run of 50 records of the column's template, whose load
+// weighs the column where it is unique.
+func weighedBytes(t *testing.T, column string) float64 {
+	t.Helper()
+	g := emptyGenerator(7)
+	var before, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	if err := g.Write(io.Discard, uniqueColumn(column, 50)); err != nil {
+		t.Fatal(err)
+	}
+	runtime.ReadMemStats(&after)
+	return float64(after.TotalAlloc - before.TotalAlloc)
+}
+
+// TestUniqueColumnSortsTheLeavesOfANamesReadsOnce doubles the variants a name's category holds. The
+// load counts the name's reads once for each variant, and going through every variant's leaves each
+// time would make four times the work of twice the variants.
+func TestUniqueColumnSortsTheLeavesOfANamesReadsOnce(t *testing.T) {
+	load := func(variants int) float64 {
+		var people []string
+		for i := range variants {
+			people = append(people, fmt.Sprintf(`{"format":"{first}","first":["a%d","b%d"],"last":["x%d","y%d"]}`, i, i, i, i))
+		}
+		return weighedBytes(t, `{"format":"{v as p}{p.first}{p.last}","v":[`+strings.Join(people, ",")+`],"unique":true}`)
+	}
+	if few, many := load(500), load(1000); many > 2.5*few {
+		t.Errorf("a name of 1000 variants allocates %.0f bytes, and one of 500 variants %.0f, want at most 2.5 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnKeepsNoListOfEachTwoReadsOfAName reads 500 fields of one name. The load compares
+// each two of the reads, and a list of the pairs would outweigh all else the run allocates.
+func TestUniqueColumnKeepsNoListOfEachTwoReadsOfAName(t *testing.T) {
+	run := func(unique bool) float64 {
+		var fields, reads strings.Builder
+		for i := range 500 {
+			fmt.Fprintf(&fields, `,"f%d":["a%d","b"]`, i, i)
+			fmt.Fprintf(&reads, "{p.f%d}", i)
+		}
+		return weighedBytes(t, fmt.Sprintf(`{"format":"{v as p}%s","v":{"format":"x"%s},"unique":%t}`, reads.String(), fields.String(), unique))
+	}
+	if plain, unique := run(false), run(true); unique > 1.5*plain {
+		t.Errorf("a unique column of 500 reads of a name allocates %.0f bytes, and a plain one %.0f, want at most 1.5 times as many", unique, plain)
 	}
 }
 
