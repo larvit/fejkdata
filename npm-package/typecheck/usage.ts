@@ -7,7 +7,7 @@ type Same<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 
 function expectSame<_ extends true>() {}
 
 expectSame<Same<keyof typeof everything, "FejkdataError" | "isTemplate" | "load">>();
-expectSame<Same<typeof load, (options?: LoadOptions) => Promise<Result<Fejkdata>>>>();
+expectSame<Same<typeof load, (options?: LoadOptions) => Promise<Result<Readonly<Fejkdata>>>>>();
 expectSame<Same<typeof isTemplate, (text: string) => Result<boolean>>>();
 expectSame<Same<LoadOptions, {
 	data?: readonly string[];
@@ -43,6 +43,8 @@ if (loaded.error) {
 	throw loaded.error;
 }
 const fejkdata = loaded.value;
+// @ts-expect-error: what load gives is frozen
+fejkdata.paths = () => fejkdata.paths();
 await load({ data: ["sv_SE", "misc"], files: { "mydata/users.json": "{}", "mydata/teams.json": new Uint8Array() } });
 const day = { seed: 1, today: "2026-01-15" };
 const { value: rendered, warnings, error: refused } = fejkdata.render("{/sv_SE.first-name}", day);
