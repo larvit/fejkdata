@@ -30,20 +30,27 @@ func textsDrawn(t *testing.T, f *Generator, column string) map[string]bool {
 func TestUniqueColumnOfOnePartIsCountedByTheTextsItPrints(t *testing.T) {
 	dir := writeFiles(t, map[string]string{
 		"street.json": `{"format":"{name}","rows":"street.tsv","key":"id"}`,
-		"street.tsv":  "id\tname\n1\tMain\n2\tMain\n3\tMain\n4\tOak\n5\tElm\n6\tAsh\n7\tAsh\n",
+		"upper.json":  `{"format":"{uppercase(name)}","rows":"street.tsv","key":"id"}`,
+		"either.json": `{"format":"{name|/spare}","rows":"street.tsv","key":"id"}`,
+		"spare.json":  `["Main","Fir"]`,
+		"street.tsv":  "id\tname\n1\tMain\n2\tMain\n3\tMain\n4\tOak\n5\tElm\n6\tAsh\n7\tAsh\n8\tMAIN\n",
 	})
 	for name, column := range map[string]string{
-		"a table's column":                `{"format":"{/street.name where length 3 to 4}","unique":true}`,
-		"text around a table's column":    `{"format":"at {/street.name where length 3 to 4}!","unique":true}`,
-		"a filter that leaves some out":   `{"format":"{/street.name where length 3}","unique":true}`,
-		"a transform of listed values":    `{"format":"{uppercase(w)}","w":["a","A","b","B","c"],"unique":true}`,
-		"a transform inside another":      `{"format":"{slugify(lowercase(w))}","w":["A b","a-b","c","C!","d"],"unique":true}`,
-		"two items of a choice, one text": `{"format":"{w where length 1}","w":["a","b",{"format":"{v}","v":["a","c"]}],"unique":true}`,
-		"beside a part of one value":      `{"format":"{w}{v where length 1}-{w}","v":["a","a","b","cc"],"w":"x","unique":true}`,
-		"a transform of such parts":       `{"format":"{uppercase(p)}","p":{"format":"{v}{w}","v":["a","A","b"],"w":"x"},"unique":true}`,
-		"a name of one value, read twice": `{"format":"{uppercase(p)}","p":{"format":"{v as k}{k}{w}{k}","v":["x"],"w":["a","A","b"]},"unique":true}`,
-		"a part that is always null":      `{"format":"{uppercase(p)}","p":{"format":"{v}{w}","v":[null],"w":["a","A","b"]},"unique":true}`,
-		"a filter with a fallback":        `{"format":"{w where length 1 else 'a'}","w":["a","b","cc"],"unique":true}`,
+		"a table's column":                 `{"format":"{/street.name where length 3 to 4}","unique":true}`,
+		"text around a table's column":     `{"format":"at {/street.name where length 3 to 4}!","unique":true}`,
+		"a filter that leaves some out":    `{"format":"{/street.name where length 3}","unique":true}`,
+		"a transform of listed values":     `{"format":"{uppercase(w)}","w":["a","A","b","B","c"],"unique":true}`,
+		"a transform inside another":       `{"format":"{slugify(lowercase(w))}","w":["A b","a-b","c","C!","d"],"unique":true}`,
+		"two items of a choice, one text":  `{"format":"{w where length 1}","w":["a","b",{"format":"{v}","v":["a","c"]}],"unique":true}`,
+		"beside a part of one value":       `{"format":"{w}{v where length 1}-{w}","v":["a","a","b","cc"],"w":"x","unique":true}`,
+		"a transform of such parts":        `{"format":"{uppercase(p)}","p":{"format":"{v}{w}","v":["a","A","b"],"w":"x"},"unique":true}`,
+		"a name of one value, read twice":  `{"format":"{uppercase(p)}","p":{"format":"{v as k}{k}{w}{k}","v":["x"],"w":["a","A","b"]},"unique":true}`,
+		"a part that is always null":       `{"format":"{uppercase(p)}","p":{"format":"{v}{w}","v":[null],"w":["a","A","b"]},"unique":true}`,
+		"a table that transforms a column": `{"format":"{/upper}","unique":true}`,
+		"a table of a column or a field":   `{"format":"{uppercase(/either)}","unique":true}`,
+		"items alike once put together":    `{"format":"{uppercase(p)}","p":[{"format":"a{k}{v}b{k}","v":["1","2"],"k":"x"},"AX1BX","ax2","ax2bx"],"unique":true}`,
+		"a null item and an empty one":     `{"format":"{v}","v":[{"format":"{n}","n":null},"","b"],"unique":true}`,
+		"a filter with a fallback":         `{"format":"{w where length 1 else 'a'}","w":["a","b","cc"],"unique":true}`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			f := newGenerator(t, dir)
@@ -61,6 +68,19 @@ func TestUniqueColumnOfOnePartIsCountedByTheTextsItPrints(t *testing.T) {
 func TestUniqueColumnBesideASeqInAChoiceIsNoPartOfOneText(t *testing.T) {
 	column := `{"format":"{uppercase(p)}","p":{"format":"{s}{v}","s":["{seq()}","a"],"v":["a","A"]},"unique":true}`
 	wantAllDifferent(t, rowsWritten(t, 1, uniqueColumn(column, 3)))
+}
+
+func TestUniqueColumnWeighsEachTextOfAFallback(t *testing.T) {
+	for name, c := range map[string]struct{ w, fallback, want string }{
+		"of several texts": {`["a1","a2","a3","a4","a5","a6","a7","a8"]`, `["none","nil","no","nay"]`, "at most 12 values, of which a run takes at most 9"},
+		"of joined parts":  {`["a","b","c","d"]`, `{"format":"{x}{y}","x":["c","d"],"y":["e","f"]}`, "at most 8 values"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			column := `{"format":"{v as t}{f as e}{w where not containing t else e}","v":["a","b"],"w":` + c.w + `,"f":` + c.fallback + `,"unique":true}`
+			_, err := emptyGenerator(1).Write(io.Discard, uniqueColumn(column, 100))
+			wantRefusal(t, err, c.want, "100 rows")
+		})
+	}
 }
 
 func TestUniqueColumnWeighsATextByEachWayToDrawIt(t *testing.T) {
@@ -83,6 +103,7 @@ func TestARunWarnsAboutEachUniqueColumnThatJoinsDrawnParts(t *testing.T) {
 		"an item that joins two parts":    {`{"format":"{uppercase(p)}","p":["x",{"format":"{v}{w}","v":["a","aa"],"w":["a","aa"]}],"unique":true}`, true},
 		"parts dealt":                     {`{"format":"{v}{w}","v":["a","aa"],"w":["a","aa"],"unique":true}`, false},
 		"parts beside a seq":              {`{"format":"{v}{w}{seq()}","v":["a","aa"],"w":["a","aa"],"unique":true}`, false},
+		"a part that holds a seq":         {`{"format":"{p}{w}","p":{"format":"{v}{seq()}","v":["a","aa"]},"w":["a","aa"],"unique":true}`, false},
 		"one part in text":                {`{"format":"<{v where length 1}>","v":["a","b"],"unique":true}`, false},
 		"one part and a part of one text": {`{"format":"{v where length 1}{w}","v":["a","b"],"w":"x","unique":true}`, false},
 		"parts without unique":            {strings.Replace(joined, `,"unique":true`, "", 1), false},
