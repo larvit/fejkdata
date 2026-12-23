@@ -859,7 +859,7 @@ Renovate merges a GitHub Action update itself once the gate passes, so each Acti
 
 An update the dry run can't check waits for the maintainer: an Action that publishes, one whose output only such an Action reads, and a runner. `renovate.json` names each, and says why. A pull request that changes Go code runs the slower multi-platform dry run too, and the maintainer accepts that cost.
 
-Renovate merges through GitHub's auto-merge, which waits only for required checks. A reusable workflow's checks take its jobs' names when it runs, and the calling job's name when it is skipped. So no one dry-run check appears on every pull request, and none can be required. The `gate` job in `test.yml` passes once the changelog check has passed, and the tests and the dry run have each passed or been skipped. Branch protection on `main` requires it alone, and a push to `main` releases only once it passes.
+Renovate merges through GitHub's auto-merge, which waits only for required checks. A reusable workflow's checks take its jobs' names when it runs, and the calling job's name when it is skipped. So no one dry-run check appears on every pull request, and none can be required. The `gate` job in `test.yml` passes once the changelog check has passed, and the tests and the dry run have each passed or been skipped. Branch protection on `main` requires it as the one status check, besides resolved review threads, and a push to `main` releases only once it passes.
 
 Valid while Renovate merges through GitHub's auto-merge, GitHub names a reusable workflow's checks by its jobs, and every job in `packages.yml` that requests a write permission runs only with a tag.
 
