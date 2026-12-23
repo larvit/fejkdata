@@ -822,6 +822,7 @@ func TestAUniqueColumnOfJoinedPartsWarnsOnStderr(t *testing.T) {
 		"a lone reference":      {"{/joined}", []string{"-d", dir, "--format", "csv"}, warning, 0},
 		"an --emit":             {"", []string{"-d", dir, "--emit", "joined=1", "--format", "csv"}, "fejkdata: warning: joined: column", 0},
 		"a dataset entry":       {`{"output":"csv","dataset":{"s":` + joined + `}}`, nil, "fejkdata: warning: s: column", 0},
+		"an entry of two lines": {`{"output":"csv","dataset":{"a\nb":` + joined + `}}`, nil, `fejkdata: warning: a\nb: column`, 0},
 		"a run that then stops": {joined, []string{"--repeat", "4", "--format", "csv"}, warning, 2},
 	} {
 		t.Run(name, func(t *testing.T) {
