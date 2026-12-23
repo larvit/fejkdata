@@ -486,6 +486,14 @@ func TestAnEntrysMistakeQuotesItsTemplateAsWritten(t *testing.T) {
 	}
 }
 
+func TestAnEntrysMistakeKeepsAFieldNamedAsTheInternalRoot(t *testing.T) {
+	_, _, err := writeEach(t, nil, `{ "output": "csv", "dataset": { "x.y": { "columns": { "id": { "format": "{dataset entry.x}", "dataset entry": { "format": "{x}", "repeat": 2, "x": "1" } } } } } }`)
+	want := `the level "dataset entry" carries a repeat, so a path cannot read one draw of it; read "dataset entry" whole`
+	if err == nil || !strings.HasSuffix(err.Error(), want) {
+		t.Errorf("WriteEach = %v, want it to end %q", err, want)
+	}
+}
+
 func TestAnEntrysMistakeNamesNoInternalRoot(t *testing.T) {
 	for _, tc := range []struct{ name, template, want string }{
 		{
