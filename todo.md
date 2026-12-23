@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
@@ -363,36 +362,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a27f57-fca6-75a4-8b7d-e7f46e6d5355. Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.
-
-Split from item 534, whose scoring runs named this place: `run.go` `runOf.dryLoaded` decides whether a load's error is a mistake in an entry written inline by finding `runplan.EntryRoot` in the error's text, and `entryError` in `dataset.go` rewrites the same text with the regexp `entryPlace`. Four seats of PR #678's runs found the class hard to trust: a category or a value that happens to hold the words `dataset entry` changes it.
-
-Give a load error the place of its mistake as a value: the category's path, or the file a run keeps an inline entry's template in. The engine labels an error as text where it wraps it, at about 58 sites in 18 files under `internal/engine`, so each of them wraps with the typed place instead, and its `Error()` prints what it prints today. `dryLoaded` then asks the error for its place with `errors.As`, and `entryError` spells the place as `dataset.<name>` without a regexp. No error's text changes, and `ErrLoad` and `ErrTemplate` class as today: the tests of both stay as they are.
-
-Which sites wrap an error is not predictable before the type is designed, so the engine's files are listed whole.
-
-Touches:
-
-- `run.go`: lines 298-320
-- `dataset.go`: lines 118-134
-- `internal/engine/pipeline.go`
-- `internal/engine/entry.go`
-- `internal/engine/lazy.go`
-- `internal/engine/inline.go`
-- `internal/engine/index.go`
-- `internal/engine/record.go`
-- `internal/engine/struct.go`
-- `internal/engine/load/resolve.go`
-- `internal/engine/load/reference.go`
-- `internal/engine/load/table.go`
-- `internal/engine/fence/fence.go`
-- `internal/engine/fence/graph.go`
-- `internal/engine/fence/datatype.go`
-- `internal/engine/fence/field.go`
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/where.go`
-- `internal/engine/fence/names/rules.go`
 
 ### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
 
