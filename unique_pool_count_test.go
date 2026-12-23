@@ -297,6 +297,8 @@ var fieldReads = []string{
 	`{$f as $k}{$k}`,
 	`{$f as $k}{$k}{$k}`,
 	`{$f as $k}{$g where not $k else 'z'}`,
+	`{$f as $k}{$g where not containing $k else 'z'}`,
+	`{$f as $k}{$k}{$g where not containing $k else 'z'}`,
 	`{$f where length 1 as $k}{$k}`,
 }
 
@@ -481,6 +483,8 @@ func oddsTables(t *testing.T) string {
 	for name, content := range map[string]string{
 		"letters.json":        `["a","b","c","d"]`,
 		"heavy.json":          `{"rows":"heavy.tsv","format":"{code}","weight":"w"}`,
+		"sized.json":          `{"rows":"sized.tsv","format":"{code}","weight":"w"}`,
+		"sized.tsv":           "code\tsize\tw\nA\t1\t5\nB\t2\t1\nC\t3\t1\nD\t3\t1\n",
 		"heavy.tsv":           "code\tw\nX\t7\nY\t3\nZ\t0\n",
 		"spare.json":          `{"rows":"spare.tsv","format":"{code}","weight":"w"}`,
 		"spare.tsv":           "code\tnote\tw\nX\t{int(1,9)}\t7\nY\t2\t3\n",
@@ -742,6 +746,33 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a name's parent row read by a step down and back up, then the row above it":                                                {`{/kid as t}{t..mem.wk..mem}{t..mem..grp}`, ``, true, false},
 		"a name's row read by two steps down and back up through each of two tables under it":                                       {`{/grp as t}{t.mem.kid..mem.wk..mem..grp.code}{t.sib.sk..sib.sl..sib..grp.code}`, ``, true, false},
 		"two rows of two tables under a row a selector gives under a row a selector gives":                                          {`{/grp[G1].mem[m2] as t}{t.wk}{t.kid}`, ``, true, false},
+		"a length end read from a name of one text":                                                                                 {`{v as k}{w where length k to 4}`, `,"v":["1"],"w":[{"format":"a","weight":8},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length's upper end read from a name":                                                                                     {`{v as k}{w where length 1 to k}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length's lower end read from a name":                                                                                     {`{v as k}{w where length k to 4}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length read from a name":                                                                                                 {`{v as k}{w where length k}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length read from a name, beside the name":                                                                                {`{v as k}{k}{w where length k}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"the name of a length, after the text it filters":                                                                           {`{v as k}{w where length 1 to k}{k}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"both length ends read from two names":                                                                                      {`{v as k}{u as m}{w where length k to m}`, `,"v":["1",{"format":"2","weight":3}],"u":["3","4"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"two texts whose lengths one name sets":                                                                                     {`{v as k}{w where length k}{w where length 1 to k}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length read from a name, with a string left out and a fallback":                                                          {`{v as k}{w where length k and not containing 'x' else 'none'}`, `,"v":[{"format":"1","weight":6},"2","3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"the texts containing a name left out":                                                                                      {`{v as k}{w where not containing k}`, `,"v":[{"format":"x","weight":6},"a","g"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"the texts containing a name left out, beside the name":                                                                     {`{v as k}{w where not containing k}{k}`, `,"v":[{"format":"x","weight":6},"a","g"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"the texts containing a name left out, with a fallback that never prints":                                                   {`{v as k}{w where not containing k else 'none'}`, `,"v":[{"format":"x","weight":6},"a","g"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"the texts containing a name left out, with a fallback that prints":                                                         {`{v as k}{w where not containing k else 'none'}`, `,"v":[{"format":"a","weight":6},"b"],"w":["aa",{"format":"ab","weight":4},"ac"]`, true, false},
+		"the texts containing a name left out, with the name as the fallback":                                                       {`{v as k}{w where not containing k else k}`, `,"v":[{"format":"a","weight":6},"b"],"w":["aa",{"format":"ab","weight":4},"ac"]`, true, false},
+		"the texts containing an empty name left out":                                                                               {`{v as k}{w where not containing k}`, `,"v":["","a"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length and the texts containing a name left out, both read from names":                                                   {`{v as k}{u as m}{w where length 1 to k and not containing m}`, `,"v":[{"format":"1","weight":6},"2","3"],"u":["a","b"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length read from a table's row through a name":                                                                           {`{/sized.size as k}{w where length k}{k}`, `,"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length end read from a name whose text the load can't list":                                                              {`{v as k}{w where length 1 to k}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"a length end read from a name in a field that holds the filtered draw":                                                     {`{v as k}{k}{u}`, `,"v":[{"format":"1","weight":6},"2","3"],"u":{"format":"{w where length k}","w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]}`, true, false},
+		"a field of a name, beside the texts containing the name left out":                                                          {`{v as k}{k.b}{w where not containing k}`, `,"v":[{"format":"{a}","a":[{"format":"x","weight":6},"a"],"b":["1",{"format":"2","weight":3}]}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"a field of a name of several fields, beside the texts containing the name left out":                                        {`{v as k}{k.first}{w where not containing k}`, people + `,"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"a field a name's text shows, beside the texts containing the name left out":                                                {`{v as k}{k.first}{w where not containing k}{k.sex}`, sixSexes + `,"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"the second member of a unique draw whose length a name sets":                                                               {`{v as k}{w where length k to 3 unique 2 as m}{m[2]}`, `,"v":["1",{"format":"2","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"a length read from a name whose text the load can't list":                                                                  {`{v as k}{w where length k and not containing 'b' else 'none'}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"the texts containing a name whose text the load can't list left out":                                                       {`{v as k}{w where not containing k else 'none'}`, `,"v":["{int(1,3)}"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
+		"the texts containing two names left out, after the names":                                                                  {`{v as k}{u as m}{k}{m}{w where not containing k and not containing m else 'none'}`, `,"v":["a","b"],"u":["d",{"format":"e","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"two clauses of one name that both can fall back":                                                                           {`{v as k}{w where not containing k else 'none'}{w where not containing k else 'none'}`, `,"v":["a",{"format":"b","weight":3}],"w":["a","ab",{"format":"b","weight":4}]`, false, true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			var out strings.Builder
@@ -794,16 +825,16 @@ func TestUniqueColumnTakesTheWorstCaseOfANameWhoseRowsAreTooMany(t *testing.T) {
 }
 
 // TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName reads eight texts, which a name's read
-// never leaves out, so each draw prints one of them and never the fallback. A clause whose length
-// a name sets is weighed evenly at either end, so a text of twenty times the others' weight
-// doesn't refuse the run.
+// never leaves out, so each draw prints one of them and never the fallback. The likeliest text
+// of a clause whose length a name sets has eight times the others' weight, and any four texts of it
+// still hold less than three quarters of the draws.
 func TestUniqueColumnDealsFiveRowsOfAWhereClauseThatReadsAName(t *testing.T) {
 	letters := `["a","b","c","d","e","f","g","h"]`
 	for name, column := range map[string]string{
 		"a name left out":           `{"format":"{v as k}{w where not k}","v":["x","y"],"w":` + letters + `,"unique":true}`,
 		"a name's part left out":    `{"format":"{v as k}{w where not containing k}","v":["x","y"],"w":` + letters + `,"unique":true}`,
 		"a length read from a name": `{"format":"{v as k}{w where length 1 to k}","v":["8","9"],"w":["a","bb","ccc","dddd","eeeee","ffffff","ggggggg","hhhhhhhh"],"unique":true}`,
-		"a length's lower end read from a name, over weighted texts": `{"format":"{v as k}{w where length k to 8}","v":["1"],"w":[{"format":"a","weight":20},"bb","ccc","dddd","eeeee","ffffff","ggggggg","hhhhhhhh"],"unique":true}`,
+		"a length's lower end read from a name, over weighted texts": `{"format":"{v as k}{w where length k to 8}","v":["1"],"w":[{"format":"a","weight":8},"bb","ccc","dddd","eeeee","ffffff","ggggggg","hhhhhhhh"],"unique":true}`,
 	} {
 		t.Run(name, func(t *testing.T) {
 			rows := rowsWritten(t, 1, uniqueColumn(column, 5))
@@ -1006,6 +1037,18 @@ func TestUniqueColumnSortsTheLeavesOfANamesReadsOnce(t *testing.T) {
 	}
 	if few, many := load(500), load(1000); many > 2.5*few {
 		t.Errorf("a name of 1000 variants allocates %.0f bytes, and one of 500 variants %.0f, want at most 2.5 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnWeighsAClauseOfANameOfManyTextsAtOnce doubles both the texts a name can print and
+// those its clause draws from. Weighing the clause once for each of the name's texts would make four
+// times the work.
+func TestUniqueColumnWeighsAClauseOfANameOfManyTextsAtOnce(t *testing.T) {
+	load := func(texts int) float64 {
+		return weighedBytes(t, `{"format":"{v as k}{w where not containing k}","v":`+wordList("a", texts)+`,"w":`+wordList("b", texts)+`,"unique":true}`)
+	}
+	if few, many := load(4000), load(8000); many > 2.5*few {
+		t.Errorf("a clause of 8000 texts and 8000 strings allocates %.0f bytes, and one of 4000 of each %.0f, want at most 2.5 times as many", many, few)
 	}
 }
 
