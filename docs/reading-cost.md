@@ -4886,3 +4886,14 @@ Read most (opens and searches):
 - `python-package/README.md` 3
 - `docs/score-anchors.md` 1
 - `npm-package/wasm/main.go` 1
+
+## Reading cost, chunk 0425a6f4ae8e, finished 2026-12-23T03:51:14Z
+
+58974 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `npm-package/render.test.js` 10
+- `npm-package/index.js` 3
+- `CHANGELOG.md` 2
+- `npm-package/README.md` 2
