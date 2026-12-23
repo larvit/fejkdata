@@ -771,9 +771,15 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"the second member of a unique draw whose length a name sets":                                                               {`{v as k}{w where length k to 3 unique 2 as m}{m[2]}`, `,"v":["1",{"format":"2","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"a length read from a name whose text the load can't list":                                                                  {`{v as k}{w where length k and not containing 'b' else 'none'}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"the texts containing a name whose text the load can't list left out":                                                       {`{v as k}{w where not containing k else 'none'}`, `,"v":["{int(1,3)}"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
+		"a length's lower end read from a name whose text the load can't list":                                                      {`{v as k}{w where length k to 4}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"a length read from a name whose text the load can't list, whose middle length has no text":                                 {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"b","v":["{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
+		"a length read from a name whose text the load can't list, whose last length has no text":                                   {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"c","v":["{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
+		"the texts containing two members of one name left out, with a fallback that prints":                                        {`{v unique 2 as k}{w where not containing k[1] and not containing k[2] else 'z'}`, `,"v":["1","2","3"],"w":["1a","2b"]`, false, true},
+		"a length read from a name that prints one of two fields":                                                                   {`{v as k}{w where length k}`, `,"v":[{"format":"{a|b}","weight":6,"a":"1","b":["1","2"]},"3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, true, false},
+		"a length read from a name that prints an earlier name":                                                                     {`{u as q}{q}{v as k}{w where length k}`, `,"u":["1",{"format":"2","weight":6},"3"],"v":["{q}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"a length read from a name of a filtered draw":                                                                              {`{v where not '2' as k}{w where length k}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"the texts containing a name of a filtered draw left out":                                                                   {`{v where not '2' as k}{w where not containing k else 'none'}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
-		"the texts containing the second member of a unique draw left out":                                                         {`{v unique 2 as k}{w where not containing k[2] else 'none'}`, `,"v":["1",{"format":"2","weight":6}],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
+		"the texts containing the second member of a unique draw left out":                                                          {`{v unique 2 as k}{w where not containing k[2] else 'none'}`, `,"v":["1",{"format":"2","weight":6}],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
 		"the texts containing two names left out, after the names":                                                                  {`{v as k}{u as m}{k}{m}{w where not containing k and not containing m else 'none'}`, `,"v":["a","b"],"u":["d",{"format":"e","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"two clauses of one name that both can fall back":                                                                           {`{v as k}{w where not containing k else 'none'}{w where not containing k else 'none'}`, `,"v":["a",{"format":"b","weight":3}],"w":["a","ab",{"format":"b","weight":4}]`, false, true},
 	} {
@@ -1063,6 +1069,75 @@ func TestUniqueColumnWeighsAClauseOfTwoNamesOfManyTextsAtOnce(t *testing.T) {
 	}
 	if few, many := load(1), load(200); many > 20*few {
 		t.Errorf("a clause that leaves out two names of 200 texts allocates %.0f bytes, and one of two names of one text %.0f, want at most 20 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnWeighsManyClausesAtOnce gives a column 20 clauses that each weigh 100 cases of
+// 5000 texts, which the load weighs case by case only until its budget is spent.
+func TestUniqueColumnWeighsManyClausesAtOnce(t *testing.T) {
+	load := func(clauses int) float64 {
+		var reads, fields strings.Builder
+		for i := range clauses {
+			fmt.Fprintf(&reads, "{v%d as k%d}{w where not containing k%d}", i, i, i)
+			fmt.Fprintf(&fields, `"v%d":%s,`, i, wordList("a", 100))
+		}
+		return weighedBytes(t, `{"format":"`+reads.String()+`",`+fields.String()+`"w":`+wordList("b", 5000)+`,"unique":true}`)
+	}
+	if few, many := load(4), load(20); many > 2.5*few {
+		t.Errorf("20 clauses of 100 cases allocate %.0f bytes, and 4 of them %.0f, want at most 2.5 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnWeighsAPrintedNameBesideTwoLargeClausesAtOnce reads a name of 1000 texts in two
+// clauses of 1200 texts, which together are too many to weigh again for each text of the name.
+func TestUniqueColumnWeighsAPrintedNameBesideTwoLargeClausesAtOnce(t *testing.T) {
+	run := func(unique bool) float64 {
+		return weighedBytes(t, fmt.Sprintf(`{"format":"{v as k}{k}{w where not containing k}{w where not containing k}","v":%s,"w":%s,"unique":%t}`, wordList("a", 1000), wordList("b", 1200), unique))
+	}
+	if plain, unique := run(false), run(true); unique > 4*plain {
+		t.Errorf("a unique column of two large clauses allocates %.0f bytes, and a plain one %.0f, want at most 4 times as many", unique, plain)
+	}
+}
+
+// TestUniqueColumnLoadsAClauseOfANameReadManyWays gives a name 2^40 ways to its two texts, since each
+// of its 40 categories reads the next one in two items.
+func TestUniqueColumnLoadsAClauseOfANameReadManyWays(t *testing.T) {
+	files := map[string]string{"word": wordList("b", 50), "way40": `["a","c"]`}
+	for i := range 40 {
+		files[fmt.Sprintf("way%d", i)] = fmt.Sprintf(`["{/way%d}","{/way%d}"]`, i+1, i+1)
+	}
+	g, err := loadFence(t, files)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/way0 as k}{/word where not containing k}","unique":true}`, 1)); err != nil {
+		t.Error(err)
+	}
+}
+
+// TestUniqueColumnAdmitsAClauseThatNeverFallsBack gives a clause ten texts of each length its name
+// can print, so no draw prints the fallback, though the load can't list the name's texts.
+func TestUniqueColumnAdmitsAClauseThatNeverFallsBack(t *testing.T) {
+	words := strings.TrimSuffix(wordList("", 10), "]") + "," + strings.TrimPrefix(wordList("a", 10), "[")
+	column := `{"format":"{v as k}{w where length k and not containing 'q' else 'z'}","v":["{int(1,2)}"],"w":` + words + `,"unique":true}`
+	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 5)); err != nil {
+		t.Error(err)
+	}
+}
+
+// TestUniqueColumnTakesTheWorstCaseOfAClauseTooLargeToCount leaves two members of a name out of
+// texts whose parts are more than the load compares, so each text may be the only one left.
+func TestUniqueColumnTakesTheWorstCaseOfAClauseTooLargeToCount(t *testing.T) {
+	var sizes, texts []string
+	for i := range 1000 {
+		sizes = append(sizes, strconv.Quote(strings.Repeat("a", i+1)))
+	}
+	for i := range 20 {
+		texts = append(texts, strconv.Quote(strings.Repeat("b", 150)+strconv.Itoa(i)))
+	}
+	column := `{"format":"{v unique 2 as k}{w where not containing k[1] and not containing k[2] else 'z'}","v":[` + strings.Join(sizes, ",") + `],"w":[` + strings.Join(texts, ",") + `],"unique":true}`
+	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 3)); !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("got %v, want the run refused", err)
 	}
 }
 
