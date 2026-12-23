@@ -10,9 +10,9 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-// maxClauseWork bounds the work of weighing the where clauses of a count: listing the texts of the
-// names a clause reads, caseWork for each case it is weighed in, and the parts leftOutByEach cuts
-// texts into.
+// maxClauseWork bounds the work of weighing the where clauses in one phase of a count: listing the
+// texts of the names a clause reads, caseWork for each case it is weighed in, and the parts
+// leftOutByEach cuts texts into.
 const maxClauseWork = 1 << 21
 
 // clauseBudget is what is left of maxClauseWork in one phase of a count. A count has up to three
@@ -22,7 +22,8 @@ type clauseBudget struct{ left int }
 
 func (b *clauseBudget) startPhase() { b.left = maxClauseWork }
 
-// take spends work, or spends nothing and returns false where less than work is left.
+// take spends work and returns true. Where less than work is left, it doesn't spend any and returns
+// false.
 func (b *clauseBudget) take(work int) bool {
 	if work > b.left {
 		return false

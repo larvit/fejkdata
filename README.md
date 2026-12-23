@@ -1876,8 +1876,10 @@ How a run keeps the rows apart depends on the column:
     - The name prints a table whose `format` reads two columns beside another draw, or puts text or
       another column beside a cell that holds a `{…}`.
     - Another `where` reads the same name, or the column prints only a part of it, as `{k.first}`.
-    - There is too much to weigh. The column's clauses may go through about two million texts in
-      all, each counted once for each text of the names, and a long text counts as several.
+    - There is too much to weigh. Listing the texts of one name may go through about 262 000 of
+      them. Listing the names of all the column's clauses, and weighing each clause for each text of
+      its names, may go through about two million in all. A long text counts as several, and two that
+      are the same count as two.
   - Two reads of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
     do, in any of these cases:
     - A run wrote the name's table.

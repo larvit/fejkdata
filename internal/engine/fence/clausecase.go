@@ -34,8 +34,8 @@ type lengthRange struct {
 	least, most int
 }
 
-// eachClauseCase visits the cases d's clause is weighed in, one at a time, since two names may make
-// a million of them. It records the clause's reads of names.
+// eachClauseCase visits the cases d's clause is weighed in, one at a time, since there may be
+// over two hundred thousand of them. It records the clause's reads of names.
 func (p poolCount) eachClauseCase(d *tree.ValueDraw, visit func(clauseCase)) {
 	work := caseWork(d)
 	reads := clauseReads(d)
