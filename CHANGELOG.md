@@ -156,6 +156,12 @@ with its replacement, and each removed path, column or flag.
 - Each item of `todo.md` has a UUID as its ID instead of a number, and the Go package docs that name an open item, such as `da_DK`'s, name that ID. No value changes.
 - A `unique` column that reads one name more than once is now judged as a run draws it. Two reads that draw different parts of a name, such as `{p.first}` and `{p.last}` of a `p` whose category holds several items, share the name's pick, and the load used to judge each as a draw of its own. So it could admit a run that stopped at a row with no new value in 101 draws, and now refuses that run before it writes anything. It also refuses some runs that used to finish: a run is refused where a draw prints one of its likeliest values more than three times in four, and those odds are now worked out as a run draws them. Ask for fewer rows, or add a `{seq()}`. A lone `..` after a name, such as `{t..region.town}`, was judged by its worst case, and is now judged by its odds, so a run of it that would finish is no longer refused. The load still takes the worst case for two such reads in four cases. A run wrote the name's table. The two reads share a draw under the name's own that the load doesn't follow, such as a row drawn under the row a selector gave the name. The name is bound after a `..`, as `t` is in `{/street..town as t}`, and one read prints from its row while another steps up from it. Or the picks of the column's names, their rows and items, make more than 65 536 combinations.
 
+## 0.9.5 - 2026-12-23
+
+### Changed
+
+- The binaries, packages and image are built with GoReleaser v2.20.7.
+
 ## 0.9.4 - 2026-12-11
 
 ### Changed
