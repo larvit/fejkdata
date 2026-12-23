@@ -306,8 +306,8 @@ func (r *runOf) dryLoad() error {
 
 // dryLoaded loads e, then renders its rows where a child reads them, and one record of it
 // otherwise. It adds those rows to the data, as the table e's children read. mistake reports
-// whether its error is one in e's own template, written inline: any but errReadRows, and that of
-// data which e reaches and which fails to load, none of whose places is an entry written inline.
+// whether its error is one in e's own template, written inline. Two errors aren't: errReadRows, and
+// the load error of data that e reaches. That error carries no place in an entry written inline.
 func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 	inline := r.isInline(e.Category)
 	if err := r.load(e); err != nil {

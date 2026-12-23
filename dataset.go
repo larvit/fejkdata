@@ -120,7 +120,7 @@ func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake f
 }
 
 // entryError is a mistake in an entry written inline: the template's, so it matches no ErrLoad. Its
-// text names each entry as the template writes it, dataset.<name>.
+// text spells the place of each such entry dataset.<name>, as a template's reference does.
 type entryError struct {
 	error
 	inline map[string]string // the run's entries written inline, by category

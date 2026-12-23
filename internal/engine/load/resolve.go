@@ -14,8 +14,8 @@ type TemplateSite struct {
 	Place    mistakes.Place
 }
 
-// ResolveInlineTemplates resolves every template in n, whose place is at, against the categories
-// in root.
+// ResolveInlineTemplates resolves every template in n against the categories in root. An error in
+// one names its place, counted from at, the place of n.
 func ResolveInlineTemplates(n tree.Node, at mistakes.Place, root map[string]tree.Node, l *tree.LoadFinds) ([]TemplateSite, error) {
 	var ts []TemplateSite
 	if err := EachNode(n, at, func(at mistakes.Place, n tree.Node) error {

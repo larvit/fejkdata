@@ -231,7 +231,6 @@ func categorySites(root *tree.Folder) []categorySite {
 	return out
 }
 
-// place is s in the error of a mistake in it.
 func (s categorySite) place() mistakes.Place { return mistakes.Place{Root: s.path} }
 
 func siteIn(dir []string, in *tree.Folder, name string) categorySite {
