@@ -4928,3 +4928,20 @@ Read most (opens and searches):
 - `uniquerows.go` 2
 - `docs/score-anchors.md` 1
 - `internal/engine/fence/fixedrow.go` 1
+
+## Reading cost, chunk d8c24d2fa72a, finished 2026-12-23T18:06:07Z
+
+213281 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 11
+- `unique_pool_count_test.go` 7
+- `internal/engine/fence/given.go` 5
+- `internal/engine/fence/pickplan.go` 5
+- `README.md` 4
+- `internal/engine/fence/weighing.go` 3
+- `internal/engine/fence/where.go` 3
+- `internal/engine/tree/where.go` 3
+- `internal/engine/load/pathvalues.go` 2
+- `internal/engine/render/pathvalues.go` 2
