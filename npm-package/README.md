@@ -301,7 +301,8 @@ says where the error arose:
 
 - `"misuse"`: a mistake in the template, an argument or `load`'s options. An argument of
   the wrong type is misuse, such as a template that is neither a string nor, for `records`,
-  an object. So is a call without the second argument.
+  an object. So is a call without the second argument, and a template object that
+  `JSON.stringify` refuses, such as one holding a `bigint` or itself.
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
 - `"limit"`: the output passes 512 MB, or the rows that entries of a `dataset` read of each
   other do, counting 64 bytes a cell beside its text.
