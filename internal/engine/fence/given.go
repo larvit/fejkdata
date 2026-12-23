@@ -242,7 +242,9 @@ func (w *weighing) memoOf(key pooled) map[pooled]Pool {
 // jointly counts n again under each pick of the names whose reads print from one draw, where n is
 // the node the weighing started from. The pool alone is n's count with each read weighed by
 // itself. A node counted inside that count keeps the pool alone, since the outermost count has
-// made every read of every name by then.
+// made every read of every name by then. Where the count under a pick is in doubt, n keeps the pool
+// alone too: a repeat's count is in doubt under a pick that prints none of its seqs, though the
+// pool alone counts the seqs of every pick.
 func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
@@ -256,17 +258,20 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	named, free := p.splitOps(n, plans)
 	v := p.underEach(named, plans).times(free)
 	p.names.order = reads
+	if v.Doubt != "" {
+		return alone
+	}
 	v.Paths = alone.Paths
 	return v
 }
 
 // splitOps is n's count in two parts printed side by side: named, which counts the ops of n that
 // read a name of plans or a name another such op reads, and free, the count of the other ops. No
-// pick of plans changes free, so it is counted once rather than under each pick. Where n isn't a
-// template whose ops print side by side once, named counts n whole.
+// pick of plans changes free, so it is counted once rather than under each pick. n is a unique
+// column's template, never a table's format. Where it repeats, named counts it whole.
 func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func() Pool, free Pool) {
 	t, isTemplate := n.(*tree.Template)
-	if !isTemplate || t.Repeat() != 1 || formatOf(t) != nil {
+	if !isTemplate || t.Repeat() != 1 {
 		return func() Pool { return p.countNode(n) }, p.one()
 	}
 	ops := t.Compiled().Ops()
