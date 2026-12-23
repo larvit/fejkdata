@@ -27,7 +27,7 @@ type valueWalk struct {
 	seen  map[tree.Node]bool // the nodes the walk is inside
 	out   []weightedText
 	// product lists a format of several reads too, as every combination of what they read. It
-	// is set for the walk of a unique column's values.
+	// is set for ListValues and ListNameTexts.
 	product bool
 	limit   int // the most values the walk lists, maxDrawValues where 0
 	// runWrote is set once the walk lists the rows of a table that a template of the run wrote.

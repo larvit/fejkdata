@@ -33,7 +33,7 @@ func (rows WeighedRows) total() float64 {
 }
 
 // nameListing is what a valueWalk needs beyond ListValues to list the texts of a name. Every other
-// walk holds a nil one, which sets no bound and draws over whole tables.
+// walk holds a nil one, which doesn't bound the work and draws over whole tables.
 type nameListing struct {
 	rows NameRows
 	left int // the units of work the listing may still take: see ListNameTexts
@@ -45,10 +45,11 @@ const joinedPerUnit = 16
 // ListNameTexts lists every text a read of a name prints, each once, with the odds of it. The read
 // draws one of leaves by odds, or evenly where odds is nil. It is false where the texts can't be
 // listed. The walk is ListValues's, with three differences:
-//   - It takes the rows of a table from rows. ListValues refuses a read through a selector or
-//     "..", and takes the rows of any other from the whole table.
-//   - It lists a null as an empty text, and what a cell's template prints. ListValues refuses both,
-//     so a run draws a unique column that holds one rather than deals it.
+//   - It takes the rows of a table from rows. ListValues refuses a read through a selector, a
+//     linked table or "..", and takes the rows of any other from the whole table.
+//   - It lists a null as an empty text, and what a cell's template prints where the row prints
+//     that cell alone. ListValues refuses both, so a run draws a unique column that holds one
+//     rather than deals it.
 //   - Its limit bounds the work, not only the texts, since many texts it goes through may be the
 //     same. One unit is an item of a choice, a row of a table, a combination of two texts joined, or
 //     16 bytes of joined text. Each piece of a row's text counts as one byte more.
@@ -98,8 +99,8 @@ func (l *nameListing) rowsOf(t *tree.Table) (rows WeighedRows, known bool) {
 	return WeighedRows{t.Rows().Len(), func(r int) (int, float64) { return r, t.Rows().Weight(r) }}, true
 }
 
-// loneCell is the template of the cell that parts, a row's whole text, prints, or nil where parts
-// hold more than one cell, the cell is fixed text, or l is nil.
+// loneCell is the template of row r's cell, where parts, the pieces of the row's text, are that one
+// cell and nothing beside it. It is nil where the cell is fixed text, and where l is nil.
 func (l *nameListing) loneCell(t *tree.Table, r int, parts []rowPart) *tree.Template {
 	if l == nil || len(parts) != 1 || parts[0].column == nil {
 		return nil
