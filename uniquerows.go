@@ -95,7 +95,7 @@ func (s *hashSet) grow() {
 // weighs, a row of a run that passed refuse finds a new value in every redrawn column in at least
 // one draw in four, so it fails all 101 draws with odds of at most 0.75^101, about 1 in 4·10^12. A
 // row that fails anyway draws from values the load counted apart though they print one text, or
-// weighed more evenly than a draw takes them.
+// weighed more evenly than a draw takes them, in the cases fence.WeighPool's doc names.
 const redraws = 100
 
 // heldOdds is the most of a draw that the values of a run's earlier rows may hold in the redrawn
@@ -221,9 +221,9 @@ func (c *redrawnColumn) parentFixes() string {
 
 // refusal is the error of a run of rows rows that takes at most most rows of c alone.
 func (c *redrawnColumn) refusal(most, rows int) error {
-	why := "its likeliest value is drawn in more than three draws in four, so a row after it would find a new value in fewer than one draw in four"
+	why := "its likeliest value is, or may be, drawn in more than three draws in four, so a row after it may find a new value in fewer than one draw in four"
 	if most > 1 {
-		why = fmt.Sprintf("its %d likeliest values are drawn in more than three draws in four, so a row after them would find a new value in fewer than one draw in four", most)
+		why = fmt.Sprintf("its %d likeliest values are, or may be, drawn in more than three draws in four, so a row after them may find a new value in fewer than one draw in four", most)
 	}
 	if c.ParentColumn != "" {
 		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; %sor %s",
@@ -242,7 +242,7 @@ func refusal(columns []*redrawnColumn, most, rows int) error {
 	if most > 1 {
 		held = fmt.Sprintf("each column's %d likeliest values hold", most)
 	}
-	return fmt.Errorf("columns %s are unique, a run takes at most %d of their rows together, and the run asks for %d rows: the shares of a draw that %s add up to more than three in four, so a row after them could find a new value in every column in fewer than one draw in four; ask for fewer, or add {seq()} to their formats, which makes every value new",
+	return fmt.Errorf("columns %s are unique, a run takes at most %d of their rows together, and the run asks for %d rows: the shares of a draw that %s add up, or may add up, to more than three in four, so a row after them may find a new value in every column in fewer than one draw in four; ask for fewer, or add {seq()} to their formats, which makes every value new",
 		quotedNames(columns), most, rows, held)
 }
 

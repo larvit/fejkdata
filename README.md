@@ -1863,22 +1863,31 @@ How a run keeps the rows apart depends on the column:
   side of the read must be fixed text or the text's edge. The value's other end must be
   certain too: it is the text's edge, every parent's value has one length, or fixed text
   sits next to it whose nearest character no parent's value holds. Any other column that reads that
-  row is judged against every earlier record of the run. A few reads depend on a value the
-  load can't know: a `where` that leaves out a name with `not`, a member after the first of a
-  [unique draw](#unique-draws), and a `..` from a row drawn under another row. There the load
-  takes the worst case. It takes it too for a `where` whose length a name sets, or one
-  `not containing` a name, in three cases. The load can't list what the name prints: the name joins
-  several draws, repeats one, reads a call such as `{int()}`, or holds a `where` or `unique`
-  of its own. The clause reads two parts of one name. Or the values and the names' texts make
-  more than about two million combinations. It takes the worst case too for two reads of one
-  [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
-  do, in four cases. A run wrote the name's table. The two reads share a draw under the
-  name's own that the load doesn't follow: a row drawn under the row a selector gave the name,
-  a row drawn after a `..`, a row under the name's own that both reads leave again with a `..`,
-  or two rows or two items under the name's own, each read twice. The name is bound after a
-  `..`, as `t` is in `{/street..town as t}`, and one read prints from its row while another
-  steps up from it. Or the picks of the column's names, their rows and items, make more than 65 536
-  combinations. So it may refuse a run of such a column that would have finished.
+  row is judged against every earlier record of the run.
+
+  The load takes the worst case for some reads, so it may refuse a run that would have finished:
+
+  - A `where` that leaves out a name with `not`, a member after the first of a
+    [unique draw](#unique-draws), and a `..` from a row drawn under another row.
+  - A `where` whose length a name sets, or one `not containing` a name, where the load can't weigh
+    it for each text the name prints. Common causes:
+    - A value of the name is neither fixed text nor one draw alone: it joins draws, puts text beside
+      one, repeats one, reads another name or a call such as `{int()}`, or holds a `where` or
+      `unique` of its own.
+    - Another `where` reads the same name, or the column prints only a part of it, as `{k.first}`.
+    - There is too much to weigh. The column's clauses may go through about two million texts in
+      all, each counted once for each text of the names, and a long text counts as several.
+  - Two reads of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
+    do, in any of these cases:
+    - A run wrote the name's table.
+    - The two reads share a draw under the name's own that the load doesn't follow: a row drawn
+      under the row a selector gave the name, a row drawn after a `..`, a row under the name's own
+      that both reads leave again with a `..`, or two rows or two items under the name's own, each
+      read twice.
+    - The name is bound after a `..`, as `t` is in `{/street..town as t}`, and one read prints from
+      its row while another steps up from it.
+    - The picks of the column's names, their rows and items, make more than 65 536 combinations, or
+      fewer where a `where` that reads a name is weighed again for each of them.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
