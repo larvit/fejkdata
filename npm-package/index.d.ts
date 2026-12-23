@@ -76,9 +76,9 @@ export type DatasetRows<D> = {
 
 /**
  * What every call returns: its value, or else the error that left it with none. No call throws. Read error before value:
- * value is undefined exactly where error is set. warnings holds a text for each unique column of the template whose
- * values may repeat, as where it joins several drawn parts: a run of many rows may stop at a row whose value an earlier
- * row printed. It is empty for every other template, and for a call that takes none.
+ * value is undefined exactly where error is set. warnings is empty unless the
+ * template is written as records and has a unique column whose values fejkdata can't tell apart, as where it joins
+ * several drawn parts. A run of many rows may then stop at a row whose value an earlier row printed.
  */
 export type Result<T> =
 	| { readonly value: T; readonly warnings: readonly string[]; readonly error: undefined }

@@ -130,7 +130,7 @@ sv_SE.address.locality sv_SE.address.municipality sv_SE.address.postal-code sv_S
 `render` and `paths` return a `fejkdata.Result`, and never raise. A result has three fields:
 
 - `value` is what the call gives. It is `None` where `error` is set.
-- `warnings` is a list of strings. It is empty unless a template marks a column `unique` that joins several
+- `warnings` is a list of strings. It is empty unless a template written as records marks a column `unique` that joins several
   drawn parts, such as `{first}{last}` or `{/sv_SE.email}`, or that prints more text than fejkdata compares. A run of many rows
   of such a column may stop with an `error`, since two rows may print the same text.
 - `error` is `None`, or a `fejkdata.FejkdataError` that says why the call gave no value.
