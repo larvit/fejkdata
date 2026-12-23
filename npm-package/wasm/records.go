@@ -36,7 +36,6 @@ func (b bridge) records(args []js.Value) any {
 	return warned(rows.js(), warnings)
 }
 
-// warned is result with warnings under its key of that name.
 func warned(result map[string]any, warnings []string) map[string]any {
 	result["warnings"] = anys(warnings)
 	return result

@@ -12,7 +12,6 @@ import (
 	"github.com/larvit/fejkdata/internal/engine"
 )
 
-// onlyError is a call's error without its warnings.
 func onlyError(_ []string, err error) error { return err }
 
 func written(t *testing.T, f *Generator, template string) string {

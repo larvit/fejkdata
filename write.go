@@ -31,7 +31,9 @@ import (
 // drawn parts, as a first name beside a last one. Two rows may join different parts to one text.
 // The load doesn't look for such texts, so a run it accepts may still stop before its last row,
 // with an error that matches [ErrTooManyRows]. The warning comes in a run of any length, and
-// beside that error too. A column with a {seq()} in its format gets none.
+// beside that error too. A run of two rows or more also warns about a column that prints more text
+// than the load compares. A column gets no warning where a {seq()} in its format makes each value
+// new, where its values are few enough to deal each out once, or where the formatter is "text".
 func (f *Generator) Write(w io.Writer, template string) (warnings []string, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -74,7 +76,7 @@ func (f *Generator) write(w io.Writer, template string) ([]string, error) {
 // A column that carries "unique" holds a value no earlier record of the call holds. The
 // function returned fails once such a column has no value left, with an error that matches
 // ErrTooManyRows, since it reads no row count that the load could refuse.
-// The list holds the warnings Write returns.
+// The list holds the warnings Write returns for a run of one row.
 func (f *Generator) FakeRows(template string) (fake func() (*Record, error), warnings []string, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()

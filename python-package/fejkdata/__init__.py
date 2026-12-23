@@ -45,9 +45,9 @@ class FejkdataError(Exception):
 class Result(typing.Generic[_T]):
 	"""What a call returns: its value, or else the error that left it with none. Read error before value.
 
-	value is None exactly where error is set. warnings holds a text for each unique column of the template that joins
-	several drawn parts: a run of many rows may stop at a row whose value an earlier row printed. It is empty for every
-	other template, and for paths.
+	value is None exactly where error is set. warnings holds a text for each unique column of the template whose
+	values may repeat, as where it joins several drawn parts: a run of many rows may stop at a row whose value an earlier
+	row printed. It is empty for every other template, and for paths.
 	"""
 
 	value: _T | None
