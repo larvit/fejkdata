@@ -22,10 +22,9 @@ type pick struct {
 }
 
 // plans is a pickPlan for each name whose reads the weighing weighs together, where the reads need
-// one: see given. The names share maxPicks: each plan leaves the next its share of them.
-func (p poolCount) plans() []pickPlan {
+// one: see given. The names share budget, the most picks: each plan leaves the next its share of it.
+func (p poolCount) plans(budget int) []pickPlan {
 	var plans []pickPlan
-	budget := p.names.pickBudget()
 	for _, group := range p.names.groups() {
 		if plan, needed := p.plan(group, budget); needed {
 			plans = append(plans, plan)
@@ -35,14 +34,46 @@ func (p poolCount) plans() []pickPlan {
 	return plans
 }
 
-// pickBudget is the most picks the reads made so far are counted under: maxPicks, or fewer where the
-// where clauses among them would go through more than maxClauseWork texts.
-func (r *namesRead) pickBudget() int {
+// pickBudget is the most picks n is counted under: maxPicks, or fewer where weighing the where
+// clauses counted again under each pick would take more than maxClauseWork.
+func (p poolCount) pickBudget(n tree.Node) int {
+	reads := p.names.order
+	defer func() { p.names.order = reads }()
 	work := 0
-	for _, read := range r.order {
+	for _, read := range p.readsUnderPicks(n) {
 		work += read.clauseWork
 	}
 	return min(maxPicks, max(1, maxClauseWork/max(1, work)))
+}
+
+// readsUnderPicks is the reads of names that n makes in what splitOps counts under each pick of the
+// names that a plan may weigh together: those that two reads or more read, one of which prints.
+func (p poolCount) readsUnderPicks(n tree.Node) []nameRead {
+	if !slices.ContainsFunc(p.names.order, nameRead.inClause) {
+		return nil
+	}
+	ops := opsBeside(n)
+	if ops == nil {
+		return p.names.order
+	}
+	var names []*tree.NameBinding
+	for _, group := range p.names.groups() {
+		if !allInClauses(group) {
+			names = append(names, group[0].b)
+		}
+	}
+	read := p.readsOfOps(ops)
+	var under []nameRead
+	for i, picked := range pickedOps(read, names) {
+		if picked {
+			under = append(under, read[i]...)
+		}
+	}
+	return under
+}
+
+func allInClauses(group []nameRead) bool {
+	return !slices.ContainsFunc(group, func(read nameRead) bool { return !read.inClause() })
 }
 
 // groups is the reads made so far, grouped by the name, or the member of a unique draw, they read:
