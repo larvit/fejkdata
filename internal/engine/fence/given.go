@@ -21,11 +21,11 @@ const maxPicks = 1 << 16
 // holds a row keeps one row of each table its reads draw down to, and each table's row fixes the
 // rows above it. So the row given is of the highest table whose row leaves the reads nothing to
 // share: each read then prints from a row above the given one, or draws down from one on its own.
-// Where the reads share anything else, where the picks are more than maxPicks, and where a run
-// wrote the table, every read after the first weighs as certain instead. A read weighs as certain
-// too where another read of the name, before or after it, lands on a level it passes and keeps a
-// draw it takes below that level. Weighing a read as certain can only raise the share its pool's
-// likeliest values hold.
+// Where the reads share anything else, where the counts under the rows don't add up to what a draw
+// prints, where the picks are more than maxPicks, and where a run wrote the table, every read after
+// the first weighs as certain instead. A read weighs as certain too where another read of the name,
+// before or after it, lands on a level it passes and keeps a draw it takes below that level.
+// Weighing a read as certain can only raise the share its pool's likeliest values hold.
 type given struct {
 	b       *tree.NameBinding
 	member  int
