@@ -19,7 +19,7 @@ func mix(parts ...weighted) odds {
 	for _, p := range parts {
 		m.add(Pool{odds: p.o}, p.w)
 	}
-	return m.odds()
+	return m.pool().odds
 }
 
 func TestOddsHeldIsTheShareTheLikeliestPathsHold(t *testing.T) {
@@ -54,7 +54,7 @@ func TestOddsHeldIsTheShareTheLikeliestPathsHold(t *testing.T) {
 func TestOddsOfACountThatDoesNotWeighStayEmpty(t *testing.T) {
 	m := mixture{}
 	m.add(Pool{Paths: 1, odds: certain}, 1)
-	if o := m.odds(); len(o.buckets) != 0 {
+	if o := m.pool().odds; len(o.buckets) != 0 {
 		t.Errorf("odds = %+v, want none from a count that doesn't weigh anything", o)
 	}
 }
