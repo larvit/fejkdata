@@ -1175,7 +1175,7 @@ func TestUniqueColumnRefusesAClauseOfANameThatReadsTooManyRows(t *testing.T) {
 		"big.json":  `{"format":"{code}","rows":"big.tsv"}`,
 		"big.tsv":   rows,
 		"word.json": wordList("b", 50),
-		"many.json": "[" + strings.Repeat(`"{/big.code}",`, 69) + `"{/big.code}"]`,
+		"many.json": "[" + strings.Repeat(`"{/big.code}",`, 139) + `"{/big.code}"]`,
 	})))
 	if err != nil {
 		t.Fatal(err)
@@ -1216,16 +1216,61 @@ func TestUniqueColumnListsNoNameOfTooMuchText(t *testing.T) {
 	}
 }
 
-// TestUniqueColumnListsANameOfManyRows gives a clause a name that prints two columns of 300 rows. No
-// text of the clause contains one, so each is as likely as the rest.
-func TestUniqueColumnListsANameOfManyRows(t *testing.T) {
-	rows := "one\ttwo\n"
-	for i := range 300 {
-		rows += fmt.Sprintf("a%d\tlonger\n", i)
+// TestUniqueColumnBoundsTheWorkOfListingANamesTexts doubles two sizes that multiply the work of listing
+// what a name prints. Each name prints few texts that differ, however much work it takes to find them.
+func TestUniqueColumnBoundsTheWorkOfListingANamesTexts(t *testing.T) {
+	load := func(rows int, column string) float64 {
+		g := newGenerator(t, writeFiles(t, map[string]string{
+			"wide.json": `{"rows":"wide.tsv","format":"{same}"}`,
+			"wide.tsv":  "same\n" + strings.Repeat("x\n", rows),
+		}))
+		return weighedBytesOn(t, g, column)
 	}
-	g := newGenerator(t, writeFiles(t, map[string]string{"pair.json": `{"rows":"pair.tsv","format":"{one}{two}"}`, "pair.tsv": rows}))
-	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/pair as k}{w where not containing k}","w":`+wordList("b", 50)+`,"unique":true}`, 5)); err != nil {
-		t.Error(err)
+	underPicks := func(value string) func(size int) float64 {
+		return func(size int) float64 {
+			items := make([]string, 100*size)
+			for i := range items {
+				items[i] = fmt.Sprintf(`{"format":%q,"id":"i%d"}`, value, i)
+			}
+			return load(5000*size, `{"format":"{v as k}{k.id}{w where not containing k}{i}","v":[`+strings.Join(items, ",")+`],"w":["b","c"],"i":`+wordList("c", 1000)+`,"unique":true}`)
+		}
+	}
+	for name, sized := range map[string]func(size int) float64{
+		"a listing for each pick of the name":               underPicks("{/wide}"),
+		"a listing for each pick that fails after its rows": underPicks("{/wide}{int(1,9)}"),
+		"many blank texts joined to many more": func(size int) float64 {
+			blanks := func(n int) string { return `[""` + strings.Repeat(`,""`, n-1) + `]` }
+			return load(1, `{"format":"{v as k}{w where not containing k}{i}","v":{"format":"{a}{b}`+strings.Repeat("{z}", 100*size)+`","a":`+blanks(150*size)+`,"b":`+blanks(100)+`,"z":""},"w":["b","c"],"i":`+wordList("c", 1000)+`,"unique":true}`)
+		},
+		"a listing for each of many clauses": func(size int) float64 {
+			return load(10000*size, `{"format":"{/wide as k}`+strings.Repeat("{w where not containing k}", 200*size)+`{i}","w":["b"],"i":`+wordList("c", 1000)+`,"unique":true}`)
+		},
+	} {
+		if few, many := sized(1), sized(2); many > 2.5*few {
+			t.Errorf("%s: twice both sizes allocates %.0f bytes, and once %.0f, want at most 2.5 times as many", name, many, few)
+		}
+	}
+}
+
+// TestUniqueColumnListsANameOfManyRows gives a clause a name that prints a table of many rows. No text
+// of the clause contains one, so each is as likely as the rest.
+func TestUniqueColumnListsANameOfManyRows(t *testing.T) {
+	for name, c := range map[string]struct {
+		rows   int
+		format string
+	}{
+		"two columns":                     {300, "{one}{two}"},
+		"a format that reads 65 536 rows": {1 << 16, "{one}"},
+	} {
+		var rows strings.Builder
+		rows.WriteString("one\ttwo\n")
+		for i := range c.rows {
+			fmt.Fprintf(&rows, "a%d\tlonger\n", i)
+		}
+		g := newGenerator(t, writeFiles(t, map[string]string{"pair.json": `{"rows":"pair.tsv","format":"` + c.format + `"}`, "pair.tsv": rows.String()}))
+		if err := g.Write(io.Discard, uniqueColumn(`{"format":"{v as k}{w where not containing k}","v":"{/pair}","w":`+wordList("b", 50)+`,"unique":true}`, 5)); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
 	}
 }
 
