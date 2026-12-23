@@ -279,7 +279,7 @@ func byText(texts []nameText) (by map[string]*leftOutBy, sizes map[int]bool) {
 
 // lookUpWork is the work of heldIn, in the unit of maxClauseWork: the text's length for each size, and
 // for each part it looks up, one unit per 16 bytes, since a look-up reads the whole part.
-// It doesn't overflow, since maxTextNodes holds a name's texts, and so the sum of sizes, under 4 MiB.
+// It doesn't overflow, since maxTextNodes holds a name's texts, and so the sum of sizes, to 4 MiB.
 func lookUpWork(text string, sizes map[int]bool) int {
 	const bytesPerUnit = 16
 	work := len(text) * len(sizes)
