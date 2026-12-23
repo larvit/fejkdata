@@ -93,9 +93,7 @@ func (p poolCount) weighsExactly(reads []*tree.Read, texts map[*tree.Read]nameTe
 		}
 		several = append(several, r.Named())
 	}
-	if len(several) > 0 {
-		p.weighing.clauseWork -= cases * size
-	}
+	p.weighing.clauseWork -= cases * size
 	return true
 }
 

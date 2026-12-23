@@ -36,7 +36,7 @@ func (p poolCount) textsOf(a tree.Read) nameTexts {
 	g := p.given.of(read)
 	l.p = p.ofGiven(a, g)
 	leaves, odds := g.leaves(a, read)
-	if !l.addNodes(leaves, odds, 1) {
+	if !l.addNodes(leaves, odds, 1) || len(l.texts) == 0 {
 		return nameTexts{}
 	}
 	return nameTexts{l.texts, true}
@@ -73,7 +73,7 @@ func (l *textList) addNodes(nodes []tree.Node, weights []float64, odds float64) 
 			return false
 		}
 	}
-	return len(nodes) > 0
+	return true
 }
 
 func (l *textList) addNode(n tree.Node, odds float64) bool {
@@ -141,7 +141,7 @@ func (l *textList) addPath(table *tree.Table, o *tree.Op, odds float64) bool {
 			return false
 		}
 	}
-	return len(reads) > 0
+	return true
 }
 
 func (l *textList) addRead(table *tree.Table, a tree.Read, odds float64) bool {
@@ -185,7 +185,7 @@ func (l *textList) addColumn(c *tree.TableColumn, odds float64) bool {
 			return false
 		}
 	}
-	return len(rows) > 0
+	return true
 }
 
 // rows is the rows of t the read can reach, with their weights.
