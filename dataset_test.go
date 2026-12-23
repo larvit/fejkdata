@@ -463,3 +463,25 @@ func TestFakeRowsEachReturnsWhatEachReturnsAndStops(t *testing.T) {
 		t.Errorf("FakeRowsEach = %v after %d calls, want each's error as it is after one", err, calls)
 	}
 }
+
+// A category that reads the run's rows loads only once an entry reaches it, so its mistake shows
+// in that entry's dry load, and its text may hold any words.
+func TestDataWhoseMistakeHoldsTheWordsOfAnEntrysPlaceIsStillTheDatas(t *testing.T) {
+	files := map[string]string{"helper": `{ "columns": { "id": "{/dataset.a.id}", "n": { "format": "{/dataset entry.gone}", "hidden": {} } } }`}
+	_, _, err := writeEach(t, files, `{ "output": "csv", "dataset": { "a": { "columns": { "id": "1" } }, "b": { "columns": { "id": "{/helper.id}" } } } }`)
+	if !errors.Is(err, ErrLoad) || !strings.Contains(err.Error(), "{/dataset entry.gone}") {
+		t.Errorf("WriteEach = %v, want the data's mistake: an ErrLoad that quotes its reference", err)
+	}
+}
+
+func TestAnEntrysMistakeQuotesItsTemplateAsWritten(t *testing.T) {
+	_, _, err := writeEach(t, nil, `{ "output": "csv", "dataset": { "a": { "columns": { "id": "{/dataset entry.gone}" } } } }`)
+	if err == nil || errors.Is(err, ErrLoad) {
+		t.Fatalf("WriteEach = %v, want a mistake of the template, which matches no ErrLoad", err)
+	}
+	for _, want := range []string{"dataset.a.id: ", "{/dataset entry.gone}"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("WriteEach = %v, want it to hold %q", err, want)
+		}
+	}
+}
