@@ -31,8 +31,8 @@ func (t *Template) Fake() (string, error) {
 // compile and validation once. It shares [New]'s guarantees: a bad template errors
 // here, and rendering fails only where the library broke one of its own invariants.
 //
-// The list it returns holds a warning for each column of the template that carries "unique"
-// and joins several drawn parts. [Generator.Write] says what such a warning means.
+// The list it returns holds the warnings [Generator.Write] returns for a run of one row under a
+// record format.
 func (f *Generator) NewTemplate(input string) (t *Template, warnings []string, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()

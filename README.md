@@ -1072,9 +1072,10 @@ it should never reach. That is a fault of fejkdata, never of the template or the
 call panics for it, nor does a function a call returns. A panic of a function you passed in,
 such as `Write`'s writer or `WriteEach`'s `open`, passes through unchanged.
 
-Each call that takes a template's text also returns warnings, a list of strings just before the
-error, and so does `FakeRun`. A warning doesn't fail the call. The list is empty unless a
-[unique](#unique) column joins several drawn parts.
+Each call that compiles or writes a template's text also returns warnings, a list of strings just
+before the error, and so does `FakeRun`. A warning doesn't fail the call. The list is empty unless
+the load can't tell each two values of a [unique](#unique) column apart, as
+[Joined parts](#joined-parts) says.
 
 A path, wherever a call takes one, may start with one `/`, as a reference does.
 
@@ -1921,7 +1922,8 @@ as [Load into a database](#load-into-a-database) shows. Such a column needs no `
 A column that reads one drawn part, such as one table column or one choice, is counted by the
 texts it prints. A street name that several places share counts once. A column that joins several
 drawn parts, as `{first}{last}` does, is counted by the ways to draw them, and two ways may print
-one text: `ann` and `abo` join to the text that `anna` and `bo` do. The load doesn't look for such
+one text: `ann` and `abo` join to the text that `anna` and `bo` do. A column that
+reads a category made of several drawn parts, such as `{/sv_SE.email}`, joins them too. The load doesn't look for such
 texts, so a long run may stop at a row that finds no new value. The load warns about each such column
 that is drawn again, however short the run:
 
@@ -1929,14 +1931,15 @@ that is drawn again, however short the run:
 fejkdata: warning: column "login" is unique and joins several drawn parts, which may join to one text in two rows, so a run of many rows may stop before its last; if one does, ask for fewer rows, or add {seq()} to the column's format, which makes every value new
 ```
 
-The CLI writes the warning to stderr and still exits 0. In Go, the call returns it in its
+The CLI writes the warning to stderr, and it doesn't change the exit code. In Go, the call returns it in its
 [list of warnings](#library). In the npm and Python packages it is in the result's `warnings`.
-The load compares about 100 MB of text for a column at most, and a text counts each time a part
-reads it. A column past that is counted by the ways to draw it too. A run of two rows or more then
-warns that the column prints more text than the load compares.
-
 A column with a `{seq()}` in its own `format` gets no warning, and neither does a dealt one.
 A run whose output is text doesn't warn either, since text may repeat a unique column's value.
+
+A column of one part is counted by the ways to draw it too where it prints too much text to
+compare: more than about 750,000 texts of ten letters, or fewer longer ones. A run of two rows or
+more then warns that the column prints more text than the load compares. Go's `FakeRows` and the npm
+package's `records` of a single template don't give that warning, since they count no rows.
 
 ### Table
 
