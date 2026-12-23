@@ -41,8 +41,17 @@ function outcome(call) {
 }
 
 function failed(thrown) {
-	const error = thrown instanceof FejkdataError ? thrown : new FejkdataError(thrown instanceof Error ? thrown.message : String(thrown), 1, "other", { cause: thrown });
+	const error = thrown instanceof FejkdataError ? thrown : new FejkdataError(textOf(thrown), 1, "other", { cause: thrown });
 	return { value: undefined, warnings: [], error };
+}
+
+// Reading a thrown value's message, or making it a string, runs that value's own code, which may throw too.
+function textOf(thrown) {
+	try {
+		return String(thrown instanceof Error ? thrown.message : thrown);
+	} catch {
+		return "fejkdata: what was thrown has no text to read";
+	}
 }
 
 const loaded = (options) => open(options).then((value) => ({ value, warnings: [], error: undefined }), failed);
