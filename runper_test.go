@@ -33,7 +33,7 @@ func TestFakeRunGivesEachParentRowTheChildrenItsChildsPerCounts(t *testing.T) {
 
 func TestFakeRunHandsWriteATemplatesCountInAll(t *testing.T) {
 	var got []Emit
-	err := FakeRun([]Emit{{Template: "customers", Count: 3}, {Template: "orders", Count: 2, Per: "customers"}}, func(e Emit, _ func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "customers", Count: 3}, {Template: "orders", Count: 2, Per: "customers"}}, func(e Emit, _ func() (*Record, error)) error {
 		got = append(got, e)
 		return nil
 	}, WithDataPath(writeData(t, runData)), WithSeed(1), onTestDay)
@@ -142,7 +142,7 @@ func TestARecordsWeightNamesAColumnOrAHiddenField(t *testing.T) {
 
 func TestFakeRunAPersFakeReturnsAnErrorPastItsCount(t *testing.T) {
 	var past error
-	err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 2, Per: "customers"}}, func(e Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun([]Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 2, Per: "customers"}}, func(e Emit, fake func() (*Record, error)) error {
 		for i := 0; i <= e.Count && e.Template == "orders"; i++ {
 			_, past = fake()
 		}

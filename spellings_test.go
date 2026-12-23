@@ -76,7 +76,7 @@ func TestAPartWithNoEffectRendersAsWithoutIt(t *testing.T) {
 }
 
 func TestAColumnOfDatatypeStringIsAStringColumn(t *testing.T) {
-	r, err := shippedGenerator(t).NewRecordTemplate(`{"columns":{"n":{"format":"{x}","x":["1","2"],"datatype":"string"}}}`)
+	r, _, err := shippedGenerator(t).NewRecordTemplate(`{"columns":{"n":{"format":"{x}","x":["1","2"],"datatype":"string"}}}`)
 	if err != nil || fejktest.Once(t, r.Fake).Columns()[0].DataType != DataTypeString {
 		t.Errorf("a column of datatype string = %v, want a string column", err)
 	}
@@ -129,7 +129,7 @@ func TestAJSONNumberOrBooleanIsItsText(t *testing.T) {
 	}
 	for in, want := range map[string]string{"42": "42", " false ": " false ", "42\n": "42\n", "[7]": "7"} {
 		t.Run(in, func(t *testing.T) {
-			if v, err := f.FakeTemplate(in); err != nil || v != want {
+			if v, _, err := f.FakeTemplate(in); err != nil || v != want {
 				t.Errorf("FakeTemplate(%q) = %q, %v, want %q", in, v, err, want)
 			}
 		})
@@ -152,7 +152,7 @@ func TestInlineFolderSigilsAreRejected(t *testing.T) {
 	f := shippedGenerator(t)
 	for _, input := range []string{"{.sv_SE.person.last}", "{..sv_SE.person.last}"} {
 		t.Run(input, func(t *testing.T) {
-			_, err := f.NewTemplate(input)
+			_, _, err := f.NewTemplate(input)
 			if err == nil || !strings.Contains(err.Error(), "write {/sv_SE.person.last}") {
 				t.Errorf("NewTemplate(%q) = %v, want an error naming the root spelling", input, err)
 			}

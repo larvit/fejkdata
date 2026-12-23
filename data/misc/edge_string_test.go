@@ -71,7 +71,7 @@ func TestMiscEdgeStringsReadBackFromEveryFormat(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(2))
 	records := map[string]*fejkdata.Record{}
 	for range 60000 {
-		r, err := f.FakeRecordTemplate(edgeStringRecord)
+		r, _, err := f.FakeRecordTemplate(edgeStringRecord)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -161,7 +161,7 @@ func TestMiscEdgeStringControlReadsBackFromEveryFormat(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(3))
 	records := map[string]*fejkdata.Record{}
 	for range 400 {
-		r, err := f.FakeRecordTemplate(`{"format":"{v}","v":"{/misc.edge-string-control}"}`)
+		r, _, err := f.FakeRecordTemplate(`{"format":"{v}","v":"{/misc.edge-string-control}"}`)
 		if err != nil {
 			t.Fatal(err)
 		}

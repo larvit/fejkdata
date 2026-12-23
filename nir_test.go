@@ -128,7 +128,7 @@ func TestNirCompletesTextReadFromATableColumnRowByRow(t *testing.T) {
 	}
 	f := newGenerator(t, writeFiles(t, files))
 	whole := `{"format":"1{digits(4)}{/dep.whole}{digits(3)}{nir()}"}`
-	tp, err := f.NewTemplate(whole)
+	tp, _, err := f.NewTemplate(whole)
 	if err != nil {
 		t.Fatalf("NewTemplate(%s): %v", whole, err)
 	}
@@ -141,7 +141,7 @@ func TestNirCompletesTextReadFromATableColumnRowByRow(t *testing.T) {
 		`{"format":"1{digits(4)}{/dep.short}{digits(3)}{nir()}"}`,
 		`{"format":"1{digits(4)}{/dep as d}{d.code}{d.commune}{digits(3)}{nir()}"}`,
 	} {
-		if _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), nirUnproven) {
+		if _, _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), nirUnproven) {
 			t.Errorf("NewTemplate(%s) = %v, want an error mentioning %q", tmpl, err, nirUnproven)
 		}
 	}
@@ -223,7 +223,7 @@ func TestNirLoadsFieldsOfFixedDigitsHoweverManyHoldATwo(t *testing.T) {
 	tmpl := `{"format":"{sex}{yy}{mm}{dep}{com}{ord}{nir()}","sex":["1","2"],"yy":` + numbers(0, 99, "%02d") + `,"mm":` + numbers(1, 12, "%02d") +
 		`,"dep":["01","02","20","22","75","2A"],"com":` + numbers(1, 999, "%03d") + `,"ord":` + numbers(1, 999, "%03d") + `}`
 	f := emptyGenerator(1)
-	tm, err := f.NewTemplate(tmpl)
+	tm, _, err := f.NewTemplate(tmpl)
 	if err != nil {
 		t.Fatalf("NewTemplate() = %v, want fields of fixed digits to load", err)
 	}

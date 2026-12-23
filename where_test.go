@@ -85,7 +85,7 @@ func TestWhereReadsALengthFromAName(t *testing.T) {
 		`{"format":"{n as k}{w where length k as v}{k}={v}","n":"{int(3,4)}","w":["cat","bird"]}`:            {"3=cat", "4=bird"},
 	} {
 		t.Run(src, func(t *testing.T) {
-			tp, err := f.NewTemplate(src)
+			tp, _, err := f.NewTemplate(src)
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
@@ -105,7 +105,7 @@ func TestWhereFiltersATable(t *testing.T) {
 		`"{/animal.code where not 'C', 'H'}"`: {"M"},
 	} {
 		t.Run(src, func(t *testing.T) {
-			tp, err := f.NewTemplate(src)
+			tp, _, err := f.NewTemplate(src)
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
@@ -125,7 +125,7 @@ func TestAClauseDrawsWholeRowsOfATableReadingSeveralColumns(t *testing.T) {
 		`"{/car unique 2 as c}{c[1]}/{c[2]}"`: {"Volvo V70/Saab 900", "Volvo V70/Kia Rio", "Saab 900/Volvo V70", "Saab 900/Kia Rio", "Kia Rio/Volvo V70", "Kia Rio/Saab 900"},
 	} {
 		t.Run(src, func(t *testing.T) {
-			tp, err := f.NewTemplate(src)
+			tp, _, err := f.NewTemplate(src)
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", src, err)
 			}
@@ -172,7 +172,7 @@ func TestWhereRefusesAtLoad(t *testing.T) {
 		`"{/boat where length 7}"`:                                                             "a row reading a cell that carries a token",
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewTemplate(src); err == nil {
+			if _, _, err := f.NewTemplate(src); err == nil {
 				t.Errorf("NewTemplate(%s) = nil error, want it refused for %s", src, why)
 			}
 		})
@@ -181,7 +181,7 @@ func TestWhereRefusesAtLoad(t *testing.T) {
 
 func TestWhereRefusesAFieldReadOfAFilteredDraw(t *testing.T) {
 	src := `{"format":"{w where length 5 as x}{x.y}","w":[{"format":"horse","y":"a"}]}`
-	if _, err := emptyGenerator(1).NewTemplate(src); err == nil || !strings.Contains(err.Error(), "read whole") {
+	if _, _, err := emptyGenerator(1).NewTemplate(src); err == nil || !strings.Contains(err.Error(), "read whole") {
 		t.Errorf("NewTemplate(%s) = %v, want an error holding %q", src, err, "read whole")
 	}
 }
@@ -217,7 +217,7 @@ func TestWhereNamesTheLengthsThatLeaveNoValue(t *testing.T) {
 		`{"format":"{n as k}{x where length k}","n":{"format":"{v as t}{w where not t}","v":"1","w":["1"]},"x":["a","bb"]}`: "leaves out a string read from a name, so it may print its fallback or an empty string, which are text; leave out quoted strings instead, as in not '1'",
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {
+			if _, _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("NewTemplate(%s) = %v, want an error holding %q", src, err, want)
 			}
 		})
@@ -226,7 +226,7 @@ func TestWhereNamesTheLengthsThatLeaveNoValue(t *testing.T) {
 
 func TestWhereSaysAQuotedValueHoldsNoApostrophe(t *testing.T) {
 	src := `{"format":"{w where not 'O'Brien'}","w":["Ann"]}`
-	if _, err := emptyGenerator(1).NewTemplate(src); err == nil || !strings.Contains(err.Error(), "a quoted value can't hold an apostrophe") {
+	if _, _, err := emptyGenerator(1).NewTemplate(src); err == nil || !strings.Contains(err.Error(), "a quoted value can't hold an apostrophe") {
 		t.Errorf("NewTemplate(%s) = %v, want an error saying a quoted value can't hold an apostrophe", src, err)
 	}
 }
@@ -391,7 +391,7 @@ func TestWhereOnACallOrReadingANameRefusesAtLoad(t *testing.T) {
 		`{"format":"{x as and}{w where not and}","x":"a","w":["a","b"]}`:                               `"and" is a word of the clause`,
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {
+			if _, _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("NewTemplate(%s) = %v, want an error holding %q", src, err, want)
 			}
 		})
@@ -425,7 +425,7 @@ func TestWhereRefusesAClauseReadingTheNameItsTokenBinds(t *testing.T) {
 		`{"format":"{y as b}{w where not b as a}{a}","w":["p","q"],"y":{"format":"{z where not a}","z":["p","q"]}}`,
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), "would read itself") {
+			if _, _, err := f.NewTemplate(src); err == nil || !strings.Contains(err.Error(), "would read itself") {
 				t.Errorf("NewTemplate(%s) = %v, want an error holding %q", src, err, "would read itself")
 			}
 		})

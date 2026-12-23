@@ -108,7 +108,7 @@ func TestDatatypeRejectsAValueItsTypeRejects(t *testing.T) {
 				t.Errorf("%s: New = %v, want an error containing %q", c.name, err, c.want)
 			}
 			f := newGenerator(t, writeData(t, datatypeRejectionData))
-			if _, err := f.NewTemplate(row); err == nil || !strings.Contains(err.Error(), c.want) {
+			if _, _, err := f.NewTemplate(row); err == nil || !strings.Contains(err.Error(), c.want) {
 				t.Errorf("%s: NewTemplate = %v, want the inline template refused the same way", c.name, err)
 			}
 		})
@@ -125,7 +125,7 @@ func TestDatatypeRejectsItemsOfTwoDeclaredDatatypes(t *testing.T) {
 			if _, err := New(WithSeed(1), onTestDay, WithDataPath(writeData(t, map[string]string{"row": row}))); err == nil || !strings.HasSuffix(err.Error(), want) {
 				t.Errorf("items of two declared datatypes %s: New = %v, want an error ending %q", column, err, want)
 			}
-			if _, err := newGenerator(t, writeData(t, datatypeRejectionData)).NewTemplate(row); err == nil || !strings.HasSuffix(err.Error(), want) {
+			if _, _, err := newGenerator(t, writeData(t, datatypeRejectionData)).NewTemplate(row); err == nil || !strings.HasSuffix(err.Error(), want) {
 				t.Errorf("items of two declared datatypes %s: NewTemplate = %v, want an error ending %q", column, err, want)
 			}
 		})
@@ -337,7 +337,7 @@ func TestATypedColumnBoundToAUniqueDrawOrAWhereClauseThatMayFallBackFailsToLoad(
 		},
 	} {
 		t.Run(src, func(t *testing.T) {
-			_, err := f.NewRecordTemplate(src)
+			_, _, err := f.NewRecordTemplate(src)
 			for _, w := range want {
 				if err == nil || !strings.Contains(err.Error(), w) {
 					t.Errorf("NewRecordTemplate = %v, want an error containing %q", err, w)
@@ -360,10 +360,10 @@ func TestATypedColumnOfSeveralItemsBoundToAUniqueDrawNamesAFixThatLoads(t *testi
 		},
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewRecordTemplate(src); err == nil || !strings.Contains(err.Error(), c.want) {
+			if _, _, err := f.NewRecordTemplate(src); err == nil || !strings.Contains(err.Error(), c.want) {
 				t.Errorf("NewRecordTemplate = %v, want an error containing %q", err, c.want)
 			}
-			if _, err := f.NewRecordTemplate(c.fixed); err != nil {
+			if _, _, err := f.NewRecordTemplate(c.fixed); err != nil {
 				t.Errorf("NewRecordTemplate(%s) = %v, want the template rewritten as the error says to load", c.fixed, err)
 			}
 		})
@@ -379,7 +379,7 @@ func TestATypedColumnBoundWholeToTextItsFieldRendersLoads(t *testing.T) {
 		`{"format":"{n unique 2 joined ',' as q}","n":["1","2","3"]}`,
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewRecordTemplate(src); err != nil {
+			if _, _, err := f.NewRecordTemplate(src); err != nil {
 				t.Errorf("NewRecordTemplate = %v, want it loaded", err)
 			}
 		})
@@ -389,7 +389,7 @@ func TestATypedColumnBoundWholeToTextItsFieldRendersLoads(t *testing.T) {
 func TestAColumnThatTakesItsDatatypeFromAReadAndIsBoundToAUniqueDrawNamesTheTextSpelling(t *testing.T) {
 	f := newGenerator(t, writeData(t, map[string]string{"num": `{"columns":{"n":{"format":"{d}","d":["1","2","3"],"datatype":"integer"}}}`}))
 	want := `field "m": the column is an integer, but the format binds it as {m unique 2 joined ',' as q}, which writes its members rather than one value; write "{/num.n}" as {"format":"{/num.n}","datatype":"string"}, or bind the whole field without "unique"`
-	if _, err := f.NewRecordTemplate(`{"format":"{m unique 2 joined ',' as q}","m":"{/num.n}"}`); err == nil || !strings.Contains(err.Error(), want) {
+	if _, _, err := f.NewRecordTemplate(`{"format":"{m unique 2 joined ',' as q}","m":"{/num.n}"}`); err == nil || !strings.Contains(err.Error(), want) {
 		t.Errorf("NewRecordTemplate = %v, want an error containing %q", err, want)
 	}
 }

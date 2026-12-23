@@ -59,26 +59,26 @@ var publicCalls = map[string]func(f *Generator) error{
 	"Fake":         func(f *Generator) error { _, err := f.Fake("item"); return err },
 	"FakeRecord":   func(f *Generator) error { _, err := f.FakeRecord("item"); return err },
 	"FakeStruct":   func(f *Generator) error { return f.FakeStruct(&itemStruct{}) },
-	"NewTemplate":  func(f *Generator) error { _, err := f.NewTemplate("{/item.n}"); return err },
-	"FakeTemplate": func(f *Generator) error { _, err := f.FakeTemplate("{/item.n}"); return err },
+	"NewTemplate":  func(f *Generator) error { _, _, err := f.NewTemplate("{/item.n}"); return err },
+	"FakeTemplate": func(f *Generator) error { _, _, err := f.FakeTemplate("{/item.n}"); return err },
 	"NewRecordTemplate": func(f *Generator) error {
-		_, err := f.NewRecordTemplate(`{ "columns": { "n": "{/item.n}" } }`)
+		_, _, err := f.NewRecordTemplate(`{ "columns": { "n": "{/item.n}" } }`)
 		return err
 	},
 	"FakeRecordTemplate": func(f *Generator) error {
-		_, err := f.FakeRecordTemplate(`{ "columns": { "n": "{/item.n}" } }`)
+		_, _, err := f.FakeRecordTemplate(`{ "columns": { "n": "{/item.n}" } }`)
 		return err
 	},
-	"Write": func(f *Generator) error { return f.Write(io.Discard, "{/item.n}") },
+	"Write": func(f *Generator) error { return onlyError(f.Write(io.Discard, "{/item.n}")) },
 	"FakeRows": func(f *Generator) error {
-		_, err := f.FakeRows(`{ "columns": { "n": "{/item.n}" } }`)
+		_, _, err := f.FakeRows(`{ "columns": { "n": "{/item.n}" } }`)
 		return err
 	},
 	"WriteEach": func(f *Generator) error {
-		return f.WriteEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/item.n}" } } } }`, func(string) (io.Writer, error) { return io.Discard, nil })
+		return onlyError(f.WriteEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/item.n}" } } } }`, func(string) (io.Writer, error) { return io.Discard, nil }))
 	},
 	"FakeRowsEach": func(f *Generator) error {
-		return f.FakeRowsEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/item.n}" } } } }`, func(string, int, func() (*Record, error)) error { return nil })
+		return onlyError(f.FakeRowsEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/item.n}" } } } }`, func(string, int, func() (*Record, error)) error { return nil }))
 	},
 }
 
@@ -105,7 +105,7 @@ func TestFakeRunReturnsABrokenInvariantAsAnError(t *testing.T) {
 		"item.json":      {Data: []byte(`{ "columns": { "n": ["a"] } }`)},
 	}, value: invariant.Broken("a test reached a state the load rules out")}
 	source.armed.Store(true)
-	err := FakeRun([]Emit{{Template: "item", Count: 1}}, func(Emit, func() (*Record, error)) error { return nil }, WithSeed(1), onTestDay, WithDataFS(source))
+	_, err := FakeRun([]Emit{{Template: "item", Count: 1}}, func(Emit, func() (*Record, error)) error { return nil }, WithSeed(1), onTestDay, WithDataFS(source))
 	if !errors.Is(err, ErrInternal) {
 		t.Errorf("FakeRun = %v, want an error matching ErrInternal", err)
 	}
@@ -142,12 +142,12 @@ func TestACallersCallbackThatPanicsStillPanics(t *testing.T) {
 	f, _ := brokenGenerator(t, nil)
 	for name, call := range map[string]func(){
 		"open": func() {
-			_ = f.WriteEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/plain.n}" } } } }`, func(string) (io.Writer, error) { panic("open") })
+			_, _ = f.WriteEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/plain.n}" } } } }`, func(string) (io.Writer, error) { panic("open") })
 		},
 		"each": func() {
-			_ = f.FakeRowsEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/plain.n}" } } } }`, func(string, int, func() (*Record, error)) error { panic("each") })
+			_, _ = f.FakeRowsEach(`{ "output": "csv", "dataset": { "rows": { "columns": { "n": "{/plain.n}" } } } }`, func(string, int, func() (*Record, error)) error { panic("each") })
 		},
-		"write": func() { _ = f.Write(panickingWriter{}, "{/plain.n}") },
+		"write": func() { _, _ = f.Write(panickingWriter{}, "{/plain.n}") },
 	} {
 		t.Run(name, func(t *testing.T) {
 			defer func() {

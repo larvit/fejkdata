@@ -17,7 +17,7 @@ func writeEach(t *testing.T, files map[string]string, template string) (map[stri
 		t.Fatal(err)
 	}
 	written, order := map[string]*strings.Builder{}, []string{}
-	err = f.WriteEach(template, func(name string) (io.Writer, error) {
+	_, err = f.WriteEach(template, func(name string) (io.Writer, error) {
 		order = append(order, name)
 		written[name] = &strings.Builder{}
 		return written[name], nil
@@ -106,7 +106,7 @@ func TestWriteEachWritesTheSameBytesOnEachCall(t *testing.T) {
 	}
 	var calls [2]strings.Builder
 	for i := range calls {
-		if err := f.WriteEach(shopDataset, func(string) (io.Writer, error) { return &calls[i], nil }); err != nil {
+		if _, err := f.WriteEach(shopDataset, func(string) (io.Writer, error) { return &calls[i], nil }); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -229,7 +229,7 @@ func TestWriteEachReturnsWhatOpenReturns(t *testing.T) {
 		t.Fatal(err)
 	}
 	full := errors.New("disk full")
-	if err := f.WriteEach(shopDataset, func(string) (io.Writer, error) { return nil, full }); err != full {
+	if _, err := f.WriteEach(shopDataset, func(string) (io.Writer, error) { return nil, full }); err != full {
 		t.Errorf("WriteEach = %v, want open's error as it is", err)
 	}
 }
@@ -240,11 +240,11 @@ func TestWriteRefusesATemplateWithADataset(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out strings.Builder
-	err = f.Write(&out, shopDataset)
+	_, err = f.Write(&out, shopDataset)
 	if err == nil || !strings.Contains(err.Error(), "WriteEach") || out.Len() != 0 {
 		t.Errorf("Write = %v after writing %q, want an error naming WriteEach and nothing written", err, out.String())
 	}
-	if _, err := f.FakeRows(shopDataset); err == nil || !strings.Contains(err.Error(), "FakeRowsEach") {
+	if _, _, err := f.FakeRows(shopDataset); err == nil || !strings.Contains(err.Error(), "FakeRowsEach") {
 		t.Errorf("FakeRows = %v, want an error naming FakeRowsEach", err)
 	}
 }
@@ -329,7 +329,7 @@ func TestWriteNamesTheFixOfAFieldNamedDataset(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	err = f.Write(io.Discard, `{"format":"{dataset}","dataset":["a","b"]}`)
+	_, err = f.Write(io.Discard, `{"format":"{dataset}","dataset":["a","b"]}`)
 	if err == nil || !strings.Contains(err.Error(), "needs another name") || strings.Contains(err.Error(), "WriteEach") {
 		t.Errorf("Write = %v, want the field named dataset told to take another name, and no WriteEach, which refuses the template too", err)
 	}
@@ -350,7 +350,7 @@ func fakeRowsEach(t *testing.T, template string) ([]drawnEntry, error) {
 		t.Fatal(err)
 	}
 	var entries []drawnEntry
-	err = f.FakeRowsEach(template, func(name string, rows int, fake func() (*Record, error)) error {
+	_, err = f.FakeRowsEach(template, func(name string, rows int, fake func() (*Record, error)) error {
 		var out strings.Builder
 		for n := range rows {
 			r, err := fake()
@@ -408,7 +408,7 @@ func TestFakeRowsEachDrawsARecordOfAnEntryOfNoRowsForItsHeader(t *testing.T) {
 		"a": { "columns": { "id": "1" } },
 		"b": { "repeat": 0, "per": "a", "columns": { "of": "{/dataset.a.id}" } } } }`
 	header := ""
-	err = f.FakeRowsEach(template, func(name string, rows int, fake func() (*Record, error)) error {
+	_, err = f.FakeRowsEach(template, func(name string, rows int, fake func() (*Record, error)) error {
 		r, err := fake()
 		if err == nil && rows == 0 {
 			header = name + ": " + r.CSVHeader()
@@ -455,7 +455,7 @@ func TestFakeRowsEachReturnsWhatEachReturnsAndStops(t *testing.T) {
 		t.Fatal(err)
 	}
 	full, calls := errors.New("enough"), 0
-	err = f.FakeRowsEach(shopDataset, func(string, int, func() (*Record, error)) error {
+	_, err = f.FakeRowsEach(shopDataset, func(string, int, func() (*Record, error)) error {
 		calls++
 		return full
 	})

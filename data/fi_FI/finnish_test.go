@@ -145,7 +145,7 @@ func TestFinnishHenkilotunnusAgreesWithABoundSexAndDrawsBoth(t *testing.T) {
 	f := module.Generator(t)
 	sexes := map[string]bool{}
 	fejktest.EachDraw(500, func() string {
-		got, err := f.FakeTemplate("{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus.birth}{hetu(s.individ.digit)}")
+		got, _, err := f.FakeTemplate("{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus.birth}{hetu(s.individ.digit)}")
 		if err != nil {
 			t.Fatal(err)
 		}

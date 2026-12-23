@@ -105,7 +105,7 @@ func TestTransformArgs(t *testing.T) {
 		`{"format":"{lowercase(hex(2))}","x":"v"}`,
 	} {
 		t.Run(bad, func(t *testing.T) {
-			if _, err := f.NewTemplate(bad); err == nil {
+			if _, _, err := f.NewTemplate(bad); err == nil {
 				t.Errorf("NewTemplate(%s) = nil error, want it rejected", bad)
 			}
 		})

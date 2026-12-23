@@ -12,10 +12,13 @@ import (
 	"github.com/larvit/fejkdata/internal/engine"
 )
 
+// onlyError is a call's error without its warnings.
+func onlyError(_ []string, err error) error { return err }
+
 func written(t *testing.T, f *Generator, template string) string {
 	t.Helper()
 	var out strings.Builder
-	if err := f.Write(&out, template); err != nil {
+	if _, err := f.Write(&out, template); err != nil {
 		t.Fatalf("Write(%s): %v", template, err)
 	}
 	return out.String()
@@ -56,11 +59,11 @@ func TestWriteStreamsItsTopRepeatAboveMaxRepeat(t *testing.T) {
 	if got := written(t, f, template); len(got) != MaxRepeat+1 {
 		t.Errorf("Write wrote %d bytes, want %d", len(got), MaxRepeat+1)
 	}
-	if _, err := f.NewTemplate(template); err == nil || !strings.Contains(err.Error(), "exceeds the maximum") {
+	if _, _, err := f.NewTemplate(template); err == nil || !strings.Contains(err.Error(), "exceeds the maximum") {
 		t.Errorf("NewTemplate = %v, want its repeat refused above the maximum", err)
 	}
 	var out strings.Builder
-	err := f.Write(&out, `{"format":"{a}","a":{"format":"x","repeat":1048577}}`)
+	_, err := f.Write(&out, `{"format":"{a}","a":{"format":"x","repeat":1048577}}`)
 	if err == nil || !strings.Contains(err.Error(), "exceeds the maximum") {
 		t.Errorf("a nested repeat above the maximum: %v, want it refused", err)
 	}
@@ -127,7 +130,7 @@ func TestWriteRefusesWhatItCannotWriteBeforeWritingAnything(t *testing.T) {
 		`{"columns":{"id":null},"output":{"csv":{"null-text":"a,b"}}}`: `output's "null-text" is "a,b", which csv would quote, and a quoted field loads as text; use one with no comma, quote, line break or leading space, and not \.`,
 	} {
 		var out strings.Builder
-		err := f.Write(&out, template)
+		_, err := f.Write(&out, template)
 		if err == nil || !strings.Contains(err.Error(), want) || !strings.HasPrefix(err.Error(), "fejkdata: ") {
 			t.Errorf("Write(%s) = %v, want a fejkdata error naming %s", template, err, want)
 		}
@@ -136,14 +139,14 @@ func TestWriteRefusesWhatItCannotWriteBeforeWritingAnything(t *testing.T) {
 		}
 	}
 	var out strings.Builder
-	if err := f.Write(&out, `{"format":"a","output":"csv"}`); !errors.Is(err, ErrNoColumns) {
+	if _, err := f.Write(&out, `{"format":"a","output":"csv"}`); !errors.Is(err, ErrNoColumns) {
 		t.Errorf("a text template under csv: %v, want ErrNoColumns", err)
 	}
 }
 
 func TestWriteReturnsTheWritersError(t *testing.T) {
 	for _, template := range []string{"a", `{"columns":{"id":"1"},"output":"csv"}`} {
-		if err := writeGenerator(t).Write(refusingWriter{}, template); !errors.Is(err, errRefused) {
+		if _, err := writeGenerator(t).Write(refusingWriter{}, template); !errors.Is(err, errRefused) {
 			t.Errorf("Write(%s) = %v, want the writer's error", template, err)
 		}
 	}
@@ -158,7 +161,7 @@ func TestOutputIsAReservedFieldNameInEveryTemplate(t *testing.T) {
 		`{"format":"{a}","a":{"format":"x","output":7}}`:     "formatter",
 		`{"format":"{a}","a":{"format":"x","output":"csv"}}`: "",
 	} {
-		_, err := f.NewTemplate(template)
+		_, _, err := f.NewTemplate(template)
 		switch {
 		case want == "" && err != nil:
 			t.Errorf("NewTemplate(%s) = %v, want it to load: an output below the top does nothing", template, err)
@@ -169,7 +172,7 @@ func TestOutputIsAReservedFieldNameInEveryTemplate(t *testing.T) {
 }
 
 func TestARecordsRepeatIsRefusedWhereNoRunWritesIt(t *testing.T) {
-	_, err := writeGenerator(t).NewRecordTemplate(`{"columns":{"id":"1"},"repeat":3}`)
+	_, _, err := writeGenerator(t).NewRecordTemplate(`{"columns":{"id":"1"},"repeat":3}`)
 	if err == nil || !strings.Contains(err.Error(), "repeat 3") || !strings.HasSuffix(err.Error(), "a repeat counts rows only at the top of the template being run") {
 		t.Errorf("NewRecordTemplate = %v, want the repeat refused, saying where a repeat counts rows", err)
 	}
@@ -177,7 +180,7 @@ func TestARecordsRepeatIsRefusedWhereNoRunWritesIt(t *testing.T) {
 
 func TestWriteIgnoresASeparatorUnderARecordOutput(t *testing.T) {
 	var out strings.Builder
-	err := writeGenerator(t).Write(&out, `{"columns":{"id":"{seq()}"},"repeat":2,"separator":"|","output":"csv"}`)
+	_, err := writeGenerator(t).Write(&out, `{"columns":{"id":"{seq()}"},"repeat":2,"separator":"|","output":"csv"}`)
 	if want := "id\n1\n2\n"; err != nil || out.String() != want {
 		t.Errorf("Write = %q, %v; want %q", out.String(), err, want)
 	}
@@ -272,7 +275,7 @@ func TestWriteLeavesTheGeneratorsNextDrawTheSameOnAnyNumberOfCPUs(t *testing.T) 
 		defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(cpus))
 		f := writeGenerator(t)
 		written(t, f, template)
-		v, err := f.FakeTemplate("{int(1,1000000000)} {seq()}")
+		v, _, err := f.FakeTemplate("{int(1,1000000000)} {seq()}")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -294,7 +297,7 @@ func TestFakeRowsRendersTheRecordsWriteWrites(t *testing.T) {
 		`{"format":"{/row}","repeat":5,"output":"ndjson"}`,
 	} {
 		lines := strings.Split(strings.TrimSpace(written(t, writeGenerator(t), template)), "\n")
-		fake, err := writeGenerator(t).FakeRows(template)
+		fake, _, err := writeGenerator(t).FakeRows(template)
 		if err != nil {
 			t.Fatalf("FakeRows(%s): %v", template, err)
 		}
@@ -304,7 +307,7 @@ func TestFakeRowsRendersTheRecordsWriteWrites(t *testing.T) {
 			}
 		}
 	}
-	if _, err := writeGenerator(t).FakeRows(`{"format":"no columns"}`); !errors.Is(err, ErrNoColumns) {
+	if _, _, err := writeGenerator(t).FakeRows(`{"format":"no columns"}`); !errors.Is(err, ErrNoColumns) {
 		t.Errorf("FakeRows of a template with no columns = %v, want ErrNoColumns", err)
 	}
 }

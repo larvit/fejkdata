@@ -288,7 +288,7 @@ func TestReachingACategoryLoadsWhatItReads(t *testing.T) {
 		},
 		{
 			name:   "FakeTemplate misc.territory[SE].name",
-			reach:  func(f *Generator) error { _, err := f.FakeTemplate("{/misc.territory[SE].name}"); return err },
+			reach:  func(f *Generator) error { _, _, err := f.FakeTemplate("{/misc.territory[SE].name}"); return err },
 			want:   []string{"misc.territory", "misc.timezone"},
 			absent: []string{"misc.tld"},
 		},

@@ -71,7 +71,7 @@ func TestRewordKeepsOneFakePerWordAcrossATemplateAndTheCategoryItReads(t *testin
 		"w.json":      `["cat","dog","pig","owl","ant","bee","elk","yak"]`,
 		"ticket.json": `{"format":"{reword(u,/w)}","u":"Ann"}`,
 	}))
-	tp, err := f.NewTemplate(`{"format":"{reword(t,/w)}|{/ticket}","t":"Ann"}`)
+	tp, _, err := f.NewTemplate(`{"format":"{reword(t,/w)}|{/ticket}","t":"Ann"}`)
 	if err != nil {
 		t.Fatalf("NewTemplate: %v", err)
 	}
@@ -105,7 +105,7 @@ func TestRewordRefusesAtLoad(t *testing.T) {
 		`{"format":"{uppercase(reword(t,w))}","t":"cat","w":["abc"]}`: "reword inside a transform",
 	} {
 		t.Run(src, func(t *testing.T) {
-			if _, err := f.NewTemplate(src); err == nil {
+			if _, _, err := f.NewTemplate(src); err == nil {
 				t.Errorf("NewTemplate(%s) = nil error, want it refused for %s", src, why)
 			}
 		})
@@ -115,7 +115,7 @@ func TestRewordRefusesAtLoad(t *testing.T) {
 func TestRewordDrawsTheShippedWords(t *testing.T) {
 	t.Parallel()
 	f := shippedGenerator(t)
-	tp, err := f.NewTemplate(`{"format":"{reword(t, /en_US.word)}","t":"Hello, World 2024!"}`)
+	tp, _, err := f.NewTemplate(`{"format":"{reword(t, /en_US.word)}","t":"Hello, World 2024!"}`)
 	if err != nil {
 		t.Fatal(err)
 	}

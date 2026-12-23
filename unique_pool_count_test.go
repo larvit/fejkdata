@@ -94,12 +94,12 @@ func TestUniqueColumnCountsEachKindOfReadBesideALargePool(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			pool, rows := c.want*90000, 1<<22
 			var out strings.Builder
-			err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), rows))
+			_, err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), rows))
 			wantRefusal(t, err, `"n"`, " "+strconv.Itoa(pool)+" ", strconv.Itoa(rows))
 			if out.Len() != 0 {
 				t.Errorf("wrote %d bytes before the refusal, want nothing", out.Len())
 			}
-			if err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), 1)); err != nil {
+			if _, err := newGenerator(t, dir).Write(&out, uniqueColumn(besideALargePool(c.read, c.fields), 1)); err != nil {
 				t.Errorf("one row: %v", err)
 			}
 		})
@@ -143,7 +143,7 @@ func TestUniqueColumnDealsATablesRowsOfWeightAbove0(t *testing.T) {
 	}
 	for _, read := range []string{`{/weighed}`, `{/weighed.code}`} {
 		var out strings.Builder
-		if err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+read+`","unique":true}`, 2)); err != nil {
+		if _, err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+read+`","unique":true}`, 2)); err != nil {
 			t.Errorf("%s: %v", read, err)
 			continue
 		}
@@ -168,7 +168,7 @@ func TestUniqueColumnPrintsOnlyTheRowsOfATableWhoseFormatReadsMore(t *testing.T)
 	}
 	for seed := range uint64(20) {
 		var out strings.Builder
-		if err := newGenerator(t, dir, WithSeed(seed)).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 2)); err != nil {
+		if _, err := newGenerator(t, dir, WithSeed(seed)).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 2)); err != nil {
 			t.Fatalf("seed %d: %v", seed, err)
 		}
 		rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
@@ -178,7 +178,7 @@ func TestUniqueColumnPrintsOnlyTheRowsOfATableWhoseFormatReadsMore(t *testing.T)
 		}
 	}
 	var out strings.Builder
-	err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 3))
+	_, err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 3))
 	if !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("3 rows of a table that prints 2 values: %v, want ErrTooManyRows", err)
 	}
@@ -242,7 +242,7 @@ func TestUniqueColumnDealsATableWhoseFormatReadsItsRowOnceBesideAnotherRead(t *t
 		}
 	}
 	var out strings.Builder
-	if err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/lettered}","unique":true}`, 12)); err != nil {
+	if _, err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"{/lettered}","unique":true}`, 12)); err != nil {
 		t.Fatalf("12 rows of 12 values: %v, want every value dealt", err)
 	}
 	rows := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")[1:]
@@ -266,7 +266,7 @@ func TestUniqueColumnDealsATablesRowsByTheirShareOfItsWeight(t *testing.T) {
 	first := 0
 	for seed := uint64(1); seed <= 100; seed++ {
 		var out strings.Builder
-		if err := newGenerator(t, dir, WithSeed(seed)).Write(&out, template); err != nil {
+		if _, err := newGenerator(t, dir, WithSeed(seed)).Write(&out, template); err != nil {
 			t.Fatal(err)
 		}
 		if strings.Split(out.String(), "\n")[1] == "solo" {
@@ -408,7 +408,7 @@ var poolCounted = regexp.MustCompile(`prints (at most )?(\d+) values`)
 func checkPool(t *testing.T, dir, column string) string {
 	t.Helper()
 	var draws strings.Builder
-	if err := newGenerator(t, dir, WithSeed(7)).Write(&draws, uniqueColumn(column, 5000)); err != nil {
+	if _, err := newGenerator(t, dir, WithSeed(7)).Write(&draws, uniqueColumn(column, 5000)); err != nil {
 		if !strings.Contains(err.Error(), "where clause") {
 			t.Errorf("%s: %v, want it to load, or a where clause refused", column, err)
 		}
@@ -416,7 +416,7 @@ func checkPool(t *testing.T, dir, column string) string {
 	}
 	printed := rowSet(draws.String())
 	unique := strings.TrimSuffix(column, "}") + `,"unique":true}`
-	err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(unique, 1<<22))
+	_, err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(unique, 1<<22))
 	m := poolCounted.FindStringSubmatch(fmt.Sprint(err))
 	if m == nil {
 		if !strings.Contains(fmt.Sprint(err), "the load cannot count") {
@@ -579,7 +579,7 @@ var runTaken = regexp.MustCompile(`takes at most (\d+)`)
 // over 90 000.
 func weighed(t *testing.T, dir, read, fields string) float64 {
 	t.Helper()
-	err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(besideALargePool(read, fields), 1<<22))
+	_, err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(besideALargePool(read, fields), 1<<22))
 	m := runTaken.FindStringSubmatch(fmt.Sprint(err))
 	if m == nil {
 		t.Fatalf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<22, err)
@@ -810,7 +810,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			var out strings.Builder
-			if err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":20000,"output":"csv"}`); err != nil {
+			if _, err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":20000,"output":"csv"}`); err != nil {
 				t.Fatal(err)
 			}
 			printed := likeliestPrinted(csvRows(out.String()), 0.75)
@@ -847,7 +847,7 @@ func TestUniqueColumnTakesTheWorstCaseOfANameWhoseRowsAreTooMany(t *testing.T) {
 		}
 	}
 	column := `{"format":"{/wide as r}{r.code}{r.leaf}{a}","a":` + wordList("a", 30) + `,"unique":true}`
-	err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(column, 1<<22))
+	_, err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(column, 1<<22))
 	m := runTaken.FindStringSubmatch(fmt.Sprint(err))
 	if m == nil {
 		t.Fatalf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<22, err)
@@ -892,7 +892,7 @@ func TestUniqueColumnWeighsAFallbackByWhetherTheNamesCanLeaveOutEveryText(t *tes
 	}
 	wantAllDifferent(t, rows)
 	var out strings.Builder
-	err := emptyGenerator(1).Write(&out, uniqueColumn(`{"format":"{v as k}{w where not k else 'none'}","v":["a","b"],"w":["a","a","a"],"unique":true}`, 3))
+	_, err := emptyGenerator(1).Write(&out, uniqueColumn(`{"format":"{v as k}{w where not k else 'none'}","v":["a","b"],"w":["a","a","a"],"unique":true}`, 3))
 	wantRefusal(t, err, `"n"`, "3 rows")
 	if out.Len() != 0 {
 		t.Errorf("wrote %q before the refusal, want nothing", out.String())
@@ -907,7 +907,7 @@ func TestUniqueColumnRefusesTwoRowsOfTheOnlyRowUnderASelectedRow(t *testing.T) {
 	for _, read := range []string{`{/zone[Y].area}`, `{/zone.area[A3].spot}`} {
 		t.Run(read, func(t *testing.T) {
 			var out strings.Builder
-			err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+read+`","unique":true}`, 2))
+			_, err := newGenerator(t, dir).Write(&out, uniqueColumn(`{"format":"`+read+`","unique":true}`, 2))
 			wantRefusal(t, err, `"n"`, "a run takes at most 1,", "2 rows")
 			if out.Len() != 0 {
 				t.Errorf("wrote %q before the refusal, want nothing", out.String())
@@ -933,7 +933,7 @@ func TestUniqueColumnDealsTwoRowsOfADrawnRowsParentRowsParentRow(t *testing.T) {
 		}
 	}
 	var out strings.Builder
-	if err := newGenerator(t, dir, WithSeed(7)).Write(&out, uniqueColumn(`{"format":"{/farm..shire..land.code}","unique":true}`, 2)); err != nil {
+	if _, err := newGenerator(t, dir, WithSeed(7)).Write(&out, uniqueColumn(`{"format":"{/farm..shire..land.code}","unique":true}`, 2)); err != nil {
 		t.Fatal(err)
 	}
 	if got := rowSet(out.String()); !got["Y"] || !got["Z"] {
@@ -959,7 +959,7 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 		}
 		g := newGenerator(t, dir, WithSeed(7))
 		return testing.AllocsPerRun(1, func() {
-			if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 1)); err != nil {
+			if _, err := g.Write(io.Discard, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 1)); err != nil {
 				t.Fatal(err)
 			}
 		})
@@ -1012,7 +1012,7 @@ func TestUniqueColumnTakesTheWorstCaseWhereItsNamesTogetherHoldTooManyPicks(t *t
 	} {
 		t.Run(name, func(t *testing.T) {
 			column := `{"format":"` + c.format + `","a":` + wordList("a", 30) + pair + c.fields + `,"unique":true}`
-			err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(column, 1<<23))
+			_, err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(column, 1<<23))
 			m := runTaken.FindStringSubmatch(fmt.Sprint(err))
 			if m == nil {
 				t.Fatalf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<23, err)
@@ -1034,7 +1034,7 @@ func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 		g := emptyGenerator(7)
 		column := `{"format":"{v as p}` + strings.Repeat("{p.first}{p.last}", reads) + `","v":` + people + `,"unique":true}`
 		return testing.AllocsPerRun(1, func() {
-			if err := g.Write(io.Discard, uniqueColumn(column, 1)); err != nil {
+			if _, err := g.Write(io.Discard, uniqueColumn(column, 1)); err != nil {
 				t.Fatal(err)
 			}
 		})
@@ -1056,7 +1056,7 @@ func weighedBytesOn(t *testing.T, g *Generator, column string) float64 {
 	t.Helper()
 	var before, after runtime.MemStats
 	runtime.ReadMemStats(&before)
-	if err := g.Write(io.Discard, uniqueColumn(column, 50)); err != nil {
+	if _, err := g.Write(io.Discard, uniqueColumn(column, 50)); err != nil {
 		t.Fatal(err)
 	}
 	runtime.ReadMemStats(&after)
@@ -1151,7 +1151,7 @@ func TestUniqueColumnTakesTheWorstCaseOfANameReadManyWays(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/way0 as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
+	if _, err := g.Write(io.Discard, uniqueColumn(`{"format":"{/way0 as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("got %v, want the run refused", err)
 	}
 }
@@ -1161,7 +1161,7 @@ func TestUniqueColumnTakesTheWorstCaseOfANameReadManyWays(t *testing.T) {
 func TestUniqueColumnAdmitsAClauseThatNeverFallsBack(t *testing.T) {
 	words := strings.TrimSuffix(wordList("", 10), "]") + "," + strings.TrimPrefix(wordList("a", 10), "[")
 	column := `{"format":"{v as k}{u as m}{w where length k and not containing m else 'z'}","v":["{int(1,2)}"],"u":"q","w":` + words + `,"unique":true}`
-	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 5)); err != nil {
+	if _, err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 5)); err != nil {
 		t.Error(err)
 	}
 }
@@ -1180,7 +1180,7 @@ func TestUniqueColumnRefusesAClauseOfANameThatReadsTooManyRows(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/many as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
+	if _, err := g.Write(io.Discard, uniqueColumn(`{"format":"{/many as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("got %v, want the run refused", err)
 	}
 }
@@ -1273,7 +1273,7 @@ func TestUniqueColumnListsANameOfManyRows(t *testing.T) {
 			fmt.Fprintf(&rows, "a%d\tlonger\n", i)
 		}
 		g := newGenerator(t, writeFiles(t, map[string]string{"pair.json": `{"rows":"pair.tsv","format":"` + c.format + `"}`, "pair.tsv": rows.String()}))
-		if err := g.Write(io.Discard, uniqueColumn(`{"format":"{v as k}{w where not containing k}","v":"{/pair}","w":`+wordList("b", 50)+`,"unique":true}`, 5)); err != nil {
+		if _, err := g.Write(io.Discard, uniqueColumn(`{"format":"{v as k}{w where not containing k}","v":"{/pair}","w":`+wordList("b", 50)+`,"unique":true}`, 5)); err != nil {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
@@ -1290,7 +1290,7 @@ func TestUniqueColumnWeighsAClauseAfterManyNamesTheLoadCantList(t *testing.T) {
 	unlisted := `{"format":"{v as k}{w where not containing k}","v":"{int(1,9)}","w":["b","c"],"weight":0.0001},`
 	last := `{"format":"{v as k}{w where not containing k}","v":["w0","w1"],"w":[` + strings.Join(words, ",") + `]}`
 	column := `{"format":"{x}","x":[` + strings.Repeat(unlisted, 20) + last + `],"unique":true}`
-	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 100)); err != nil {
+	if _, err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 100)); err != nil {
 		t.Error(err)
 	}
 }
@@ -1304,7 +1304,7 @@ func longTextColumn(value string) string {
 // likelier than the rest, so the name can take little beside that one.
 func TestUniqueColumnAdmitsAnEvenDrawBesideALikelyText(t *testing.T) {
 	column := `{"format":"{v as k}{w where not k}","v":["a","b0"],"w":[{"format":"a","weight":50},` + strings.TrimPrefix(wordList("b", 50), "[") + `,"unique":true}`
-	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 3)); err != nil {
+	if _, err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 3)); err != nil {
 		t.Error(err)
 	}
 }
@@ -1354,7 +1354,7 @@ func TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			column := fmt.Sprintf(`{"format":"%s","v":%s,"w":%s,"unique":true}`, c.format, c.v, c.w)
-			if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, c.rows)); !errors.Is(err, ErrTooManyRows) {
+			if _, err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, c.rows)); !errors.Is(err, ErrTooManyRows) {
 				t.Errorf("got %v, want the run refused", err)
 			}
 		})
@@ -1400,7 +1400,7 @@ func TestUniqueColumnWeighsTheReadsBesideANamesReadsOnce(t *testing.T) {
 		g := newGenerator(t, dir, WithSeed(7))
 		column := `{"format":"{/wide as r}{r.code}{r.wideleaf}` + beside + `","w":["x{/other}","y{/other}"],"unique":true}`
 		return testing.AllocsPerRun(1, func() {
-			if err := g.Write(io.Discard, uniqueColumn(column, 2)); err != nil {
+			if _, err := g.Write(io.Discard, uniqueColumn(column, 2)); err != nil {
 				t.Fatal(err)
 			}
 		})
@@ -1430,7 +1430,7 @@ func TestUniqueColumnWeighsANameBesideAClauseThatReadsAnother(t *testing.T) {
 	g := newGenerator(t, wideTables(t, map[string]int{"wide": 1000}), WithSeed(7))
 	column := `{"format":"{/wide as r}{r.code}{r.wideleaf}{v as k}{w where not containing k}","v":["x","y"],"w":[{"format":"q","weight":100000000},` +
 		strings.TrimPrefix(wordList("a", 3000), "[") + `,"unique":true}`
-	if err := g.Write(io.Discard, uniqueColumn(column, 1200)); err != nil {
+	if _, err := g.Write(io.Discard, uniqueColumn(column, 1200)); err != nil {
 		t.Error(err)
 	}
 }

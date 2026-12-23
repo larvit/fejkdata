@@ -168,7 +168,7 @@ func TestAnIdCallReadsItsDateFromATableColumnOfDays(t *testing.T) {
 	}))
 	for _, d := range []string{"{/day.day}", "{/day[A].day}", "{/drawn.day}"} {
 		t.Run(d, func(t *testing.T) {
-			tp, err := f.NewTemplate(`{"format":"{personaskods(d)}","d":"` + d + `"}`)
+			tp, _, err := f.NewTemplate(`{"format":"{personaskods(d)}","d":"` + d + `"}`)
 			if err != nil {
 				t.Fatalf("NewTemplate reading %s: %v", d, err)
 			}
@@ -184,7 +184,7 @@ func TestAnIdCallReadsItsDateFromATableColumnOfDays(t *testing.T) {
 		"{/day}":         "is not proven a date written 20060102",
 	} {
 		t.Run(d, func(t *testing.T) {
-			if _, err := f.NewTemplate(`{"format":"{personaskods(d)}","d":"` + d + `"}`); err == nil || !strings.Contains(err.Error(), want) {
+			if _, _, err := f.NewTemplate(`{"format":"{personaskods(d)}","d":"` + d + `"}`); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("NewTemplate reading %s = %v, want an error mentioning %q", d, err, want)
 			}
 		})
@@ -325,7 +325,7 @@ func TestAnIdCallCompletesTextReadFromATableColumn(t *testing.T) {
 		`{"format":"{/day.ddmm}{int(4,9)}{digits(1)}{int(0,4)}{fnr(x)}","x":"1"}`: "fnr",
 	} {
 		t.Run(tmpl, func(t *testing.T) {
-			tp, err := f.NewTemplate(tmpl)
+			tp, _, err := f.NewTemplate(tmpl)
 			if err != nil {
 				t.Fatalf("NewTemplate(%s): %v", tmpl, err)
 			}
@@ -343,7 +343,7 @@ func TestAnIdCallCompletesTextReadFromATableColumn(t *testing.T) {
 		`{"format":"{/day}{fnr(x)}","x":"1"}`:          "is not proven to hold 7 digits, only 0",
 	} {
 		t.Run(tmpl, func(t *testing.T) {
-			if _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), want) {
+			if _, _, err := f.NewTemplate(tmpl); err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("NewTemplate(%s) = %v, want an error mentioning %q", tmpl, err, want)
 			}
 		})

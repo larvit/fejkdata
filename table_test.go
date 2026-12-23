@@ -848,7 +848,7 @@ func TestTableLoadsFromAnyFS(t *testing.T) {
 
 func TestTableIsRefusedInline(t *testing.T) {
 	inline := newGenerator(t, writeFiles(t, twoRegions()))
-	if _, err := inline.NewTemplate(`{"format":"{a}","rows":"t.tsv"}`); err == nil || !strings.Contains(err.Error(), "inline") {
+	if _, _, err := inline.NewTemplate(`{"format":"{a}","rows":"t.tsv"}`); err == nil || !strings.Contains(err.Error(), "inline") {
 		t.Fatalf("NewTemplate(rows) = %v, want a table refused inline", err)
 	}
 }

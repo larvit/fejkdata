@@ -170,7 +170,7 @@ func TestBornRefusesItsMistakes(t *testing.T) {
 		`"{born(0,5,'06',0102)}"`: "3 arguments",
 	} {
 		t.Run(tmpl, func(t *testing.T) {
-			_, err := f.FakeTemplate(tmpl)
+			_, _, err := f.FakeTemplate(tmpl)
 			if err == nil || !strings.Contains(err.Error(), want) {
 				t.Errorf("%s = %v, want it refused, naming %q", tmpl, err, want)
 			}
@@ -180,7 +180,7 @@ func TestBornRefusesItsMistakes(t *testing.T) {
 
 func TestBornTakesItsOldestAge(t *testing.T) {
 	f := readOn(t, fejktest.DayOf(2026, 11, 4))
-	if _, err := f.FakeTemplate(`"{born(0,999,'06')}"`); err != nil {
+	if _, _, err := f.FakeTemplate(`"{born(0,999,'06')}"`); err != nil {
 		t.Errorf("born(0,999) = %v, want it taken", err)
 	}
 }
@@ -209,7 +209,7 @@ func TestLuhnRefusesABadCount(t *testing.T) {
 	f := emptyGenerator(1)
 	for _, bad := range []string{`"{luhn(0)}"`, `"{luhn(-1)}"`, `"{luhn(x)}"`, `"{luhn(1,2)}"`, `"{luhn(1048577)}"`} {
 		t.Run(bad, func(t *testing.T) {
-			if _, err := f.FakeTemplate(bad); err == nil || !strings.Contains(err.Error(), "luhn") {
+			if _, _, err := f.FakeTemplate(bad); err == nil || !strings.Contains(err.Error(), "luhn") {
 				t.Errorf("%s = %v, want it refused, naming luhn", bad, err)
 			}
 		})

@@ -243,7 +243,7 @@ func readmeRun(t *testing.T, files map[string]string, emits []Emit) (string, err
 func readmeRunOver(t *testing.T, dir string, emits []Emit) (string, error) {
 	t.Helper()
 	var got strings.Builder
-	err := FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
+	_, err := FakeRun(emits, func(e Emit, fake func() (*Record, error)) error {
 		for i := 0; i < e.Count; i++ {
 			r, err := fake()
 			if err != nil {
@@ -734,7 +734,7 @@ func TestReadmeLeadQuotesTheErrorItsMistakeRaises(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := f.FakeTemplate(quoted[1]); err == nil || !strings.Contains(err.Error(), quoted[2]) {
+	if _, _, err := f.FakeTemplate(quoted[1]); err == nil || !strings.Contains(err.Error(), quoted[2]) {
 		t.Errorf("README's lead says %s fails with %q, it fails with %v", quoted[1], quoted[2], err)
 	}
 }
