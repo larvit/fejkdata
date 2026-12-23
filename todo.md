@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a283f9-05f5-75ff-9742-ad64d229fed9 | 0.10.0 |  |  | **Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.** | 3 | 2 | 2 | 5 | 4 | 6 by 1, code health by 1 | 19.5 |
 | 01a27f57-fca6-75a4-8b7d-e7f46e6d5355 | 0.10.0 |  |  | **Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.** | 3 | 2 | 2 | 5 | 6 | code health by 3 | 16.7 |
 | 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
@@ -364,25 +363,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a283f9-05f5-75ff-9742-ad64d229fed9. Weigh at load, together with the name, a where clause that reads a length end from a name or leaves out the texts containing a name, so a unique column is never weighed more evenly than render draws it.
-
-Found on 2026-12-17 by the review of item 01a27e45-6915-74a7-8d7e-0a98eb02e81b. `countFiltered` in `internal/engine/fence/unique.go` spreads such a draw evenly over the texts the clause may print and its fallback (`poolCount.evenly`), as it did before that item. A draw is less even: `{word.noun where length n to 6}` prints only the texts of the length the name `n` holds, and `{word.noun where not containing k else 'x'}` prints the fallback as often as `k`'s texts leave nothing. So the likeliest values can hold more of a draw than the load counts, and a run the load lets through can stop midway on a duplicate.
-
-Weigh the clause for each value the name can hold, by the name's odds, as item 01a2832c-000e-7774-a933-51eee09fca62 weighs two reads of one name together; that item's joint weighing comes first. Where the joint weighing is too large to count, weigh a bound, as `not <name>` does (`takenBeside`, `fallbackWeight`), never an even spread. Then drop the clause from the README's list of reads the load can judge too kindly (`### Unique`), from `WeighPool`'s and `Held`'s docs, and from the decision "`unique` is the one word for …" in `docs/decisions.md`.
-
-A test compares the weighed share with the values a seeded run prints, for a length end read from a name, for `not containing <name>`, and for each with an `else`.
-
-The change touches the places `poolCount.count` and `WeighPool` that the comprehension seats found hard: make them easier to read.
-
-Touches:
-
-- `internal/engine/fence/unique.go`: `countFiltered`, `evenly`, `WeighPool` (small), `Held` (small)
-- `internal/engine/fence/odds.go`
-- `internal/engine/fence/unique_pool_count_test.go`
-- `uniquerows_test.go`
-- `README.md`: `### Unique` (small)
-- `docs/decisions.md`
 
 ### 01a27f57-fca6-75a4-8b7d-e7f46e6d5355. Class a dry load's error by a typed place that every load error carries, so that `runOf.dryLoaded` and `entryError` stop matching the error's text.
 
