@@ -93,6 +93,8 @@ func TestSpellChangesPlacesAlone(t *testing.T) {
 		{"wrapped", fmt.Errorf("a b: %w; b", inner), "a b: B: quotes a and b; b"},
 		{"joined twice", errors.Join(inner, inner), "B: quotes a and b\nB: quotes a and b"},
 		{"two in one text", fmt.Errorf("%w, %w", inner, Place{Root: "c"}.Errorf(" c")), "B: quotes a and b, C c"},
+		{"named", fmt.Errorf("the %w has a", Place{Root: "a"}.Name()), "the A has a"},
+		{"named and quoted", inner.(*PlacedError).Place.Errorf(": %w or %w, a", Place{Root: "a"}.Quoted("/"), Place{Root: `b"`}.Quoted("")), `B: "/A" or "B\"", a`},
 	} {
 		if got := Spell(tc.err, upper); got != tc.want {
 			t.Errorf("%s: Spell = %q, want %q", tc.name, got, tc.want)
@@ -107,6 +109,9 @@ func TestInAsksEveryPlace(t *testing.T) {
 		if got := In(err, is(root)); got != want {
 			t.Errorf("In(%s) = %v, want %v", root, got, want)
 		}
+	}
+	if In(Place{Root: "c"}.Errorf(": %w", Place{Root: "a"}.Name()), is("a")) {
+		t.Error("In matches a place the mistake only names, want only where it is")
 	}
 	if In(nil, is("a")) {
 		t.Error("In(nil) = true, want false")
