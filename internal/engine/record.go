@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 
@@ -214,10 +215,11 @@ type UniqueColumn struct {
 }
 
 // Weigh weighs the column by fence.WeighPool, and returns the share of draws that the values of n
-// earlier rows hold together, at most. It sets Repeats to what the weighing finds, and, without a
-// parent row, Paths to how many values the column prints, at most. It weighs the column on each
-// call, so a run calls it once. Under a parent row, fence.WeighUnderRow weighs what the column
-// prints beside that row, and only the Alike rows can print what a row prints.
+// earlier rows hold together, at most. Without a parent row it sets Repeats to what the
+// weighing finds, and Paths to how many values the column prints, at most. It weighs the column on
+// each call, so a run calls it once. Under a parent row, fence.WeighUnderRow weighs what the column
+// prints beside that row, and only the Alike rows can print what a row prints. That weighing takes
+// the row's cell as one text, so a Repeats the count found stays.
 func (u *UniqueColumn) Weigh() (held func(n float64) float64) {
 	if u.parent == nil {
 		pool := fence.WeighPool(u.field)
@@ -225,7 +227,7 @@ func (u *UniqueColumn) Weigh() (held func(n float64) float64) {
 		return pool.Held
 	}
 	pool := fence.WeighUnderRow(u.field, u.parent)
-	u.Repeats = pool.Repeats
+	u.Repeats = cmp.Or(u.Repeats, pool.Repeats)
 	return func(n float64) float64 { return pool.Held(min(n, u.Alike-1)) }
 }
 
