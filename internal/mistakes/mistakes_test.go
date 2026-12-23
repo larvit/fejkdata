@@ -41,6 +41,7 @@ func TestPlaceSpellsTheFieldAndTheLine(t *testing.T) {
 	}{
 		{Place{Root: "a.b"}, "a.b"},
 		{Place{Root: "a.b"}.Field("c").Field(""), "a.b.c"},
+		{Place{Root: "a.b"}.Field("c").Field("d").Line(3), "a.b.c.d, line 3"},
 		{Place{Root: "a.b"}.Line(3), "a.b, line 3"},
 		{Place{Root: "a.b", File: "a/b.json"}, "a/b.json"},
 		{Place{}.Field("c"), "c"},
