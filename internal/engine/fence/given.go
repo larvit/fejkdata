@@ -304,7 +304,7 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if v.Doubt != "" {
 		return alone
 	}
-	v.Paths = alone.Paths
+	v.Paths, v.Repeats = alone.Paths, alone.Repeats
 	return v
 }
 

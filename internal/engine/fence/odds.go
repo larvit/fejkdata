@@ -99,14 +99,14 @@ func sumKeys(buckets []oddsBucket) []oddsBucket {
 // as it is.
 type mixture struct {
 	weigh, bounds bool
-	parts         []oddsBucket
-	total         float64 // the weights added
+	parts         []oddsBucket // the paths of the pools whose texts the load doesn't list
+	total         float64      // the weights added
 	paths         float64
 	repeated      string        // the Repeats of the first of the pools that has one
 	listWork      *workBudget   // what listing texts may still take; nil for no limit
 	repeats       bool          // one of the pools isn't fresh
 	unlisted      bool          // the load doesn't list the texts of one of the pools
-	texts         []weighedText // the texts of the pools, by their weights
+	texts         []weighedText // the texts of the other pools, by their weights
 }
 
 func (m *mixture) add(v Pool, weight float64) {
@@ -117,57 +117,62 @@ func (m *mixture) add(v Pool, weight float64) {
 		return
 	}
 	m.total += weight
+	if m.list(v.texts, weight) {
+		return
+	}
+	m.unlisted = true
 	for _, b := range v.odds.buckets {
 		m.parts = append(m.parts, oddsBucket{odds: b.odds * weight, top: b.top * weight})
 	}
-	m.list(v.texts, weight)
 }
 
-func (m *mixture) list(l textList, weight float64) {
-	if m.unlisted || !l.known {
-		m.unlisted, m.texts = true, nil
-		return
+// list adds l to the texts of m, and is false where l isn't known or costs too much.
+func (m *mixture) list(l textList, weight float64) bool {
+	if !l.known {
+		return false
 	}
 	if !l.paidBy(m.listWork, 0) {
-		m.unlisted, m.texts = true, nil
 		m.repeated = cmp.Or(m.repeated, repeatsUnlisted)
-		return
+		return false
 	}
 	for _, t := range l.texts {
 		t.odds *= weight
 		m.texts = append(m.texts, t)
 	}
+	return true
 }
 
-// pool is the draw of one of the pools added: by its texts where the load lists them all, and by
-// its paths otherwise.
+// pool is the draw of one of the pools added: by their texts where the load lists them, and by
+// their paths otherwise.
 func (m *mixture) pool() Pool {
 	v := Pool{Paths: m.paths, Repeats: m.repeated, fresh: !m.repeats}
-	if !m.weigh || m.unlisted {
-		v.odds = m.odds()
+	if !m.weigh {
 		return v
 	}
 	if !m.bounds {
-		for i := range m.texts {
-			m.texts[i].odds /= m.total
-		}
+		m.share()
 	}
-	return v.listed(textList{known: true, texts: m.texts})
+	listed := textList{known: true, texts: m.texts}
+	if !m.unlisted {
+		return v.listed(listed)
+	}
+	listed = listed.merged()
+	if !v.endless() {
+		v.Paths -= float64(len(m.texts) - len(listed.texts))
+	}
+	v.odds = merged(append(m.parts, listed.spread().buckets...))
+	return v
 }
 
-// odds is the mixture's odds.
-func (m *mixture) odds() odds {
-	switch {
-	case !m.weigh:
-		return odds{}
-	case m.bounds:
-		return merged(m.parts)
-	}
+// share divides the weights m holds by their total.
+func (m *mixture) share() {
 	for i := range m.parts {
 		m.parts[i].odds /= m.total
 		m.parts[i].top /= m.total
 	}
-	return merged(m.parts)
+	for i := range m.texts {
+		m.texts[i].odds /= m.total
+	}
 }
 
 // held is the share of draws that the n likeliest paths hold together, a part of the next path's
