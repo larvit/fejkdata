@@ -62,7 +62,7 @@ func grouped(groups [][]nameRead, read nameRead) [][]nameRead {
 // plan is the pickPlan of group, the reads of one name in the order they were made. needed is unset
 // where each read is weighed as it should be alone.
 func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed bool) {
-	g := given{b: group[0].b, member: group[0].member, certain: printedWhole(group)}
+	g := newGiven(group[0], printedWhole(group))
 	rest := slices.DeleteFunc(slices.Clone(group), g.weighsCertain)
 	one := []pick{{odds: 1}}
 	guide, level, exact := lastShared(rest)
@@ -73,7 +73,7 @@ func (p poolCount) plan(group []nameRead, budget int) (plan pickPlan, needed boo
 	if picks := p.picksOf(&g, rest, exact, budget); picks != nil {
 		return pickPlan{g, picks}, true
 	}
-	return pickPlan{given{b: g.b, member: g.member, certain: group[1:]}, one}, true
+	return pickPlan{newGiven(group[0], group[1:]), one}, true
 }
 
 // sharesOnlyASelectedRow is whether the steps of guide down to level select a row and draw none.
@@ -105,26 +105,33 @@ func printedWhole(group []nameRead) []nameRead {
 // reads share one so. exact is set where the pick of that level, with the picks above it, is all
 // that any such two reads share: no two share a level that guide doesn't pass.
 func lastShared(reads []nameRead) (guide nameRead, level int, exact bool) {
-	type parting struct {
-		read   nameRead
-		shared int
+	shared := -1
+	eachParting(reads, func(earlier nameRead, n int) {
+		if n > shared {
+			guide, shared = earlier, n
+		}
+	})
+	if shared < 0 {
+		return nameRead{}, 0, true
 	}
-	var partings []parting
+	exact = true
+	eachParting(reads, func(earlier nameRead, n int) {
+		exact = exact && sharedLevels(earlier.levels, guide.levels) >= n
+	})
+	return guide, shared - 1, exact
+}
+
+// eachParting calls visit for each two of reads where the later isn't weighed as certain beside the
+// earlier, with the earlier and how many levels the two share. It keeps no list of them, since a
+// name of many fields has a pair for each two of its reads.
+func eachParting(reads []nameRead, visit func(earlier nameRead, shared int)) {
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
 			if !later.within(earlier) {
-				partings = append(partings, parting{earlier, sharedLevels(later.levels, earlier.levels)})
+				visit(earlier, sharedLevels(later.levels, earlier.levels))
 			}
 		}
 	}
-	if len(partings) == 0 {
-		return nameRead{}, 0, true
-	}
-	last := slices.MaxFunc(partings, func(a, b parting) int { return a.shared - b.shared })
-	exact = !slices.ContainsFunc(partings, func(pt parting) bool {
-		return sharedLevels(pt.read.levels, last.read.levels) < pt.shared
-	})
-	return last.read, last.shared - 1, exact
 }
 
 // picksOf is the picks that reads, the reads g doesn't weigh as certain, are counted under: the
@@ -379,17 +386,20 @@ func weightedPicks(weights []float64, budget int) []pick {
 // g's level, by the odds of the guide's leaves under it, or nil where they are more than budget.
 func itemPicks(g *given, budget int) []pick {
 	var picks []pick
+	places := map[string]int{}
 	for _, leaf := range drawnLeaves(g.guide.a, g.level+1) {
 		if leaf.odds <= 0 {
 			continue
 		}
 		down := above(leaf.items, g.level+1)
-		at := slices.IndexFunc(picks, func(k pick) bool { return slices.Equal(k.items, down) })
-		if at < 0 {
+		key := itemsKey(down)
+		at, seen := places[key]
+		if !seen {
 			if len(picks) == budget {
 				return nil
 			}
 			at, picks = len(picks), append(picks, pick{items: down})
+			places[key] = at
 		}
 		picks[at].odds += leaf.odds
 	}
