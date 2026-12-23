@@ -32,17 +32,20 @@ export function isTemplate(text) {
 // outcome and failed are the one place that turns a throw into a result, so no call throws. The code below throws a
 // FejkdataError for what it refuses, and the runtime throws anything else, as where the WebAssembly
 // program doesn't start: a call returns either as its result's error.
+//
+// call gets the list its result's warnings come from, and adds to it whether it returns or throws.
 function outcome(call) {
+	const warnings = [];
 	try {
-		return resultOf(call());
+		return resultOf(call(warnings), undefined, warnings);
 	} catch (thrown) {
-		return failed(thrown);
+		return failed(thrown, warnings);
 	}
 }
 
-function failed(thrown) {
+function failed(thrown, warnings) {
 	const error = thrown instanceof FejkdataError ? thrown : new FejkdataError(textOf(thrown), 1, "other", { cause: thrown });
-	return resultOf(undefined, error);
+	return resultOf(undefined, error, warnings);
 }
 
 // Reading a thrown value's message, or making it a string, runs that value's own code, which may throw too.
@@ -57,9 +60,9 @@ function textOf(thrown) {
 // Every result is frozen, so that none differs from the one load() without options hands all its callers.
 // The object load gives is shared with them, so it is frozen too. An error stays writable, so that a caller
 // can add to its message.
-const resultOf = (value, error) => Object.freeze({ value, warnings: Object.freeze([]), error });
+const resultOf = (value, error, warnings = []) => Object.freeze({ value, warnings: Object.freeze(warnings), error });
 
-const loaded = (options) => open(options).then((value) => resultOf(value), failed);
+const loaded = (options) => open(options).then((value) => resultOf(value), (thrown) => failed(thrown));
 
 const misuse = (message, options) => new FejkdataError(message, 2, "misuse", options);
 
@@ -98,9 +101,9 @@ async function open(options) {
 	const opened = (call) => (...args) => bridge[call](names, pairs, ...args);
 	answer(opened("check")());
 	return Object.freeze({
-		render: (template, options) => outcome(() => render(opened("render"), template, options)),
+		render: (template, options) => outcome((warnings) => render(opened("render"), template, options, warnings)),
 		fake: (path, options) => outcome(() => fake(opened("fake"), path, options)),
-		records: (template, options) => outcome(() => records(opened("records"), template, options)),
+		records: (template, options) => outcome((warnings) => records(opened("records"), template, options, warnings)),
 		paths: () => outcome(() => answer(opened("paths")()).paths),
 	});
 }
@@ -157,12 +160,12 @@ function drawOptions(options) {
 
 const given = (option) => (option === undefined ? undefined : String(option));
 
-function render(run, template, options) {
+function render(run, template, options, warnings) {
 	const { seed, today, repeat, format } = drawOptions(options);
 	if (typeof template !== "string") {
 		throw misuse("fejkdata: a template is a string; pass an object through JSON.stringify first");
 	}
-	return answer(run(...drawArguments(seed, today), given(repeat), given(format), template)).stdout;
+	return answer(run(...drawArguments(seed, today), given(repeat), given(format), template), warnings).stdout;
 }
 
 function fake(run, path, options) {
@@ -175,13 +178,13 @@ function fake(run, path, options) {
 
 const READ = { integer: BigInt, number: Number, boolean: (text) => text === "true", string: String };
 
-function records(run, template, options) {
+function records(run, template, options, warnings) {
 	const { seed, today, repeat } = drawOptions(options);
 	const text = typeof template === "object" && template !== null ? written(template) : template;
 	if (typeof text !== "string") {
 		throw misuse("fejkdata: a record template is JSON text or an object");
 	}
-	const drawn = answer(run(...drawArguments(seed, today), given(repeat), text));
+	const drawn = answer(run(...drawArguments(seed, today), given(repeat), text), warnings);
 	return drawn.entries ? Object.fromEntries(drawn.entries.map((entry) => [entry.name, rowsOf(entry)])) : rowsOf(drawn);
 }
 
@@ -202,7 +205,8 @@ function rowsOf({ names, types, values }) {
 	return rows;
 }
 
-function answer(done) {
+function answer(done, warnings) {
+	warnings?.push(...(done.warnings ?? []));
 	if (done.error) {
 		throw new FejkdataError(done.error, done.exitCode, done.kind);
 	}

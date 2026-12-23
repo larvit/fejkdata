@@ -16,16 +16,14 @@ import (
 // worst, which still goes through the clause's texts.
 const maxClauseWork = 1 << 21
 
-// clauseBudget is what is left of maxClauseWork in one phase of a count. A count has up to three
-// phases, each with the whole of it: the count of each read by itself, the count that plans the
-// picks to weigh reads together under, and the count under those picks.
-type clauseBudget struct{ left int }
-
-func (b *clauseBudget) startPhase() { b.left = maxClauseWork }
+// workBudget is what is left of maxClauseWork, or of maxListWork, in one phase of a count. A count
+// has up to three phases, each with the whole of it: the count of each read by itself, the count
+// that plans the picks to weigh reads together under, and the count under those picks.
+type workBudget struct{ left int }
 
 // take spends work and returns true. Where less than work is left, it doesn't spend any and returns
 // false.
-func (b *clauseBudget) take(work int) bool {
+func (b *workBudget) take(work int) bool {
 	if work > b.left {
 		return false
 	}
@@ -47,19 +45,57 @@ func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 			fallsBack += c.odds * passing.fallbackWeight(member)
 		})
 	}
-	parts := make([]oddsBucket, 0, len(texts))
-	for _, share := range shares {
-		parts = append(parts, oddsBucket{odds: share, top: share})
-	}
+	passing := textsWithShares(d, texts, shares, p.weigh)
 	if d.MayFallBack() {
 		other := p.countFallback(d.Fallback())
 		if other.Doubt != "" {
 			return other
 		}
 		v.Paths += other.Paths
-		parts = addPart(parts, other.odds, fallsBack)
+		v.Repeats = other.Repeats
+		passing.add(other, fallsBack)
 	}
-	v.odds = merged(parts)
+	if !passing.list.paidBy(&p.listWork, 0) {
+		passing.list = textList{}
+		v = v.unlisted()
+	}
+	return passing.of(v)
+}
+
+// filteredTexts is what a filtered draw prints, as buckets and, where list is known, by text.
+type filteredTexts struct {
+	parts []oddsBucket
+	list  textList
+}
+
+// textsWithShares holds each of texts, of d's index, with its share of a draw.
+func textsWithShares(d *tree.ValueDraw, texts []drawnText, shares []float64, weigh bool) filteredTexts {
+	f := filteredTexts{parts: make([]oddsBucket, 0, len(texts)), list: textList{known: weigh}}
+	for i, share := range shares {
+		f.parts = append(f.parts, oddsBucket{odds: share, top: share})
+		if weigh {
+			f.list.texts = append(f.list.texts, weighedText{text: d.Index().Texts()[texts[i].i], odds: share})
+		}
+	}
+	return f
+}
+
+// add adds what a fallback prints, which holds share of the draws.
+func (f *filteredTexts) add(fallback Pool, share float64) {
+	f.parts = addPart(f.parts, fallback.odds, share)
+	f.list.known = f.list.known && fallback.texts.known
+	for _, t := range fallback.texts.texts {
+		t.odds *= share
+		f.list.texts = append(f.list.texts, t)
+	}
+}
+
+// of is v, weighed by f.
+func (f filteredTexts) of(v Pool) Pool {
+	if f.list.known {
+		return v.listed(f.list)
+	}
+	v.odds = merged(f.parts)
 	return v
 }
 
@@ -68,7 +104,7 @@ func (p poolCount) countFallback(fallback tree.Fallback) Pool {
 	if r := fallback.Read(); r != nil {
 		return p.countRead(*r)
 	}
-	return p.one()
+	return p.text(fallback.Text())
 }
 
 // drawnText is one text the load counts of a draw: the index of its first entry in the draw's

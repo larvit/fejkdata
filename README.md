@@ -1019,15 +1019,15 @@ if err != nil {
 }
 v, err := f.Fake("sv_SE.address") // "Triogatan 43\n442 42 Kungälv"
 paths, err := f.List()               // the paths Fake renders, sorted; direct descents only
-v, err = f.FakeTemplate("name: {/sv_SE.person.last}")      // compile + render in one call
-t, err := f.NewTemplate(`{"format":"name: {x}","x":["bosse","lina"]}`) // compile once
+v, warnings, err := f.FakeTemplate("name: {/sv_SE.person.last}") // compile + render in one call
+t, warnings, err := f.NewTemplate(`{"format":"name: {x}","x":["bosse","lina"]}`) // compile once
 v, err = t.Fake()                                        // render many times, no re-parse
 r, err := f.FakeRecord("users")           // one record: each field a column
 s := r.JSON()                             // {"first":"Ada","last":"Lovelace"}
-r, err = f.FakeRecordTemplate(`{"format":"{x}","x":["a","b"]}`) // compile + render inline
-rt, err := f.NewRecordTemplate(`{"columns":{"id":{"format":"{seq(users)}","datatype":"integer"}}}`) // compile once
+r, warnings, err = f.FakeRecordTemplate(`{"format":"{x}","x":["a","b"]}`) // compile + render inline
+rt, warnings, err := f.NewRecordTemplate(`{"columns":{"id":{"format":"{seq(users)}","datatype":"integer"}}}`) // compile once
 r, err = rt.Fake()                        // render a row; loop this for bulk output
-next, err := f.FakeRows(`{"columns":{"id":"{seq()}"}}`) // the rows Write writes, one per call
+next, warnings, err := f.FakeRows(`{"columns":{"id":"{seq()}"}}`) // the rows Write writes, one per call
 r, err = next()                           // row 1, then row 2: each draws from the seed and its number
 err = f.FakeStruct(&user)                 // fill a struct's fake:"…" tagged fields
 ok, err := fejkdata.IsTemplate(arg)       // an inline template by its shape, else a path
@@ -1072,6 +1072,10 @@ it should never reach. That is a fault of fejkdata, never of the template or the
 call panics for it, nor does a function a call returns. A panic of a function you passed in,
 such as `Write`'s writer or `WriteEach`'s `open`, passes through unchanged.
 
+Each call that takes a template's text also returns warnings, a list of strings just before the
+error, and so does `FakeRun`. A warning doesn't fail the call. The list is empty unless a
+[unique](#unique) column joins several drawn parts.
+
 A path, wherever a call takes one, may start with one `/`, as a reference does.
 
 A `*Record` carries its columns via `Columns()`: each a `Column` of `Name`, `DataType`,
@@ -1107,7 +1111,11 @@ writes anything where the template doesn't load. A template that declares a `dat
 goes to [`WriteEach`](#linked-templates-in-go).
 
 ```go
-return f.Write(os.Stdout, `{ "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 3, "output": "csv" }`)
+warnings, err := f.Write(os.Stdout, `{ "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 3, "output": "csv" }`)
+for _, warning := range warnings {
+	log.Println(warning)
+}
+return err
 ```
 
 `Generator.FakeRows(template)` hands out the records that `Write` writes for a template under a
@@ -1168,13 +1176,14 @@ calls `open` with
 each template's name, parents first, and writes that template's rows to the writer it gets:
 
 ```go
-return f.WriteEach(`{
+_, err := f.WriteEach(`{
 	"dataset": {
 		"customers": { "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 2 },
 		"orders": { "columns": { "id": "{seq()}", "customer": "{/dataset.customers.name}" }, "repeat": 4 }
 	},
 	"output": "sql"
 }`, func(name string) (io.Writer, error) { return os.Stdout, nil })
+return err
 ```
 
 `WriteEach` fails before it calls `open` where the template doesn't load. A run it refuses
@@ -1188,7 +1197,7 @@ entry's name, its number of rows and a function that returns the next record. Th
 needs no `output`. It fails as `WriteEach` does, and loads the data again on each call too:
 
 ```go
-return f.FakeRowsEach(`{ "dataset": {
+_, err := f.FakeRowsEach(`{ "dataset": {
 	"customers": { "columns": { "id": "{seq()}", "name": "{/sv_SE.person.first}" }, "repeat": 2 },
 	"orders": { "columns": { "id": "{seq()}", "customer": "{/dataset.customers.id}" }, "repeat": 2, "per": "customers" }
 } }`, func(name string, rows int, fake func() (*fejkdata.Record, error)) error {
@@ -1201,6 +1210,7 @@ return f.FakeRowsEach(`{ "dataset": {
 	}
 	return nil
 })
+return err
 ```
 
 `FakeRun` hands out the records of templates that are categories in your data.
@@ -1209,7 +1219,7 @@ template, and the options of `New`:
 
 ```go
 emits := []fejkdata.Emit{{Template: "customers", Count: 2}, {Template: "orders", Count: 4}}
-err := fejkdata.FakeRun(emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
+_, err := fejkdata.FakeRun(emits, func(e fejkdata.Emit, fake func() (*fejkdata.Record, error)) error {
 	w := fejkdata.NewRecordWriter(os.Stdout, fejkdata.SQL{Table: e.Template})
 	for i := 0; i < e.Count; i++ {
 		r, err := fake() // the template's next record; its first e.Count are the rows its children read
@@ -1222,6 +1232,7 @@ err := fejkdata.FakeRun(emits, func(e fejkdata.Emit, fake func() (*fejkdata.Reco
 	}
 	return w.Close()
 }, fejkdata.WithDataFS(svse.Modules()...), fejkdata.WithDataPath("./shop"), fejkdata.WithSeed(1), fejkdata.WithToday(time.Now()))
+return err
 ```
 
 `FakeRun` calls the function once per template, parents first. Until the function returns, it
@@ -1850,8 +1861,7 @@ How a run keeps the rows apart depends on the column:
   weight gives fewer. A record's columns that are drawn again are judged together, since a row
   needs a new value in each: their shares of a draw are added, and the sum may be three in four
   at most. The load can't work out the odds of every read. It may judge a column too kindly
-  where two ways to draw a value print the same text, as a street name that several places share
-  does. A run of such a column may stop at a row that
+  where the column [joins several drawn parts](#joined-parts). A run of such a column may stop at a row that
   finds no new value in 101 draws, with an error naming the row. Ask it for fewer rows, or add
   a `{seq()}`. A read of [another template's rows](#linked-templates) holds only the values
   those rows printed, and the run counts those: two children of a one-row parent are refused
@@ -1905,6 +1915,28 @@ of a run's [linked templates](#linked-templates) on its own, in the library's `W
 number of CPUs. Two runs may print the same value, and `unique` doesn't keep them apart. Where a
 second run loads into the same table, make the column from a counter that starts at an offset,
 as [Load into a database](#load-into-a-database) shows. Such a column needs no `unique`.
+
+#### Joined parts
+
+A column that reads one drawn part, such as one table column or one choice, is counted by the
+texts it prints. A street name that several places share counts once. A column that joins several
+drawn parts, as `{first}{last}` does, is counted by the ways to draw them, and two ways may print
+one text: `ann` and `abo` join to the text that `anna` and `bo` do. The load doesn't look for such
+texts, so a long run may stop at a row that finds no new value. The load warns about each such column
+that is drawn again, however short the run:
+
+```text
+fejkdata: warning: column "login" is unique and joins several drawn parts, which may join to one text in two rows, so a run of many rows may stop before its last; if one does, ask for fewer rows, or add {seq()} to the column's format, which makes every value new
+```
+
+The CLI writes the warning to stderr and still exits 0. In Go, the call returns it in its
+[list of warnings](#library). In the npm and Python packages it is in the result's `warnings`.
+The load compares about 100 MB of text for a column at most, and a text counts each time a part
+reads it. A column past that is counted by the ways to draw it too. A run of two rows or more then
+warns that the column prints more text than the load compares.
+
+A column with a `{seq()}` in its own `format` gets no warning, and neither does a dealt one.
+A run whose output is text doesn't warn either, since text may repeat a unique column's value.
 
 ### Table
 

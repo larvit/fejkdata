@@ -52,14 +52,16 @@ import (
 // matches no ErrLoad. WriteEach reports the mistake of each such entry at once, save an entry that
 // needs the rows of a mistaken one. After that WriteEach returns the first error of open or of a write, as it
 // is.
-func (f *Generator) WriteEach(template string, open func(name string) (io.Writer, error)) error {
+//
+// The list holds the warnings Write returns, for each entry in the order written, each naming its entry.
+func (f *Generator) WriteEach(template string, open func(name string) (io.Writer, error)) ([]string, error) {
 	d, err := splitDataset(template, "WriteEach has no entry to write; Write writes a template without one")
 	if err != nil {
-		return err
+		return nil, err
 	}
 	formats, err := formatsOf(d)
 	if err != nil {
-		return runError{err}
+		return nil, runError{err}
 	}
 	return f.eachEntry(d, func(e runplan.Emit, fake func() (*Record, error)) error {
 		w, err := open(e.Name)
@@ -80,14 +82,15 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 //
 // FakeRowsEach returns the errors WriteEach does before its first open, save one for the
 // "output" that WriteEach needs. After that it returns the first error each returns, as it is.
+// The list holds WriteEach's warnings.
 //
 // A bench of four readers seated as the README's Go audience all ranked this name first, over
 // FakeDataset, FakeEach and EachRows: it is to FakeRows what WriteEach is to Write.
 // Valid while those names stay, and no later bench of that audience ranks another first.
-func (f *Generator) FakeRowsEach(template string, each func(name string, rows int, fake func() (*Record, error)) error) error {
+func (f *Generator) FakeRowsEach(template string, each func(name string, rows int, fake func() (*Record, error)) error) ([]string, error) {
 	d, err := splitDataset(template, "FakeRowsEach has no entry to draw; FakeRows draws the records of a template without one")
 	if err != nil {
-		return err
+		return nil, err
 	}
 	return f.eachEntry(d, func(e runplan.Emit, fake func() (*Record, error)) error {
 		return each(e.Name, e.Count, fake)
@@ -107,16 +110,19 @@ func splitDataset(template, instead string) (engine.Dataset, error) {
 	return d, nil
 }
 
-// eachEntry loads the run of d's entries, and calls each once per entry, parents first.
-func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake func() (*Record, error)) error) error {
-	return invariant.Catch(func() error {
+// eachEntry loads the run of d's entries, calls each once per entry, parents first, and returns
+// the load's warnings.
+func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake func() (*Record, error)) error) (warnings []string, err error) {
+	err = invariant.Catch(func() error {
 		emits, inline := entriesOf(d)
 		r, err := newRun(f.c, emits, inline)
 		if err != nil {
 			return err
 		}
+		warnings = r.warnings
 		return r.each(func(e runplan.Emit, records *runRecords) error { return each(e, records.next) })
 	})
+	return warnings, err
 }
 
 // entryError is a mistake in an entry written inline: the template's, so it matches no ErrLoad. Its

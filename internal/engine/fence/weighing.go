@@ -35,7 +35,13 @@ type weighing struct {
 	// read from a given row.
 	children map[*tree.Rows][][]int
 	// clauseWork is the work that where clauses may still take in this phase of the count.
-	clauseWork clauseBudget
+	clauseWork workBudget
+	// listWork is the work of listing texts that may still be done in this phase of the count.
+	listWork workBudget
+}
+
+func (w *weighing) startPhase() {
+	w.clauseWork.left, w.listWork.left = maxClauseWork, maxListWork
 }
 
 // startAlone starts the count of n from no reads of names. It returns the reads made before, which
@@ -65,7 +71,7 @@ func (w *weighing) recall(key pooled, v Pool) Pool {
 	}
 	reads := w.names.recorded[key]
 	if len(v.odds.buckets) > 0 && slices.ContainsFunc(reads, w.readBefore) {
-		v.odds = certain
+		v = v.asCertain()
 	}
 	w.names.addAll(reads)
 	return v

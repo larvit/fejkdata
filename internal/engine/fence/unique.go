@@ -1,6 +1,7 @@
 package fence
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"math"
@@ -15,12 +16,18 @@ import (
 )
 
 // Pool is how many values a node can print, counted as the paths a draw can take through a
-// finished tree. Two paths may print one text, so Paths is an upper bound. Doubt says why the
-// load cannot count the node, and is empty where it can.
+// finished tree. Two paths may print one text, so Paths is an upper bound. WeighPool counts the
+// texts instead where it can list them. Doubt says why the load cannot count the node, and is
+// empty where it can.
 type Pool struct {
 	Paths float64 // +Inf where a {seq()} makes every value new
 	Doubt string
-	odds  odds // how a draw spreads over the paths, where WeighPool counted them
+	// Repeats is why two values may be one text though the load counts them apart, worded to follow
+	// the column's name, and "" where they may not.
+	Repeats string
+	fresh   bool     // a {seq()} is part of every value, so no two are equal
+	odds    odds     // how a draw spreads over the paths, where WeighPool counted them
+	texts   textList // the texts, where WeighPool lists them; odds then spreads over these
 }
 
 // poolCount counts nodes, each node once: two columns may read one category. A read of a parent
@@ -47,7 +54,7 @@ type pooled struct {
 
 func newPoolCount(weigh bool) poolCount {
 	w := &weighing{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}, weigh: weigh}
-	w.clauseWork.startPhase()
+	w.startPhase()
 	if weigh {
 		w.names = &namesRead{recorded: map[pooled][]nameRead{}}
 	}
@@ -61,9 +68,8 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 // by a bound no lower than those odds, so the likeliest paths never weigh less than a draw gives
 // them, save in two cases. Reads that step up with ".." from a row a selector fixed may weigh as
 // separate draws of one row, until item 01a2a202-677b-75c6-8c57-893788a798f8. Paths that print one
-// text weigh as separate values. Item 01a2832c-0270-7578-a168-a5d3d5934810 ends that where the load
-// can list the texts, but not for a column that joins several draws. Each kind of read has its own
-// rule:
+// text weigh as one value only where the load lists the texts, as the type textList's doc says when.
+// Each kind of read has its own rule:
 //   - A row is weighed as the read picks it: drawn over its table, selected, or stepped up to from
 //     a row. A row drawn under one of these weighs its share of the rows under its parent row.
 //   - A later read of a name weighs as certain where it draws only what earlier reads of the name
@@ -72,8 +78,11 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 //   - A where clause is weighed for each text the names it reads can print, or as a bound: the type
 //     clauseCase's doc says when. A name it leaves out with "not", and the earlier members of a
 //     unique draw, always weigh as a bound.
+//
+// A null counts as the empty text, which is what a unique column prints for it.
 func WeighPool(n tree.Node) Pool {
-	return newPoolCount(true).count(n)
+	p := newPoolCount(true)
+	return p.rewritten(p.count(n), func(text string) string { return text })
 }
 
 // Held is the share of draws that the n likeliest of a's paths hold together, a part of the next
@@ -88,7 +97,18 @@ func (p poolCount) one() Pool {
 	return Pool{Paths: 1, odds: certain}
 }
 
-func (p poolCount) mixture() mixture { return mixture{weigh: p.weigh} }
+// text is the pool of a node that always prints text.
+func (p poolCount) text(text string) Pool { return p.always(weighedText{text: text, odds: 1}) }
+
+func (p poolCount) always(t weighedText) Pool {
+	v := p.one()
+	if p.weigh {
+		v.texts = textList{known: true, texts: []weighedText{t}}
+	}
+	return v
+}
+
+func (p poolCount) mixture() mixture { return mixture{weigh: p.weigh, listWork: &p.listWork} }
 
 // checkUnique refuses each of a record's unique columns whose values the load cannot count: a run
 // could neither say at load that it asks for more rows than the column has values, nor deal them.
@@ -274,7 +294,7 @@ func (p poolCount) countNode(n tree.Node) Pool {
 	case *tree.TableRow:
 		return p.countTable(n.Table())
 	case *tree.NullItem:
-		return p.one()
+		return p.always(weighedText{null: true, odds: 1})
 	}
 	panic(invariant.Broken("countNode has no case for node %T", n))
 }
@@ -311,7 +331,7 @@ func (p poolCount) sum(nodes []tree.Node, weights []float64) Pool {
 		m.add(v, weightOf(weights, i))
 		b.next()
 	}
-	return Pool{Paths: m.paths, odds: m.odds()}
+	return m.pool()
 }
 
 func weightOf(weights []float64, i int) float64 {
@@ -322,36 +342,91 @@ func weightOf(weights []float64, i int) float64 {
 }
 
 // times counts a and b printed side by side. No values beside any number is still no values,
-// and a seq beside text the load cannot count still makes every value new.
+// and a seq beside text the load cannot count still makes every value new. The texts of two parts
+// aren't listed: joining each with each costs the product of the two.
 func (a Pool) times(b Pool) Pool {
+	both := Pool{Paths: a.Paths * b.Paths, odds: a.odds.times(b.odds), Repeats: repeatsBeside(a, b), fresh: a.fresh || b.fresh}
 	switch {
 	case a.endless() || b.endless():
-		return Pool{Paths: math.Inf(1), odds: a.odds.times(b.odds)}
+		both.Paths = math.Inf(1)
 	case a.Doubt != "":
 		return a
 	case b.Doubt != "":
 		return b
 	}
-	return Pool{Paths: a.Paths * b.Paths, odds: a.odds.times(b.odds)}
+	return both
 }
+
+const (
+	repeatsJoined   = "joins several drawn parts, which may join to one text in two rows"
+	repeatsUnlisted = "prints more text than the load compares, so two of its values may be one text"
+)
+
+// repeatsBeside is Pool's Repeats for a and b printed side by side.
+func repeatsBeside(a, b Pool) string {
+	switch {
+	case a.fresh || b.fresh:
+		return ""
+	case a.varies() && b.varies():
+		return repeatsJoined
+	}
+	return cmp.Or(a.Repeats, b.Repeats)
+}
+
+// varies is whether a may print more than one value.
+func (a Pool) varies() bool { return a.Doubt != "" || a.Paths > 1 }
 
 // countTemplate counts what t's ops print side by side. A repeat of 0 prints one text, the empty
 // one. A repeat of a seq prints a new value each time, and weighs as its first iteration, which
 // holds as much of a draw in its likeliest values as the whole text, or more. A table's format
-// prints its row's columns from one row, so the ops that read them are counted together.
+// prints its row's columns from one row, so the ops that read them are counted together. The texts
+// stay listed where one op alone prints beside literal text.
 func (p poolCount) countTemplate(t *tree.Template) Pool {
 	if t.Repeat() == 0 {
-		return p.one()
+		return p.text("")
 	}
 	table, reads, others := formatReads(t)
-	v := p.countRowReads(table, reads)
-	for _, o := range others {
-		v = v.times(p.countOp(o))
+	v, printed := p.countOpsBeside(p.countRowReads(table, reads), others)
+	if pre, suf, single := besideOneOp(t); single && p.weigh {
+		v = p.surrounded(v, printed, pre, suf)
 	}
 	if t.Repeat() == 1 || v.endless() {
 		return v
 	}
 	return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
+}
+
+// countOpsBeside counts what ops print beside v. printed is the texts of the last of them that
+// prints, or v's where none does.
+func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed textList) {
+	printed = v.texts
+	for _, o := range ops {
+		part := p.countOp(o)
+		v = v.times(part)
+		if o.Token().Kind != grammar.NameBind {
+			printed = part.texts
+		}
+	}
+	return v, printed
+}
+
+// besideOneOp is the literal text of t's format before and after its one op that prints a draw. A
+// format of literal text alone is all pre. single is false where several ops print a draw.
+func besideOneOp(t *tree.Template) (pre, suf string, single bool) {
+	drawn := 0
+	for _, o := range t.Compiled().Ops() {
+		tok := o.Token()
+		switch {
+		case tok.Kind == grammar.NameBind:
+		case tok.Kind != grammar.LiteralRun:
+			drawn++
+		case drawn == 0:
+			pre += tok.Lit
+		default:
+			suf += tok.Lit
+		}
+	}
+	return pre, suf, drawn <= 1
 }
 
 // formatReads splits t's ops into reads, those that may print a column of table's row, where t is
@@ -377,6 +452,8 @@ func formatReads(t *tree.Template) (table *tree.Table, reads []rowRead, others [
 type rowRead struct {
 	own  []*tree.TableColumn
 	free []tree.Read
+	// rewrite is the transform the op prints the alternative through, nil for none
+	rewrite func(string) string
 }
 
 // rowReadOf is o as a rowRead of t, where o may print a column of t's row: through a read of the
@@ -391,6 +468,9 @@ func rowReadOf(t *tree.Table, o *tree.Op) (r rowRead, readsRow bool) {
 		} else {
 			r.free = append(r.free, a)
 		}
+	}
+	if tok := o.Token(); tok.Kind == grammar.BuiltinCall && len(r.own) > 0 {
+		r.rewrite = builtinfunc.Transform(tok.Fn, tok.Args)
 	}
 	return r, len(r.own) > 0
 }
@@ -454,7 +534,7 @@ func (p poolCount) sumReads(reads []tree.Read) Pool {
 		m.add(v, 1)
 		b.next()
 	}
-	return Pool{Paths: m.paths, odds: m.odds()}
+	return m.pool()
 }
 
 // countRead counts what a prints: what its leaves print, or what the name it reads holds.
@@ -489,7 +569,7 @@ func (p poolCount) countNamed(a tree.Read) Pool {
 		v = p.ofGiven(a, g).sum(g.leaves(a, read))
 	}
 	if again && v.Doubt == "" {
-		v.odds = certain
+		v = v.asCertain()
 	}
 	return v
 }
@@ -500,15 +580,11 @@ func (p poolCount) countCall(o tree.Op) Pool {
 	tok := o.Token()
 	switch {
 	case tok.Fn == "seq":
-		return Pool{Paths: math.Inf(1)}
+		return Pool{Paths: math.Inf(1), fresh: true, texts: textList{known: true}}
 	case !builtinfunc.IsTransform(tok.Fn):
 		return Pool{Doubt: fmt.Sprintf("{%s} computes or draws its value from a range, not from listed values", tok.Body)}
 	}
-	v := p.one()
-	for _, a := range o.Operands() {
-		v = v.times(p.countRead(a))
-	}
-	return v
+	return p.rewritten(p.countRead(o.Operands()[0]), builtinfunc.Transform(tok.Fn, tok.Args))
 }
 
 // countColumn counts a column by its cells. So a column a run's template wrote counts the values
@@ -527,7 +603,7 @@ func (p poolCount) countTable(t *tree.Table) Pool {
 // once beside what the other reads print, and not once for each row.
 func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 	if len(reads) == 0 {
-		return p.one()
+		return p.text("")
 	}
 	first, rest := reads[0], reads[1:]
 	either := p.mixture()
@@ -541,14 +617,20 @@ func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 	either.add(own, float64(len(first.own)))
 	b.next()
 	for _, a := range first.free {
-		v := p.countRead(a).times(p.restAfter(t, rest, b.from, &after))
+		v := p.countRead(a)
+		if len(rest) > 0 {
+			v = v.times(p.restAfter(t, rest, b.from, &after))
+		}
 		if v.Doubt != "" {
 			return v
 		}
 		either.add(v, 1)
 		b.next()
 	}
-	return Pool{Paths: either.paths, odds: either.odds()}
+	if len(rest) > 0 {
+		return either.pool()
+	}
+	return p.rewritten(either.pool(), first.rewrite)
 }
 
 // restCount keeps the count of the reads after a row read's free alternative, for the alternatives
@@ -582,7 +664,9 @@ func (p poolCount) restAfter(t *tree.Table, rest []rowRead, from int, kept *rest
 func (p poolCount) countRows(t *tree.Table, reads []rowRead) Pool {
 	if p.fixes(t) {
 		p.readFixed = true
-		return p.countRow(t, 0, reads)
+		v := p.countRow(t, 0, reads)
+		v.texts = textList{}
+		return v
 	}
 	if p.descent.first.how == givenRow && !t.RunWrote() {
 		return p.countRowsUnder(t, reads)
@@ -605,7 +689,7 @@ func (p poolCount) countRows(t *tree.Table, reads []rowRead) Pool {
 		rows.add(v, w)
 		b.next()
 	}
-	return Pool{Paths: rows.paths, odds: rows.odds()}
+	return rows.pool()
 }
 
 // rowsCounted tells of each row of t whether countRows counts it, and what it then weighs: a row
@@ -726,9 +810,15 @@ func rowWeights(rows int, weight func(row int) float64) []float64 {
 }
 
 func (p poolCount) countRow(t *tree.Table, row int, reads []rowRead) Pool {
+	if len(reads) == 1 {
+		return p.countCells(t, row, reads[0])
+	}
 	v := p.one()
 	for _, r := range reads {
 		v = v.times(p.countCells(t, row, r))
+	}
+	if !v.fresh {
+		v.Repeats = repeatsJoined
 	}
 	return v
 }
@@ -754,7 +844,7 @@ func (p poolCount) countCells(t *tree.Table, row int, r rowRead) Pool {
 		either.add(v, 1)
 		b.next()
 	}
-	return Pool{Paths: either.paths, odds: either.odds()}
+	return either.pool()
 }
 
 // countCell counts the cell of c in row: one value where it holds fixed text, and as many as it
@@ -763,7 +853,7 @@ func (p poolCount) countCell(t *tree.Table, row int, c *tree.TableColumn) Pool {
 	if cell := t.CellTemplate(row, c.Index()); cell != nil {
 		return p.count(cell)
 	}
-	return p.one()
+	return p.text(t.Rows().Cell(row, c.Index()))
 }
 
 // endless is true of a pool a seq makes: counted, and never spent.

@@ -90,18 +90,18 @@ func itemText(item string) string {
 // reference under --format that draws no record is a runtime error until todo.md item
 // 01a2849b-6c75-7224-b7a0-1d68c9929b60, save a run asking a unique column for too many rows,
 // which is the command's mistake. templateError says what any other refusal of Write's is.
-func (in invocation) write(f *fejkdata.Generator, src input, template string, w io.Writer) error {
+func (in invocation) write(f *fejkdata.Generator, src input, template string, w io.Writer) ([]string, error) {
 	out := &firstRefusal{w: w}
-	err := f.Write(out, template)
+	warnings, err := f.Write(out, template)
 	switch {
 	case err == nil || out.err != nil:
-		return err
+		return warnings, err
 	case errors.Is(err, fejkdata.ErrTooManyRows):
-		return templateError(err)
+		return warnings, templateError(err)
 	case src.record != "" && in.format != "text" && !isObject(src.template):
-		return drawnAlone(err)
+		return warnings, drawnAlone(err)
 	}
-	return templateError(spacedReference(src.template, err))
+	return warnings, templateError(spacedReference(src.template, err))
 }
 
 // overOutput is in with the format and settings of object's own "output", and whether the CLI

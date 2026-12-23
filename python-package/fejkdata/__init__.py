@@ -18,6 +18,8 @@ _SHELL_ADVICE = (
 	"try 'fejkdata --help'",
 	"wrap that JSON in single quotes, which keep a shell from expanding its braces",
 )
+# What cli/report.go prints before each warning.
+_WARNING = "fejkdata: warning: "
 _Folders = str | os.PathLike[str] | Iterable[str | os.PathLike[str]] | None
 _BINARY = pathlib.Path(__file__).parent / "bin" / ("fejkdata.exe" if os.name == "nt" else "fejkdata")
 _T = typing.TypeVar("_T")
@@ -43,7 +45,9 @@ class FejkdataError(Exception):
 class Result(typing.Generic[_T]):
 	"""What a call returns: its value, or else the error that left it with none. Read error before value.
 
-	value is None exactly where error is set. warnings is empty: no call warns yet.
+	value is None exactly where error is set. warnings holds a text for each unique column of the template that joins
+	several drawn parts: a run of many rows may stop at a row whose value an earlier row printed. It is empty for every
+	other template, and for paths.
 	"""
 
 	value: _T | None
@@ -51,8 +55,17 @@ class Result(typing.Generic[_T]):
 	error: FejkdataError | None
 
 
-def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
-	"""Makes call return a Result: what it returns as the value, and what it raises as the error.
+class _Refused(Exception):  # noqa: N818 it carries the error a call returns, and is none itself
+	"""A run the CLI refused: the error the call returns, and what the CLI warned about before it."""
+
+	def __init__(self, error: FejkdataError, warnings: list[str]) -> None:
+		super().__init__(error.message)
+		self.error = error
+		self.warnings = warnings
+
+
+def _returning_result(call: Callable[_P, tuple[_T, list[str]]]) -> Callable[_P, Result[_T]]:
+	"""Makes call return a Result: the value and the warnings it returns, and what it raises as the error.
 
 	It keeps a public call from raising, whatever goes wrong, so every public call is decorated with it. Python raises a
 	TypeError for arguments the signature refuses, such as a missing seed, before call runs, so those are bound to the
@@ -71,7 +84,10 @@ def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
 		except TypeError as refused:
 			return Result(None, [], FejkdataError(f"fejkdata: {call.__name__}: {refused}", 2))
 		try:
-			return Result(call(*args, **kwargs), [], None)
+			value, warnings = call(*args, **kwargs)
+			return Result(value, warnings, None)
+		except _Refused as refused:
+			return Result(None, refused.warnings, refused.error)
 		except FejkdataError as error:
 			return Result(None, [], error)
 		except Exception as raised:  # noqa: BLE001 no public call raises, whatever went wrong
@@ -80,7 +96,7 @@ def _returning_result(call: Callable[_P, _T]) -> Callable[_P, Result[_T]]:
 			return Result(None, [], unforeseen)
 
 	generic: typing.Any = Result
-	returned = generic[signature.return_annotation]
+	returned = generic[typing.get_args(signature.return_annotation)[0]]
 	described: typing.Any = returning
 	described.__signature__ = signature.replace(return_annotation=returned)
 	described.__annotations__ = {**described.__annotations__, "return": returned}
@@ -108,7 +124,7 @@ def render(
 	no_shipped_data: bool = False,
 	separator: str | None = None,
 	null_text: str | None = None,
-) -> str:
+) -> tuple[str, list[str]]:
 	"""Renders template as `fejkdata --seed … --today …` does. The result's value is what it prints.
 
 	today is a date, or a string such as 2026-01-15. repeat, format, table, data_path, separator and null_text pass the CLI flag
@@ -135,13 +151,14 @@ def paths(
 	*,
 	data_path: _Folders = None,
 	no_shipped_data: bool = False,
-) -> list[str]:
+) -> tuple[list[str], list[str]]:
 	"""Lists every path the data offers, in the order `fejkdata --list` prints them, as the result's value.
 
 	data_path and no_shipped_data mean what they do for render. A path has no leading slash, which a reference in a template
 	adds: "sv_SE.person" is written {/sv_SE.person}. A folder the CLI refuses returns a FejkdataError as the result's error.
 	"""
-	return _run(["--list", *_data_flags(data_path, no_shipped_data)], "").split("\n")[:-1]
+	listed, warnings = _run(["--list", *_data_flags(data_path, no_shipped_data)], "")
+	return listed.split("\n")[:-1], warnings
 
 
 def _data_flags(data_path: _Folders, no_shipped_data: bool) -> list[str]:
@@ -152,16 +169,26 @@ def _data_flags(data_path: _Folders, no_shipped_data: bool) -> list[str]:
 	return flags
 
 
-def _run(arguments: list[str], template: str) -> str:
+def _run(arguments: list[str], template: str) -> tuple[str, list[str]]:
+	"""What the CLI prints, and what it warns about. A run it refuses raises a _Refused."""
 	done = subprocess.run(
 		[_BINARY, *arguments],
 		input=template.encode(),
 		capture_output=True,
 		check=False,
 	)
+	warnings, message = _split_warnings(done.stderr.decode().strip())
 	if done.returncode != 0:
-		message = done.stderr.decode().strip()
 		for advice in _SHELL_ADVICE:
 			message = message.removesuffix("\n" + advice)
-		raise FejkdataError(message, done.returncode)
-	return done.stdout.decode()
+		raise _Refused(FejkdataError(message, done.returncode), warnings)
+	return done.stdout.decode(), warnings
+
+
+def _split_warnings(printed: str) -> tuple[list[str], str]:
+	"""The warnings the CLI printed, one a line ahead of any error, and the error's text."""
+	warnings = []
+	while printed.startswith(_WARNING):
+		line, _, printed = printed.partition("\n")
+		warnings.append("fejkdata: " + line.removeprefix(_WARNING))
+	return warnings, printed

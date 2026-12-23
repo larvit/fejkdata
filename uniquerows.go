@@ -94,8 +94,9 @@ func (s *hashSet) grow() {
 // redraws is how often a row is drawn again before the run gives up on it. By the odds the load
 // weighs, a row of a run that passed refuse finds a new value in every redrawn column in at least
 // one draw in four, so it fails all 101 draws with odds of at most 0.75^101, about 1 in 4·10^12. A
-// row that fails anyway draws from values the load counted apart though they print one text, or
-// weighed more evenly than a draw takes them, in the cases fence.WeighPool's doc names.
+// row that fails anyway draws from values the load counted apart though they print one text, as the
+// parts of a column that warnings names may, or weighed more evenly than a draw takes them, in the
+// cases fence.WeighPool's doc names.
 const redraws = 100
 
 // heldOdds is the most of a draw that the values of a run's earlier rows may hold in the redrawn
@@ -160,6 +161,25 @@ func (u *uniqueRows) refuse(rows int) error {
 	return u.tooMany(errors.Join(short...))
 }
 
+// warnings is one for each redrawn column whose picks may print one text the load counts apart:
+// refuse admits a run by the picks, and spent may still stop it.
+func (u *uniqueRows) warnings() []string {
+	if u == nil {
+		return nil
+	}
+	at := "fejkdata: "
+	if u.entry != "" {
+		at += u.entry + ": "
+	}
+	var out []string
+	for _, c := range u.redrawn {
+		if c.Repeats != "" {
+			out = append(out, fmt.Sprintf("%scolumn %q is unique and %s, so a run of many rows may stop before its last; if one does, ask for fewer rows, or %s", at, c.Name, c.Repeats, seqFix))
+		}
+	}
+	return out
+}
+
 // refuseRedrawn is the error of a run of rows rows, where the values of the rows before the last
 // could hold more than heldOdds of a draw, added up over the redrawn columns. A row then finds a
 // new value in every column in at least the share of draws those values leave, which can be less
@@ -170,7 +190,7 @@ func (u *uniqueRows) refuseRedrawn(rows int) error {
 	}
 	held := make([]func(float64) float64, len(u.redrawn))
 	for j, c := range u.redrawn {
-		held[j] = c.Held()
+		held[j] = c.Weigh()
 	}
 	most := sort.Search(rows, func(earlier int) bool { return tooHeld(held, earlier) })
 	if most == rows {

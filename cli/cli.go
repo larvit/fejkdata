@@ -267,25 +267,28 @@ func execute(name string, modules []fs.FS, args []string, sys system, stdin io.R
 	if err := in.check(name, sys.isFile); err != nil {
 		return misuse(name, StageArguments, err)
 	}
-	if err := in.render(name, modules, sys, stdin, stdout); err != nil {
-		return failure(name, err)
+	out := Outcome{name: name}
+	warnings, err := in.render(name, modules, sys, stdin, stdout)
+	if err != nil {
+		out = failure(name, err)
 	}
-	return Outcome{}
+	out.Warnings = warnings
+	return out
 }
 
-// render reads stdin's template, sets on it the key of each given flag, loads the data and writes
-// the template. Under --print-template it prints the template and loads no data. Under --list it
+// render reads stdin's template, sets on it the key of each given flag, loads the data, writes
+// the template and returns the library's warnings. Under --print-template it prints the template and loads no data. Under --list it
 // reads no stdin and writes the data's paths instead.
-func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) error {
+func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) ([]string, error) {
 	switch {
 	case in.list:
-		return in.writeList(modules, sys, stdout)
+		return nil, in.writeList(modules, sys, stdout)
 	case len(in.emits) > 0 || in.outDirSet:
 		return in.renderDataset(modules, sys, stdin, stdout)
 	}
 	src, err := readStdin(stdin, name)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if declaresDataset(src.template) {
 		return in.writeDataset(modules, sys, src.template, stdout)
@@ -293,30 +296,30 @@ func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.R
 	return in.renderTemplate(modules, sys, src, stdout)
 }
 
-func (in invocation) renderTemplate(modules []fs.FS, sys system, src input, stdout io.Writer) error {
+func (in invocation) renderTemplate(modules []fs.FS, sys system, src input, stdout io.Writer) ([]string, error) {
 	template, err := in.template(src)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if in.printTemplate {
 		_, err := fmt.Fprintln(stdout, template)
-		return err
+		return nil, err
 	}
 	f, err := fejkdata.New(in.options(modules, sys)...)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	return in.write(f, src, template, stdout)
 }
 
 // renderDataset writes a dataset under a flag only a dataset takes, --emit or --out-dir. Under
 // --emit stdin may hold no template: the flags then name every entry.
-func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) error {
+func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) ([]string, error) {
 	var template string
 	if stdin != nil {
 		raw, err := io.ReadAll(stdin)
 		if err != nil {
-			return inputError{fmt.Errorf("stdin cannot be read: %w", err)}
+			return nil, inputError{fmt.Errorf("stdin cannot be read: %w", err)}
 		}
 		template = strings.Trim(string(raw), jsonSpace)
 	}
@@ -324,9 +327,9 @@ func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader,
 		return in.writeDataset(modules, sys, template, stdout)
 	}
 	if len(in.emits) > 0 {
-		return inputError{errors.New(`--emit sets the "repeat" of an entry of a "dataset", and the template on stdin declares none; send no template on stdin, or one whose top holds a "dataset"`)}
+		return nil, inputError{errors.New(`--emit sets the "repeat" of an entry of a "dataset", and the template on stdin declares none; send no template on stdin, or one whose top holds a "dataset"`)}
 	}
-	return flagError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
+	return nil, flagError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
 }
 
 func (in invocation) writeList(modules []fs.FS, sys system, stdout io.Writer) error {
