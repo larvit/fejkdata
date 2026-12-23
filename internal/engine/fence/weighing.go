@@ -131,8 +131,8 @@ type namesRead struct {
 // the pick it passes. draws is the deepest of them where it draws, or len(levels) where its leaf
 // renders a draw below them all; up is the deepest where it steps up to a parent row. Each is -1
 // where the read does neither. inClause is whether a where clause makes the read; any other read
-// prints. clauseWork is the work of weighing that clause in one case, that of every clause that
-// makes the same read added up, maxClauseWork at most.
+// prints. clauseWork is the work of weighing that clause in one case, or of listing the read's texts
+// where that is more. It is added up for the clauses that make the same read, maxClauseWork at most.
 type nameRead struct {
 	a          tree.Read
 	b          *tree.NameBinding

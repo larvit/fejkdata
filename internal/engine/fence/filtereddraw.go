@@ -10,8 +10,9 @@ import (
 	"github.com/larvit/fejkdata/internal/engine/tree"
 )
 
-// maxClauseWork bounds the work of weighing the where clauses of a count: caseWork for each case a
-// clause is weighed in, and the parts leftOutByEach cuts texts into.
+// maxClauseWork bounds the work of weighing the where clauses of a count: listing the texts of the
+// names a clause reads, caseWork for each case it is weighed in, and the parts leftOutByEach cuts
+// texts into.
 const maxClauseWork = 1 << 21
 
 // clauseBudget is what is left of maxClauseWork in one phase of a count. A count has up to three

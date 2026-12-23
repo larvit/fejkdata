@@ -46,7 +46,7 @@ func (p poolCount) eachClauseCase(d *tree.ValueDraw, visit func(clauseCase)) {
 	cases, exact := p.weighsExactly(reads, texts)
 	exact = exact && p.clauseWork.take(cases*work)
 	for _, r := range reads {
-		p.recordInClause(*r, max(work, len(texts[r].texts)))
+		p.recordInClause(*r, max(work, texts[r].work))
 	}
 	if !exact {
 		visit(caseOf(d, texts, 1))
@@ -81,8 +81,8 @@ func clauseReads(d *tree.ValueDraw) []*tree.Read {
 	return reads
 }
 
-// recordInClause records that a clause that takes work to weigh in one case makes read a. The
-// texts of a name bound to a filtered draw are never a pick to weigh reads together under.
+// recordInClause records that a clause makes read a, with work as its clauseWork. The texts of a
+// name bound to a filtered draw are never a pick to weigh reads together under.
 func (p poolCount) recordInClause(a tree.Read, work int) {
 	if a.Named().Values() != nil {
 		return
@@ -129,7 +129,7 @@ func eachCase(reads []*tree.Read, texts map[*tree.Read]nameTexts, odds float64, 
 		}
 		of := texts[reads[0]].texts
 		for i, t := range of {
-			one[reads[0]] = nameTexts{of[i : i+1], true}
+			one[reads[0]] = nameTexts{texts: of[i : i+1], listed: true}
 			take(reads[1:], odds*t.odds)
 		}
 	}

@@ -42,9 +42,6 @@ func (w *valueWalk) walk(n tree.Node, tail []string, weight float64, pre, suf st
 	if w.seen[n] {
 		return errors.New("the path reads itself")
 	}
-	if err := w.name.spend(1); err != nil {
-		return err
-	}
 	w.seen[n] = true
 	defer delete(w.seen, n)
 	return w.walkNode(n, tail, weight, pre, suf)
@@ -84,6 +81,9 @@ func (w *valueWalk) walkChoice(c *tree.Choice, tail []string, weight float64, pr
 // walkOneOf lists the values of tail into a draw of one of nodes, by the running total cum of their
 // weights, or evenly where cum is nil.
 func (w *valueWalk) walkOneOf(nodes []tree.Node, cum []float64, tail []string, weight float64, pre, suf string) error {
+	if err := w.name.spend(len(nodes)); err != nil {
+		return err
+	}
 	total, prev := float64(len(nodes)), 0.0
 	if cum != nil {
 		total = cum[len(cum)-1]
@@ -272,6 +272,9 @@ func (w *valueWalk) walkRows(t *tree.Table, parts []rowPart, weight float64, pre
 	if !known {
 		return fmt.Errorf("the load can't tell how often a draw reaches each row of %s", t.Rows().Segment())
 	}
+	if err := w.name.spend(rows.N); err != nil {
+		return err
+	}
 	total := rows.total()
 	for i := range rows.N {
 		r, rowWeight := rows.At(i)
@@ -294,7 +297,7 @@ func (w *valueWalk) walkRow(t *tree.Table, r int, parts []rowPart, weight float6
 		return err
 	}
 	if len(parts) > 1 {
-		err = w.name.spend(len(text) / joinedPerUnit)
+		err = w.name.spend((len(text) + len(parts)) / joinedPerUnit)
 	}
 	if err != nil {
 		return err
