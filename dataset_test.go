@@ -485,3 +485,23 @@ func TestAnEntrysMistakeQuotesItsTemplateAsWritten(t *testing.T) {
 		}
 	}
 }
+
+func TestAnEntrysMistakeNamesNoInternalRoot(t *testing.T) {
+	for _, tc := range []struct{ name, template, want string }{
+		{
+			"a level of the entry", `{ "output": "csv", "dataset": { "a": { "columns": { "id": "{.a.n.x}", "n": { "format": "{x}", "repeat": 2, "x": "1" } } } } }`,
+			`dataset.a.id: reference {.a.n.x}: the level "/dataset.a.n" carries a repeat, so a path cannot read one draw of it; read "/dataset.a.n" whole`,
+		},
+		{
+			"a folder of the entry", `{ "output": "csv", "dataset": { "auth.users": { "columns": { "id": "{..auth[1]}" } } } }`,
+			`dataset.auth.users.id: reference {..auth[1]}: dataset.auth is a folder, not a table, so it has no row to select`,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, _, err := writeEach(t, nil, tc.template)
+			if err == nil || errors.Is(err, ErrLoad) || !strings.HasSuffix(err.Error(), tc.want) {
+				t.Errorf("WriteEach = %v, want a mistake of the template ending %q", err, tc.want)
+			}
+		})
+	}
+}
