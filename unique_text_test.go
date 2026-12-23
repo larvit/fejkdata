@@ -106,6 +106,7 @@ func TestARunWarnsAboutEachUniqueColumnThatJoinsDrawnParts(t *testing.T) {
 		"a part that holds a seq":         {`{"format":"{p}{w}","p":{"format":"{v}{seq()}","v":["a","aa"]},"w":["a","aa"],"unique":true}`, false},
 		"one part in text":                {`{"format":"<{v where length 1}>","v":["a","b"],"unique":true}`, false},
 		"one part and a part of one text": {`{"format":"{v where length 1}{w}","v":["a","b"],"w":"x","unique":true}`, false},
+		"a part of equal items":           {`{"format":"{v where length 1}{w}","v":["a","b"],"w":["x","x"],"unique":true}`, false},
 		"parts without unique":            {strings.Replace(joined, `,"unique":true`, "", 1), false},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -129,6 +130,20 @@ func wantWarnings(t *testing.T, warnings []string, starts ...string) {
 	t.Helper()
 	if !slices.EqualFunc(warnings, starts, strings.HasPrefix) {
 		t.Errorf("warned %q, want a warning opening with each of %q", warnings, starts)
+	}
+}
+
+func TestUniqueColumnWeighsTheListedItemsOfAChoiceByTextBesideOneItCannotList(t *testing.T) {
+	equal := strings.Repeat(`"a",`, 400)
+	for name, c := range map[string]string{
+		"a read of the parent row": `"{/dataset.p.id}"`,
+		"a draw beside a seq":      `{"format":"{v}-{seq()}","v":["x","y"]}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			column := `{"format":"{w}","w":[` + equal + c + `],"unique":true}`
+			_, _, err := writeEach(t, nil, `{"output":"csv","dataset":{"p":{"columns":{"id":"{seq()}"},"repeat":2},"c":{"columns":{"n":`+column+`},"per":"p","repeat":20}}}`)
+			wantRefusal(t, err, "at most 1", "likeliest value")
+		})
 	}
 }
 
