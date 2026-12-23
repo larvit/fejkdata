@@ -1,10 +1,8 @@
 package fence
 
 import (
-	"strings"
-
+	"github.com/larvit/fejkdata/internal/engine/load"
 	"github.com/larvit/fejkdata/internal/engine/tree"
-	"github.com/larvit/fejkdata/internal/grammar"
 )
 
 // nameTexts is the texts a read of a name can print, each once, with the odds of it. It isn't
@@ -22,192 +20,44 @@ type nameText struct {
 	odds float64
 }
 
-// maxTextNodes bounds the nodes and rows that listing the texts of one read goes through.
+// maxTextNodes bounds the work of listing the texts of one read, in the unit load.ListNameTexts
+// counts: a node, a row or 64 bytes of joined text.
 const maxTextNodes = 1 << 16
 
 // textsOf lists the texts a, a read of a name, can print under the picks given. It lists none for a
-// name bound to a filtered draw.
+// name bound to a filtered draw. load.ListNameTexts lists them, and says which it can't list.
 func (p poolCount) textsOf(a tree.Read) nameTexts {
 	if a.Named().Values() != nil {
 		return nameTexts{}
 	}
-	l := textList{p: p, at: map[string]int{}, left: maxTextNodes}
 	read := newNameRead(a)
 	g := p.given.of(read)
-	l.p = p.ofGiven(a, g)
-	leaves, odds := g.leaves(a, read)
-	if !l.addNodes(leaves, odds, 1) || len(l.texts) == 0 {
+	leaves, leafOdds := g.leaves(a, read)
+	texts, odds, listed := load.ListNameTexts(leaves, leafOdds, nameRows{p.ofGiven(a, g)}, maxTextNodes)
+	if !listed || len(texts) == 0 {
 		return nameTexts{}
 	}
-	return nameTexts{l.texts, true}
+	of := make([]nameText, len(texts))
+	for i, text := range texts {
+		of[i] = nameText{text, odds[i]}
+	}
+	return nameTexts{of, true}
 }
 
-// textList is a listing under way. Its poolCount says how the read picks the rows its texts are in.
-type textList struct {
-	p     poolCount
-	texts []nameText
-	at    map[string]int // where each text is in texts
-	left  int            // the nodes and rows it may still go through
-}
+// nameRows is the load.NameRows of the read that poolCount counts.
+type nameRows struct{ poolCount }
 
-func (l *textList) add(text string, odds float64) {
-	at, seen := l.at[text]
-	if !seen {
-		at = len(l.texts)
-		l.at[text] = at
-		l.texts = append(l.texts, nameText{text: text})
-	}
-	l.texts[at].odds += odds
-}
+func (r nameRows) Under(a tree.Read) load.NameRows { return nameRows{r.of(a)} }
 
-// addNodes adds the texts of a draw of one of nodes, each by its weight, or evenly where weights is
-// nil. odds is the odds of the draw. Like each method that adds, it returns false where the texts
-// can't be listed.
-func (l *textList) addNodes(nodes []tree.Node, weights []float64, odds float64) bool {
-	total := 0.0
-	for i := range nodes {
-		total += weightOf(weights, i)
+func (r nameRows) RowsOf(t *tree.Table) (rows load.WeighedRows, known bool) {
+	if r.fixes(t) {
+		r.readFixed = true
+		return load.WeighedRows{}, false
 	}
-	for i, n := range nodes {
-		if !l.addNode(n, odds*weightOf(weights, i)/total) {
-			return false
-		}
+	if r.descent.first.how == givenRow && !t.RunWrote() {
+		under, weights := r.rowsUnder(t.Rows(), r.descent)
+		return load.WeighedRows{N: len(under), At: func(i int) (int, float64) { return under[i], weights[i] }}, true
 	}
-	return true
-}
-
-func (l *textList) addNode(n tree.Node, odds float64) bool {
-	if l.left--; l.left < 0 {
-		return false
-	}
-	switch n := n.(type) {
-	case *tree.Choice:
-		items, weights := drawnItems(n)
-		return l.addNodes(items, weights, odds)
-	case *tree.NullItem:
-		l.add("", odds)
-		return true
-	case *tree.Template:
-		return l.addTemplate(n, odds)
-	}
-	return l.addOfTable(n, odds)
-}
-
-// addOfTable adds the texts of n, a table, its row or its column.
-func (l *textList) addOfTable(n tree.Node, odds float64) bool {
-	switch n := n.(type) {
-	case *tree.Table:
-		return l.addNode(n.FormatTemplate(), odds)
-	case *tree.TableColumn:
-		return l.addColumn(n, odds)
-	case *tree.TableRow:
-		return l.addNode(n.Table().FormatTemplate(), odds)
-	}
-	return false
-}
-
-// addTemplate adds the texts of t where it prints one text, or one read of a path and nothing else.
-func (l *textList) addTemplate(t *tree.Template, odds float64) bool {
-	ops := t.Compiled().Ops()
-	switch {
-	case t.Repeat() == 0:
-		l.add("", odds)
-		return true
-	case t.Repeat() > 1:
-		return false
-	case len(ops) == 1 && ops[0].Token().Kind == grammar.PathRead:
-		return l.addPath(formatOf(t), &ops[0], odds)
-	}
-	var text strings.Builder
-	for _, o := range ops {
-		if o.Token().Kind != grammar.LiteralRun {
-			return false
-		}
-		text.WriteString(o.Token().Lit)
-	}
-	l.add(text.String(), odds)
-	return true
-}
-
-// addPath adds the texts o reads by path. In the format of table, a read of the table's own column
-// prints from the row the listing is in.
-func (l *textList) addPath(table *tree.Table, o *tree.Op, odds float64) bool {
-	reads := o.Alternatives()
-	if o.Draw() != nil {
-		return false
-	}
-	for _, a := range reads {
-		if !l.addRead(table, a, odds/float64(len(reads))) {
-			return false
-		}
-	}
-	return true
-}
-
-func (l *textList) addRead(table *tree.Table, a tree.Read, odds float64) bool {
-	if a.Kind() == tree.NamedRead || a.ReadsJoined() {
-		return false
-	}
-	if c := tableColumn(table, a); c != nil {
-		return l.addColumn(c, odds)
-	}
-	outer := l.p
-	defer func() { l.p = outer }()
-	l.p = outer.of(a)
-	return l.addNodes(a.Leaves(), a.LeafOdds(), odds)
-}
-
-func tableColumn(table *tree.Table, a tree.Read) *tree.TableColumn {
-	if table == nil {
-		return nil
-	}
-	return ownColumn(table, a)
-}
-
-// addColumn adds the texts of c's cells. The load doesn't know the row a run fixes, nor how often a
-// read lands on each row where it can only bound that.
-func (l *textList) addColumn(c *tree.TableColumn, odds float64) bool {
-	t := c.Table()
-	if l.p.fixes(t) {
-		l.p.readFixed = true
-		return false
-	}
-	rows, weights, weighed := l.rows(t)
-	l.left -= len(rows)
-	if !weighed || l.left < 0 {
-		return false
-	}
-	total := 0.0
-	for _, w := range weights {
-		total += w
-	}
-	for i, row := range rows {
-		if !l.addCell(c, row, odds*weights[i]/total) {
-			return false
-		}
-	}
-	return true
-}
-
-// rows is the rows of t the read can reach, with their weights.
-func (l *textList) rows(t *tree.Table) (rows []int, weights []float64, weighed bool) {
-	if l.p.descent.first.how == givenRow && !t.RunWrote() {
-		rows, weights = l.p.rowsUnder(t.Rows(), l.p.descent)
-		return rows, weights, true
-	}
-	weight, bounds := l.p.rowOdds(t)
-	for row := range t.Rows().Len() {
-		if w := weight(row); w > 0 {
-			rows, weights = append(rows, row), append(weights, w)
-		}
-	}
-	return rows, weights, !bounds
-}
-
-func (l *textList) addCell(c *tree.TableColumn, row int, odds float64) bool {
-	if cell := c.Table().CellTemplate(row, c.Index()); cell != nil {
-		return l.addNode(cell, odds)
-	}
-	l.add(c.Table().Rows().Cell(row, c.Index()), odds)
-	return true
+	weight, bounds := r.rowOdds(t)
+	return load.WeighedRows{N: t.Rows().Len(), At: func(row int) (int, float64) { return row, weight(row) }}, !bounds
 }

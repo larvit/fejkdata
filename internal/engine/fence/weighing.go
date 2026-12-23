@@ -34,8 +34,8 @@ type weighing struct {
 	// children is the rows of a table under each row of its parent table, for each table a count
 	// read from a given row.
 	children map[*tree.Rows][][]int
-	// clauseWork is what is left of maxClauseWork.
-	clauseWork int
+	// clauseWork is the work that where clauses may still take in this phase of the count.
+	clauseWork clauseBudget
 }
 
 // startAlone starts the count of n from no reads of names. It returns the reads made before, which
@@ -88,7 +88,7 @@ func (w *weighing) weighsCertain(read nameRead) bool {
 // weigh as certain.
 func (w *weighing) besideClause(read nameRead) bool {
 	return w.names != nil && w.given.of(read) == nil && slices.ContainsFunc(w.names.order, func(earlier nameRead) bool {
-		return earlier.b == read.b && (earlier.inClause() || read.inClause())
+		return earlier.b == read.b && (earlier.inClause || read.inClause)
 	})
 }
 
@@ -130,19 +130,18 @@ type namesRead struct {
 // nameRead is a read of a name's pick, or of one member of a unique draw. levels is the levels of
 // the pick it passes. draws is the deepest of them where it draws, or len(levels) where its leaf
 // renders a draw below them all; up is the deepest where it steps up to a parent row. Each is -1
-// where the read does neither. clauseWork is 0 for a read that prints. For a read a where clause
-// makes, it is the work of weighing the clause in one case, that of every clause that makes
-// the same read added up, maxClauseWork at most.
+// where the read does neither. inClause is whether a where clause makes the read; any other read
+// prints. clauseWork is the work of weighing that clause in one case, that of every clause that
+// makes the same read added up, maxClauseWork at most.
 type nameRead struct {
 	a          tree.Read
 	b          *tree.NameBinding
 	member     int
 	levels     []tree.PickKey
 	draws, up  int
+	inClause   bool
 	clauseWork int
 }
-
-func (read nameRead) inClause() bool { return read.clauseWork > 0 }
 
 func newNameRead(a tree.Read) nameRead {
 	draws := deepest(a, tree.StepDraw)
@@ -193,7 +192,7 @@ func (read nameRead) within(earlier nameRead) bool {
 // and member: where neither prints for the other. A read that a where clause makes doesn't
 // print anything.
 func (read nameRead) sharesPick(earlier nameRead) bool {
-	return read.inClause() || earlier.inClause() || !read.within(earlier)
+	return read.inClause || earlier.inClause || !read.within(earlier)
 }
 
 // keeps is whether the pick keeps, where whole lands, a draw that read takes below that level, so
@@ -217,7 +216,7 @@ func sharedLevels(a, b []tree.PickKey) int {
 }
 
 func (read nameRead) same(other nameRead) bool {
-	return read.b == other.b && read.member == other.member && read.inClause() == other.inClause() && slices.Equal(read.levels, other.levels)
+	return read.b == other.b && read.member == other.member && read.inClause == other.inClause && slices.Equal(read.levels, other.levels)
 }
 
 // covers is whether an earlier read weighs read as certain. Both must print: a read that a where

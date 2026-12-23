@@ -45,7 +45,8 @@ type pooled struct {
 }
 
 func newPoolCount(weigh bool) poolCount {
-	w := &weighing{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}, weigh: weigh, clauseWork: maxClauseWork}
+	w := &weighing{memo: map[pooled]Pool{}, inside: map[tree.Node]bool{}, weigh: weigh}
+	w.clauseWork.startPhase()
 	if weigh {
 		w.names = &namesRead{recorded: map[pooled][]nameRead{}}
 	}
