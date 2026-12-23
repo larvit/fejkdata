@@ -152,16 +152,26 @@ func rendersADraw(n tree.Node) bool {
 
 // within is whether read weighs as certain beside earlier, an earlier read of its name and member.
 // A pick keeps one draw per level, so two reads print from the draws of the levels they share. read
-// weighs as certain where earlier printed whole a level read passes or lands on, and read draws no
-// row below that level: a row prints no row linked under it. A read that lands
-// on a table's row or cell weighs as certain too where it draws only at levels both pass, and
-// earlier read on from the last of them rather than step up from it to a parent row: earlier then
-// printed a value of the row read prints from. A read whose leaf renders a draw is never certain
-// so, since it draws below the levels it passes. Weighing read as certain can only raise the share
-// its pool's likeliest values hold. Any other read weighs as a draw of its own.
+// weighs as certain where earlier lands where read does, or lands on a level read passes and keeps
+// a draw read takes below it. A read that lands on a table's row or cell weighs as certain too
+// where it draws only at levels both pass, and earlier read on from the last of them rather than
+// step up from it to a parent row: earlier then printed a value of the row read prints from. A
+// read whose leaf renders a draw is never certain so, since it draws below the levels it passes.
+// Weighing read as certain can only raise the share its pool's likeliest values hold. Any other
+// read weighs as a draw of its own.
 func (read nameRead) within(earlier nameRead) bool {
 	shared := sharedLevels(read.levels, earlier.levels)
-	return shared == len(earlier.levels) && deepest(read.a, tree.StepDraw) < shared || read.draws < shared && earlier.up < shared-1
+	printsWithin := shared == len(earlier.levels) && (shared == len(read.levels) || earlier.keeps(read))
+	readsOn := read.draws < shared && earlier.up < shared-1
+	return printsWithin || readsOn
+}
+
+// keeps is whether the pick keeps, where whole lands, a draw that read takes below that level, so
+// that whole prints it. whole lands on a level read passes. The pick keeps a draw of a template's
+// read only where a read of the name addresses it, so a field the whole read's format doesn't
+// print is kept apart.
+func (whole nameRead) keeps(read nameRead) bool {
+	return read.b.Slots().Keeps(whole.a.LeafSlot(), read.a.Slots()[len(whole.levels):])
 }
 
 // sharedLevels is how many levels a and b share from the start. Each level extends the one before

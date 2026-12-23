@@ -85,13 +85,13 @@ func sharesOnlyASelectedRow(guide nameRead, level int) bool {
 	return shares(tree.StepSelect) && !shares(tree.StepDraw)
 }
 
-// printedWhole is the reads of group that pass a level another read of group prints whole, and draw
-// no row below it.
+// printedWhole is the reads of group that pass the level another read of group lands on, where
+// that read keeps a draw they take below it.
 func printedWhole(group []nameRead) []nameRead {
 	var passing []nameRead
 	for _, read := range group {
 		if slices.ContainsFunc(group, func(whole nameRead) bool {
-			return len(whole.levels) < len(read.levels) && sharedLevels(whole.levels, read.levels) == len(whole.levels) && deepest(read.a, tree.StepDraw) < len(whole.levels)
+			return len(whole.levels) < len(read.levels) && sharedLevels(whole.levels, read.levels) == len(whole.levels) && whole.keeps(read)
 		}) {
 			passing = append(passing, read)
 		}
@@ -131,13 +131,10 @@ func lastShared(reads []nameRead) (guide nameRead, level int, exact bool) {
 // pass down to g's level. It sets g's table where the picks are rows, and is nil where the load
 // takes no pick as given.
 func (p poolCount) picksOf(g *given, reads []nameRead, exact bool, budget int) []pick {
-	steps := g.guide.a.Steps()
-	at := slices.IndexFunc(steps, func(s tree.PathStep) bool {
-		return s.Kind == tree.StepDraw && s.At == g.guide.a.Bound() && s.From != nil
-	})
-	if at >= 0 {
-		g.from, g.drawn = steps[at].From, steps[at].At
-		return p.rowPicks(g, reads, descentOf(steps[:at+1]), budget)
+	if steps := nameDraw(reads); steps != nil {
+		draw := steps[len(steps)-1]
+		g.from, g.drawn = draw.From, draw.At
+		return p.rowPicks(g, reads, descentOf(steps), budget)
 	}
 	if !exact || slices.ContainsFunc(reads, func(read nameRead) bool { return read.a.LeafItems() == nil || deepest(read.a, tree.StepDraw) >= 0 }) {
 		return nil
@@ -145,12 +142,26 @@ func (p poolCount) picksOf(g *given, reads []nameRead, exact bool, budget int) [
 	return itemPicks(g, budget)
 }
 
+// nameDraw is the steps of a read of reads down to the draw of the name's row, or nil where the
+// name draws no row. A read of the name whole takes no step, so another read gives the draw.
+func nameDraw(reads []nameRead) []tree.PathStep {
+	for _, read := range reads {
+		steps, bound := read.a.Steps(), read.a.Bound()
+		if at := slices.IndexFunc(steps, func(s tree.PathStep) bool {
+			return s.Kind == tree.StepDraw && s.At == bound && s.From != nil
+		}); at >= 0 {
+			return steps[:at+1]
+		}
+	}
+	return nil
+}
+
 // rowPicks is a pick for each row of g.held a draw can pick, by the odds a draw down d, the name's
 // draw of its row, picks it or a row under it. It sets g.held, and is nil where no table's row
 // leaves the reads nothing to share, where a run wrote the name's table, and where the rows are
 // more than budget.
 func (p poolCount) rowPicks(g *given, reads []nameRead, d descent, budget int) []pick {
-	if redrawTogether(reads, g.drawn+1) {
+	if g.redrawTogether(reads) {
 		return nil
 	}
 	g.held = g.tableHeld(reads)
@@ -173,7 +184,7 @@ func (g *given) tableHeld(reads []nameRead) *tree.Rows {
 	var down []*tree.Rows
 	held, lowest := g.from, true
 	for i, read := range reads {
-		steps := read.a.Steps()
+		steps := g.stepsOf(read.a)
 		last, table := lastRowAfter(steps, drawAt(steps, g.drawn, g.from))
 		switch {
 		case steps[last].Kind == tree.StepParent:
@@ -223,20 +234,36 @@ func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
 	return weights, bounds
 }
 
-// redrawTogether is whether two of reads that step down after a step up to a parent row share
-// more than shared levels. A step down after a step up is drawn once for each level, so two such
-// reads may print from one draw that the name's row doesn't fix. The draw that follows a step up
-// alone is of the parent row, which the name's row fixes.
-func redrawTogether(reads []nameRead, shared int) bool {
-	redraws := func(read nameRead) bool { return read.up >= 0 && deepest(read.a, tree.StepChild) >= read.up }
+// redrawTogether is whether two of reads print from one row that a step down draws after a step
+// up to a parent row, past the name's draw. Such a row is drawn once for its level, so the two may
+// print from one draw that the name's row doesn't fix. Two reads that share only the levels before
+// it read rows the name's row fixes.
+func (g *given) redrawTogether(reads []nameRead) bool {
 	for j, later := range reads {
 		for _, earlier := range reads[:j] {
-			if redraws(later) && redraws(earlier) && sharedLevels(later.levels, earlier.levels) > shared {
+			if at := g.redrawAt(earlier); at >= 0 && sharedLevels(later.levels, earlier.levels) > at {
 				return true
 			}
 		}
 	}
 	return false
+}
+
+// redrawAt is the level of the first row that read draws by a step down after a step up, past the
+// name's draw, or -1 where it draws none so. A draw that follows a step up alone is of the parent
+// row, which the name's row fixes.
+func (g *given) redrawAt(read nameRead) int {
+	steps := g.stepsOf(read.a)
+	steps = steps[drawAt(steps, g.drawn, g.from)+1:]
+	up := slices.IndexFunc(steps, func(s tree.PathStep) bool { return s.Kind == tree.StepParent })
+	if up < 0 {
+		return -1
+	}
+	down := slices.IndexFunc(steps[up:], func(s tree.PathStep) bool { return s.Kind == tree.StepChild })
+	if down < 0 {
+		return -1
+	}
+	return steps[up+down+1].At
 }
 
 // weightedPicks is a pick for each row whose weight is above 0, with its share of the weights, or
@@ -263,14 +290,13 @@ func weightedPicks(weights []float64, budget int) []pick {
 // g's level, by the odds of the guide's leaves under it, or nil where they are more than budget.
 func itemPicks(g *given, budget int) []pick {
 	var picks []pick
-	a := g.guide.a
-	for i, items := range a.LeafItems() {
-		down := slices.DeleteFunc(slices.Clone(items), func(item tree.DrawnItem) bool { return item.Level > g.level })
+	for _, leaf := range drawnLeaves(g.guide.a, g.level+1) {
+		down := above(leaf.items, g.level+1)
 		at := slices.IndexFunc(picks, func(k pick) bool { return slices.Equal(k.items, down) })
 		if at < 0 {
 			at, picks = len(picks), append(picks, pick{items: down})
 		}
-		picks[at].odds += a.LeafOdds()[i]
+		picks[at].odds += leaf.odds
 	}
 	picks = slices.DeleteFunc(picks, func(k pick) bool { return k.odds <= 0 })
 	if len(picks) > budget {
