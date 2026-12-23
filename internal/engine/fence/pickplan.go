@@ -294,11 +294,13 @@ type chain struct {
 }
 
 // chains is the chains read draws past its name's row. A step down that follows a step up starts a
-// chain, as the first step down does: a draw then draws afresh under the row stepped up to.
+// chain, as the first step down does: a draw then draws afresh under the row stepped up to. The
+// steps before the level the name holds bind the name, and every read of the name shares those.
 func chains(read nameRead) []chain {
 	var out []chain
 	fresh := true
-	for _, s := range ownSteps(read) {
+	binds := func(s tree.PathStep) bool { return s.At < read.a.Bound() }
+	for _, s := range slices.DeleteFunc(slices.Clone(read.a.Steps()), binds) {
 		switch s.Kind {
 		case tree.StepParent:
 			fresh = true
@@ -315,20 +317,6 @@ func chains(read nameRead) []chain {
 		}
 	}
 	return out
-}
-
-// ownSteps is the steps read takes from its name's row. The steps before them bind the name, and
-// every read of the name shares those: they end at the level the name holds, where no step of
-// theirs steps up or down.
-func ownSteps(read nameRead) []tree.PathStep {
-	steps, bound := read.a.Steps(), read.a.Bound()
-	at := slices.IndexFunc(steps, func(s tree.PathStep) bool {
-		return s.At >= bound && (s.Kind == tree.StepChild || s.Kind == tree.StepParent)
-	})
-	if at < 0 {
-		return nil
-	}
-	return steps[at:]
 }
 
 // meets is whether c and other, chains of two reads that share the level c starts at, draw a row
