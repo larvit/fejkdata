@@ -55,7 +55,7 @@ class Result(typing.Generic[_T]):
 	error: FejkdataError | None
 
 
-class _Refused(Exception):  # noqa: N818 it carries the error a call returns, and is none itself
+class _Refused(Exception):
 	"""A run the CLI refused: the error the call returns, and what the CLI warned about before it."""
 
 	def __init__(self, error: FejkdataError, warnings: list[str]) -> None:
