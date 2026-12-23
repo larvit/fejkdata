@@ -359,7 +359,7 @@ func (a Pool) times(b Pool) Pool {
 
 const (
 	repeatsJoined   = "joins several drawn parts, which may join to one text in two rows"
-	repeatsUnlisted = "prints more text than the load compares, so two of its values may be one text"
+	repeatsUnlisted = "prints more text than the load compares, and two of its values may be one text"
 )
 
 // repeatsBeside is Pool's Repeats for a and b printed side by side.
@@ -396,8 +396,8 @@ func (p poolCount) countTemplate(t *tree.Template) Pool {
 	return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
 }
 
-// countOpsBeside counts what ops print beside v. fixed holds the text of each op that always prints
-// the same one, by the op's body. printed is the texts of the last of the others that prints, or
+// countOpsBeside counts what ops print beside v. fixed holds the text of each of several ops that
+// always prints the same one, by the op's body: an op alone keeps its list, which tells a null. printed is the texts of the last of the others that prints, or
 // v's where none does.
 func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed textList, fixed map[string]string) {
 	printed, fixed = v.texts, map[string]string{}
@@ -408,7 +408,7 @@ func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed text
 		if tok.Kind == grammar.NameBind {
 			continue
 		}
-		if text, always := part.always(); always {
+		if text, always := part.always(); always && len(ops) > 1 {
 			fixed[tok.Body] = text
 			continue
 		}
