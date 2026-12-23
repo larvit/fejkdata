@@ -7,7 +7,8 @@ import (
 )
 
 // maxPicks bounds the picks a weighing takes as given at once, and so the times it counts a node
-// again: a node is counted once for each pick of each name whose reads it weighs together.
+// again: a node is counted once for each combination of a pick of each name whose reads it weighs
+// together.
 const maxPicks = 1 << 16
 
 // given is how a weighing counts the reads of one name, or of one member of a unique draw, together.
@@ -150,7 +151,7 @@ func (g *given) stepsOf(a tree.Read) []tree.PathStep {
 	return a.Steps()
 }
 
-// rowSteps is steps, whose step at at draws the name's row, as g's row leaves them. The steps up
+// rowSteps is steps as g's row leaves them, where steps[at] draws the name's row. The steps up
 // or down that follow that draw end at a row of one table. Where that table is g's or one above
 // it, g's row fixes the row, and a selector of it stands for the steps down to it. Where it isn't,
 // the selector is of the last table above it whose row g's row fixes, and one step down draws from
@@ -167,9 +168,9 @@ func (g *given) rowSteps(steps []tree.PathStep, at int) []tree.PathStep {
 	return append(out, steps[last+1:]...)
 }
 
-// lastRowAfter is the table of the row that steps reach from the draw at at, by the steps up that
-// follow it, or by the steps down that do, each a step down and the draw of a row under the row
-// before it. last is the index of the last of those steps, at where none follows.
+// lastRowAfter follows the steps after steps[at], which draws the name's row. They are steps up,
+// or pairs of a step down and the draw of a row under the row before. table is the table of the
+// row they end at. last is the index of the last of them, or at itself where none follows.
 func lastRowAfter(steps []tree.PathStep, at int) (last int, table *tree.Rows) {
 	last, table = at, steps[at].From
 	for last+1 < len(steps) && steps[last+1].Kind == tree.StepParent {
@@ -238,10 +239,10 @@ func (w *weighing) memoOf(key pooled) map[pooled]Pool {
 	return w.memo
 }
 
-// jointly is the count of n, which alone is with each read of a name weighed alone: counted again
-// under each pick of the names whose reads print from one draw, where n is the node the weighing
-// started from. A node counted inside it keeps its count alone, since the outermost count has made
-// every read of every name by then.
+// jointly counts n again under each pick of the names whose reads print from one draw, where n is
+// the node the weighing started from. The pool alone is n's count with each read weighed by
+// itself. A node counted inside that count keeps the pool alone, since the outermost count has
+// made every read of every name by then.
 func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone

@@ -64,8 +64,8 @@ func CountPool(n tree.Node) Pool { return newPoolCount(false).count(n) }
 // earlier members take. A where clause that reads a length end from a name, or leaves out the texts
 // that hold a name's text, weighs every text it may print and its fallback evenly. A later read of
 // a name weighs as certain where it draws only what earlier reads of the name drew. Reads of one
-// name that draw at different levels are weighed together, as given says, or as a bound where the
-// load takes no pick as given. Weighing a where clause evenly can spread the paths more evenly than a
+// name that draw at different levels are weighed together, as the type given's doc says, or as a bound where the
+// load follows no pick. Weighing a where clause evenly can spread the paths more evenly than a
 // draw does, and make the likeliest paths hold less of a draw than they do.
 func WeighPool(n tree.Node) Pool {
 	return newPoolCount(true).count(n)
@@ -853,6 +853,7 @@ func (p poolCount) rowOdds(t *tree.Table) (weight func(row int) float64, bounds 
 //
 //	drawnWhole  its own weight in its table
 //	selected    1 for the selector's row, 0 for every other
+//	givenRow    as selected: 1 for the given row, 0 for every other
 //	steppedUp   the weights of the rows under it in d.first.from, the table first stepped up from
 //	unweighed   1 for every row, a bound, so bounds is set
 func lineWeights(rows *tree.Rows, d descent) (weights []float64, bounds bool) {
@@ -873,7 +874,7 @@ func lineWeights(rows *tree.Rows, d descent) (weights []float64, bounds bool) {
 	return weights, bounds
 }
 
-// firstWeights weighs each row of rows as the first row of a line: 1 for the row a selector picks,
+// firstWeights weighs each row of rows as the first row of a line: 1 for the row a selector picks or a given holds,
 // the weights of the rows under it for a row stepped up to, and its own weight for a row drawn over
 // the table. Any other row weighs 1, a bound.
 func firstWeights(rows *tree.Rows, first firstRow) (weights []float64, bounds bool) {
