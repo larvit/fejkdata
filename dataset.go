@@ -120,7 +120,8 @@ func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake f
 }
 
 // entryError is a mistake in an entry written inline: the template's, so it matches no ErrLoad. Its
-// text spells the place of each such entry dataset.<name>, as a template's reference does.
+// text spells the place of each such entry, and of a folder of them, dataset.<name>, as a template's
+// reference does.
 type entryError struct {
 	error
 	inline map[string]string // the run's entries written inline, by category
@@ -128,11 +129,21 @@ type entryError struct {
 
 func (e entryError) Error() string {
 	return mistakes.Spell(e.error, func(at mistakes.Place) string {
-		if _, ok := e.inline[at.Root]; !ok {
+		if !e.holds(at.Root) {
 			return at.String()
 		}
 		return "dataset" + strings.TrimPrefix(at.Root, runplan.EntryRoot) + at.Within
 	})
+}
+
+// holds reports whether category is an entry written inline or a folder of one, as auth is of auth.users.
+func (e entryError) holds(category string) bool {
+	for entry := range e.inline {
+		if entry == category || strings.HasPrefix(entry, category+".") {
+			return true
+		}
+	}
+	return false
 }
 
 func (e entryError) Is(target error) bool { return target != ErrLoad && errors.Is(e.error, target) }

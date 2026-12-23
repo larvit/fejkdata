@@ -3,6 +3,7 @@ package mistakes
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -55,6 +56,28 @@ func (p Place) ErrorAfter(lead string) error {
 	return &PlacedError{Place: p, lead: lead, rest: errors.New("")}
 }
 
+// Name is p as words of a mistake that is elsewhere, for the %w of its text: Spell spells p there,
+// and In doesn't ask it. The text before the %w must not hold p's words, since Spell takes the first match.
+func (p Place) Name() error { return placeName{place: p} }
+
+// Quoted is Name with lead before p, and both quoted as %q quotes a string.
+func (p Place) Quoted(lead string) error { return placeName{place: p, lead: lead, quoted: true} }
+
+type placeName struct {
+	place  Place
+	quoted bool
+	lead   string // before place in the quotes
+}
+
+func (n placeName) Error() string { return n.spelled(Place.String) }
+
+func (n placeName) spelled(spell func(Place) string) string {
+	if n.quoted {
+		return strconv.Quote(n.lead + spell(n.place))
+	}
+	return spell(n.place)
+}
+
 // Prefix puts p and ": " before each mistake err joins, as the function Prefix does a label.
 func (p Place) Prefix(err error) error {
 	return prefixEach(err, func(err error) error { return p.Errorf(": %w", err) })
@@ -87,8 +110,11 @@ func In(err error, match func(Place) bool) bool {
 // Spell is err's text with each place in it spelled by spell. Words that only look like a place,
 // such as those of a template the text quotes, stay as they are.
 func Spell(err error, spell func(Place) string) string {
-	if placed, ok := err.(*PlacedError); ok {
-		return placed.lead + spell(placed.Place) + Spell(placed.rest, spell)
+	switch e := err.(type) {
+	case *PlacedError:
+		return e.lead + spell(e.Place) + Spell(e.rest, spell)
+	case placeName:
+		return e.spelled(spell)
 	}
 	text, spelled := err.Error(), ""
 	for _, inner := range wrapped(err) {
