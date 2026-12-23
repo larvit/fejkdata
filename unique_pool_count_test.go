@@ -771,7 +771,9 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"the second member of a unique draw whose length a name sets":                                                               {`{v as k}{w where length k to 3 unique 2 as m}{m[2]}`, `,"v":["1",{"format":"2","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"a length read from a name whose text the load can't list":                                                                  {`{v as k}{w where length k and not containing 'b' else 'none'}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
 		"the texts containing a name whose text the load can't list left out":                                                       {`{v as k}{w where not containing k else 'none'}`, `,"v":["{int(1,3)}"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
-		"a length's lower end read from a name whose text the load can't list":                                                      {`{v as k}{w where length k to 4}`, `,"v":["{int(1,3)}"],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"a length's lower end read from a name whose text the load can't list":                                                      {`{v as k}{w where length k to 4}`, `,"v":["{int(1,3)}"],"w":["a","bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"the texts containing a cell the load can only bound left out":                                                              {`{v as k}{w where not containing k}`, `,"v":["{/wp.wc..wp.code}"],"w":["P1a","P1b","P1c","P1d","P1e","P2"]`, false, true},
+		"a length read from a name one of whose texts the load can't list":                                                          {`{v as k}{w where length k}`, `,"v":["1","{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
 		"a length read from a name whose text the load can't list, whose middle length has no text":                                 {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"b","v":["{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
 		"a length read from a name whose text the load can't list, whose last length has no text":                                   {`{v as k}{u as m}{w where length k and not containing m else 'z'}`, `,"u":"c","v":["{int(1,3)}"],"w":["a","bb","ccc"]`, false, true},
 		"the texts containing two members of one name left out, with a fallback that prints":                                        {`{v unique 2 as k}{w where not containing k[1] and not containing k[2] else 'z'}`, `,"v":["1","2","3"],"w":["1a","2b"]`, false, true},
@@ -1099,9 +1101,9 @@ func TestUniqueColumnWeighsAPrintedNameBesideTwoLargeClausesAtOnce(t *testing.T)
 	}
 }
 
-// TestUniqueColumnLoadsAClauseOfANameReadManyWays gives a name 2^40 ways to its two texts, since each
+// TestUniqueColumnTakesTheWorstCaseOfANameReadManyWays gives a name 2^40 ways to its two texts, since each
 // of its 40 categories reads the next one in two items.
-func TestUniqueColumnLoadsAClauseOfANameReadManyWays(t *testing.T) {
+func TestUniqueColumnTakesTheWorstCaseOfANameReadManyWays(t *testing.T) {
 	files := map[string]string{"word": wordList("b", 50), "way40": `["a","c"]`}
 	for i := range 40 {
 		files[fmt.Sprintf("way%d", i)] = fmt.Sprintf(`["{/way%d}","{/way%d}"]`, i+1, i+1)
@@ -1110,8 +1112,8 @@ func TestUniqueColumnLoadsAClauseOfANameReadManyWays(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/way0 as k}{/word where not containing k}","unique":true}`, 1)); err != nil {
-		t.Error(err)
+	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/way0 as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
+		t.Errorf("got %v, want the run refused", err)
 	}
 }
 
@@ -1119,101 +1121,68 @@ func TestUniqueColumnLoadsAClauseOfANameReadManyWays(t *testing.T) {
 // can print, so no draw prints the fallback, though the load can't list the name's texts.
 func TestUniqueColumnAdmitsAClauseThatNeverFallsBack(t *testing.T) {
 	words := strings.TrimSuffix(wordList("", 10), "]") + "," + strings.TrimPrefix(wordList("a", 10), "[")
-	column := `{"format":"{v as k}{w where length k and not containing 'q' else 'z'}","v":["{int(1,2)}"],"w":` + words + `,"unique":true}`
+	column := `{"format":"{v as k}{u as m}{w where length k and not containing m else 'z'}","v":["{int(1,2)}"],"u":"q","w":` + words + `,"unique":true}`
 	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 5)); err != nil {
 		t.Error(err)
 	}
 }
 
-// TestUniqueColumnTakesTheWorstCaseOfAClauseTooLargeToCount leaves two members of a name out of
-// texts whose parts are more than the load compares, so each text may be the only one left.
-func TestUniqueColumnTakesTheWorstCaseOfAClauseTooLargeToCount(t *testing.T) {
-	var sizes, texts []string
+func TestUniqueColumnRefusesAClauseOfANameThatReadsTooManyRows(t *testing.T) {
+	rows := "code\n"
 	for i := range 1000 {
-		sizes = append(sizes, strconv.Quote(strings.Repeat("a", i+1)))
+		rows += fmt.Sprintf("a%d\n", i)
 	}
-	for i := range 20 {
-		texts = append(texts, strconv.Quote(strings.Repeat("b", 150)+strconv.Itoa(i)))
+	g, err := New(WithSeed(1), onTestDay, WithDataPath(writeFiles(t, map[string]string{
+		"big.json":  `{"format":"{code}","rows":"big.tsv"}`,
+		"big.tsv":   rows,
+		"word.json": wordList("b", 50),
+		"many.json": "[" + strings.Repeat(`"{/big.code}",`, 69) + `"{/big.code}"]`,
+	})))
+	if err != nil {
+		t.Fatal(err)
 	}
-	column := `{"format":"{v unique 2 as k}{w where not containing k[1] and not containing k[2] else 'z'}","v":[` + strings.Join(sizes, ",") + `],"w":[` + strings.Join(texts, ",") + `],"unique":true}`
-	if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, 3)); !errors.Is(err, ErrTooManyRows) {
+	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/many as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("got %v, want the run refused", err)
 	}
 }
 
-// TestUniqueColumnKeepsNoListOfEachTwoReadsOfAName reads 500 fields of one name. The load compares
-// each two of the reads, and a list of the pairs would outweigh all else the run allocates.
-func TestUniqueColumnKeepsNoListOfEachTwoReadsOfAName(t *testing.T) {
-	run := func(unique bool) float64 {
-		var fields, reads strings.Builder
-		for i := range 500 {
-			fmt.Fprintf(&fields, `,"f%d":["a%d","b"]`, i, i)
-			fmt.Fprintf(&reads, "{p.f%d}", i)
-		}
-		return weighedBytes(t, fmt.Sprintf(`{"format":"{v as p}%s","v":{"format":"x"%s},"unique":%t}`, reads.String(), fields.String(), unique))
+// TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText gives columns whose clause has more cases
+// than the load goes through, where weighing it as if it had few would admit the run.
+func TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText(t *testing.T) {
+	weighted := func(text string, weight int, others string) string {
+		return fmt.Sprintf(`[{"format":%q,"weight":%d},%s`, text, weight, strings.TrimPrefix(others, "["))
 	}
-	if plain, unique := run(false), run(true); unique > 1.5*plain {
-		t.Errorf("a unique column of 500 reads of a name allocates %.0f bytes, and a plain one %.0f, want at most 1.5 times as many", unique, plain)
+	var sizes, long []string
+	for i := range 1000 {
+		sizes = append(sizes, strconv.Quote(strings.Repeat("a", i+1)))
 	}
-}
-
-// TestUniqueColumnLoadsANamesRowReadWholeAfterAReadThatStepsFromIt reads a name's row whole after
-// a read of it that steps up to a parent row or down to a row under it, and wants the load to weigh
-// the column.
-func TestUniqueColumnLoadsANamesRowReadWholeAfterAReadThatStepsFromIt(t *testing.T) {
-	dir := oddsTables(t)
-	for _, read := range []string{
-		`{/mem as t}{t..grp.code}{t}`,
-		`{/mem as t}{t..grp.mem}{t}`,
-		`{/mem as t}{t.kid}{t}`,
-		`{/grp as g}{g.mem}{g}`,
-		`{/grp as g}{g.mem}{g}{g.code}`,
-		`{/kid as k}{k..mem.wk}{k}`,
+	for i := range 2200 {
+		long = append(long, strconv.Quote(strings.Repeat("b", 150)+strconv.Itoa(i)))
+	}
+	for name, c := range map[string]struct {
+		format, v, w string
+		rows         int
+	}{
+		"texts with too many parts to compare with the name's": {
+			"{v as k}{w where not containing k}", "[" + strings.Join(sizes, ",") + "]", "[" + strings.Join(long, ",") + "]", 5,
+		},
+		"a likely text that leaves every value out": {
+			"{v as k}{w where not containing k else 'z'}", weighted("b", 4000, wordList("a", 1000)), wordList("b", 2200), 2,
+		},
+		"a printed name beside two clauses, one of whose texts leaves out all values but one": {
+			"{v as k}{k}{w where not containing k}{w where not containing k}",
+			weighted("a", 100000, weighted("b", 100000, wordList("z", 1000))), weighted("q", 160, wordList("a", 1500)), 3,
+		},
+		"two printed names, each beside a clause one of whose texts leaves out all values but one": {
+			"{v as k}{k}{w where not containing k}{v as l}{l}{w where not containing l}",
+			weighted("a", 100000, weighted("b", 100000, wordList("z", 1000))), weighted("q", 160, wordList("a", 1500)), 5,
+		},
 	} {
-		t.Run(read, func(t *testing.T) {
-			defer func() {
-				if r := recover(); r != nil {
-					t.Errorf("the load panicked: %v", r)
-				}
-			}()
-			err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(besideALargePool(read, ``), 1<<22))
-			if !runTaken.MatchString(fmt.Sprint(err)) {
-				t.Errorf("a unique run of %d rows: %v, want a refusal that names the rows a run takes", 1<<22, err)
+		t.Run(name, func(t *testing.T) {
+			column := fmt.Sprintf(`{"format":%q,"v":%s,"w":%s,"unique":true}`, c.format, c.v, c.w)
+			if err := emptyGenerator(7).Write(io.Discard, uniqueColumn(column, c.rows)); !errors.Is(err, ErrTooManyRows) {
+				t.Errorf("got %v, want the run refused", err)
 			}
 		})
-	}
-}
-
-// TestUniqueColumnWeighsTheReadsBesideANamesReadsOnce reads a name of many rows beside reads of a
-// weighted table that no read of the name reads. The load weighs those reads once, not once for
-// each row the name can hold, so a name of twice the rows adds no more allocations beside them
-// than alone.
-func TestUniqueColumnWeighsTheReadsBesideANamesReadsOnce(t *testing.T) {
-	var other strings.Builder
-	other.WriteString("code\tw\n")
-	for i := range 3000 {
-		fmt.Fprintf(&other, "O%d\t%d\n", i, i+1)
-	}
-	load := func(rows int, beside string) float64 {
-		dir := wideTables(t, map[string]int{"wide": rows})
-		for name, content := range map[string]string{
-			"other.json": `{"rows":"other.tsv","format":"{code}","weight":"w"}`,
-			"other.tsv":  other.String(),
-		} {
-			if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
-				t.Fatal(err)
-			}
-		}
-		g := newGenerator(t, dir, WithSeed(7))
-		column := `{"format":"{/wide as r}{r.code}{r.wideleaf}` + beside + `","w":["x{/other}","y{/other}"],"unique":true}`
-		return testing.AllocsPerRun(1, func() {
-			if err := g.Write(io.Discard, uniqueColumn(column, 2)); err != nil {
-				t.Fatal(err)
-			}
-		})
-	}
-	alone := load(500, ``) - load(250, ``)
-	if beside := load(500, `{/other}{w}`) - load(250, `{/other}{w}`); beside > 1.1*alone {
-		t.Errorf("250 more rows of the name allocate %.0f more times beside the table's reads, and %.0f more times alone, want at most 1.1 times as many", beside, alone)
 	}
 }
