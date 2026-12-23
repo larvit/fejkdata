@@ -505,6 +505,15 @@ func oddsTables(t *testing.T) string {
 		"town.tsv":            "name\tregion\na1\tA\nb1\tB\nb2\tB\nb3\tB\nb4\tB\nb5\tB\nb6\tB\nb7\tB\nb8\tB\nb9\tB\n",
 		"post.json":           `{"rows":"post.tsv","format":"{slugify(name)}{code}","parent":"region"}`,
 		"post.tsv":            "name\tcode\tregion\na\t1\tA\nb\t2\tB\nc\t3\tB\nd\t4\tB\n",
+		"duplex.json":         `{"rows":"duplex.tsv","format":"{one}{two}","key":"code","weight":"w"}`,
+		"duplex.tsv":          "code\tone\ttwo\tw\nP\ta\tx\t9\nQ\td\t7\t1\n",
+		"tail.json":           `{"rows":"tail.tsv","format":"{one}{two}","parent":"region","weight":"w"}`,
+		"tail.tsv":            "one\ttwo\tregion\tw\nx\ty\tA\t5\na\tx\tB\t3\nd\t7\tB\t1\n",
+		"tailed.json":         `{"rows":"tailed.tsv","format":"{one}{/end}","weight":"w"}`,
+		"tailed.tsv":          "one\tw\na\t3\nb\t1\n",
+		"end.json":            `["x","Z"]`,
+		"hop.json":            `{"rows":"hop.tsv","format":"{code}","key":"code"}`,
+		"hop.tsv":             "code\tto\tend\nP\t{/hop[Q].end}x\tb\nQ\ty\ta\n",
 		"zone.json":           `{"rows":"zone.tsv","format":"{code}","key":"code","weight":"w"}`,
 		"zone.tsv":            "code\tw\nY\t1\nZ\t1\n",
 		"area.json":           `{"rows":"area.tsv","format":"{code}","key":"code","parent":"zone","weight":"w"}`,
@@ -784,6 +793,15 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"the texts containing a name of a filtered draw left out":                                                                   {`{v where not '2' as k}{w where not containing k else 'none'}`, `,"v":["1",{"format":"2","weight":6},"3"],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
 		"the texts containing the second member of a unique draw left out":                                                          {`{v unique 2 as k}{w where not containing k[2] else 'none'}`, `,"v":["1",{"format":"2","weight":6}],"w":["1",{"format":"12","weight":4},"33","4"]`, false, true},
 		"the texts containing two names left out, after the names":                                                                  {`{v as k}{u as m}{k}{m}{w where not containing k and not containing m else 'none'}`, `,"v":["a","b"],"u":["d",{"format":"e","weight":4}],"w":[{"format":"a","weight":20},"bb","cc","ddd","eee",{"format":"fffx","weight":6},"gggx"]`, false, true},
+		"the texts containing a name left out, whose text holds a draw between fixed text":                                          {`{v as k}{w where not containing k}`, `,"v":[{"format":"{a}x","a":["a","b"],"weight":6},{"format":"{b}y","b":["c","x"]}],"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, whose text joins two draws":                                                          {`{v as k}{w where not containing k}`, `,"v":{"format":"{a}{b}","a":[{"format":"a","weight":4},"b"],"b":["x","Z"]},"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, whose text may be null":                                                              {`{v as k}{w where not containing k}`, `,"v":[{"format":"a","weight":2},null],"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, which prints two columns of a selected row":                                          {`{v as k}{w where not containing k}`, `,"v":["{/duplex[P]}",{"format":"{/duplex[Q]}","weight":3}],"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, which prints two columns of a row drawn under another":                               {`{/region[B].tail as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, which prints a row's column beside another draw":                                     {`{/tailed as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, whose cell reads another row of its table":                                           {`{/hop[P].to as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, true, false},
+		"the texts containing a name left out, which prints two columns of a row beside another draw":                               {`{/paired as k}{w where not containing k}`, `,"w":[{"format":"ax","weight":20},"bx","cy","xy","yX",{"format":"aZ","weight":6},"d7"]`, false, true},
+		"the texts containing a name left out, one of whose values binds a name nothing prints":                                     {`{v as k}{w where not containing k}`, `,"v":[{"format":"{a as q}{u}","a":["p","q"],"u":{"format":"{q}","repeat":0}},"a"],"w":["ax","b"]`, false, true},
 		"two clauses of one name that both can fall back":                                                                           {`{v as k}{w where not containing k else 'none'}{w where not containing k else 'none'}`, `,"v":["a",{"format":"b","weight":3}],"w":["a","ab",{"format":"b","weight":4}]`, false, true},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -1026,7 +1044,12 @@ func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 // weighs the column where it is unique.
 func weighedBytes(t *testing.T, column string) float64 {
 	t.Helper()
-	g := emptyGenerator(7)
+	return weighedBytesOn(t, emptyGenerator(7), column)
+}
+
+// weighedBytesOn is weighedBytes for a column that reads the data of g.
+func weighedBytesOn(t *testing.T, g *Generator, column string) float64 {
+	t.Helper()
 	var before, after runtime.MemStats
 	runtime.ReadMemStats(&before)
 	if err := g.Write(io.Discard, uniqueColumn(column, 50)); err != nil {
@@ -1145,6 +1168,36 @@ func TestUniqueColumnRefusesAClauseOfANameThatReadsTooManyRows(t *testing.T) {
 	if err := g.Write(io.Discard, uniqueColumn(`{"format":"{/many as k}{/word where not containing k}","unique":true}`, 5)); !errors.Is(err, ErrTooManyRows) {
 		t.Errorf("got %v, want the run refused", err)
 	}
+}
+
+// TestUniqueColumnListsNoNameOfTooMuchText gives a clause a name whose 2000 texts each repeat one long
+// text, which together take a hundred times the memory of the template.
+func TestUniqueColumnListsNoNameOfTooMuchText(t *testing.T) {
+	rows := "one\ttwo\n"
+	for i := range 2000 {
+		rows += fmt.Sprintf("a%d\tb\n", i)
+	}
+	for name, load := range map[string]func(shared string) float64{
+		"a draw beside the text": func(shared string) float64 {
+			return weighedBytes(t, longTextColumn(`{"format":"`+shared+`{a}","a":`+wordList("a", 2000)+`}`))
+		},
+		"a table's rows beside the text": func(shared string) float64 {
+			g := newGenerator(t, writeFiles(t, map[string]string{
+				"wide.json": `{"rows":"wide.tsv","format":"` + shared + `{one}{two}"}`,
+				"wide.tsv":  rows,
+			}))
+			return weighedBytesOn(t, g, longTextColumn(`"{/wide}"`))
+		},
+	} {
+		if short, long := load("x"), load(strings.Repeat("x", 50000)); long > short+20e6 {
+			t.Errorf("%s: a clause of a name whose texts share 50 000 characters allocates %.0f bytes, and one whose texts share one %.0f, want at most 20 MB more", name, long, short)
+		}
+	}
+}
+
+// longTextColumn is a unique column whose clause leaves out the texts containing a name of value.
+func longTextColumn(value string) string {
+	return `{"format":"{v as k}{w where not containing k}{i}","v":` + value + `,"w":` + wordList("b", 50) + `,"i":` + wordList("c", 1000) + `,"unique":true}`
 }
 
 // TestUniqueColumnAdmitsAnEvenDrawBesideALikelyText leaves a name out of texts of which one is far
