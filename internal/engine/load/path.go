@@ -1,9 +1,11 @@
 package load
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/larvit/fejkdata/internal/engine/tree"
@@ -99,15 +101,13 @@ func (w *compiledPath) walkVariant(n tree.Node, tail []string, odds float64) (tr
 	return at.n, nil
 }
 
-// repeatLevelError refuses a read into the level that within reaches from head, a name or the "/" and
-// path of a category.
+// repeatLevelError refuses a read into the level that within reaches from head, a field, a name or
+// the "/" and path of a category. Only the last is a place: a field may have an entry's name.
 func repeatLevelError(head, within string) error {
-	category, isRef := strings.CutPrefix(head, "/")
-	lead := ""
-	if isRef {
-		lead = "/"
+	level := errors.New(strconv.Quote(join(head, within)))
+	if category, isRef := strings.CutPrefix(head, "/"); isRef {
+		level = mistakes.Place{Root: category}.Field(within).Quoted("/")
 	}
-	level := mistakes.Place{Root: category}.Field(within).Quoted(lead)
 	return fmt.Errorf("the level %w carries a repeat, so a path cannot read one draw of it; read %w whole", level, level)
 }
 
