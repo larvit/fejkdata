@@ -43,7 +43,7 @@ func (p poolCount) clauseCases(d *tree.ValueDraw) []clauseCase {
 	}
 	exact := p.weighsExactly(reads, texts, size)
 	for _, r := range reads {
-		p.recordInClause(*r, size+len(texts[r].texts))
+		p.recordInClause(*r, max(size, len(texts[r].texts)))
 	}
 	if !exact {
 		return []clauseCase{caseOf(d, texts, 1)}

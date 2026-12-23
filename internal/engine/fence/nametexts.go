@@ -28,7 +28,7 @@ const maxTextNodes = 1 << 16
 // textsOf lists the texts a, a read of a name, can print under the picks given. It lists none for a
 // name bound to a filtered draw.
 func (p poolCount) textsOf(a tree.Read) nameTexts {
-	if a.ReadsJoined() || a.Named().Values() != nil {
+	if a.Named().Values() != nil {
 		return nameTexts{}
 	}
 	l := textList{p: p, at: map[string]int{}, left: maxTextNodes}
@@ -36,7 +36,10 @@ func (p poolCount) textsOf(a tree.Read) nameTexts {
 	g := p.given.of(read)
 	l.p = p.ofGiven(a, g)
 	leaves, odds := g.leaves(a, read)
-	return l.result(l.addNodes(leaves, odds, 1))
+	if !l.addNodes(leaves, odds, 1) {
+		return nameTexts{}
+	}
+	return nameTexts{l.texts, true}
 }
 
 // textList is a listing under way. Its poolCount says how the read picks the rows its texts are in.
@@ -45,13 +48,6 @@ type textList struct {
 	texts []nameText
 	at    map[string]int // where each text is in texts
 	left  int            // the nodes it may still go through
-}
-
-func (l *textList) result(listed bool) nameTexts {
-	if !listed || len(l.texts) == 0 {
-		return nameTexts{}
-	}
-	return nameTexts{l.texts, true}
 }
 
 func (l *textList) add(text string, odds float64) {
