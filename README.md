@@ -1864,14 +1864,14 @@ How a run keeps the rows apart depends on the column:
   certain too: it is the text's edge, every parent's value has one length, or fixed text
   sits next to it whose nearest character no parent's value holds. Any other column that reads that
   row is judged against every earlier record of the run. A few reads depend on a value the
-  load can't know: a `where` that leaves out a
-  name with `not`, a member after the first of a [unique draw](#unique-draws), and a `..` from a
-  row drawn under another row. There the load takes the worst case. It takes it too for a
-  `where` whose length a name sets, or one `not containing` a name, in three cases. The load
-  can't list what the name prints: the name joins several draws, repeats one, or reads a call
-  such as `{int()}`. The clause reads two parts of one name. Or the values and the names' texts
-  make more than about two million combinations. It takes the worst case too for two reads
-  of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
+  load can't know: a `where` that leaves out a name with `not`, a member after the first of a
+  [unique draw](#unique-draws), and a `..` from a row drawn under another row. There the load
+  takes the worst case. It takes it too for a `where` whose length a name sets, or one `not
+  containing` a name, in three cases. The load can't list what the name prints: the name joins
+  several draws, repeats one, reads a call such as `{int()}`, or holds a `where` or `unique`
+  of its own. The clause reads two parts of one name. Or the values and the names' texts make
+  more than about two million combinations. It takes the worst case too for two reads of one
+  [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
   do, in four cases. A run wrote the name's table. The two reads share a draw under the
   name's own that the load doesn't follow: a row drawn under the row a selector gave the name,
   a row drawn after a `..`, a row under the name's own that both reads leave again with a `..`,
