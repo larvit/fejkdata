@@ -106,8 +106,8 @@ type drawnLeaf struct {
 }
 
 // drawnLeaves is a's leaves, where each leaf that is a choice at a level before bound is taken
-// apart into the items a draw can pick of it. A read lands on a choice whole, and prints the item
-// the pick keeps at that level, so a pick of the level gives the item.
+// apart into its items. A read lands on a choice whole, and prints the item the pick keeps at that
+// level, so a pick of the level gives the item.
 func drawnLeaves(a tree.Read, bound int) []drawnLeaf {
 	level := len(a.Levels()) - 1
 	var leaves []drawnLeaf
@@ -118,17 +118,15 @@ func drawnLeaves(a tree.Read, bound int) []drawnLeaf {
 }
 
 // appendDrawn is leaves with leaf added, or, where apart is set and leaf is a choice, each item of
-// it a draw can pick, taken apart in turn.
+// it, with the odds a draw picks it, taken apart in turn.
 func appendDrawn(leaves []drawnLeaf, leaf drawnLeaf, level int, apart bool) []drawnLeaf {
 	c, isChoice := leaf.n.(*tree.Choice)
 	if !apart || !isChoice {
 		return append(leaves, leaf)
 	}
 	for i, item := range c.Items() {
-		if odds := c.Odds(i); odds > 0 {
-			items := append(slices.Clip(leaf.items), tree.DrawnItem{Level: level, Item: i})
-			leaves = appendDrawn(leaves, drawnLeaf{item, items, leaf.odds * odds}, level, apart)
-		}
+		items := append(slices.Clip(leaf.items), tree.DrawnItem{Level: level, Item: i})
+		leaves = appendDrawn(leaves, drawnLeaf{item, items, leaf.odds * c.Odds(i)}, level, apart)
 	}
 	return leaves
 }
@@ -189,12 +187,15 @@ func lastRowAfter(steps []tree.PathStep, at int) (last int, table *tree.Rows) {
 // the two share no table.
 func tableAbove(rows, other *tree.Rows) *tree.Rows {
 	for ; rows != nil; rows = rows.Parent() {
-		if generations(other, rows) >= 0 {
+		if atOrBelow(other, rows) {
 			return rows
 		}
 	}
 	return nil
 }
+
+// atOrBelow is whether rows is above or a table under it.
+func atOrBelow(rows, above *tree.Rows) bool { return generations(rows, above) >= 0 }
 
 // drawAt is the index of the step of steps that draws a row of from at level, or -1.
 func drawAt(steps []tree.PathStep, level int, from *tree.Rows) int {
