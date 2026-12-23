@@ -49,6 +49,9 @@
   as `valueProof.memo` does: two categories may read one, and a walk that proves it per reader doubles at each level.
   A count that calls itself once for each alternative counts once what the alternatives share, as `fence`'s `restAfter` does,
   and its test doubles the reads and holds the allocations to a fixed factor.
+  Work done once for each item a name can pick doesn't go through every item again, and a comparison of each two
+  reads keeps no list of the pairs. The test doubles the items, or compares with the same column without `unique`,
+  and holds the bytes allocated to a fixed factor, as `weighedBytes` in `unique_pool_count_test.go` measures them.
 - A count or a listing of what a draw prints follows the renderer branch by branch: a `repeat` of 0, an item or row of weight 0,
   a column a table's format doesn't read, a cell read twice, a name's bind, and a table's format that reads its row beside another read.
   It follows a step taken twice in a row too, such as `..area..zone`, and its test reads such a path.
