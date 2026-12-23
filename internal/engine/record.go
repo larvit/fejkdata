@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 
@@ -196,6 +197,8 @@ type UniqueColumn struct {
 	Name  string
 	// Paths is how many values the load counted, an upper bound, and +Inf under a {seq()}.
 	Paths float64
+	// Repeats is why two values may be one text though the load counts them apart, as fence.Pool says.
+	Repeats string
 	// Values is every text the column prints, each once, and Odds the odds of a draw printing
 	// each. Both are nil where the pool is not listed: it counts more than ListedPool paths, or
 	// draws through a builtin call, a clause or a name, whose values no walk lists.
@@ -211,15 +214,19 @@ type UniqueColumn struct {
 	parent       *tree.Table // the table whose row a run fixes for each record, nil for none
 }
 
-// Held weighs the column's paths by fence.WeighPool, and returns the share of draws that the
-// values of n earlier rows hold together, at most. It weighs the column on each call, so a run
-// calls it once. Under a parent row, fence.WeighUnderRow weighs what the column prints beside
-// that row, and only the Alike rows can print what a row prints.
-func (u UniqueColumn) Held() func(n float64) float64 {
+// Weigh weighs the column by fence.WeighPool, and returns the share of draws that the values of n
+// earlier rows hold together, at most. It sets Paths to how many values the column prints, at most,
+// and Repeats where only the weighing finds why two may be one text. It weighs the column on each
+// call, so a run calls it once. Under a parent row, fence.WeighUnderRow weighs what the column
+// prints beside that row, and only the Alike rows can print what a row prints.
+func (u *UniqueColumn) Weigh() (held func(n float64) float64) {
 	if u.parent == nil {
-		return fence.WeighPool(u.field).Held
+		pool := fence.WeighPool(u.field)
+		u.Paths, u.Repeats = pool.Paths, cmp.Or(u.Repeats, pool.Repeats)
+		return pool.Held
 	}
 	pool := fence.WeighUnderRow(u.field, u.parent)
+	u.Repeats = cmp.Or(u.Repeats, pool.Repeats)
 	return func(n float64) float64 { return pool.Held(min(n, u.Alike-1)) }
 }
 
@@ -238,7 +245,8 @@ func (r Record) UniqueColumns() []UniqueColumn {
 		if field, isTemplate := c.Field().(*tree.Template); !isTemplate || !field.Unique() {
 			continue
 		}
-		u := UniqueColumn{Index: i, Name: c.Name(), Paths: fence.CountPool(c.Field()).Paths, field: c.Field()}
+		pool := fence.CountPool(c.Field())
+		u := UniqueColumn{Index: i, Name: c.Name(), Paths: pool.Paths, Repeats: pool.Repeats, field: c.Field()}
 		if u.Paths <= ListedPool {
 			u.Values, u.Odds, _ = load.ListValues(c.Field(), ListedPool)
 		}

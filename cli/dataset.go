@@ -298,23 +298,24 @@ func entryTable(v string, entries []string) (entry, target string, err error) {
 
 // writeDataset writes the dataset that stdin and the flags declare, each entry to stdout, or
 // under --out-dir to the file named by the entry and the format.
-func (in invocation) writeDataset(modules []fs.FS, sys system, stdin string, stdout io.Writer) error {
+func (in invocation) writeDataset(modules []fs.FS, sys system, stdin string, stdout io.Writer) ([]string, error) {
 	in, template, entries, err := in.datasetTemplate(stdin)
 	switch {
 	case err != nil:
-		return inputError{err}
+		return nil, inputError{err}
 	case in.printTemplate:
 		_, err := fmt.Fprintln(stdout, template)
-		return err
+		return nil, err
 	case len(entries) > 1 && recordFormats[in.format].target == "" && !in.outDirSet:
-		return streamError(stdin, fmt.Errorf("%s cannot hold more than one entry of a dataset in one stream; write sql or pgcopy, which name each entry's table, or give --out-dir <folder>, which gets a file per entry", in.formatName()))
+		return nil, streamError(stdin, fmt.Errorf("%s cannot hold more than one entry of a dataset in one stream; write sql or pgcopy, which name each entry's table, or give --out-dir <folder>, which gets a file per entry", in.formatName()))
 	}
 	f, err := fejkdata.New(in.options(modules, sys)...)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	out := entryWriters{in: in, create: sys.create, stdout: stdout}
-	return out.closed(f.WriteEach(template, out.open))
+	warnings, err := f.WriteEach(template, out.open)
+	return warnings, out.closed(err)
 }
 
 // streamError is err, a dataset's refusal of one stream for its entries, as the flags' alone where

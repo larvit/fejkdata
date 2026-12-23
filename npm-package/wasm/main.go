@@ -67,7 +67,7 @@ func (b bridge) modules() []fs.FS {
 
 // render(seed, today, repeat, format, template) runs the CLI, with --repeat and --format where
 // the caller gave the option: without them an object template's own "repeat" and "output" hold.
-// It returns {stdout}, or {error, kind, exitCode} where the CLI fails.
+// It returns {stdout}, or {error, kind, exitCode} where the CLI fails, and each holds the run's warnings.
 func (b bridge) render(args []js.Value) any {
 	format, template := given("--format", args[3]), args[4].String()
 	flags := []string{"--seed", args[0].String(), "--today", args[1].String()}
@@ -75,13 +75,13 @@ func (b bridge) render(args []js.Value) any {
 	var stdout capped
 	run := cli.Execute(flags, strings.NewReader(template), &stdout, b.modules()...)
 	if run.Err == nil {
-		return map[string]any{"stdout": stdout.text.String()}
+		return map[string]any{"stdout": stdout.text.String(), "warnings": anys(run.Warnings)}
 	}
 	if errors.Is(run.Err, fejkdata.ErrReadRows) {
 		return b.failure(run.Err, nil) // the CLI, which has no such limit, would report a misuse
 	}
 	kind, note := b.renderKind(run, stdout.full, b.overFewRows(template, func(template string) func([]fs.FS) error { return compiles(format, template) }))
-	return map[string]any{"error": run.Message() + note, "kind": kind, "exitCode": run.ExitCode}
+	return map[string]any{"error": run.Message() + note, "kind": kind, "exitCode": run.ExitCode, "warnings": anys(run.Warnings)}
 }
 
 // stageKinds is a failed run's kind by the stage it failed in.

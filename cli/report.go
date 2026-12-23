@@ -37,7 +37,9 @@ type Outcome struct {
 	Err      error
 	// Advice is a line the CLI prints after Message, or "".
 	Advice string
-	name   string
+	// Warnings is what the library warns about the run, whether it passed or failed.
+	Warnings []string
+	name     string
 }
 
 // Message is what the CLI prints for Err, without Advice. It opens with the command's name, and so
@@ -50,7 +52,12 @@ func (o Outcome) Message() string {
 	return o.name + ": " + msg
 }
 
+// print writes a line per warning, "fejkdata: warning: " before it, and then the error. The Python
+// package reads its warnings back from those lines.
 func (o Outcome) print(stderr io.Writer) {
+	for _, warning := range o.Warnings {
+		fmt.Fprintln(stderr, o.name+": warning: "+strings.TrimPrefix(warning, "fejkdata: "))
+	}
 	if o.Err == nil {
 		return
 	}

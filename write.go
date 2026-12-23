@@ -26,34 +26,44 @@ import (
 // calling goroutine. A row draws from a seed made of the generator's next draw and the row's
 // number, so the bytes don't depend on the number of CPUs. Write holds the generator until it
 // returns: a call from another goroutine waits for it.
-func (f *Generator) Write(w io.Writer, template string) error {
+//
+// The list Write returns holds a warning for each column that carries "unique" and joins several
+// drawn parts, as a first name beside a last one. Two rows may join different parts to one text.
+// The load doesn't look for such texts, so a run it accepts may still stop before its last row,
+// with an error that matches [ErrTooManyRows]. The warning comes in a run of any length, and
+// beside that error too. A column with a {seq()} in its format gets none.
+func (f *Generator) Write(w io.Writer, template string) (warnings []string, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return invariant.Catch(func() error { return f.write(w, template) })
+	err = invariant.Catch(func() (err error) {
+		warnings, err = f.write(w, template)
+		return err
+	})
+	return warnings, err
 }
 
-func (f *Generator) write(w io.Writer, template string) error {
+func (f *Generator) write(w io.Writer, template string) ([]string, error) {
 	run, err := engine.LoadRun(&f.root, template, "template")
 	if err != nil {
-		return fmt.Errorf("fejkdata: %w", err)
+		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
 	rows := rowRun{state: f.drawState.Rows(), seed: f.drawState.RunSeed(), count: run.Repeat}
 	if run.Output.Formatter == "text" {
-		return rows.writeText(w, run)
+		return nil, rows.writeText(w, run)
 	}
 	record, unique, err := f.recordSource(run, rows.seed)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if err := unique.refuse(run.Repeat); err != nil {
-		return err
+		return nil, err
 	}
 	rows.unique = unique
 	format, err := recordFormatOf(run.Output, run.Reference)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return rows.writeRecords(NewRecordWriter(w, format), record)
+	return unique.warnings(), rows.writeRecords(NewRecordWriter(w, format), record)
 }
 
 // FakeRows draws the records Write writes for template under a record format, one per call and
@@ -64,21 +74,26 @@ func (f *Generator) write(w io.Writer, template string) error {
 // A column that carries "unique" holds a value no earlier record of the call holds. The
 // function returned fails once such a column has no value left, with an error that matches
 // ErrTooManyRows, since it reads no row count that the load could refuse.
-func (f *Generator) FakeRows(template string) (func() (*Record, error), error) {
+// The list holds the warnings Write returns.
+func (f *Generator) FakeRows(template string) (fake func() (*Record, error), warnings []string, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return invariant.Return(func() (func() (*Record, error), error) { return f.fakeRows(template) })
+	err = invariant.Catch(func() (err error) {
+		fake, warnings, err = f.fakeRows(template)
+		return err
+	})
+	return fake, warnings, err
 }
 
-func (f *Generator) fakeRows(template string) (func() (*Record, error), error) {
+func (f *Generator) fakeRows(template string) (func() (*Record, error), []string, error) {
 	run, err := engine.LoadRun(&f.root, template, "template")
 	if err != nil {
-		return nil, fmt.Errorf("fejkdata: %w", err)
+		return nil, nil, fmt.Errorf("fejkdata: %w", err)
 	}
 	rows := rowRun{state: f.drawState.Rows(), seed: f.drawState.RunSeed(), count: 1}
 	record, unique, err := f.recordSource(run, rows.seed)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	rows.unique = unique
 	reader := rows.reader(rows.recordRow(record, func(*Record) string { return "" }))
@@ -89,7 +104,7 @@ func (f *Generator) fakeRows(template string) (func() (*Record, error), error) {
 			drawn, err := reader.read()
 			return drawn.record, err
 		})
-	}, nil
+	}, unique.warnings(), nil
 }
 
 func (rows rowRun) writeText(w io.Writer, run engine.Run) error {

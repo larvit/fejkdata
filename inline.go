@@ -30,27 +30,43 @@ func (t *Template) Fake() (string, error) {
 // resolves its references against the loaded tree, so repeated renders pay the
 // compile and validation once. It shares [New]'s guarantees: a bad template errors
 // here, and rendering fails only where the library broke one of its own invariants.
-func (f *Generator) NewTemplate(input string) (*Template, error) {
+//
+// The list it returns holds a warning for each column of the template that carries "unique"
+// and joins several drawn parts. [Generator.Write] says what such a warning means.
+func (f *Generator) NewTemplate(input string) (t *Template, warnings []string, err error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return invariant.Return(func() (*Template, error) {
-		template, err := engine.LoadTemplate(&f.root, input, "template")
-		if err != nil {
-			return nil, fmt.Errorf("fejkdata: %w", err)
-		}
-		return &Template{g: f, template: template}, nil
+	err = invariant.Catch(func() (err error) {
+		t, warnings, err = f.newTemplate(input)
+		return err
 	})
+	return t, warnings, err
+}
+
+func (f *Generator) newTemplate(input string) (*Template, []string, error) {
+	template, err := engine.LoadTemplate(&f.root, input, "template")
+	if err != nil {
+		return nil, nil, fmt.Errorf("fejkdata: %w", err)
+	}
+	t := &Template{g: f, template: template}
+	record, err := template.Record()
+	if err != nil {
+		// A template that is no record still prints as text. NewRecordTemplate returns this error.
+		return t, nil, nil
+	}
+	return t, newUniqueRows(record, 0, "").warnings(), nil
 }
 
 // FakeTemplate compiles and renders an inline template in one call. It is
 // [NewTemplate] then [Template.Fake]; to render the same template many times, hold
-// the *Template and call its Fake.
-func (f *Generator) FakeTemplate(input string) (string, error) {
-	t, err := f.NewTemplate(input)
+// the *Template and call its Fake. It returns NewTemplate's warnings.
+func (f *Generator) FakeTemplate(input string) (string, []string, error) {
+	t, warnings, err := f.NewTemplate(input)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
-	return t.Fake()
+	text, err := t.Fake()
+	return text, warnings, err
 }
 
 // IsTemplate reports whether arg is an inline template rather than a path, by its shape: an

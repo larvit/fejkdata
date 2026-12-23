@@ -283,46 +283,51 @@ func (t *RecordTemplate) Fake() (*Record, error) {
 // fields — and resolves its references against the loaded tree.
 //
 // A record with a column that carries "unique" is refused: each Fake is a draw of its own,
-// and returns no error for a column with no value left. FakeRows draws such records.
-func (f *Generator) NewRecordTemplate(input string) (*RecordTemplate, error) {
-	t, err := f.newRecordTemplate(input)
+// and returns no error for a column with no value left. FakeRows draws such records. So the
+// list of warnings is empty: each warning so far is about such a column.
+func (f *Generator) NewRecordTemplate(input string) (*RecordTemplate, []string, error) {
+	t, warnings, err := f.newRecordTemplate(input)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return invariant.Return(func() (*RecordTemplate, error) {
+	err = invariant.Catch(func() error {
 		var refused []error
 		for _, column := range t.record.UniqueColumns() {
 			refused = append(refused, fmt.Errorf("fejkdata: column %q is unique, and RecordTemplate.Fake returns no error to say that the column has no value left; draw the records with FakeRows", column.Name))
 		}
-		if len(refused) > 0 {
-			return nil, errors.Join(refused...)
-		}
-		return t, nil
+		return errors.Join(refused...)
 	})
+	if err != nil {
+		return nil, nil, err
+	}
+	return t, warnings, nil
 }
 
-func (f *Generator) newRecordTemplate(input string) (*RecordTemplate, error) {
-	t, err := f.NewTemplate(input)
+func (f *Generator) newRecordTemplate(input string) (*RecordTemplate, []string, error) {
+	t, warnings, err := f.NewTemplate(input)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return invariant.Return(func() (*RecordTemplate, error) {
+	r, err := invariant.Return(func() (*RecordTemplate, error) {
 		record, err := t.template.Record()
 		if err != nil {
 			return nil, fmt.Errorf("fejkdata: %w", err)
 		}
 		return &RecordTemplate{g: f, record: record}, nil
 	})
+	return r, warnings, err
 }
 
 // FakeRecordTemplate compiles and renders an inline record in one call. One record alone
-// holds no second value, so a column that carries "unique" draws as any other.
-func (f *Generator) FakeRecordTemplate(input string) (*Record, error) {
-	t, err := f.newRecordTemplate(input)
+// holds no second value, so a column that carries "unique" draws as any other. The
+// list holds NewTemplate's warnings, about the runs that would write the record.
+func (f *Generator) FakeRecordTemplate(input string) (*Record, []string, error) {
+	t, warnings, err := f.newRecordTemplate(input)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return t.Fake()
+	record, err := t.Fake()
+	return record, warnings, err
 }
 
 // ErrNoColumns matches the error for a record with no fields, naming a choice or holding every

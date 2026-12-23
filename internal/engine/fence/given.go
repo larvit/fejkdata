@@ -290,14 +290,14 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
 	}
-	p.clauseWork.startPhase()
+	p.startPhase()
 	plans := p.plans(p.pickBudget(n))
 	if len(plans) == 0 {
 		return alone
 	}
 	outer, reads := p.given, p.names.order
 	defer func() { p.weighing.given = outer }()
-	p.clauseWork.startPhase()
+	p.startPhase()
 	named, free := p.splitOps(n, plans)
 	v := p.underEach(named, plans).times(free)
 	p.names.order = reads
@@ -430,7 +430,7 @@ func (p poolCount) countRowsUnder(t *tree.Table, reads []rowRead) Pool {
 		rows.add(v, weights[i])
 		b.next()
 	}
-	return Pool{Paths: rows.paths, odds: rows.odds()}
+	return rows.pool()
 }
 
 // rowsUnder is the rows of rows that d picks from its first row, a given row, each with its share of

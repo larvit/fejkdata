@@ -66,17 +66,27 @@ func transformOperand(a []string) []string {
 }
 func transformPrep(outer func(string) string) func([]string, parsed) Call {
 	return func(a []string, _ parsed) Call {
-		_, chain, err := unwrapTransform(a[0])
-		if err != nil {
-			panic(invariant.Broken("transform arg %q reached prep unvalidated: %v", a[0], err))
+		rewrite := nestedTransform(outer, a)
+		return func(_ *drawstate.State, _ []byte, operands []string) string { return rewrite(operands[0]) }
+	}
+}
+
+// Transform is what the call of the transform name on args makes of the text its operand prints,
+// through each transform nested in args. The load has checked args.
+func Transform(name string, args []string) func(string) string {
+	return nestedTransform(transforms[name], args)
+}
+
+func nestedTransform(outer func(string) string, args []string) func(string) string {
+	_, chain, err := unwrapTransform(args[0])
+	if err != nil {
+		panic(invariant.Broken("transform arg %q was used unvalidated: %v", args[0], err))
+	}
+	return func(v string) string {
+		for i := len(chain) - 1; i >= 0; i-- {
+			v = chain[i](v)
 		}
-		return func(_ *drawstate.State, _ []byte, operands []string) string {
-			v := operands[0]
-			for i := len(chain) - 1; i >= 0; i-- {
-				v = chain[i](v)
-			}
-			return outer(v)
-		}
+		return outer(v)
 	}
 }
 

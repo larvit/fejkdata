@@ -102,10 +102,17 @@ type mixture struct {
 	parts         []oddsBucket
 	total         float64 // the weights added
 	paths         float64
+	repeated      string        // the Repeats of the first of the pools that has one
+	listWork      *workBudget   // what listing texts may still take; nil for no limit
+	repeats       bool          // one of the pools isn't fresh
+	unlisted      bool          // the load doesn't list the texts of one of the pools
+	texts         []weighedText // the texts of the pools, by their weights
 }
 
 func (m *mixture) add(v Pool, weight float64) {
 	m.paths += v.Paths
+	m.repeated = cmp.Or(m.repeated, v.Repeats)
+	m.repeats = m.repeats || !v.fresh
 	if !m.weigh {
 		return
 	}
@@ -113,6 +120,39 @@ func (m *mixture) add(v Pool, weight float64) {
 	for _, b := range v.odds.buckets {
 		m.parts = append(m.parts, oddsBucket{odds: b.odds * weight, top: b.top * weight})
 	}
+	m.list(v.texts, weight)
+}
+
+func (m *mixture) list(l textList, weight float64) {
+	if m.unlisted || !l.known {
+		m.unlisted, m.texts = true, nil
+		return
+	}
+	if !l.paidBy(m.listWork, 0) {
+		m.unlisted, m.texts = true, nil
+		m.repeated = cmp.Or(m.repeated, repeatsUnlisted)
+		return
+	}
+	for _, t := range l.texts {
+		t.odds *= weight
+		m.texts = append(m.texts, t)
+	}
+}
+
+// pool is the draw of one of the pools added: by its texts where the load lists them all, and by
+// its paths otherwise.
+func (m *mixture) pool() Pool {
+	v := Pool{Paths: m.paths, Repeats: m.repeated, fresh: !m.repeats}
+	if !m.weigh || m.unlisted {
+		v.odds = m.odds()
+		return v
+	}
+	if !m.bounds {
+		for i := range m.texts {
+			m.texts[i].odds /= m.total
+		}
+	}
+	return v.listed(textList{known: true, texts: m.texts})
 }
 
 // odds is the mixture's odds.

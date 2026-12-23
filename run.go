@@ -84,20 +84,25 @@ func (runError) Is(target error) bool { return target == ErrRun }
 // The error matches [ErrLoad] where the data fails to load, as it does where a child reads a column
 // its parent lacks or a parent's weight column holds a text that is no weight. It is the error of
 // [New] where opts are refused. After that, FakeRun returns the first error write returns, as it is.
-func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) error, opts ...Option) error {
+//
+// The list holds the warnings [Generator.Write] returns, for each emit in the order written, each
+// naming its emit's template.
+func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) error, opts ...Option) (warnings []string, err error) {
 	c, err := configOf(opts)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return invariant.Catch(func() error {
+	err = invariant.Catch(func() error {
 		r, err := newRun(c, planned(emits), nil)
 		if err != nil {
 			return err
 		}
+		warnings = r.warnings
 		return r.each(func(e runplan.Emit, records *runRecords) error {
 			return write(Emit{Template: e.Name, Count: e.Count, Per: e.Per}, records.next)
 		})
 	})
+	return warnings, err
 }
 
 // newRun plans the run of emits over c's data and inline, the template of each entry written
@@ -153,7 +158,9 @@ type runOf struct {
 	c      config
 	root   tree.Folder
 	inline map[string]string // the template of each entry written inline, by its category
-	read   int               // the size of the rows added for other entries to read, as maxReadRows counts it
+	// warnings are the load's, of each entry in the plan's order.
+	warnings []string
+	read     int // the size of the rows added for other entries to read, as maxReadRows counts it
 }
 
 // held reports whether the load of the run's data holds back the category at path: an entry
@@ -315,9 +322,11 @@ func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
 		inEntry := func(at mistakes.Place) bool { return r.isInline(at.Root) }
 		return inline && (errors.As(err, &none) || mistakes.In(err, inEntry)), err
 	}
-	if err := r.unique(e, 0).refuse(e.Count); err != nil {
+	unique := r.unique(e, 0)
+	if err := unique.refuse(e.Count); err != nil {
 		return inline, err
 	}
+	r.warnings = append(r.warnings, unique.warnings()...)
 	if r.plan.IsRead(e) {
 		err := r.addRows(e)
 		return inline && !errors.Is(err, errReadRows), err
