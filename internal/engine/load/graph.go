@@ -6,8 +6,8 @@ import (
 	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
-// EachNode visits n and every node inside it once, and passes fn each node with its place
-// in an error, counted from n's own: the dot path reaching it, then ", line N" for a table cell. It never
+// EachNode visits n, whose place is at, and every node inside it once, and passes fn each node with
+// its place: at, then the dot path reaching the node, then ", line N" for a table cell. It never
 // crosses a reference edge — a {/path} reference is skipped — so a single inline node is
 // walked on its own.
 func EachNode(n tree.Node, at mistakes.Place, fn func(at mistakes.Place, n tree.Node) error) error {

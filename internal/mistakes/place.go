@@ -8,7 +8,7 @@ import (
 
 // Place is where in the data or a template a mistake is.
 type Place struct {
-	Root   string // a category's path, or what an error calls an inline template or a struct
+	Root   string // a category's path, the path a call was given, or what an error calls an inline template or a struct
 	File   string // the category's file, where an error names that in place of Root
 	Within string // what follows Root in an error's text, such as ".street, line 3"
 }
@@ -60,8 +60,7 @@ func (p Place) Prefix(err error) error {
 	return prefixEach(err, func(err error) error { return p.Errorf(": %w", err) })
 }
 
-// PlacedError is a mistake that carries its place, so a caller asks for the place rather than
-// searching the text.
+// PlacedError is a mistake that carries its place.
 type PlacedError struct {
 	Place Place
 	lead  string
@@ -72,13 +71,13 @@ func (e *PlacedError) Error() string { return e.lead + e.Place.String() + e.rest
 
 func (e *PlacedError) Unwrap() error { return e.rest }
 
-// In reports whether is holds for the place of any mistake in err.
-func In(err error, is func(Place) bool) bool {
-	if placed, ok := err.(*PlacedError); ok && is(placed.Place) {
+// In reports whether match returns true for the place of any mistake in err.
+func In(err error, match func(Place) bool) bool {
+	if placed, ok := err.(*PlacedError); ok && match(placed.Place) {
 		return true
 	}
 	for _, inner := range wrapped(err) {
-		if In(inner, is) {
+		if In(inner, match) {
 			return true
 		}
 	}
