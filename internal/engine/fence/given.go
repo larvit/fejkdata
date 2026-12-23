@@ -69,7 +69,7 @@ func (g *given) shares(read nameRead) int {
 // is a choice at a level g gives stands for the item g gives of it. Every leaf stays where g gives
 // no item a passes.
 func (g *given) leaves(a tree.Read, read nameRead) ([]tree.Node, []float64) {
-	if g == nil || g.from != nil || g.guide.levels == nil {
+	if g == nil || g.from != nil {
 		return a.Leaves(), a.LeafOdds()
 	}
 	shared := g.shares(read)
