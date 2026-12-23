@@ -4897,3 +4897,34 @@ Read most (opens and searches):
 - `npm-package/index.js` 3
 - `CHANGELOG.md` 2
 - `npm-package/README.md` 2
+
+## Reading cost, chunk 61ebded14d69, finished 2026-12-23T08:16:34Z
+
+65747 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `npm-package/index.d.ts` 3
+- `npm-package/index.js` 3
+- `npm-package/render.test.js` 3
+- `CHANGELOG.md` 1
+- `compose.yaml` 1
+- `npm-package/README.md` 1
+- `npm-package/package.json` 1
+
+## Reading cost, chunk 8f100e103324, finished 2026-12-23T10:50:11Z
+
+193014 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `internal/engine/fence/unique.go` 10
+- `unique_pool_count_test.go` 8
+- `internal/engine/fence/weighing.go` 4
+- `README.md` 2
+- `internal/engine/fence/odds.go` 2
+- `internal/engine/load/path.go` 2
+- `unique_column_test.go` 2
+- `uniquerows.go` 2
+- `docs/score-anchors.md` 1
+- `internal/engine/fence/fixedrow.go` 1
