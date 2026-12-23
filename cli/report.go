@@ -52,11 +52,11 @@ func (o Outcome) Message() string {
 	return o.name + ": " + msg
 }
 
-// print writes a line per warning, "fejkdata: warning: " before it, and then the error. The Python
-// package reads its warnings back from those lines.
+// print writes a line per warning, "fejkdata: warning: " before it, and then the error. A line break
+// in an entry's name prints as \n, since the Python package reads its warnings back a line at a time.
 func (o Outcome) print(stderr io.Writer) {
 	for _, warning := range o.Warnings {
-		fmt.Fprintln(stderr, o.name+": warning: "+strings.TrimPrefix(warning, "fejkdata: "))
+		fmt.Fprintln(stderr, o.name+": warning: "+strings.ReplaceAll(strings.TrimPrefix(warning, "fejkdata: "), "\n", `\n`))
 	}
 	if o.Err == nil {
 		return
