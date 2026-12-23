@@ -42,6 +42,14 @@ func (l textList) paidBy(b *workBudget, more int) bool {
 	return true
 }
 
+// always is the one text a prints, and false where it may print another, prints a null, or has no list.
+func (a Pool) always() (text string, one bool) {
+	if a.varies() || len(a.texts.texts) != 1 || a.texts.texts[0].null {
+		return "", false
+	}
+	return a.texts.texts[0].text, true
+}
+
 // unlisted is a weighed by its paths, since its texts are too many to list.
 func (a Pool) unlisted() Pool {
 	a.texts, a.Repeats = textList{}, cmp.Or(a.Repeats, repeatsUnlisted)

@@ -380,14 +380,14 @@ func (a Pool) varies() bool { return a.Doubt != "" || a.Paths > 1 }
 // one. A repeat of a seq prints a new value each time, and weighs as its first iteration, which
 // holds as much of a draw in its likeliest values as the whole text, or more. A table's format
 // prints its row's columns from one row, so the ops that read them are counted together. The texts
-// stay listed where one op alone prints beside literal text.
+// stay listed where one op alone prints a draw, beside literal text and ops that print one text.
 func (p poolCount) countTemplate(t *tree.Template) Pool {
 	if t.Repeat() == 0 {
 		return p.text("")
 	}
 	table, reads, others := formatReads(t)
-	v, printed := p.countOpsBeside(p.countRowReads(table, reads), others)
-	if pre, suf, single := besideOneOp(t); single && p.weigh {
+	v, printed, fixed := p.countOpsBeside(p.countRowReads(table, reads), others)
+	if pre, suf, single := besideOneOp(t, fixed); single && p.weigh {
 		v = p.surrounded(v, printed, pre, suf)
 	}
 	if t.Repeat() == 1 || v.endless() {
@@ -396,34 +396,48 @@ func (p poolCount) countTemplate(t *tree.Template) Pool {
 	return Pool{Doubt: fmt.Sprintf("%q carries a repeat, which composes text rather than one value", t.Format())}
 }
 
-// countOpsBeside counts what ops print beside v. printed is the texts of the last of them that
-// prints, or v's where none does.
-func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed textList) {
-	printed = v.texts
+// countOpsBeside counts what ops print beside v. fixed holds the text of each op that always prints
+// the same one, by the op's body. printed is the texts of the last of the others that prints, or
+// v's where none does.
+func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed textList, fixed map[string]string) {
+	printed, fixed = v.texts, map[string]string{}
 	for _, o := range ops {
 		part := p.countOp(o)
 		v = v.times(part)
-		if o.Token().Kind != grammar.NameBind {
-			printed = part.texts
+		tok := o.Token()
+		if tok.Kind == grammar.NameBind {
+			continue
 		}
+		if text, always := part.always(); always {
+			fixed[tok.Body] = text
+			continue
+		}
+		printed = part.texts
 	}
-	return v, printed
+	return v, printed, fixed
 }
 
-// besideOneOp is the literal text of t's format before and after its one op that prints a draw. A
-// format of literal text alone is all pre. single is false where several ops print a draw.
-func besideOneOp(t *tree.Template) (pre, suf string, single bool) {
+// besideOneOp is the text t's format prints before and after its one op that prints a draw: literal
+// text, and the texts of the fixed ops. A format with no such op is all pre. single is false where
+// several ops print a draw.
+func besideOneOp(t *tree.Template, fixed map[string]string) (pre, suf string, single bool) {
 	drawn := 0
 	for _, o := range t.Compiled().Ops() {
 		tok := o.Token()
+		if tok.Kind == grammar.NameBind {
+			continue
+		}
+		text, always := fixed[tok.Body]
+		if tok.Kind == grammar.LiteralRun {
+			text, always = tok.Lit, true
+		}
 		switch {
-		case tok.Kind == grammar.NameBind:
-		case tok.Kind != grammar.LiteralRun:
+		case !always:
 			drawn++
 		case drawn == 0:
-			pre += tok.Lit
+			pre += text
 		default:
-			suf += tok.Lit
+			suf += text
 		}
 	}
 	return pre, suf, drawn <= 1
