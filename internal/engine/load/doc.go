@@ -19,4 +19,7 @@
 // Settle write what they find into the load's tree.LoadFinds, and read another pass's finds
 // through it. LoadFinds.Finish then writes those into the nodes, and internal/engine/fence proves
 // the finished tree. graph.go walks a node tree for any pass.
+//
+// The passes build and check one tree under one load's state, so their files are one package,
+// more than the seven a level aims at.
 package load

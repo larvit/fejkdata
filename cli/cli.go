@@ -379,5 +379,5 @@ func help(name string, info *debug.BuildInfo) string {
 	if isFejkdataItself(info) {
 		text = lead + usage
 	}
-	return strings.NewReplacer("COMMAND", name, "DOCS", docsURL(info), "BUILTINS", strings.Join(lines, "\n"), "MAXROWS", strconv.Itoa(fejkdata.MaxRowCount)).Replace(text)
+	return strings.NewReplacer("COMMAND", name, "DOCS", docsURL(info), "BUILTINS", strings.Join(lines, "\n"), "MAXROWS", strconv.Itoa(fejkdata.MaxRunRepeat)).Replace(text)
 }

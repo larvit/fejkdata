@@ -16,8 +16,8 @@ import (
 // MaxRepeat caps a repeat, and caps the renders nested repeats multiply to along any one path.
 const MaxRepeat = load.MaxRepeat
 
-// MaxRowCount is the most rows a run counts.
-const MaxRowCount = load.MaxRowCount
+// MaxRunRepeat is the most rows a run counts.
+const MaxRunRepeat = load.MaxRunRepeat
 
 // parseCallerPath strips the / a caller's path may start with and splits the path.
 func parseCallerPath(path string) (string, []string, error) {
