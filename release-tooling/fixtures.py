@@ -1,3 +1,5 @@
+import os
+
 import carried
 
 COMPOSE = "x-go: &go\n  image: golang:${{GO_VERSION:-{}}}\n"
@@ -61,3 +63,8 @@ SECTION = (
 def carrying(go: str = "1.27.1", goreleaser: str | None = "v2.18.3", go_mod: str = GO_MOD.format("1.22", "v0.29.0"), go_sum: str = "") -> carried.Carried:
 	major, minor, patch = map(int, go.split("."))
 	return carried.Carried((major, minor, patch), goreleaser, go_mod, go_sum)
+
+
+def repository_file(path: str) -> str:
+	with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", path), encoding="utf-8") as f:
+		return f.read()
