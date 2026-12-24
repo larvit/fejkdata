@@ -11,7 +11,7 @@ RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
 RUN --mount=type=cache,target=/cache \
 	go vet -tags dbload ./... && \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
-	go test -race -p 4 ./... && touch /tested
+	GOMEMLIMIT=1GiB go test -race -p 4 ./... && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
 # run of its own: with the race detector on as well, package data/sv_SE's tests take longer than go test's timeout of
