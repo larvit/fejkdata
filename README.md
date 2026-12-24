@@ -1032,7 +1032,7 @@ r, err = next()                           // row 1, then row 2: each draws from 
 err = f.FakeStruct(&user)                 // fill a struct's fake:"…" tagged fields
 ok, err := fejkdata.IsTemplate(arg)       // an inline template by its shape, else a path
 ok = fejkdata.IsLonePath("users")         // true: {/users} is one reference and nothing else
-ok, err = fejkdata.DeclaresDataset(arg)   // true: WriteEach takes it; err says what is wrong with its shape
+ok, err = fejkdata.DeclaresDataset(arg)   // true: not for Write, but for WriteEach; err: a bad shape
 name := fejkdata.PathName("misc.currency[US Dollar]") // "currency": the final name, selectors left out
 calls := fejkdata.Builtins()              // each way to call a function, such as hex(n), sorted
 ```
@@ -1632,7 +1632,8 @@ to more than 1 048 576 renders along any path of nested repeats.
 The template being run is the one the CLI reads on its stdin, or the one Go's
 [`Generator.Write`](#library) is given. The `repeat` at its top is its row count: `0` doesn't print anything,
 save `[]` under `json` and the header under `csv` or `tsv`. Those rows are
-streamed, so the 1 048 576 limit doesn't hold for this `repeat`: it takes any number below 9007199254740992, which is 2^53.
+streamed, so the 1 048 576 limit doesn't hold for this `repeat`: it takes any number below
+9007199254740992, which is 2^53, and refuses a larger one.
 A [record](#records) may carry it too: `{ "columns": { "id": "{seq()}" }, "repeat": 2000000, "output": "csv" }`
 writes that many rows of csv. `-n` replaces it. Any other template is a value: one read by
 reference, one nested in another, or one given to Go's `NewTemplate`. Its `repeat` renders into
@@ -1878,9 +1879,8 @@ How a run keeps the rows apart depends on the column:
   row is judged against every earlier record of the run.
 
   The load takes the worst case for some reads, so it may refuse a run that would have
-  finished. That happens mostly where a `where` reads a [name](#names), or two reads draw
-  different parts of one name, as `{p.first}` and `{p.last}` do. Ask for fewer rows, or add a
-  `{seq()}`.
+  finished. A `where` that leaves a [name](#names) out with `not` is one. Ask for fewer rows,
+  or add a `{seq()}`.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
@@ -2847,7 +2847,7 @@ internal/engine/ the load pipeline every entry point runs, a source's index and 
 internal/engine/fence/ the proofs and fences a finished tree passes at load: no reference cycle, no repeat past the cap, where clauses that read no name they bind, filter no draw read through a path and have enough values to draw, {adddays()} day counts, record columns whose items agree on a datatype, what a typed column, calc operand, id call operand or struct field can hold, and the text an id call completes
 internal/engine/fence/names/ the rules that refuse a read of a name that could not keep one pick, and the walk they share of the reads a pick renders
 internal/engine/load/ compiling JSON into nodes, its formats into ops, binding names, resolving references, linking tables, and the paths List advertises
-internal/engine/pool/ how many values a node can print and the odds of each, which a load counts and a run weighs to refuse a unique column too few of them
+internal/engine/pool/ how many values a node can print and the odds of each, so a load refuses a unique column it can't count, and a run more rows than its columns can fill
 internal/engine/render/ drawing a compiled tree: choices, format strings, expansions, paths and table steps, named picks and the frames they render in, where and reword draws, and a record's columns
 internal/engine/tree/ the node types of the template tree, what a load found for them, and the methods every other package reads or sets a node through
 internal/fejktest/ what the root's tests and the modules' tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables

@@ -18,7 +18,8 @@ import (
 )
 
 // MaxRepeat caps a template's repeat, and caps the renders nested repeats multiply to
-// along any one path. It doesn't cap the rows of a run, as [MaxRunRepeat] does.
+// along any one path. The repeat that [Generator.Write] streams, or [Generator.WriteEach] in a
+// dataset entry, is capped by [MaxRunRepeat] instead. A dataset may write more rows than that in all.
 const MaxRepeat = engine.MaxRepeat
 
 // A bench of three readers seated as the README's Go audience ranked the name MaxRunRepeat over
