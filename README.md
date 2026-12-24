@@ -45,7 +45,7 @@ What sets it apart:
    which checker refuses which.
 3. **CSV and SQL test data from one template.** The same JSON template prints one value or
    any number of rows of seed data. The formats are CSV, SQL `INSERT`s, PostgreSQL `COPY`, JSON
-   and NDJSON. One binary carries the data. It has no dependencies and fetches nothing.
+   and NDJSON. One binary carries the data. It has no dependencies and doesn't fetch anything.
 4. **Errors that explain the fix.** A mistake in a template stops the run before the first
    row, with exit 2. The error says what is wrong, and many say how to fix it.
    `{sv_SE.person}` fails with `write {/sv_SE.person} to reference the data`. A coding agent
@@ -369,24 +369,24 @@ A flag's key is where it writes in the [template](#data-format), replacing stdin
 
 `--name value` and `--name=value` both work, a short flag's value attaches or
 follows (`-n3`, `-n 3`) and short flags bundle (`-hn 3`). `-n=3` is refused, since `=` belongs to `--repeat=3`. Flags go anywhere, `--` ends them. Exit codes: `0` success, `1` runtime error (data
-that fails to load, a missing `-d` folder included, a lone reference to nothing under `--format`, a fault of fejkdata's own that the error says to report), `2` misuse — a bad flag, an argument
-other than a flag, an unreadable stdin, nothing piped in, or a
+that fails to load, a missing `-d` folder included, a lone reference that names no data under `--format`, a fault of fejkdata's own that the error says to report), `2` misuse — a bad flag, an argument
+other than a flag, an unreadable stdin, no piped input, or a
 template that does not compile. From a checkout:
 `go run ./cmd/fejkdata …`.
 
 ### What stdin renders
 
-Under `--format text`, the default, what you send is what renders, and fejkdata adds nothing. A format string keeps every
+Under `--format text`, the default, what you send is what renders, and fejkdata doesn't add anything. A format string keeps every
 byte, so `echo`, a file or a heredoc ends each render with its newline, and `printf '%s'`
 sends none; `-n` joins renders with `--separator`, empty by default. A JSON object, array
-or string drops the whitespace around it, and `null` alone renders nothing; `42` or `true`
+or string drops the whitespace around it, and `null` alone doesn't render anything; `42` or `true`
 alone is a format string, so it prints as written, newline included. An empty or blank stdin is a format string like
 any other, and renders as sent. A JSON template that should end
 each render in a newline writes `\n` in its format, from a quoted heredoc or a file. A
 lone reference, one `{/…}` and nothing else, is the record it names under `--format`, one
 newline after it allowed. Some shells' `echo` reads a backslash as an escape, so pipe a
 template holding one from a quoted heredoc or a file. The rest of stdin's rules are under
-[Decisions](docs/decisions.md#the-cli-renders-exactly-the-template-on-its-stdin-and-adds-nothing).
+[Decisions](docs/decisions.md#the-cli-renders-exactly-the-template-on-its-stdin-and-doesnt-add-anything).
 
 ### Print the template
 
@@ -619,7 +619,7 @@ column and an empty string are both an empty cell. A record of one column whose 
 empty writes a blank line, which a table refuses, so give such a record a second column.
 
 A record that is only columns declares them under `columns` and takes no `format`: `Fake`
-renders it as nothing. A template takes `format` or `columns`, never both, and beside `columns`
+renders no text for it. A template takes `format` or `columns`, never both, and beside `columns`
 it holds only options, so a field that writes no column goes under [`hidden`](#hidden). An
 empty `format` with fields beside it fails to load, and the error prints the record rewritten
 with `columns`.
@@ -928,7 +928,7 @@ INSERT INTO "comments" ("id", "post_id") VALUES (1, 6),(2, 6),(3, 6),(4, 6),(5, 
 - **The weights.** Each row's weight is a number of `0` or more, and a row of weight `0` gets
   no child. Where another template reads the rows, a weight column that holds anything else,
   or only zeros, stops the run with exit code 1 before any row is written.
-- **Outside a run.** The `weight` of a record does nothing: it counts only where another
+- **Outside a run.** The `weight` of a record doesn't do anything: it counts only where another
   template picks among the rows a run wrote.
 - **Beside a count per parent.** A template counted [per parent](#children-per-parent) reads
   each parent row in turn, whatever its weight.
@@ -1060,7 +1060,7 @@ checked on the first call reaching it instead. Data that fails to load, in `New`
 that first call, gives an error matching `ErrLoad`. On a loaded generator, apart from
 `ErrInternal`, which comes below:
 
-- `Fake` fails only for a path that names nothing, could name two things or reads one
+- `Fake` fails only for a path that doesn't name anything, could name two things or reads one
   draw of a level carrying a `repeat`, or for data that fails to load (`ErrLoad`), with
   the same error every call.
 - `FakeStruct` fails only for a non-struct argument, a type its tags do not describe, or
@@ -1287,7 +1287,7 @@ template calls. `--no-shipped-data` leaves out the modules passed to
   place with a postal code and a street, every French commune with people and a street, and every Estonian, Latvian and Lithuanian place with a street. Each address takes its postal code from one town, and its street too. A Swedish street may in fact lie in a [neighbouring postal town](docs/locales/geo.md#swedish-places), and its postal code may belong to another street of the town.
 - **Valid ids:** personnummer and samordningsnummer from Skatteverket's test series, and
   fødselsnummer from Skatteetaten's synthetic series, and henkilötunnus with the individual numbers
-  900 to 999, which DVV issues to no one, none of which a real person holds, though a checker that
+  900 to 999, which DVV doesn't issue to anyone, none of which a real person holds, though a checker that
   requires a month of 1 to 12 refuses the fødselsnummer, and one that applies the extra checks of the
   synthetic henkilötunnus refuses those; Steuer-IDs from ELSTER's test series, which a checker that refuses a leading zero refuses; Danish and Greenlandic CPR numbers that pass the
   office's modulus 11 check, Faroese P-tals that pass the check digit, and French NIRs that pass INSEE's key check, and Austrian social insurance numbers, Estonian isikukoodid, Latvian personas kodi, Lithuanian asmens kodai, Bulgarian EGNs, Romanian CNPs, Spanish DNIs, Slovenian EMŠOs, Greek AMKAs, Croatian OIBs, Czech and Slovak rodná čísla, Hungarian personal identification numbers and Polish PESELs that pass the check digit, where the number has one, and Irish PPS numbers and Italian codici fiscali that pass the check letter, and Belgian national register numbers that pass the two check digits, and Luxembourg national identification numbers that pass the Luhn and the Verhoeff check digit, and Portuguese NIFs that pass the check digit, and Cypriot identity card numbers, any ten digits, and Maltese identity card numbers with no check digit. A drawn one of any of these, from the CPR numbers on, may be a living person's; Swedish
@@ -1350,7 +1350,7 @@ Where a script under [`data-import/`](data-import) reads a source, the facts com
 that source, and the script drops a row only by a rule it states; elsewhere a small hand-written
 set ships, and [`todo.md`](todo.md) carries the step that replaces it (goal 4.1).
 The `sentence` and `paragraph` patterns state no fact and stay hand-written. Where a category
-has no path that draws only values reaching nothing real (goal 4.2), write a fixed value such
+has no path that draws only values that don't reach anything real (goal 4.2), write a fixed value such
 as `example.com` into the template; `todo.md` plans the paths. [`url` and `email`](#locale-categories) have such a path, `reserved`.
 [`DATA-LICENSES.md`](DATA-LICENSES.md) names each table's source and licence.
 
@@ -1610,26 +1610,26 @@ An item of a choice may carry a `weight` (default `1`) to skew its odds:
 Renders `070-412 38 91` ten times as often as `08-…`. A string item is weighted by
 writing it as `{ "format": "AB", "weight": 3 }`. A repeated item counts as written,
 so `["a", "a", "b"]` draws `a` two times in three, and an item of weight `0` is never
-drawn. A number weight outside a choice does nothing, and so does one above `0` on the item of
+drawn. A number weight outside a choice doesn't do anything, and neither does one above `0` on the item of
 a one-item choice. A text `weight` beside `columns` is another key: it names the column that
 [weighs a run's parents](#weighted-parents). Rejected at load: a weight that is negative, not a number, or too
 close to `0` to tell from it, such as `1e-400`; and a choice whose every weight is `0`, a one-item choice of weight `0` among them.
 
 ### Repeat
 
-A template may carry `repeat` (an integer of 0 or more, default `1`; `0` renders nothing) to render its format
+A template may carry `repeat` (an integer of 0 or more, default `1`; `0` doesn't render anything) to render its format
 that many times — each an independent draw — joined by `separator` (default `""`):
 
 ```json
 { "format": "{word}", "repeat": 3, "separator": " ", "word": ["foo", "bar", "baz"] }
 ```
 
-Renders e.g. `bar foo baz`. A `separator` without a `repeat` above `1` does nothing.
+Renders e.g. `bar foo baz`. A `separator` without a `repeat` above `1` doesn't do anything.
 Rejected at load: a `repeat` that is not a whole number of 0 or more, and one that multiplies
 to more than 1 048 576 renders along any path of nested repeats.
 
 The template being run is the one the CLI reads on its stdin, or the one Go's
-[`Generator.Write`](#library) is given. The `repeat` at its top is its row count: `0` prints nothing,
+[`Generator.Write`](#library) is given. The `repeat` at its top is its row count: `0` doesn't print anything,
 save `[]` under `json` and the header under `csv` or `tsv`. Those rows are
 streamed, so the 1 048 576 limit doesn't hold for this `repeat`: it takes any number below 9007199254740992, which is 2^53.
 A [record](#records) may carry it too: `{ "columns": { "id": "{seq()}" }, "repeat": 2000000, "output": "csv" }`
@@ -1682,8 +1682,8 @@ writes `42` rather than `"42"` and `sql` a bare literal; a column without one, o
 
 Writes e.g. `{"id":1,"paid":true,"total":59.97}`. A column is a key of the top-level
 template's `columns` or a field beside its `format`, or an item of a choice standing in for one. A field of a template that stands as a
-column counts too, for a name that reads it, as below. `datatype` anywhere else does
-nothing. A typed column holds one value, alone in its format: a
+column counts too, for a name that reads it, as below. `datatype` anywhere else doesn't
+do anything. A typed column holds one value, alone in its format: a
 literal, one `{int()}`, `{float()}`, `{seq()}` or `{calc()}` call, or a read that lands only on such
 values. `integer` is an int64 written `-?(0|[1-9][0-9]*)` — `{float()}` prints one at
 `0` decimals within int64 — `number` a JSON number, `boolean` `true` or `false`. A value its
@@ -1876,32 +1876,10 @@ How a run keeps the rows apart depends on the column:
   sits next to it whose nearest character no parent's value holds. Any other column that reads that
   row is judged against every earlier record of the run.
 
-  The load takes the worst case for some reads, so it may refuse a run that would have finished:
-
-  - A `where` that leaves out a name with `not`, a member after the first of a
-    [unique draw](#unique-draws), and a `..` from a row drawn under another row.
-  - A `where` whose length a name sets, or one `not containing` a name, where the load can't weigh
-    it for each text the name prints. Common causes:
-    - A value of the name repeats, reads another name or a call such as `{int()}`, or holds a
-      `where` or `unique` of its own.
-    - The name prints a table whose `format` reads two columns beside another draw, or puts text or
-      another column beside a cell that holds a `{…}`.
-    - Another `where` reads the same name, or the column prints only a part of it, as `{k.first}`.
-    - There is too much to weigh. A name that draws from more than about 65 000 texts may have too
-      many, where two that are the same count as two. The column's clauses may go through about two
-      million texts in all, to list the texts of their names and to weigh each clause for each of
-      them. A long text counts as several.
-  - Two reads of one [name](#names) that draw different parts of it, as `{p.first}` and `{p.last}`
-    do, in any of these cases:
-    - A run wrote the name's table.
-    - The two reads share a draw under the name's own that the load doesn't follow: a row drawn
-      under the row a selector gave the name, a row drawn after a `..`, a row under the name's own
-      that both reads leave again with a `..`, or two rows or two items under the name's own, each
-      read twice.
-    - The name is bound after a `..`, as `t` is in `{/street..town as t}`, and one read prints from
-      its row while another steps up from it.
-    - The picks of the column's names, their rows and items, make more than 65 536 combinations, or
-      fewer where a `where` that reads a name is weighed again for each of them.
+  The load takes the worst case for some reads, so it may refuse a run that would have
+  finished. That happens mostly where a `where` reads a [name](#names), or two reads draw
+  different parts of one name, as `{p.first}` and `{p.last}` do. Ask for fewer rows, or add a
+  `{seq()}`.
 
 An empty text is a value like any other, so one row prints it at most. A [null](#null) item
 that a unique column reads prints there as an empty text, so it too fills one row at most.
@@ -2086,7 +2064,7 @@ named `per`. In a category both are fields.
 
 A `{name(args)}` token calls a builtin. `New` checks its arguments, so a bad count, range,
 country or expression fails fast. An integer may carry a sign or leading zeros (`+5` and `05`
-are `5`). A count of `0` renders nothing, except in `luhn(n)`, which refuses it. Bounds are
+are `5`). A count of `0` doesn't render anything, except in `luhn(n)`, which refuses it. Bounds are
 finite. A render is built whole in memory, so `New` refuses a length above 1048576 or more
 than 1024 decimal places: one call may not ask for gigabytes. `luhn(n)` shares the 1048576
 cap. Every builtin draws only from the seed, and a
@@ -2105,7 +2083,7 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{calc(expr)}`, `{calc(expr,dp)}` | computation | an arithmetic expression over sibling fields and names ([Computation](#computation)) |
 | `{cnp(x,d)}` | derivation | a Romanian CNP, 13 digits: `1` for a man and `2` for a woman born in the 1900s, `3` and `4` in the 1800s, `5` and `6` in the 2000s; the date that `d` reads, written `YYYYMMDD`, as `YYMMDD`; a county code and a serial number it picks; and the check digit. A template loads only where `x` always prints `1`, a man, or `2`, a woman, and `d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`; where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no number ([Romanian CNP](docs/locales/ro_RO.md)) |
 | `{codicefiscale(x,d)}` | derivation | an Italian codice fiscale, 16 characters: six consonants it picks; the date that `d` reads, written `YYYYMMDD`, as the year's two digits, the month's letter, one of `ABCDEHLMPRST` for January to December, and the day, plus 40 where `x` reads `2`, a woman; a comune's code it picks, a letter from `A` to `I`, `L` or `M` and three digits up to `M438`; and the check letter. A template loads only where `x` always prints `1` or `2`, and `d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`; where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no code ([Italian codice fiscale](docs/locales/it_IT.md)) |
-| `{cpr(x)}` | derivation | completes a Danish CPR number after the last six digits emitted, its date, with a seventh digit that the CPR office's table of century digits allows for the year, an eighth and a ninth digit it picks, and the check digit, whose parity is that of the digit `x` reads; the year is the latest one not after today that bears the year digits; a year outside 1858 to 2057 renders nothing, and a template loads only where what comes before the call is a date written `DDMMYY`, as fixed text such as `280568`, a `{born(min,max,'020106')}` or `{date(from,to,'020106')}` call or a field whose format is one of these, with at most fixed text without a digit between it and the call, and where `x` always prints one digit, as a fixed digit or `{int(0,9)}` does |
+| `{cpr(x)}` | derivation | completes a Danish CPR number after the last six digits emitted, its date, with a seventh digit that the CPR office's table of century digits allows for the year, an eighth and a ninth digit it picks, and the check digit, whose parity is that of the digit `x` reads; the year is the latest one not after today that bears the year digits; a year outside 1858 to 2057 doesn't render anything, and a template loads only where what comes before the call is a date written `DDMMYY`, as fixed text such as `280568`, a `{born(min,max,'020106')}` or `{date(from,to,'020106')}` call or a field whose format is one of these, with at most fixed text without a digit between it and the call, and where `x` always prints one digit, as a fixed digit or `{int(0,9)}` does |
 | `{cusip()}` | derivation | CUSIP check digit over the last 8 digits, capital letters, `*`, `@` and `#` emitted, valued `0` to `9`, `A` 10 to `Z` 35, `*` 36, `@` 37 and `#` 38: the last value and every second one before it is doubled, and the digits of the values are summed |
 | `{date(from,to,'layout')}` | sample | a second between two days, both included, each `YYYY-MM-DD`, or both `today` with a day count added or taken away, as `today-30` or `today+14`, from `WithToday` or `--today` ([Dates around today](#dates-around-today)), in a quoted Go layout: `'2006-01-02'`, `'January 2, 2006'`, `'060102'`, `'2006-01-02T15:04:05Z'` |
 | `{digits(n)}` | sample | `n` digits 0–9 |
@@ -2115,7 +2093,7 @@ time-based id takes its timestamp from the rng, not the clock. A builtin also re
 | `{emso(x,d)}` | derivation | a Slovenian EMŠO, 13 digits: the date that `d` reads, written `YYYYMMDD`, as `DDMM` and the last three digits of the year; the register `50`; a serial it picks, `000` to `499` if `x` reads `1` and `500` to `999` if `2`; and the check digit. A template loads only where `x` always prints `1`, a man, or `2`, a woman, and `d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`; where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no number ([Slovenian EMŠO](docs/locales/sl_SI.md#slovenian-emšo)) |
 | `{float(min,max,dp)}` | sample | number in `[min, max]` with `dp` decimals |
 | `{fnr(x)}` | derivation | completes a Norwegian fødselsnummer after the last seven digits emitted, its date and first individ digit, with a second individ digit it picks, the third that `x` reads, and the two check digits; a template loads only where the text before the call always holds seven digits, written as fixed text, `{digits(n)}` or `{int(min,max)}`, in the template or in the fields that text reads, and where `x` always prints one digit, as a fixed digit or `{int(0,9)}` does |
-| `{hetu(x)}`, `{hetu(x,'issued')}` | derivation | completes a Finnish henkilötunnus after the last six digits emitted, its date, with the century sign DVV gives the year, an individual number from 900 to 999 of the parity of the digit `x` reads, and the control character; `{hetu(x,'issued')}` takes the individual number from 002 to 899, which DVV issues; the year is the latest one not after today that bears the year digits; a year outside 1800 to 2099 renders nothing, and a template loads only where what comes before the call is a date written `DDMMYY`, as fixed text such as `280568`, a `{born(min,max,'020106')}` or `{date(from,to,'020106')}` call or a field whose format is one of these, with at most fixed text without a digit between it and the call, and where `x` always prints one digit, as a fixed digit or `{int(0,9)}` does |
+| `{hetu(x)}`, `{hetu(x,'issued')}` | derivation | completes a Finnish henkilötunnus after the last six digits emitted, its date, with the century sign DVV gives the year, an individual number from 900 to 999 of the parity of the digit `x` reads, and the control character; `{hetu(x,'issued')}` takes the individual number from 002 to 899, which DVV issues; the year is the latest one not after today that bears the year digits; a year outside 1800 to 2099 doesn't render anything, and a template loads only where what comes before the call is a date written `DDMMYY`, as fixed text such as `280568`, a `{born(min,max,'020106')}` or `{date(from,to,'020106')}` call or a field whose format is one of these, with at most fixed text without a digit between it and the call, and where `x` always prints one digit, as a fixed digit or `{int(0,9)}` does |
 | `{hex(n)}` | sample | `n` lowercase hex digits |
 | `{iban(CC)}` | sample | mod-97-valid IBAN for BE, DE, DK, ES, FI, NO or SE, which a real account may hold, with the account check digits of BE, ES, FI and NO and a listed bank's IBAN ID in SE (see [Credit cards and IBANs](docs/locales/misc.md#credit-cards-ibans-and-bics)); `misc.iban-test` draws published test IBANs |
 | `{identitycardnumber(x,d)}` | derivation | a Maltese identity card number, 7 digits and a letter: five digits of a birth registration number it picks, from 00001 to 99999; the last two digits of the year of the date that `d` reads, written `YYYYMMDD`; and the letter for the island `x` reads, `Malta` or `Gozo`, and for that year's century. A template loads only where `x` always prints `Malta` or `Gozo`, and `d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`; where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no number ([Maltese identity card numbers](docs/locales/mt_MT.md#maltese-identity-card-numbers)) |
@@ -2335,7 +2313,7 @@ mutually or through a chain.
 ### Names
 
 `{x as n}` binds one pick of `x`, a reference, a sibling field or a path into one, to the name
-`n` and prints nothing. `{n}` then
+`n` and doesn't print anything. `{n}` then
 prints that pick, and `{n.path}` reads a path through it, so every read of `n` describes one
 row:
 
@@ -2573,7 +2551,7 @@ Renders `SE pays in SEK` three times in six, and never `SE pays in NOK`.
 
 After a category's first load, the target is about a microsecond per value (goal 8.2).
 
-A source with an [index](#indexed-sources), as the shipped set has, loads nothing in `New`: a
+A source with an [index](#indexed-sources), as the shipped set has, doesn't load anything in `New`: a
 category loads on the first `Fake`, `FakeRecord`, `FakeStruct` or template that reads
 it, with every category it reads and its whole table family. Each file is parsed,
 validated and weight-indexed once, bar a table's name and parent columns, which are
@@ -2723,7 +2701,7 @@ against each other in the order listed. Maintain goals have no rank, so each lev
       - Why: a good source is preferred, not required.
    2. **Achieve:** Values look real by default. You can also ask for values that can
       never reach anything real, such as a domain nobody can register.
-      - Signal: the categories offering a form that reaches nothing real rise.
+      - Signal: the categories offering a form that doesn't reach anything real rise.
       - Counter-signal: a default value reaches a real person or system.
       - Why: realism helps only while it stays harmless.
    3. **Maintain:** Values that belong together come from the same random pick. You
@@ -2736,8 +2714,8 @@ against each other in the order listed. Maintain goals have no rank, so each lev
    - Why: ease bought with more syntax is harder to read.
    1. **Maintain:** Everything outside `{…}` prints exactly as written.
    2. **Maintain:** Each `{…}` makes a new random pick.
-   3. **Maintain:** A name keeps one pick. `{/person as p}` picks a person and prints
-      nothing. `{p}` then prints that person, and `{p.last}` their last name.
+   3. **Maintain:** A name keeps one pick. `{/person as p}` picks a person and doesn't
+      print anything. `{p}` then prints that person, and `{p.last}` their last name.
    4. **Maintain:** A path works like a folder path: `.` goes down a level, and `..` goes
       up one.
    5. **Maintain:** `[SE]` selects one row of a table, and means that row wherever you
@@ -2745,7 +2723,7 @@ against each other in the order listed. Maintain goals have no rank, so each lev
    6. **Maintain:** If two people could read a template differently, loading it fails,
       and the error shows how to write each meaning.
    7. **Maintain:** Whatever is well-formed and means one thing loads, even where part of
-      it does nothing. fejkdata does not guess at mistakes.
+      it doesn't do anything. fejkdata does not guess at mistakes.
    8. **Maintain:** When a clearer name turns up, it replaces the old one, even if that
       needs a new major version.
 6. **Achieve:** **Errors say plainly what is wrong and how to fix it.**
@@ -3076,15 +3054,15 @@ only the checkout, so a folder or file you pass to a script, such as `DIR`,
   or a `--key-file`.
 - The Census host behind `geo-us.py` and `names-us.py` rejects a client for a while
   after a burst, so give `names-us.py` a copy of the Census `names.zip` with `--surnames`.
-- `geo-se.py` fetches SCB's småort polygons, about 120 MB, and its tätort polygons.
-- `geo-us.py` fetches two TIGER/Line files per county it ships, about a gigabyte in all.
 - `company-fr.py` fetches Sirene's StockUniteLegale, about a gigabyte.
-- `geo-fr.py` fetches the Base Adresse Nationale's address file, about 940 MB.
-- `geo-ee.py` fetches the address data's postal codes and the settlement units, about 45 MB, and Statistics Estonia's table RL21003.
-- `geo-lt.py` fetches the Address Register's addresses and premises, about 105 MB, and the State Data Agency's table M3010202.
-- `geo-lv.py` fetches the State Address Register's buildings and apartments, about 290 MB, and the Central Statistical Bureau's table RIG010.
 - `company-lt.py` fetches the Register of Legal Entities' open data, 41 MB.
 - `company-lv.py` fetches the Register of Enterprises' open data, 129 MB.
+- `geo-ee.py` fetches the address data's postal codes and the settlement units, about 45 MB, and Statistics Estonia's table RL21003.
+- `geo-fr.py` fetches the Base Adresse Nationale's address file, about 940 MB.
+- `geo-lt.py` fetches the Address Register's addresses and premises, about 105 MB, and the State Data Agency's table M3010202.
+- `geo-lv.py` fetches the State Address Register's buildings and apartments, about 290 MB, and the Central Statistical Bureau's table RIG010.
+- `geo-se.py` fetches SCB's småort polygons, about 120 MB, and its tätort polygons.
+- `geo-us.py` fetches two TIGER/Line files per county it ships, about a gigabyte in all.
 - `word-de.py` fetches Wikidata's lexeme dump, about 670 MB.
 - `word-et.py` reads the same lexeme dump, so it downloads the 670 MB only where `word-de.py` hasn't.
 - `word-fr.py` fetches kaikki.org's French dictionary, about 590 MB.
@@ -3157,7 +3135,7 @@ docker compose run --rm --user "$(id -u):$(id -g)" data-import data-import/word-
 To release, head `CHANGELOG.md` with the version's section in place of `Unreleased`
 and merge: once `main` passes the gate, CI tags that commit `vX.Y.Z` and publishes
 the GitHub release with the section as its body. A top heading of `Unreleased`
-publishes nothing. CI then runs the Packages workflow on the new tag, which attaches the
+doesn't publish anything. CI then runs the Packages workflow on the new tag, which attaches the
 binaries and packages, pushes the image to GHCR and copies it to Docker Hub, updates the
 Homebrew tap and the Scoop bucket, and deploys the apt, dnf and apk repositories to GitHub
 Pages. The `pypi` job of `test.yml` then uploads the Python wheels to

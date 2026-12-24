@@ -66,7 +66,7 @@ A program showing these words credits "Kotimaisten kielten keskus: Nykysuomen sa
 
 `fi_FI.henkilotunnus` is a Finnish personal identity code as DVV defines it on its page "Personal identity code",
 `ddmmyy`, a century sign, an individual number and a control character, such as `131052-9085`. Its individual
-number is from 900 to 999, which DVV issues to no one: its page "Personal identity code" says the numbers issued run
+number is from 900 to 999, which DVV doesn't issue to anyone: its page "Personal identity code" says the numbers issued run
 from 002 to 899, and its test table on "Reform of personal identity code" holds codes with 902 to 904. A drawn number
 is no living person's, but a checker that treats endings from 900 as synthetic ("keinohenkilötunnus"), as the
 [Vero API FAQ on testing](https://www.vero.fi/tietoa-verohallinnosta/kehittaja/vero-api/yleiset-virhetilanteet-ja-ratkaisut/ukk/vero-api-testaus-onko-henkilotunnuksen-muodolle-jotain-tiettyja-vaatimuksia/) does, may apply more checks or refuse it. The sign is `+` for the 1800s, `-` for the 1900s and `A`
@@ -78,7 +78,7 @@ and the individual number divided by 31, read in DVV's table of `0` to `9` and t
 the rest of the band aged 0 to 64. A date of someone 100 or older is not drawn. The builtin `{hetu(x)}` completes a number
 after its date: it reads the last six digits emitted, takes the sign from the latest year not after the date of `--today`
 or `WithToday` that bears the year digits, then adds an individual number of the parity of the digit `x` reads and the
-control character, and renders nothing in the cases the Functions table lists. A fixture of a few
+control character, and doesn't render anything in the cases the Functions table lists. A fixture of a few
 thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own.
 
 `fi_FI.henkilotunnus-invalid` draws a henkilötunnus a validator should refuse: `250887-9922`, whose check

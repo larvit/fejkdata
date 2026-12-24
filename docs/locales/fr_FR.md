@@ -100,7 +100,7 @@ address reaches a real mailbox.
 them. Its `international` field is `+33 6 39 98 12 34`, with the country code and without the 0 that opens
 the national form.
 
-Every number is invented and reaches no one. The Arcep's plan national de numérotation, in the version of
+Every number is invented and doesn't reach anyone. The Arcep's plan national de numérotation, in the version of
 1 January 2026, lists six roots, the first six digits of a number, under "Numéros pour œuvres
 audiovisuelles": it doesn't allot them to anyone, and says they may be used as telephone numbers in fiction.
 `fr_FR.phone-fixed-prefix` holds the five fixed roots, `01 99 00`, `02 61 91`, `03 53 01`, `04 65 71` and

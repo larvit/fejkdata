@@ -232,7 +232,7 @@ jobs:
     needs: packages
     # npm takes the calling workflow, test.yml, as the package's trusted publisher, so a run of this workflow started by hand doesn't publish.
     # The job holds no token, and the package's setting on npmjs.com refuses one. A bad version is deprecated, and the
-    # fix ships as the next version. Goal 1.2. Valid while npm checks the calling workflow and CI cuts no prerelease.
+    # fix ships as the next version. Goal 1.2. Valid while npm checks the calling workflow.
     if: ${{ needs.packages.outputs.npm == 'true' && contains(github.workflow_ref, '/test.yml@') }}
     runs-on: ubuntu-26.04
     # npm's trusted publishing needs npm 11.5.1 or later and Node 22.14 or later.
@@ -256,6 +256,7 @@ jobs:
             echo "::notice::npmjs.com already holds ${TAG#v}"
             exit 0
           fi
+          # The newest version names no --tag, so it takes latest: CI cuts no prerelease, which npm 11 refuses without one.
           # npm refuses a version below its latest under the tag latest, so a late rerun of an older release takes another tag.
           latest="$(npm view @larvit/fejkdata version 2>/dev/null)"
           if [ "$(printf '%s\n' "$latest" "${TAG#v}" | sort -V | tail -n 1)" = "${TAG#v}" ]; then

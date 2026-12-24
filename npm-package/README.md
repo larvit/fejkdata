@@ -310,8 +310,8 @@ says where the error arose:
   an object. So is a call without the second argument, and a template object that
   `JSON.stringify` refuses, such as one holding a `bigint` or itself.
 - `"load"`: the data doesn't load, or the template reads a module `data` left out.
-- `"limit"`: the output passes 512 MB, or the rows that entries of a `dataset` read of each
-  other do, counting 64 bytes a cell beside its text.
+- `"limit"`: the output passes 512 MB, or the rows a `dataset`'s entries read from each other
+  do. Those rows count their text and 64 bytes a cell.
 - `"internal"`: a state fejkdata's own code should never reach. It
   is a fault of fejkdata, never of the template or the data.
 - `"other"`: anything else, such as a WebAssembly program that doesn't start. Where the

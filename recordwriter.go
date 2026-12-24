@@ -46,9 +46,10 @@ type PGCopy struct {
 	Table string
 }
 
-// recordFraming is what a format writes around its records' lines. A format's option is a field of
-// its value, such as CSV's NullText, so a new option is a minor: it adds a field, and no method to
-// Record. Valid while every framing can be told from the count of records written so far.
+// recordFraming is what a format writes around its records' lines, so that one RecordWriter frames
+// every format. A format's option is a field of its value, such as CSV's NullText, so a new option is
+// a minor: it adds a field, and no method to Record. Valid while every framing can be told from the
+// count of records written so far.
 type recordFraming struct {
 	header      func(*Record) string // before the first line, and before each statement's first
 	headerAlone bool                 // whether WriteHeader may write the header with no record after it

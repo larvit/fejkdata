@@ -49,7 +49,7 @@ const maxStructs = 1 << 10
 
 // structShapeOf compiles a struct type once and remembers the answer, an error included. New can't
 // see a caller's types, so the first FakeStruct for a type is its load, and no NewStruct handle is
-// needed. Callers hold the generator's lock.
+// needed. Valid while New is given no caller type. Callers hold the generator's lock.
 func (f *Generator) structShapeOf(t reflect.Type) (*structShape, error) {
 	if r, done := f.structs[t]; done {
 		return r.shape, r.err

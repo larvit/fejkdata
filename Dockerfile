@@ -4,7 +4,7 @@ FROM golang:${GO_VERSION} AS latest
 ENV GOCACHE=/cache/build GOMODCACHE=/cache/mod
 WORKDIR /app
 COPY . .
-# gofmt runs here only: its output is the toolchain's, and no source satisfies both this Go's and the lowest's.
+# gofmt runs here only: its output is the toolchain's, and the lowest Go's gofmt formats some code differently.
 # Valid while the lowest supported Go is not the latest.
 RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
 	{ echo "unformatted files:"; echo "$unformatted"; exit 1; }

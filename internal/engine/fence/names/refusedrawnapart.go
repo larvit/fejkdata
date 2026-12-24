@@ -17,9 +17,9 @@ import (
 //   - the field lies below the start of the read's own name, so the two picks hold one node
 //   - another read of the read's own name shares a draw with it (sharedDraw)
 //
-// A reader of {n} {n.w} expects the one pick goal 5.3 promises, and each name keeping its own pick
-// says two, so goal 5.6 has it refused. Landing {n.w} on r's pick would make two names share draws.
-// Valid while each name keeps its own pick.
+// A reader of {n} {n.w} expects one pick (goal 5.3), but each name keeps its own pick, so the two
+// could differ, and goal 5.6 has it refused. Having {n.w} read r's pick would make two names share
+// draws. Valid while each name keeps its own pick.
 func refuseDrawnApart(nr nameRead) error {
 	outer := nr.read.Named()
 	for _, r := range nr.routes {

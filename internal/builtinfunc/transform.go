@@ -200,10 +200,10 @@ func (s *slug) add(c rune) {
 
 // slugify makes a name fit an email or a URL, as python-slugify and Rails' parameterize do. The
 // shipped names keep their compounds, such as Anna Lena, and a template slugs one where it builds an
-// address. A letter with no entry in asciiFolds becomes a dash, so a name written wholly in such
-// letters slugs to the empty string: its locale ships a romanized column to slug instead. Goal 4.
-// Valid while every non-ASCII letter of a shipped name has an entry in asciiFolds, which
-// TestAsciiFoldsEveryShippedNameLetter checks.
+// address. A non-ASCII letter with no entry in asciiFolds becomes a dash, so a name written wholly
+// in such letters slugs to the empty string: a locale whose names need such letters is to ship a
+// romanized column to slug instead. Goal 4. Valid while every non-ASCII letter of a shipped first or
+// last name has an entry in asciiFolds, which TestAsciiFoldsEveryShippedNameLetter checks.
 func slugify(in string) string {
 	var s slug
 	for _, r := range in {

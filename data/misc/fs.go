@@ -32,9 +32,9 @@
 // 19 digits for every brand. Both start from the -test numbers above.
 //
 // misc.edge-name holds made-up names that each break a belief about names, and misc.edge-name-invalid
-// names a validator should refuse. The breaks column holds the belief or the rule a row breaks. No
+// holds names a validator should refuse. The breaks column holds the belief or the rule a row breaks. No
 // category reads either table, so default draws keep their real weights. They sit in misc since an
-// odd name isn't tied to a country. A panel of readers chose the names: edge is their word for a
+// odd name isn't tied to a country. A panel of readers chose the two category names: edge is their word for a
 // boundary case, and -invalid sorts beside its sibling. Goal 4. Valid while the audience reads those
 // words so.
 package misc
