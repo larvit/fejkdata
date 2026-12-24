@@ -56,6 +56,7 @@
   reads keeps no list of the pairs. The test doubles the items, or compares with the same column without `unique`,
   and holds the bytes allocated to a fixed factor, as `weighedBytes` in `unique_pool_count_test.go` measures them.
   Work that a budget bounds is charged before it is done, and by the bytes it reads: looking up a string in a map reads all of it.
+  Text joined over a format's ops goes through a `strings.Builder`, since `+=` copies what it holds at each op.
   A test that bounds the bytes allocated runs on the lowest Go too before you push, by `docker build --target lowest-and-tooling .`,
   since an older Go allocates functions that the latest doesn't.
 - A count or a listing of what a draw prints follows the renderer branch by branch: a `repeat` of 0, an item or row of weight 0,

@@ -206,7 +206,9 @@ function rowsOf({ names, types, values }) {
 }
 
 function answer(done, warnings) {
-	warnings?.push(...(done.warnings ?? []));
+	for (const warning of done.warnings ?? []) {
+		warnings?.push(warning);
+	}
 	if (done.error) {
 		throw new FejkdataError(done.error, done.exitCode, done.kind);
 	}

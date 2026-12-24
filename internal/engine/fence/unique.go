@@ -417,6 +417,7 @@ func (p poolCount) countOpsBeside(v Pool, ops []tree.Op) (all Pool, printed text
 // text, and the texts of the fixed ops. A format with no such op is all pre. single is false where
 // several ops print a draw.
 func besideOneOp(t *tree.Template, fixed map[string]string) (pre, suf string, single bool) {
+	var before, after strings.Builder
 	drawn := 0
 	for _, o := range t.Compiled().Ops() {
 		tok := o.Token()
@@ -431,12 +432,12 @@ func besideOneOp(t *tree.Template, fixed map[string]string) (pre, suf string, si
 		case !always:
 			drawn++
 		case drawn == 0:
-			pre += text
+			before.WriteString(text)
 		default:
-			suf += text
+			after.WriteString(text)
 		}
 	}
-	return pre, suf, drawn <= 1
+	return before.String(), after.String(), drawn <= 1
 }
 
 // formatReads splits t's ops into reads, those that may print a column of table's row, where t is
