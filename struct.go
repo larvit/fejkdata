@@ -47,8 +47,9 @@ type structResult struct {
 // maxStructs caps the structs compiling one type walks through its fields.
 const maxStructs = 1 << 10
 
-// structShapeOf compiles a struct type once and remembers the answer. Callers hold the
-// generator's lock.
+// structShapeOf compiles a struct type once and remembers the answer, an error included. New can't
+// see a caller's types, so the first FakeStruct for a type is its load, and no NewStruct handle is
+// needed. Callers hold the generator's lock.
 func (f *Generator) structShapeOf(t reflect.Type) (*structShape, error) {
 	if r, done := f.structs[t]; done {
 		return r.shape, r.err
@@ -98,7 +99,9 @@ type structCompile struct {
 
 // structFields gathers what one struct type fills: its tagged fields, those its embedded
 // structs promote included, as the tags of one record, and its named struct fields as nested
-// records.
+// records. That is how encoding/json and SQL mappers read a struct, so promoted fields share the
+// record's names: one tag may bind {/person as p} and another read {p.sex} (goal 4.3). Valid while
+// callers expect the columns a SQL mapper would read.
 type structFields struct {
 	*structCompile
 	typ   reflect.Type

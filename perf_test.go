@@ -57,6 +57,8 @@ func TestNoRenderAllocRegression(t *testing.T) {
 	}
 }
 
+// A case that guards against one allocation per render has a slack of 1, since from a baseline of 10 a
+// 10% margin lets that allocation through. Goal 8. Valid while allocations, not time, are the gate.
 // The repeat shape prices what keeps a render's env off the heap: a copy dropped costs an alloc an iteration.
 func TestNoReferenceAllocRegression(t *testing.T) {
 	word := `{"format":"{w}","w":["alpha","beta","gamma","delta"]}`

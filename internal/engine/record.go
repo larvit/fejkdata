@@ -16,7 +16,8 @@ import (
 	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
-// Column is one drawn column of a record.
+// Column is one drawn column of a record. Value is the rendered text, which every serializer writes
+// as the load proved it; a Go value of any type would hand each caller a type switch. Valid while a serializer needs only the text.
 type Column struct {
 	Name     string
 	DataType datatype.DataType

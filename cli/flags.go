@@ -282,6 +282,10 @@ func (in invocation) checkTable(f recordFormat) error {
 // reader loads as a value, not a null. It asks encoding/csv what is quoted, as the CLI reads only the
 // library's public API; the library's TestCSVFieldQuotesWhatEncodingCSVQuotes holds its own rule to
 // encoding/csv too.
+//
+// The flag lets a CSV load into MySQL with no extra step (goal 1). tsv is refused since it is the
+// file a table reads, and a table cell has no null. Valid while csv is the one record format with a
+// free choice of null spelling.
 func (in invocation) checkNullText(f recordFormat, records bool) error {
 	if !in.nullSet || in.list {
 		return nil

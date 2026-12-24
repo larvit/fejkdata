@@ -10,6 +10,11 @@ import (
 
 // RewordName names the builtin that package fejkdata renders, since only that package holds the
 // words a call's list renders and the fakes a render has drawn.
+//
+// The name says what the call does to the text and claims no more: digits stay, so the output is
+// neither anonymised (GDPR recital 26) nor pseudonymised (Article 4(5)). A panel of readers put
+// reword first of the names that claim neither term. Goal 5. Valid while a call leaves digits as
+// they are.
 const RewordName = "reword"
 
 func pathArgs(a []string) error {

@@ -72,7 +72,9 @@ func linkTables(sites []categorySite) error {
 }
 
 // resolveCategoryTemplates resolves every template of the categories, once all data is merged, so a
-// reference sees the override-resolved tree.
+// reference sees the override-resolved tree. A format holding a reference can be checked only once
+// it is connected, so every format is checked after that, and its error names the category's path,
+// not the file. Code health. Valid while checking a format needs its references connected.
 func resolveCategoryTemplates(sites []categorySite, root map[string]tree.Node, l *tree.LoadFinds) ([]load.TemplateSite, error) {
 	var ts []load.TemplateSite
 	for _, s := range sites {

@@ -231,6 +231,8 @@ jobs:
     name: The npm package on npmjs.com for ${{ inputs.tag }}
     needs: packages
     # npm takes the calling workflow, test.yml, as the package's trusted publisher, so a run of this workflow started by hand doesn't publish.
+    # The job holds no token, and the package's setting on npmjs.com refuses one. A bad version is deprecated, and the
+    # fix ships as the next version. Goal 1.2. Valid while npm checks the calling workflow and CI cuts no prerelease.
     if: ${{ needs.packages.outputs.npm == 'true' && contains(github.workflow_ref, '/test.yml@') }}
     runs-on: ubuntu-26.04
     # npm's trusted publishing needs npm 11.5.1 or later and Node 22.14 or later.

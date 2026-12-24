@@ -48,8 +48,7 @@ type nameRead struct {
 // load pipeline calls it before the cycle check, so such a read never reaches these.
 //
 // Each rule decides alone, so the order changes no verdict. A read that breaks two rules gets the
-// error of the first, and an error is a contract by what it names: keep the order.
-// docs/decisions.md#an-error-is-a-contract-by-what-it-names-not-its-bytes
+// error of the first, and what an error names is a contract, though its wording isn't: keep the order.
 var nameRules = []func(nameRead) error{
 	refuseTwiceDrawn,
 	refuseDrawnApart,

@@ -19,8 +19,9 @@ func quotedLayout(a string) bool {
 	return len(a) >= 2 && a[0] == '\'' && a[len(a)-1] == '\''
 }
 
-// layoutArg is the Go layout a quoted arg holds, refused when unquoted.
-// docs/decisions.md#a-layout-is-always-quoted
+// layoutArg is the Go layout a quoted arg holds, refused when unquoted: a layout may hold the comma
+// that separates arguments, a bare 2006-01-02 reads like a third date, and double quotes could be
+// meant to print. Goal 5.6. Valid while a layout is Go's reference time, which reads like a date.
 func layoutArg(a string) (string, error) {
 	if !quotedLayout(a) {
 		bare := strings.Trim(a, `'"`)
