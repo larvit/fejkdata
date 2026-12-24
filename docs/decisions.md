@@ -216,7 +216,7 @@ A `--data-path` category replaces a shipped one without saying so, against goal 
 
 ## The repeat cap bounds renders, not bytes
 
-2026-09-02, Lilleman auf Larv; revised 2026-12-08 and 2026-12-09. Serves goal 6.4: a template that
+2026-09-02, Lilleman auf Larv; revised 2026-12-08, 2026-12-09 and 2026-12-24. Serves goal 6.4: a template that
 asks for too many renders fails at load, not mid-render.
 
 A repeat in a template, alone or nested, may ask for at most 1 048 576 renders along any one path.
@@ -228,8 +228,12 @@ the npm package's `records` and Go's `Emit.Count` take, may be any whole number 
 `int`.
 
 How large each render is stays what the data asked for: `{hex(1048576)}` repeated to the cap is a
-terabyte, loaded without complaint. A byte estimate would need every builtin to declare a width, and
-the harm lands on the author who wrote it. Valid while no shipped data comes near a render that large.
+terabyte, loaded without complaint, and a render that runs out of memory ends the process, since Go
+can't recover from that. A load can't tell whether a render will fit, as free memory depends on the
+machine and changes during a run. A fixed byte limit would be the same everywhere, but wouldn't
+promise that a value under it fits. It would need every builtin to declare a width, and the harm
+lands on the author who wrote the template. Valid while no shipped data comes near a render that
+large.
 
 ## 64-bit targets only
 
@@ -843,7 +847,7 @@ Valid while a name table loads whole. `todo.md` item 01a2849b-6c75-7224-b7a0-1d8
 - No flag gives name order: a second order is one more thing to learn.
 - A record draws its columns in name order, so moving a field moves only its column and a seed draws the same values.
 - A table has no fields in its JSON, so its columns follow the header of its TSV.
-- A key written twice in an object keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does.
+- A key written twice in an object keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does, until `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 fails its load (Lilleman auf Larv, 2026-12-24).
 - A struct that `FakeStruct` fills keeps name order inside the engine, which nobody sees.
 - `testdata/shipped_shape.txt` lists each shipped record's columns in the order it writes them, and the README's Versioning table calls a moved one a major.
 

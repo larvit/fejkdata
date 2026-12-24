@@ -14,9 +14,8 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2a64f-8eb2-759a-a010-974ee403ea1b | 0.10.0 |  | question | **Decide whether the project principle on unproven call operands may drop its list of places.** | 1 | 1 | 1 | 1 | 1 | code health by 1 | 40.0 |
-| 01a2a64f-8ddd-73e3-9d72-8e9666e58162 | 0.10.0 |  | question | **Decide whether a template that loads can still run out of memory in a render.** | 3 | 1 | 5 | 7 | 4 | code health by 1 | 16.7 |
-| 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | question | **Decide whether a key written twice in a template object fails to load.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
+| 01a2a64f-8eb2-759a-a010-974ee403ea1b | 0.10.0 |  | owner | **Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.** | 1 | 1 | 1 | 1 | 1 | code health by 1 | 40.0 |
+| 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -366,30 +365,18 @@
 
 ## Details
 
-### 01a2a64f-8eb2-759a-a010-974ee403ea1b. Decide whether the project principle on unproven call operands may drop its list of places.
+### 01a2a64f-8eb2-759a-a010-974ee403ea1b. Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.
 
-The 0.10.0 release review's principles pass raised it. In `AGENTS.md`, the principle that opens "A template fails to load where a typed column's calc" goes on to list the places that apply it: the year `cpr` and `hetu` count back to, the digits before a `cpr`, `fnr` or `hetu` call, and the thirteen characters before `nir()`. The setup's decision rules say a principle states one rule and holds no list of places. Changing a principle is yours.
-
-Recommendation: delete those sentences and state each in the docstring of the fence that proves it.
+Lilleman auf Larv approved this change to a project principle on 2026-12-24. In `AGENTS.md`, delete each sentence of the principle that opens "A template fails to load where a typed column's calc" after "Goal 6.1, which outranks goal 5.7 here." State what each said in the doc comment of its fence, under `internal/engine/fence/`. The setup's decision rules say a principle states one rule and holds no list of places.
 
 Touches:
 - `AGENTS.md`: `## Project principles` (small)
 
-### 01a2a64f-8ddd-73e3-9d72-8e9666e58162. Decide whether a template that loads can still run out of memory in a render.
+### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
 
-The 0.10.0 release review's principles pass raised it. `docs/decisions.md` → "The repeat cap bounds renders, not bytes" accepts that `{hex(1048576)}` repeated to the cap is a terabyte and loads. The technical principles ask that a size limit count what the code allocates and be checked before the allocation, and goal 11 invites data from people the maintainer doesn't know. Go can't recover from running out of memory.
+Lilleman auf Larv decided this on 2026-12-24, for 0.10.0, since a minor may still break. Today `{"format":"a","format":"b"}` loads and renders `b`, against goal 5.6: a template two people could read differently fails to load.
 
-Recommendation: bound at load the bytes one value can reach, beside the render count. The limit itself needs a source or your choice.
-
-Touches:
-- `internal/engine/fence/fence.go`
-- `README.md`: `## Data format` (small)
-
-### 01a2a64f-8d06-72fa-91be-b81473c889e8. Decide whether a key written twice in a template object fails to load.
-
-The 0.10.0 release review's principles pass raised it. Today `{"format":"a","format":"b"}` loads and renders `b`, as `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, a table writes them in the order of its header, and both draw them in name order" decides. Goal 5.6 says a template two people could read differently fails to load. The CLI already refuses a repeated key in a dataset (`cli/dataset.go`), the library's `WriteEach` doesn't.
-
-Recommendation: fail the load, naming the key and its place, in 0.10.0, since a minor may still break, and drop the CLI's own check.
+The CLI already refuses a repeated key in a dataset (`cli/dataset.go`) and the library's `WriteEach` doesn't: drop the CLI's own check. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
 
 Touches:
 - `internal/jsonvalue/jsonvalue.go`
