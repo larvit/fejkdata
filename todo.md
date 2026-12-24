@@ -18,6 +18,7 @@
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
+| 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so the counting and weighing of a unique column's values lives in an engine package of its own, each count takes its state as an argument and returns it, and it reads how a draw picks a row from the code that draws it.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 01a283f9-06c7-77e0-99c2-b023328ed62e | 0.11.0 |  |  | **Move the weighing of a unique column out of `fence` into a package named for what it weighs, so `fence` holds only checks that refuse a template.** | 3 | 1 | 2 | 4 | 5 | code health by 3 | 30.0 |
@@ -396,6 +397,15 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `docs/locales/is_IS.md`
 - `docs/locales/lv_LV.md`
+
+### 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0. Lower the reading cost of the files a chunk reads most before its first commit.
+
+`reading-cost` reported `Rising` on 2026-12-24: the last 5 chunks' median is 193014 new input tokens before their first commit, the 5 before them 107328. Read most over those 5, in opens and searches: `internal/engine/fence/unique.go` 44, `README.md` 36, `CHANGELOG.md` 23, `uniquerows.go` 20, `run.go` 16, `unique_pool_count_test.go` 15, `internal/engine/fence/given.go` 13, `unique_column_test.go` 11, `docs/decisions.md` 9, `internal/engine/record.go` 8. Item 01a28065-4b67-7553-bb0f-979c3dc8e829 moves the same unique-column code, so read what it left first. Make each comprehension place this touches (`larv-review places`) easier to read. The chunk that ships this runs `reading-cost --reset`.
+
+Touches:
+- `internal/engine/fence/unique.go`
+- `uniquerows.go`
+- `run.go`
 
 ### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: lift Locality so the counting and weighing of a unique column's values lives in an engine package of its own, each count takes its state as an argument and returns it, and it reads how a draw picks a row from the code that draws it.
 
