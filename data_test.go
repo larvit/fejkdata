@@ -422,6 +422,26 @@ func TestShippedTableCellsAreTrimmed(t *testing.T) {
 	}
 }
 
+// The engine reads "Weight" as a field of the caller's own, where Go's encoding/json reads it as weight, so
+// with such a key a test that reads the file would see a weight that no draw uses.
+func TestShippedTemplateKeysHoldNoCapital(t *testing.T) {
+	t.Parallel()
+	capital := regexp.MustCompile(`"([^"\\]*\p{Lu}[^"\\]*)"\s*:`)
+	err := fs.WalkDir(os.DirFS("data"), ".", func(path string, d fs.DirEntry, err error) error {
+		if err != nil || !strings.HasSuffix(path, ".json") || d.Name() == ".fejkdata.json" {
+			return err
+		}
+		b, err := fs.ReadFile(os.DirFS("data"), path)
+		for _, key := range capital.FindAllSubmatch(b, -1) {
+			t.Errorf("%s holds the key %q, want no capital letter", path, key[1])
+		}
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 // TestShippedNamespacedTree loads every shipped module and reaches each locale through its
 // namespace: data/sv_SE/person.json, mounted under sv_SE, is sv_SE.person.
 func TestShippedNamespacedTree(t *testing.T) {
