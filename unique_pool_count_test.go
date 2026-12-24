@@ -1084,6 +1084,26 @@ func TestUniqueColumnCountsWhatNoPickChangesOnce(t *testing.T) {
 	}
 }
 
+// TestUniqueColumnOfOneRowIsNotWeighed gives a column a where clause that is costly to weigh. A run
+// of one row can't repeat a value, so it doesn't weigh any column.
+func TestUniqueColumnOfOneRowIsNotWeighed(t *testing.T) {
+	column := `{"format":"{v as k}{w where not containing k}","v":` + wordList("a", 4000) + `,"w":` + wordList("b", 4000) + `,"unique":true}`
+	write := func(rows int) float64 {
+		g := emptyGenerator(7)
+		var before, after runtime.MemStats
+		runtime.ReadMemStats(&before)
+		if _, err := g.Write(io.Discard, uniqueColumn(column, rows)); err != nil {
+			t.Fatal(err)
+		}
+		runtime.ReadMemStats(&after)
+		return float64(after.TotalAlloc - before.TotalAlloc)
+	}
+	one, two := write(1), write(2)
+	if two < 1.1*one {
+		t.Errorf("a run of one row allocates %.0f bytes, and one of two rows %.0f, want the second at least 1.1 times as many", one, two)
+	}
+}
+
 // TestUniqueColumnWeighsANamesReadsJointlyOnce nests the fields that read a name. The load counts
 // the column again under each pick from the node it started at, and doing so at each level too would
 // make each level multiply the allocations.
