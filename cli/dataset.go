@@ -68,8 +68,8 @@ func (o object) with(key, value string) object {
 	return append(out, member{key, json.RawMessage(value)})
 }
 
-// replacing is o with each member of last in place of the first of its key, after the rest. A key
-// o writes twice stays written twice, for the load to refuse.
+// replacing is o without the first member of each key that last holds, followed by last. So a key
+// that o writes twice is still written twice.
 func (o object) replacing(last object) object {
 	rest := slices.Clone(o)
 	for _, m := range last {
@@ -98,10 +98,15 @@ func (o object) text() string {
 	return "{" + strings.Join(parts, ",") + "}"
 }
 
-// declaresDataset reports whether template declares a "dataset", in a shape WriteEach takes or not.
-func declaresDataset(template string) bool {
-	declared, _ := fejkdata.DeclaresDataset(template)
-	return declared
+// declaresDataset reports whether template declares a "dataset". It refuses what
+// fejkdata.DeclaresDataset does, which the CLI asks before any flag sets a key, since that could
+// drop one of a key written twice.
+func declaresDataset(template string) (bool, error) {
+	declared, err := fejkdata.DeclaresDataset(template)
+	if err != nil {
+		return false, templateError(err)
+	}
+	return declared, nil
 }
 
 // datasetTemplate is the template of a run that writes a dataset: stdin's, or an empty one under
@@ -111,12 +116,8 @@ func declaresDataset(template string) bool {
 // own "output", and --format and --null-text set the top "output". entries are the dataset's
 // keys, and out is in with the run's format.
 //
-// A template whose shape WriteEach refuses, or an "output" the CLI can't read, stays as written,
-// for WriteEach to refuse.
+// An "output" the CLI can't read stays as written, for WriteEach to refuse.
 func (in invocation) datasetTemplate(stdin string) (out invocation, template string, entries []string, err error) {
-	if _, refusal := fejkdata.DeclaresDataset(stdin); refusal != nil {
-		return in, stdin, nil, nil
-	}
 	top, _ := objectOf(stdin)
 	written, _ := top.get("dataset")
 	dataset, _ := objectOf(written)
