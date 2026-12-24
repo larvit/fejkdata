@@ -43,13 +43,15 @@ type Outcome struct {
 }
 
 // Message is what the CLI prints for Err, without Advice. It opens with the command's name, and so
-// does each later line the library opened with its own. It is "" for a run that passed.
+// does each later line the library opened with its own. A line about an entry named warning takes
+// "error: " after that name, so it never reads as a warning. It is "" for a run that passed.
 func (o Outcome) Message() string {
 	if o.Err == nil {
 		return ""
 	}
 	msg := strings.ReplaceAll(strings.TrimPrefix(o.Err.Error(), "fejkdata: "), "\nfejkdata: ", "\n"+o.name+": ")
-	return o.name + ": " + msg
+	opens := "\n" + o.name + ": "
+	return strings.ReplaceAll(opens+msg, opens+"warning: ", opens+"error: warning: ")[1:]
 }
 
 // print writes a line per warning, "fejkdata: warning: " before it, and then the error. A line break
