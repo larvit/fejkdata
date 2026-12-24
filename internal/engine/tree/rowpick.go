@@ -76,6 +76,9 @@ func (p RowPick) Draws() bool {
 	return p.Move == DrawsRow || p.Move == DrawsRowUnder || p.Move == KeepsRow
 }
 
+// StepsUp is whether p's step goes to the parent row.
+func (p RowPick) StepsUp() bool { return p.Move == StepsUp }
+
 // RowPicks is the row picks of steps, in their order.
 func RowPicks(steps []PathStep) []RowPick {
 	picks := make([]RowPick, 0, len(steps))
