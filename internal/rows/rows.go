@@ -526,6 +526,25 @@ func (t *Rows[O]) ParentRow(r int) int {
 	return t.parentRuns[i].parent
 }
 
+// AncestorRow is the row ups generations above row r of t.
+func (t *Rows[O]) AncestorRow(r, ups int) int {
+	for ; ups > 0; ups-- {
+		r, t = t.ParentRow(r), t.parent
+	}
+	return r
+}
+
+// GenerationsBelow is how many tables t sits below above: 0 for above itself, and -1 where above is
+// neither t nor a table above it.
+func (t *Rows[O]) GenerationsBelow(above *Rows[O]) int {
+	for n := 0; t != nil; n, t = n+1, t.parent {
+		if t == above {
+			return n
+		}
+	}
+	return -1
+}
+
 // under reports whether row r of t sits inside row pr of ancestor a.
 func (t *Rows[O]) under(r int, a *Rows[O], pr int) bool {
 	for c, row := t, r; c.parent != nil; c, row = c.parent, c.ParentRow(row) {

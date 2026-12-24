@@ -31,13 +31,24 @@ func (in invocation) template(src input) (string, error) {
 		var known bool
 		if in, known = in.overOutput(object); !known {
 			in.tableSet, in.nullSet = false, false
-			return withKeys(object, in.keys()), nil
+			return in.withKeys(object), nil
 		}
 	}
 	if err := in.checkRecordFlags(); err != nil {
 		return "", flagError{err}
 	}
-	return withKeys(object, in.keys()), nil
+	return in.withKeys(object), nil
+}
+
+// withKeys is template, a JSON object, with the key each given flag sets, last. The other keys stay
+// in the order written, since a template's fields are its columns in that order.
+func (in invocation) withKeys(template string) string {
+	keys := in.keys()
+	if len(keys) == 0 {
+		return template
+	}
+	top, _ := objectOf(template)
+	return top.replacing(keys).text()
 }
 
 // asObject is stdin that is no JSON object as the object that means the same, so a flag has a key
@@ -152,16 +163,15 @@ func (r *firstRefusal) Write(p []byte) (int, error) {
 
 // keys holds the key each given flag sets on the object: -n its "repeat", --separator its
 // "separator", and --format, --table and --null-text its "output".
-func (in invocation) keys() map[string]string {
-	keys := map[string]string{}
+func (in invocation) keys() (keys object) {
 	if in.repeatSet {
-		keys["repeat"] = strconv.Itoa(in.repeat)
+		keys = keys.with("repeat", strconv.Itoa(in.repeat))
 	}
 	if in.separatorSet {
-		keys["separator"] = jsonText(in.separator)
+		keys = keys.with("separator", jsonText(in.separator))
 	}
 	if in.formatSet || in.tableSet || in.nullSet {
-		keys["output"] = in.output()
+		keys = keys.with("output", in.output())
 	}
 	return keys
 }
@@ -186,31 +196,4 @@ func jsonText(v any) string {
 	e.SetEscapeHTML(false)
 	_ = e.Encode(v) // a string, or maps of valid JSON, which always encode
 	return strings.TrimSuffix(b.String(), "\n")
-}
-
-// withKeys is the JSON object with each of keys set to its JSON value: the other keys stay in
-// the order written, since a template's fields are its columns in that order.
-func withKeys(object string, keys map[string]string) string {
-	d := json.NewDecoder(strings.NewReader(object))
-	d.UseNumber()
-	if len(keys) == 0 {
-		return object
-	}
-	_, _ = d.Token() // the opening brace of an object isObject found valid
-	var b strings.Builder
-	b.WriteByte('{')
-	for d.More() {
-		key, _ := d.Token()
-		var value json.RawMessage
-		_ = d.Decode(&value)
-		if _, set := keys[key.(string)]; !set {
-			b.WriteString(jsonText(key) + ":" + string(value) + ",")
-		}
-	}
-	for _, key := range []string{"repeat", "separator", "output"} {
-		if value, set := keys[key]; set {
-			b.WriteString(jsonText(key) + ":" + value + ",")
-		}
-	}
-	return strings.TrimSuffix(b.String(), ",") + "}"
 }

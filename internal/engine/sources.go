@@ -98,7 +98,7 @@ func (c Compiled) addSource(src datafiles.Source, m datafiles.Manifest) error {
 
 // LoadHolding finishes the load Compile began, as Load does, but holds back each category for
 // whose path held returns true. A held category stays unloaded, and loads on the first call that
-// reaches it, as a category of an indexed source does, so it may reference what Add puts into the
+// reaches it, as a category of an indexed source does, so it may reference what AddRows puts into the
 // data after this load. The caller holds every category that reads a held one, as References lists
 // a category's reads. Otherwise this load loads the reader, and the held category with it. Its
 // error matches ErrLoad.
@@ -117,9 +117,19 @@ func (c Compiled) LoadHolding(held func(path string) bool) (tree.Folder, error) 
 	return *c.root, nil
 }
 
-// Add loads the categories of src into root, over what root holds at their paths. Its error
-// matches ErrLoad.
-func Add(root *tree.Folder, src datafiles.Source) error {
+// AddRows loads src, the data files of the rows that the category at writer rendered, into root as
+// the table at table. A later load proves a column of that table by the field that rendered it.
+// Its error matches ErrLoad.
+func AddRows(root *tree.Folder, src datafiles.Source, table, writer string) error {
+	if err := add(root, src); err != nil {
+		return err
+	}
+	writtenBy(root, table, writer)
+	return nil
+}
+
+// add loads the categories of src into root, over what root holds at their paths.
+func add(root *tree.Folder, src datafiles.Source) error {
 	l := tree.NewLoadFinds()
 	var sites []categorySite
 	err := src.Walk(func(category datafiles.Category) error {
@@ -139,12 +149,12 @@ func Add(root *tree.Folder, src datafiles.Source) error {
 	return nil
 }
 
-// WrittenBy records that the record template at writer rendered the rows of the table at table.
+// writtenBy records that the record template at writer rendered the rows of the table at table.
 // A later load then proves a column of that table by the field that rendered it, a hidden field
-// included. Both paths name loaded categories. Where writer names a table, WrittenBy records
+// included. Both paths name loaded categories. Where writer names a table, writtenBy records
 // no field, and a load proves each column by its cells. It proves by its cells too a
 // column that holds what its field doesn't render, which RecordColumn.HoldsItsField tells.
-func WrittenBy(root *tree.Folder, table, writer string) {
+func writtenBy(root *tree.Folder, table, writer string) {
 	t, isTable := categoryNode(root, table).(*tree.Table)
 	if !isTable {
 		panic(invariant.Broken("%s is not a table whose rows %s wrote", table, writer))

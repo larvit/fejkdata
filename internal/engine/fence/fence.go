@@ -9,6 +9,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/engine/fence/names"
 	"github.com/larvit/fejkdata/internal/engine/load"
+	"github.com/larvit/fejkdata/internal/engine/pool"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/mistakes"
 )
@@ -95,10 +96,10 @@ func checkNodes(s NodeSet) error {
 	if err := checkBoundColumns(s); err != nil {
 		return err
 	}
-	p := newPoolCount(false)
+	counter := pool.NewCounter()
 	var refused []error
 	_ = s(func(at mistakes.Place, n tree.Node) error {
-		refused = append(refused, p.checkUnique(at, n))
+		refused = append(refused, checkUnique(at, n, counter))
 		return nil
 	})
 	return errors.Join(refused...)

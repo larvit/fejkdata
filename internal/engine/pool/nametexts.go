@@ -1,4 +1,4 @@
-package fence
+package pool
 
 import (
 	"github.com/larvit/fejkdata/internal/engine/load"

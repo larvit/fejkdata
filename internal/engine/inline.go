@@ -72,6 +72,11 @@ func SplitDataset(input string) (d Dataset, declared bool, err error) {
 	return load.SplitDataset(InputValue(input))
 }
 
+// DeclaresDataset reports whether input declares a dataset, and what of its shape SplitDataset refuses.
+func DeclaresDataset(input string) (declared bool, err error) {
+	return load.DeclaresDataset(InputValue(input))
+}
+
 // LoadRun loads an inline template as LoadTemplate does, but as the template a run writes: its
 // top "repeat" is the run's row count, which MaxRepeat doesn't cap, and its "output" the formatter.
 //

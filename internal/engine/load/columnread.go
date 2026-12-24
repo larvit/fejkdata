@@ -33,7 +33,7 @@ func columnReadOf(t *tree.Template, l *tree.LoadFinds) *tree.ColumnRead {
 
 // columnsAt is the columns n holds along tail: the field of a template, and the column of each item
 // of a choice. It is nil where a step has no field to follow, where a template on the way repeats,
-// or where an item of a choice is no template. It runs before checkNameReads, so a read that fence
+// or where an item of a choice is no template. It runs before checkNameRead, so a read that fence
 // will refuse comes back nil.
 func columnsAt(n tree.Node, tail []string) []tree.Node {
 	if len(tail) == 0 {

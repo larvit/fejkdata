@@ -8,7 +8,7 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// RewordName names the builtin that package fejkdata renders, since only that package holds the
+// RewordName names the builtin that package render draws, since only that package holds the
 // words a call's list renders and the fakes a render has drawn.
 //
 // The name says what the call does to the text and claims no more: digits stay, so the output is
@@ -26,8 +26,8 @@ func pathArgs(a []string) error {
 	return nil
 }
 
-func renderedByFejkdata([]string, parsed) Call {
+func drawnByRender([]string, parsed) Call {
 	return func(*drawstate.State, []byte, []string) string {
-		panic(invariant.Broken("{%s()} renders in package fejkdata, which holds its words", RewordName))
+		panic(invariant.Broken("{%s()} is drawn by package render, which holds its words", RewordName))
 	}
 }

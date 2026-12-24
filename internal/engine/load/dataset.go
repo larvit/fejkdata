@@ -38,19 +38,31 @@ type DatasetEntry struct {
 // SplitDataset reads v as a template that declares a dataset. declared is false, with no error,
 // where v is no object with a "dataset".
 func SplitDataset(v jsonvalue.Value) (d Dataset, declared bool, err error) {
-	top, isObject := v.Any().(jsonvalue.Object)
-	if !isObject || !slices.Contains(top.Keys, "dataset") {
-		return Dataset{}, false, nil
+	if declared, err = DeclaresDataset(v); !declared || err != nil {
+		return Dataset{}, declared, err
 	}
-	entries, isObject := top.Fields["dataset"].(jsonvalue.Object)
-	if !isObject {
-		return Dataset{}, true, fmt.Errorf(`a field of the template being run that is named "dataset" needs another name: "dataset" declares the records a run writes, as an object of entries such as {"customers":{"repeat":100,"columns":{"id":"{seq()}"}}}, not %s`, jsonvalue.Kind(top.Fields["dataset"]))
-	}
+	top := v.Any().(jsonvalue.Object)
 	if d.Output, err = datasetOutput(top); err != nil {
 		return Dataset{}, true, err
 	}
-	d.Entries, err = datasetEntries(entries, d.Output)
+	d.Entries, err = datasetEntries(top.Fields["dataset"].(jsonvalue.Object), d.Output)
 	return d, true, err
+}
+
+// DeclaresDataset reports whether v is an object with a "dataset". err is what that object's shape
+// breaks: a "dataset" that is no object, or a key beside it other than "output".
+func DeclaresDataset(v jsonvalue.Value) (declared bool, err error) {
+	top, isObject := v.Any().(jsonvalue.Object)
+	if !isObject || !slices.Contains(top.Keys, "dataset") {
+		return false, nil
+	}
+	if _, isObject := top.Fields["dataset"].(jsonvalue.Object); !isObject {
+		return true, fmt.Errorf(`a field of the template being run that is named "dataset" needs another name: "dataset" declares the records a run writes, as an object of entries such as {"customers":{"repeat":100,"columns":{"id":"{seq()}"}}}, not %s`, jsonvalue.Kind(top.Fields["dataset"]))
+	}
+	if i := slices.IndexFunc(top.Keys, func(k string) bool { return k != "dataset" && k != "output" }); i >= 0 {
+		return true, fmt.Errorf(`the template holds %q beside "dataset", which takes only "output" beside it: each entry of a dataset holds its own "repeat" and columns, and a field of the template being run that is named "dataset" needs another name`, top.Keys[i])
+	}
+	return true, nil
 }
 
 // CheckWrites refuses a dataset whose "output" names no record format. Only a run that writes d
@@ -63,9 +75,6 @@ func (d Dataset) CheckWrites() error {
 }
 
 func datasetOutput(top jsonvalue.Object) (Output, error) {
-	if i := slices.IndexFunc(top.Keys, func(k string) bool { return k != "dataset" && k != "output" }); i >= 0 {
-		return Output{}, fmt.Errorf(`the template holds %q beside "dataset", which takes only "output" beside it: each entry of a dataset holds its own "repeat" and columns, and a field of the template being run that is named "dataset" needs another name`, top.Keys[i])
-	}
 	output, err := outputOf(top.Fields)
 	switch {
 	case err != nil:

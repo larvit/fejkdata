@@ -1,4 +1,4 @@
-package fence
+package pool
 
 import (
 	"encoding/binary"
@@ -169,56 +169,55 @@ func appendDrawn(leaves []drawnLeaf, leaf drawnLeaf, level int, apart bool) []dr
 	return leaves
 }
 
-// steps is a's steps as g's row leaves them. ok is unset where g gives no row.
-func (g *given) steps(a tree.Read) (steps []tree.PathStep, ok bool) {
+// picks is a's row picks as g's row leaves them. ok is unset where g gives no row.
+func (g *given) picks(a tree.Read) (picks []tree.RowPick, ok bool) {
 	if g == nil || g.from == nil {
 		return nil, false
 	}
-	steps = g.stepsOf(a)
-	return g.rowSteps(steps, drawAt(steps, g.drawn, g.from)), true
+	picks = g.picksOf(a)
+	return g.rowGiven(picks, drawAt(picks, g.drawn, g.from)), true
 }
 
-// stepsOf is a's steps, where a read of the name whole, with no step, stands for the draw of the
+// picksOf is a's row picks, where a read of the name whole, with no step, stands for the draw of the
 // name's row.
-func (g *given) stepsOf(a tree.Read) []tree.PathStep {
+func (g *given) picksOf(a tree.Read) []tree.RowPick {
 	if len(a.Steps()) == 0 {
-		return []tree.PathStep{{Kind: tree.StepDraw, At: g.drawn, From: g.from}}
+		return []tree.RowPick{{Move: tree.DrawsRow, At: g.drawn, Table: g.from}}
 	}
-	return a.Steps()
+	return tree.RowPicks(a.Steps())
 }
 
-// rowSteps is steps as g's row leaves them, where steps[at] draws the name's row. The steps up
+// rowGiven is picks as g's row leaves them, where picks[at] draws the name's row. The steps up
 // or down that follow that draw end at a row of one table. Where that table is g's or one above
-// it, g's row fixes the row, and a selector of it stands for the steps down to it. Where it isn't,
+// it, g's row fixes the row, and a selector of it stands for the steps to it. Where it isn't,
 // the selector is of the last table above it whose row g's row fixes, and one step down draws from
 // there.
-func (g *given) rowSteps(steps []tree.PathStep, at int) []tree.PathStep {
-	last, table := lastRowAfter(steps, at)
+func (g *given) rowGiven(picks []tree.RowPick, at int) []tree.RowPick {
+	last, table := lastRowAfter(picks, at)
 	fixed := tableAbove(table, g.held)
-	out := []tree.PathStep{{Kind: tree.StepSelect, At: g.drawn, Row: ancestorRow(g.held, g.row, generations(g.held, fixed))}}
+	row := g.held.AncestorRow(g.row, g.held.GenerationsBelow(fixed))
+	out := []tree.RowPick{{Move: tree.SelectsRow, At: g.drawn, Row: row}}
 	if fixed != table {
-		out = append(out,
-			tree.PathStep{Kind: tree.StepChild, At: g.drawn, Down: generations(table, fixed)},
-			tree.PathStep{Kind: tree.StepDraw, At: g.drawn, From: table})
+		out = append(out, tree.RowPick{Move: tree.DrawsRowUnder, At: g.drawn, Table: table, Down: table.GenerationsBelow(fixed)})
 	}
-	return append(out, steps[last+1:]...)
+	return append(out, picks[last+1:]...)
 }
 
-// lastRowAfter follows the steps after steps[at], which draws the name's row. They are steps up,
-// or pairs of a step down and the draw of a row under the row before. table is the table of the
-// row they end at. last is the index of the last of them, or at itself where none follows.
-func lastRowAfter(steps []tree.PathStep, at int) (last int, table *tree.Rows) {
-	last, table = at, steps[at].From
-	for last+1 < len(steps) && steps[last+1].Kind == tree.StepParent {
+// lastRowAfter follows the picks after picks[at], which draws the name's row: steps up, or draws of
+// a row under the row before. table is the table of the row they end at. last is the index of the
+// last of them, or at itself where none follows.
+func lastRowAfter(picks []tree.RowPick, at int) (last int, table *tree.Rows) {
+	last, table = at, picks[at].Table
+	for last+1 < len(picks) && picks[last+1].Move == tree.StepsUp {
 		last, table = last+1, table.Parent()
 	}
 	if last > at {
 		return last, table
 	}
-	for last+2 < len(steps) && steps[last+1].Kind == tree.StepChild && steps[last+2].Kind == tree.StepDraw {
-		last += 2
+	for last+1 < len(picks) && picks[last+1].Move == tree.DrawsRowUnder {
+		last++
 	}
-	return last, steps[last].From
+	return last, picks[last].Table
 }
 
 // tableAbove is the lowest table that is both rows or above it, and other or above it; nil where
@@ -233,34 +232,23 @@ func tableAbove(rows, other *tree.Rows) *tree.Rows {
 }
 
 // atOrBelow is whether rows is above or a table under it.
-func atOrBelow(rows, above *tree.Rows) bool { return generations(rows, above) >= 0 }
+func atOrBelow(rows, above *tree.Rows) bool { return rows.GenerationsBelow(above) >= 0 }
 
-// drawAt is the index of the step of steps that draws a row of from at level, or -1.
-func drawAt(steps []tree.PathStep, level int, from *tree.Rows) int {
-	return slices.IndexFunc(steps, func(s tree.PathStep) bool {
-		return s.Kind == tree.StepDraw && s.At == level && s.From == from
+// drawAt is the index of the pick of picks that draws a row of from at level, or -1.
+func drawAt(picks []tree.RowPick, level int, from *tree.Rows) int {
+	return slices.IndexFunc(picks, func(p tree.RowPick) bool {
+		return p.Draws() && p.At == level && p.Table == from
 	})
-}
-
-// generations is how many tables rows sits below above, or -1 where above isn't rows or a table
-// above it.
-func generations(rows, above *tree.Rows) int {
-	for n := 0; rows != nil; n, rows = n+1, rows.Parent() {
-		if rows == above {
-			return n
-		}
-	}
-	return -1
 }
 
 // ofGiven is of(a) under g: where g gives the row a draws, the descent starts from that row.
 func (p poolCount) ofGiven(a tree.Read, g *given) poolCount {
 	p = p.of(a)
-	steps, ok := g.steps(a)
+	picks, ok := g.picks(a)
 	if !ok {
 		return p
 	}
-	p.descent = descentOf(steps)
+	p.descent = descentOf(picks)
 	if p.descent.first.how == selected {
 		p.descent.first.how = givenRow
 	}
@@ -271,11 +259,11 @@ func (p poolCount) ofGiven(a tree.Read, g *given) poolCount {
 // on a pick, since the node read a name a pick is given of, and the weighing's own otherwise. A
 // node counted from a given row holds that row in its key, so its count is kept for every pick that
 // gives the row.
-func (w *weighing) memoOf(key pooled) map[pooled]Pool {
-	if w.given != nil && slices.ContainsFunc(w.names.recorded[key], w.given.holds) {
-		return w.given.memo
+func (p poolCount) memoOf(key pooled) map[pooled]Pool {
+	if p.given != nil && slices.ContainsFunc(p.recorded[key], p.given.holds) {
+		return p.given.memo
 	}
-	return w.memo
+	return p.memo
 }
 
 // jointly counts n again under each pick of the names whose reads print from one draw, where n is
@@ -287,24 +275,21 @@ func (w *weighing) memoOf(key pooled) map[pooled]Pool {
 // the picks, and the second the count under them, so what one spends on where clauses doesn't leave
 // the next to weigh them as a bound.
 func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
-	if p.names == nil || alone.Doubt != "" || len(p.inside) != 1 {
+	if !p.weigh || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
 	}
 	p.startPhase()
-	plans := p.plans(p.pickBudget(n))
+	plans := plansOf(alone.reads, p.pickBudget(n, alone.reads))
 	if len(plans) == 0 {
 		return alone
 	}
-	outer, reads := p.given, p.names.order
-	defer func() { p.weighing.given = outer }()
 	p.startPhase()
 	named, free := p.splitOps(n, plans)
 	v := p.underEach(named, plans).times(free)
-	p.names.order = reads
 	if v.Doubt != "" {
 		return alone
 	}
-	v.Paths, v.Repeats = alone.Paths, alone.Repeats
+	v.Paths, v.Repeats, v.reads = alone.Paths, alone.Repeats, alone.reads
 	return v
 }
 
@@ -312,10 +297,10 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 // read a name of plans or a name another such op reads, and free, the count of the other ops. No
 // pick of plans changes free, so it is counted once rather than under each pick. n is a unique
 // column's template, never a table's format. Where it repeats, named counts it whole.
-func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func() Pool, free Pool) {
+func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func(poolCount) Pool, free Pool) {
 	ops := opsBeside(n)
 	if ops == nil {
-		return func() Pool { return p.countNode(n) }, p.one()
+		return func(p poolCount) Pool { return p.countNode(n) }, p.one()
 	}
 	var names []*tree.NameBinding
 	for _, plan := range plans {
@@ -330,8 +315,7 @@ func (p poolCount) splitOps(n tree.Node, plans []pickPlan) (named func() Pool, f
 			rest = append(rest, o)
 		}
 	}
-	p.names.order = nil
-	return func() Pool { return p.countOps(mine) }, p.countOps(rest)
+	return func(p poolCount) Pool { return p.countOps(mine) }, p.countOps(rest)
 }
 
 // opsBeside is the ops n prints side by side, or nil where n is no template or repeats.
@@ -343,20 +327,18 @@ func opsBeside(n tree.Node) []tree.Op {
 	return t.Compiled().Ops()
 }
 
-// readsOfOps is the reads of names each of ops makes: those its count, made from no reads, adds.
-func (p poolCount) readsOfOps(ops []tree.Op) [][]nameRead {
-	reads := make([][]nameRead, len(ops))
+// readsOfOps is the reads of names each of ops makes.
+func (p poolCount) readsOfOps(ops []tree.Op) []nameReads {
+	reads := make([]nameReads, len(ops))
 	for i, o := range ops {
-		p.names.order = nil
-		p.countOp(o)
-		reads[i] = p.names.order
+		reads[i] = p.countOp(o).reads
 	}
 	return reads
 }
 
 // pickedOps is, for each op, whether it reads one of names or a name another such op reads, where
 // read holds the reads each op makes.
-func pickedOps(read [][]nameRead, names []*tree.NameBinding) []bool {
+func pickedOps(read []nameReads, names []*tree.NameBinding) []bool {
 	picked := make([]bool, len(read))
 	for grown := true; grown; {
 		grown = false
@@ -374,26 +356,25 @@ func pickedOps(read [][]nameRead, names []*tree.NameBinding) []bool {
 
 // countOps counts what ops print side by side.
 func (p poolCount) countOps(ops []tree.Op) Pool {
-	v := p.one()
+	line := p.sequence(p.one())
 	for _, o := range ops {
-		v = v.times(p.countOp(o))
+		line.add(line.next.countOp(o))
 	}
-	return v
+	return line.all
 }
 
 // underEach counts, with count, under each pick of plans' first, and under each of the rest inside
-// it. Each count starts from no reads of names.
-func (p poolCount) underEach(count func() Pool, plans []pickPlan) Pool {
+// it.
+func (p poolCount) underEach(count func(poolCount) Pool, plans []pickPlan) Pool {
 	if len(plans) == 0 {
-		p.names.order = nil
-		return count()
+		return count(p)
 	}
 	outer := p.given
 	var parts []oddsBucket
 	for _, pick := range plans[0].picks {
 		g := plans[0].given
 		g.row, g.items, g.memo, g.up = pick.row, pick.items, map[pooled]Pool{}, outer
-		p.weighing.given = &g
+		p.given = &g
 		v := p.underEach(count, plans[1:])
 		if v.Doubt != "" {
 			return v
@@ -413,60 +394,4 @@ func addPart(parts []oddsBucket, v odds, share float64) []oddsBucket {
 		parts = merged(parts).buckets
 	}
 	return parts
-}
-
-// countRowsUnder is countRows where p's descent starts from a given row: it counts only the rows
-// under that row, since a node is counted once for each row a name can hold.
-func (p poolCount) countRowsUnder(t *tree.Table, reads []rowRead) Pool {
-	rows := p.mixture()
-	b := p.names.branch()
-	defer b.close()
-	at, weights := p.rowsUnder(t.Rows(), p.descent)
-	for i, row := range at {
-		v := p.countRow(t, row, reads)
-		if v.Doubt != "" {
-			return v
-		}
-		rows.add(v, weights[i])
-		b.next()
-	}
-	return rows.pool()
-}
-
-// rowsUnder is the rows of rows that d picks from its first row, a given row, each with its share of
-// the draws: lineWeights for those rows alone.
-func (w *weighing) rowsUnder(rows *tree.Rows, d descent) (at []int, weights []float64) {
-	if d.up == 0 {
-		return []int{d.first.row}, []float64{1}
-	}
-	parents, shares := w.rowsUnder(rows.Parent(), descent{up: d.up - 1, first: d.first})
-	children := w.childRows(rows)
-	for i, parent := range parents {
-		total := 0.0
-		for _, row := range children[parent] {
-			total += rows.Weight(row)
-		}
-		for _, row := range children[parent] {
-			if weight := rows.Weight(row); weight > 0 {
-				at, weights = append(at, row), append(weights, shares[i]*(weight/total))
-			}
-		}
-	}
-	return at, weights
-}
-
-// childRows is the rows of rows under each row of its parent table, listed once for the weighing.
-func (w *weighing) childRows(rows *tree.Rows) [][]int {
-	if children, listed := w.children[rows]; listed {
-		return children
-	}
-	children := make([][]int, rows.Parent().Len())
-	for row := range rows.Len() {
-		children[rows.ParentRow(row)] = append(children[rows.ParentRow(row)], row)
-	}
-	if w.children == nil {
-		w.children = map[*tree.Rows][][]int{}
-	}
-	w.children[rows] = children
-	return children
 }

@@ -156,7 +156,7 @@ func (p *valueProof) proveOp(o tree.Op) proven.Facts {
 	switch {
 	case tok.Kind == grammar.LiteralRun:
 		return proven.Literal(tok.Lit)
-	case tok.Kind == grammar.PathRead && joinsMembers(o):
+	case tok.Kind == grammar.PathRead && o.JoinsMembers():
 		return joinedText(tok.Body)
 	case p.mayFallBack(o):
 		return fallsBack(tok.Body)
@@ -164,11 +164,6 @@ func (p *valueProof) proveOp(o tree.Op) proven.Facts {
 		return p.proveUnion(o.AlternativeLeaves())
 	}
 	return p.proveCall(o)
-}
-
-// joinsMembers says whether the path read o prints a unique draw's members joined.
-func joinsMembers(o tree.Op) bool {
-	return o.Token().Unique != nil || slices.ContainsFunc(o.Alternatives(), tree.Read.ReadsJoined)
 }
 
 // proveCall proves what the builtin call o prints.

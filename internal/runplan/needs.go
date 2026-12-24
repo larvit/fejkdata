@@ -8,7 +8,7 @@ import (
 // readNeeds fills rows, unnamed, fresh, drawnFrom and spelledBy from what each category spells.
 // A category's needs are its entries in rows, unnamed and fresh. Each category then gets the needs
 // of what it reads, as inherit says.
-func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
+func (p *Plan) readNeeds(entries []Entry, compiled []Category) {
 	isCategory := map[string]bool{}
 	for _, c := range compiled {
 		isCategory[c.Path] = true
@@ -17,7 +17,7 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 		p.unnamed[c.Path] = map[string]bool{}
 		p.fresh[c.Path] = map[string]bool{}
 	}
-	renders, writers := categoryOf(emits), writerOf(emits)
+	renders, writers := categoryOf(entries), writerOf(entries)
 	references := map[string]links{}
 	for _, c := range compiled {
 		references[c.Path] = p.referenced(c, renders, writers, isCategory)
@@ -31,19 +31,19 @@ func (p *Plan) readNeeds(emits []Emit, compiled []Category) {
 	}
 }
 
-// categoryOf is, by name, the category each emit renders.
-func categoryOf(emits []Emit) map[string]string {
+// categoryOf is, by name, the category each entry renders.
+func categoryOf(entries []Entry) map[string]string {
 	renders := map[string]string{}
-	for _, e := range emits {
+	for _, e := range entries {
 		renders[e.Name] = e.Category
 	}
 	return renders
 }
 
-// writerOf is, by category, the name of the emit that renders it.
-func writerOf(emits []Emit) map[string]string {
+// writerOf is, by category, the name of the entry that renders it.
+func writerOf(entries []Entry) map[string]string {
 	writers := map[string]string{}
-	for _, e := range emits {
+	for _, e := range entries {
 		writers[e.Category] = e.Name
 	}
 	return writers
@@ -53,12 +53,12 @@ func writerOf(emits []Emit) map[string]string {
 // name. Of the names, only one bound to a reference can read a row's columns, so these paths name
 // every column a template reads. Valid while no name bound to a field reads past that field: item
 // 821 may let one do so through a choice of references.
-func (p *Plan) readColumns(emits []Emit, compiled []Category) {
-	emitted := categoryOf(emits)
+func (p *Plan) readColumns(entries []Entry, compiled []Category) {
+	rendered := categoryOf(entries)
 	for _, c := range compiled {
 		for _, segs := range slices.Concat(c.Reads, c.Named) {
 			if len(segs) > 0 && segs[0] == "dataset" {
-				p.readColumn(segs[1:], emitted)
+				p.readColumn(segs[1:], rendered)
 			}
 		}
 	}
@@ -66,8 +66,8 @@ func (p *Plan) readColumns(emits []Emit, compiled []Category) {
 
 // readColumn records which column of a template's rows the path /dataset.<rest> reads: the first
 // segment after the template's path that is no selector.
-func (p *Plan) readColumn(rest []string, emitted map[string]string) {
-	template := longestPath(rest, emitted)
+func (p *Plan) readColumn(rest []string, rendered map[string]string) {
+	template := longestPath(rest, rendered)
 	if template == "" {
 		return
 	}

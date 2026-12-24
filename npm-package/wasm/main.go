@@ -119,7 +119,7 @@ func given(flag string, option js.Value) []string {
 // first write, and any other template's is a run of no render.
 func compiles(format []string, template string) func([]fs.FS) error {
 	flags := append([]string{"--seed", "0", "--today", anyDay.Format(time.DateOnly)}, format...)
-	if objectTop(template)["dataset"] == nil {
+	if declared, _ := fejkdata.DeclaresDataset(template); !declared {
 		flags = append(flags, "--repeat", "0")
 	}
 	return func(modules []fs.FS) error {

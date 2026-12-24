@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/larvit/fejkdata"
 )
 
 type flagDef struct {
@@ -89,16 +91,12 @@ func ParseRepeat(text string) (int, error) {
 	return n, nil
 }
 
-// maxRowCount is the largest "repeat" that Write takes at the top of a template: a JSON number
-// is read as a float64, which holds each whole number up to it exactly.
-const maxRowCount = 1<<53 - 1
-
 // parseRowCount reads the count of --repeat or --emit, which sets a "repeat", so it takes the
 // counts that key does. The run streams each render, so the count costs time, not memory.
 func parseRowCount(text string) (int, error) {
 	n, err := strconv.Atoi(text)
-	if err != nil || n < 0 || n > maxRowCount {
-		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", maxRowCount, text)
+	if err != nil || n < 0 || n > fejkdata.MaxRowCount {
+		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", fejkdata.MaxRowCount, text)
 	}
 	return n, nil
 }

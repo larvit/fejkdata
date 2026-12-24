@@ -95,8 +95,8 @@ func (s *hashSet) grow() {
 // weighs, a row of a run that passed refuse finds a new value in every redrawn column in at least
 // one draw in four, so it fails all 101 draws with odds of at most 0.75^101, about 1 in 4·10^12. A
 // row that fails anyway draws from values the load counted apart though they print one text, as the
-// parts of a column that warnings names may, or weighed more evenly than a draw takes them, in the
-// cases fence.WeighPool's doc names.
+// parts of a column that warningsOf names may, or weighed more evenly than a draw takes them, in the
+// cases pool.Weigh's doc names.
 const redraws = 100
 
 // heldOdds is the most of a draw that the values of a run's earlier rows may hold in the redrawn
@@ -142,9 +142,10 @@ func uniqueRowsOf(columns []engine.UniqueColumn, seed uint64, entry string) *uni
 // refuse is the error of a run of rows rows that its unique columns have too few values for,
 // naming each such column: a dealt column prints each value once, and the redrawn ones take rows
 // while the values of the rows before the last hold no more than heldOdds of a draw, added up.
-func (u *uniqueRows) refuse(rows int) error {
+// A run it admits gets the warnings warningsOf gives its columns, as the weighing leaves them.
+func (u *uniqueRows) refuse(rows int) (warnings []string, err error) {
 	if u == nil {
-		return nil
+		return nil, nil
 	}
 	var short []error
 	for _, c := range u.dealt {
@@ -152,27 +153,42 @@ func (u *uniqueRows) refuse(rows int) error {
 			short = append(short, fmt.Errorf("column %q is unique and prints %d values, and the run asks for %d rows; ask for fewer, or %s", c.Name, len(c.Values), rows, seqFix))
 		}
 	}
-	if err := u.refuseRedrawn(rows); err != nil {
+	if rows > 1 {
+		warnings, err = u.refuseRedrawn(rows)
+	} else {
+		warnings = u.countedWarnings()
+	}
+	if err != nil {
 		short = append(short, err)
 	}
-	if short == nil {
-		return nil
+	if short != nil {
+		return nil, u.tooMany(errors.Join(short...))
 	}
-	return u.tooMany(errors.Join(short...))
+	return warnings, nil
 }
 
-// warnings is one for each redrawn column whose picks may print one text the load counts apart:
-// refuse admits a run by the picks, and spent may still stop it.
-func (u *uniqueRows) warnings() []string {
+// countedWarnings is the warnings of a run of at most one row, which weighs no column: those the
+// load's count gives.
+func (u *uniqueRows) countedWarnings() []string {
 	if u == nil {
 		return nil
 	}
+	counted := make([]engine.UniqueColumn, len(u.redrawn))
+	for j, c := range u.redrawn {
+		counted[j] = c.UniqueColumn
+	}
+	return u.warningsOf(counted)
+}
+
+// warningsOf is one for each of the redrawn columns whose picks may print one text the load counts
+// apart: refuse admits a run by the picks, and spent may still stop it.
+func (u *uniqueRows) warningsOf(columns []engine.UniqueColumn) []string {
 	at := "fejkdata: "
 	if u.entry != "" {
 		at += u.entry + ": "
 	}
 	var out []string
-	for _, c := range u.redrawn {
+	for _, c := range columns {
 		if c.Repeats != "" {
 			out = append(out, fmt.Sprintf("%scolumn %q is unique and %s, so a run of many rows may stop before its last; if one does, ask for fewer rows, or %s", at, c.Name, c.Repeats, seqFix))
 		}
@@ -180,47 +196,47 @@ func (u *uniqueRows) warnings() []string {
 	return out
 }
 
-// refuseRedrawn is the error of a run of rows rows, where the values of the rows before the last
-// could hold more than heldOdds of a draw, added up over the redrawn columns. A row then finds a
-// new value in every column in at least the share of draws those values leave, which can be less
-// than a quarter. The error names each column whose values hold some of that share.
-func (u *uniqueRows) refuseRedrawn(rows int) error {
-	if rows <= 1 {
-		return nil
-	}
-	held := make([]func(float64) float64, len(u.redrawn))
+// refuseRedrawn weighs the redrawn columns, and returns their warnings. It is the error of a run of
+// rows rows, where the values of the rows before the last could hold more than heldOdds of a draw,
+// added up over the columns. A row then finds a new value in every column in at least the share of
+// draws those values leave, which can be less than a quarter. The error names each column whose
+// values hold some of that share.
+func (u *uniqueRows) refuseRedrawn(rows int) ([]string, error) {
+	weighed := make([]engine.WeighedColumn, len(u.redrawn))
+	columns := make([]engine.UniqueColumn, len(u.redrawn))
 	for j, c := range u.redrawn {
-		held[j] = c.Weigh()
+		weighed[j] = c.Weigh()
+		columns[j] = weighed[j].UniqueColumn
 	}
-	most := sort.Search(rows, func(earlier int) bool { return tooHeld(held, earlier) })
+	most := sort.Search(rows, func(earlier int) bool { return tooHeld(weighed, earlier) })
 	if most == rows {
-		return nil
+		return u.warningsOf(columns), nil
 	}
-	holding := u.holding(held, most)
+	holding := holdingColumns(weighed, most)
 	if len(holding) == 1 {
-		return holding[0].refusal(most, rows)
+		return nil, refusalOfOne(holding[0], most, rows)
 	}
-	return refusal(holding, most, rows)
+	return nil, refusal(holding, most, rows)
 }
 
-// holding is the redrawn columns whose values of earlier rows hold some of a draw.
-func (u *uniqueRows) holding(held []func(float64) float64, earlier int) []*redrawnColumn {
-	var holding []*redrawnColumn
-	for j, c := range u.redrawn {
-		if held[j](float64(earlier)) > 0 {
-			holding = append(holding, c)
+// holdingColumns is the columns whose values of earlier rows hold some of a draw.
+func holdingColumns(weighed []engine.WeighedColumn, earlier int) []engine.UniqueColumn {
+	var holding []engine.UniqueColumn
+	for _, c := range weighed {
+		if c.Held(float64(earlier)) > 0 {
+			holding = append(holding, c.UniqueColumn)
 		}
 	}
 	return holding
 }
 
 // tooHeld is whether the values of earlier rows could hold more than heldOdds of a draw, added up
-// over the columns that held weighs. The factor forgives the rounding of odds added up, which can
-// leave a share a hair over.
-func tooHeld(held []func(float64) float64, earlier int) bool {
+// over the columns. The factor forgives the rounding of odds added up, which can leave a share a
+// hair over.
+func tooHeld(weighed []engine.WeighedColumn, earlier int) bool {
 	share := 0.0
-	for _, h := range held {
-		share += h(float64(earlier))
+	for _, c := range weighed {
+		share += c.Held(float64(earlier))
 	}
 	return share > heldOdds*(1+1e-9)
 }
@@ -228,7 +244,7 @@ func tooHeld(held []func(float64) float64, earlier int) bool {
 // parentFixes names each change to the run's parent that lets the column pass, each
 // followed by a comma: a unique parent column where parents share a value, and fewer records per
 // parent where the run asks for more than one.
-func (c *redrawnColumn) parentFixes() string {
+func parentFixes(c engine.UniqueColumn) string {
 	fixes := ""
 	if c.Alike > float64(c.Each) {
 		fixes = fmt.Sprintf("make the parent's %q unique, ", c.ParentColumn)
@@ -239,15 +255,15 @@ func (c *redrawnColumn) parentFixes() string {
 	return fixes
 }
 
-// refusal is the error of a run of rows rows that takes at most most rows of c alone.
-func (c *redrawnColumn) refusal(most, rows int) error {
+// refusalOfOne is the error of a run of rows rows that takes at most most rows of c alone.
+func refusalOfOne(c engine.UniqueColumn, most, rows int) error {
 	why := "its likeliest value is, or may be, drawn in more than three draws in four, so a row after it may find a new value in fewer than one draw in four"
 	if most > 1 {
 		why = fmt.Sprintf("its %d likeliest values are, or may be, drawn in more than three draws in four, so a row after them may find a new value in fewer than one draw in four", most)
 	}
 	if c.ParentColumn != "" {
 		return fmt.Errorf("column %q is unique and holds its parent's %q, which %s records of the run share, and a run takes at most %d of them: %s; %sor %s",
-			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, c.parentFixes(), seqFix)
+			c.Name, c.ParentColumn, strconv.FormatFloat(c.Alike, 'f', 0, 64), most, why, parentFixes(c), seqFix)
 	}
 	if math.IsInf(c.Paths, 1) {
 		return fmt.Errorf("column %q is unique, a run takes at most %d of its values, and the run asks for %d rows: %s; ask for fewer, or %s", c.Name, most, rows, why, seqFix)
@@ -257,7 +273,7 @@ func (c *redrawnColumn) refusal(most, rows int) error {
 }
 
 // refusal is the error of a run of rows rows that takes at most most rows of columns together.
-func refusal(columns []*redrawnColumn, most, rows int) error {
+func refusal(columns []engine.UniqueColumn, most, rows int) error {
 	held := "each column's likeliest value holds"
 	if most > 1 {
 		held = fmt.Sprintf("each column's %d likeliest values hold", most)
@@ -268,7 +284,7 @@ func refusal(columns []*redrawnColumn, most, rows int) error {
 
 // quotedNames is the columns' names, each quoted, as a list in prose: "a" and "b", or "a", "b"
 // and "c".
-func quotedNames(columns []*redrawnColumn) string {
+func quotedNames(columns []engine.UniqueColumn) string {
 	names := make([]string, len(columns))
 	for i, c := range columns {
 		names[i] = strconv.Quote(c.Name)

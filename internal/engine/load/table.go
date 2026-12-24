@@ -310,22 +310,13 @@ func stepOnto(t *tree.Table, r tableRoute, at int) (step tree.PathStep, ok bool)
 		if r.up {
 			return tree.PathStep{Kind: tree.StepParent, At: at, From: t.Rows()}, true
 		}
-		return tree.PathStep{Kind: tree.StepChild, At: at, Name: next.Rows().Segment(), Down: generations(t, next)}, next != t
+		return tree.PathStep{Kind: tree.StepChild, At: at, Name: next.Rows().Segment(), Down: next.Rows().GenerationsBelow(t.Rows())}, next != t
 	case *tree.TableRow:
 		return tree.PathStep{Kind: tree.StepRow, At: at}, true
 	case *tree.TableColumn:
 		return tree.PathStep{Kind: tree.StepColumn, At: at, Name: next.Name()}, true
 	}
 	panic(invariant.Broken("%s: a route onto %T", t.Rows().Segment(), r.then.n))
-}
-
-// generations is how far below t its descendant d sits: 1 for a child, 2 for a grandchild.
-func generations(t, d *tree.Table) int {
-	n := 0
-	for r := d.Rows(); r != t.Rows(); r = r.Parent() {
-		n++
-	}
-	return n
 }
 
 func splitSelector(t *tree.Table, tail []string) (sel string, rest []string, err error) {

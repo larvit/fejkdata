@@ -1,4 +1,4 @@
-package fence
+package pool
 
 import (
 	"cmp"
@@ -39,7 +39,7 @@ func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	v := Pool{Paths: float64(len(texts))}
 	shares, fallsBack := make([]float64, len(texts)), 0.0
 	if p.weigh {
-		p.eachClauseCase(d, func(c clauseCase) {
+		v.reads = p.eachClauseCase(d, func(c clauseCase) {
 			passing := p.passingIn(d, c)
 			passing.addShares(shares, texts, member)
 			fallsBack += c.odds * passing.fallbackWeight(member)
@@ -47,8 +47,10 @@ func (p poolCount) countFiltered(d *tree.ValueDraw, member int) Pool {
 	}
 	passing := textsWithShares(d, texts, shares, p.weigh)
 	if d.MayFallBack() {
-		other := p.countFallback(d.Fallback())
+		other := p.after(v.reads).countFallback(d.Fallback())
+		v.reads = v.reads.and(other.reads)
 		if other.Doubt != "" {
+			other.reads = v.reads
 			return other
 		}
 		v.Paths += other.Paths

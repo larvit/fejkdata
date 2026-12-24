@@ -18,8 +18,13 @@ import (
 )
 
 // MaxRepeat caps a template's repeat, and caps the renders nested repeats multiply to
-// along any one path. The CLI's --repeat and --emit counts take any int from 0 up.
+// along any one path. It doesn't cap the rows of a run, as [MaxRowCount] does.
 const MaxRepeat = engine.MaxRepeat
+
+// MaxRowCount is the highest "repeat" that [Generator.Write] takes at the top of a template, and
+// [Generator.WriteEach] in an entry of its dataset. A JSON number is read as a float64, which
+// holds each whole number up to it exactly.
+const MaxRowCount = engine.MaxRowCount
 
 // Fails to compile where uint is narrower than 64 bits: docs/decisions.md#64-bit-targets-only
 var _ [^uint(0)>>63 - 1]struct{}

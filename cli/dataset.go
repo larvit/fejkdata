@@ -68,6 +68,12 @@ func (o object) with(key, value string) object {
 	return append(out, member{key, json.RawMessage(value)})
 }
 
+// replacing is o with the members of last in place of those of their keys, after the rest.
+func (o object) replacing(last object) object {
+	rest := slices.DeleteFunc(slices.Clone(o), func(m member) bool { return slices.Contains(last.keys(), m.key) })
+	return append(rest, last...)
+}
+
 // repeated is the first key that o holds twice, or "".
 func (o object) repeated() string {
 	seen := map[string]bool{}
@@ -98,10 +104,9 @@ func (o object) text() string {
 	return "{" + strings.Join(parts, ",") + "}"
 }
 
-// declaresDataset reports whether template is an object whose top holds a "dataset".
+// declaresDataset reports whether template declares a "dataset", in a shape WriteEach takes or not.
 func declaresDataset(template string) bool {
-	top, _ := objectOf(template)
-	_, declared := top.get("dataset")
+	declared, _ := fejkdata.DeclaresDataset(template)
 	return declared
 }
 
@@ -112,13 +117,16 @@ func declaresDataset(template string) bool {
 // own "output", and --format and --null-text set the top "output". entries are the dataset's
 // keys, and out is in with the run's format.
 //
-// A template that datasetOf leaves to WriteEach, or an "output" the CLI can't read, stays as
-// written, for WriteEach to refuse.
+// A template whose shape WriteEach refuses, or an "output" the CLI can't read, stays as written,
+// for WriteEach to refuse.
 func (in invocation) datasetTemplate(stdin string) (out invocation, template string, entries []string, err error) {
 	top, _ := objectOf(stdin)
-	dataset, refused, err := datasetOf(top)
-	if err != nil || refused {
+	dataset, err := datasetOf(top)
+	if err != nil {
 		return in, stdin, nil, err
+	}
+	if _, refusal := fejkdata.DeclaresDataset(stdin); refusal != nil {
+		return in, stdin, nil, nil
 	}
 	if in, err = in.overDataset(stdin); err != nil {
 		return in, stdin, nil, err
@@ -129,25 +137,19 @@ func (in invocation) datasetTemplate(stdin string) (out invocation, template str
 	return in, in.withOutput(top.with("dataset", dataset.text())).text(), dataset.keys(), nil
 }
 
-// datasetOf is the object that top, stdin's template, holds under "dataset". refused is true where
-// WriteEach refuses the template as written, whose error then says what is wrong: a "dataset" that
-// is no object, which a field of that name needs another name, or a key beside it other than
-// "output". A key written twice, in an entry too, is refused here, since the CLI would read the first and WriteEach
-// the last.
-func datasetOf(top object) (dataset object, refused bool, err error) {
-	written, declared := top.get("dataset")
-	dataset, isObject := objectOf(written)
+// datasetOf is the object that top, stdin's template, holds under "dataset", empty where it holds
+// none. A key written twice, in an entry too, is refused here, since the CLI would read the first
+// and WriteEach the last.
+func datasetOf(top object) (dataset object, err error) {
+	written, _ := top.get("dataset")
+	dataset, _ = objectOf(written)
 	if key := top.repeated(); key != "" {
-		return nil, false, fmt.Errorf("the template holds %q twice; keep one", key)
+		return nil, fmt.Errorf("the template holds %q twice; keep one", key)
 	}
 	if key := dataset.repeated(); key != "" {
-		return nil, false, fmt.Errorf("dataset holds %q twice; keep one", key)
+		return nil, fmt.Errorf("dataset holds %q twice; keep one", key)
 	}
-	if err := repeatedInEntry(dataset); err != nil {
-		return nil, false, err
-	}
-	beside := slices.ContainsFunc(top.keys(), func(k string) bool { return k != "dataset" && k != "output" })
-	return dataset, declared && (!isObject || beside), nil
+	return dataset, repeatedInEntry(dataset)
 }
 
 // repeatedInEntry refuses a key that an entry of dataset holds twice.
@@ -173,14 +175,14 @@ func (in invocation) withEntryFlags(dataset object) (object, error) {
 	return in.withTables(dataset)
 }
 
-// withOutput is top with the "output" that --format and --null-text make, last as withKeys puts
+// withOutput is top with the "output" that --format and --null-text make, last as template puts
 // it. It holds no table, which a dataset sets per entry.
 func (in invocation) withOutput(top object) object {
 	if !in.formatSet && !in.nullSet {
 		return top
 	}
 	in.tableSet = false
-	return slices.DeleteFunc(top, func(m member) bool { return m.key == "output" }).with("output", in.output())
+	return top.replacing(object{{"output", json.RawMessage(in.output())}})
 }
 
 // checkEntryOutputs refuses an entry of dataset whose own "output" names another format than

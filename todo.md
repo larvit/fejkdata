@@ -19,9 +19,8 @@
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
-| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so the counting and weighing of a unique column's values lives in an engine package of its own, each count takes its state as an argument and returns it, and it reads how a draw picks a row from the code that draws it.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
+| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor of 7.0 in a scoring run made after the counting and weighing moved to `internal/engine/pool`, or refactor what that run's seats name.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
-| 01a283f9-06c7-77e0-99c2-b023328ed62e | 0.11.0 |  |  | **Move the weighing of a unique column out of `fence` into a package named for what it weighs, so `fence` holds only checks that refuse a template.** | 3 | 1 | 2 | 4 | 5 | code health by 3 | 30.0 |
 | 01a2849b-6c74-7780-9cc0-e5e68f2e9e93 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 01a2849b-6c74-7780-9cc0-e5e76522c494 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
 | 01a2849b-6c74-7780-9cc0-e5e8974b8a09 | 0.11.0 |  |  | **Add `nl_BE.phone`, drawn from Belgium's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -400,33 +399,20 @@ Touches:
 
 ### 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0. Lower the reading cost of the files a chunk reads most before its first commit.
 
-`reading-cost` reported `Rising` on 2026-12-24: the last 5 chunks' median is 193014 new input tokens before their first commit, the 5 before them 107328. Read most over those 5, in opens and searches: `internal/engine/fence/unique.go` 44, `README.md` 36, `CHANGELOG.md` 23, `uniquerows.go` 20, `run.go` 16, `unique_pool_count_test.go` 15, `internal/engine/fence/given.go` 13, `unique_column_test.go` 11, `docs/decisions.md` 9, `internal/engine/record.go` 8. Item 01a28065-4b67-7553-bb0f-979c3dc8e829 moves the same unique-column code, so read what it left first. Make each comprehension place this touches (`larv-review places`) easier to read. The chunk that ships this runs `reading-cost --reset`.
+`reading-cost` reported `Rising` on 2026-12-24: the last 5 chunks' median is 193014 new input tokens before their first commit, the 5 before them 107328. Read most over those 5, in opens and searches: `internal/engine/fence/unique.go` 44, `README.md` 36, `CHANGELOG.md` 23, `uniquerows.go` 20, `run.go` 16, `unique_pool_count_test.go` 15, `internal/engine/fence/given.go` 13, `unique_column_test.go` 11, `docs/decisions.md` 9, `internal/engine/record.go` 8.
+
+The release review of 0.10.0 has since moved the counting in `unique.go`, and all of `given.go`, to `internal/engine/pool/`, cut into smaller files, so run `reading-cost` again before choosing what to cut. Make each comprehension place this touches (`larv-review places`) easier to read. The chunk that ships this runs `reading-cost --reset`.
 
 Touches:
-- `internal/engine/fence/unique.go`
+- `internal/engine/pool/given.go`
 - `uniquerows.go`
 - `run.go`
 
-### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: lift Locality so the counting and weighing of a unique column's values lives in an engine package of its own, each count takes its state as an argument and returns it, and it reads how a draw picks a row from the code that draws it.
+### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor of 7.0 in a scoring run made after the counting and weighing moved to `internal/engine/pool`, or refactor what that run's seats name.
 
-The two scoring runs of PR #741 at fb05339f left Locality at 5.88 and 5.63, Shape at 6.00 and 5.88, Self-sufficiency at 6.88 and 6.63 and the overall at 6.50 and 6.38, under the floor of 7.0. All eight seats named the weighing code in `internal/engine/fence` as the hardest corner. This item is one refactor of that area, not touch-ups. It changes no render output, no seed, no refusal and no warning; the performance gate holds.
+The two scoring runs of PR #741 at fb05339f left Locality at 5.88 and 5.63, Shape at 6.00 and 5.88, Self-sufficiency at 6.88 and 6.63 and the overall at 6.50 and 6.38, under the floor of 7.0. All eight seats named the weighing code, then in `internal/engine/fence`, as the hardest corner.
 
-1. **A package of its own.** `fence` holds load-time refusals, but about half of it counts and weighs values, which a run calls too. Move `unique.go`, `pickplan.go`, `weighing.go`, `given.go`, `odds.go`, `textlist.go`, `filtereddraw.go`, `fixedrow.go`, `clausecase.go` and `nametexts.go` out, checking first what the proofs left behind read of them. Split `unique.go` into the pool's count, the descent through linked tables and the row odds.
-   - `internal/engine/fence/unique.go:83` `WeighPool` and `:131` `poolCount.count`: the core of the counting engine in a file named unique.
-   - `internal/engine/fence/unique.go:672` `countRows`: several modes, one of which sets `readFixed`.
-2. **State passed, not saved and restored.** `poolCount` goes by value but writes to a `weighing` every copy shares.
-   - `internal/engine/fence/given.go:289` `poolCount.jointly`, with `splitOps` and `underEach`: `names.order` is cleared in three places and restored by hand, and `given` by a `defer` in another function than the one that sets it.
-   - `internal/engine/fence/clausecase.go:97` `weighsExactly`: its answer depends on what was counted before and on a budget spent elsewhere.
-   - `internal/engine/record.go:224` `UniqueColumn.Weigh`: returns a function and also writes `Paths` and `Repeats`; only a comment says a run calls it once.
-3. **One home for how a draw picks a row.** The counts restate what `render` and `rows` do, and only a rule in `AGENTS.md` ties them. Have both read one definition of when a step draws afresh, so a change to a draw is one edit. A path's step layout is read by name there, never by index.
-   - `internal/engine/fence/unique.go:188` `descentOf`: steps back two entries at a time.
-   - `internal/engine/fence/pickplan.go:122` `planOf`, `:234` `rowPicks`, `:257` `given.addsUp` and `:304` `tableHeld`: a hand-kept model of the renderer, with a magic level of -1 and a fallback spelled by a second argument.
-   - `internal/engine/fence/weighing.go:190` `nameRead.within`: index arithmetic with -1 sentinels.
-4. **Its words defined.** `internal/engine/doc.go:37` "Vocabulary" gains pool, odds, certain, given, guide, descent and held, and calls a fence what it then is. The README's Layout names the new package and `internal/mistakes`, which it leaves out today.
-
-The seats also named these; take one only where the refactor already opens its file: `run.go:318` `runOf.dryLoaded`, whose `mistake` each path computes differently; the mirror-image names `rowrun.go` and `runrows.go`; `cli/dataset.go:137` `datasetOf`, which restates library refusals; and two stale comments, `internal/builtinfunc/reword.go:11`, which says package `fejkdata` renders `reword`, and `internal/engine/load/columnread.go:36`, which names a `checkNameReads` that doesn't exist.
-
-An earlier run, PR #692 at 33447217, aimed this item at the walk that `internal/engine/load/pickslots.go`, `internal/engine/render/pick.go` and `internal/engine/fence/names` each make over a template's render edges. No seat of the newer runs named it.
+The release review of 0.10.0 refactored that corner: it is a package of its own with its words defined, each count takes its state and returns it, and render and the counts read one definition of a row pick, `internal/engine/tree/rowpick.go`. No scoring run has judged the result yet. Where one puts every dimension and the overall at 7.0 or above, drop this item. Otherwise refactor the places its seats name.
 
 ### 01a2849b-6c74-7780-9cc0-e5e542233f22. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
 
@@ -450,24 +436,6 @@ Touches:
 - `DATA-LICENSES.md`: `new sections` (small)
 - `data-listing/kinds-and-sources.tsv`: lines 168-168, `new rows` (small)
 - `README.md`: `### Locale categories` (small), `### Locale pages` (small), `## Development` (small)
-
-### 01a283f9-06c7-77e0-99c2-b023328ed62e. Move the weighing of a unique column out of `fence` into a package named for what it weighs, so `fence` holds only checks that refuse a template.
-
-Found on 2026-12-17 by the stability review of item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, at the place `WeighPool` that the comprehension seats found hard: a probability model lives under the name `fence`. `internal/engine/fence/unique.go`, `odds.go` and `namesread.go` count the values a node prints and the odds of each path; no file of them refuses anything, and `uniquerows.go` at the root does the refusing. That item's change added more of the model there (`descent`, `firstRow`, `rowRead`, `mixture`).
-
-Move the three files and their tests to a package of their own under `internal/engine/`, named for what it holds, such as `pool`, with a package doc that says what it weighs exactly, what as a bound and what too kindly; `WeighPool`'s doc then shrinks to its own contract. Keep what `fence` reads of it behind the exported names it has today (`WeighPool`, `Pool`, `Held`, and the count the fences use). Behaviour doesn't change: the tests move unchanged.
-
-It ships after the items that still change the weighing (01a2832c-000e-7774-a933-51eee09fca62 and the where-clause item filed beside this one), so they don't conflict with the move; it is scored, not blocked, so it may also go first where they wait.
-
-Touches:
-
-- `internal/engine/fence/unique.go`
-- `internal/engine/fence/odds.go`
-- `internal/engine/fence/namesread.go`
-- `internal/engine/fence/unique_pool_count_test.go`
-- `internal/engine/fence/odds_test.go`
-- `uniquerows.go`
-- `AGENTS.md`
 
 ### 01a2849b-6c74-7780-9cc0-e5e68f2e9e93. Add `is_IS.phone`, drawn from Iceland's numbering plan.
 
@@ -1522,15 +1490,15 @@ Touches:
 
 ### 01a2848d-5c3c-77a3-8fb0-25709a6d1a41. Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.
 
-Found by the outside review of the weighed refusal on 2026-12-17. `countRowReads` in `internal/engine/fence/unique.go` counts the reads after a row read's free alternative once for the alternatives that read no name (`restAfter`). After an alternative that reads a name it counts them again, since they may read that name. So a table format whose reads each hold two or more alternatives that read a name still doubles the load's work at each read: twenty such reads make about two million calls.
+Found by the outside review of the weighed refusal on 2026-12-17. `countRowReads` in `internal/engine/pool/rowread.go` counts the reads after a row read's free alternative once for the alternatives that read no name (`besideRest`). After an alternative that reads a name it counts them again, since they may read that name. So a table format whose reads each hold two or more alternatives that read a name still doubles the load's work at each read: twenty such reads make about two million calls.
 
 Reuse the count wherever the reads after the alternative read none of the names it read, or key the kept count on the reads of names made. The test `TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead` in `unique_pool_count_test.go` shows the shape: double the reads and hold the allocations to a fixed factor.
 
 Touches:
 
-- `internal/engine/fence/unique.go`: `restAfter`
-- `internal/engine/fence/unique.go`: `countRowReads` (small)
-- `internal/engine/fence/weighing.go`: `namesRead` (small)
+- `internal/engine/pool/rowread.go`: `besideRest`
+- `internal/engine/pool/rowread.go`: `countRowReads` (small)
+- `internal/engine/pool/namereads.go`: `nameReads` (small)
 
 ### 01a2a54a-f94a-7353-bade-91ea55180f2d. Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.
 
@@ -1539,7 +1507,7 @@ Found on 2026-12-24 in the chunk of item 01a2832c-0270-7578-a168-a5d3d5934810, w
 - `{"format":"{w}","w":[I,I],"unique":true}`, where each `I` is `{"format":"{/dataset.p.id}-{v}","v":["b","c","d","e","f"]}`, `p` has one row and the entry has `"repeat": 7`. The run stops at row 6. With two rows of `p` it warns.
 - `{"format":"{w}","w":["a","{/dataset.p.id}"],"unique":true}`, where the parent's `id` is itself `a`. The load counts two values, and the column prints one.
 
-`mixture.pool` in `internal/engine/fence/odds.go` is the place: it knows that a pool's texts are `unlisted`, but passes on only a `Repeats` that one of the items has. Give the pool a `Repeats` of its own wording where two of its items may print one text and the load doesn't list the texts of both.
+`mixture.pool` in `internal/engine/pool/odds.go` is the place: it knows that a pool's texts are `unlisted`, but passes on only a `Repeats` that one of the items has. Give the pool a `Repeats` of its own wording where two of its items may print one text and the load doesn't list the texts of both.
 
 Done when:
 
@@ -1547,7 +1515,7 @@ Done when:
 - a choice that a `{seq()}` makes new each time doesn't warn, and neither does one whose texts the load lists, each with a test;
 - the README's "Joined parts" section and the changelog name this case where they say when a run warns.
 
-The run still stops at the row that finds no new value; only the warning is added. Item 01a283f9-06c7-77e0-99c2-b023328ed62e moves this code to another package.
+The run still stops at the row that finds no new value; only the warning is added.
 
 ### 01a2849b-6c74-7780-9cc0-e6221b57c117. Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.
 
@@ -3215,7 +3183,7 @@ A manual run diffs against `origin/main`, so on `main` itself it compares `HEAD`
 
 Since item 809, a run's table keeps the field of the parent's template that wrote each column, and `adddays`, a typed column and a typed column's `calc` prove the column by that field. Two reads are still proven by the rows the run happened to write, so one run loads under one seed and fails under another:
 
-- A parent that is a table, not a template with fields: `engine.WrittenBy` in `internal/engine/sources.go` doesn't record anything for it. Item 809's stability review reproduced a typed `calc` that fails under seed 1 and loads under seeds 2 to 8.
+- A parent that is a table, not a template with fields: `writtenBy` in `internal/engine/sources.go` doesn't record anything for it. Item 809's stability review reproduced a typed `calc` that fails under seed 1 and loads under seeds 2 to 8.
 - An id call over a parent's column, such as `personaskods`, and the digits a template writes before `fnr`: `textProof.read` and `digitProof.read` in `internal/engine/fence` don't follow `TableColumn.WrittenBy`.
 
 Prove both from what wrote the column: the parent table's own column, and the field behind a `/run` column in the date and digit proofs. Then drop the condition "whose parent is a template with fields" from the decision "One run writes several linked templates…".

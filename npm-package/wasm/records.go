@@ -22,7 +22,7 @@ import (
 func (b bridge) records(args []js.Value) any {
 	seed, today, template := args[0].String(), args[1].String(), args[3].String()
 	repeat := args[2]
-	if top := objectTop(template); top["dataset"] != nil {
+	if declared, _ := fejkdata.DeclaresDataset(template); declared {
 		entries, warnings, err := drawDataset(b.modules(), seed, today, repeat, template)
 		if err != nil {
 			return warned(b.failure(err, b.overFewRows(template, datasetDraws)), warnings)
