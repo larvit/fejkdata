@@ -2737,7 +2737,8 @@ against each other in the order listed. Maintain goals have no rank, so each lev
       error names the module that provides it by default, or says that none does.
    3. **Maintain:** A module from fejkdata is proven whole before it ships; a module from
       anyone else may load on first reach, and its author proves it.
-   4. **Maintain:** Errors surface when the data loads, never mid-render.
+   4. **Maintain:** Errors surface when the data loads, never mid-render, save running
+      out of memory.
 7. **Achieve:** **The docs take a reader from their first value to the feature their job needs.**
    - Signal: readers seated as each persona in Audience find, from the README alone, the
      path and the feature a task of theirs needs.

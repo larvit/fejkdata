@@ -230,12 +230,11 @@ the npm package's `records` and Go's `Emit.Count` take, may be any whole number 
 How large each render is stays what the data asked for: `{hex(1048576)}` repeated to the cap is a
 terabyte, loaded without complaint. Go can't recover from a render that runs out of memory. A load
 can't tell whether a render will fit, as free memory depends on the machine and changes during a
-run, so a template that loads may run out of memory (Lilleman auf Larv, 2026-12-24). A fixed byte
-limit would refuse the same templates everywhere, but a render under it still might not fit. Checked
-at load, it needs every builtin to declare a width; checked during a render, it fails mid-render.
-`todo.md` item 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc asks whether goal 6.4 and the principle that a
-call returns every outcome name running out of memory as an exception. Valid while no shipped data
-renders near the 4 GB the npm package can address.
+run, so a template that loads may run out of memory, which goal 6.4 and the principle on a call's
+outcomes allow (Lilleman auf Larv, 2026-12-24). A fixed byte limit would refuse the same templates
+everywhere, but a render under it still might not fit. Checked at load, it needs every builtin to
+declare a width; checked during a render, it fails mid-render. Valid while no shipped data renders
+near the 4 GB the npm package can address.
 
 ## 64-bit targets only
 
