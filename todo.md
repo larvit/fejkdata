@@ -21,7 +21,6 @@
 | 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.11.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
-| 01a2a9f8-7301-777d-a4bc-5c6bec800782 | 0.11.0 |  |  | **Have `npm-mutate` change only the lines a branch changed, several at a time, so it does not take over two hours.** | 2 | 2 | 1 | 3 | 3 | process health by 6 | 72.8 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor of 7.0 in a scoring run made after the counting and weighing moved to `internal/engine/pool`, or refactor what that run's seats name.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 29.5 |
@@ -442,23 +441,6 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `docs/locales/is_IS.md`
 - `docs/locales/lv_LV.md`
-
-### 01a2a9f8-7301-777d-a4bc-5c6bec800782. Have `npm-mutate` change only the lines a branch changed, several at a time, so it does not take over two hours.
-
-A run over the whole of `npm-package/index.js` tested 232 mutants in about 2 hours and 20 minutes. `npm-package/stryker.config.json` runs one mutant at a time in place (`"concurrency": 1`, `"inPlace": true`), and starts the whole Node suite and then the Deno suite for each. Workers already split the run by hand with `--mutate 'index.js:35-59'`.
-
-- Mutate the lines the branch changed by default, as `mutate` does, and the whole file only when asked.
-- Run several mutants at once, each in its own copy, as far as the container's memory allows.
-- Let StrykerJS's `--incremental` keep the verdicts that still hold, and run the Deno suite only for a mutant that reaches code Node doesn't run, if both suites are shown to kill the same mutants.
-
-Measure minutes and verdicts before and after, as the item on the `mutate` service does.
-
-Touches:
-
-- `npm-package/stryker.config.json`
-- `compose.yaml`
-- `Dockerfile`
-- `README.md`: `## Development` (small)
 
 ### 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0. Lower the reading cost of the files a chunk reads most before its first commit.
 
