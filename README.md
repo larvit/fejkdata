@@ -2904,12 +2904,11 @@ that no test fails on prints as `LIVED`: the tests run the line and don't check 
 does. A swap on a line no test runs prints as `NOT COVERED`.
 
 `mutate` passes `--coverpkg ./...`, so a line counts as run when any package's tests run
-it. It passes `--integration`, so each swap runs the whole suite, and `--workers 1`, so
-one swap runs at a time: Gremlins halves the number of workers in that mode, and with
-several suites at once they slow each other, so a swap the tests would kill prints as
-`TIMED OUT`. A run starts with one run of the suite, which finds the
-covered lines and takes about two minutes. Then each swap on a covered line takes about
-40 seconds. Seven such swaps took seven and a half minutes in all.
+it. Each swap runs only the tests, in any package, that execute its line, and four swaps run
+at a time. A swap that times out runs once more alone. The first run maps which tests
+execute which lines, which takes about six minutes. The `gocache` volume, which every
+git worktree shares, keeps that map, so a later run maps again only the packages a change
+reaches.
 
 ```sh
 docker compose run --rm mutate
