@@ -105,8 +105,8 @@ func (f *Generator) FakeRowsEach(template string, each func(name string, rows in
 // template, and [Generator.WriteEach] and [Generator.FakeRowsEach] are the calls for one. err,
 // which matches [ErrRun], is what those two refuse about its shape: a "dataset" that is no object,
 // a key beside it other than "output", or an object anywhere in the template that writes a key
-// twice. It doesn't check the entries, or that the template names
-// the "output" that WriteEach needs.
+// twice. Beyond a key written twice, it doesn't check the entries. Nor does it check that the
+// template names the "output" that WriteEach needs.
 func DeclaresDataset(template string) (declared bool, err error) {
 	if declared, err = engine.DeclaresDataset(template); err != nil {
 		return declared, runError{fmt.Errorf("fejkdata: %w", err)}

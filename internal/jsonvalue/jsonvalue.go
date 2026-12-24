@@ -22,8 +22,7 @@ type Object struct {
 	Fields map[string]any
 }
 
-// RepeatedKey is the mistake of an object writing Key twice, which two readers could take either
-// value of.
+// RepeatedKey is the mistake of an object writing Key twice: a reader could take either value.
 type RepeatedKey struct{ Key string }
 
 func (e *RepeatedKey) Error() string {
@@ -104,7 +103,7 @@ func (p *parser) object() Object {
 	return o
 }
 
-// within puts place before each mistake found since the first before of them.
+// within prefixes place to each mistake in p.repeated from index before on.
 func (p *parser) within(before int, place string) {
 	for i := before; i < len(p.repeated); i++ {
 		p.repeated[i] = fmt.Errorf("%s: %w", place, p.repeated[i])

@@ -7,7 +7,6 @@ import (
 	"testing"
 )
 
-// twoRepeated writes "format" twice at the top and in "x".
 const twoRepeated = `{"format":"a","format":"b","x":{"format":"1","format":"2"}}`
 
 var twoMistakes = []string{`"format" is written twice`, `"x": "format" is written twice`}
