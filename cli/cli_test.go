@@ -846,8 +846,8 @@ func TestAUniqueColumnOfJoinedPartsWarnsOnStderr(t *testing.T) {
 
 func TestAnErrorAboutAnEntryNamedWarningReadsAsAnError(t *testing.T) {
 	code, _, errb := runOut(`{"output":"csv","dataset":{"warning":{"columns":{"n":{"format":"{v}","v":["a"],"unique":true},"o":{"format":"{v}","v":["a"],"unique":true}},"repeat":2}}}`)
-	if code != 2 || strings.Count(errb, "fejkdata: error: warning: ") != 2 || strings.Contains(errb, "fejkdata: warning: ") {
-		t.Errorf("exit %d, stderr %q; want exit 2 and both columns' errors, neither spelled as a warning", code, errb)
+	if code != 2 || !strings.HasPrefix(errb, "fejkdata: error: warning: column \"n\"") || !strings.Contains(errb, "column \"o\"") || strings.Contains(errb, "fejkdata: warning: ") {
+		t.Errorf("exit %d, stderr %q; want exit 2 and both columns' errors, not spelled as a warning", code, errb)
 	}
 }
 
