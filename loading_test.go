@@ -176,6 +176,7 @@ func TestMultiPathMergesFolders(t *testing.T) {
 // TestListedPathsAllRender is the contract between List and Fake over the shipped
 // tree: everything List advertises renders, every time.
 func TestListedPathsAllRender(t *testing.T) {
+	t.Parallel()
 	f := shippedGenerator(t, WithSeed(4))
 	for _, p := range f.listed(t) {
 		t.Run(p, func(t *testing.T) {

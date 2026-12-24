@@ -474,9 +474,7 @@ func TestShippedSwedishPhoneMobileDrawsEachMobileCodeAndPhoneFixedOnlyFixedNumbe
 func TestShippedSwedishPhoneMobileAndFixedGiveTheirInternationalForm(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
 	for _, path := range []string{"phone-mobile", "phone-fixed"} {
-		fejktest.EachDraw(300, func() string {
-			return fejktest.FakeTemplate(t, f, "{/sv_SE."+path+" as p}{p}|{p.national}|{p.international}")
-		}, func(got string) {
+		fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/sv_SE."+path+" as p}{p}|{p.national}|{p.international}"), func(got string) {
 			national, rest, _ := strings.Cut(got, "|")
 			again, international, _ := strings.Cut(rest, "|")
 			code, subscriber, _ := strings.Cut(strings.TrimPrefix(national, "0"), "-")
@@ -523,7 +521,7 @@ func TestShippedSwedishPhoneAreaDrawsEachLengthItAllows(t *testing.T) {
 func TestShippedSwedishPhoneInternational(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
 	t.Run("a bound phone's international form is its national one after +46", func(t *testing.T) {
-		fejktest.EachDraw(300, func() string { return fejktest.FakeTemplate(t, f, "{/sv_SE.phone as p}{p}|{p.international}") }, func(got string) {
+		fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/sv_SE.phone as p}{p}|{p.international}"), func(got string) {
 			national, international, _ := strings.Cut(got, "|")
 			code, subscriber, _ := strings.Cut(strings.TrimPrefix(national, "0"), "-")
 			if want := "+46 " + code + " " + subscriber; international != want {
@@ -1103,7 +1101,7 @@ func TestSwedishCompanyLegalIsTheWordOfTheBoundCompany(t *testing.T) {
 	sv := module.Generator(t, fejkdata.WithSeed(3))
 	seen := map[string]int{}
 	const draws = fejktest.ShareDraws / 10
-	fejktest.EachDraw(draws, func() string { return fejktest.FakeTemplate(t, sv, "{/sv_SE.company as c}{c}|{c.legal}") }, func(got string) {
+	fejktest.EachDraw(draws, fejktest.DrawTemplate(t, sv, "{/sv_SE.company as c}{c}|{c.legal}"), func(got string) {
 		company, legal, _ := strings.Cut(got, "|")
 		seen[legal]++
 		fatalUnlessASwedishCompanyCarriesItsLegal(t, company, legal)
@@ -1457,7 +1455,7 @@ func eachClearingNumberFrom(first, last int, check func(c int)) {
 func TestSwedishBankAccount(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(2))
 	banks := map[string]bool{}
-	fejktest.EachDraw(3000, func() string { return fejktest.FakeTemplate(t, f, "{/sv_SE.bankaccount as a}{a.bank}={a}") }, func(got string) {
+	fejktest.EachDraw(3000, fejktest.DrawTemplate(t, f, "{/sv_SE.bankaccount as a}{a.bank}={a}"), func(got string) {
 		bank, v, _ := strings.Cut(got, "=")
 		checkBankAccount(t, v)
 		banks[bank] = true
@@ -1524,7 +1522,7 @@ func TestSwedishPersonnummerAgreesWithItsSex(t *testing.T) {
 	} {
 		t.Run(template, func(t *testing.T) {
 			re := regexp.MustCompile(want)
-			fejktest.EachDraw(500, func() string { return fejktest.FakeTemplate(t, sv, template) }, func(v string) {
+			fejktest.EachDraw(500, fejktest.DrawTemplate(t, sv, template), func(v string) {
 				if !re.MatchString(v) || !fejktest.LuhnValid(fejktest.DigitsOnly(v[strings.LastIndex(v, " ")+1:])) {
 					t.Fatalf("%s rendered %q, want a Luhn-valid match of %s", template, v, want)
 				}

@@ -79,9 +79,7 @@ func TestPolishPESELFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 func TestPolishPESELAgreesWithABoundSex(t *testing.T) {
 	f := module.Generator(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/pl_PL.sex as s}{s.code}|{/pl_PL.pesel.birth as b}{pesel(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/pl_PL.sex as s}{s.code}|{/pl_PL.pesel.birth as b}{pesel(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]int{"m": 1, "f": 0}[sex]; len(number) != 11 || int(number[9]-'0')%2 != want || !fejktest.ValidPESEL(number) {

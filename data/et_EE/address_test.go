@@ -18,7 +18,7 @@ func TestEstonianAddressIsAStreetAndANumberThenAPostalCodeAndItsLocality(t *test
 	localities, byPostalCode := moduletest.CodedPlaces(t, geoee.FS)
 	streets := moduletest.StreetsByLocality(t, geoee.FS)
 	f := module.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/et_EE.address}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/et_EE.address}"), func(got string) {
 		m := estonianAddress.FindStringSubmatch(got)
 		if m == nil {
 			t.Fatalf("et_EE.address printed %q, want \"<street> <number>\\n<postal code> <locality>\"", got)
@@ -36,7 +36,7 @@ func TestEstonianAddressNumberSometimesEndsInALetter(t *testing.T) {
 	t.Parallel()
 	f := module.Generator(t, fejkdata.WithSeed(3))
 	lettered := 0
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/et_EE.address.street-number}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/et_EE.address.street-number}"), func(got string) {
 		if regexp.MustCompile(`^\d+[a-z]$`).MatchString(got) {
 			lettered++
 		}
@@ -51,9 +51,7 @@ func TestEstonianAddressColumnsAreOnePlace(t *testing.T) {
 	localities, byPostalCode := moduletest.CodedPlaces(t, geoee.FS)
 	municipalities, regions := moduletest.CodedRows(t, geoee.FS, "municipality"), moduletest.CodedRows(t, geoee.FS, "region")
 	f := module.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/et_EE.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/et_EE.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}"), func(got string) {
 		parts := strings.Split(got, "|")
 		for _, l := range byPostalCode[parts[0]] {
 			m := municipalities[localities[l]["municipality"]]

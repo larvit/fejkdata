@@ -49,7 +49,7 @@ func (m Module) eachCompany(t *testing.T, check func(got string)) {
 func (m Module) EachCompanyWithItsLegal(t *testing.T, check func(company, legal string)) {
 	t.Helper()
 	f := m.Generator(t, fejkdata.WithSeed(4))
-	fejktest.EachDraw(CompanyLegalDraws, func() string { return fejktest.FakeTemplate(t, f, "{/"+m.Namespace+".company as c}{c}|{c.legal}") }, func(got string) {
+	fejktest.EachDraw(CompanyLegalDraws, fejktest.DrawTemplate(t, f, "{/"+m.Namespace+".company as c}{c}|{c.legal}"), func(got string) {
 		company, legal, _ := strings.Cut(got, "|")
 		check(company, legal)
 	})

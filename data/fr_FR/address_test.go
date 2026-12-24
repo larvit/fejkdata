@@ -18,7 +18,7 @@ func TestFrenchAddressIsANumberAndAStreetThenAPostalCodeAndItsCommune(t *testing
 	communes, byPostalCode := moduletest.CodedPlaces(t, geofr.FS)
 	streets := moduletest.StreetsByLocality(t, geofr.FS)
 	f := module.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.address}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.address}"), func(got string) {
 		m := frenchAddress.FindStringSubmatch(got)
 		if m == nil {
 			t.Fatalf("fr_FR.address printed %q, want \"<number> <street>\\n<postal code> <commune>\"", got)
@@ -36,7 +36,7 @@ func TestFrenchAddressNumberSometimesEndsInBis(t *testing.T) {
 	t.Parallel()
 	f := module.Generator(t, fejkdata.WithSeed(3))
 	bis := 0
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.address.street-number}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.address.street-number}"), func(got string) {
 		if strings.HasSuffix(got, " bis") {
 			bis++
 		}
@@ -57,9 +57,7 @@ func TestFrenchAddressColumnsAreOnePlace(t *testing.T) {
 		regions[r["code"]] = r["name"]
 	}
 	f := module.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/fr_FR.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}")
-	}, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.address as a}{a.postal-code}|{a.locality}|{a.municipality}|{a.region}"), func(got string) {
 		parts := strings.Split(got, "|")
 		department := departments[parts[2]]
 		for _, l := range byPostalCode[parts[0]] {

@@ -101,7 +101,7 @@ func (m Module) rodneCisloAgreesWithABoundSex(t *testing.T) {
 	f := m.Generator(t)
 	template := "{/" + m.Namespace + ".sex as s}{s.code}|{/" + m.Namespace + ".rodne-cislo.birth as b}{rodnecislo(s.sex-digit.digit,b)}"
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string { return fejktest.FakeTemplate(t, f, template) }, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, template), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if _, woman := rodneCisloBirth(t, number); woman != (sex == "f") || !fejktest.ValidRodneCislo(number) {

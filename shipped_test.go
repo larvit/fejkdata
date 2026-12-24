@@ -477,18 +477,6 @@ func TestNewMatchesErrLoadOnDataThatFailsToLoad(t *testing.T) {
 	}
 }
 
-func TestOnDemandListsAsTheWholeLoad(t *testing.T) {
-	t.Parallel()
-	paths := newShippedWhole(t).listed(t)
-	lazy, err := New(withShipped(), WithSeed(1), onTestDay)
-	if err != nil {
-		t.Fatalf("New() = %v", err)
-	}
-	if got := lazy.listed(t); !reflect.DeepEqual(got, paths) {
-		t.Fatalf("List() on demand = %v, want %v", got, paths)
-	}
-}
-
 func fakesThreeTimesAsTheWholeLoad(t *testing.T, onDemand, whole *Generator, p string) {
 	t.Helper()
 	for range 3 {
@@ -507,7 +495,17 @@ func TestOnDemandRendersAsTheWholeLoad(t *testing.T) {
 		t.Fatal(err)
 	}
 	b := newShippedWhole(t, WithSeed(7), onTestDay)
-	for _, p := range b.listed(t) {
+	paths := b.listed(t)
+	t.Run("List", func(t *testing.T) {
+		lazy, err := New(withShipped(), WithSeed(1), onTestDay)
+		if err != nil {
+			t.Fatalf("New() = %v", err)
+		}
+		if got := lazy.listed(t); !reflect.DeepEqual(got, paths) {
+			t.Fatalf("List() on demand = %v, want %v", got, paths)
+		}
+	})
+	for _, p := range paths {
 		t.Run(p, func(t *testing.T) { fakesThreeTimesAsTheWholeLoad(t, a, b, p) })
 	}
 }

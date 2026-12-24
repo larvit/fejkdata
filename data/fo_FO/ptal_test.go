@@ -80,7 +80,7 @@ func TestFaroeseSexDigitMakesTheLastDigitOddForAManAndEvenForAWoman(t *testing.T
 	f := module.Generator(t)
 	const tmpl = `{/fo_FO.sex as s}{s.code} {/fo_FO.ptal.birth as b}{ptal(s.sex-digit.digit,b)}`
 	seen := map[string]bool{}
-	fejktest.EachDraw(200, func() string { return fejktest.FakeTemplate(t, f, tmpl) }, func(got string) {
+	fejktest.EachDraw(200, fejktest.DrawTemplate(t, f, tmpl), func(got string) {
 		code, number, _ := strings.Cut(got, " ")
 		seen[code] = true
 		if (number[len(number)-1]-'0')%2 != map[string]byte{"f": 0, "m": 1}[code] {

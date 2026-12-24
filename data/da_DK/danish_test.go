@@ -85,7 +85,7 @@ func TestDanishOtherNamesAreRarerThanTheTwentieth(t *testing.T) {
 
 func TestDanishNamesFollowTheirCounts(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/da_DK.last-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/da_DK.last-name}"))
 	if seen["Nielsen"] < 3*seen["Olsen"] || seen["Jensen"] < 3*seen["Olsen"] || seen["Nielsen"] == 0 {
 		t.Errorf("Nielsen, Jensen and Olsen drawn %d, %d and %d times in 20000, want Nielsen and Jensen about five times Olsen", seen["Nielsen"], seen["Jensen"], seen["Olsen"])
 	}

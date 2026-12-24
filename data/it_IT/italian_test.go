@@ -58,7 +58,7 @@ func TestItalianLastNamesAreTheSameForBothSexes(t *testing.T) {
 
 func TestShippedItalianTitleAgreesWithSex(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(4))
-	drawn := fejktest.DrawsInTurn(3000, func() string { return fejktest.FakeTemplate(t, f, `{/it_IT.person as p}{p.prefix}|{p.sex}`) })
+	drawn := fejktest.DrawsInTurn(3000, fejktest.DrawTemplate(t, f, `{/it_IT.person as p}{p.prefix}|{p.sex}`))
 	seen := map[string]bool{}
 	for _, got := range drawn {
 		title, sex, _ := strings.Cut(got, "|")

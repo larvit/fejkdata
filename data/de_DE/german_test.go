@@ -55,7 +55,7 @@ func TestGermanLastNamesWeighSevenHundredThousandOverTheRootOfTheirRank(t *testi
 
 func TestGermanFirstNamesFollowTheirCounts(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/de_DE.sex[m].first-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/de_DE.sex[m].first-name}"))
 	if 2*seen["Maximilian"] < 3*seen["Luca"] || seen["Luca"] == 0 {
 		t.Errorf("Maximilian and Luca drawn %d and %d times in 20000, want Maximilian about 2.5 times Luca, as 1751 is to 710", seen["Maximilian"], seen["Luca"])
 	}

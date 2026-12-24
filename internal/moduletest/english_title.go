@@ -30,9 +30,7 @@ func (m Module) sexesDrawnByEnglishTitle(t *testing.T) map[string]map[string]boo
 	t.Helper()
 	f := m.Generator(t, fejkdata.WithSeed(4))
 	seen := map[string]map[string]bool{}
-	fejktest.EachDraw(4000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/"+m.Namespace+".person as p}{p.prefix}|{p.sex}")
-	}, func(got string) {
+	fejktest.EachDraw(4000, fejktest.DrawTemplate(t, f, "{/"+m.Namespace+".person as p}{p.prefix}|{p.sex}"), func(got string) {
 		title, sex, _ := strings.Cut(got, "|")
 		title = strings.TrimSpace(title)
 		if seen[title] == nil {

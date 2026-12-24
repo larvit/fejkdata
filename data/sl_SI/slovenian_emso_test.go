@@ -74,9 +74,7 @@ func TestSlovenianEMSOFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 func TestSlovenianEMSOAgreesWithABoundSex(t *testing.T) {
 	f := module.Generator(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/sl_SI.sex as s}{s.code}|{/sl_SI.emso.birth as b}{emso(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/sl_SI.sex as s}{s.code}|{/sl_SI.emso.birth as b}{emso(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if len(number) != 13 || !fejktest.ValidEMSO(number) {

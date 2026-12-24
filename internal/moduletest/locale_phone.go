@@ -86,9 +86,7 @@ var phoneTests = []localeTest{
 		for _, path := range []string{"phone", "phone-mobile", "phone-fixed"} {
 			t.Run(path, func(t *testing.T) {
 				f := l.Generator(t, fejkdata.WithSeed(5))
-				fejktest.EachDraw(300, func() string {
-					return fejktest.FakeTemplate(t, f, "{/"+l.Namespace+"."+path+" as p}{p}|{p.national}|{p.international}")
-				}, func(got string) {
+				fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/"+l.Namespace+"."+path+" as p}{p}|{p.national}|{p.international}"), func(got string) {
 					parts := strings.Split(got, "|")
 					if len(parts) != 3 || parts[0] != parts[1] {
 						t.Fatalf("%q: want the national form twice, then the international one", got)
@@ -133,9 +131,7 @@ var phoneTests = []localeTest{
 		for _, path := range []string{"phone-mobile", "phone-fixed"} {
 			t.Run(path, func(t *testing.T) {
 				f := l.Generator(t, fejkdata.WithSeed(7))
-				fejktest.EachDraw(2000, func() string {
-					return fejktest.FakeTemplate(t, f, "{/"+l.Namespace+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}")
-				}, func(got string) {
+				fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/"+l.Namespace+"."+path+" as p}{p}|{p.international}|{p.e164}|{p.national-number}"), func(got string) {
 					parts := strings.Split(got, "|")
 					if len(parts) != 4 {
 						t.Fatalf("%q: want the national form, the international one, e164 and national-number", got)
