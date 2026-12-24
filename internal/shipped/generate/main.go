@@ -16,13 +16,15 @@ import (
 )
 
 func main() {
-	if err := run(os.Args[1:]); err != nil {
+	if err := run(os.Args[1:], load); err != nil {
 		fmt.Fprintln(os.Stderr, "generate:", err)
 		os.Exit(1)
 	}
 }
 
-func run(args []string) error {
+func load() (*shipped.Data, error) { return shipped.Load(data.Modules()) }
+
+func run(args []string, load func() (*shipped.Data, error)) error {
 	flags := flag.NewFlagSet("generate", flag.ContinueOnError)
 	root := flags.String("root", ".", "the repository's root folder")
 	repin := flags.Bool("repin", false, "write the pins under testdata/, and nothing else")
@@ -31,7 +33,7 @@ func run(args []string) error {
 	} else if err != nil {
 		return err
 	}
-	files, err := generated(*root, *repin)
+	files, err := generated(load, *root, *repin)
 	if err != nil {
 		return err
 	}
@@ -43,8 +45,8 @@ func run(args []string) error {
 	return nil
 }
 
-func generated(root string, repin bool) ([]shipped.File, error) {
-	loaded, err := shipped.Load(data.Modules())
+func generated(load func() (*shipped.Data, error), root string, repin bool) ([]shipped.File, error) {
+	loaded, err := load()
 	if err != nil {
 		return nil, err
 	}
