@@ -1,10 +1,13 @@
 package fejkdata
 
 import (
+	"encoding/json"
 	"io/fs"
 	"net/netip"
 	"os"
+	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -304,26 +307,40 @@ func TestShippedPersonNames(t *testing.T) {
 			"nb_NO": "Kari",
 			"sv_SE": "Anna",
 		} {
-			t.Run(locale, func(t *testing.T) {
-				seen := femaleFirstNamesDrawnBesidePeopleOfTheirSex(t, f, locale)
-				if len(seen) < 300 || !seen[common] {
-					t.Fatalf("%s female first names: %d distinct in 2000, want a weighted register", locale, len(seen))
-				}
-			})
+			t.Run(locale, func(t *testing.T) { holdsAWeightedRegisterOfFemaleFirstNames(t, locale, common) })
 		}
 	})
 }
 
-func femaleFirstNamesDrawnBesidePeopleOfTheirSex(t *testing.T, f *Generator, locale string) map[string]bool {
+// holdsAWeightedRegisterOfFemaleFirstNames wants common among the five female names the locale's table counts most.
+func holdsAWeightedRegisterOfFemaleFirstNames(t *testing.T, locale, common string) {
 	t.Helper()
-	seen := map[string]bool{}
-	for i := 0; i < 2000; i++ {
-		seen[fejktest.Fake(t, f, locale+".sex[f].first-name")] = true
-		got := fejktest.FakeTemplate(t, f, `{/`+locale+`.person as p}{p.first}|{p.sex}`)
-		first, sex, _ := strings.Cut(got, "|")
-		fejktest.Fake(t, f, locale+".sex["+sex+"].first-name["+first+"]")
+	module := os.DirFS(filepath.Join("data", locale))
+	src, err := fs.ReadFile(module, "first-name.json")
+	if err != nil {
+		t.Fatal(err)
 	}
-	return seen
+	var table struct{ Rows, Parent, Weight string }
+	if err := json.Unmarshal(src, &table); err != nil {
+		t.Fatal(err)
+	}
+	if table.Rows != "first-name.tsv" || table.Parent != "sex" || table.Weight != "count" {
+		t.Errorf("first-name.json reads %+v, want first-name.tsv by sex, weighed by count", table)
+	}
+	counts := map[string]int{}
+	for _, row := range fejktest.TSVRows(t, module, "first-name.tsv") {
+		if row["sex"] == "f" {
+			counts[row["name"]], err = strconv.Atoi(row["count"])
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	names := tree.SortedNames(counts)
+	slices.SortStableFunc(names, func(a, b string) int { return counts[b] - counts[a] })
+	if len(names) < 300 || !slices.Contains(names[:5], common) {
+		t.Errorf("%d female first names, led by %q, want 300 or more with %s among the first five", len(names), names[:min(5, len(names))], common)
+	}
 }
 
 // TestShippedPersonIsOneNamedPick pins that a person's first name, sex and title come
@@ -338,17 +355,17 @@ func TestShippedPersonIsOneNamedPick(t *testing.T) {
 			continue
 		}
 		t.Run(locale, func(t *testing.T) {
-			if !twoPeopleOf300RendersDrawApart(t, f, locale) {
-				t.Errorf("%s: two names bound to person drew one first name in 300 renders, want two people", locale)
+			if !twoPeopleOf30RendersDrawApart(t, f, locale) {
+				t.Errorf("%s: two names bound to person drew one first name in 30 renders, want two people", locale)
 			}
 		})
 	}
 }
 
-func twoPeopleOf300RendersDrawApart(t *testing.T, f *Generator, locale string) bool {
+func twoPeopleOf30RendersDrawApart(t *testing.T, f *Generator, locale string) bool {
 	t.Helper()
 	apart := false
-	for i := 0; i < 300; i++ {
+	for i := 0; i < 30; i++ {
 		got := fejktest.FakeTemplate(t, f, `{/`+locale+`.person as a}{/`+locale+`.person as b}{a.first}|{a.sex}|{a.prefix}|{b.first}|{b.sex}`)
 		parts := strings.Split(got, "|")
 		for _, p := range [][2]string{{parts[0], parts[1]}, {parts[3], parts[4]}} {

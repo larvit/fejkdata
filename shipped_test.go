@@ -477,18 +477,19 @@ func TestNewMatchesErrLoadOnDataThatFailsToLoad(t *testing.T) {
 	}
 }
 
-func fakesThreeTimesAsTheWholeLoad(t *testing.T, onDemand, whole *Generator, p string) {
+// Both generators draw from one seed, so a path that draws more or less on demand moves every path after it.
+func fakesAsTheWholeLoad(t *testing.T, onDemand, whole *Generator, p string) {
 	t.Helper()
-	for range 3 {
-		got, gotErr := onDemand.Fake(p)
-		want, wantErr := whole.Fake(p)
-		if got != want || (gotErr == nil) != (wantErr == nil) {
-			t.Fatalf("Fake(%q) on demand = %q, %v; whole = %q, %v", p, got, gotErr, want, wantErr)
-		}
+	got, err := onDemand.Fake(p)
+	if err != nil {
+		t.Fatalf("Fake(%q) = %v, but List() advertises it", p, err)
+	}
+	if want, err := whole.Fake(p); err != nil || got != want {
+		t.Fatalf("Fake(%q) on demand = %q; whole = %q, %v", p, got, want, err)
 	}
 }
 
-func TestOnDemandRendersAsTheWholeLoad(t *testing.T) {
+func TestEachListedPathRendersOnDemandAsTheWholeLoad(t *testing.T) {
 	t.Parallel()
 	a, err := New(withShipped(), WithSeed(7), onTestDay)
 	if err != nil {
@@ -506,7 +507,7 @@ func TestOnDemandRendersAsTheWholeLoad(t *testing.T) {
 		}
 	})
 	for _, p := range paths {
-		t.Run(p, func(t *testing.T) { fakesThreeTimesAsTheWholeLoad(t, a, b, p) })
+		t.Run(p, func(t *testing.T) { fakesAsTheWholeLoad(t, a, b, p) })
 	}
 }
 
