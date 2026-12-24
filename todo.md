@@ -14,7 +14,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc | 0.10.0 |  | question | **Decide whether the principle on a call's outcomes and goal 6.4 name running out of memory as their one exception.** | 1 | 2 | 2 | 3 | 2 | 6.4 by 1 | 4.2 |
+| 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc | 0.10.0 |  | question | **Decide whether the principle on a call's outcomes and goal 6.4 name running out of memory as an exception.** | 1 | 2 | 2 | 3 | 2 | 6.4 by 1 | 4.2 |
 | 01a2a64f-8eb2-759a-a010-974ee403ea1b | 0.10.0 |  | owner | **Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.** | 1 | 1 | 1 | 1 | 1 | code health by 1 | 40.0 |
 | 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
@@ -367,11 +367,11 @@
 
 ## Details
 
-### 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc. Decide whether the principle on a call's outcomes and goal 6.4 name running out of memory as their one exception.
+### 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc. Decide whether the principle on a call's outcomes and goal 6.4 name running out of memory as an exception.
 
 The 0.10.0 release review's answers raised it. A template that loads may run out of memory in a render, which Go can't recover from. A Go caller's process then ends, so the call never returns. The npm and Python packages run Go apart from the caller and return an error. The project principle in `AGENTS.md` that opens "A call of the Go library" says it never panics, "not even for a state the code can't recover from", and goal 6.4 says errors surface at load. A limit on a value's size wouldn't change that: a machine can hold less than any limit. Changing a principle or a goal is the human's.
 
-Recommendation: name the exception in both. The principle gains "Running out of memory in the Go library is the one exception, since no code can return from it." Goal 6.4 gains "save running out of memory".
+Recommendation: name the exception in both. The principle gains "A call need not return where it runs out of memory, since no code can return from that." Goal 6.4 gains "save running out of memory".
 
 Touches:
 - `AGENTS.md`: `## Project principles` (small)
