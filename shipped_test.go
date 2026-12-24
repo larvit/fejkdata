@@ -477,7 +477,8 @@ func TestNewMatchesErrLoadOnDataThatFailsToLoad(t *testing.T) {
 	}
 }
 
-// Both generators draw from one seed, so a path that draws more or less on demand moves every path after it.
+// Each generator's draws follow one another from the seed, so one path that takes a different number of
+// draws can fail the paths after it: read the first failure.
 func fakesAsTheWholeLoad(t *testing.T, onDemand, whole *Generator, p string) {
 	t.Helper()
 	got, err := onDemand.Fake(p)
