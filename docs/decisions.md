@@ -233,9 +233,9 @@ can't tell whether a render will fit, as free memory depends on the machine and 
 run, so a template that loads may run out of memory (Lilleman auf Larv, 2026-12-24). A fixed byte
 limit would refuse the same templates everywhere, but a render under it still might not fit. Checked
 at load, it needs every builtin to declare a width; checked during a render, it fails mid-render.
-`todo.md` item 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc settles how this reads beside goal 6.4 and the
-principle that a call returns every outcome. Valid while no shipped data renders near the 4 GB the
-npm package can address.
+`todo.md` item 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc asks whether goal 6.4 and the principle that a
+call returns every outcome name running out of memory as an exception. Valid while no shipped data
+renders near the 4 GB the npm package can address.
 
 ## 64-bit targets only
 
@@ -849,7 +849,7 @@ Valid while a name table loads whole. `todo.md` item 01a2849b-6c75-7224-b7a0-1d8
 - No flag gives name order: a second order is one more thing to learn.
 - A record draws its columns in name order, so moving a field moves only its column and a seed draws the same values.
 - A table has no fields in its JSON, so its columns follow the header of its TSV.
-- Where a key written twice in an object loads, it keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does. The CLI refuses one in a dataset. `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 makes the load refuse every one (Lilleman auf Larv, 2026-12-24).
+- Where a key written twice in an object loads, it keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does. The CLI refuses some of them in a dataset. `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 makes the load refuse every one (Lilleman auf Larv, 2026-12-24).
 - A struct that `FakeStruct` fills keeps name order inside the engine, which nobody sees.
 - `testdata/shipped_shape.txt` lists each shipped record's columns in the order it writes them, and the README's Versioning table calls a moved one a major.
 
