@@ -1,7 +1,6 @@
 package moduletest
 
 import (
-	"io/fs"
 	"slices"
 	"strings"
 	"testing"
@@ -84,17 +83,12 @@ var companyTests = []localeTest{
 			})
 		})
 	}},
-	{"EachWordOfACompanyNameIsANameAlone", hasCompany, func(t *testing.T, l Locale) {
-		for _, table := range []string{"company-coined.tsv", "company-word.tsv"} {
-			if _, err := fs.Stat(l.FS, table); err != nil {
-				continue
+	{"EachValueOfACompanyNameIsANameAlone", hasCompany, func(t *testing.T, l Locale) {
+		l.EachValueOfACompanyName(t, func(t *testing.T, reference, value string) {
+			if !l.isCompanyName(value) || value == l.Company.Bare.Code {
+				t.Errorf("%s holds %q, want a word that can be a whole company name", reference, value)
 			}
-			for _, row := range fejktest.TSVRows(t, l.FS, table) {
-				if !l.isCompanyName(row["word"]) {
-					t.Errorf("%s holds %q, want a word that is a company's name alone", table, row["word"])
-				}
-			}
-		}
+		})
 	}},
 	{"CompanyWeighsEachLegalFormAsItsSourceCountsTheForm", hasCompany, func(t *testing.T, l Locale) {
 		company := ReadCompanyTemplate(t, l.FS)

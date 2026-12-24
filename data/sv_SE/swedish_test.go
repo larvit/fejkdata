@@ -61,8 +61,8 @@ func TestSwedishOrganisationsnummer(t *testing.T) {
 }
 
 // Bolagsverket's new registrations of 2025: 50,859 aktiebolag, 8,468 enskilda näringsidkare, 1,557
-// handelsbolag, 398 bostadsrättsföreningar, 319 ekonomiska föreningar and 176 kommanditbolag. Each
-// wording takes its share of its form's registrations, as the register's names carry it.
+// handelsbolag, 398 bostadsrättsföreningar, 319 ekonomiska föreningar and 176 kommanditbolag. A form's
+// registrations are split among its wordings by how many of the register's names carry each.
 func TestSwedishCompanyWeighsItsWordingsAsItsSourcesCountThem(t *testing.T) {
 	company := moduletest.ReadCompanyTemplate(t, svse.FS)
 	company.AssertPicksItsFormOnce(t)
@@ -72,19 +72,22 @@ func TestSwedishCompanyWeighsItsWordingsAsItsSourcesCountThem(t *testing.T) {
 		want[w.registered()] = units[w.form] * float64(w.count) / float64(swedishCompanyWordingsCountOfForm(w.form))
 	}
 	if len(company.Registered) != len(want) {
-		t.Errorf("company.json registers %d wordings, want %d", len(company.Registered), len(want))
+		t.Errorf("company.json registers %d items, want %d", len(company.Registered), len(want))
 	}
 	for _, got := range company.Registered {
 		t.Run(got.Format, func(t *testing.T) {
 			weight, ok := want[moduletest.RegisteredForm{Format: got.Format, Legal: got.Legal}]
-			if !ok || math.Abs(got.Weight-weight) > 0.011 {
-				t.Errorf("legal %q weighs %v, want a wording the register's names carry, weighing %.2f", got.Legal, got.Weight, weight)
+			if !ok {
+				t.Fatalf("the sources give no item of this format with legal %q", got.Legal)
+			}
+			if math.Abs(got.Weight-weight) > 0.0051 {
+				t.Errorf("weighs %v, want %.2f", got.Weight, weight)
 			}
 		})
 	}
 }
 
-// Each pair is the register's names of one coined word, against all the names of that form.
+// Each pair is the register's names of one coined word, and its names of every shape company.json keeps for that form.
 func TestSwedishCompanyOneWordNamesFollowTheRegister(t *testing.T) {
 	shapes := moduletest.ReadCompanyTemplate(t, svse.FS).Shapes
 	for f, want := range map[string][2]float64{"ab": {144879, 552375}, "e": {34479, 134451}, "hb": {5046, 15696}, "brf": {8409, 22408}, "ek": {1251, 6563}, "kb": {1754, 6611}} {
@@ -103,6 +106,15 @@ func TestSwedishCompanyOneWordNamesFollowTheRegister(t *testing.T) {
 	}
 }
 
+func TestEachValueOfASwedishCompanyNameIsANameAlone(t *testing.T) {
+	name := regexp.MustCompile(`^\p{L}[\p{L}\p{N} &'.-]*[\p{L}\p{N}]$`)
+	module.EachValueOfACompanyName(t, func(t *testing.T, reference, value string) {
+		if !name.MatchString(value) {
+			t.Errorf("%s holds %q, want a word that can be a whole company name", reference, value)
+		}
+	})
+}
+
 // A swedishCompanyWording's count is how many of the register's names not in capitals carry it, as data-import/company-se.py counts them.
 type swedishCompanyWording struct {
 	form, text string
@@ -110,7 +122,7 @@ type swedishCompanyWording struct {
 	count      int
 }
 
-// registered is the wording's item in company.json's registered, but for its weight.
+// registered returns the wording's item in the "registered" list of company.json, without its weight.
 func (w swedishCompanyWording) registered() moduletest.RegisteredForm {
 	name := "{.company." + strings.ToLower(w.form) + ".name}"
 	if w.before {
@@ -1060,8 +1072,7 @@ func TestShippedSwedishCarWeighsAModelByItsRegistrations(t *testing.T) {
 	}
 }
 
-// The wordings are those TestSwedishCompanyWordingsFollowTheRegister holds a company to, and an
-// enskild näringsidkare carries none.
+// The wordings are those of swedishCompanyWordings, and an enskild näringsidkare carries none.
 func TestSwedishCompanyLegalIsTheWordOfTheBoundCompany(t *testing.T) {
 	t.Parallel()
 	sv := module.Generator(t, fejkdata.WithSeed(3))
@@ -1104,47 +1115,6 @@ func fatalUnlessASwedishCompanyCarriesItsLegal(t *testing.T, company, legal stri
 		}
 	default:
 		t.Fatalf("legal %q of company %q is no wording of a legal form", legal, company)
-	}
-}
-
-type swedishRegisteredCompanyForm struct{ Format, Legal string }
-
-func swedishRegisteredCompanyForms(t *testing.T) []swedishRegisteredCompanyForm {
-	t.Helper()
-	return moduletest.ReadJSON[struct {
-		Registered []swedishRegisteredCompanyForm `json:"registered"`
-	}](t, svse.FS, "company.json").Registered
-}
-
-func TestSwedishCompanyRegisteredFormStartsOrEndsWithItsLegal(t *testing.T) {
-	t.Parallel()
-	for _, item := range swedishRegisteredCompanyForms(t) {
-		t.Run(item.Format, func(t *testing.T) {
-			if item.Legal != "" && !strings.HasPrefix(item.Format, item.Legal+" ") && !strings.HasSuffix(item.Format, " "+item.Legal) {
-				t.Errorf("%q is listed with legal %q, which it does not start or end with", item.Format, item.Legal)
-			}
-		})
-	}
-}
-
-func swedishRegisteredLegalWords(t *testing.T) map[string]bool {
-	t.Helper()
-	listed := map[string]bool{}
-	for _, item := range swedishRegisteredCompanyForms(t) {
-		listed[item.Legal] = true
-	}
-	return listed
-}
-
-func TestSwedishCompanyRegisteredFormsCarryEveryLegalWord(t *testing.T) {
-	t.Parallel()
-	listed := swedishRegisteredLegalWords(t)
-	for _, w := range slices.Concat(swedishLegalWordsAfterAName, swedishLegalWordsBeforeAName) {
-		t.Run(w, func(t *testing.T) {
-			if !listed[w] {
-				t.Errorf("no registered company form carries the legal word %q", w)
-			}
-		})
 	}
 }
 
