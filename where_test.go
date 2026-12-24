@@ -238,7 +238,7 @@ func TestWhereFiltersTheShippedWords(t *testing.T) {
 		t.Run(src, func(t *testing.T) {
 			fejktest.EachDraw(50, fejktest.DrawTemplate(t, f, src), func(got string) {
 				if utf8.RuneCountInString(got) != 5 || strings.ToLower(got) != got && strings.ToUpper(got) != got {
-					t.Fatalf("FakeTemplate(%q) = %q, want a word of five letters", src, got)
+					t.Fatalf("%q drew %q, want a word of five letters", src, got)
 				}
 			})
 		})

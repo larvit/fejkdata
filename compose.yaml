@@ -158,6 +158,9 @@ services:
 
   dev:
     <<: *go
+    environment:
+      <<: *go-env
+      GOMEMLIMIT: 1GiB
     command: sh
     mem_limit: 8g
     memswap_limit: 8g
