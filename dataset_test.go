@@ -513,3 +513,26 @@ func TestAnEntrysMistakeNamesNoInternalRoot(t *testing.T) {
 		})
 	}
 }
+
+func TestDeclaresDatasetReadsOnlyTheShape(t *testing.T) {
+	for _, tc := range []struct {
+		template string
+		declared bool
+		refusal  string
+	}{
+		{`{ "dataset": { "a": 1 }, "output": "sql" }`, true, ""},
+		{`{ "dataset": [] }`, true, "an object of entries"},
+		{`{ "dataset": {}, "format": "x" }`, true, `holds "format" beside "dataset"`},
+		{`{ "format": "dataset" }`, false, ""},
+		{`dataset`, false, ""},
+		{``, false, ""},
+	} {
+		declared, err := DeclaresDataset(tc.template)
+		if declared != tc.declared || (err != nil) != (tc.refusal != "") {
+			t.Errorf("DeclaresDataset(%s) = %v, %v; want %v, refused with %q", tc.template, declared, err, tc.declared, tc.refusal)
+		}
+		if tc.refusal != "" && (!errors.Is(err, ErrRun) || !strings.Contains(err.Error(), tc.refusal)) {
+			t.Errorf("DeclaresDataset(%s) = %v, want an ErrRun holding %q", tc.template, err, tc.refusal)
+		}
+	}
+}
