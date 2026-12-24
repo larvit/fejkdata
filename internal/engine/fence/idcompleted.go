@@ -32,7 +32,8 @@ func checkIDCompleted(ops []tree.Op, i int) error {
 	return nil
 }
 
-// checkNIRCompleted refuses text not proven to end in the thirteen characters a nir() call completes.
+// checkNIRCompleted refuses text not proven to end in the thirteen letters and digits a nir() call
+// completes, with any punctuation aside.
 func checkNIRCompleted(before []tree.Op, seen map[any]bool) error {
 	for _, shape := range (shapeProof{seen: seen, done: map[tree.Node][]string{}}).ops(before) {
 		if why := builtinfunc.NIRUnproven(shape); why != "" {
