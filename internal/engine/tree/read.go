@@ -1,6 +1,8 @@
 package tree
 
 import (
+	"slices"
+
 	"github.com/larvit/fejkdata/internal/builtinfunc"
 	"github.com/larvit/fejkdata/internal/grammar"
 )
@@ -187,4 +189,9 @@ type TokenDraw interface {
 	// MayFallBack says whether a draw may print the where clause's fallback, or a path's empty
 	// default, where the strings it reads leave no value.
 	MayFallBack() bool
+}
+
+// JoinsMembers is whether the path read o prints a unique draw's members joined.
+func (o *Op) JoinsMembers() bool {
+	return o.token.Unique != nil || slices.ContainsFunc(o.alternatives, Read.ReadsJoined)
 }

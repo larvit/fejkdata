@@ -54,7 +54,7 @@ func (f *Generator) newTemplate(input string) (*Template, []string, error) {
 		// A template that is no record still prints as text. NewRecordTemplate returns this error.
 		return t, nil, nil
 	}
-	return t, newUniqueRows(record, 0, "").warnings(), nil
+	return t, newUniqueRows(record, 0, "").countedWarnings(), nil
 }
 
 // FakeTemplate compiles and renders an inline template in one call. It is

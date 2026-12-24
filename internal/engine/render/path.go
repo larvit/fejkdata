@@ -40,14 +40,11 @@ func (k *keptDraws) variantOf(s *drawstate.State, c *tree.Choice, level int) tre
 	return k.pick.level(k.levels[level]).variantOf(s, c)
 }
 
-// pinsBelow is the pins a step down to a child table draws in, level being the index of the
-// step's level, in either state of drawAcrossTables' walk. After a climb they hold only the rows
-// from climbedTo up, so the step draws the child's row afresh inside the row stepped up to.
+// pinsBelow is the pins a step down draws in after a step up to a row of climbedTo, level being the
+// index of the step's level. They hold only the rows from climbedTo up, so the step draws the
+// child's row afresh inside the row stepped up to.
 func (k *keptDraws) pinsBelow(pins *tree.Pins, climbedTo *tree.Rows, level int) *tree.Pins {
-	switch {
-	case climbedTo == nil:
-		return pins
-	case k == nil:
+	if k == nil {
 		return pins.Above(climbedTo)
 	}
 	return k.pick.level(k.levels[level]).stepDownPins(pins, climbedTo)
@@ -55,30 +52,25 @@ func (k *keptDraws) pinsBelow(pins *tree.Pins, climbedTo *tree.Rows, level int) 
 
 // drawAcrossTables draws the rows and variants a path's steps read from n, into pins, and returns
 // the leaf and the pins its row is in. kept is non-nil on a read for a name's pick
-// (namedPick.draw), and nil on a fresh read (drawFresh).
-//
-// Among the rows it draws, the walk is in one of two states, which climbedTo holds:
-//   - inside, climbedTo nil, where a path starts: every step draws inside the rows pins holds.
-//   - climbed, after a ".." stepped up to a row of climbedTo: the next step down leaves the row
-//     the path came from (pinsBelow), and puts the walk back inside.
+// (namedPick.draw), and nil on a fresh read (drawFresh). What each step does to the row the path
+// stands on is tree.RowWalk's to say.
 func drawAcrossTables(s *drawstate.State, n tree.Node, steps []tree.PathStep, pins *tree.Pins, kept *keptDraws) (tree.Node, *tree.Pins) {
-	var climbedTo *tree.Rows
+	var walk tree.RowWalk
 	for _, st := range steps {
 		if c, ok := n.(*tree.Choice); ok {
 			n = kept.variantOf(s, c, st.At)
 		}
+		move := walk.Take(st)
 		if st.Kind == tree.StepField {
 			n = fieldOf(n, st)
 			continue
 		}
 		t := tableOf(n, st)
-		switch st.Kind {
-		case tree.StepParent:
-			climbedTo = t.Rows().Parent()
-		case tree.StepChild:
-			pins, climbedTo = kept.pinsBelow(pins, climbedTo, st.At), nil
+		if move == tree.StepsDownAfresh {
+			pins = kept.pinsBelow(pins, t.Rows(), st.At)
 		}
-		n = followStep(t, s, st, pins)
+		pickRow(t, s, st, move, pins)
+		n = landOn(t, st)
 	}
 	return n, pins
 }

@@ -3,18 +3,19 @@ package fejkdata
 import (
 	"errors"
 	"fmt"
+	"strings"
+
 	"github.com/larvit/fejkdata/internal/datafiles"
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine"
 	"github.com/larvit/fejkdata/internal/runplan"
-	"strings"
 )
 
 // addRows renders e's rows and adds them to the data, as the table e's children read.
 // It tells that table which field of e's template wrote each column, and to weigh its rows by the
 // column that template's "weight" names. At count 0 the table weighs no row: it holds one record
 // that no child reads, whose weight may be 0.
-func (r *runOf) addRows(e runplan.Emit) error {
+func (r *runOf) addRows(e runplan.Entry) error {
 	weight, err := r.rowWeight(e.Category)
 	if err != nil {
 		return err
@@ -26,10 +27,10 @@ func (r *runOf) addRows(e runplan.Emit) error {
 	if err != nil {
 		return err
 	}
-	if err := engine.Add(&r.root, datafiles.Files(runplan.Table(e.Name, tsv, weight))); err != nil {
+	table := datafiles.Files(runplan.Table(e.Name, tsv, weight))
+	if err := engine.AddRows(&r.root, table, runplan.TablePath(e.Name), e.Category); err != nil {
 		return tableError(e.Name, weight, err)
 	}
-	engine.WrittenBy(&r.root, runplan.TablePath(e.Name), e.Category)
 	return nil
 }
 
@@ -58,7 +59,7 @@ func (r *runOf) rowWeight(category string) (string, error) {
 // format, and the one whose header cell is weight, which the table weighs its rows by. A TSV holds
 // no row whose only cell is empty. Where the kept columns leave a record as one empty cell, rowsOf
 // renders the records again with every column.
-func (r *runOf) rowsOf(e runplan.Emit, weight string) (string, error) {
+func (r *runOf) rowsOf(e runplan.Entry, weight string) (string, error) {
 	tsv, err := r.rowsKeeping(e, func(i int, name string) bool {
 		return i == 0 || tsvCell(name) == weight || r.plan.Keeps(e.Name, tsvCell(name))
 	})
@@ -80,7 +81,7 @@ func (e emptyRowError) Error() string {
 
 // rowsKeeping is rowsOf's TSV, holding each column for which keep, given its place and name,
 // returns true. A table can't be empty, so at count 0 it renders one record.
-func (r *runOf) rowsKeeping(e runplan.Emit, keep func(i int, name string) bool) (string, error) {
+func (r *runOf) rowsKeeping(e runplan.Entry, keep func(i int, name string) bool) (string, error) {
 	records := r.records(e, max(e.Count, 1), true)
 	defer records.stop()
 	var tsv strings.Builder

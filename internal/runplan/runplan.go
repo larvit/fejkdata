@@ -13,10 +13,10 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// Emit is one entry of a run: Name is the entry's key in the template's "dataset", which a read
+// Entry is one entry of a run: Name is the entry's key in the template's "dataset", which a read
 // under /dataset and a Per spell, and Category the path of the category it renders. Count is how
 // many records of it the run writes, in all or, where Per names another entry, per row of that one.
-type Emit struct {
+type Entry struct {
 	Name     string
 	Category string
 	Count    int
@@ -35,8 +35,8 @@ type Category struct {
 
 // Plan is a run that can be written.
 type Plan struct {
-	// Emits is the run's emits in the order to write them, each Count its records in all.
-	Emits []Emit
+	// Entries is the run's entries in the order to write them, each Count its records in all.
+	Entries []Entry
 	// each is, by entry with a Per, its records per row of the entry Per names.
 	each map[string]int
 	// per is, by entry with a Per, the entry its Per names.
@@ -64,28 +64,28 @@ type Plan struct {
 	columns map[string]map[string]bool
 }
 
-// New plans the run of emits over the data's categories: compiled, with what each reads, and
+// New plans the run of entries over the data's categories: compiled, with what each reads, and
 // unloaded, which an index names and no load has read. Its error says why the run can't be written.
-func New(emits []Emit, compiled []Category, unloaded []string) (Plan, error) {
-	if err := checkEmits(emits, compiled, unloaded); err != nil {
+func New(entries []Entry, compiled []Category, unloaded []string) (Plan, error) {
+	if err := checkEntries(entries, compiled, unloaded); err != nil {
 		return Plan{}, err
 	}
 	p := Plan{rows: map[string]map[string]bool{}, unnamed: map[string]map[string]bool{}, fresh: map[string]map[string]bool{}, drawnFrom: map[string]string{}, spelledBy: map[string]string{}, columns: map[string]map[string]bool{}, each: map[string]int{}, per: map[string]string{}, drawn: map[string]map[string]bool{}}
-	p.writer = writerOf(emits)
-	p.readNeeds(emits, compiled)
-	p.readColumns(emits, compiled)
-	emits, err := p.countInAll(emits)
+	p.writer = writerOf(entries)
+	p.readNeeds(entries, compiled)
+	p.readColumns(entries, compiled)
+	entries, err := p.countInAll(entries)
 	if err != nil {
 		return Plan{}, err
 	}
-	for _, e := range emits {
-		if err := p.refusal(e, emits); err != nil {
+	for _, e := range entries {
+		if err := p.refusal(e, entries); err != nil {
 			return Plan{}, err
 		}
 	}
 	placed := map[string]bool{}
-	for _, e := range emits {
-		p.place(e, emits, placed)
+	for _, e := range entries {
+		p.place(e, entries, placed)
 	}
 	return p, nil
 }
@@ -127,9 +127,9 @@ func rowReadsAndReferences(compiled []Category) (rowReaders []string, referenced
 	return rowReaders, referencedBy
 }
 
-// checkEmits refuses a run for what its emits name, whatever the templates read.
-func checkEmits(emits []Emit, compiled []Category, unloaded []string) error {
-	if len(emits) == 0 {
+// checkEntries refuses a run for what its entries name, whatever the templates read.
+func checkEntries(entries []Entry, compiled []Category, unloaded []string) error {
+	if len(entries) == 0 {
 		return errors.New("the run names no template")
 	}
 	categories, err := runCategories(compiled, unloaded)
@@ -137,8 +137,8 @@ func checkEmits(emits []Emit, compiled []Category, unloaded []string) error {
 		return err
 	}
 	named, written := map[string]bool{}, map[string]string{}
-	for _, e := range emits {
-		if err := checkEmit(e, categories, named, written); err != nil {
+	for _, e := range entries {
+		if err := checkEntry(e, categories, named, written); err != nil {
 			return err
 		}
 		named[e.Name], written[e.Category] = true, e.Name
@@ -166,9 +166,9 @@ func runCategories(compiled []Category, unloaded []string) (map[string]bool, err
 	return categories, nil
 }
 
-// checkEmit refuses e for its own values. named holds the names of the emits before it, and
+// checkEntry refuses e for its own values. named holds the names of the entries before it, and
 // written the name of each by its category.
-func checkEmit(e Emit, categories, named map[string]bool, written map[string]string) error {
+func checkEntry(e Entry, categories, named map[string]bool, written map[string]string) error {
 	switch {
 	case e.Count < 0:
 		return fmt.Errorf("template %s has count %d, and a count is 0 or more", e.Name, e.Count)
@@ -185,8 +185,8 @@ func checkEmit(e Emit, categories, named map[string]bool, written map[string]str
 }
 
 // IsRead reports whether an entry of the run reads e's rows.
-func (p Plan) IsRead(e Emit) bool {
-	for _, x := range p.Emits {
+func (p Plan) IsRead(e Entry) bool {
+	for _, x := range p.Entries {
 		if p.rows[x.Category][e.Name] {
 			return true
 		}
@@ -198,7 +198,7 @@ func (p Plan) IsRead(e Emit) bool {
 // counted from 0, reads row i/Each of that one. It is 0 for an entry with no Per.
 func (p Plan) Each(entry string) int { return p.each[entry] }
 
-// Per is the entry whose rows entry is counted per, empty where its emit names none.
+// Per is the entry whose rows entry is counted per, empty where it names none.
 func (p Plan) Per(entry string) string { return p.per[entry] }
 
 // Keeps reports whether a path under /dataset reads the column of entry's rows, so the run holds it.
@@ -215,7 +215,7 @@ func (p Plan) ReadsRows(category string) bool {
 }
 
 // Needs reports whether e reads the rows of an entry in entries, or is counted per one.
-func (p Plan) Needs(e Emit, entries map[string]bool) bool {
+func (p Plan) Needs(e Entry, entries map[string]bool) bool {
 	for entry := range p.rows[e.Category] {
 		if entries[entry] {
 			return true

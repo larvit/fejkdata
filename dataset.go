@@ -63,7 +63,7 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 	if err != nil {
 		return nil, runError{err}
 	}
-	return f.eachEntry(d, func(e runplan.Emit, fake func() (*Record, error)) error {
+	return f.eachEntry(d, func(e runplan.Entry, fake func() (*Record, error)) error {
 		w, err := open(e.Name)
 		if err != nil {
 			return err
@@ -92,9 +92,20 @@ func (f *Generator) FakeRowsEach(template string, each func(name string, rows in
 	if err != nil {
 		return nil, err
 	}
-	return f.eachEntry(d, func(e runplan.Emit, fake func() (*Record, error)) error {
+	return f.eachEntry(d, func(e runplan.Entry, fake func() (*Record, error)) error {
 		return each(e.Name, e.Count, fake)
 	})
+}
+
+// DeclaresDataset reports whether template declares a "dataset", so [Generator.WriteEach] and
+// [Generator.FakeRowsEach] take it, and [Generator.Write] refuses it. err, which matches [ErrRun],
+// is what those two refuse about its shape: a "dataset" that is no object, or a key beside it
+// other than "output". It doesn't check the entries.
+func DeclaresDataset(template string) (declared bool, err error) {
+	if declared, err = engine.DeclaresDataset(template); err != nil {
+		return declared, runError{fmt.Errorf("fejkdata: %w", err)}
+	}
+	return declared, nil
 }
 
 // splitDataset is the dataset template declares. instead says what the caller lacks where it
@@ -112,17 +123,17 @@ func splitDataset(template, instead string) (engine.Dataset, error) {
 
 // eachEntry loads the run of d's entries, calls each once per entry, parents first, and returns
 // the load's warnings.
-func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake func() (*Record, error)) error) (warnings []string, err error) {
+func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Entry, fake func() (*Record, error)) error) (warnings []string, err error) {
 	err = invariant.Catch(func() error {
-		emits, inline := entriesOf(d)
-		r, err := newRun(f.c, emits, inline)
+		entries, inline := entriesOf(d)
+		r, err := newRun(f.c, entries, inline)
 		if r != nil {
 			warnings = r.warnings
 		}
 		if err != nil {
 			return err
 		}
-		return r.each(func(e runplan.Emit, records *runRecords) error { return each(e, records.next) })
+		return r.each(func(e runplan.Entry, records *runRecords) error { return each(e, records.next) })
 	})
 	return warnings, err
 }
@@ -184,7 +195,7 @@ func (m entryMistakes) Unwrap() []error { return m }
 // written inline, by category. Where the entry has no columns, the error names the entry by its
 // key, and tells one with no field to give it "columns". The engine's own error would name a
 // one-column record that reads the entry's rows, which the template never wrote.
-func entryMistake(e runplan.Emit, inline map[string]string, err error) error {
+func entryMistake(e runplan.Entry, inline map[string]string, err error) error {
 	var none engine.NoColumnsError
 	if !errors.As(err, &none) {
 		return entryError{err, inline}
@@ -210,7 +221,7 @@ func entryFiles(inline map[string]string) datafiles.Source {
 // category. An entry that is one reference renders the category it names, so it is the emit
 // FakeRun takes for that category. An entry written inline becomes a category of its own under
 // runplan.EntryRoot, which the run merges after the generator's data.
-func entriesOf(d engine.Dataset) (emits []runplan.Emit, inline map[string]string) {
+func entriesOf(d engine.Dataset) (entries []runplan.Entry, inline map[string]string) {
 	inline = map[string]string{}
 	for _, entry := range d.Entries {
 		category := entry.Reference
@@ -218,9 +229,9 @@ func entriesOf(d engine.Dataset) (emits []runplan.Emit, inline map[string]string
 			category = runplan.EntryRoot + "." + entry.Name
 			inline[category] = jsonvalue.Compact(entry.Template.Any())
 		}
-		emits = append(emits, runplan.Emit{Name: entry.Name, Category: category, Count: entry.Repeat, Per: entry.Per})
+		entries = append(entries, runplan.Entry{Name: entry.Name, Category: category, Count: entry.Repeat, Per: entry.Per})
 	}
-	return emits, inline
+	return entries, inline
 }
 
 // formatsOf is the record format of each of d's entries, by the entry's name.

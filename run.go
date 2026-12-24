@@ -100,18 +100,18 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 		if err != nil {
 			return err
 		}
-		return r.each(func(e runplan.Emit, records *runRecords) error {
+		return r.each(func(e runplan.Entry, records *runRecords) error {
 			return write(Emit{Template: e.Name, Count: e.Count, Per: e.Per}, records.next)
 		})
 	})
 	return warnings, err
 }
 
-// newRun plans the run of emits over c's data and inline, the template of each entry written
+// newRun plans the run of entries over c's data and inline, the template of each entry written
 // inline by its category, and loads it, returning any error of its plan or data. An error of
 // inline is the template's, and matches no ErrLoad. Where an entry stops as its rows are made for
 // another, the run comes back beside the error, since it holds the warnings.
-func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, error) {
+func newRun(c config, entries []runplan.Entry, inline map[string]string) (*runOf, error) {
 	data, err := engine.Compile(c.sources)
 	if err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
@@ -120,7 +120,7 @@ func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, e
 		return nil, entryError{fmt.Errorf("fejkdata: %w", err), inline}
 	}
 	compiled, unloaded := data.References()
-	plan, err := runplan.New(emits, categories(compiled), unloaded)
+	plan, err := runplan.New(entries, categories(compiled), unloaded)
 	if err != nil {
 		return nil, runError{fmt.Errorf("fejkdata: %w", err)}
 	}
@@ -132,10 +132,10 @@ func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, e
 }
 
 // planned is emits as entries of a run, each named by the category it renders.
-func planned(emits []Emit) []runplan.Emit {
-	out := make([]runplan.Emit, len(emits))
+func planned(emits []Emit) []runplan.Entry {
+	out := make([]runplan.Entry, len(emits))
 	for i, e := range emits {
-		out[i] = runplan.Emit{Name: e.Template, Category: e.Template, Count: e.Count, Per: e.Per}
+		out[i] = runplan.Entry{Name: e.Template, Category: e.Template, Count: e.Count, Per: e.Per}
 	}
 	return out
 }
@@ -175,8 +175,8 @@ func (r *runOf) isInline(category string) bool {
 }
 
 // each calls write for each entry in the plan's order, with the reader of its records.
-func (r *runOf) each(write func(e runplan.Emit, records *runRecords) error) error {
-	for _, e := range r.plan.Emits {
+func (r *runOf) each(write func(e runplan.Entry, records *runRecords) error) error {
+	for _, e := range r.plan.Entries {
 		if err := r.written(e, write); err != nil {
 			return err
 		}
@@ -184,7 +184,7 @@ func (r *runOf) each(write func(e runplan.Emit, records *runRecords) error) erro
 	return nil
 }
 
-func (r *runOf) written(e runplan.Emit, write func(e runplan.Emit, records *runRecords) error) error {
+func (r *runOf) written(e runplan.Entry, write func(e runplan.Entry, records *runRecords) error) error {
 	records := r.records(e, e.Count, false)
 	defer records.stop()
 	return write(e, records)
@@ -223,7 +223,7 @@ func (rs *runRecords) stop() {
 // the seed, the entry's name and the record's number, as Write seeds a row. So its next, called
 // after its write returned, still draws its own entry's records, and what one record draws doesn't
 // move the next record's values.
-func (r *runOf) records(e runplan.Emit, count int, hidden bool) *runRecords {
+func (r *runOf) records(e runplan.Entry, count int, hidden bool) *runRecords {
 	seed := runplan.Seed(r.c.seed, e.Name)
 	rows := rowRun{state: drawstate.New(seed, r.c.today), seed: seed, count: count, unique: r.unique(e, seed)}
 	return &runRecords{reader: rows.reader(r.drawer(e, hidden, rows.unique))}
@@ -231,7 +231,7 @@ func (r *runOf) records(e runplan.Emit, count int, hidden bool) *runRecords {
 
 // unique is what keeps the unique columns of e's records apart, nil for none. It is nil too
 // for an entry that fails to load, whose first record then fails with the load's error.
-func (r *runOf) unique(e runplan.Emit, seed uint64) *uniqueRows {
+func (r *runOf) unique(e runplan.Entry, seed uint64) *uniqueRows {
 	record, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, e.Category)
 	if err != nil {
 		return nil
@@ -242,7 +242,7 @@ func (r *runOf) unique(e runplan.Emit, seed uint64) *uniqueRows {
 	return newUniqueRows(record, seed, e.Name)
 }
 
-func (r *runOf) drawer(e runplan.Emit, hidden bool, unique *uniqueRows) drawRow {
+func (r *runOf) drawer(e runplan.Entry, hidden bool, unique *uniqueRows) drawRow {
 	parent, each := r.plan.Per(e.Name), r.plan.Each(e.Name)
 	parents := r.tableRows(parent)
 	return func(s *drawstate.State, i int) (row, error) {
@@ -271,7 +271,7 @@ func (r *runOf) drawer(e runplan.Emit, hidden bool, unique *uniqueRows) drawRow 
 // tableRows is the rows that the table of entry's records holds: its count in all, or 1 at count
 // 0, since a table can't be empty.
 func (r *runOf) tableRows(entry string) int {
-	for _, e := range r.plan.Emits {
+	for _, e := range r.plan.Entries {
 		if e.Name == entry {
 			return max(e.Count, 1)
 		}
@@ -280,7 +280,7 @@ func (r *runOf) tableRows(entry string) int {
 }
 
 // load loads what e's records reach, so the workers that draw them only read root.
-func (r *runOf) load(e runplan.Emit) error {
+func (r *runOf) load(e runplan.Entry) error {
 	if _, err := engine.RecordAt(drawstate.New(0, r.c.today), &r.root, e.Category); err != nil {
 		return fmt.Errorf("fejkdata: %w", err)
 	}
@@ -294,7 +294,7 @@ func (r *runOf) load(e runplan.Emit) error {
 func (r *runOf) dryLoad() error {
 	var found entryMistakes
 	left := map[string]bool{}
-	for _, e := range r.plan.Emits {
+	for _, e := range r.plan.Entries {
 		if r.plan.Needs(e, left) {
 			left[e.Name] = true
 			continue
@@ -311,26 +311,32 @@ func (r *runOf) dryLoad() error {
 	return found.asError()
 }
 
-// dryLoaded loads e, then renders its rows where a child reads them, and one record of it
-// otherwise. It adds those rows to the data, as the table e's children read. mistake reports
-// whether its error is one in e's own template, written inline. Two errors aren't: errReadRows, and
-// the load error of data that e reaches. That error carries no place in an entry written inline.
-func (r *runOf) dryLoaded(e runplan.Emit) (mistake bool, err error) {
+// dryLoaded loads e and draws from it. mistake reports whether its error is one in e's own
+// template, written inline. Two errors aren't: errReadRows, and the load error of data that e
+// reaches. That error carries no place in an entry written inline.
+func (r *runOf) dryLoaded(e runplan.Entry) (mistake bool, err error) {
 	inline := r.isInline(e.Category)
 	if err := r.load(e); err != nil {
 		var none engine.NoColumnsError
 		inEntry := func(at mistakes.Place) bool { return r.isInline(at.Root) }
 		return inline && (errors.As(err, &none) || mistakes.In(err, inEntry)), err
 	}
+	err = r.dryDraw(e)
+	return inline && !errors.Is(err, errReadRows), err
+}
+
+// dryDraw renders the rows of e, which is loaded, where a child reads them, and one record of it
+// otherwise. It adds those rows to the data, as the table e's children read.
+func (r *runOf) dryDraw(e runplan.Entry) error {
 	unique := r.unique(e, 0)
-	if err := unique.refuse(e.Count); err != nil {
-		return inline, err
+	warnings, err := unique.refuse(e.Count)
+	if err != nil {
+		return err
 	}
-	r.warnings = append(r.warnings, unique.warnings()...)
+	r.warnings = append(r.warnings, warnings...)
 	if r.plan.IsRead(e) {
-		err := r.addRows(e)
-		return inline && !errors.Is(err, errReadRows), err
+		return r.addRows(e)
 	}
 	_, err = r.records(e, 1, true).next()
-	return inline, err
+	return err
 }

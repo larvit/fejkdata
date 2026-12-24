@@ -5,22 +5,22 @@ import (
 	"math"
 )
 
-// countInAll returns emits with each Count as the records the run writes of that template in all.
-// An emit with a Per comes with Count as its records per row of the template Per names, so its
+// countInAll returns entries with each Count as the records the run writes of that template in all.
+// An entry with a Per comes with Count as its records per row of the template Per names, so its
 // count in all is that many times its parent's count in all. countInAll stores the count per row
 // in p.each, and its error says why the run can't follow a Per.
-func (p *Plan) countInAll(emits []Emit) ([]Emit, error) {
-	named := map[string]Emit{}
-	for _, e := range emits {
+func (p *Plan) countInAll(entries []Entry) ([]Entry, error) {
+	named := map[string]Entry{}
+	for _, e := range entries {
 		named[e.Name] = e
 	}
-	for _, e := range emits {
+	for _, e := range entries {
 		if err := p.perRefusal(e, named); err != nil {
 			return nil, err
 		}
 	}
-	inAll := make([]Emit, len(emits))
-	for i, e := range emits {
+	inAll := make([]Entry, len(entries))
+	for i, e := range entries {
 		inAll[i] = e
 		if e.Per != "" {
 			p.each[e.Name], p.per[e.Name] = e.Count, e.Per
@@ -36,7 +36,7 @@ func (p *Plan) countInAll(emits []Emit) ([]Emit, error) {
 
 // inAllOf is e's count times the count of each template up its chain of Pers, which perRefusal
 // left without a cycle.
-func inAllOf(e Emit, named map[string]Emit) (int, error) {
+func inAllOf(e Entry, named map[string]Entry) (int, error) {
 	total := e.Count
 	for child := e; child.Per != ""; child = named[child.Per] {
 		parents := named[child.Per].Count
@@ -49,14 +49,14 @@ func inAllOf(e Emit, named map[string]Emit) (int, error) {
 }
 
 // given opens each error about e's Per.
-func given(e Emit) string {
+func given(e Entry) string {
 	return fmt.Sprintf("%s is given %d records per row of %s", e.Name, e.Count, e.Per)
 }
 
 // perRefusal is why the run can't give e its count per row of the template its Per names, nil
 // where it can or e has no Per. A cycle of Pers is refused here as a cycle of reads, since a
 // template draws a row of the one its Per names.
-func (p Plan) perRefusal(e Emit, named map[string]Emit) error {
+func (p Plan) perRefusal(e Entry, named map[string]Entry) error {
 	parent, isNamed := named[e.Per]
 	switch {
 	case e.Per == "":

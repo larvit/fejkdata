@@ -7,10 +7,9 @@ import (
 	"encoding/json"
 	"math"
 	"strconv"
-)
 
-// mostRepeat is the highest count a run takes, which internal/engine/load sets.
-const mostRepeat = 1<<53 - 1
+	"github.com/larvit/fejkdata"
+)
 
 // Of is template with the "repeat" of each of its dataset's entries at most most. It returns
 // template itself where no entry holds more. A repeat that no run takes, such as 1001.5, stays, so
@@ -37,7 +36,7 @@ func Of(template string, most int) string {
 // countOf is the count that text holds, or 0 where a run takes no such count.
 func countOf(text json.RawMessage) float64 {
 	var count float64
-	if json.Unmarshal(text, &count) != nil || count != math.Trunc(count) || count > mostRepeat {
+	if json.Unmarshal(text, &count) != nil || count != math.Trunc(count) || count > fejkdata.MaxRowCount {
 		return 0
 	}
 	return count

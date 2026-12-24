@@ -57,15 +57,16 @@ func (f *Generator) write(w io.Writer, template string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := unique.refuse(run.Repeat); err != nil {
+	warnings, err := unique.refuse(run.Repeat)
+	if err != nil {
 		return nil, err
 	}
 	rows.unique = unique
 	format, err := recordFormatOf(run.Output, run.Reference)
 	if err != nil {
-		return nil, err
+		return warnings, err
 	}
-	return unique.warnings(), rows.writeRecords(NewRecordWriter(w, format), record)
+	return warnings, rows.writeRecords(NewRecordWriter(w, format), record)
 }
 
 // FakeRows draws the records Write writes for template under a record format, one per call and
@@ -106,7 +107,7 @@ func (f *Generator) fakeRows(template string) (func() (*Record, error), []string
 			drawn, err := reader.read()
 			return drawn.record, err
 		})
-	}, unique.warnings(), nil
+	}, unique.countedWarnings(), nil
 }
 
 func (rows rowRun) writeText(w io.Writer, run engine.Run) error {

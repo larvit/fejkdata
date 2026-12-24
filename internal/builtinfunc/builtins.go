@@ -109,7 +109,7 @@ var builtins = withTransforms(map[string]builtin{
 	AddDaysName: {calls: []string{AddDaysName + "(d,n)", AddDaysName + "(d,n,'layout')"}, arity: -1, checkArgs: plain(addDaysArgs), operands: addDaysOperands},
 	"tick":      {calls: []string{"tick(start,step,jitter,'layout')"}, arity: -1, checkArgs: tickArgs, prep: tickPrep},
 	"time":      {calls: []string{"time('layout')"}, arity: -1, checkArgs: plain(timeArg), prep: timePrep},
-	RewordName:  {calls: []string{RewordName + "(text,words)"}, arity: 2, checkArgs: plain(pathArgs), prep: renderedByFejkdata, operands: func(a []string) []string { return a }},
+	RewordName:  {calls: []string{RewordName + "(text,words)"}, arity: 2, checkArgs: plain(pathArgs), prep: drawnByRender, operands: func(a []string) []string { return a }},
 	CalcName:    {calls: []string{CalcName + "(expr)", CalcName + "(expr,dp)"}, arity: -1, checkArgs: checkCalc, prep: calcPrep, operands: calcOperands},
 	// seq is the one stateful builtin: a per-generator counter from 1, advancing on
 	// each call. An optional name selects an independent counter; no name uses the

@@ -14,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/debug"
+	"strconv"
 	"strings"
 	"time"
 
@@ -114,7 +115,7 @@ renders only as an entry of a dataset.
                          exit: -n sets its repeat, --separator its separator, --format, --table
                          and --null-text its output, and --emit its dataset. Piped back in with no
                          such flag, it renders the same for one seed and day
-  -n, --repeat N         render the template N times, 0 to 9007199254740991 (default 1); 0 prints
+  -n, --repeat N         render the template N times, 0 to MAXROWS (default 1); 0 prints
                          nothing, [] under --format json, or the header under --format csv or tsv;
                          where stdin is a JSON object, -n, --separator and --format replace the
                          repeat, separator and output it holds
@@ -378,5 +379,5 @@ func help(name string, info *debug.BuildInfo) string {
 	if isFejkdataItself(info) {
 		text = lead + usage
 	}
-	return strings.NewReplacer("COMMAND", name, "DOCS", docsURL(info), "BUILTINS", strings.Join(lines, "\n")).Replace(text)
+	return strings.NewReplacer("COMMAND", name, "DOCS", docsURL(info), "BUILTINS", strings.Join(lines, "\n"), "MAXROWS", strconv.Itoa(fejkdata.MaxRowCount)).Replace(text)
 }

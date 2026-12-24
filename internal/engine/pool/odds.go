@@ -1,4 +1,4 @@
-package fence
+package pool
 
 import (
 	"cmp"
@@ -9,7 +9,7 @@ import (
 // odds is how a draw of a pool spreads over its paths: buckets of paths of about equal odds,
 // likeliest first. A bucket may hold an upper bound of its paths' odds, so the buckets may add up
 // to more than 1. Where they add up to less, the rest is a {seq()}'s, whose every value is new.
-// CountPool's odds hold no bucket, since that count doesn't weigh anything.
+// Count's odds hold no bucket, since that count doesn't weigh anything.
 type odds struct {
 	buckets []oddsBucket
 }
@@ -107,9 +107,24 @@ type mixture struct {
 	repeats       bool          // one of the pools isn't fresh
 	unlisted      bool          // the load doesn't list the texts of one of the pools
 	texts         []weighedText // the texts of the other pools, by their weights
+	reads         nameReads     // the reads of names the pools' counts made
+	doubted       Pool          // the first of the pools the load can't count
 }
 
-func (m *mixture) add(v Pool, weight float64) {
+// add adds v, and is false where the load can't count v, and so can't count the mixture either. A
+// read that any pool's count made counts as made, so a later read of the name weighs as certain
+// even after a draw of a pool that doesn't read it.
+func (m *mixture) add(v Pool, weight float64) bool {
+	m.reads = m.reads.and(v.reads)
+	if v.Doubt != "" {
+		m.doubted = v
+		return false
+	}
+	m.weighIn(v, weight)
+	return true
+}
+
+func (m *mixture) weighIn(v Pool, weight float64) {
 	m.paths += v.Paths
 	m.repeated = cmp.Or(m.repeated, v.Repeats)
 	m.repeats = m.repeats || !v.fresh
@@ -145,7 +160,11 @@ func (m *mixture) list(l textList, weight float64) bool {
 // pool is the draw of one of the pools added: by their texts where the load lists them, and by
 // their paths otherwise.
 func (m *mixture) pool() Pool {
-	v := Pool{Paths: m.paths, Repeats: m.repeated, fresh: !m.repeats}
+	if m.doubted.Doubt != "" {
+		m.doubted.reads = m.reads
+		return m.doubted
+	}
+	v := Pool{Paths: m.paths, Repeats: m.repeated, fresh: !m.repeats, reads: m.reads}
 	if !m.weigh {
 		return v
 	}

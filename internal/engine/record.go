@@ -9,6 +9,7 @@ import (
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/engine/fence"
 	"github.com/larvit/fejkdata/internal/engine/load"
+	"github.com/larvit/fejkdata/internal/engine/pool"
 	"github.com/larvit/fejkdata/internal/engine/render"
 	"github.com/larvit/fejkdata/internal/engine/tree"
 	"github.com/larvit/fejkdata/internal/grammar"
@@ -198,7 +199,7 @@ type UniqueColumn struct {
 	Name  string
 	// Paths is how many values the load counted, an upper bound, and +Inf under a {seq()}.
 	Paths float64
-	// Repeats is why two values may be one text though the load counts them apart, as fence.Pool says.
+	// Repeats is why two values may be one text though the load counts them apart, as pool.Pool says.
 	Repeats string
 	// Values is every text the column prints, each once, and Odds the odds of a draw printing
 	// each. Both are nil where the pool is not listed: it counts more than ListedPool paths, or
@@ -215,25 +216,38 @@ type UniqueColumn struct {
 	parent       *tree.Table // the table whose row a run fixes for each record, nil for none
 }
 
-// Weigh weighs the column by fence.WeighPool, and returns the share of draws that the values of n
-// earlier rows hold together, at most. Without a parent row it sets Repeats to what the
-// weighing finds, and Paths to how many values the column prints, at most. It weighs the column on
-// each call, so a run calls it once. Under a parent row, fence.WeighUnderRow weighs what the column
-// prints beside that row, and only the Alike rows can print what a row prints. That weighing takes
-// the row's cell as one text, so a Repeats the count found is checked by fence.WeighPool, which
-// takes the cells of every row.
-func (u *UniqueColumn) Weigh() (held func(n float64) float64) {
+// WeighedColumn is a UniqueColumn whose Paths and Repeats are what the weighing finds, in place of
+// what the load counted. Under a parent row, Paths stays the counted one.
+type WeighedColumn struct {
+	UniqueColumn
+	beside pool.Pool // the column's pool, beside the parent row where a run fixes one
+}
+
+// Weigh weighs the column by pool.Weigh, on each call, so a run calls it once. Under a parent row,
+// pool.WeighUnderRow weighs what the column prints beside that row. That weighing takes the row's
+// cell as one text, so a Repeats the count found is checked by pool.Weigh, which takes the
+// cells of every row.
+func (u UniqueColumn) Weigh() WeighedColumn {
 	if u.parent == nil {
-		pool := fence.WeighPool(u.field)
-		u.Paths, u.Repeats = pool.Paths, pool.Repeats
-		return pool.Held
+		whole := pool.Weigh(u.field, fence.LengthBounds)
+		u.Paths, u.Repeats = whole.Paths, whole.Repeats
+		return WeighedColumn{u, whole}
 	}
-	pool := fence.WeighUnderRow(u.field, u.parent)
+	beside := pool.WeighUnderRow(u.field, u.parent, fence.LengthBounds)
 	if u.Repeats != "" {
-		u.Repeats = fence.WeighPool(u.field).Repeats
+		u.Repeats = pool.Weigh(u.field, fence.LengthBounds).Repeats
 	}
-	u.Repeats = cmp.Or(u.Repeats, pool.Repeats)
-	return func(n float64) float64 { return pool.Held(min(n, u.Alike-1)) }
+	u.Repeats = cmp.Or(u.Repeats, beside.Repeats)
+	return WeighedColumn{u, beside}
+}
+
+// Held is the share of draws that the values of n earlier rows hold together, at most. Under a
+// parent row, only the Alike rows can print what a row prints.
+func (w WeighedColumn) Held(n float64) float64 {
+	if w.parent != nil {
+		n = min(n, w.Alike-1)
+	}
+	return w.beside.Held(n)
 }
 
 // ListedPool is the most paths a unique column counts and still has its values listed, so a
@@ -251,8 +265,8 @@ func (r Record) UniqueColumns() []UniqueColumn {
 		if field, isTemplate := c.Field().(*tree.Template); !isTemplate || !field.Unique() {
 			continue
 		}
-		pool := fence.CountPool(c.Field())
-		u := UniqueColumn{Index: i, Name: c.Name(), Paths: pool.Paths, Repeats: pool.Repeats, field: c.Field()}
+		counted := pool.Count(c.Field())
+		u := UniqueColumn{Index: i, Name: c.Name(), Paths: counted.Paths, Repeats: counted.Repeats, field: c.Field()}
 		if u.Paths <= ListedPool {
 			u.Values, u.Odds, _ = load.ListValues(c.Field(), ListedPool)
 		}
@@ -272,11 +286,11 @@ func (r Record) UniqueColumnsPer(root *tree.Folder, parent string, each int) []U
 	unique := r.UniqueColumns()
 	for i := range unique {
 		u := &unique[i]
-		if !fence.ReadsFixedRow(u.field, t) {
+		if !pool.ReadsFixedRow(u.field, t) {
 			continue
 		}
 		u.Values, u.Odds, u.parent = nil, nil, t
-		u.ParentColumn, u.Alike = fence.HeldColumn(u.field, t)
+		u.ParentColumn, u.Alike = pool.HeldColumn(u.field, t)
 		u.Alike, u.Each = u.Alike*float64(each), each
 	}
 	return unique

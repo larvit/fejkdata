@@ -6,11 +6,13 @@
 //
 // The engine is cut into packages by the stage that writes or reads a node, and imports run one
 // way. tree holds the node types and imports only leaf libraries. load and render each import
-// tree, and neither imports the other. fence imports load, since its fences walk the graph load
-// built, read its names and compile a path as it does. fence/names holds the rules that refuse a
-// read of a name, since no other fence reads the walk they share. engine imports them all, and
-// the root imports engine and tree, never a stage. imports_test.go lists what each package may
-// import. This cut is valid while the root holds no stage.
+// tree, and neither imports the other. pool counts and weighs the values a node prints, and
+// imports load, whose list of a name's texts it reads. It is no part of fence, since a run weighs
+// its unique columns too. fence imports load, since its fences walk the graph load built, read its
+// names and compile a path as it does, and pool, whose count refuses a unique column. fence/names
+// holds the rules that refuse a read of a name, since no other fence reads the walk they share.
+// engine imports them all, and the root imports engine and tree, never a stage. imports_test.go
+// lists what each package may import. This cut is valid while the root holds no stage.
 //
 // A node is one struct, not a load-time type beside a render-time one. The tree is cyclic, since
 // a category may reference itself, so a node exists before its references resolve; and tree
@@ -32,7 +34,8 @@
 // mostly unexported, and would fill two thirds of the page a developer choosing a library reads
 // first. Go doc comments have no code markup, so its names keep their backticks.
 // Valid while the vocabulary's subject is the engine: one written to teach the exported API
-// belongs in the root's package doc.
+// belongs in the root's package doc. The words of counting and weighing, such as pool, odds and
+// given, are in package pool's doc.
 //
 // Vocabulary
 //
@@ -61,7 +64,7 @@
 //     at a level, the variant and the value read, at the slot of the level's key:
 //     `tree.PickSlots`, `load.placeFreshReads`, `render.levelDraw`.
 //   - pin — fixing which row of a table one path, or one named pick, uses:
-//     `tree.Pins`, `render.namedPick.pins`, `render.followStep`.
+//     `tree.Pins`, `render.namedPick.pins`, `render.pickRow`.
 //   - link — a table's tie to its parent table, each row to its parent row:
 //     `load.linkParent`.
 //   - family — a table and every table reaching it through a chain of parent

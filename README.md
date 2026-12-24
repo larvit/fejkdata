@@ -1032,6 +1032,7 @@ r, err = next()                           // row 1, then row 2: each draws from 
 err = f.FakeStruct(&user)                 // fill a struct's fake:"…" tagged fields
 ok, err := fejkdata.IsTemplate(arg)       // an inline template by its shape, else a path
 ok = fejkdata.IsLonePath("users")         // true: {/users} is one reference and nothing else
+ok, err = fejkdata.DeclaresDataset(arg)   // true: WriteEach takes it; err says what is wrong with its shape
 name := fejkdata.PathName("misc.currency[US Dollar]") // "currency": the final name, selectors left out
 calls := fejkdata.Builtins()              // each way to call a function, such as hex(n), sorted
 ```
@@ -2827,12 +2828,12 @@ render.go       Fake
 record.go       records: Record, the JSON/CSV/TSV/SQL serializers, and their entry points
 recordwriter.go records: RecordWriter writes them framed as --format does, in the format a value such as CSV or SQL names
 write.go        Write writes a template as its own repeat and output say
-rowrun.go       the rows of one Write or of one template of a run: each seeded by the run's seed and its row number, drawn on every CPU
+rowreader.go    the rows of one Write or of one template of a run: each seeded by the run's seed and its row number, drawn on every CPU
 uniquerows.go   a run's unique columns: the values a small one deals, the hashes a larger one has printed, and the refusal of a run that asks for too many
 struct.go       structs: FakeStruct, and fake tags as one record's columns
 run.go          runs: FakeRun writes several linked templates, each child reading its parents' rows at /dataset.<template>; Emit names one, ErrRun marks a refusal
-dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own, and FakeRowsEach draws the dataset's records
-runrows.go      runs: the rows of a template that a child reads, rendered into the table at /dataset.<template>
+dataset.go      runs: WriteEach writes a template's dataset, each entry to a writer of its own, FakeRowsEach draws the dataset's records, and DeclaresDataset says whether a template declares one
+childrows.go    runs: the rows of a template that a child reads, rendered into the table at /dataset.<template>
 rowslimit.go    runs: the most such rows take, which only the WebAssembly build's rowslimit_js.go sets, at 512 MB
 inline.go       inline templates: Template, NewTemplate, FakeTemplate, IsTemplate, IsLonePath, PathName
 cli/            the fejkdata command, as the library call Main, or Execute over given streams, with its flag parsers and record drawer
@@ -2846,6 +2847,7 @@ internal/engine/ the load pipeline every entry point runs, a source's index and 
 internal/engine/fence/ the proofs and fences a finished tree passes at load: no reference cycle, no repeat past the cap, where clauses that read no name they bind, filter no draw read through a path and have enough values to draw, {adddays()} day counts, record columns whose items agree on a datatype, what a typed column, calc operand, id call operand or struct field can hold, and the text an id call completes
 internal/engine/fence/names/ the rules that refuse a read of a name that could not keep one pick, and the walk they share of the reads a pick renders
 internal/engine/load/ compiling JSON into nodes, its formats into ops, binding names, resolving references, linking tables, and the paths List advertises
+internal/engine/pool/ how many values a node can print and the odds of each, which a load counts and a run weighs to refuse a unique column too few of them
 internal/engine/render/ drawing a compiled tree: choices, format strings, expansions, paths and table steps, named picks and the frames they render in, where and reword draws, and a record's columns
 internal/engine/tree/ the node types of the template tree, what a load found for them, and the methods every other package reads or sets a node through
 internal/fejktest/ what the root's tests and the modules' tests share: the test day, Fake helpers, draw loops, the ids' checksums, a TSV's rows and a country's geo tables
@@ -2853,6 +2855,7 @@ internal/fewrows/ a template with fewer rows in each entry of its dataset, for t
 internal/grammar/ how the template language is written: format tokens, where and unique clauses, paths and selectors, reference sigils, identifiers, calc syntax, and whether a string is a template or a path
 internal/invariant/ the one phrase every package panics with when an invariant breaks, and the error a public call returns for it
 internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one input a template compiles from, and the kind an error names it by
+internal/mistakes/ where a load's mistake is, as a value its error carries, and what a load does with an error that joins several
 internal/moduletest/ the tests that every locale and every geo module shares, which each module's module_test.go runs, and the fields that say what they should find in it
 internal/proven/ what a proof knows of a value, and the bounds a calc takes from its operands
 internal/rows/  a table's rows: the TSV, the options proved over it, the links between tables, row selection and draws, and the pin set one path or one named pick fixes

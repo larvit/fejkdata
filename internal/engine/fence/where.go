@@ -144,7 +144,7 @@ func (v lengthProof) proveEveryDrawPasses() error {
 		if e.Read() == nil {
 			continue
 		}
-		b, err := lengthBounds(*e.Read())
+		b, err := LengthBounds(*e.Read())
 		if err != nil {
 			return err
 		}
@@ -160,8 +160,8 @@ func (v lengthProof) proveEveryDrawPasses() error {
 	return nil
 }
 
-// lengthBounds is the lowest and highest whole number r prints, refusing a read that may print anything else.
-func lengthBounds(r tree.Read) ([2]float64, error) {
+// LengthBounds is the lowest and highest whole number r prints, refusing a read that may print anything else.
+func LengthBounds(r tree.Read) ([2]float64, error) {
 	p := (&valueProof{}).proveRead(r)
 	switch {
 	case p.Operand.Doubt() != "":

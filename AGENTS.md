@@ -52,7 +52,7 @@
 - A proof over a `tree.Read` handles a read of a unique draw joined and a where clause's fallback,
   as `fence`'s `proveRead`, `textProof.read` and `digitProof.read` do. A proof that walks nodes proves each node once,
   as `valueProof.memo` does: two categories may read one, and a walk that proves it per reader doubles at each level.
-  A count that calls itself once for each alternative counts once what the alternatives share, as `fence`'s `restAfter` does,
+  A count that calls itself once for each alternative counts once what the alternatives share, as `pool`'s `besideRest` does,
   and its test doubles the reads and holds the allocations to a fixed factor.
   Work done once for each item a name can pick doesn't go through every item again, and a comparison of each two
   reads keeps no list of the pairs. The test doubles the items, or compares with the same column without `unique`,

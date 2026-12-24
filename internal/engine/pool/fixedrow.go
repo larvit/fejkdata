@@ -1,4 +1,4 @@
-package fence
+package pool
 
 import (
 	"math"
@@ -11,16 +11,16 @@ import (
 // fixes that row before each draw, as an entry with a "per" fixes its parent's, can't deal such a
 // node's values: the row decides what the node prints.
 func ReadsFixedRow(n tree.Node, table *tree.Table) bool {
-	p := newPoolCount(false)
+	p := newPoolCount(nil)
 	p.fixed = table
 	p.count(n)
 	return p.readFixed
 }
 
-// WeighUnderRow weighs n as WeighPool does, for a run that fixes the row of table before each
+// WeighUnderRow weighs n as Weigh does, for a run that fixes the row of table before each
 // draw. The fixed row's cells are certain, so the pool holds what n prints beside them.
-func WeighUnderRow(n tree.Node, table *tree.Table) Pool {
-	p := newPoolCount(true)
+func WeighUnderRow(n tree.Node, table *tree.Table, lengths LengthBounds) Pool {
+	p := newPoolCount(lengths)
 	p.fixed = table
 	return p.count(n)
 }
@@ -136,7 +136,7 @@ func literal(o tree.Op) string {
 
 // readAlone is the column of table that o prints whatever it draws, or nil.
 func readAlone(o tree.Op, table *tree.Table) *tree.TableColumn {
-	if o.Token().Kind != grammar.PathRead || o.Draw() != nil || joinsMembers(o) || len(o.Alternatives()) != 1 {
+	if o.Token().Kind != grammar.PathRead || o.Draw() != nil || o.JoinsMembers() || len(o.Alternatives()) != 1 {
 		return nil
 	}
 	a := o.Alternatives()[0]
@@ -149,7 +149,7 @@ func readAlone(o tree.Op, table *tree.Table) *tree.TableColumn {
 // fixedColumn is the column of table that a's one leaf prints, where a run that fixes the row of
 // table fixes the row a reads, or nil.
 func fixedColumn(a tree.Read, table *tree.Table) *tree.TableColumn {
-	p := newPoolCount(false).of(a)
+	p := newPoolCount(nil).of(a)
 	p.fixed = table
 	c := printedColumn(a.Leaves()[0])
 	if c == nil || !p.fixes(c.Table()) {
