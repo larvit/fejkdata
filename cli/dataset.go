@@ -175,7 +175,7 @@ func (in invocation) withEntryFlags(dataset object) (object, error) {
 	return in.withTables(dataset)
 }
 
-// withOutput is top with the "output" that --format and --null-text make, last as template puts
+// withOutput is top with the "output" that --format and --null-text make, last as withKeys puts
 // it. It holds no table, which a dataset sets per entry.
 func (in invocation) withOutput(top object) object {
 	if !in.formatSet && !in.nullSet {

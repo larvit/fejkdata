@@ -1,7 +1,7 @@
 // Package pool counts the values a node of a finished tree can print, and weighs each by the odds
 // a draw prints it. fence reads the count to refuse a unique column at load, and a run reads
-// the weighing to refuse more rows than its unique columns can fill. The package itself refuses
-// nothing: a value it can't count is a Doubt in the Pool.
+// the weighing to refuse more rows than its unique columns can fill. The package itself doesn't refuse
+// anything: a value it can't count is a Doubt in the Pool.
 //
 // Weigh's doc says what is weighed exactly, what as a bound, and what may weigh too little. How a
 // draw picks its row isn't restated here: the count reads it from tree.RowPicks, as render reads

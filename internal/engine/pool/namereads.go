@@ -56,9 +56,9 @@ func (r nameReads) readsAnotherMember(read nameRead) bool {
 	})
 }
 
-// after is p for what a render prints after it made reads. The list it returns may share p's array,
-// and write past p's own reads there. That is safe while a count's reads before it are read by that
-// count alone, and a part's count has ended before the next part's starts.
+// after returns the poolCount for what a render prints once it has also made reads. Its reads may
+// share p's array, and write past p's own there. That is safe because only one count reads p's
+// reads, and a part's count has ended before the next part's starts.
 func (p poolCount) after(reads nameReads) poolCount {
 	if !p.weigh {
 		return p
