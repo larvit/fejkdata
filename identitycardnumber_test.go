@@ -29,6 +29,7 @@ func TestBuiltinIdentityCardNumberWritesTheYearAndTheLetterOfIslandAndCentury(t 
 }
 
 func TestBuiltinIdentityCardNumberDrawsItsFiveDigitRegistrationNumberEvenly(t *testing.T) {
+	t.Parallel()
 	f := emptyGenerator(34)
 	leading := map[byte]int{}
 	for range 20000 {

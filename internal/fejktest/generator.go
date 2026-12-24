@@ -37,6 +37,19 @@ func FakeTemplate(t *testing.T, f Faker, s string) string {
 	return got
 }
 
+// DrawTemplate compiles s once, failing the test on error, and returns its draw. A test that
+// draws one template many times uses it, since a compile costs far more than a draw.
+func DrawTemplate[T interface{ Fake() (string, error) }](t *testing.T, f interface {
+	NewTemplate(src string) (T, []string, error)
+}, s string) func() string {
+	t.Helper()
+	compiled, _, err := f.NewTemplate(s)
+	if err != nil {
+		t.Fatalf("NewTemplate(%s) = %v", s, err)
+	}
+	return Drawn(t, compiled.Fake)
+}
+
 func DayOf(year int, month time.Month, day int) time.Time {
 	return time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
 }

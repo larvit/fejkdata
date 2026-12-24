@@ -97,9 +97,7 @@ func TestGeoEEDrawsALocalityByItsPopulation(t *testing.T) {
 	}
 	f := module.Generator(t, fejkdata.WithSeed(3))
 	count := map[string]int{}
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.EE.locality}")
-	}, func(got string) { count[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.EE.locality}"), func(got string) { count[got]++ })
 	for name, n := range count {
 		if n > count["Tallinn"] {
 			t.Errorf("drew %s %d times and Tallinn %d, want the locality with most people drawn most", name, n, count["Tallinn"])

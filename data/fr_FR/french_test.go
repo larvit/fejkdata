@@ -50,7 +50,7 @@ func TestFrenchLastNamesAreInseesCounts(t *testing.T) {
 
 func TestFrenchFirstNamesFollowTheirCounts(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.sex[m].first-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/fr_FR.sex[m].first-name}"))
 	if seen["Jean"] < 2*seen["Frédéric"] || seen["Frédéric"] == 0 {
 		t.Errorf("Jean and Frédéric drawn %d and %d times in 20000, want Jean about 2.5 times Frédéric, as 771461 is to 312551", seen["Jean"], seen["Frédéric"])
 	}
@@ -65,7 +65,7 @@ func TestFrenchFirstNameUnderItsSexReadsItsCount(t *testing.T) {
 
 func TestFrenchDepartmentCommuneCodeIsItsCodeAndACommuneInFiveCharacters(t *testing.T) {
 	f := module.Generator(t)
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/fr_FR.department as d}{d.code} {d.commune-code}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/fr_FR.department as d}{d.code} {d.commune-code}"), func(got string) {
 		code, communeCode, _ := strings.Cut(got, " ")
 		commune := strings.TrimPrefix(communeCode, code)
 		if n, err := strconv.Atoi(commune); len(communeCode) != 5 || commune == communeCode || err != nil || n == 0 {
@@ -170,9 +170,7 @@ func TestFrenchNirFollowsTheAgeBandsOfInseesPopulation(t *testing.T) {
 func TestFrenchNirStartsWithItsSexAndAgreesWithABoundOne(t *testing.T) {
 	f := module.Generator(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/fr_FR.sex as s}{s.code}|{s.sex-digit.digit}{/fr_FR.nir.body}{nir()}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/fr_FR.sex as s}{s.code}|{s.sex-digit.digit}{/fr_FR.nir.body}{nir()}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]byte{"m": '1', "f": '2'}[sex]; len(number) != 15 || number[0] != want || !fejktest.ValidNir(number) {

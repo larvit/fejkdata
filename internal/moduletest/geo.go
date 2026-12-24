@@ -70,9 +70,7 @@ func (g Geo) addressPrintsAStreetBesideAPostalCodeOfThatStreet(t *testing.T) {
 	t.Parallel()
 	streets := geoPairs(t, g.FS, "street", "name", "postal-code")
 	f := g.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, `{/`+g.Namespace+`.address as a}{a.street}`+"\t"+`{a.postal-code}`)
-	}, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, `{/`+g.Namespace+`.address as a}{a.street}`+"\t"+`{a.postal-code}`), func(got string) {
 		if !streets[got] {
 			t.Fatalf("%s.address printed %q, a street and a postal code that no one row of street.tsv holds", g.Namespace, got)
 		}

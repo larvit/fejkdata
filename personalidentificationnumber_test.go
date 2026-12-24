@@ -59,6 +59,7 @@ func TestBuiltinPersonalIdentificationNumberStartsWithTheSexDigitAndTheDate(t *t
 // A remainder of 10 is never issued, so the serials that would give it are never drawn: about one
 // in eleven.
 func TestBuiltinPersonalIdentificationNumberDrawsItsSerialEvenlyBesideTheOnesThatGiveRemainderTen(t *testing.T) {
+	t.Parallel()
 	f := emptyGenerator(52)
 	seen := map[string]bool{}
 	for range 20000 {

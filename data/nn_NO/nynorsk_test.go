@@ -51,9 +51,7 @@ func TestShippedNynorskFodselsnummerHasValidCheckDigits(t *testing.T) {
 
 func TestShippedNynorskPhoneIsOneNumberInItsTwoSpellings(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
-	fejktest.EachDraw(300, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nn_NO.phone as p}{p}|{p.national}|{p.international}")
-	}, func(got string) {
+	fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/nn_NO.phone as p}{p}|{p.national}|{p.international}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 3 || !nynorskNationalPhone.MatchString(cells[1]) || cells[0] != cells[1] || cells[2] != "+47 "+cells[1] {
 			t.Errorf("nn_NO.phone, its national and its international = %q, want one number and +47 and the same", got)
@@ -63,9 +61,7 @@ func TestShippedNynorskPhoneIsOneNumberInItsTwoSpellings(t *testing.T) {
 
 func TestShippedNynorskEmailIsItsLocalPartAtItsDomain(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
-	fejktest.EachDraw(300, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nn_NO.email as e}{e}|{e.local}|{e.domain}")
-	}, func(got string) {
+	fejktest.EachDraw(300, fejktest.DrawTemplate(t, f, "{/nn_NO.email as e}{e}|{e.local}|{e.domain}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 3 || cells[1] == "" || cells[0] != cells[1]+"@"+cells[2] {
 			t.Errorf("nn_NO.email, its local and its domain = %q, want local@domain", got)
@@ -76,9 +72,7 @@ func TestShippedNynorskEmailIsItsLocalPartAtItsDomain(t *testing.T) {
 func TestShippedNynorskCompanyEndsInItsLegalFormAsOftenAsBokmals(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
 	legal := 0
-	fejktest.EachDraw(1000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/nn_NO.company as c}{c}|{c.legal}")
-	}, func(got string) {
+	fejktest.EachDraw(1000, fejktest.DrawTemplate(t, f, "{/nn_NO.company as c}{c}|{c.legal}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 2 || cells[0] == "" || cells[1] != "" && !strings.HasSuffix(cells[0], " "+cells[1]) {
 			t.Errorf("nn_NO.company and its legal = %q, want a name ending in its legal form where it has one", got)
@@ -97,9 +91,7 @@ var fixedPhone = regexp.MustCompile(`^[23567]\d( \d{2}){3}$`)
 func TestNynorskPhoneMobileAndFixedAreBokmalsOwn(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(11))
 	for path, wantFixed := range map[string]bool{"phone-mobile": false, "phone-fixed": true} {
-		fejktest.EachDraw(500, func() string {
-			return fejktest.FakeTemplate(t, f, "{/nn_NO."+path+" as p}{p}|{p.international}")
-		}, func(got string) {
+		fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/nn_NO."+path+" as p}{p}|{p.international}"), func(got string) {
 			national, international, _ := strings.Cut(got, "|")
 			if fixedPhone.MatchString(national) != wantFixed || international != "+47 "+national {
 				t.Fatalf("nn_NO.%s drew %q, want a Norwegian number that is fixed: %v and its +47 form", path, got, wantFixed)

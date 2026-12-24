@@ -172,9 +172,7 @@ func TestShippedUSPhoneMobileAndFixedDrawOneNationalPool(t *testing.T) {
 	phoneAreas := map[string]bool{}
 	fejktest.EachDraw(30000, func() string { return fejktest.Fake(t, f, "en_US.phone.area") }, func(area string) { phoneAreas[area] = true })
 	for _, path := range []string{"phone-mobile", "phone-fixed"} {
-		fejktest.EachDraw(500, func() string {
-			return fejktest.FakeTemplate(t, f, "{/en_US."+path+" as p}{p}|{p.national}|{p.international}")
-		}, func(got string) {
+		fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/en_US."+path+" as p}{p}|{p.national}|{p.international}"), func(got string) {
 			parts := strings.Split(got, "|")
 			m := national.FindStringSubmatch(parts[0])
 			if len(parts) != 3 || m == nil || parts[1] != parts[0] || parts[2] != "+1 "+m[1]+" "+m[2]+" "+m[3] {
@@ -198,7 +196,7 @@ func eachTitleAndSex(drawn []string, check func(got, title, sex string)) {
 // that the everyday titles are reachable.
 func TestShippedUSTitleAgreesWithSex(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(4))
-	drawn := fejktest.DrawsInTurn(3000, func() string { return fejktest.FakeTemplate(t, f, `{/en_US.person as p}{p.prefix}|{p.sex}`) })
+	drawn := fejktest.DrawsInTurn(3000, fejktest.DrawTemplate(t, f, `{/en_US.person as p}{p.prefix}|{p.sex}`))
 	seen := map[string]bool{}
 	eachTitleAndSex(drawn, func(_, title, _ string) { seen[title] = true })
 	t.Run("a title agrees with the sex", func(t *testing.T) {

@@ -57,6 +57,7 @@ func TestBuiltinCodiceFiscaleWritesTheDateAndTheSexAfterSixLetters(t *testing.T)
 // The name letters are consonants. The place is a comune's code: a letter, A to I, L or M, and
 // three digits from 001, up to 999, or up to 438 under M.
 func TestBuiltinCodiceFiscaleDrawsConsonantsAndAComunesCodeEvenly(t *testing.T) {
+	t.Parallel()
 	f := emptyGenerator(42)
 	const draws = 20000
 	consonants, letters := map[byte]bool{}, map[byte]int{}

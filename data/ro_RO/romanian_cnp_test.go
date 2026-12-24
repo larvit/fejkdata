@@ -73,9 +73,7 @@ func TestRomanianCNPFollowsTheAgeBandsOfEurostatsPopulation(t *testing.T) {
 func TestRomanianCNPAgreesWithABoundSex(t *testing.T) {
 	f := module.Generator(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/ro_RO.sex as s}{s.code}|{/ro_RO.cnp.birth as b}{cnp(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/ro_RO.sex as s}{s.code}|{/ro_RO.cnp.birth as b}{cnp(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if want := map[string]int{"m": 1, "f": 0}[sex]; len(number) != 13 || int(number[0]-'0')%2 != want || !fejktest.ValidCNP(number) {

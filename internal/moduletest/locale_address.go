@@ -24,9 +24,7 @@ func (l Locale) eachAddress(t *testing.T, check func(a drawnAddress)) {
 		region = "{a.region}"
 	}
 	f := l.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/"+l.Namespace+".address as a}{a.street}|{a.postal-code}|{a.locality}|"+region+"|{/"+l.Namespace+".address.street}")
-	}, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/"+l.Namespace+".address as a}{a.street}|{a.postal-code}|{a.locality}|"+region+"|{/"+l.Namespace+".address.street}"), func(got string) {
 		cells := strings.Split(got, "|")
 		check(drawnAddress{got, cells[0], cells[1], cells[2], cells[3], cells[4]})
 	})
@@ -70,9 +68,7 @@ var addressTests = []localeTest{
 		t.Parallel()
 		parents := localityParents(t, *l.Address)
 		f := l.Generator(t, fejkdata.WithSeed(4))
-		fejktest.EachDraw(500, func() string {
-			return fejktest.FakeTemplate(t, f, `{/`+l.Namespace+`.address as a}{a.locality}|{a.municipality}|{a.region}`)
-		}, func(got string) {
+		fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, `{/`+l.Namespace+`.address as a}{a.locality}|{a.municipality}|{a.region}`), func(got string) {
 			if !parents[got] {
 				t.Fatalf("%s.address: %q is no locality, municipality and region of one place", l.Namespace, got)
 			}

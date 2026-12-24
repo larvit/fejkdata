@@ -64,7 +64,7 @@ func TestIrishLastNamesAreTheCSOsCountsOfTheThreeYearsItPublishes(t *testing.T) 
 
 func TestIrishFirstNamesFollowTheirCounts(t *testing.T) {
 	f := module.Generator(t, fejkdata.WithSeed(5))
-	seen := fejktest.TallyDraws(20000, func() string { return fejktest.FakeTemplate(t, f, "{/en_IE.sex[f].first-name}") })
+	seen := fejktest.TallyDraws(20000, fejktest.DrawTemplate(t, f, "{/en_IE.sex[f].first-name}"))
 	if seen["Mary"] < 2*seen["Emily"] || seen["Emily"] == 0 {
 		t.Errorf("Mary and Emily drawn %d and %d times in 20000, want Mary about 3 times Emily, as 42871 is to 14203", seen["Mary"], seen["Emily"])
 	}

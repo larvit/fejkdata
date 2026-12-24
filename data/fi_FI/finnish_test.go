@@ -424,9 +424,7 @@ func TestFinnishHenkilotunnusIssuedDrawsDVVsIssuedRange(t *testing.T) {
 
 func TestFinnishHenkilotunnusIssuedAgreesWithABoundSex(t *testing.T) {
 	f := module.Generator(t)
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus-issued.birth}{hetu(s.individ.digit,'issued')}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/fi_FI.sex as s}{s.name}|{/fi_FI.henkilotunnus-issued.birth}{hetu(s.individ.digit,'issued')}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		if b := parseHenkilotunnus(t, number); b.individual > 899 || (b.individual%2 == 1) != (sex == "mies") {
 			t.Fatalf("%q: want an issued individual number, odd for a mies and even for a nainen", got)

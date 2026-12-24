@@ -78,9 +78,7 @@ func TestItalianCodiceFiscaleFollowsTheAgeBandsOfEurostatsPopulation(t *testing.
 func TestItalianCodiceFiscaleAgreesWithABoundSex(t *testing.T) {
 	f := module.Generator(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/it_IT.sex as s}{s.code}|{/it_IT.codice-fiscale.birth as b}{codicefiscale(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/it_IT.sex as s}{s.code}|{/it_IT.codice-fiscale.birth as b}{codicefiscale(s.sex-digit.digit,b)}"), func(got string) {
 		sex, code, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if !fejktest.ValidCodiceFiscale(code) || (code[9] >= '4') != (sex == "f") {

@@ -35,9 +35,7 @@ func edgeStringCells(t *testing.T) []string {
 func edgeStringsOfKind(t *testing.T, f *fejkdata.Generator, kind string) map[string]bool {
 	t.Helper()
 	out := map[string]bool{}
-	fejktest.EachDraw(4000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/misc.edge-string-kind["+kind+"].edge-string}")
-	}, func(got string) { out[got] = true })
+	fejktest.EachDraw(4000, fejktest.DrawTemplate(t, f, "{/misc.edge-string-kind["+kind+"].edge-string}"), func(got string) { out[got] = true })
 	return out
 }
 

@@ -26,9 +26,7 @@ type DrawnPerson struct{ Raw, Sex, Prefix, First, Last, Whole string }
 func (m Module) EachPerson(t *testing.T, check func(p DrawnPerson)) {
 	t.Helper()
 	f := m.Generator(t)
-	fejktest.EachDraw(2000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/"+m.Namespace+".person as p}{p.sex}|{p.prefix}|{p.first}|{p.last}|{p}")
-	}, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/"+m.Namespace+".person as p}{p.sex}|{p.prefix}|{p.first}|{p.last}|{p}"), func(got string) {
 		cells := strings.Split(got, "|")
 		if len(cells) != 5 {
 			t.Fatalf("%q does not hold five cells", got)

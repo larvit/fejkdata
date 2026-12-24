@@ -262,6 +262,7 @@ func TestShippedMiscReferenceData(t *testing.T) {
 // TestShippedPersonNames pins the name tables: a sex pins its first names, a name
 // both sexes carry appears under both, and the record's sex agrees with its name.
 func TestShippedPersonNames(t *testing.T) {
+	t.Parallel()
 	f := shippedGenerator(t, WithSeed(9))
 	t.Run("a selector reads its row", func(t *testing.T) {
 		for path, want := range map[string]string{
@@ -328,6 +329,7 @@ func femaleFirstNamesDrawnBesidePeopleOfTheirSex(t *testing.T, f *Generator, loc
 // TestShippedPersonIsOneNamedPick pins that a person's first name, sex and title come
 // from one pick, and that two names bound to one person category are two people.
 func TestShippedPersonIsOneNamedPick(t *testing.T) {
+	t.Parallel()
 	f := shippedGenerator(t, WithSeed(9))
 	index := shippedIndex(t)
 	for _, p := range tree.SortedNames(index) {
@@ -385,6 +387,7 @@ func tsvCellsAreTrimmed(t *testing.T, path string, b []byte) {
 }
 
 func TestShippedTableCellsAreTrimmed(t *testing.T) {
+	t.Parallel()
 	err := fs.WalkDir(os.DirFS("data"), ".", func(path string, d fs.DirEntry, err error) error {
 		if err != nil || !strings.HasSuffix(path, ".tsv") {
 			return err

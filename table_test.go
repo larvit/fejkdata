@@ -1148,9 +1148,7 @@ func TestTerritoryDrawsItsWholeRegister(t *testing.T) {
 
 func TestATimezoneAgreesWithTheTerritoryItStepsUpTo(t *testing.T) {
 	f := newBareModule(t, "misc", WithSeed(1))
-	fejktest.EachDraw(200, func() string {
-		return fejktest.FakeTemplate(t, f, `{/timezone as z}{z..territory.alpha2} {z.territory}`)
-	}, func(got string) {
+	fejktest.EachDraw(200, fejktest.DrawTemplate(t, f, `{/timezone as z}{z..territory.alpha2} {z.territory}`), func(got string) {
 		if drawn, zone, _ := strings.Cut(got, " "); drawn != zone {
 			t.Fatalf("%q: a timezone and the territory it steps up to disagree", got)
 		}

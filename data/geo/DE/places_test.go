@@ -132,12 +132,8 @@ func TestGeoDEDrawsALandAndALocalityByItsPeople(t *testing.T) {
 	t.Parallel()
 	f := module.Generator(t, fejkdata.WithSeed(3))
 	lands, localities := map[string]int{}, map[string]int{}
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.DE.region.name}")
-	}, func(got string) { lands[got]++ })
-	fejktest.EachDraw(20000, func() string {
-		return fejktest.FakeTemplate(t, f, "{/geo.DE.locality}")
-	}, func(got string) { localities[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.DE.region.name}"), func(got string) { lands[got]++ })
+	fejktest.EachDraw(20000, fejktest.DrawTemplate(t, f, "{/geo.DE.locality}"), func(got string) { localities[got]++ })
 	if lands["Berlin"] < 600 || lands["Berlin"] > 1200 {
 		t.Errorf("drew Berlin %d times of 20000, want near its 4.4%% of Germany's people", lands["Berlin"])
 	}

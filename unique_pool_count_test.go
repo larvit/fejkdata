@@ -451,6 +451,7 @@ func wantListed(t *testing.T, column string, listed, printed map[string]bool) {
 }
 
 func TestUniqueColumnCountsAndListsWhatSeededDrawsPrint(t *testing.T) {
+	t.Parallel()
 	dir := poolTables(t)
 	g := &poolGrammar{rng: rand.New(rand.NewPCG(1, 2))}
 	took := map[string]int{}
@@ -589,6 +590,7 @@ func weighed(t *testing.T, dir, read, fields string) float64 {
 }
 
 func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
+	t.Parallel()
 	dir := oddsTables(t)
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	people := `,"v":[{"format":"{first} {last}","first":["a"],"last":["x"]},{"format":"{first} {last}","first":["b","c"],"last":["y","z"]}]`
@@ -828,6 +830,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 // reads once for each row the name can hold, up to 65 536 rows. Past that it weighs the second read
 // as certain, the worst case, so it finds three quarters of the draws in 52 500 of the 70 000 rows.
 func TestUniqueColumnTakesTheWorstCaseOfANameWhoseRowsAreTooMany(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	var wide, leaf strings.Builder
 	wide.WriteString("code\n")
@@ -997,6 +1000,7 @@ func wideTables(t *testing.T, names map[string]int) string {
 }
 
 func TestUniqueColumnTakesTheWorstCaseWhereItsNamesTogetherHoldTooManyPicks(t *testing.T) {
+	t.Parallel()
 	dir := wideTables(t, map[string]int{"small": 100, "wide": 40000})
 	pair := `,"v":[{"format":"-","first":["a"],"last":["x"]},{"format":"-","first":["b"],"last":["y"]}]`
 	for name, c := range map[string]struct {
@@ -1312,6 +1316,7 @@ func TestUniqueColumnAdmitsAnEvenDrawBesideALikelyText(t *testing.T) {
 // TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText gives columns whose clause has more cases
 // than the load goes through, where weighing it as if it had few would admit the run.
 func TestUniqueColumnRefusesAClauseTooLargeToWeighForEachText(t *testing.T) {
+	t.Parallel()
 	weighted := func(text string, weight int, others string) string {
 		return fmt.Sprintf(`[{"format":%q,"weight":%d},%s`, text, weight, strings.TrimPrefix(others, "["))
 	}

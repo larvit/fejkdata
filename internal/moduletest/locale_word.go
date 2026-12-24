@@ -208,7 +208,7 @@ var wordTests = []localeTest{
 		f := l.Generator(t, fejkdata.WithSeed(6))
 		eachWordPart(t, l, hasForm, func(t *testing.T, p wordPart) {
 			forms := WordForms(t, l.FS, p.part)
-			fejktest.EachDraw(200, func() string { return fejktest.FakeTemplate(t, f, "{/"+p.path+" as w}{w}|{w."+p.Form+"}") }, func(got string) {
+			fejktest.EachDraw(200, fejktest.DrawTemplate(t, f, "{/"+p.path+" as w}{w}|{w."+p.Form+"}"), func(got string) {
 				word, form, _ := strings.Cut(got, "|")
 				if forms[word] != form {
 					t.Fatalf("%s %q printed %s %q, want its own, %q", p.path, word, p.Form, form, forms[word])

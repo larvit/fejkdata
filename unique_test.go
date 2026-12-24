@@ -194,9 +194,7 @@ func TestUniqueJoinedIsNoTypedValue(t *testing.T) {
 func TestUniqueDrawsTheShippedWords(t *testing.T) {
 	t.Parallel()
 	f := shippedGenerator(t)
-	fejktest.EachDraw(50, func() string {
-		return tmpl(t, f, "{/en_US.word where length 5 unique 3 as w}{w[1]} {w[2]} {w[3]}")
-	}, func(got string) {
+	fejktest.EachDraw(50, fejktest.DrawTemplate(t, f, "{/en_US.word where length 5 unique 3 as w}{w[1]} {w[2]} {w[3]}"), func(got string) {
 		words := strings.Fields(got)
 		if len(words) != 3 || slices.ContainsFunc(words, func(w string) bool { return utf8.RuneCountInString(w) != 5 }) {
 			t.Fatalf("words = %q, want three words of five letters", words)
@@ -207,9 +205,7 @@ func TestUniqueDrawsTheShippedWords(t *testing.T) {
 func TestUniqueDrawsTheShippedWeekdays(t *testing.T) {
 	t.Parallel()
 	f := shippedGenerator(t)
-	fejktest.EachDraw(50, func() string {
-		return tmpl(t, f, "{/sv_SE.weekday.code unique 2 joined ','}")
-	}, func(got string) {
+	fejktest.EachDraw(50, fejktest.DrawTemplate(t, f, "{/sv_SE.weekday.code unique 2 joined ','}"), func(got string) {
 		days := strings.Split(got, ",")
 		if len(days) != 2 || days[0] == days[1] || slices.ContainsFunc(days, func(d string) bool { return len(d) != 1 || d < "1" || d > "7" }) {
 			t.Fatalf("days = %q, want two different weekday codes", days)

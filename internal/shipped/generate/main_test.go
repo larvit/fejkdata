@@ -7,12 +7,15 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/larvit/fejkdata/internal/shipped"
 )
 
 const repositoryRoot = "../../.."
+
+var loadedOnce = sync.OnceValues(load)
 
 func names(files []shipped.File) []string {
 	var out []string
@@ -23,7 +26,7 @@ func names(files []shipped.File) []string {
 }
 
 func TestGeneratedWithRepinIsTheTwoPins(t *testing.T) {
-	files, err := generated(repositoryRoot, true)
+	files, err := generated(loadedOnce, repositoryRoot, true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +47,7 @@ func TestGeneratedIsEachManifestThenTheListing(t *testing.T) {
 	if err != nil || len(manifests) == 0 {
 		t.Fatalf("found manifests %v under data/: %v", manifests, err)
 	}
-	files, err := generated(repositoryRoot, false)
+	files, err := generated(loadedOnce, repositoryRoot, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +67,7 @@ func TestGeneratedIsEachManifestThenTheListing(t *testing.T) {
 }
 
 func TestGeneratedNamesAMissingKindsFile(t *testing.T) {
-	files, err := generated(t.TempDir(), false)
+	files, err := generated(loadedOnce, t.TempDir(), false)
 	if err == nil || !strings.Contains(err.Error(), "kinds-and-sources.tsv") {
 		t.Errorf("generated in a folder with no kinds file = %v, %v, want an error naming kinds-and-sources.tsv", names(files), err)
 	}
@@ -101,7 +104,7 @@ func assertWritten(t *testing.T, root string, files []shipped.File) {
 
 func TestRunWritesEveryGeneratedFileUnderTheRoot(t *testing.T) {
 	root := rootWithKinds(t)
-	files, err := generated(root, false)
+	files, err := generated(loadedOnce, root, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +113,7 @@ func TestRunWritesEveryGeneratedFileUnderTheRoot(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if err := run([]string{"-root", root}); err != nil {
+	if err := run([]string{"-root", root}, loadedOnce); err != nil {
 		t.Fatal(err)
 	}
 	assertWritten(t, root, files)
@@ -121,7 +124,7 @@ func TestRunWithRepinWritesOnlyThePins(t *testing.T) {
 	if err := os.Mkdir(filepath.Join(root, "testdata"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := run([]string{"-root", root, "-repin"}); err != nil {
+	if err := run([]string{"-root", root, "-repin"}, loadedOnce); err != nil {
 		t.Fatal(err)
 	}
 	var written []string
@@ -135,7 +138,7 @@ func TestRunWithRepinWritesOnlyThePins(t *testing.T) {
 	if want := []string{"testdata"}; !slices.Equal(written, want) {
 		t.Fatalf("run -repin left %v under the root, want %v", written, want)
 	}
-	pins, err := generated(repositoryRoot, true)
+	pins, err := generated(loadedOnce, repositoryRoot, true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -143,21 +146,21 @@ func TestRunWithRepinWritesOnlyThePins(t *testing.T) {
 }
 
 func TestRunNamesAFileItCannotWrite(t *testing.T) {
-	err := run([]string{"-root", rootWithKinds(t)})
+	err := run([]string{"-root", rootWithKinds(t)}, loadedOnce)
 	if err == nil || !strings.Contains(err.Error(), ".fejkdata.json") {
 		t.Errorf("run into a root with no data folders = %v, want an error naming a manifest", err)
 	}
 }
 
 func TestRunPassesOnAGenerationError(t *testing.T) {
-	err := run([]string{"-root", t.TempDir()})
+	err := run([]string{"-root", t.TempDir()}, loadedOnce)
 	if err == nil || !strings.Contains(err.Error(), "kinds-and-sources.tsv") {
 		t.Errorf("run in a folder with no kinds file = %v, want an error naming kinds-and-sources.tsv", err)
 	}
 }
 
 func TestRunRefusesAnUnknownFlag(t *testing.T) {
-	err := run([]string{"-nothing"})
+	err := run([]string{"-nothing"}, loadedOnce)
 	if err == nil || !strings.Contains(err.Error(), "nothing") {
 		t.Errorf("run with an unknown flag = %v, want an error naming it", err)
 	}
@@ -168,7 +171,7 @@ func TestGeneratedNamesAnIncompleteListing(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(root, filepath.FromSlash(shipped.KindsFile)), nil, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	_, err := generated(root, false)
+	_, err := generated(loadedOnce, root, false)
 	if err == nil || !strings.Contains(err.Error(), "the listing is not whole") {
 		t.Errorf("generated with an empty kinds file = %v, want the listing is not whole", err)
 	}
@@ -176,7 +179,7 @@ func TestGeneratedNamesAnIncompleteListing(t *testing.T) {
 
 func TestRunAnswersHelpWithoutWritingAnything(t *testing.T) {
 	root := t.TempDir()
-	if err := run([]string{"-h", "-root", root}); err != nil {
+	if err := run([]string{"-h", "-root", root}, loadedOnce); err != nil {
 		t.Errorf("run -h = %v, want nil", err)
 	}
 	if entries, _ := os.ReadDir(root); len(entries) != 0 {

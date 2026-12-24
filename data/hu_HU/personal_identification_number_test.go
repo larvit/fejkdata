@@ -79,9 +79,7 @@ func TestHungarianPersonalIdentificationNumberFollowsTheAgeBandsOfEurostatsPopul
 func TestHungarianPersonalIdentificationNumberAgreesWithABoundSex(t *testing.T) {
 	f := module.Generator(t)
 	seen := map[string]bool{}
-	fejktest.EachDraw(500, func() string {
-		return fejktest.FakeTemplate(t, f, "{/hu_HU.sex as s}{s.code}|{/hu_HU.personal-identification-number.birth as b}{personalidentificationnumber(s.sex-digit.digit,b)}")
-	}, func(got string) {
+	fejktest.EachDraw(500, fejktest.DrawTemplate(t, f, "{/hu_HU.sex as s}{s.code}|{/hu_HU.personal-identification-number.birth as b}{personalidentificationnumber(s.sex-digit.digit,b)}"), func(got string) {
 		sex, number, _ := strings.Cut(got, "|")
 		seen[sex] = true
 		if _, woman := hungarianPersonalIdentificationNumberBirth(t, number); woman != (sex == "f") || !fejktest.ValidPersonalIdentificationNumber(number) {

@@ -116,6 +116,7 @@ func localePages(t *testing.T) map[string]string {
 }
 
 func TestReadmeExamplesLoadAndRender(t *testing.T) {
+	t.Parallel()
 	pages := localePages(t)
 	pages["README.md"] = readme(t)
 	names := make([]string, 0, len(pages))

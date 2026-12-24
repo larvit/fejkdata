@@ -20,7 +20,7 @@ func TestGermanAddressIsAStreetOfItsPlaceAndANumberThenAPostalCodeAndThePlace(t 
 		streets[r["locality"]+"|"+r["name"]] = true
 	}
 	f := module.Generator(t, fejkdata.WithSeed(3))
-	fejktest.EachDraw(2000, func() string { return fejktest.FakeTemplate(t, f, "{/de_DE.address}") }, func(got string) {
+	fejktest.EachDraw(2000, fejktest.DrawTemplate(t, f, "{/de_DE.address}"), func(got string) {
 		m := germanAddress.FindStringSubmatch(got)
 		if m == nil {
 			t.Fatalf("de_DE.address printed %q, want \"<street> <number>\\n<postal code> <place>\"", got)
