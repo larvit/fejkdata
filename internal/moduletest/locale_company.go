@@ -86,7 +86,7 @@ var companyTests = []localeTest{
 	{"EachValueOfACompanyNameIsANameAlone", hasCompany, func(t *testing.T, l Locale) {
 		l.EachValueOfACompanyName(t, func(t *testing.T, reference, value string) {
 			if !l.isCompanyName(value) || value == l.Company.Bare.Code {
-				t.Errorf("%s holds %q, want a word that can be a whole company name", reference, value)
+				t.Errorf("%s holds %q, want text that can be a whole company name", reference, value)
 			}
 		})
 	}},

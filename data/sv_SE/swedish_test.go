@@ -110,7 +110,7 @@ func TestEachValueOfASwedishCompanyNameIsANameAlone(t *testing.T) {
 	name := regexp.MustCompile(`^\p{L}[\p{L}\p{N} &'.-]*[\p{L}\p{N}]$`)
 	module.EachValueOfACompanyName(t, func(t *testing.T, reference, value string) {
 		if !name.MatchString(value) {
-			t.Errorf("%s holds %q, want a word that can be a whole company name", reference, value)
+			t.Errorf("%s holds %q, want text that can be a whole company name", reference, value)
 		}
 	})
 }
