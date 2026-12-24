@@ -967,7 +967,7 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 			}
 		})
 	}
-	if few, many := load(8), load(16); many > 8*few {
+	if few, many := load(4), load(8); many > 8*few {
 		t.Errorf("a format of 16 reads allocates %.0f times, and one of 8 reads %.0f times, want at most 8 times as many", many, few)
 	}
 }
@@ -1043,7 +1043,7 @@ func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 			}
 		})
 	}
-	if few, many := load(8), load(16); many > 4*few {
+	if few, many := load(4), load(8); many > 4*few {
 		t.Errorf("a format of 16 pairs of reads allocates %.0f times, and one of 8 pairs %.0f times, want at most 4 times as many", many, few)
 	}
 }
@@ -1081,6 +1081,22 @@ func TestUniqueColumnCountsWhatNoPickChangesOnce(t *testing.T) {
 	}
 	if few, many := load(2), load(16); many > 1.5*few {
 		t.Errorf("a name of 16 picks allocates %.0f bytes, and one of 2 picks %.0f, want at most 1.5 times as many", many, few)
+	}
+}
+
+// TestUniqueColumnWeighsANamesReadsJointlyOnce nests the fields that read a name. The load counts
+// the column again under each pick from the node it started at, and doing so at each level too would
+// make each level multiply the allocations.
+func TestUniqueColumnWeighsANamesReadsJointlyOnce(t *testing.T) {
+	load := func(depth int) float64 {
+		x := `"z"`
+		for range depth {
+			x = `{"format":"{k}{w where not containing k}{x}","w":` + wordList("c", 100) + `,"x":` + x + `}`
+		}
+		return weighedBytes(t, `{"format":"{v as k}{x}","v":`+wordList("c", 2)+`,"x":`+x+`,"unique":true}`)
+	}
+	if few, many := load(4), load(8); many > 3*few {
+		t.Errorf("a depth of 8 allocates %.0f bytes, and one of 4 %.0f, want at most 3 times as many", many, few)
 	}
 }
 

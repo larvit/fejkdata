@@ -43,3 +43,11 @@ func TestRowPicksOfAPath(t *testing.T) {
 		}
 	}
 }
+
+func TestOnlyAStepToTheParentRowStepsUp(t *testing.T) {
+	for move, want := range map[RowMove]bool{StepsUp: true, StepsDown: false, DrawsRow: false} {
+		if got := (RowPick{Move: move}).StepsUp(); got != want {
+			t.Errorf("move %d: StepsUp is %t, want %t", move, got, want)
+		}
+	}
+}
