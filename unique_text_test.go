@@ -156,6 +156,44 @@ func TestUniqueColumnCountsTheEqualItemsOfAChoiceOnceBesideAJoinedOne(t *testing
 	wantRefusal(t, err, "at most 5 values", "50 rows")
 }
 
+func TestARunDoesNotWarnAboutTheParentsCellBesideAPartOfOneText(t *testing.T) {
+	warnings, err := emptyGenerator(1).WriteEach(`{"output":"csv","dataset":{"p":{"columns":{"id":{"format":"{v}","v":["P","Q"],"unique":true}},"repeat":2},"c":{"columns":{"n":{"format":"{/dataset.p.id}{w}","w":["x","x"],"unique":true}},"per":"p","repeat":1}}}`, func(string) (io.Writer, error) { return io.Discard, nil })
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantWarnings(t, warnings)
+}
+
+func TestARunThatStopsAsAChildLoadsStillWarns(t *testing.T) {
+	parent := `{"format":"{w where length 1 to 2}{v}","w":["a","aa","aaa"],"v":["a","aa"],"unique":true}`
+	dataset := `{"output":"csv","dataset":{"p":{"columns":{"n":` + parent + `},"repeat":4},"c":{"columns":{"m":"{/dataset.p.n}"}}}}`
+	for name, run := range map[string]func() ([]string, error){
+		"WriteEach": func() ([]string, error) {
+			return emptyGenerator(1).WriteEach(dataset, func(string) (io.Writer, error) { return io.Discard, nil })
+		},
+		"FakeRun": func() ([]string, error) {
+			files := map[string]string{"p.json": `{"columns":{"n":` + parent + `}}`, "c.json": `{"columns":{"m":"{/dataset.p.n}"}}`}
+			return FakeRun([]Emit{{Template: "p", Count: 4}, {Template: "c", Count: 1}}, func(Emit, func() (*Record, error)) error { return nil }, WithDataPath(writeFiles(t, files)), WithSeed(1), onTestDay)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			warnings, err := run()
+			wantRefusal(t, err, "row 4")
+			wantWarnings(t, warnings, `fejkdata: p: column "n" is unique`)
+		})
+	}
+}
+
+// Joining the fixed texts of twice the reads one by one would copy four times the bytes.
+func TestUniqueColumnJoinsTheFixedTextsBesideAPartOnce(t *testing.T) {
+	load := func(reads int) float64 {
+		return weighedBytes(t, `{"format":"`+strings.Repeat("{w}", reads)+`{v where length 2 to 3}","w":"`+strings.Repeat("x", 4096)+`","v":`+wordList("a", 100)+`,"unique":true}`)
+	}
+	if few, many := load(256), load(512); many > 2.5*few {
+		t.Errorf("weighing beside 512 fixed reads allocated %.0f bytes, and beside 256 %.0f; want at most 2.5 times as many", many, few)
+	}
+}
+
 func TestARunWarnsAboutNoColumnWhosePartsButOneWeighAsOneText(t *testing.T) {
 	column := `{"format":"{v where length 1}{w}","v":["a","b","c","d","e"],"w":["x","x"],"unique":true}`
 	warnings, err := emptyGenerator(1).Write(io.Discard, uniqueColumn(column, 2))

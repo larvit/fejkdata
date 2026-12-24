@@ -107,6 +107,7 @@ test("a result warns about each unique column that joins drawn parts, beside a v
 	assert.equal(warns(records(joined, OPTIONS), column).value.length, 1);
 	const dataset = `{"output":"csv","dataset":{"s":${joined}}}`;
 	assert.equal(warns(render(dataset, OPTIONS), "fejkdata: s: column").error, undefined);
+	assert.match(warns(records(joined, { ...OPTIONS, repeat: -1 }), column).error.message, /repeat/);
 	const stopped = warns(render(joined, { ...OPTIONS, format: "csv", repeat: 4 }), column);
 	assert.match(stopped.error.message, /row 4/);
 	assert.equal(stopped.value, undefined);
