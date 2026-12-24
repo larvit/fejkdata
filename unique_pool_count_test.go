@@ -1067,6 +1067,23 @@ func weighedBytesOn(t *testing.T, g *Generator, column string) float64 {
 	return float64(after.TotalAlloc - before.TotalAlloc)
 }
 
+// TestUniqueColumnCountsWhatNoPickChangesOnce gives a name more texts to pick from, beside a choice that
+// reads no name. The load counts the column again under each pick, and counting the choice each time
+// too would make the allocations grow with the picks.
+func TestUniqueColumnCountsWhatNoPickChangesOnce(t *testing.T) {
+	same := `[` + strings.TrimSuffix(strings.Repeat(`{"format":"{z}","z":["y"]},`, 5000), ",") + `]`
+	load := func(picks int) float64 {
+		var people []string
+		for i := range picks {
+			people = append(people, fmt.Sprintf(`{"format":"{first}","first":["a%d","b%d"],"last":["x%d","y%d"]}`, i, i, i, i))
+		}
+		return weighedBytes(t, `{"format":"{v as p}{x}{u}","v":[`+strings.Join(people, ",")+`],"u":`+wordList("c", 100)+`,"x":{"format":"{p.first}{p.last}{w}","w":`+same+`},"unique":true}`)
+	}
+	if few, many := load(2), load(16); many > 1.5*few {
+		t.Errorf("a name of 16 picks allocates %.0f bytes, and one of 2 picks %.0f, want at most 1.5 times as many", many, few)
+	}
+}
+
 // TestUniqueColumnSortsTheLeavesOfANamesReadsOnce doubles the variants a name's category holds. The
 // load counts the name's reads once for each variant, and going through every variant's leaves each
 // time would make four times the work of twice the variants.
