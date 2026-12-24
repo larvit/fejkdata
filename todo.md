@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2832c-0270-7578-a168-a5d3d5934810 | 0.10.0 |  | owner | **Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.** | 3 | 2 | 2 | 5 | 6 | 6 by 1 | 0.9 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -363,41 +362,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2832c-0270-7578-a168-a5d3d5934810. Weigh a unique column by text where the load can list the texts, and warn at load where the column joins drawn parts and may stop mid-run.
-
-Split on 2026-12-17 from item 01a27e45-6915-74a7-8d7e-0a98eb02e81b, which the review of the weighed refusal found on 2026-12-16. Two paths may print one text, such as a transform mapping two values to one, or a street name several localities share: a unique column of `en_US.address.street` is admitted at 210,268 rows and stops at row 160,527. The load weighs each path as a value of its own, so it admits a run that stops at a row with no new value in 101 draws, against goal 6.4.
-
-The human decided on 2026-12-18:
-
-- **Weigh by text where the load can list the texts**: the cells of one column, which covers the street example, or one transform of listed values. The load then weighs each text once, as a draw prints it, and refuses the street run above.
-- **Keep the mid-run stop where a column joins several drawn parts**, such as `sv_SE`'s email `{first}{sep}{last}{n}` with an empty `sep`. Two different picks may join to one text there, and listing every joined text costs the product of the parts. Refusing every such column was rejected: it would refuse each locale's email, and the decision "`unique` is the one word ..." promises that a large run of emails finishes.
-- **Warn at load about each such column.** The CLI writes the warning to stderr and still exits 0. In the Go library, each call that takes a template's text returns the template's warnings as a list between its value and its `error`, as in `(string, warnings, error)`: `FakeTemplate`, `NewTemplate`, `NewRecordTemplate`, `FakeRecordTemplate` and `FakeRows`. `Write`, `WriteEach` and `FakeRowsEach` return only an `error` today, and return the list before it. `New` and the calls that take a path or a struct stay as they are, unless the chunk finds that their load can warn too. In the npm and Python packages the warnings are the list in the result object that item 01a28873-74ee-72cb-9bef-b8702934dc5e makes every call return, which is why that item comes first.
-- **Show the warning for every unique column of joined parts**, also in a run too short to stop. The human accepted that noise.
-- **`unique` keeps comparing the text a row prints.** Comparing which value was drawn was rejected: a street of two localities would then count as two values, and the column would print one text twice.
-
-The error at the mid-run stop already names the column and the row and says to ask for fewer rows (`spent` in `uniquerows.go`): leave it as it is. In the README's "Unique" list of reads the load can judge too kindly, and in the decision's sentence, replace the case of two ways to draw one text with the case of joined parts. Take this item's ID out of the decision's clause that says when the mid-run stop ends, since the stop stays for joined parts. Leave the two cases that items 01a2832c-000e-7774-a933-51eee09fca62 and 01a283f9-05f5-75ff-9742-ad64d229fed9 own. Describe the warning in the README.
-
-A test compares the weighed count with the values a seeded run prints, for a column of shared texts and for a transform of listed values.
-
-Which functions change is not predictable before the chunk picks how the load lists texts, so the list names whole files.
-
-Touches:
-
-- `README.md`: `## Library`, `### Unique` (small)
-- `cli/cli.go`
-- `dataset.go`
-- `fejkdata.go`
-- `inline.go`
-- `internal/engine/fence/odds.go`
-- `internal/engine/fence/unique.go`
-- `npm-package/index.d.ts`
-- `npm-package/index.js`
-- `npm-package/wasm/main.go`
-- `python-package/fejkdata/__init__.py`
-- `record.go`
-- `uniquerows.go`
-- `write.go`
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
