@@ -125,6 +125,10 @@ func TestRunRefusesAKeyWrittenTwiceThatAFlagRewrites(t *testing.T) {
 		{"--format over a dataset's output", `{"output":"sql","output":"sql","dataset":{"a":{"columns":{"c":"1"}}}}`, "output", []string{"--format", "sql"}},
 		{"-n over repeat", `{"repeat":1,"repeat":2,"format":"x"}`, "repeat", []string{"-n", "3"}},
 		{"--separator over separator", `{"separator":",","separator":";","format":"x"}`, "separator", []string{"--separator", "|"}},
+		{"--null-text over a key twice inside output", `{"output":{"csv":{"null-text":"a","null-text":"b"}},"columns":{"c":"1"}}`, "null-text", []string{"--null-text", "-"}},
+		{"--print-template on one template", `{"repeat":1,"repeat":2,"format":"x"}`, "repeat", []string{"-n", "3", "--print-template"}},
+		{"--print-template on a dataset", `{"output":"sql","dataset":{"a":{"repeat":1,"repeat":2,"columns":{"c":"1"}}}}`, "repeat", []string{"--emit", "a=3", "--print-template"}},
+		{"--emit on a template with no dataset", `{"format":"a","format":"b"}`, "format", []string{"--emit", "a=1"}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			code, out, errb := runOut(c.stdin, append([]string{"--no-shipped-data", "--seed", "1"}, c.args...)...)
