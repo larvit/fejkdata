@@ -2875,7 +2875,8 @@ testdata/       the pinned shipped shape, the pinned keys and kind words of the 
 
 The root's tests stay beside its library files. The module root is the package a Go program imports, and a test that
 reads an unexported name compiles only in that package's folder. Moving the other tests out would split one concern's
-tests over two folders. This holds while the root holds one package.
+tests over two folders. This holds while the root holds one package. It holds more than seven files, since a Go program
+imports every exported name by one path.
 
 ## Development
 

@@ -1,6 +1,9 @@
 // Package fence proves a finished node tree at load. It refuses a reference cycle, a repeat past
 // the cap, a template that could render a value its datatype, its calc or an id call forbids, and one
 // that two readers could read differently.
+//
+// The proofs share one walk over the tree, so their files are one package, more than the seven a
+// level aims at.
 package fence
 
 import (

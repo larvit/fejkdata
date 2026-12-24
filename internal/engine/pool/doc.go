@@ -26,4 +26,7 @@
 //   - held — of a pool, the share of draws that its n likeliest paths take together: `Pool.Held`.
 //     Of a given, the table whose row is given: `given.held`.
 //     Of a column, the parent's column whose cell every text of it contains: `HeldColumn`.
+//
+// The files are one count, whose reads share one weighing, so they are one package, more than the
+// seven a level aims at.
 package pool

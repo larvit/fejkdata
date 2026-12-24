@@ -14,6 +14,9 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 01a2a64f-8eb2-759a-a010-974ee403ea1b | 0.10.0 |  | question | **Decide whether the project principle on unproven call operands may drop its list of places.** | 1 | 1 | 1 | 1 | 1 | code health by 1 | 40.0 |
+| 01a2a64f-8ddd-73e3-9d72-8e9666e58162 | 0.10.0 |  | question | **Decide whether a template that loads can still run out of memory in a render.** | 3 | 1 | 5 | 7 | 4 | code health by 1 | 16.7 |
+| 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | question | **Decide whether a key written twice in a template object fails to load.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -362,6 +365,35 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
+
+### 01a2a64f-8eb2-759a-a010-974ee403ea1b. Decide whether the project principle on unproven call operands may drop its list of places.
+
+The 0.10.0 release review's principles pass raised it. In `AGENTS.md`, the principle that opens "A template fails to load where a typed column's calc" goes on to list the places that apply it: the year `cpr` and `hetu` count back to, the digits before a `cpr`, `fnr` or `hetu` call, and the thirteen characters before `nir()`. The setup's decision rules say a principle states one rule and holds no list of places. Changing a principle is yours.
+
+Recommendation: delete those sentences and state each in the docstring of the fence that proves it.
+
+Touches:
+- `AGENTS.md`: `## Project principles` (small)
+
+### 01a2a64f-8ddd-73e3-9d72-8e9666e58162. Decide whether a template that loads can still run out of memory in a render.
+
+The 0.10.0 release review's principles pass raised it. `docs/decisions.md` → "The repeat cap bounds renders, not bytes" accepts that `{hex(1048576)}` repeated to the cap is a terabyte and loads. The technical principles ask that a size limit count what the code allocates and be checked before the allocation, and goal 11 invites data from people the maintainer doesn't know. Go can't recover from running out of memory.
+
+Recommendation: bound at load the bytes one value can reach, beside the render count. The limit itself needs a source or your choice.
+
+Touches:
+- `internal/engine/fence/fence.go`
+- `README.md`: `## Data format` (small)
+
+### 01a2a64f-8d06-72fa-91be-b81473c889e8. Decide whether a key written twice in a template object fails to load.
+
+The 0.10.0 release review's principles pass raised it. Today `{"format":"a","format":"b"}` loads and renders `b`, as `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, a table writes them in the order of its header, and both draw them in name order" decides. Goal 5.6 says a template two people could read differently fails to load. The CLI already refuses a repeated key in a dataset (`cli/dataset.go`), the library's `WriteEach` doesn't.
+
+Recommendation: fail the load, naming the key and its place, in 0.10.0, since a minor may still break, and drop the CLI's own check.
+
+Touches:
+- `internal/jsonvalue/jsonvalue.go`
+- `cli/dataset.go`
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
@@ -3283,6 +3315,7 @@ Goal 2.2. Today a path is a second spelling of the template that reads it; after
 - A struct tag of a bare JSON number or boolean, `fake:"42"`, renders its text, as stdin and `NewTemplate` already do.
 - `grammar.CallerPath`, which strips a path's leading `/`, goes with the path spelling, and so does the README's Library line allowing it.
 - Decide whether a lone reference under `--format` draws as its path draws today or as a template draws: under one seed, drawing `users` as a path and as the template `{/users}` picks different rows.
+- `FakeRun`, `Emit` and `ErrRun`'s mention of them go: the CLI's `--emit` builds the dataset it already sets keys of, and `FakeRun`'s list of refusals moves to `WriteEach`'s doc.
 - This revises the decisions "A struct tag is a template by its shape", "`--list` stays a plain list of paths", "The CLI renders exactly the template on its stdin, and doesn't add anything", and the exit-1 rule for a lone reference that doesn't resolve to anything in "A template that does not compile is misuse (exit 2), including a reference that doesn't resolve to anything, save a lone reference under the CLI's `--format` until item 01a2849b-6c75-7224-b7a0-1d68c9929b60". The README's examples and exit codes, the godoc examples in `doc.go` and `CHANGELOG.md`'s entries move to the template spelling. Delete item 01a2849b-6c75-7224-b7a0-1cf4220f32e3, which this closes.
 
 Split it into items for the CLI, struct tags and the library before starting.

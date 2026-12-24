@@ -72,6 +72,10 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 	})
 }
 
+// A bench of four readers seated as the README's Go audience all ranked the name FakeRowsEach
+// first, over FakeDataset, FakeEach and EachRows: it is to FakeRows what WriteEach is to Write.
+// Valid while those names stay, and no later bench of that audience ranks another first.
+
 // FakeRowsEach draws the records of each entry of template's "dataset": those [Generator.WriteEach]
 // writes, entry by entry in the same order. It calls each once per entry. name is the entry's name.
 // rows is how many records the entry holds in all, such as 500 for a "repeat" of 5 per row of an
@@ -83,10 +87,6 @@ func (f *Generator) WriteEach(template string, open func(name string) (io.Writer
 // FakeRowsEach returns the errors WriteEach does before its first open, save one for the
 // "output" that WriteEach needs. After that it returns the first error each returns, as it is.
 // The list holds WriteEach's warnings.
-//
-// A bench of four readers seated as the README's Go audience all ranked this name first, over
-// FakeDataset, FakeEach and EachRows: it is to FakeRows what WriteEach is to Write.
-// Valid while those names stay, and no later bench of that audience ranks another first.
 func (f *Generator) FakeRowsEach(template string, each func(name string, rows int, fake func() (*Record, error)) error) ([]string, error) {
 	d, err := splitDataset(template, "FakeRowsEach has no entry to draw; FakeRows draws the records of a template without one")
 	if err != nil {
@@ -96,6 +96,10 @@ func (f *Generator) FakeRowsEach(template string, each func(name string, rows in
 		return each(e.Name, e.Count, fake)
 	})
 }
+
+// A bench of three readers seated as the README's Go audience all ranked the name DeclaresDataset
+// first, over HasDataset, IsDataset and DatasetTemplate. Valid while no later bench of that
+// audience ranks another first.
 
 // DeclaresDataset reports whether template declares a "dataset", so [Generator.WriteEach] and
 // [Generator.FakeRowsEach] take it, and [Generator.Write] refuses it. err, which matches [ErrRun],

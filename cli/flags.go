@@ -95,8 +95,8 @@ func ParseRepeat(text string) (int, error) {
 // counts that key does. The run streams each render, so the count costs time, not memory.
 func parseRowCount(text string) (int, error) {
 	n, err := strconv.Atoi(text)
-	if err != nil || n < 0 || n > fejkdata.MaxRowCount {
-		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", fejkdata.MaxRowCount, text)
+	if err != nil || n < 0 || n > fejkdata.MaxRunRepeat {
+		return 0, fmt.Errorf("needs an integer from 0 to %d, got %q", fejkdata.MaxRunRepeat, text)
 	}
 	return n, nil
 }

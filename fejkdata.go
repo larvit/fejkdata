@@ -18,13 +18,17 @@ import (
 )
 
 // MaxRepeat caps a template's repeat, and caps the renders nested repeats multiply to
-// along any one path. It doesn't cap the rows of a run, as [MaxRowCount] does.
+// along any one path. It doesn't cap the rows of a run, as [MaxRunRepeat] does.
 const MaxRepeat = engine.MaxRepeat
 
-// MaxRowCount is the highest "repeat" that [Generator.Write] takes at the top of a template, and
+// A bench of three readers seated as the README's Go audience ranked the name MaxRunRepeat over
+// MaxRowCount, MaxRows and MaxTopRepeat. Two of the three ranked it first. Valid while no later
+// bench of that audience ranks another first.
+
+// MaxRunRepeat is the highest "repeat" that [Generator.Write] takes at the top of a template, and
 // [Generator.WriteEach] in an entry of its dataset. A JSON number is read as a float64, which
 // holds each whole number up to it exactly.
-const MaxRowCount = engine.MaxRowCount
+const MaxRunRepeat = engine.MaxRunRepeat
 
 // Fails to compile where uint is narrower than 64 bits: docs/decisions.md#64-bit-targets-only
 var _ [^uint(0)>>63 - 1]struct{}

@@ -179,7 +179,8 @@ code back.
 
 A consumer building with the old lowest Go breaks, so raising it is a major, though Go's own
 convention is a minor. Before 1.0.0 a minor may break anything, so a minor raises it whenever
-needed. The release that raises it edits each place that spells it: `go.mod`'s `go` line, the
+needed. Strict semver decides the size of that release; this decides that fejkdata raises it
+whenever needed, on no schedule. The release that raises it edits each place that spells it: `go.mod`'s `go` line, the
 Dockerfile's `LOWEST_GO_VERSION`, the `matchCurrentValue` of the rule in `renovate.json` that keeps
 Renovate off that ARG, and the README's `go get` and Development lines. Valid while fejkdata follows
 semver for the Go versions a consumer builds it with.
@@ -192,7 +193,8 @@ health.
 A tag pushed by hand is served by `go get` at once, so a tag whose commit lacks its heading is
 burnt, not fixed. The heading on a gate-passed `main` commit is the trigger instead, save for a patch
 CI cuts ("CI releases each update to what a release carries at once, as a fejkdata patch cut from
-the last release's tag"). Valid while `go get` serves a pushed tag at once.
+the last release's tag"). The principle leaves open which spelling owns a release, and who cuts
+its tag. Valid while `go get` serves a pushed tag at once.
 
 A heading is spelled `## Unreleased` or `## 0.5.0 - 2026-11-20`, without Keep a Changelog's
 brackets, which link to comparison URLs this changelog doesn't have. The tooling still reads the

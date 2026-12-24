@@ -36,7 +36,7 @@ func Of(template string, most int) string {
 // countOf is the count that text holds, or 0 where a run takes no such count.
 func countOf(text json.RawMessage) float64 {
 	var count float64
-	if json.Unmarshal(text, &count) != nil || count != math.Trunc(count) || count > fejkdata.MaxRowCount {
+	if json.Unmarshal(text, &count) != nil || count != math.Trunc(count) || count > fejkdata.MaxRunRepeat {
 		return 0
 	}
 	return count

@@ -63,7 +63,7 @@ with its replacement, and each removed path, column or flag.
 - `--emit` now sets keys of that `dataset`. `--emit T=N` sets the `repeat` of the entry `T`, `--emit T=N/P` its `per` too, and `--table T=target` the `table` of its `output`. So `--emit` takes a template on stdin that declares a `dataset`, and adds an entry the dataset doesn't hold as `{"format":"{/T}"}`. With no template on stdin, a run prints what it printed before. `--emit` beside a stdin template with no `dataset` is still refused.
 - `Generator.WriteEach(template, open)` writes a template that declares a `dataset`: it calls `open` with each entry's name and writes that entry's rows to the writer it gets. `Write` and `FakeRows` refuse such a template, and name `WriteEach` and `FakeRowsEach`.
 - Go: `DeclaresDataset(template)` reports whether a template declares a `dataset`, which `WriteEach` and `FakeRowsEach` take. Its error says what is wrong where a `dataset` isn't an object or a key other than `output` stands beside it.
-- Go: the constant `MaxRowCount` is the highest `repeat` a run takes, 9007199254740991.
+- Go: the constant `MaxRunRepeat` is the highest `repeat` a run takes, 9007199254740991.
 - `Generator.FakeRowsEach(template, each)` draws the records of a template that declares a `dataset`: it calls `each` with each entry's name, its number of rows and a function that returns the next record.
 - The npm package's `records` takes a template that declares a `dataset`, and returns each entry's rows by name: `{ customers: […], orders: […] }`. Its types follow the template where it is passed as an object.
 - The npm and Python packages' `render` takes a template that declares a `dataset`. Several entries in one text need `sql` or `pgcopy`.

@@ -2,7 +2,8 @@
 // syntax, puts each folder's children, gives each table its siblings, and then writes in, through
 // LoadFinds.Finish, the rest of what it found. A node's fields are unexported, so another package
 // changes a node only through its methods. A map or slice a method returns is the node's own,
-// not a copy, so a caller only reads it.
+// not a copy, so a caller only reads it. That keeps the node types and the reads over them in one
+// package, more than the seven files a level aims at.
 package tree
 
 import (
