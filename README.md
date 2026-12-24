@@ -2963,9 +2963,11 @@ docker compose run --rm --user root --entrypoint chown test -R "$(id -u):$(id -g
 
 Every pull request must pass `docker build .` before it can be merged. CI skips the build
 for a pull request that changes none of the files the build and its tests read, nor the
-workflow itself. Otherwise CI runs the build's two halves, the targets `latest` and
-`lowest-and-tooling`, on two runners. `latest` runs the format check, vet, the complexity
-check and the Go tests under the race detector, on the latest supported Go.
+workflow itself. Otherwise CI runs the build in three parts, the targets `latest-root`,
+`latest-packages` and `lowest-and-tooling`, on three runners. The first two use the latest
+supported Go. `latest-root` runs the root package's tests under the race detector.
+`latest-packages` runs the format check, vet, the complexity check and every other
+package's tests under the race detector.
 `lowest-and-tooling` runs vet and the Go tests without the race detector, on the lowest
 Go, which the Dockerfile's `LOWEST_GO_VERSION` names. That target also runs the release
 tooling's tests, the geo imports' tests, the Python package's tests against a binary built
@@ -3002,15 +3004,16 @@ Actions. The same check:
 docker compose run --rm vulncheck
 ```
 
-A pull request that changes a workflow or what a release packages also runs the Packages
-workflow as a dry run. The `packaging` line of the `changes` step in
-`.github/workflows/test.yml` lists those files. The dry run runs every Action a release
+A pull request that changes a workflow or what a release builds its packages from also runs
+the Packages workflow as a dry run. The `packaging` line of the `changes` step in
+`.github/workflows/test.yml` lists those files. It leaves out this README, the locale pages
+and the changelog, which the release archives only copy. The dry run runs every Action a release
 runs save `actions/deploy-pages` and `pypa/gh-action-pypi-publish`, with a token that can only read. It builds the binaries
 for every platform, the packages and the images, then the apt, dnf and apk repositories,
 signed with throwaway keys, and installs fejkdata from each repository. It builds the
 Python wheels too, runs `twine check --strict` over them and lists each one's size and files. It installs
-a wheel with pip and renders from it on every platform the wheels name: Linux with glibc and with musl, macOS
-and Windows, on amd64 and arm64. It packs the npm package, runs `npm publish --dry-run` over it and lists
+a wheel with pip and renders from it on Linux with glibc and with musl and on Windows, on amd64 and arm64, and
+on macOS on amd64. A release's run also does so on macOS on arm64, whose runner often never starts. It packs the npm package, runs `npm publish --dry-run` over it and lists
 its size and files. It doesn't publish
 any of them or read a repository secret, so it runs on a pull request from a fork too.
 The repository checks, locally:
