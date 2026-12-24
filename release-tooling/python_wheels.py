@@ -17,6 +17,9 @@ PLATFORMS = {
 	"windows_amd64": "win_amd64",
 	"windows_arm64": "win_arm64",
 }
+# The LicenseRef- id stands for DATA-LICENSES.md, which every wheel holds. A list of SPDX ids would be false the day a
+# table with a new licence ships, and several of the data's licences have no SPDX id. Goal 1.3.
+# Valid while the binary carries data under licences with no SPDX id.
 METADATA = """\
 Metadata-Version: 2.4
 Name: fejkdata

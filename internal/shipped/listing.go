@@ -24,7 +24,9 @@ const (
 	// KindsFile is the hand-written kinds and source of each category, and of each field that
 	// differs from its category.
 	KindsFile = "data-listing/kinds-and-sources.tsv"
-	// DocFile is the listing as Markdown.
+	// DocFile is the listing as Markdown. It is a page of its own that the README links and sums up,
+	// since the full table would crowd the README (goal 7). GitHub stops rendering a page at 500 KiB,
+	// where TestDataListingIsCurrent fails. Valid while the full table would crowd the README.
 	DocFile = "docs/shipped-paths.md"
 	// TypesFile is the listing as a TypeScript union of the paths, which the npm package ships.
 	TypesFile = "npm-package/shipped-paths.d.ts"
@@ -84,6 +86,8 @@ func readKinds(tsv []byte) (map[string]*kindRow, []string) {
 
 // invalidMistake is what is wrong where a path's kinds hold invalid and its path doesn't say it, or
 // the other way round, else "". A path says it when a dot or a hyphen cuts the word `invalid` from the path.
+// So who draws an invalid value has asked for one (goal 4). The rule checks the path's label, not what
+// its category's format reads. Valid while goal 4 ships an invalid value only under such a path.
 func invalidMistake(path string, kinds []string) string {
 	says := slices.Contains(strings.FieldsFunc(path, func(r rune) bool { return r == '.' || r == '-' }), invalidWord)
 	has := slices.Contains(kinds, invalidWord)

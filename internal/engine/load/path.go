@@ -124,7 +124,9 @@ func (p pathPos) more() bool { return len(p.tail) > 0 || p.fromRow }
 // compileStep takes the first step of at.tail from at.n, which must not be a choice, moves at past
 // it, and appends the step to steps: a field, or the route through a table. It returns steps
 // and never keeps them in w. CallerPathSteps hands it a buffer on its caller's stack, and a
-// buffer kept in w moves to the heap, which costs every draw an allocation.
+// buffer kept in w moves to the heap, which costs every draw an allocation. So the compiling walks
+// share this step and not one loop with a mode, and render's drawAcrossTables takes its state as
+// parameters. Goal 8. Valid while Go's escape analysis tracks a struct's fields as one.
 func (w *compiledPath) compileStep(at *pathPos, steps []tree.PathStep) ([]tree.PathStep, error) {
 	i := len(w.tail) - len(at.tail)
 	switch x := at.n.(type) {
@@ -272,7 +274,9 @@ func appendUnder(out []string, name string, ps []string) []string {
 }
 
 // tablePaths is a table's columns, then each table linked to it under its name: the
-// direct descents, a step at a time.
+// direct descents, a step at a time. A path may skip a table, as region.locality skips
+// municipality, but such a path is not listed: a chain of tables has one for every subsequence of
+// it, which would bury the direct one. Goal 5. Valid while a path may skip a table.
 func tablePaths(t *tree.Table, reachable bool) []string {
 	out := append([]string{""}, t.Rows().Header()...)
 	sort.Strings(out[1:])

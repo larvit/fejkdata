@@ -67,8 +67,9 @@ func Fake(s *drawstate.State, root *tree.Folder, path string) (string, error) {
 }
 
 // drawCallerPath walks a caller's path to the node it names, returning the rows its leaf renders in.
+// It walks the path once without drawing first, so a path that fails moves no seeded stream (goal
+// 12). Valid while that walk costs little against the draw it guards.
 func drawCallerPath(s *drawstate.State, root tree.Node, segments []string) (tree.Node, tree.Pins, error) {
-	// docs/decisions.md#a-path-is-walked-once-without-drawing-before-it-is-walked-for-real
 	var buf [16]tree.PathStep
 	steps, err := load.CallerPathSteps(root, segments, buf[:0])
 	if err != nil {

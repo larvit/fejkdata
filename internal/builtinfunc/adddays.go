@@ -14,6 +14,11 @@ import (
 
 // AddDaysName is the builtin whose date operand package fejkdata proves, since only that package
 // holds the nodes the operand reads.
+//
+// A day offset is a function of its own, so neither date nor calc changes meaning, and panels of
+// readers chose that. They chose the name over days, which reads as a count. It parses the text its operand printed, so the operand reads date or born calls in one
+// layout that ReadsBack. It doesn't read another adddays, whose result could pass year 9999. Goals 5
+// and 6.4. Valid while date and born are the only builtins that draw a date.
 const AddDaysName = "adddays"
 
 // MaxDays caps adddays' offset, so a date it reads, from year 1 to 9999, stays a time.Time.

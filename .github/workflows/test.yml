@@ -214,6 +214,9 @@ jobs:
     needs: [release, packages]
     # PyPI's trusted publishing doesn't take a reusable workflow, so the upload is a job here and not in packages.yml.
     # A tag cut before the Python package existed builds no wheel.
+    # The job holds no token: PyPI trusts this repository, this file and the environment pypi. PyPI allows a project
+    # 10 GB, so when releases near that, ask PyPI for more room or delete the oldest versions. Goal 1.3.
+    # Valid while trusted publishing doesn't take a reusable workflow.
     if: ${{ !cancelled() && needs.packages.result == 'success' && needs.packages.outputs.wheels == 'true' }}
     runs-on: ubuntu-26.04
     environment:

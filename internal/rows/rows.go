@@ -581,7 +581,9 @@ func (t *Rows[O]) ambiguous(sel string, rows []int) error {
 }
 
 // selectorSpelling is how a path writes a selected row, for messages: by key, or
-// by name inside its parent's row.
+// by name inside its parent's row. It writes from the table's own path, since a reference
+// can reach the table by a path that carries no selector, so the walk that reached it can't
+// tell where to write one. Goal 6. Valid while a reference may do so.
 func (t *Rows[O]) selectorSpelling(r int) string {
 	switch {
 	case t.keyIndex >= 0:
