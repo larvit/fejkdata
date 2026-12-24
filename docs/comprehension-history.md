@@ -3594,3 +3594,35 @@ Inherited architect, would restructure first:
 - Shape: `rowrun.go:13` `rowRun`: mirror-image name of `runrows.go`
 - Shape: `internal/engine/entry.go:54` `Fake`: "entry" means three things
 - Self-sufficiency: `internal/engine/doc.go:37` "Vocabulary": lacks the fence's own words
+
+## 2026-12-24T10:34:16Z, PR #682 at f71943f5, against 42a9dc9b
+
+Ruling: better
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Mid A | better | better | better | better | better |
+| Inherited architect | better | better | better | better | better |
+
+Mid A, decided by:
+
+- Locality: `internal/engine/pool/count.go:23` "poolCount": the names read so far are a field passed by value and returned in Pool; before, a shared list was mutated in place.
+- Navigation, Shape: `internal/engine/fence/unique.go:13` "checkUnique": the 870-line unique.go is a 28-line refusal, with the counting split into internal/engine/pool/.
+- Locality, Self-sufficiency: `internal/engine/tree/rowpick.go:27` "RowWalk.Take": what a path step does to a row is a named RowMove, stated once for rendering and counting.
+- Self-sufficiency: `internal/engine/calls.go:73` "drawCallerPath": the reason for walking the path twice is in the comment.
+- Self-sufficiency: `internal/engine/pool/doc.go:10` "Vocabulary": it defines the terms needed to follow the counting.
+- Locality: `internal/engine/record.go:230` "UniqueColumn.Weigh": it returns a WeighedColumn instead of changing its receiver and handing back a closure.
+- Locality: `internal/engine/sources.go:123` "AddRows": one call replaces two that had to run in order.
+- Navigation, Shape: `internal/runplan/runplan.go:19` "Entry": the older runplan.Emit shared its name with the public fejkdata.Emit.
+- Navigation: `childrows.go:1` "childrows.go": childrows.go, rowreader.go and calls.go say more about their contents than the older names.
+
+Inherited architect, decided by:
+
+- Navigation, Shape, Locality, Overall: `internal/engine/fence/unique.go:131` "poolCount.count": at the base, unique.go held the fence and the whole counting engine in 871 lines; now a "cannot count" symptom leads to a package and then a file.
+- Locality, Overall: `internal/engine/pool/namereads.go:62` "poolCount.after": name reads pass by value instead of through three ordered steps on a pointer, though after still relies on its call order.
+- Locality, Self-sufficiency, Overall: `internal/engine/tree/rowpick.go:27` "RowWalk.Take": the rule for what each path step does to the row is written once and used by render and count.
+- Locality: `uniquerows.go:146` "uniqueRows.refuse": it returns the warnings, so there is no second call that was only right after refuse had run.
+- Self-sufficiency, Overall: `internal/engine/pool/doc.go:10` "package pool vocabulary": pool, odds, certain, given, guide, descent and held are defined beside the code that uses them.
+- Self-sufficiency: `internal/engine/calls.go:76` "drawCallerPath": the comment says why the path is walked once without drawing.
+- Navigation: `childrows.go:18` "runOf.addRows": childrows.go and rowreader.go say which is which, where runrows.go and rowrun.go were easy to confuse.
+- Locality: `childrows.go:31` "engine.AddRows": one call replaces Add then WrittenBy.
