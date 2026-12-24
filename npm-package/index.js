@@ -102,9 +102,9 @@ async function open(options) {
 	answer(opened("check")());
 	return Object.freeze({
 		render: (template, options) => outcome((warnings) => render(opened("render"), template, options, warnings)),
-		fake: (path, options) => outcome(() => fake(opened("fake"), path, options)),
+		fake: (path, options) => outcome((warnings) => fake(opened("fake"), path, options, warnings)),
 		records: (template, options) => outcome((warnings) => records(opened("records"), template, options, warnings)),
-		paths: () => outcome(() => answer(opened("paths")()).paths),
+		paths: () => outcome((warnings) => answer(opened("paths")(), warnings).paths),
 	});
 }
 
@@ -168,12 +168,12 @@ function render(run, template, options, warnings) {
 	return answer(run(...drawArguments(seed, today), given(repeat), given(format), template), warnings).stdout;
 }
 
-function fake(run, path, options) {
+function fake(run, path, options, warnings) {
 	const { seed, today } = drawOptions(options);
 	if (typeof path !== "string") {
 		throw misuse("fejkdata: a path is a string, such as \"sv_SE.address.postal-code\"");
 	}
-	return answer(run(...drawArguments(seed, today), path)).value;
+	return answer(run(...drawArguments(seed, today), path), warnings).value;
 }
 
 const READ = { integer: BigInt, number: Number, boolean: (text) => text === "true", string: String };
@@ -207,7 +207,7 @@ function rowsOf({ names, types, values }) {
 
 function answer(done, warnings) {
 	for (const warning of done.warnings ?? []) {
-		warnings?.push(warning);
+		warnings.push(warning);
 	}
 	if (done.error) {
 		throw new FejkdataError(done.error, done.exitCode, done.kind);
