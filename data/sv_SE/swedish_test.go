@@ -71,19 +71,21 @@ func TestSwedishCompanyWeighsItsWordingsAsItsSourcesCountThem(t *testing.T) {
 	for _, w := range swedishCompanyWordings {
 		want[w.registered()] = units[w.form] * float64(w.count) / float64(swedishCompanyWordingsCountOfForm(w.form))
 	}
-	if len(company.Registered) != len(want) {
-		t.Errorf("company.json registers %d items, want %d", len(company.Registered), len(want))
-	}
 	for _, got := range company.Registered {
 		t.Run(got.Format, func(t *testing.T) {
-			weight, ok := want[moduletest.RegisteredForm{Format: got.Format, Legal: got.Legal}]
+			item := moduletest.RegisteredForm{Format: got.Format, Legal: got.Legal}
+			weight, ok := want[item]
 			if !ok {
-				t.Fatalf("the sources give no item of this format with legal %q", got.Legal)
+				t.Fatalf("legal %q: the sources give no such item, or company.json registers it twice", got.Legal)
 			}
+			delete(want, item)
 			if math.Abs(got.Weight-weight) > 0.0051 {
 				t.Errorf("weighs %v, want %.2f", got.Weight, weight)
 			}
 		})
+	}
+	for item := range want {
+		t.Errorf("company.json doesn't register %q with legal %q", item.Format, item.Legal)
 	}
 }
 
