@@ -4979,3 +4979,20 @@ Read most (opens and searches):
 - `internal/engine/fence/given.go` 8
 - `internal/engine/record.go` 8
 - `write.go` 8
+
+## Reading cost, chunk 047bcb3d1157, finished 2026-12-24T21:26:47Z
+
+64758 new input tokens before the first commit.
+
+## Reading cost, chunk 69d7b665b076, finished 2026-12-24T22:30:50Z
+
+56843 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `AGENTS.md` 2
+- `internal/engine/fence/idshape.go` 2
+- `internal/builtinfunc/builtins.go` 1
+- `internal/builtinfunc/idoperand.go` 1
+- `internal/engine/fence/idcompleted.go` 1
+- `internal/engine/fence/idoperand.go` 1
