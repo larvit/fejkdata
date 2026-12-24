@@ -23,7 +23,7 @@ var digitNeeds = map[builtinfunc.Need]struct {
 // proveIDCalls proves each id call of t: that each operand always prints what the call can use, and
 // that the text before the call is the text it completes.
 // An operand the load can't prove fails the load: a template that reads the wrong field would
-// otherwise load, write a short id or none into every row, and exit 0. Only a day counted from
+// otherwise load, write a short id or none into every row, and exit 0. Only a year counted from
 // today, a date the load doesn't see, loads unproven.
 func (p *valueProof) proveIDCalls(at mistakes.Place, t *tree.Template) error {
 	ops := t.Compiled().Ops()
