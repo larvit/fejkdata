@@ -2935,7 +2935,12 @@ docker compose run --rm --build npm-mutate
 
 This service mounts no source. `--build` builds the `npm-package-mutate` stage of the
 `Dockerfile` again, so the run holds the package and the tests as they are now. A full
-run makes about 200 changes and takes about 50 minutes.
+run makes about 200 changes, four at a time. To change only the lines a branch changed, name
+them, which takes about 15 seconds a change:
+
+```sh
+docker compose run --rm --build npm-mutate stryker run stryker.config.json --mutate index.js:35-59
+```
 
 Commands that rewrite source keep your file ownership when run with `--user`:
 

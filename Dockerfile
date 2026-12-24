@@ -121,6 +121,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -r
 RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.1.1
 COPY --from=npm-package-deno /usr/bin/deno /usr/local/bin/deno
 WORKDIR /npm-package
+# StrykerJS tests each change in a copy of the package under .stryker-tmp, and the tests read these two from the folder above the package.
+RUN mkdir .stryker-tmp && cp -r /README.md /testdata .stryker-tmp/
 ENV FEJKDATA_CLI=/fejkdata
 CMD ["stryker", "run", "stryker.config.json"]
 
