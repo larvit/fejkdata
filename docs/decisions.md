@@ -672,7 +672,7 @@ Valid while Renovate merges through GitHub's auto-merge, GitHub names a reusable
 
 2026-12-24, for the maintainer, who asked for a much faster gate; it replaces the decision of 2026-10-28 to keep Go's build and module caches between `main`'s runs. Serves code health.
 
-On 2026-10-28 warm caches took a pull request's Tests workflow from 2m31s to at most 1m53s. By 2026-12-24 the caches had grown: moving them took 175 s of a pull request's slowest job and 746 s of `main`'s, and saved about a minute of compiling.
+On 2026-10-28 warm caches took a pull request's Tests workflow from 2m31s to at most 1m53s. By 2026-12-24 the caches had grown: moving them took about 200 s of a pull request's slowest job and 746 s of `main`'s. Without them, that job took 321 to 547 s on a pull request in three runs, against 463 to 599 s in three runs with them.
 
 Valid while moving the caches takes longer than the compiling and testing they save.
 
