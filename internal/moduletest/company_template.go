@@ -7,7 +7,8 @@ import (
 	"testing"
 )
 
-// CompanyTemplate is a locale's company.json: a weighted pick of a legal form, each form with name shapes of its own.
+// CompanyTemplate is a company.json that picks a legal form by weight from registered, where each form
+// has name shapes of its own. en_US and nn_NO write theirs another way.
 type CompanyTemplate struct {
 	Format, Legal string
 	Registered    []RegisteredForm

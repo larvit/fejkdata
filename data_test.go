@@ -312,7 +312,8 @@ func TestShippedPersonNames(t *testing.T) {
 	})
 }
 
-// holdsAWeightedRegisterOfFemaleFirstNames wants common among the five female names the locale's table counts most.
+// holdsAWeightedRegisterOfFemaleFirstNames wants a table weighed by count, with 300 or more female names
+// and common among the five with the highest counts.
 func holdsAWeightedRegisterOfFemaleFirstNames(t *testing.T, locale, common string) {
 	t.Helper()
 	module := os.DirFS(filepath.Join("data", locale))
