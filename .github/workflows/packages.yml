@@ -204,7 +204,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-26.04-arm, macos-15-intel, macos-26, windows-2025, windows-11-arm]
+        # Only a release waits for macos-26: in a dry run its runner often never started, and GitHub cancelled the job after 15 minutes, which failed the gate.
+        runner: ${{ fromJSON(inputs.tag && '["ubuntu-26.04-arm", "macos-15-intel", "macos-26", "windows-2025", "windows-11-arm"]' || '["ubuntu-26.04-arm", "macos-15-intel", "windows-2025", "windows-11-arm"]') }}
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read

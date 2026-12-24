@@ -4,7 +4,6 @@
 	"commandRunner": {
 		"command": "node --test && deno test --no-check --no-lock --allow-net --allow-read --allow-import --allow-env=__STRYKER_ACTIVE_MUTANT__ load.deno.js"
 	},
-	"inPlace": true,
-	"concurrency": 1,
+	"concurrency": 4,
 	"reporters": ["clear-text", "progress-append-only"]
 }
