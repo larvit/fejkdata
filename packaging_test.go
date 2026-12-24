@@ -3,7 +3,9 @@ package fejkdata
 import (
 	"os"
 	"path"
+	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -11,33 +13,51 @@ import (
 var (
 	archiveFiles  = regexp.MustCompile(`(?m)^      - (?:src: )?(\S+)$`)
 	packagingPath = regexp.MustCompile(`packaging=\$\(changed ([^)]*)\)`)
+	codePath      = regexp.MustCompile(`code=\$\(changed ([^)]*)\)`)
+	// copiedMarkdown is what GoReleaser only copies into its archives. An edit can't break a release, so it starts no
+	// dry run. A removal can, so it must run these tests.
+	copiedMarkdown = []string{"README.md", "CHANGELOG.md", "docs/locales/*.md"}
 )
 
-func TestPackagingFilterCoversTheFilesAnArchiveShips(t *testing.T) {
+func TestEachFileAnArchiveShipsIsCheckedWhenItChanges(t *testing.T) {
 	goreleaser, err := os.ReadFile("release-tooling/goreleaser.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
 	archives, _, _ := strings.Cut(string(goreleaser), "\nchecksum:")
 	_, archives, _ = strings.Cut(archives, "    files:\n")
-	workflow, err := os.ReadFile(".github/workflows/test.yml")
-	if err != nil {
-		t.Fatal(err)
-	}
-	filter := packagingPath.FindStringSubmatch(string(workflow))
-	if filter == nil {
-		t.Fatal("test.yml sets no packaging= filter")
-	}
-	paths := strings.Fields(strings.ReplaceAll(filter[1], "'", ""))
+	dryRun, tests := testWorkflowPaths(t, packagingPath), testWorkflowPaths(t, codePath)
 	shipped := archiveFiles.FindAllStringSubmatch(archives, -1)
 	if len(shipped) < 4 {
 		t.Fatalf("found only %d archive files in goreleaser.yaml", len(shipped))
 	}
 	for _, m := range shipped {
-		if !coveredBy(m[1], paths) {
-			t.Errorf("an archive ships %s, which test.yml's packaging filter %v does not cover, so a change to it skips the Packages dry run", m[1], paths)
+		if !slices.Contains(copiedMarkdown, m[1]) {
+			if !coveredBy(m[1], dryRun) {
+				t.Errorf("an archive ships %s, which test.yml's packaging filter %v does not cover, so a change to it skips the Packages dry run", m[1], dryRun)
+			}
+			continue
+		}
+		if found, err := filepath.Glob(m[1]); err != nil || len(found) == 0 {
+			t.Errorf("an archive ships %s, which matches no file", m[1])
+		}
+		if !coveredBy(strings.TrimSuffix(m[1], "/*.md"), tests) {
+			t.Errorf("an archive ships %s, which test.yml's code filter %v does not cover, so removing it runs no test", m[1], tests)
 		}
 	}
+}
+
+func testWorkflowPaths(t *testing.T, filter *regexp.Regexp) []string {
+	t.Helper()
+	workflow, err := os.ReadFile(".github/workflows/test.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	match := filter.FindStringSubmatch(string(workflow))
+	if match == nil {
+		t.Fatalf("test.yml sets no filter matching %s", filter)
+	}
+	return strings.Fields(strings.ReplaceAll(match[1], "'", ""))
 }
 
 func coveredBy(file string, paths []string) bool {

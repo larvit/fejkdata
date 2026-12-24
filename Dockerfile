@@ -44,7 +44,7 @@ COPY --from=vulnerabilities /report.json /
 # The full image ships git, which patch_release's tests drive.
 FROM python:3.15.3 AS release-tooling
 COPY release-tooling/ /release-tooling/
-COPY .github/workflows/packages.yml /.github/workflows/packages.yml
+COPY .github/workflows/ /.github/workflows/
 COPY renovate.json /renovate.json
 COPY Dockerfile /Dockerfile
 COPY compose.yaml /compose.yaml
