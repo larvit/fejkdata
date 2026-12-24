@@ -228,12 +228,14 @@ the npm package's `records` and Go's `Emit.Count` take, may be any whole number 
 `int`.
 
 How large each render is stays what the data asked for: `{hex(1048576)}` repeated to the cap is a
-terabyte, loaded without complaint, and Go can't recover from a render that runs out of memory. A
-load can't tell whether a render will fit, as free memory depends on the machine and changes during
-a run. A fixed byte limit would refuse the same templates everywhere, but a render under it still
-might not fit, and every builtin would have to declare a width. So a template that loads may run out
-of memory (Lilleman auf Larv, 2026-12-24). Goal 6.4 is about what the data gets wrong, not about the
-memory a machine has free. Valid while no shipped data renders near a terabyte.
+terabyte, loaded without complaint. Go can't recover from a render that runs out of memory. A load
+can't tell whether a render will fit, as free memory depends on the machine and changes during a
+run, so a template that loads may run out of memory (Lilleman auf Larv, 2026-12-24). A fixed byte
+limit would refuse the same templates everywhere, but a render under it still might not fit. Checked
+at load, it needs every builtin to declare a width; checked during a render, it fails mid-render.
+`todo.md` item 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc settles how this reads beside goal 6.4 and the
+principle that a call returns every outcome. Valid while no shipped data renders near the 4 GB the
+npm package can address.
 
 ## 64-bit targets only
 

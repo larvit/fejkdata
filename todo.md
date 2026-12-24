@@ -14,6 +14,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc | 0.10.0 |  | question | **Decide whether the principle on a call's outcomes and goal 6.4 name running out of memory as their one exception.** | 1 | 2 | 2 | 3 | 2 | 6.4 by 1 | 4.2 |
 | 01a2a64f-8eb2-759a-a010-974ee403ea1b | 0.10.0 |  | owner | **Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.** | 1 | 1 | 1 | 1 | 1 | code health by 1 | 40.0 |
 | 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.9 |
@@ -84,6 +85,7 @@
 | 01a2849b-6c74-7780-9cc0-e61f64f248b8 | 0.11.0 |  | owner | **Draw every word of each locale's `word` tables from its dictionary, rude words included.** | 3 | 2 | 2 | 5 | 6 | 4.1 by 2, code health by 2 | 13.2 |
 | 01a2849b-6c74-7780-9cc0-e620edbb6529 | 0.11.0 | 01a2849b-6c74-7780-9cc0-e60dc621c13d |  | **Draw the codice fiscale's comune code from the comuni that `geo/IT` lists, so each code names a comune that exists.** | 3 | 2 | 2 | 5 | 4 | 4 by 4 | 12.7 |
 | 01a280a1-6fa8-749c-aa15-8905a6ba94e3 | 0.11.0 |  |  | **Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.** | 1 | 2 | 1 | 2 | 2 | 4.1 by 2 | 12.3 |
+| 01a2a9bb-c21c-7670-ae60-981c1344ce51 | 0.11.0 |  |  | **Say in the npm package's error that its WebAssembly ran out of memory.** | 2 | 2 | 2 | 4 | 2 | 6 by 2 | 11.2 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.8 |
 | 01a2849b-6c74-7780-9cc0-e621001da100 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.7 |
 | 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.9 |
@@ -364,6 +366,17 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
+
+### 01a2a9bb-c15c-77f1-9f6f-cdb0347737fc. Decide whether the principle on a call's outcomes and goal 6.4 name running out of memory as their one exception.
+
+The 0.10.0 release review's answers raised it. A template that loads may run out of memory in a render, which Go can't recover from, so that call doesn't return. The project principle in `AGENTS.md` that opens "A call of the Go library" says it never panics, "not even for a state the code can't recover from", and goal 6.4 says errors surface at load. A limit on a value's size wouldn't change that: a machine can hold less than any limit. Changing a principle or a goal is the human's.
+
+Recommendation: name the exception in both. The principle gains "Running out of memory is the one exception, since no code can return from it." Goal 6.4 gains "save running out of memory".
+
+Touches:
+- `AGENTS.md`: `## Project principles` (small)
+- `README.md`: `## Goals` (small)
+- `docs/decisions.md`
 
 ### 01a2a64f-8eb2-759a-a010-974ee403ea1b. Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.
 
@@ -1489,6 +1502,14 @@ A prose review of the sk_SK chunk (item 712) found two wrong claims in `data-lis
 Decide per row whether the claim is wrong before changing it: the `sex` table's own words and counts do come from the named source, so its rows stay. Then run `generate`, which rewrites `data-listing/paths.json` and `docs/shipped-paths.md` from the listing.
 
 Item 01a2849b-6c75-7224-b7a0-1d62ef57e448's Eurostat licence wording is out of scope here.
+
+### 01a2a9bb-c21c-7670-ae60-981c1344ce51. Say in the npm package's error that its WebAssembly ran out of memory.
+
+The 0.10.0 release review's answers raised it. Read from the code, not run: when the Go program in the WebAssembly runs out of memory it exits, the call gets no result, and `answer` in `npm-package/index.js` fails on reading it. `outcome` returns that as the error, so the caller reads a TypeError's text. A later call says that the Go program has already exited. Write the test first.
+
+Touches:
+- `npm-package/index.js`
+- `CHANGELOG.md`
 
 ### 01a2588e-7e79-748d-b1a9-f9f723e5e5fe. Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.
 
