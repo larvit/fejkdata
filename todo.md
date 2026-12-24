@@ -14,11 +14,14 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.10.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
+| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
+| 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
+| 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
+| 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0 | 0.10.0 |  |  | **Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.** | 3 | 2 | 1 | 4 | 5 | process health by 5 | 24.2 |
 | 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
-| 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.11.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
-| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.11.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
@@ -37,7 +40,6 @@
 | 01a2849b-6c74-7780-9cc0-e5f0b0680fae | 0.11.0 |  |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
 | 01a2849b-6c74-7780-9cc0-e5f13ecae4e4 | 0.11.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
 | 01a2849b-6c74-7780-9cc0-e5f2364c162f | 0.11.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
-| 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0 | 0.11.0 |  |  | **Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.** | 3 | 2 | 1 | 4 | 5 | process health by 5 | 24.2 |
 | 01a2849b-6c74-7780-9cc0-e5f3e0b2b896 | 0.11.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.1 |
 | 01a2849b-6c74-7780-9cc0-e5f4142ae3ab | 0.11.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.1 |
 | 01a2849b-6c74-7780-9cc0-e5f5ef3af4a5 | 0.11.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.1 |
@@ -368,34 +370,6 @@
 
 ## Details
 
-### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
-
-Lilleman auf Larv decided this on 2026-12-24, for 0.10.0, since a minor may still break. Today `{"format":"a","format":"b"}` loads and renders `b`, against goal 5.6: a template two people could read differently fails to load.
-
-Only the CLI refuses a repeated key, and only some in a dataset (`cli/dataset.go`); the library's `WriteEach` takes the last one. The load refuses it for every caller, so the CLI's own check goes. `--format` rewrites `output` and so drops a second one: keep that refused too, and test it. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
-
-Touches:
-- `internal/jsonvalue/jsonvalue.go`
-- `internal/jsonvalue/jsonvalue_test.go`
-- `cli/dataset.go`
-- `cli/dataset_test.go`
-- `README.md`: `## Data format` (small)
-
-### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
-
-Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
-
-This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
-
-### 01a2a202-677b-75c6-8c57-893788a798f8. Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.
-
-Found by a probe in the chunk of the item that weighs one name's reads together at load, and the same on `main` before it. With the tables of `oddsTables` in `unique_pool_count_test.go` (`mem` and `sib` under `grp`):
-
-- `{/mem as t}{t..grp.sib}{t..grp.sib.name}` and `{/mem..grp as t}{t.sib}{t.sib.name}` fail mid-render with `fejkdata: internal error: no row of sib is pinned` (`rows.Pins.MustRow`, reached from `renderEnv.at` through `namedPick.renderAt` and `readUnder`). The same two reads in the other order render. That breaks goal 6.4.
-- Where a row is pinned, the second read prints that row, not a newly drawn one: `{/mem[m2] as t}{t..grp.mem}{t..grp.mem.name}` prints only `m2 m2`. The load weighs a unique column of such reads as two draws (1.5 against 0.75 printed), so it judges the column too kindly.
-
-Done when both reads render in either order, the test compares them with seeded draws, and a unique column of them is weighed no kinder than render prints. Decide first, against the decision "`..` steps up to the parent row, and a step down after it draws afresh, or once per name's pick", which of the two the second read should print: the row the first read drew, or a new one.
-
 ### 01a2a9f8-7002-741f-92b9-75a4d968174b. Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.
 
 Of the last 12 failed runs of `Tests` on the loop's branches before 2026-12-24 22:30, 11 failed for one reason: the job `The Python wheel installs and renders on macos-26` was cancelled after 15 minutes without running a step. Every other job had passed. `gate` then fails, and `chunk-pr merge` needs a whole new run. Pull request #745, which changed one principle and one goal, needed four runs and 75 minutes to merge. Where the runner starts, the job takes 11 seconds.
@@ -428,6 +402,91 @@ Touches:
 - `.github/workflows/test.yml`
 - `README.md`: `## Development` (small)
 - `docs/decisions.md`
+
+### 01a2aa55-5c74-7770-ad0d-566c06232f23. Make the slowest engine tests draw no more than they need, so none takes over three seconds.
+
+Without the race detector, on 4 CPUs on 2026-12-25, the root package's 1,037 tests add up to 130 seconds, and ten of them to 74. These test the engine on tables of their own:
+
+- `TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt`: 23.3 seconds. It draws until a unique column runs out, for each of its cases.
+- `TestUniqueColumnCountsAndListsWhatSeededDrawsPrint`: 5.9 seconds, 300 random columns with 5,000 draws each.
+- `TestTickRowsKeepAscendingPastTwoHundredNinetyTwoYears`: 5.3 seconds, 107,000 rows. A start date close to the limit may need only a few.
+- `TestBuiltinRodneCisloDrawsItsSerialEvenly`: 3.3 seconds.
+
+For each, use smaller tables or fewer draws, or compute the expected odds, and keep the tolerance as tight as the draws allow. Seeded draws give one fixed result, so a smaller count can't make a test fail now and then. Show for each test that it still fails on the mistakes it was written for: run mutation tests on the code it covers before and after, and no mutant it killed may live.
+
+Touches:
+
+- `unique_pool_count_test.go`
+- `tick_test.go`
+- `rodnecislo_test.go`
+
+### 01a2aa55-5d44-7788-b95c-90add5f4670c. Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.
+
+lilleman, 2026-12-24, asked to merge them by force and fix any problem afterwards. #748, #749, #750 and #751 had no reviewer, and only #751 had a whole CI run before its merge. `main` passed CI with all four.
+
+Review their diffs as a chunk's are reviewed, and look at these first:
+
+- **`mutate` (#750):** `--cross-package` and `--schemata` replace `--integration`. One chunk's ten mutants were tested, and only its survivor was run again under the whole suite. Compare every verdict on one more chunk with at least ten mutants.
+- **The shared `gocache` volume (#750):** several worktrees now write one test map at once. Check that two runs side by side get right verdicts. Docker Compose also warns in each other worktree that the volume was created for another project.
+- **Setup time (#750):** a run on another chunk's code still took five minutes to measure coverage and map the tests, before any mutant.
+- **`npm-mutate` (#749):** four copies at a time gave the same eleven verdicts as one. Check the whole file once.
+
+Touches:
+
+- `compose.yaml`
+- `npm-package/stryker.config.json`
+- `README.md`: `## Development` (small)
+
+### 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0. Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.
+
+lilleman, 2026-12-25: we should think about whether all those paths and data tests need to run at all times, and whether a fixed, much faster check of the data and a test of the engine can prove together that it all works.
+
+They can, as three claims, each proven once:
+
+1. **The data is right.** A test reads the tables and templates and works out the answer from rows and weights, such as the share of companies with each legal form.
+2. **The engine draws as the weights say.** Tests on small tables of their own draw many times. They need no shipped data.
+3. **The two fit together.** Loading the whole tree proves each template, as the README's goals require of every module fejkdata ships, and each listed path then renders once.
+
+Measured on 2026-12-25 without the race detector: `CompanyIsANameThatMayCarryALegalForm` and `CompanyCarriesALegalFormAsOftenAsItsSourceCountsTheForm` take 19 of the 24 seconds of `data/lv_LV`. In the root package, `TestOnDemandRendersAsTheWholeLoad` takes 11 seconds and `TestListedPathsAllRender`, which draws each path 20 times, 5.
+
+- Start with the slowest tests, and stop where the next one saves under a second.
+- Every check that changes must still fail on a mistake planted in the data: a wrong weight, a missing row, a value of the wrong form, a broken reference. Where reading the data can't find such a mistake, keep the draws.
+- A national id's check digit, a date's range and other values a builtin computes are the engine's: test them there.
+
+Touches:
+
+- `internal/moduletest/`
+- `shipped_test.go`
+- `loading_test.go`
+- `data_test.go`
+
+### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
+
+Lilleman auf Larv decided this on 2026-12-24, for 0.10.0, since a minor may still break. Today `{"format":"a","format":"b"}` loads and renders `b`, against goal 5.6: a template two people could read differently fails to load.
+
+Only the CLI refuses a repeated key, and only some in a dataset (`cli/dataset.go`); the library's `WriteEach` takes the last one. The load refuses it for every caller, so the CLI's own check goes. `--format` rewrites `output` and so drops a second one: keep that refused too, and test it. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
+
+Touches:
+- `internal/jsonvalue/jsonvalue.go`
+- `internal/jsonvalue/jsonvalue_test.go`
+- `cli/dataset.go`
+- `cli/dataset_test.go`
+- `README.md`: `## Data format` (small)
+
+### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
+
+Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
+
+This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
+
+### 01a2a202-677b-75c6-8c57-893788a798f8. Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.
+
+Found by a probe in the chunk of the item that weighs one name's reads together at load, and the same on `main` before it. With the tables of `oddsTables` in `unique_pool_count_test.go` (`mem` and `sib` under `grp`):
+
+- `{/mem as t}{t..grp.sib}{t..grp.sib.name}` and `{/mem..grp as t}{t.sib}{t.sib.name}` fail mid-render with `fejkdata: internal error: no row of sib is pinned` (`rows.Pins.MustRow`, reached from `renderEnv.at` through `namedPick.renderAt` and `readUnder`). The same two reads in the other order render. That breaks goal 6.4.
+- Where a row is pinned, the second read prints that row, not a newly drawn one: `{/mem[m2] as t}{t..grp.mem}{t..grp.mem.name}` prints only `m2 m2`. The load weighs a unique column of such reads as two draws (1.5 against 0.75 printed), so it judges the column too kindly.
+
+Done when both reads render in either order, the test compares them with seeded draws, and a unique column of them is weighed no kinder than render prints. Decide first, against the decision "`..` steps up to the parent row, and a step down after it draws afresh, or once per name's pick", which of the two the second read should print: the row the first read drew, or a new one.
 
 ### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
 
@@ -658,30 +717,6 @@ Touches:
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
-
-### 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0. Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.
-
-lilleman, 2026-12-25: we should think about whether all those paths and data tests need to run at all times, and whether a fixed, much faster check of the data and a test of the engine can prove together that it all works.
-
-They can, as three claims, each proven once:
-
-1. **The data is right.** A test reads the tables and templates and works out the answer from rows and weights, such as the share of companies with each legal form.
-2. **The engine draws as the weights say.** Tests on small tables of their own draw many times. They need no shipped data.
-3. **The two fit together.** Loading the whole tree proves each template, as the README's goals require of every module fejkdata ships, and each listed path then renders once.
-
-Measured on 2026-12-25 without the race detector: `CompanyIsANameThatMayCarryALegalForm` and `CompanyCarriesALegalFormAsOftenAsItsSourceCountsTheForm` take 19 of the 24 seconds of `data/lv_LV`. In the root package, `TestOnDemandRendersAsTheWholeLoad` takes 11 seconds and `TestListedPathsAllRender`, which draws each path 20 times, 5. `TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt` tests the engine and takes 23.
-
-- Start with the slowest tests, and stop where the next one saves under a second.
-- Every check that changes must still fail on a mistake planted in the data: a wrong weight, a missing row, a value of the wrong form, a broken reference. Where reading the data can't find such a mistake, keep the draws.
-- A national id's check digit, a date's range and other values a builtin computes are the engine's: test them there.
-
-Touches:
-
-- `internal/moduletest/`
-- `shipped_test.go`
-- `loading_test.go`
-- `data_test.go`
-- `unique_pool_count_test.go`
 
 ### 01a2849b-6c74-7780-9cc0-e5f3e0b2b896. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
