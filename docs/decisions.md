@@ -228,12 +228,12 @@ the npm package's `records` and Go's `Emit.Count` take, may be any whole number 
 `int`.
 
 How large each render is stays what the data asked for: `{hex(1048576)}` repeated to the cap is a
-terabyte, loaded without complaint, and a render that runs out of memory ends the process, since Go
-can't recover from that. A load can't tell whether a render will fit, as free memory depends on the
-machine and changes during a run. A fixed byte limit would be the same everywhere, but wouldn't
-promise that a value under it fits. It would need every builtin to declare a width, and the harm
-lands on the author who wrote the template. Valid while no shipped data comes near a render that
-large.
+terabyte, loaded without complaint, and Go can't recover from a render that runs out of memory. A
+load can't tell whether a render will fit, as free memory depends on the machine and changes during
+a run. A fixed byte limit would refuse the same templates everywhere, but a render under it still
+might not fit, and every builtin would have to declare a width. So a template that loads may run out
+of memory (Lilleman auf Larv, 2026-12-24). Goal 6.4 is about what the data gets wrong, not about the
+memory a machine has free. Valid while no shipped data renders near a terabyte.
 
 ## 64-bit targets only
 
@@ -847,7 +847,7 @@ Valid while a name table loads whole. `todo.md` item 01a2849b-6c75-7224-b7a0-1d8
 - No flag gives name order: a second order is one more thing to learn.
 - A record draws its columns in name order, so moving a field moves only its column and a seed draws the same values.
 - A table has no fields in its JSON, so its columns follow the header of its TSV.
-- A key written twice in an object keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does, until `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 fails its load (Lilleman auf Larv, 2026-12-24).
+- Where a key written twice in an object loads, it keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does. The CLI refuses one in a dataset. `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 makes the load refuse every one (Lilleman auf Larv, 2026-12-24).
 - A struct that `FakeStruct` fills keeps name order inside the engine, which nobody sees.
 - `testdata/shipped_shape.txt` lists each shipped record's columns in the order it writes them, and the README's Versioning table calls a moved one a major.
 
