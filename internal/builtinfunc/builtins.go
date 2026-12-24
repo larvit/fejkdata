@@ -24,6 +24,9 @@ const (
 	maxDecimals = 1024
 )
 
+// everyArg is the operands of a builtin that reads each of its arguments.
+func everyArg(args []string) []string { return args }
+
 // builtins is the registry of {name(args)} functions. Derivations read the characters
 // emitted so far in the current expansion (place them after their payload);
 // samples read only the rng, and born also the date. A time-based id (uuid v7, ulid)
@@ -33,9 +36,6 @@ const (
 // A sample is named for what it emits and a transform for what it does: upper(2) is two letters and
 // uppercase(x) is x in upper case. One name for both would turn on whether the argument looks like a
 // number. Goal 5.6. Valid while only the look of an argument would tell a count from a value.
-// everyArg is the operands of a builtin that reads each of its arguments.
-func everyArg(args []string) []string { return args }
-
 var builtins = withTransforms(map[string]builtin{
 	"luhn":                         {calls: []string{"luhn()", "luhn(n)"}, arity: -1, checkArgs: luhnArg, prep: luhnPrep},
 	"mod11":                        {calls: []string{"mod11()"}, arity: 0, prep: derive(mod11Check)},

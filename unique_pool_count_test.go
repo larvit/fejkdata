@@ -967,7 +967,7 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 			}
 		})
 	}
-	if few, many := load(4), load(8); many > 8*few {
+	if few, many := load(8), load(16); many > 8*few {
 		t.Errorf("a format of 16 reads allocates %.0f times, and one of 8 reads %.0f times, want at most 8 times as many", many, few)
 	}
 }
@@ -1043,7 +1043,7 @@ func TestUniqueColumnWeighsManyReadsOfANamesFieldsOncePerPick(t *testing.T) {
 			}
 		})
 	}
-	if few, many := load(4), load(8); many > 4*few {
+	if few, many := load(8), load(16); many > 4*few {
 		t.Errorf("a format of 16 pairs of reads allocates %.0f times, and one of 8 pairs %.0f times, want at most 4 times as many", many, few)
 	}
 }
