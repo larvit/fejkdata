@@ -76,9 +76,10 @@ func TestBuiltinRodneCisloDrawsItsSerialEvenly(t *testing.T) {
 	t.Parallel()
 	for date, least := range map[string]int{"19680528": 880, "19300101": 950} {
 		f := emptyGenerator(43)
+		draw := drawOf(t, f, fmt.Sprintf(rodneCisloTemplate, date, "1"))
 		seen := map[string]bool{}
 		for range 20000 {
-			seen[rodneCisloOf(t, f, date, "1")[7:10]] = true
+			seen[draw()[7:10]] = true
 		}
 		if len(seen) < least {
 			t.Errorf("20000 numbers of %s drew %d of the 1000 serials, want at least %d", date, len(seen), least)
