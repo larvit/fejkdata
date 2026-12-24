@@ -228,13 +228,13 @@ the npm package's `records` and Go's `Emit.Count` take, may be any whole number 
 `int`.
 
 How large each render is stays what the data asked for: `{hex(1048576)}` repeated to the cap is a
-terabyte, loaded without complaint. Go can't recover from a render that runs out of memory. A load
-can't tell whether a render will fit, as free memory depends on the machine and changes during a
-run, so a template that loads may run out of memory, which goal 6.4 and the principle on a call's
-outcomes allow (Lilleman auf Larv, 2026-12-24). A fixed byte limit would refuse the same templates
-everywhere, but a render under it still might not fit. Checked at load, it needs every builtin to
-declare a width; checked during a render, it fails mid-render. Valid while no shipped data renders
-near the 4 GB the npm package can address.
+terabyte, loaded without complaint. Go can't recover from a render that runs out of memory. Free
+memory depends on the machine and changes during a run, so a load can't tell whether a render will
+fit. A template that loads may therefore run out of memory. Goal 6.4 and the principle on a call's
+outcomes allow that (Lilleman auf Larv, 2026-12-24). A fixed byte limit would refuse the same
+templates everywhere, but a render under it still might not fit. Checked at load, it needs every
+builtin to declare a width; checked during a render, it fails mid-render. Valid while no shipped
+data renders near the 4 GB the npm package can address.
 
 ## 64-bit targets only
 
@@ -815,7 +815,7 @@ Valid while the recalled tables hold names in use. A name a user reports as not 
 
 ## `pgcopy` escapes a NUL, and `csv`, `sql` and `tsv` write it as it is
 
-2026-11-26, the agent shipping item 566; kept 2026-12-17 by the agent. Goal 6.4: errors surface when the data loads, never mid-render.
+2026-11-26, the agent shipping item 566; kept 2026-12-17 by the agent. Goal 6.4: errors surface when the data loads, never mid-render, save running out of memory.
 
 PostgreSQL's text can't hold a NUL. `pgcopy` writes one as `\000`, which COPY refuses with an error naming the line; a raw NUL made `psql` cut the row short and load the next line glued to it. `sql` has no escape for a NUL, and checking each record would fail a run partway. A load can't refuse a NUL either, since `json` carries one and one draw is written in every format. No format drops or replaces one: `misc.edge-string-control` draws a NUL to test the program reading the output. The README says what `psql` does with one.
 
