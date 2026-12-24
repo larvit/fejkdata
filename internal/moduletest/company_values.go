@@ -14,7 +14,7 @@ import (
 var (
 	placeholder   = regexp.MustCompile(`\{([^{}]*)\}`)
 	notContaining = regexp.MustCompile(`^not containing '([^']*)'$`)
-	// The names a shape reads from a bound person, by the category that person.json draws each from.
+	// The category that person.json draws each name of a bound person from, by the reference a shape reads it with.
 	namesOfAPerson = map[string]string{"p.first": ".first-name", "p.last": ".last-name"}
 )
 
@@ -35,7 +35,7 @@ func (m Module) EachValueOfACompanyName(t *testing.T, check func(t *testing.T, r
 	}
 }
 
-// companyNameReferences returns what the name shapes read, except numbers and the binding of a person, which prints nothing.
+// companyNameReferences returns what the name shapes read, except numbers and the binding of a person, since a binding doesn't print anything.
 func (m Module) companyNameReferences(t *testing.T) map[string]bool {
 	t.Helper()
 	references := map[string]bool{}
