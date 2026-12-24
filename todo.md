@@ -367,20 +367,30 @@
 
 ### 01a2a64f-8eb2-759a-a010-974ee403ea1b. Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.
 
-Lilleman auf Larv approved this change to a project principle on 2026-12-24. In `AGENTS.md`, delete each sentence of the principle that opens "A template fails to load where a typed column's calc" after "Goal 6.1, which outranks goal 5.7 here." State what each said in the doc comment of its fence, under `internal/engine/fence/`. The setup's decision rules say a principle states one rule and holds no list of places.
+Lilleman auf Larv approved dropping the principle's list of places on 2026-12-24, since the setup's decision rules say a principle states one rule and holds no list of places.
+
+The principle is the one in `AGENTS.md` that opens "A template fails to load where a typed column's calc". Delete its last two sentences, on the digits before a `cpr`, `fnr` or `hetu` call and the text before `nir()`, and state each in the doc comment of its fence. The two sentences before them name what loads unproven: a `born` or `date` day counted from today, and the year `cpr` and `hetu` count back to. The opening rule reads as false without them. Replace them with one sentence that names no place, such as "What only a draw knows loads unproven", and ask the human to approve its wording.
 
 Touches:
 - `AGENTS.md`: `## Project principles` (small)
+- `internal/engine/fence/idshape.go`
+- `internal/engine/fence/idcompleted.go`
+- `internal/engine/fence/idoperand.go`
 
 ### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
 
 Lilleman auf Larv decided this on 2026-12-24, for 0.10.0, since a minor may still break. Today `{"format":"a","format":"b"}` loads and renders `b`, against goal 5.6: a template two people could read differently fails to load.
 
-The CLI already refuses a repeated key in a dataset (`cli/dataset.go`) and the library's `WriteEach` doesn't: drop the CLI's own check. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
+Only the CLI refuses a repeated key, and only in a dataset (`cli/dataset.go`); the library's `WriteEach` takes the last one. The load refuses it for every caller, so the CLI's own check goes. `--format` rewrites `output` and so drops a second one: keep that refused too, and test it. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
 
 Touches:
 - `internal/jsonvalue/jsonvalue.go`
+- `internal/jsonvalue/jsonvalue_test.go`
 - `cli/dataset.go`
+- `cli/dataset_test.go`
+- `README.md`: `## Data format` (small)
+- `CHANGELOG.md`
+- `docs/decisions.md`
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
