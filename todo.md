@@ -19,7 +19,7 @@
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
-| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
+| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: lift Locality so the counting and weighing of a unique column's values lives in an engine package of its own, each count takes its state as an argument and returns it, and it reads how a draw picks a row from the code that draws it.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 30.4 |
 | 01a283f9-06c7-77e0-99c2-b023328ed62e | 0.11.0 |  |  | **Move the weighing of a unique column out of `fence` into a package named for what it weighs, so `fence` holds only checks that refuse a template.** | 3 | 1 | 2 | 4 | 5 | code health by 3 | 30.0 |
 | 01a2849b-6c74-7780-9cc0-e5e68f2e9e93 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 27.7 |
@@ -433,25 +433,26 @@ Touches:
 - `docs/locales/is_IS.md`
 - `docs/locales/lv_LV.md`
 
-### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: lift Locality so load's slot placing, the name fence's routes and render follow one walk over a template's render edges, and a path's step layout is read by name, never by index.
+### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: lift Locality so the counting and weighing of a unique column's values lives in an engine package of its own, each count takes its state as an argument and returns it, and it reads how a draw picks a row from the code that draws it.
 
-The scoring run of PR #692 at 33447217 left Locality at 5.88, Shape at 6.63, Self-sufficiency at 6.75 and the overall at 6.25, under the floor of 7.0. Item 534 gave the pick-key rule, the scope rule and the proof facts one home each; the seats now name what still takes several files to believe. This item is one refactor of that area, not touch-ups. It changes no render output, no seed and no allocation count; the performance gate holds.
+The two scoring runs of PR #741 at fb05339f left Locality at 5.88 and 5.63, Shape at 6.00 and 5.88, Self-sufficiency at 6.88 and 6.63 and the overall at 6.50 and 6.38, under the floor of 7.0. All eight seats named the weighing code in `internal/engine/fence` as the hardest corner. This item is one refactor of that area, not touch-ups. It changes no render output, no seed, no refusal and no warning; the performance gate holds.
 
-Three seats named each of the first two; they are the item's core.
+1. **A package of its own.** `fence` holds load-time refusals, but about half of it counts and weighs values, which a run calls too. Move `unique.go`, `pickplan.go`, `weighing.go`, `given.go`, `odds.go`, `textlist.go`, `filtereddraw.go`, `fixedrow.go`, `clausecase.go` and `nametexts.go` out, checking first what the proofs left behind read of them. Split `unique.go` into the pool's count, the descent through linked tables and the row odds.
+   - `internal/engine/fence/unique.go:83` `WeighPool` and `:131` `poolCount.count`: the core of the counting engine in a file named unique.
+   - `internal/engine/fence/unique.go:672` `countRows`: several modes, one of which sets `readFixed`.
+2. **State passed, not saved and restored.** `poolCount` goes by value but writes to a `weighing` every copy shares.
+   - `internal/engine/fence/given.go:289` `poolCount.jointly`, with `splitOps` and `underEach`: `names.order` is cleared in three places and restored by hand, and `given` by a `defer` in another function than the one that sets it.
+   - `internal/engine/fence/clausecase.go:97` `weighsExactly`: its answer depends on what was counted before and on a budget spent elsewhere.
+   - `internal/engine/record.go:224` `UniqueColumn.Weigh`: returns a function and also writes `Paths` and `Repeats`; only a comment says a run calls it once.
+3. **One home for how a draw picks a row.** The counts restate what `render` and `rows` do, and only a rule in `AGENTS.md` ties them. Have both read one definition of when a step draws afresh, so a change to a draw is one edit. A path's step layout is read by name there, never by index.
+   - `internal/engine/fence/unique.go:188` `descentOf`: steps back two entries at a time.
+   - `internal/engine/fence/pickplan.go:122` `planOf`, `:234` `rowPicks`, `:257` `given.addsUp` and `:304` `tableHeld`: a hand-kept model of the renderer, with a magic level of -1 and a fallback spelled by a second argument.
+   - `internal/engine/fence/weighing.go:190` `nameRead.within`: index arithmetic with -1 sentinels.
+4. **Its words defined.** `internal/engine/doc.go:37` "Vocabulary" gains pool, odds, certain, given, guide, descent and held, and calls a fence what it then is. The README's Layout names the new package and `internal/mistakes`, which it leaves out today.
 
-1. **One walk, three readers.** Which reads a named pick keeps is decided at load, looked up at render and derived again by the name fence. The three walks are tied only by `tree.RenderEdges` and a warning in `internal/engine/tree/renderedge.go`, and only the panic in `PickSlots.Placed` holds load to render. Give the walk one home that the three call, so a change to how render reaches a child is one edit, and the agreement is the compiler's.
-   - `internal/engine/load/pickslots.go:47` `pickWalk.render`: the third copy of the render walk.
-   - `internal/engine/render/pick.go:113` `framesFrom` and `:162` `namedPick.readPath`: frames per scope filled lazily, indexed by slots the load numbered in another package.
-   - `internal/engine/fence/names/refusedrawnapart.go:45` `sharedDraw` and `refusefreshdraw.go:19` `refuseFreshDraw`: their verdicts must match what render does and what the load placed, and their kinds and the route model sit in sibling files.
-2. **A path's step layout, stated once.** `descentOf` and `nameRead.within` read a path by index (`steps[at-1].Down`, `at-2`, `shared-1`) and assume an order of steps that no type or doc near them states. Give the layout a type whose methods name each position, and state in `within`'s doc why its bound holds.
-   - `internal/engine/fence/unique.go:152` `descentOf`, with `parentDraw` and `drawAfter`.
-   - `internal/engine/fence/weighing.go:151` `nameRead.within`.
-3. **State that crosses packages out of sight.** Make each of these easier to read where the walk or the type above reaches it; leave it where they don't.
-   - `rowrun.go:92` `rowReader.redraw`: counters restored and set in a fixed order while workers draw ahead.
-   - `run.go:230` `drawer`: `drawstate.FixRow` pins a parent's row that `rows.Rows.Draw` reads silently.
-   - `internal/engine/render/path.go:64` `drawAcrossTables`: a two-state walk whose nil receiver doubles as "draw fresh".
+The seats also named these; take one only where the refactor already opens its file: `run.go:318` `runOf.dryLoaded`, whose `mistake` each path computes differently; the mirror-image names `rowrun.go` and `runrows.go`; `cli/dataset.go:137` `datasetOf`, which restates library refusals; and two stale comments, `internal/builtinfunc/reword.go:11`, which says package `fejkdata` renders `reword`, and `internal/engine/load/columnread.go:36`, which names a `checkNameReads` that doesn't exist.
 
-The seats also named these outside Locality; take one only where the refactor already opens its file: the near-anagram files `rowrun.go` and `runrows.go`, `internal/runplan/runplan.go:37` `Plan`'s nine maps, `internal/engine/tree/where.go` holding `ValueDraw`, which `unique` reads too, and `errReadRows`'s message naming a 512 MB limit that exists only under js/wasm.
+An earlier run, PR #692 at 33447217, aimed this item at the walk that `internal/engine/load/pickslots.go`, `internal/engine/render/pick.go` and `internal/engine/fence/names` each make over a template's render edges. No seat of the newer runs named it.
 
 ### 01a2849b-6c74-7780-9cc0-e5e542233f22. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
 

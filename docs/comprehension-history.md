@@ -3513,3 +3513,84 @@ Inherited architect, decided by:
 - Navigation: `internal/moduletest/locale.go:169` `ProveLocale`: the shared locale checks sit in one package, one file per category, so a failing check names its file.
 - Shape: `internal/engine/fence/unique.go:620` `filteredOdds`: the file holds the whole pool count and weighing and grew from 613 to 959 lines; it did not outweigh the gain in `data/`.
 - Locality: `internal/engine/fence/unique.go:773` `countRows`: `readFixed` reaches its caller only through an embedded weighing, and `WrittenBy`'s order in `internal/engine/sources.go:76` is what makes `RunWrote` true; this offsets the per-module expectations.
+
+## 2026-12-24T00:25:23Z, PR #741 at fb05339f
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7 | 5.5 | 6 | 6.5 | 6 |
+| Mid A | 7 | 6 | 6 | 7 | 6.5 |
+| Maintainability senior | 8 | 6 | 6.5 | 7 | 7 |
+| Inherited architect | 7 | 6 | 5.5 | 7 | 6.5 |
+| Mean | 7.25 | 5.88 | 6.00 | 6.88 | 6.50 |
+
+Junior A, hardest first:
+
+- Locality: `internal/engine/fence/given.go:289` `poolCount.jointly`: changes shared `weighing` state behind a value receiver
+- Self-sufficiency: `internal/engine/fence/pickplan.go:304` `given.tableHeld`: assumes the whole model of held row and steps
+- Shape: `internal/engine/fence/unique.go:83` `WeighPool`: the general weighing entry in a file named for uniqueness
+- Locality: `run.go:318` `runOf.dryLoaded`: `mistake` is computed differently on each path
+
+Mid A, hardest first:
+
+- Locality: `internal/engine/fence/given.go:289` `poolCount.jointly`: nothing states who owns the state between its calls
+- Self-sufficiency: `internal/engine/fence/pickplan.go:234` `poolCount.rowPicks`: several ways to return nil, one not in its doc
+- Navigation, Shape: `internal/engine/fence/unique.go:131` `poolCount.count`: the core of the counting engine sits under a file named unique
+- Self-sufficiency: `internal/engine/fence/weighing.go:190` `nameRead.within`: index arithmetic with -1 sentinels
+- Locality: `internal/engine/record.go:224` `UniqueColumn.Weigh`: overwrites exported fields, and only a comment says once
+
+Maintainability senior, hardest first:
+
+- Locality: `internal/engine/fence/given.go:289` `poolCount.jointly`: mutates the given, the names' order, the memo and budgets
+- Shape: `internal/engine/fence/pickplan.go:122` `planOf`: magic level -1 and a fallback spelled by a second argument
+- Shape: `internal/engine/fence/unique.go:131` `poolCount.count`: general pool counting in a file called unique
+- Self-sufficiency: `internal/engine/doc.go:37` "Vocabulary": holds none of the weighing's words
+- Self-sufficiency: `internal/builtinfunc/reword.go:11` `RewordName`: names the wrong package as its renderer
+
+Inherited architect, would restructure first:
+
+- Shape: `internal/engine/fence/unique.go:83` `WeighPool`: a package of proofs also counts and weighs pools
+- Locality: `runrows.go:17` `addRows`: a run changes the loaded tree
+- Locality: `cli/dataset.go:137` `datasetOf`: restates what the library refuses
+- Shape: `internal/runplan/runplan.go:16` `Emit`: one dataset entry under three names
+- Self-sufficiency: `cli/dataset.go:382` `isEntryMistake`: defers to a plan item
+
+## 2026-12-24T00:25:36Z, PR #741 rerun at fb05339f
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7.5 | 5.5 | 6 | 6.5 | 6.5 |
+| Mid A | 7 | 5.5 | 6 | 6 | 6 |
+| Maintainability senior | 8 | 6 | 6.5 | 7 | 7 |
+| Inherited architect | 7 | 5.5 | 5 | 7 | 6 |
+| Mean | 7.38 | 5.63 | 5.88 | 6.63 | 6.38 |
+
+Junior A, hardest first:
+
+- Locality: `internal/engine/fence/given.go:289` `poolCount.jointly`: saves, clears and restores shared fields by hand
+- Shape: `internal/engine/fence/pickplan.go:122` `planOf`: near-twin names, and a last return that means giving up
+- Locality: `internal/engine/fence/clausecase.go:97` `weighsExactly`: depends on what was counted before and on a budget
+- Shape: `internal/engine/fence/unique.go:672` `countRows`: several modes, one with a side effect
+
+Mid A, hardest first:
+
+- Locality: `internal/engine/fence/given.go:289` `poolCount.jointly`: writes look local and land in a shared `*weighing`
+- Self-sufficiency: `internal/engine/fence/pickplan.go:257` `given.addsUp`: no way to tell why the conditions are complete
+- Self-sufficiency: `internal/engine/fence/weighing.go:190` `nameRead.within`: level numbers with special values
+- Shape: `internal/engine/fence/unique.go:672` `countRows`: small helpers chain deeply
+
+Maintainability senior, hardest first:
+
+- Locality: `internal/engine/fence/pickplan.go:122` `planOf`: a hand-kept model of what the renderer does
+- Self-sufficiency: `internal/engine/fence/weighing.go:68` `weighing.recall`: "certain" is defined only in its last sentences
+- Shape: `internal/engine/fence/unique.go:83` `WeighPool`: the general count and odds engine in a file named unique
+- Locality: `run.go:318` `runOf.dryLoaded`: action across three layers
+- Locality: `internal/engine/record.go:224` `UniqueColumn.Weigh`: returns a function and writes exported fields
+
+Inherited architect, would restructure first:
+
+- Shape: `internal/engine/fence/unique.go:83` `WeighPool`: a package of load-time refusals that a run calls to weigh
+- Locality: `internal/engine/fence/unique.go:188` `descentOf`: restates how draws pick rows, tied to the renderer by nothing
+- Shape: `rowrun.go:13` `rowRun`: mirror-image name of `runrows.go`
+- Shape: `internal/engine/entry.go:54` `Fake`: "entry" means three things
+- Self-sufficiency: `internal/engine/doc.go:37` "Vocabulary": lacks the fence's own words
