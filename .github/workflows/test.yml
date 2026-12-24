@@ -64,27 +64,7 @@ jobs:
           persist-credentials: false
       - uses: docker/setup-buildx-action@v4
         id: buildx
-        with:
-          cleanup: false
-      - name: Go's build and module caches, kept by main's runs
-        if: github.event_name == 'push'
-        uses: actions/cache@v6
-        with: &go-caches
-          path: ${{ runner.temp }}/go-caches
-          key: go-caches-${{ matrix.target }}-${{ github.sha }}
-          restore-keys: go-caches-${{ matrix.target }}-
-      - name: Go's build and module caches from main's last run
-        if: github.event_name != 'push'
-        uses: actions/cache/restore@v6
-        with: *go-caches
-      - name: The caches into the Dockerfile's cache mount, and back out after a push
-        uses: reproducible-containers/buildkit-cache-dance@v3
-        with:
-          builder: ${{ steps.buildx.outputs.name }}
-          cache-map: '{"${{ runner.temp }}/go-caches": "/cache"}'
-          skip-extraction: ${{ github.event_name != 'push' }}
-          scratch-dir: ${{ runner.temp }}/buildkit-cache-dance
-          utility-image: busybox:1.38.0
+      # No Go cache between runs: moving it took longer than the compiling it saved, 175 s of a pull request's run and 746 s of main's.
       - name: The Dockerfile's ${{ matrix.target }} stage
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target '${{ matrix.target }}' .
       - name: The coverage profile out of the coverage stage
