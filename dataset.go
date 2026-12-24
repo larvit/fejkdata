@@ -101,10 +101,11 @@ func (f *Generator) FakeRowsEach(template string, each func(name string, rows in
 // first, over HasDataset, IsDataset and DatasetTemplate. Valid while no later bench of that
 // audience ranks another first.
 
-// DeclaresDataset reports whether template declares a "dataset", so [Generator.WriteEach] and
-// [Generator.FakeRowsEach] take it, and [Generator.Write] refuses it. err, which matches [ErrRun],
-// is what those two refuse about its shape: a "dataset" that is no object, or a key beside it
-// other than "output". It doesn't check the entries.
+// DeclaresDataset reports whether template declares a "dataset". [Generator.Write] refuses such a
+// template, and [Generator.WriteEach] and [Generator.FakeRowsEach] are the calls for one. err,
+// which matches [ErrRun], is what those two refuse about its shape: a "dataset" that is no object,
+// or a key beside it other than "output". It doesn't check the entries, or that the template names
+// the "output" that WriteEach needs.
 func DeclaresDataset(template string) (declared bool, err error) {
 	if declared, err = engine.DeclaresDataset(template); err != nil {
 		return declared, runError{fmt.Errorf("fejkdata: %w", err)}

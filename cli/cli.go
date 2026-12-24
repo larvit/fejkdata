@@ -48,7 +48,7 @@ table's row by key or name ({/table[KEY]}), and .. steps up from a row to the ro
 links to.
 
 Each {…} draws afresh, unless it reads a name. {/path as p} draws once, binds the pick
-to p and prints nothing, and every {p} and {p.field} reads that one pick, so values that
+to p and doesn't print anything, and every {p} and {p.field} reads that one pick, so values that
 belong together agree:
   DOCS#names
 
@@ -61,10 +61,10 @@ The whole template language:
 Writing a --data-path directory:
   DOCS#your-own-data
 
-Under --format text, the default, what you send is what renders, and COMMAND adds
-nothing: a format string keeps every byte, so echo's newline ends each render, and
+Under --format text, the default, what you send is what renders, and COMMAND doesn't
+add anything: a format string keeps every byte, so echo's newline ends each render, and
 printf '%s' sends none. -n joins renders with --separator, empty by default. A JSON
-object, array or string drops the whitespace around it, and null alone renders nothing;
+object, array or string drops the whitespace around it, and null alone doesn't render anything;
 42 or true alone is a format string, printed as written. An empty or blank stdin is a
 format string like any other, and renders as sent. A quoted heredoc, <<'EOF', passes $,
 a backslash or a quote as written.
@@ -115,8 +115,8 @@ renders only as an entry of a dataset.
                          exit: -n sets its repeat, --separator its separator, --format, --table
                          and --null-text its output, and --emit its dataset. Piped back in with no
                          such flag, it renders the same for one seed and day
-  -n, --repeat N         render the template N times, 0 to MAXROWS (default 1); 0 prints
-                         nothing, [] under --format json, or the header under --format csv or tsv;
+  -n, --repeat N         render the template N times, 0 to MAXROWS (default 1). With 0, a run prints
+                         [] under --format json, the header under csv or tsv, else no text;
                          where stdin is a JSON object, -n, --separator and --format replace the
                          repeat, separator and output it holds
   -s, --seed N           same seed, date, data and versions: identical output (default: a random seed)
