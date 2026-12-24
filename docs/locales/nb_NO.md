@@ -49,7 +49,7 @@ active units of it on 2026-10-22: sole proprietorship (ENK), limited company (AS
 KS. An ENK's name has no abbreviation after it, and the others end in theirs, such as `Nordicvik Holding AS`.
 `nb_NO.company.as` draws only a limited company, and `.enk`, `.da`, `.sa`, `.ans`, `.asa` and `.ks` each draw their
 form. Bind a company to read its abbreviation from the same pick: `{/nb_NO.company as c}{c.legal}` prints the
-`AS` of `Nordicvik Holding AS`, and nothing for an ENK.
+`AS` of `Nordicvik Holding AS`, and doesn't print anything for an ENK.
 
 A name has a shape that the register's names of its form have, such as a coined word and a trade word, or a
 last name and a trade word, in the proportions the register has them. A last or first name is drawn from

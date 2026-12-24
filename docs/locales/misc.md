@@ -97,7 +97,7 @@ and selects by either spelling.
 `misc.port` is the TCP assignments, rendering the number a port field holds with the
 IANA `service` beside it, and selecting by number alone. A draw spans the whole
 register, so pin `misc.port[443]` where a fixture needs a port a reader recognises;
-it stops at 49150, IANA assigning nothing above, so an ephemeral source port is
+it stops at 49150, since IANA doesn't assign anything above it, so an ephemeral source port is
 `{int(49152,65535)}`.
 `misc.tld` is the root zone's delegated TLDs, keyed with the leading dot
 `misc.territory.tld` already carries, `.se`. Its `type` is the register's —
@@ -110,7 +110,7 @@ a fixture needs one a reader recognises.
 writes, `err` and `info`, keyed by the numerical code a PRI encodes and selectable by
 either, so `misc.loglevel[3]` and `misc.loglevel[err]` are one row.
 `misc.loglevel.severity` is the name RFC 5424 spells, `Error` beside `err`; it
-selects nothing, the code and the keyword do.
+doesn't select anything; the code and the keyword do.
 
 ## Territories
 

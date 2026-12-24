@@ -18,4 +18,4 @@ A fixed number is under area code 018, Åland's, with a subscriber number of 5 t
 
 ## Åland henkilötunnus
 
-`sv_AX.henkilotunnus` is `fi_FI.henkilotunnus`, drawn with the individual numbers 900 to 999, which DVV issues to no one: see [`fi_FI`](fi_FI.md#henkilötunnus).
+`sv_AX.henkilotunnus` is `fi_FI.henkilotunnus`, drawn with the individual numbers 900 to 999, which DVV doesn't issue to anyone: see [`fi_FI`](fi_FI.md#henkilötunnus).

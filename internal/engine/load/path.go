@@ -124,9 +124,10 @@ func (p pathPos) more() bool { return len(p.tail) > 0 || p.fromRow }
 // compileStep takes the first step of at.tail from at.n, which must not be a choice, moves at past
 // it, and appends the step to steps: a field, or the route through a table. It returns steps
 // and never keeps them in w. CallerPathSteps hands it a buffer on its caller's stack, and a
-// buffer kept in w moves to the heap, which costs every draw an allocation. So the compiling walks
-// share this step and not one loop with a mode, and render's drawAcrossTables takes its state as
-// parameters. Goal 8. Valid while Go's escape analysis tracks a struct's fields as one.
+// buffer kept in w moves to the heap, which costs every draw an allocation. Go's escape analysis
+// tracks a struct's fields as one, so don't merge the path walks into one struct and a loop with a
+// mode: what one walk leaks would move the others' buffers to the heap. For the same reason
+// render's drawAcrossTables takes its state as parameters. Goal 8. Valid while the analysis does so.
 func (w *compiledPath) compileStep(at *pathPos, steps []tree.PathStep) ([]tree.PathStep, error) {
 	i := len(w.tail) - len(at.tail)
 	switch x := at.n.(type) {

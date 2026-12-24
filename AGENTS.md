@@ -89,9 +89,9 @@ In [docs/decisions.md](docs/decisions.md):
 - Options and fields share one namespace
 - `{a|b}` stays beside nested choices
 - A struct tag is a template by its shape
-- The CLI renders exactly the template on its stdin, and adds nothing
+- The CLI renders exactly the template on its stdin, and doesn't add anything
 - The CLI reads only the library's public API
-- A template that does not compile is misuse (exit 2), including a reference that resolves to nothing, save a lone reference under the CLI's `--format` until item 01a2849b-6c75-7224-b7a0-1d68c9929b60
+- A template that does not compile is misuse (exit 2), including a reference that doesn't resolve to anything, save a lone reference under the CLI's `--format` until item 01a2849b-6c75-7224-b7a0-1d68c9929b60
 - Whitespace around a JSON object, array, string or null is dropped, and a bare number or boolean is a format string
 - The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 - A shipped package's folder spells its namespace, its Go name is that namespace in lower case without separators, and its manifest mounts it with `namespace`
