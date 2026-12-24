@@ -9,8 +9,9 @@ import (
 )
 
 // checkIDCompleted refuses the id call ops[i] where the text before it, which ops[:i] print and the
-// call completes, is not proven to be what builtinfunc.Completes says the call needs. A render
-// hands a call the text of its own template alone, so the proof starts from that template's ops.
+// call completes, is not proven to be what builtinfunc.Completes says the call needs, such as the
+// digits before a cpr, fnr or hetu call. A render hands a call the text of its own template alone, so
+// the proof starts from that template's ops.
 func checkIDCompleted(ops []tree.Op, i int) error {
 	if ops[i].Token().Kind != grammar.BuiltinCall {
 		return nil
@@ -31,7 +32,7 @@ func checkIDCompleted(ops []tree.Op, i int) error {
 	return nil
 }
 
-// checkNIRCompleted refuses text that may take a shape nir() cannot complete.
+// checkNIRCompleted refuses text not proven to end in the thirteen characters a nir() call completes.
 func checkNIRCompleted(before []tree.Op, seen map[any]bool) error {
 	for _, shape := range (shapeProof{seen: seen, done: map[tree.Node][]string{}}).ops(before) {
 		if why := builtinfunc.NIRUnproven(shape); why != "" {
