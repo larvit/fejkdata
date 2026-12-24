@@ -723,7 +723,7 @@ out. Valid while goal 5 stands.
 
 Goal 5.2 keeps `{d},{d}` as two draws, so several different values of one path take a spelling of their
 own, and goal 5 asks that it be easy to write and read. A panel of four readers all counted members
-from 1, and read `pick` as allowing repeats and `take` as the first rows; For a member, two chose
+from 1, and read `pick` as allowing repeats and `take` as the first rows. For a member, two chose
 `{t[1]}`, the most of any spelling. For the joined form, two chose `joined ','`, also the most. On a name bound by `unique`, `[k]` is always a member and
 never a selector's key, since such a name refuses every other tail.
 

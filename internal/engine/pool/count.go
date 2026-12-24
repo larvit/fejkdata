@@ -17,9 +17,9 @@ import (
 // and a run that asks for too many of them stops at the row it cannot make different.
 //
 // A poolCount is how one read reaches the node it counts, and what the count depends on beside the
-// node. It is passed by value: of gives the count of a read a poolCount of its own. A count returns
-// the reads of names it made in its Pool, and after gives the parts printed next a poolCount that
-// holds them. What the reads of one count share is the weighing, which every copy points to.
+// node. It is passed by value: p.of returns the poolCount that a read is counted with. A count
+// returns, in its Pool, the reads of names it made, and p.after returns the poolCount for the
+// parts printed next, which holds those reads. What the reads of one count share is the weighing, which every copy points to.
 type poolCount struct {
 	*weighing
 	// pinned is set where the read counted pins its row through a selector or "..", its own or

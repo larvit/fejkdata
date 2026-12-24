@@ -16,7 +16,8 @@ import (
 // MaxRepeat caps a repeat, and caps the renders nested repeats multiply to along any one path.
 const MaxRepeat = load.MaxRepeat
 
-// MaxRunRepeat is the most rows a run counts.
+// MaxRunRepeat is the highest "repeat" a run takes, at the top of its template or in an entry of
+// its dataset.
 const MaxRunRepeat = load.MaxRunRepeat
 
 // parseCallerPath strips the / a caller's path may start with and splits the path.

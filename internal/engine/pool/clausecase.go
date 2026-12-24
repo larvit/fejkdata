@@ -83,8 +83,9 @@ func clauseReads(d *tree.ValueDraw) []*tree.Read {
 	return reads
 }
 
-// readInClause is a as a read a clause makes, with work as its clauseWork. It is none where a's name
-// is bound to a filtered draw, whose texts are never a pick to weigh reads together under.
+// readInClause returns a as a read that a clause makes, with work as its clauseWork. It returns
+// none where a's name is bound to a filtered draw, whose texts are never a pick to weigh reads
+// together under.
 func readInClause(a tree.Read, work int) nameReads {
 	if a.Named().Values() != nil {
 		return nil

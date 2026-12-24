@@ -9,7 +9,7 @@
 // tree, and neither imports the other. pool counts and weighs the values a node prints, and
 // imports load, whose list of a name's texts it reads. It is no part of fence, since a run weighs
 // its unique columns too. fence imports load, since its fences walk the graph load built, read its
-// names and compile a path as it does, and pool, whose count refuses a unique column. fence/names
+// names and compile a path as it does, and pool, whose count it reads to refuse a unique column. fence/names
 // holds the rules that refuse a read of a name, since no other fence reads the walk they share.
 // engine imports them all, and the root imports engine and tree, never a stage. imports_test.go
 // lists what each package may import. This cut is valid while the root holds no stage.

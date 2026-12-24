@@ -6,8 +6,8 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// pickRow pins the row of t that move picks. A move that picks none, or keeps the row pinned, draws
-// nothing.
+// pickRow pins the row of t that move picks. A move that picks none, or keeps the row pinned, doesn't
+// draw anything.
 func pickRow(t *tree.Table, s *drawstate.State, st tree.PathStep, move tree.RowMove, pins *tree.Pins) {
 	switch move {
 	case tree.SelectsRow:

@@ -29,8 +29,9 @@ const (
 	givenRow                  // the row a given holds, or the parent row of that row: weighed as selected
 )
 
-// descentOf is how picks pick the row of their leaf: each draw under a parent row adds the
-// generations of its step down to the first row that no step down leads to.
+// descentOf returns the descent of picks: the first row, which no step down leads to, and up, the
+// generations that the draws under a parent row step down from it. A selector, a draw over a whole
+// table or a step up starts a new descent.
 func descentOf(picks []tree.RowPick) descent {
 	var d descent
 	for i, p := range picks {

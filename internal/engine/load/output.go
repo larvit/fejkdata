@@ -37,7 +37,8 @@ var outputSettings = map[string][]string{
 	"tsv":    nil,
 }
 
-// MaxRunRepeat is the most rows a run counts. A repeat is read as a float64, which holds every
+// MaxRunRepeat is the highest "repeat" a run takes, at the top of its template or in an entry of
+// its dataset. A repeat is read as a float64, which holds every
 // whole number up to it exactly and rounds some above it to another count.
 const MaxRunRepeat = 1<<53 - 1
 

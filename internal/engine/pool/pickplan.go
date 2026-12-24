@@ -45,8 +45,9 @@ func (p poolCount) pickBudget(n tree.Node, reads nameReads) int {
 	return min(maxPicks, max(1, maxClauseWork/max(1, work)))
 }
 
-// readsUnderPicks is those of reads, the reads of names n makes, that it makes in what splitOps counts under each pick of the
-// names that a plan may weigh together: those that two reads or more read, one of which prints.
+// readsUnderPicks returns those of reads, the reads of names n makes, that are made in what
+// splitOps counts per pick. splitOps counts per pick of the names a plan may weigh together:
+// those that two reads or more read, where one of them prints.
 func (p poolCount) readsUnderPicks(n tree.Node, reads nameReads) nameReads {
 	if !slices.ContainsFunc(reads, func(read nameRead) bool { return read.inClause }) {
 		return nil
