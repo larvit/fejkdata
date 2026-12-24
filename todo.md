@@ -18,6 +18,7 @@
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.11.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
+| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.11.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
@@ -36,6 +37,7 @@
 | 01a2849b-6c74-7780-9cc0-e5f0b0680fae | 0.11.0 |  |  | **Add `it_IT.phone`, drawn from Italy's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
 | 01a2849b-6c74-7780-9cc0-e5f13ecae4e4 | 0.11.0 |  |  | **Add `fr_LU.phone`, drawn from Luxembourg's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
 | 01a2849b-6c74-7780-9cc0-e5f2364c162f | 0.11.0 |  |  | **Add `kl_GL.phone`, drawn from Greenland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
+| 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0 | 0.11.0 |  |  | **Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.** | 3 | 2 | 1 | 4 | 5 | process health by 5 | 24.2 |
 | 01a2849b-6c74-7780-9cc0-e5f3e0b2b896 | 0.11.0 |  |  | **Add `is_IS.company`, `is_IS.email` and `is_IS.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.1 |
 | 01a2849b-6c74-7780-9cc0-e5f4142ae3ab | 0.11.0 |  |  | **Add `de_AT.company`, `de_AT.email` and `de_AT.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.1 |
 | 01a2849b-6c74-7780-9cc0-e5f5ef3af4a5 | 0.11.0 |  |  | **Add `nl_BE.company`, `nl_BE.email` and `nl_BE.date`.** | 1 | 2 | 1 | 2 | 3 | 1 by 1, 3.1 by 3 | 20.1 |
@@ -410,6 +412,23 @@ Touches:
 - `.github/workflows/packages.yml`
 - `README.md`: `## Development` (small)
 
+### 01a2aa4e-2103-7644-817f-6a17bb2b0167. Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.
+
+Measured on 2026-12-25 on 4 CPUs, from an empty build cache: the whole suite takes 101 seconds without the race detector, compiling included, and all tests pass. With it, CI's `latest` job took 436 seconds on 2026-12-24. The detector makes `TestModule` of `data/sv_SE`, `data/lv_LV` and `data/lt_LT` take 45 to 52 seconds instead of 8 to 9.
+
+The detector finds nothing in code that runs in one goroutine. Shipped code starts goroutines only in `rowreader.go`, and shares state through the locks in `fejkdata.go`, `run.go`, `uniquerows.go` and `internal/rows/rows.go`. Of the tests, only `shipped_test.go`, `shipped_data_test.go` and `cli/cli_test.go` start goroutines themselves.
+
+- A pull request runs every test without the detector, and with it the tests that reach that code, picked so that a new test or a new goroutine can't be left out unnoticed, such as by a check that fails where a file starts a goroutine or takes a lock and no test run with the detector reaches it.
+- The pull request that cuts a release runs every test with the detector. Item 01a2a9f8-7002-741f-92b9-75a4d968174b makes that pull request run the full builds, so this one joins them.
+- Show that the picked tests catch a race: remove each lock in turn, and the detector must report it.
+
+Touches:
+
+- `Dockerfile`
+- `.github/workflows/test.yml`
+- `README.md`: `## Development` (small)
+- `docs/decisions.md`
+
 ### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
 
 On 2026-12-16 the `npm-package-lowest` stage, Node 22.3.0, printed test 56 of 178 and then nothing for 33 minutes, until the run was cancelled. The job normally takes 6 minutes. The stage passed locally in 55 s and on the rerun, so the cause is unknown.
@@ -639,6 +658,30 @@ Touches:
 - `DATA-LICENSES.md`: `new sections at the end` (small)
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
 - `README.md`: `counts and lists` (small)
+
+### 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0. Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.
+
+lilleman, 2026-12-25: we should think about whether all those paths and data tests need to run at all times, and whether a fixed, much faster check of the data and a test of the engine can prove together that it all works.
+
+They can, as three claims, each proven once:
+
+1. **The data is right.** A test reads the tables and templates and works out the answer from rows and weights, such as the share of companies with each legal form.
+2. **The engine draws as the weights say.** Tests on small tables of their own draw many times. They need no shipped data.
+3. **The two fit together.** Loading the whole tree proves each template, as the README's goals require of every module fejkdata ships, and each listed path then renders once.
+
+Measured on 2026-12-25 without the race detector: `CompanyIsANameThatMayCarryALegalForm` and `CompanyCarriesALegalFormAsOftenAsItsSourceCountsTheForm` take 19 of the 24 seconds of `data/lv_LV`. In the root package, `TestOnDemandRendersAsTheWholeLoad` takes 11 seconds and `TestListedPathsAllRender`, which draws each path 20 times, 5. `TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt` tests the engine and takes 23.
+
+- Start with the slowest tests, and stop where the next one saves under a second.
+- Every check that changes must still fail on a mistake planted in the data: a wrong weight, a missing row, a value of the wrong form, a broken reference. Where reading the data can't find such a mistake, keep the draws.
+- A national id's check digit, a date's range and other values a builtin computes are the engine's: test them there.
+
+Touches:
+
+- `internal/moduletest/`
+- `shipped_test.go`
+- `loading_test.go`
+- `data_test.go`
+- `unique_pool_count_test.go`
 
 ### 01a2849b-6c74-7780-9cc0-e5f3e0b2b896. Add `is_IS.company`, `is_IS.email` and `is_IS.date`.
 
