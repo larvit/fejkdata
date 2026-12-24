@@ -17,8 +17,8 @@ import (
 
 // InputValue reads an inline template as the value load.Compile takes: the JSON object, array, string
 // or null it holds, the whitespace around it dropped, or else the input itself as a format string,
-// a bare number or boolean among them. An object that writes a key twice is err, beside the value
-// that keeps each such key's last.
+// a bare number or boolean among them. Where an object writes a key twice, err names the key, and
+// the value is still returned, holding the last value written for that key.
 func InputValue(input string) (jsonvalue.Value, error) {
 	raw, err := jsonvalue.Decode([]byte(input))
 	var repeated *jsonvalue.RepeatedKey
@@ -76,8 +76,8 @@ type Run struct {
 // Dataset is the records one run writes together, as a template's "dataset" declares them.
 type Dataset = load.Dataset
 
-// SplitDataset reads input as a template that declares a dataset. declared is false, with no
-// error, where it declares none.
+// SplitDataset reads input as a template that declares a dataset, and declared reports whether it
+// does. One that declares none is no error, unless it writes a key twice.
 func SplitDataset(input string) (d Dataset, declared bool, err error) {
 	v, err := InputValue(input)
 	if err != nil {
