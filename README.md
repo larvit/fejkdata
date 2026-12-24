@@ -421,8 +421,8 @@ bytes for one `--seed` and `--today`. `--seed`, `--today`, `-d`, `--no-shipped-d
 `--out-dir` don't set a key, so give them again.
 
 `--print-template` doesn't load any data, so it prints a template that names a path no module
-ships, and the run that follows refuses it. It does refuse a template that writes a key twice, or
-a `dataset` of the wrong shape.
+ships, and the run that follows refuses it. It does refuse a template that writes a key twice, one
+whose `dataset` isn't an object, and one with a key other than `output` beside `dataset`.
 
 ### For coding agents
 

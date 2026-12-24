@@ -337,7 +337,7 @@ func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader,
 	return nil, flagError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
 }
 
-// trimmedStdin is stdin without the whitespace around it, and empty where there is none.
+// trimmedStdin is stdin without the whitespace around it, or empty where stdin is nil.
 func trimmedStdin(stdin io.Reader) (string, error) {
 	if stdin == nil {
 		return "", nil

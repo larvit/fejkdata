@@ -98,9 +98,9 @@ func (o object) text() string {
 	return "{" + strings.Join(parts, ",") + "}"
 }
 
-// declaresDataset reports whether template declares a "dataset". It refuses what
-// fejkdata.DeclaresDataset does, which the CLI asks before any flag sets a key, since that could
-// drop one of a key written twice.
+// declaresDataset reports whether template declares a "dataset", and fails where
+// fejkdata.DeclaresDataset does. The CLI calls it before any flag sets a key, since setting a key
+// could drop one value of a key written twice.
 func declaresDataset(template string) (bool, error) {
 	declared, err := fejkdata.DeclaresDataset(template)
 	if err != nil {
@@ -115,8 +115,6 @@ func declaresDataset(template string) (bool, error) {
 // its name where the dataset holds none. --table <entry>=<target> sets the table in the entry's
 // own "output", and --format and --null-text set the top "output". entries are the dataset's
 // keys, and out is in with the run's format.
-//
-// An "output" the CLI can't read stays as written, for WriteEach to refuse.
 func (in invocation) datasetTemplate(stdin string) (out invocation, template string, entries []string, err error) {
 	top, _ := objectOf(stdin)
 	written, _ := top.get("dataset")
