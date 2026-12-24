@@ -94,10 +94,12 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 	}
 	err = invariant.Catch(func() error {
 		r, err := newRun(c, planned(emits), nil)
+		if r != nil {
+			warnings = r.warnings
+		}
 		if err != nil {
 			return err
 		}
-		warnings = r.warnings
 		return r.each(func(e runplan.Emit, records *runRecords) error {
 			return write(Emit{Template: e.Name, Count: e.Count, Per: e.Per}, records.next)
 		})
@@ -107,7 +109,8 @@ func FakeRun(emits []Emit, write func(e Emit, fake func() (*Record, error)) erro
 
 // newRun plans the run of emits over c's data and inline, the template of each entry written
 // inline by its category, and loads it, returning any error of its plan or data. An error of
-// inline is the template's, and matches no ErrLoad.
+// inline is the template's, and matches no ErrLoad. Where an entry stops as its rows are made for
+// another, the run comes back beside the error, since it holds the warnings.
 func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, error) {
 	data, err := engine.Compile(c.sources)
 	if err != nil {
@@ -125,10 +128,7 @@ func newRun(c config, emits []runplan.Emit, inline map[string]string) (*runOf, e
 	if r.root, err = data.LoadHolding(r.held); err != nil {
 		return nil, fmt.Errorf("fejkdata: %w", err)
 	}
-	if err := r.dryLoad(); err != nil {
-		return nil, err
-	}
-	return r, nil
+	return r, r.dryLoad()
 }
 
 // planned is emits as entries of a run, each named by the category it renders.

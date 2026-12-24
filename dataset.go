@@ -116,10 +116,12 @@ func (f *Generator) eachEntry(d engine.Dataset, each func(e runplan.Emit, fake f
 	err = invariant.Catch(func() error {
 		emits, inline := entriesOf(d)
 		r, err := newRun(f.c, emits, inline)
+		if r != nil {
+			warnings = r.warnings
+		}
 		if err != nil {
 			return err
 		}
-		warnings = r.warnings
 		return r.each(func(e runplan.Emit, records *runRecords) error { return each(e, records.next) })
 	})
 	return warnings, err

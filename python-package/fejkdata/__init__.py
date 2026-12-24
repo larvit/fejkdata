@@ -177,18 +177,21 @@ def _run(arguments: list[str], template: str) -> tuple[str, list[str]]:
 		capture_output=True,
 		check=False,
 	)
-	warnings, message = _split_warnings(done.stderr.decode().strip())
+	printed = done.stderr.decode().strip()
 	if done.returncode != 0:
 		for advice in _SHELL_ADVICE:
-			message = message.removesuffix("\n" + advice)
+			printed = printed.removesuffix("\n" + advice)
+	warnings, message = _split_warnings(printed, done.returncode != 0)
+	if done.returncode != 0:
 		raise _Refused(FejkdataError(message, done.returncode), warnings)
 	return done.stdout.decode(), warnings
 
 
-def _split_warnings(printed: str) -> tuple[list[str], str]:
-	"""The warnings the CLI printed, one a line ahead of any error, and the error's text."""
+def _split_warnings(printed: str, failed: bool) -> tuple[list[str], str]:
+	"""The warnings the CLI printed, one a line ahead of any error, and the error's text. The last line of
+	a call that failed is never a warning, since an error may name a dataset entry called warning."""
 	warnings = []
-	while printed.startswith(_WARNING):
+	while printed.startswith(_WARNING) and not (failed and "\n" not in printed):
 		line, _, printed = printed.partition("\n")
 		warnings.append("fejkdata: " + line.removeprefix(_WARNING))
 	return warnings, printed

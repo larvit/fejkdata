@@ -1941,6 +1941,9 @@ compare: more than about 750,000 texts of ten letters, or fewer longer ones. A r
 more then warns that the column prints more text than the load compares. Go's `FakeRows` and the npm
 package's `records` of a single template don't give that warning.
 
+One case stops with no warning. Where a dataset entry has a `per`, a choice in a unique column may read the
+parent's row, as `["a", "{/dataset.shops.code}"]` does. The load doesn't compare such an item with the others.
+
 ### Table
 
 A table is a category whose rows come from a TSV beside its JSON file: the header

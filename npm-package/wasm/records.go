@@ -108,7 +108,7 @@ func drawRecords(modules []fs.FS, seed, today string, repeatOption js.Value, tem
 	}
 	repeat, err := rowCount(repeatOption, template)
 	if err != nil {
-		return nil, nil, err
+		return nil, warnings, err
 	}
 	if repeat == 0 {
 		_, err := draw()
