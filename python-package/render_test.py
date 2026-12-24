@@ -77,10 +77,11 @@ class Render(unittest.TestCase):
 		self.assertNotIn("warning", str(stopped.error))
 
 	def test_an_error_about_an_entry_named_warning_is_no_warning(self) -> None:
-		template = '{"output":"csv","dataset":{"warning":{"columns":{"n":{"format":"{v}","v":["a"],"unique":true}},"repeat":2}}}'
+		template = '{"output":"csv","dataset":{"warning":{"columns":{"n":{"format":"{v}","v":["a"],"unique":true},"o":{"format":"{v}","v":["a"],"unique":true}},"repeat":2}}}'
 		stopped = fejkdata.render(template, seed=1, today=DAY)
 		self.assertEqual(stopped.warnings, [])
 		self.assertIn('column "n" is unique', str(stopped.error))
+		self.assertIn('column "o" is unique', str(stopped.error))
 
 	def test_a_dataset_writes_each_entry_s_rows_and_a_child_reads_its_parent_s(self) -> None:
 		template = (
