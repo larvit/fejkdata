@@ -839,8 +839,7 @@ of these faults:
 - a count per row makes more records in all than `9223372036854775807`;
 - an entry's name is another's followed by a dot, as `a.b` beside `a`, or holds a character
   that a path can't spell, such as `|`, `{` or `"`;
-- a key other than `output` stands beside `dataset`, or the template or its `dataset` holds
-  a key twice.
+- a key other than `output` stands beside `dataset`.
 
 Or where the command has one of these:
 
@@ -1563,6 +1562,9 @@ Every value is a **node**, nestable without limit:
 In a record column a bare number or boolean is refused, since it could be the text `"5"`
 or the typed value `{"format": "5", "datatype": "integer"}`. In a struct tag, the
 field's Go type decides.
+
+An object that writes a key twice, at any depth, fails to load, since a reader could take
+either value.
 
 ### Format string
 
