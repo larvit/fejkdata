@@ -2,6 +2,7 @@ package fejkdata
 
 import (
 	"errors"
+	"io"
 	"regexp"
 	"runtime"
 	"slices"
@@ -309,4 +310,14 @@ func TestFakeRowsRendersTheRecordsWriteWrites(t *testing.T) {
 	if _, _, err := writeGenerator(t).FakeRows(`{"format":"no columns"}`); !errors.Is(err, ErrNoColumns) {
 		t.Errorf("FakeRows of a template with no columns = %v, want ErrNoColumns", err)
 	}
+}
+
+func TestWriteReturnsItsWarningsBesideARefusedOutput(t *testing.T) {
+	column := `{"format":"{p as k}{k.a}{k.b}","p":[{"format":"{a}","a":["a","aa","aaa"],"b":["a","aa","aaa"]},{"format":"{b}","a":["b","c"],"b":["d","e"]}],"unique":true}`
+	template := strings.TrimSuffix(uniqueColumn(column, 2), "}") + `,"output":{"csv":{"null-text":"a,b"}}}`
+	warnings, err := emptyGenerator(1).Write(io.Discard, template)
+	if err == nil || !strings.Contains(err.Error(), "null-text") {
+		t.Errorf("Write(%s) = %v, want the null-text refused", template, err)
+	}
+	wantWarnings(t, warnings, `fejkdata: column "n" is unique and joins several drawn parts`)
 }

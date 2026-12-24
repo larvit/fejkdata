@@ -24,6 +24,7 @@ func TestPrintTemplatePrintsTheTemplateStdinAndTheFlagsMake(t *testing.T) {
 		{"a flag replaces an object's key", `{"format":"{seq()}","repeat":3}`, []string{"-n", "2"}, `{"format":"{seq()}","repeat":2}`},
 		{"an object with no flag stays as written", `{ "format": "{seq()}" }`, nil, `{ "format": "{seq()}" }`},
 		{"an array is a field the format reads", `["a","b"]`, []string{"-n", "2"}, `{"format":"{stdin}","stdin":["a","b"],"repeat":2}`},
+		{"a flag prints nested values compacted", `{"format": "{x}", "x": [ "a", "b" ]}`, []string{"-n", "2"}, `{"format":"{x}","x":["a","b"],"repeat":2}`},
 	} {
 		code, out, errb := runOut(c.stdin, append(c.args, "--print-template")...)
 		if code != 0 || out != c.want+"\n" {
