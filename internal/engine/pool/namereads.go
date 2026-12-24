@@ -93,7 +93,7 @@ func newNameRead(a tree.Read) nameRead {
 	if slices.ContainsFunc(a.Leaves(), rendersADraw) {
 		draws = len(a.Levels())
 	}
-	return nameRead{a: a, b: a.Named(), member: a.Member(), levels: a.Levels(), draws: draws, up: deepest(picks, func(p tree.RowPick) bool { return p.Move == tree.StepsUp })}
+	return nameRead{a: a, b: a.Named(), member: a.Member(), levels: a.Levels(), draws: draws, up: deepest(picks, tree.RowPick.StepsUp)}
 }
 
 // deepest is the deepest level of the picks that are of a kind, or -1 where none is.
