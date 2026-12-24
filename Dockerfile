@@ -1,9 +1,19 @@
 ARG GO_VERSION=1.27.5
 ARG LOWEST_GO_VERSION=1.22.12
-FROM golang:${GO_VERSION} AS latest
+# The latest Go's checks run in two stages, so a pull request's CI gives each its own runner.
+FROM golang:${GO_VERSION} AS latest-source
 ENV GOCACHE=/cache/build GOMODCACHE=/cache/mod
 WORKDIR /app
 COPY . .
+
+# The root package's tests take most of the time. Run alone, they can have a memory limit that four packages at once
+# can't: at 1GiB the garbage collector made them take nearly twice as long on four CPUs.
+# Valid while a CI runner has 16GB of memory.
+FROM latest-source AS latest-root
+RUN --mount=type=cache,target=/cache \
+	GOMEMLIMIT=6GiB go test -race . && touch /tested
+
+FROM latest-source AS latest-packages
 # gofmt runs here only: its output is the toolchain's, and the lowest Go's gofmt formats some code differently.
 # Valid while the lowest supported Go is not the latest.
 RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
@@ -11,12 +21,13 @@ RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
 RUN --mount=type=cache,target=/cache \
 	go vet -tags dbload ./... && \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
-	GOMEMLIMIT=1GiB go test -race -p 4 ./... && touch /tested
+	root="$(go list -m)" && packages="$(go list ./...)" && \
+	GOMEMLIMIT=3GiB go test -race -p 4 $(echo "$packages" | grep -vxF "$root") && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
 # run of its own: with the race detector on as well, package data/sv_SE's tests take longer than go test's timeout of
 # ten minutes.
-FROM latest AS covered
+FROM latest-source AS covered
 RUN --mount=type=cache,target=/cache \
 	go test -coverpkg=./... -coverprofile=/coverage.out ./...
 
@@ -161,6 +172,7 @@ COPY --from=npm-package-bun /tested /tmp/npm-package-bun-tested
 COPY --from=npm-package-deno /tested /tmp/npm-package-deno-tested
 COPY --from=npm-package-types /tested /tmp/npm-package-types-tested
 
-# A pull request's CI builds only latest and lowest-and-tooling, so a check goes in one of them.
+# A pull request's CI builds only latest-root, latest-packages and lowest-and-tooling, so a check goes in one of them.
 FROM lowest-and-tooling
-COPY --from=latest /tested /tmp/latest-tested
+COPY --from=latest-root /tested /tmp/latest-root-tested
+COPY --from=latest-packages /tested /tmp/latest-packages-tested

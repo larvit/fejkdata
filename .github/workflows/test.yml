@@ -34,9 +34,10 @@ jobs:
             base="origin/${GITHUB_BASE_REF:-main}"
           fi
           changed() { git diff --quiet "$base"...HEAD -- "$@" && echo false || echo true; }
+          # packaging leaves out README.md, CHANGELOG.md and docs/locales: GoReleaser only copies them into its archives.
           {
-            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md docs/locales docs/shipped-paths.md data-listing DATA-LICENSES.md)"
-            echo "packaging=$(changed '*.go' go.mod go.sum npm-package python-package release-tooling Dockerfile .dockerignore LICENSE DATA-LICENSES.md README.md CHANGELOG.md docs/locales data/en_US/WORDNET-LICENSE.txt .github/workflows)"
+            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md data-listing DATA-LICENSES.md)"
+            echo "packaging=$(changed '*.go' go.mod go.sum npm-package python-package release-tooling Dockerfile .dockerignore LICENSE DATA-LICENSES.md data/en_US/WORDNET-LICENSE.txt .github/workflows)"
             echo "base=$base"
           } >> "$GITHUB_OUTPUT"
       - name: CHANGELOG entry for data changes
@@ -57,7 +58,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        target: [latest, lowest-and-tooling]
+        target: [latest-root, latest-packages, lowest-and-tooling]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,11 +69,11 @@ jobs:
       - name: The Dockerfile's ${{ matrix.target }} stage
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target '${{ matrix.target }}' .
       - name: The coverage profile out of the coverage stage
-        if: github.event_name == 'push' && matrix.target == 'latest'
+        if: github.event_name == 'push' && matrix.target == 'latest-packages'
         continue-on-error: true
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target coverage --output "type=local,dest=$RUNNER_TEMP/coverage" .
       - name: main's coverage to Coveralls
-        if: github.event_name == 'push' && matrix.target == 'latest'
+        if: github.event_name == 'push' && matrix.target == 'latest-packages'
         continue-on-error: true
         uses: coverallsapp/github-action@v2
         with:
