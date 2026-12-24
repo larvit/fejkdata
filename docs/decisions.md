@@ -64,8 +64,7 @@ sends none. A bench of the README's personas picked this over dropping a newline
 since a user can state the rule in one sentence.
 
 A lone reference, `{/users}` or `"{/users}"`, names the record `users` under `--format`, one newline
-after it allowed, with `users` the default `--table`; one to nothing there exits 1. `todo.md` item
-01a2849b-6c75-7224-b7a0-1d68c9929b60 moves that reading into the library; until then it works against
+after it allowed, with `users` the default `--table`; one to nothing there exits 1. `todo.md` item 01a2849b-6c75-7224-b7a0-1d68c9929b60 moves that reading into the library; until then it works against
 code health.
 
 The CLI takes no argument but its flags. Any other is misuse, and the error names the spelling it
@@ -105,8 +104,7 @@ Valid while one input may be either a JSON template or a format string.
 ## The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 
 2026-10-04, Lilleman auf Larv; revised 2026-10-09 and 2026-10-11. Serves goals 3.2, 6.2, 9.3, 11 and
-12.1. Carried out by `todo.md` items 01a2849b-6c75-7224-b7a0-1cf70df8872a,
-01a2849b-6c75-7224-b7a0-1d6949e4226a and 01a2849b-6c75-7224-b7a0-1cfda27256f7. The CLI binary may grow
+12.1. Carried out by `todo.md` items 01a2849b-6c75-7224-b7a0-1cf70df8872a, 01a2849b-6c75-7224-b7a0-1d6949e4226a and 01a2849b-6c75-7224-b7a0-1cfda27256f7. The CLI binary may grow
 to hundreds of MB.
 
 - One Go package per locale, one per country's `geo` tree and one for `misc`, all in the core's Go module. A package registers nothing when imported.
@@ -573,8 +571,7 @@ locale carries goal 3.1's categories, and its `address` reads its country's `geo
 
 The first locales of the rest of the world come from the old ranking, [the Ethnologue
 200](https://www.ethnologue.com/insights/ethnologue200/) for 2026, each language in the country with
-the most speakers of it. Egypt and Pakistan are not yet confirmed: `todo.md` items
-01a2849b-6c75-7224-b7a0-1d8e2412bb9a and 01a2849b-6c75-7224-b7a0-1d948196f30c check each against
+the most speakers of it. Egypt and Pakistan are not yet confirmed: `todo.md` items 01a2849b-6c75-7224-b7a0-1d8e2412bb9a and 01a2849b-6c75-7224-b7a0-1d948196f30c check each against
 Ethnologue's country pages before it ships, and record the result here. Valid while goal 3.1 orders
 locales by region.
 
