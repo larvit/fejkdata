@@ -43,6 +43,8 @@
 - A category that a load holds back is held with each category whose load reads it: one that references it, and a table that names it as `parent`. An error keeps the class of where its mistake is, so data that fails to load through a template is still an `ErrLoad`.
 - A recover that turns a panic into an error matches the panic by a private type, never by text, since a callback of the caller's may panic with any text. Its test panics with the same text as a string and wants it passed through.
 - A function that sorts an error that may be several joined into a stage or a class checks the fault of fejkdata's own, `ErrInternal`, before any other class. Its test joins `ErrInternal` with each other class the function names and wants the fault of fejkdata's own.
+- A call that fails after it collected warnings returns them beside its error, in Go, npm and Python. Its test
+  stops the call at each step after the collecting, and wants the warnings.
 - An error that prints a category's path carries it as a `mistakes.Place`: `Errorf` where the mistake is there, `Name` or `Quoted`
   where the text only names it. A field's or a name's spelling is never a `Place`, since a template may call a field
   `dataset entry`. A test of such a text gives a field that name.
