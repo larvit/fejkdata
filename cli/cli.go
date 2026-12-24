@@ -278,8 +278,8 @@ func execute(name string, modules []fs.FS, args []string, sys system, stdin io.R
 }
 
 // render reads stdin's template, sets on it the key of each given flag, loads the data, writes
-// the template and returns the library's warnings. Under --print-template it prints the template and loads no data. Under --list it
-// reads no stdin and writes the data's paths instead.
+// the template and returns the library's warnings. Under --print-template it prints the template and loads no
+// data. Under --list it reads no stdin and writes the data's paths instead.
 func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) ([]string, error) {
 	switch {
 	case in.list:
@@ -291,7 +291,11 @@ func (in invocation) render(name string, modules []fs.FS, sys system, stdin io.R
 	if err != nil {
 		return nil, err
 	}
-	if declaresDataset(src.template) {
+	declared, err := declaresDataset(src.template)
+	switch {
+	case err != nil:
+		return nil, err
+	case declared:
 		return in.writeDataset(modules, sys, src.template, stdout)
 	}
 	return in.renderTemplate(modules, sys, src, stdout)
@@ -316,21 +320,33 @@ func (in invocation) renderTemplate(modules []fs.FS, sys system, src input, stdo
 // renderDataset writes a dataset under a flag only a dataset takes, --emit or --out-dir. Under
 // --emit stdin may hold no template: the flags then name every entry.
 func (in invocation) renderDataset(modules []fs.FS, sys system, stdin io.Reader, stdout io.Writer) ([]string, error) {
-	var template string
-	if stdin != nil {
-		raw, err := io.ReadAll(stdin)
-		if err != nil {
-			return nil, inputError{fmt.Errorf("stdin cannot be read: %w", err)}
-		}
-		template = strings.Trim(string(raw), jsonSpace)
+	template, err := trimmedStdin(stdin)
+	if err != nil {
+		return nil, err
 	}
-	if template == "" && len(in.emits) > 0 || declaresDataset(template) {
+	declared, err := declaresDataset(template)
+	if err != nil {
+		return nil, err
+	}
+	if template == "" && len(in.emits) > 0 || declared {
 		return in.writeDataset(modules, sys, template, stdout)
 	}
 	if len(in.emits) > 0 {
 		return nil, inputError{errors.New(`--emit sets the "repeat" of an entry of a "dataset", and the template on stdin declares none; send no template on stdin, or one whose top holds a "dataset"`)}
 	}
 	return nil, flagError{errors.New(`--out-dir names the folder the entries of a "dataset" are written to, and the template on stdin declares none and no --emit names an entry`)}
+}
+
+// trimmedStdin is stdin without the whitespace around it, and empty where there is none.
+func trimmedStdin(stdin io.Reader) (string, error) {
+	if stdin == nil {
+		return "", nil
+	}
+	raw, err := io.ReadAll(stdin)
+	if err != nil {
+		return "", inputError{fmt.Errorf("stdin cannot be read: %w", err)}
+	}
+	return strings.Trim(string(raw), jsonSpace), nil
 }
 
 func (in invocation) writeList(modules []fs.FS, sys system, stdout io.Writer) error {

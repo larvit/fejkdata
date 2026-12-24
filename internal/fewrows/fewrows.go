@@ -12,9 +12,13 @@ import (
 )
 
 // Of is template with the "repeat" of each of its dataset's entries at most most. It returns
-// template itself where no entry holds more. A repeat that no run takes, such as 1001.5, stays, so
-// a load of the result still reports it.
+// template itself where no entry holds more, or where DeclaresDataset refuses it, since a copy
+// built from maps would drop a key written twice. A repeat that no run takes, such as 1001.5,
+// stays, so a load of the result still reports it.
 func Of(template string, most int) string {
+	if _, err := fejkdata.DeclaresDataset(template); err != nil {
+		return template
+	}
 	top := objectOf([]byte(template))
 	entries := objectOf(top["dataset"])
 	lowered := false
