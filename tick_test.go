@@ -13,9 +13,10 @@ const tickLayout = "2006-01-02T15:04:05Z"
 
 func drawTicks(t *testing.T, f *Generator, tmpl string, n int) []time.Time {
 	t.Helper()
+	draw := drawOf(t, f, tmpl)
 	ticks := make([]time.Time, n)
 	for i := range ticks {
-		at, err := time.Parse(tickLayout, mustRender(t, f, tmpl))
+		at, err := time.Parse(tickLayout, draw())
 		if err != nil {
 			t.Fatal(err)
 		}

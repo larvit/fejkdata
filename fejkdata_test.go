@@ -158,6 +158,13 @@ func mustRender(t *testing.T, f *Generator, s string) string {
 	return render.Once(f.drawState, compiled(t, s))
 }
 
+// drawOf compiles s once and returns a draw of it, for a test that draws it many times.
+func drawOf(t *testing.T, f *Generator, s string) func() string {
+	t.Helper()
+	n := compiled(t, s)
+	return func() string { return render.Once(f.drawState, n) }
+}
+
 // listed returns the paths List gives, and fails the test on its error.
 func (f *Generator) listed(t testing.TB) []string {
 	t.Helper()
