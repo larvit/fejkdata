@@ -668,15 +668,13 @@ Auto-merge waits only for required checks, and a reusable workflow's checks have
 
 Valid while Renovate merges through GitHub's auto-merge, GitHub names a reusable workflow's checks by its jobs, and every job in `packages.yml` that requests a write permission runs only with a tag.
 
-## CI keeps Go's build and module caches between `main`'s runs, and a pull request's build starts from them
+## CI keeps no Go cache between runs
 
-2026-10-28, the maintainer, for code health: a gate that finishes sooner is one a contributor waits on less before changing the code again.
+2026-12-24, for the maintainer, who asked for a much faster gate; it replaces the decision of 2026-10-28 to keep Go's build and module caches between `main`'s runs. Serves code health.
 
-A pull request restores `main`'s latest caches and doesn't save anything, so it doesn't pay for the upload. Go's caches key every entry on its inputs, so a restored cache replays only work whose inputs are unchanged. Warm caches took a pull request's Tests workflow from 2m31s to at most 1m53s on 2026-10-28.
+On 2026-10-28 warm caches took a pull request's Tests workflow from 2m31s to at most 1m53s. By 2026-12-24 the caches had grown: moving them took 175 s of a pull request's slowest job and 746 s of `main`'s, and saved about a minute of compiling.
 
-A pull request never runs the step that saves the caches, so Renovate leaves an update to `actions/cache`, `buildkit-cache-dance` or its `busybox` image to the maintainer: a broken update would first fail `gate` on `main`, and hold every release.
-
-Valid while GitHub's cache serves a pull request the caches of its base branch.
+Valid while moving the caches takes longer than the compiling and testing they save.
 
 ## The project takes open licences, share-alike ones included
 
