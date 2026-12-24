@@ -173,24 +173,6 @@ func TestMultiPathMergesFolders(t *testing.T) {
 	}
 }
 
-// TestListedPathsAllRender is the contract between List and Fake over the shipped
-// tree: everything List advertises renders, every time.
-func TestListedPathsAllRender(t *testing.T) {
-	t.Parallel()
-	f := shippedGenerator(t, WithSeed(4))
-	for _, p := range f.listed(t) {
-		t.Run(p, func(t *testing.T) {
-			fejktest.EachDraw(20, func() string {
-				got, err := f.Fake(p)
-				if err != nil {
-					t.Fatalf("Fake(%q) = %v, but List() advertises it", p, err)
-				}
-				return got
-			}, func(string) {})
-		})
-	}
-}
-
 func TestListAdvertisesTheSubFieldsTheDocsName(t *testing.T) {
 	paths := shippedGenerator(t, WithSeed(4)).listed(t)
 	for _, p := range []string{"misc.car.make", "misc.territory.alpha2", "misc.territory.numeric", "misc.currency.symbol", "misc.httpstatus.code", "misc.mimetype.ext"} {

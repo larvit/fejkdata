@@ -1,6 +1,7 @@
 package fejkdata
 
 import (
+	"math"
 	"regexp"
 	"slices"
 	"strings"
@@ -42,6 +43,20 @@ func TestWhereDrawsOnlyTheItemsThatPass(t *testing.T) {
 	} {
 		t.Run(src, func(t *testing.T) {
 			drawsExactly(t, src, func() string { return mustRender(t, f, src) }, want...)
+		})
+	}
+}
+
+func TestAChoiceDrawsEachItemAsOftenAsItsWeightSays(t *testing.T) {
+	const draws = 40000
+	src := `{"format":"{form as f}{f}|{f.legal}","form":[{"format":"Ada AB","legal":"AB","weight":62.5},{"format":"Ada","legal":"","weight":30},{"format":"Ada KB","legal":"KB","weight":7.5}]}`
+	f := emptyGenerator(3)
+	seen := fejktest.TallyDraws(draws, func() string { return mustRender(t, f, src) })
+	for text, share := range map[string]float64{"Ada AB|AB": 0.625, "Ada|": 0.3, "Ada KB|KB": 0.075} {
+		t.Run(text, func(t *testing.T) {
+			if got, sd := float64(seen[text])/draws, math.Sqrt(share*(1-share)/draws); math.Abs(got-share) > 5*sd {
+				t.Errorf("drew %.4f of the renders, want %.4f within %.4f", got, share, 5*sd)
+			}
 		})
 	}
 }
