@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2a64f-8eb2-759a-a010-974ee403ea1b | 0.10.0 |  | owner | **Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.** | 1 | 1 | 1 | 1 | 1 | code health by 1 | 40.0 |
 | 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
@@ -368,18 +367,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2a64f-8eb2-759a-a010-974ee403ea1b. Delete the list of places from the project principle on unproven call operands, and state each in the doc comment of the fence that proves it.
-
-Lilleman auf Larv approved dropping the principle's list of places on 2026-12-24, since the setup's decision rules say a principle states one rule and holds no list of places.
-
-The principle is the one in `AGENTS.md` that opens "A template fails to load where a typed column's calc". Delete its last two sentences, on the digits before a `cpr`, `fnr` or `hetu` call and the text before `nir()`, and state each in the doc comment of its fence. The two sentences before them name what loads unproven: a `born` or `date` day counted from today, and the year `cpr` and `hetu` count back to. The opening rule reads as false without them. Replace them with one sentence that names no place, such as "The one exception is what is counted from today, a date the load doesn't see", and ask the human to approve its wording.
-
-Touches:
-- `AGENTS.md`: `## Project principles` (small)
-- `internal/engine/fence/idshape.go`
-- `internal/engine/fence/idcompleted.go`
-- `internal/engine/fence/idoperand.go`
 
 ### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
 
