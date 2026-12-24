@@ -19,7 +19,6 @@
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.11.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
-| 01a2a9f8-d2d1-757e-a9f0-9ee27ee70953 | 0.11.0 |  |  | **Run the `mutate` service with the tests that reach each change, and keep each verdict between runs, so a mutation run takes minutes and not an hour.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2a9f8-7301-777d-a4bc-5c6bec800782 | 0.11.0 |  |  | **Have `npm-mutate` change only the lines a branch changed, several at a time, so it does not take over two hours.** | 2 | 2 | 1 | 3 | 3 | process health by 6 | 72.8 |
@@ -424,25 +423,6 @@ Touches:
 - `.github/workflows/test.yml`
 - `.github/workflows/packages.yml`
 - `README.md`: `## Development` (small)
-
-### 01a2a9f8-d2d1-757e-a9f0-9ee27ee70953. Run the `mutate` service with the tests that reach each change, and keep each verdict between runs, so a mutation run takes minutes and not an hour.
-
-Mutation tests, `npm-mutate`'s included, take a third of a chunk's active time: 94 minutes on average over the 30 chunks before 2026-12-24, and over an hour in 13 of them. The README says why: `--integration` runs the whole suite for each mutant, and `--workers 1` runs one mutant at a time, at about 40 seconds each. Most chunks run it several times, in full each time.
-
-Gremlins v0.10.2, which `compose.yaml` runs already, has options that `mutate` doesn't use:
-
-- `--cross-package` runs the tests of the packages that depend on the mutated one, and `--test-selection` only those that execute the mutated line, in place of `--integration`'s whole suite;
-- `--cache-dir` keeps each verdict and reuses it while nothing it depends on changes;
-- `--schemata` builds the tests once, not once per mutant;
-- `--workers` above 1 with `--test-cpu`, and `--retry-timed-out` for a mutant that times out only because others run beside it.
-
-Measure on the diffs of three merged chunks, before and after: minutes, and each mutant's verdict. Keep an option only where every mutant that lives today still lives. Tests that read shipped data must still count as reaching the code they run.
-
-Touches:
-
-- `compose.yaml`
-- `README.md`: `## Development` (small)
-- `AGENTS.md`: `# Rules` (small)
 
 ### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
 
