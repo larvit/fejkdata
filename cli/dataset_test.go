@@ -91,9 +91,9 @@ func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
 		{"--table with no entry before its target", shopDataset, []string{"--table", "t"}, []string{"--table customers=<target>"}},
 		{"--separator", shopDataset, []string{"--separator", ","}, []string{"--separator"}},
 		{"a dataset with no record format", `{ "dataset": { "a": { "columns": { "id": "1" } } } }`, nil, []string{"--format", `"output"`}},
-		{"a dataset written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } } }, "dataset": [] }`, nil, []string{`"dataset" twice`}},
-		{"an entry written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } }, "a": { "columns": { "id": "2" } } } }`, []string{"--emit", "a=2"}, []string{`"a" twice`}},
-		{"a key written twice in an entry", `{ "output": "sql", "dataset": { "p": { "repeat": 1, "repeat": 5, "columns": { "c": "1" } } } }`, []string{"--emit", "p=3"}, []string{`dataset's "p"`, `"repeat" twice`}},
+		{"a dataset written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } } }, "dataset": [] }`, nil, []string{`"dataset" is written twice`}},
+		{"an entry written twice", `{ "output": "sql", "dataset": { "a": { "columns": { "id": "1" } }, "a": { "columns": { "id": "2" } } } }`, []string{"--emit", "a=2"}, []string{`"dataset": "a" is written twice`}},
+		{"a key written twice in an entry", `{ "output": "sql", "dataset": { "p": { "repeat": 1, "repeat": 5, "columns": { "c": "1" } } } }`, []string{"--emit", "p=3"}, []string{`"dataset": "p": "repeat" is written twice`}},
 		{"--format beside an entry's output of another format", `{ "output": "sql", "dataset": { "orders": { "output": { "sql": { "table": "t" } }, "columns": { "id": "1" } } } }`, []string{"--format", "csv"},
 			[]string{"--format csv", `"orders"`, `"output"`}},
 		{"a read of an entry the dataset lacks", `{ "output": "sql", "dataset": { "orders": { "columns": { "c": "{/dataset.customers.id}" } } } }`, nil,
@@ -110,6 +110,26 @@ func TestRunRefusesAFlagOrTemplateThatFitsNoDataset(t *testing.T) {
 				if !strings.Contains(errb, want) {
 					t.Errorf("stderr %q should say %q", errb, want)
 				}
+			}
+		})
+	}
+}
+
+func TestRunRefusesAKeyWrittenTwiceThatAFlagRewrites(t *testing.T) {
+	for _, c := range []struct {
+		name, stdin, key string
+		args             []string
+	}{
+		{"--format over output", `{"output":"sql","output":"csv","columns":{"c":"1"}}`, "output", []string{"--format", "csv"}},
+		{"--null-text over output", `{"output":"csv","output":"csv","columns":{"c":"1"}}`, "output", []string{"--null-text", "-"}},
+		{"--format over a dataset's output", `{"output":"sql","output":"sql","dataset":{"a":{"columns":{"c":"1"}}}}`, "output", []string{"--format", "sql"}},
+		{"-n over repeat", `{"repeat":1,"repeat":2,"format":"x"}`, "repeat", []string{"-n", "3"}},
+		{"--separator over separator", `{"separator":",","separator":";","format":"x"}`, "separator", []string{"--separator", "|"}},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			code, out, errb := runOut(c.stdin, append([]string{"--no-shipped-data", "--seed", "1"}, c.args...)...)
+			if want := `"` + c.key + `" is written twice`; code != 2 || out != "" || !strings.Contains(errb, want) {
+				t.Errorf("run = %d, stdout %q, stderr %q; want exit 2 and %q", code, out, errb, want)
 			}
 		})
 	}
