@@ -68,22 +68,16 @@ func (o object) with(key, value string) object {
 	return append(out, member{key, json.RawMessage(value)})
 }
 
-// replacing is o with the members of last in place of those of their keys, after the rest.
+// replacing is o with each member of last in place of the first of its key, after the rest. A key
+// o writes twice stays written twice, for the load to refuse.
 func (o object) replacing(last object) object {
-	rest := slices.DeleteFunc(slices.Clone(o), func(m member) bool { return slices.Contains(last.keys(), m.key) })
-	return append(rest, last...)
-}
-
-// repeated is the first key that o holds twice, or "".
-func (o object) repeated() string {
-	seen := map[string]bool{}
-	for _, m := range o {
-		if seen[m.key] {
-			return m.key
+	rest := slices.Clone(o)
+	for _, m := range last {
+		if i := slices.IndexFunc(rest, func(r member) bool { return r.key == m.key }); i >= 0 {
+			rest = slices.Delete(rest, i, i+1)
 		}
-		seen[m.key] = true
 	}
-	return ""
+	return append(rest, last...)
 }
 
 func (o object) keys() []string {
@@ -120,14 +114,12 @@ func declaresDataset(template string) bool {
 // A template whose shape WriteEach refuses, or an "output" the CLI can't read, stays as written,
 // for WriteEach to refuse.
 func (in invocation) datasetTemplate(stdin string) (out invocation, template string, entries []string, err error) {
-	top, _ := objectOf(stdin)
-	dataset, err := datasetOf(top)
-	if err != nil {
-		return in, stdin, nil, err
-	}
 	if _, refusal := fejkdata.DeclaresDataset(stdin); refusal != nil {
 		return in, stdin, nil, nil
 	}
+	top, _ := objectOf(stdin)
+	written, _ := top.get("dataset")
+	dataset, _ := objectOf(written)
 	if in, err = in.overDataset(stdin); err != nil {
 		return in, stdin, nil, err
 	}
@@ -135,32 +127,6 @@ func (in invocation) datasetTemplate(stdin string) (out invocation, template str
 		return in, stdin, dataset.keys(), err
 	}
 	return in, in.withOutput(top.with("dataset", dataset.text())).text(), dataset.keys(), nil
-}
-
-// datasetOf is the object that top, stdin's template, holds under "dataset", empty where it holds
-// none. A key written twice, in an entry too, is refused here, since the CLI would read the first
-// and WriteEach the last.
-func datasetOf(top object) (dataset object, err error) {
-	written, _ := top.get("dataset")
-	dataset, _ = objectOf(written)
-	if key := top.repeated(); key != "" {
-		return nil, fmt.Errorf("the template holds %q twice; keep one", key)
-	}
-	if key := dataset.repeated(); key != "" {
-		return nil, fmt.Errorf("dataset holds %q twice; keep one", key)
-	}
-	return dataset, repeatedInEntry(dataset)
-}
-
-// repeatedInEntry refuses a key that an entry of dataset holds twice.
-func repeatedInEntry(dataset object) error {
-	for _, m := range dataset {
-		entry, _ := objectOf(string(m.value))
-		if key := entry.repeated(); key != "" {
-			return fmt.Errorf("dataset's %q holds %q twice; keep one", m.key, key)
-		}
-	}
-	return nil
 }
 
 // withEntryFlags is dataset after each --emit and --table has set its entry's key.

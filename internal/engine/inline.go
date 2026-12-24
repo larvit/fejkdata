@@ -2,6 +2,7 @@ package engine
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/larvit/fejkdata/internal/drawstate"
@@ -16,17 +17,22 @@ import (
 
 // InputValue reads an inline template as the value load.Compile takes: the JSON object, array, string
 // or null it holds, the whitespace around it dropped, or else the input itself as a format string,
-// a bare number or boolean among them.
-func InputValue(input string) jsonvalue.Value {
+// a bare number or boolean among them. An object that writes a key twice is err, beside the value
+// that keeps each such key's last.
+func InputValue(input string) (jsonvalue.Value, error) {
 	raw, err := jsonvalue.Decode([]byte(input))
-	if err != nil {
-		return jsonvalue.String(input)
+	var repeated *jsonvalue.RepeatedKey
+	switch {
+	case errors.As(err, &repeated):
+		return raw, err
+	case err != nil:
+		return jsonvalue.String(input), nil
 	}
 	switch raw.Any().(type) {
 	case json.Number, bool:
-		return jsonvalue.String(input)
+		return jsonvalue.String(input), nil
 	}
-	return raw
+	return raw, nil
 }
 
 // Template is an inline template whose load finished, ready to draw.
@@ -36,7 +42,11 @@ type Template struct{ n tree.Node }
 // categories it reads, and runs it through the pipeline against root. A failed lazy load
 // matches ErrLoad.
 func LoadTemplate(root *tree.Folder, input, label string) (Template, error) {
-	return loadValue(root, InputValue(input), mistakes.Place{Root: label})
+	v, err := InputValue(input)
+	if err != nil {
+		return Template{}, err
+	}
+	return loadValue(root, v, mistakes.Place{Root: label})
 }
 
 func loadValue(root *tree.Folder, v jsonvalue.Value, at mistakes.Place) (Template, error) {
@@ -69,12 +79,22 @@ type Dataset = load.Dataset
 // SplitDataset reads input as a template that declares a dataset. declared is false, with no
 // error, where it declares none.
 func SplitDataset(input string) (d Dataset, declared bool, err error) {
-	return load.SplitDataset(InputValue(input))
+	v, err := InputValue(input)
+	if err != nil {
+		declared, _ = load.DeclaresDataset(v)
+		return Dataset{}, declared, err
+	}
+	return load.SplitDataset(v)
 }
 
 // DeclaresDataset reports whether input declares a dataset, and what of its shape SplitDataset refuses.
 func DeclaresDataset(input string) (declared bool, err error) {
-	return load.DeclaresDataset(InputValue(input))
+	v, repeated := InputValue(input)
+	declared, err = load.DeclaresDataset(v)
+	if repeated != nil {
+		return declared, repeated
+	}
+	return declared, err
 }
 
 // LoadRun loads an inline template as LoadTemplate does, but as the template a run writes: its
@@ -84,14 +104,18 @@ func DeclaresDataset(input string) (declared bool, err error) {
 // a writer of its own, which no single Run holds.
 func LoadRun(root *tree.Folder, input, label string) (Run, error) {
 	at := mistakes.Place{Root: label}
-	_, declared, err := SplitDataset(input)
+	v, err := InputValue(input)
+	if err != nil {
+		return Run{}, err
+	}
+	_, declared, err := load.SplitDataset(v)
 	if err != nil {
 		return Run{}, loadError{at.Errorf(": %w", err)}
 	}
 	if declared {
 		return Run{}, loadError{at.Errorf(` declares a "dataset", whose entries each write to a writer of their own; write it with WriteEach, or draw its records with FakeRowsEach`)}
 	}
-	split, err := load.SplitRun(InputValue(input))
+	split, err := load.SplitRun(v)
 	if err != nil {
 		return Run{}, err
 	}

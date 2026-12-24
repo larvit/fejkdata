@@ -841,12 +841,11 @@ Valid while a name table loads whole. `todo.md` item 01a2849b-6c75-7224-b7a0-1d8
 
 ## A record writes its columns in the order its template lists its fields, a table writes them in the order of its header, and both draw them in name order
 
-2026-11-26, the maintainer for the order, and the agent shipping it for a table, a key written twice and a struct. Goal 5: a reader predicts the columns from the template, and a `LOAD DATA` column list follows it.
+2026-11-26, the maintainer for the order, and the agent shipping it for a table and a struct. Goal 5: a reader predicts the columns from the template, and a `LOAD DATA` column list follows it.
 
 - No flag gives name order: a second order is one more thing to learn.
 - A record draws its columns in name order, so moving a field moves only its column and a seed draws the same values.
 - A table has no fields in its JSON, so its columns follow the header of its TSV.
-- Where a key written twice in an object loads, it keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does. The CLI refuses some of them in a dataset. `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 makes the load refuse every one (Lilleman auf Larv, 2026-12-24).
 - A struct that `FakeStruct` fills keeps name order inside the engine, which nobody sees.
 - `testdata/shipped_shape.txt` lists each shipped record's columns in the order it writes them, and the README's Versioning table calls a moved one a major.
 

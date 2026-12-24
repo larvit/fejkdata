@@ -9,6 +9,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/grammar"
 	"github.com/larvit/fejkdata/internal/jsonvalue"
+	"github.com/larvit/fejkdata/internal/mistakes"
 )
 
 // ManifestFile is the file at a source's root that describes the source.
@@ -43,7 +44,7 @@ func (s Source) Manifest() (Manifest, error) {
 	}
 	m, err := decodeManifest(b)
 	if err != nil {
-		return Manifest{}, fmt.Errorf("%s: %w", s.ManifestPath(), err)
+		return Manifest{}, mistakes.Prefix(s.ManifestPath(), err)
 	}
 	return m, nil
 }
