@@ -48,3 +48,4 @@
 ./cli TestRunRepeatStopsAtTheFirstFailedWrite
 ./cli TestRunWritesATemplatesOwnRepeatAndOutput
 ./data/en_US TestAUniqueStreetRunTheLoadAdmitsWritesEveryRow
+./data/en_US TestModule
