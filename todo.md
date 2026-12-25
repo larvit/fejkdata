@@ -20,7 +20,7 @@
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
-| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor of 7.0 in a scoring run made after the counting and weighing moved to `internal/engine/pool`, or refactor what that run's seats name.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
+| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 29.5 |
 | 01a2849b-6c74-7780-9cc0-e5e68f2e9e93 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
 | 01a2849b-6c74-7780-9cc0-e5e76522c494 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
@@ -428,11 +428,16 @@ Touches:
 - `uniquerows.go`
 - `run.go`
 
-### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor of 7.0 in a scoring run made after the counting and weighing moved to `internal/engine/pool`, or refactor what that run's seats name.
+### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.
 
-The two scoring runs of PR #741 at fb05339f left Locality at 5.88 and 5.63, Shape at 6.00 and 5.88, Self-sufficiency at 6.88 and 6.63 and the overall at 6.50 and 6.38, under the floor of 7.0. All eight seats named the weighing code, then in `internal/engine/fence`, as the hardest corner.
+The two scoring runs of PR #759 at 7ee1a4ff left Locality at 5.75 and 5.75, Shape at 6.00 and 6.25, Self-sufficiency at 6.63 and 6.75 and the overall at 6.38 and 6.38, under the floor of 7.0. Locality is the lowest.
 
-The release review of 0.10.0 refactored that corner: it is a package of its own with its words defined, each count takes its state and returns it, and render and the counts read one definition of a row pick, `internal/engine/tree/rowpick.go`. No scoring run has judged the result yet. Where one puts every dimension and the overall at 7.0 or above, drop this item. Otherwise refactor the places its seats name.
+Refactor two areas the seats named, rather than touch them up:
+
+- The planning of a unique column's draws in `internal/engine/pool`. One `given` is filled across several functions and serves two modes. Aim: a value built in one place, with a type for each mode. Places: `pickplan.go:122` `planOf`, `pickplan.go:241` `given.rowPicks`, `pickplan.go:310` `tableHeld`, `given.go:277` `poolCount.jointly`.
+- What a named pick keeps. Load numbers the slots, render reads them, and the fences and the counts must agree. Aim: one definition that all four read. Places: `internal/engine/load/pickslots.go:47` `pickWalk.render`, `internal/engine/render/pick.go:38` `namedPick`, `pick.go:162` `namedPick.readPath`, `pick.go:182` `namedPick.renderAt`.
+
+Shape and Self-sufficiency are under the floor too: check the next run's places for them.
 
 ### 01a2849b-6c74-7780-9cc0-e5e542233f22. Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.
 
