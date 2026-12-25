@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        target: [latest-data, latest-packages, latest-root-first, latest-root-rest, lowest-packages, lowest-root, tooling]
+        target: [latest-data, latest-packages, latest-race, latest-root-first, latest-root-rest, lowest-packages, lowest-root, tooling]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,7 +68,11 @@ jobs:
       - uses: docker/setup-buildx-action@v4
         id: buildx
       - name: The Dockerfile's ${{ matrix.target }} stage
-        run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target '${{ matrix.target }}' .
+        env:
+          # The pull request that cuts a release runs every test under the race detector. A patch release,
+          # which CI cuts without one, carries the code a release's pull request ran so.
+          RACE: ${{ needs.changes.outputs.release == 'true' && '-race' || '' }}
+        run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --build-arg RACE="$RACE" --target '${{ matrix.target }}' .
       - name: The coverage profile out of the coverage stage
         if: github.event_name == 'push' && matrix.target == 'latest-packages'
         continue-on-error: true

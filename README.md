@@ -2966,12 +2966,16 @@ docker compose run --rm --user root --entrypoint chown test -R "$(id -u):$(id -g
 
 Every pull request must pass `docker build .` before it can be merged. CI skips the build
 for a pull request that changes none of the files the build and its tests read, nor the
-workflow itself. Otherwise CI builds seven targets of the Dockerfile, each on a runner of its own.
-Four use the latest supported Go and run the tests under the race detector:
-`latest-root-first` and `latest-root-rest` share the root package's tests between them,
-`latest-data` runs those of the packages under `data/`, and `latest-packages` runs every
-other package's, the format check, vet and the complexity check. `lowest-root` and
-`lowest-packages` run the Go tests without the race detector, on the lowest Go, which the
+workflow itself. Otherwise CI builds eight targets of the Dockerfile, each on a runner of its own.
+Five use the latest supported Go. `latest-root-first` and `latest-root-rest` share the root
+package's tests between them, `latest-data` runs those of the packages under `data/`, and
+`latest-packages` runs every other package's, the format check, vet and the complexity check.
+None of these four uses the race detector. `latest-race` does, on the tests
+`internal/racepick/tests.txt` lists, which are those that reach goroutines. It fails where an
+unlisted test starts a goroutine, or where the listed tests don't reach a `go` statement or a
+lock. The other four fail where an unlisted test draws rows on several goroutines. On the pull
+request that cuts a release, `RACE=-race` runs all five under the detector. `lowest-root` and
+`lowest-packages` run the Go tests without it, on the lowest Go, which the
 Dockerfile's `LOWEST_GO_VERSION` names. The first tests the root package. The second tests
 every other package, and runs vet. `tooling` builds the Linux binary, and checks that it
 starts and renders. That
@@ -2990,6 +2994,7 @@ so a rerun tests only the packages a change reaches:
 
 ```sh
 docker build .                                   # the whole build, on both Go versions
+docker build --build-arg RACE=-race .            # as a pull request that cuts a release must pass
 GO_VERSION=1.22.12 docker compose run --rm test  # the tests on the lowest Go, without the image build
 ```
 

@@ -5,10 +5,13 @@ FROM golang:${GO_VERSION} AS latest-source
 ENV GOCACHE=/cache/build GOMODCACHE=/cache/mod
 WORKDIR /app
 COPY . .
+# -race runs every test under the race detector, as the pull request that cuts a release must. The stages based on
+# this one run all their tests without it otherwise; latest-race runs with it the ones internal/racepick picks.
+ARG RACE
 
 # The root package's tests run alone, so they can have more memory than each of four packages at once. Before the split
-# into two stages, on four CPUs, they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB, with peaks of 5.9GB and 6.3GB.
-# 3GiB and 6GiB weren't faster, and peaked higher.
+# into two stages, on four CPUs and with the race detector, they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB,
+# with peaks of 5.9GB and 6.3GB. 3GiB and 6GiB weren't faster, and peaked higher.
 # One stage runs the tests ROOT_TESTS matches and the other skips them, so no test is left out. Run without the race
 # detector, the matched ones took 76s in sum and the others 88s.
 FROM latest-source AS latest-root-source
@@ -16,15 +19,15 @@ ENV GOMEMLIMIT=2GiB ROOT_TESTS=^Test[A-Q]
 
 FROM latest-root-source AS latest-root-first
 RUN --mount=type=cache,target=/cache \
-	go test -race -run "$ROOT_TESTS" . && touch /tested
+	go test $RACE -tags racepick -run "$ROOT_TESTS" . && touch /tested
 
 FROM latest-root-source AS latest-root-rest
 RUN --mount=type=cache,target=/cache \
-	go test -race -skip "$ROOT_TESTS" . && touch /tested
+	go test $RACE -tags racepick -skip "$ROOT_TESTS" . && touch /tested
 
 FROM latest-source AS latest-data
 RUN --mount=type=cache,target=/cache \
-	GOMEMLIMIT=1GiB go test -race -p 4 ./data/... && touch /tested
+	GOMEMLIMIT=1GiB go test $RACE -tags racepick -p 4 ./data/... && touch /tested
 
 FROM latest-source AS latest-packages
 # gofmt runs here only: its output is the toolchain's, and the lowest Go's gofmt formats some code differently.
@@ -36,7 +39,11 @@ RUN --mount=type=cache,target=/cache \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
 	root="$(go list -m)" && packages="$(go list ./...)" && \
 	others="$(echo "$packages" | grep -vxF "$root" | grep -vE "^$root/data(/|\$)")" && \
-	GOMEMLIMIT=1GiB go test -race -p 4 $others && touch /tested
+	GOMEMLIMIT=1GiB go test $RACE -tags racepick -p 4 $others && touch /tested
+
+FROM latest-source AS latest-race
+RUN --mount=type=cache,target=/cache \
+	GOMEMLIMIT=2GiB go run ./internal/racepick/run && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
 # run of its own: with the race detector on as well, package data/sv_SE's tests take longer than go test's timeout of
@@ -200,6 +207,7 @@ COPY --from=npm-package-types /tested /tmp/npm-package-types-tested
 FROM tooling
 COPY --from=latest-data /tested /tmp/latest-data-tested
 COPY --from=latest-packages /tested /tmp/latest-packages-tested
+COPY --from=latest-race /tested /tmp/latest-race-tested
 COPY --from=latest-root-first /tested /tmp/latest-root-first-tested
 COPY --from=latest-root-rest /tested /tmp/latest-root-rest-tested
 COPY --from=lowest-packages /tested /tmp/lowest-packages-tested

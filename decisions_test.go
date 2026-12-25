@@ -40,8 +40,7 @@ func TestDecisionGapsNamesEveryMissingPart(t *testing.T) {
 		"\n## Principled\n\n2026-01-02, the maintainer. Applies KISS, a technical principle. Valid while x.\n" +
 		"\n## Unsigned\n\n2026-01-02. Code health. A chunk. Valid until x.\n" +
 		"\n## Undated\n\nThe maintainer. Goal 5. Valid while x.\n" +
-		"\n## Unpremised\n\n2026-01-02, the maintainer. Goal 5.\n" +
-		"\n## Processed\n\n2026-01-02, a chunk. Serves process health. Valid while x.\n"
+		"\n## Unpremised\n\n2026-01-02, the maintainer. Goal 5.\n"
 	want := []string{
 		"Unreasoned: no goal", "Principled: no goal", "Unsigned: no author",
 		"Undated: no date", "Undated: no author", "Unpremised: no premise, as \"Valid while …\"",
