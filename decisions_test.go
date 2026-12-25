@@ -35,6 +35,7 @@ func decisionGaps(log string) []string {
 
 func TestDecisionGapsNamesEveryMissingPart(t *testing.T) {
 	log := "# Decisions\n\n## Whole\n\n2026-01-02, the maintainer. Goal 5. Valid\nwhile x.\n" +
+		"\n## Cheaper\n\n2026-01-02, the maintainer. Process health. Valid while x.\n" +
 		"\n## Unreasoned\n\n2026-01-02, the maintainer. Valid while x.\n" +
 		"\n## Principled\n\n2026-01-02, the maintainer. Applies KISS, a technical principle. Valid while x.\n" +
 		"\n## Unsigned\n\n2026-01-02. Code health. A chunk. Valid until x.\n" +
