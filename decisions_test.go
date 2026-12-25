@@ -12,7 +12,7 @@ var decisionParts = []struct {
 	name    string
 	pattern *regexp.Regexp
 }{
-	{"goal", regexp.MustCompile(`\b[Gg]oals? \d|[Cc]ode health`)},
+	{"goal", regexp.MustCompile(`\b[Gg]oals? \d|[Cc]ode health|[Pp]rocess health`)},
 	{"date", regexp.MustCompile(`\b20\d\d-\d\d-\d\d\b`)},
 	{"author", regexp.MustCompile(`20\d\d-\d\d-\d\d[^.]{0,80}?\b([Ll]illeman|maintainer|agent|chunk|larv-review)\b`)},
 	{"premise, as \"Valid while …\"", regexp.MustCompile(`[Vv]alid (while|until)\b`)},
