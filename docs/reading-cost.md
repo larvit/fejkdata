@@ -4996,3 +4996,45 @@ Read most (opens and searches):
 - `internal/builtinfunc/idoperand.go` 1
 - `internal/engine/fence/idcompleted.go` 1
 - `internal/engine/fence/idoperand.go` 1
+
+## Reading cost, chunk 845ce2a26c14, finished 2026-12-25T00:09:38Z
+
+43055 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 1
+
+## Reading cost, chunk 4b44fe545141, finished 2026-12-25T01:22:25Z
+
+91388 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `cli/dataset.go` 3
+- `cli/template.go` 3
+- `internal/engine/inline.go` 3
+- `internal/jsonvalue/jsonvalue.go` 3
+- `cli/cli.go` 2
+- `internal/mistakes/mistakes.go` 2
+- `loading_test.go` 2
+- `struct.go` 2
+- `README.md` 1
+- `cli/dataset_test.go` 1
+
+## Reading cost, chunk 112a32ce9747, finished 2026-12-25T02:05:52Z
+
+131032 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `.github/workflows/packages.yml` 5
+- `.github/workflows/test.yml` 3
+- `README.md` 3
+- `release-tooling/fixtures.py` 3
+- `compose.yaml` 2
+- `release-tooling/goreleaser.yaml` 2
+- `release-tooling/python_wheels.py` 2
+- `.dockerignore` 1
+- `docs/reading-cost.md` 1
+- `npm-package/package.json` 1
