@@ -970,7 +970,7 @@ Breaking changes are allowed before 1.0.0 by the decision above. Valid while fej
 
 2026-12-25, a chunk. Serves process health.
 
-The detector finds nothing in code that runs in one goroutine, and shipped code starts goroutines in one file. Running every test with it took CI's slowest job 436 s on 2026-12-24, where the whole suite took 101 s without it on four CPUs on 2026-12-25. So a pull request runs every test without it, and the listed tests with it. Two checks keep a test from being left out, as `internal/racepick`'s package doc says. The pull request that cuts a release passes `RACE=-race` to the Dockerfile. A patch release, which CI cuts without a pull request, carries the code that pull request tested.
+The detector can't find anything in code that runs in one goroutine, and shipped code starts goroutines in one file. CI's `latest` job, which then ran gofmt, vet, the complexity check and every test under the detector, took 436 s on 2026-12-24. The whole suite took 101 s without the detector on four CPUs on 2026-12-25. So a pull request runs every test without it, and the listed tests with it. Two checks keep a test from being left out, as `internal/racepick`'s package doc says; neither sees `t.Parallel`. The pull request that cuts a release passes `RACE=-race` to the Dockerfile. A patch release, which CI cuts without a pull request, holds that release's code on a newer Go, modules or GoReleaser, so only the listed tests run on it with the detector.
 
 Rejected: picking tests by their names, which a new test misses without notice; and one run for both the detector and coverage, which took 213 s from an empty build cache on four CPUs on 2026-12-25, against 70 s and 30 s for the two runs.
 

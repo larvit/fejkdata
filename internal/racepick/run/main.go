@@ -1,7 +1,7 @@
-// Command run runs the tests internal/racepick lists under the race detector, and fails where
-// they don't hold every test that starts a goroutine, or don't reach every goroutine's start and lock.
-// What they reach is measured by a second run, for coverage and without the detector, since the two
-// together are many times slower. It counts only the folders that hold a goroutine's start or a lock.
+// Command run runs the tests that internal/racepick lists under the race detector. It fails where a
+// test that starts a goroutine isn't listed, or where the listed tests don't reach every goroutine's
+// start and every lock. A second run, without the detector, measures by coverage what they reach,
+// since one run with both takes about twice as long as the two.
 package main
 
 import (
@@ -101,9 +101,11 @@ type source struct {
 	funcs map[string]map[string][]*ast.FuncDecl // the test files' functions, by folder and name
 }
 
-// check is each listed test that doesn't exist, each unlisted test that starts a goroutine and
-// each goroutine's start and lock that profile, the listed tests' coverage, doesn't reach, or
-// goroutine's start that doesn't call racepick.Workers.
+// check returns a line for each mistake, by profile, the listed tests' coverage:
+//   - a goroutine's start in a function that doesn't call racepick.Workers
+//   - a goroutine's start or a lock that the listed tests don't reach
+//   - an unlisted test that starts a goroutine
+//   - a listed test that doesn't exist
 func check(root fs.FS, module string, picks []racepick.Pick, profile io.Reader) ([]string, error) {
 	covered, err := coveredBlocks(profile)
 	if err != nil {
@@ -172,7 +174,7 @@ func starts(decl *ast.FuncDecl, starting map[string]bool) bool {
 }
 
 // read is the sites and test functions of the Go files under root that a build with the racepick
-// tag holds, as go test ./... takes them: not those under testdata, or a folder named . or _ first.
+// tag holds, as go test ./... takes them: not those under testdata, or a folder whose name starts with . or _.
 func read(root fs.FS) (source, error) {
 	r := reader{root: root, build: build.Default, fset: token.NewFileSet(), src: source{funcs: map[string]map[string][]*ast.FuncDecl{}}}
 	r.build.BuildTags = []string{"racepick"}
@@ -269,8 +271,8 @@ func callsWorkers(decl ast.Decl) bool {
 
 const goroutine = "goroutine's start"
 
-// siteOf is what n is where it starts a goroutine or takes a lock, and the position coverage
-// counts it at.
+// siteOf returns what n does, start a goroutine or take a lock, and the position coverage counts it
+// at. It returns an empty string for any other node.
 func siteOf(n ast.Node) (string, token.Pos) {
 	if g, ok := n.(*ast.GoStmt); ok {
 		return goroutine, g.Pos()
@@ -295,7 +297,7 @@ func siteOf(n ast.Node) (string, token.Pos) {
 }
 
 // onceAt is where coverage counts a sync.OnceValue and its like: in the function it takes, since
-// coverage counts nothing outside a function, such as a package's variable.
+// coverage doesn't count anything outside a function, such as a package's variable.
 func onceAt(call *ast.CallExpr) token.Pos {
 	if len(call.Args) == 1 {
 		if f, ok := call.Args[0].(*ast.FuncLit); ok && len(f.Body.List) > 0 {
