@@ -24,6 +24,7 @@ func TestTestOfNamesTheTestAFrameIsIn(t *testing.T) {
 		"github.com/larvit/fejkdata.inEightGoroutines":      {},
 		"example.com/other.TestA":                           {},
 		"main.TestA":                                        {},
+		"github.com/larvit/fejkdata/cmd/fejkdata.TestMain":  {},
 		"github.com/larvit/fejkdata/internal/rows.helperOf": {},
 	} {
 		got, ok := testOf(function)
@@ -40,7 +41,7 @@ func TestRefusalEndsARunWithoutAListedTestInItsStack(t *testing.T) {
 		want      string
 	}{
 		"listed":                     {[]string{Module + ".drawAhead", Module + ".TestListed.func1", "testing.tRunner"}, ""},
-		"unlisted":                   {[]string{Module + ".drawAhead", Module + "/cli.TestNew", "testing.tRunner"}, `add "./cli TestNew"`},
+		"unlisted":                   {[]string{Module + ".drawAhead", Module + "/cli.TestNew", "testing.tRunner"}, `add "./cli TestNew" to internal/racepick/tests.txt; the run ends here, so more tests may be missing`},
 		"a goroutine without a test": {[]string{Module + ".drawAhead", Module + ".inEightGoroutines.func1"}, "no test in its stack"},
 		"a shared locale test": {
 			[]string{Module + ".drawAhead", Module + "/internal/moduletest.ProveLocale.func1", "testing.tRunner"},
