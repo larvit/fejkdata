@@ -40,15 +40,23 @@ func TestRefusalEndsARunWithoutAListedTestInItsStack(t *testing.T) {
 	}{
 		"listed":   {[]string{Module + ".drawAhead", Module + ".TestListed.func1", "testing.tRunner"}, ""},
 		"unlisted": {[]string{Module + ".drawAhead", Module + "/cli.TestNew", "testing.tRunner"}, `add "./cli TestNew"`},
-		"a subtest a helper starts": {
-			[]string{Module + ".drawAhead", Module + "/internal/moduletest.geo.bigCityShipsManyStreets", "testing.tRunner"},
-			"no test in its stack",
+		"a goroutine without a test": {[]string{Module + ".drawAhead", Module + ".inEightGoroutines.func1"}, "no test in its stack"},
+		"a shared locale test": {
+			[]string{Module + ".drawAhead", Module + "/internal/moduletest.ProveLocale.func1", "testing.tRunner"},
+			`add "./data/en_US TestModule"`,
 		},
 	} {
 		got := refusal(c.functions, picks)
 		if (got == "") != (c.want == "") || !strings.Contains(got, c.want) {
 			t.Errorf("%s: refusal = %q, want %q", name, got, c.want)
 		}
+	}
+}
+
+func TestRefusalPassesASharedLocaleTestWhereItsPickIsListed(t *testing.T) {
+	stack := []string{Module + ".drawAhead", Module + "/internal/moduletest.ProveLocale.func1", "testing.tRunner"}
+	if got := refusal(stack, []Pick{{"./data/en_US", "TestModule"}}); got != "" {
+		t.Errorf("refusal = %q, want none", got)
 	}
 }
 
