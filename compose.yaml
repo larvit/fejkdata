@@ -107,6 +107,9 @@ services:
 
   mutate:
     <<: *go
+    # Gremlins keeps its default timeouts, though a mutant that hangs can hold the run for over an
+    # hour: --schemata runs each covering package's tests to their timeout, one package after another.
+    # A lower --timeout-max could report a slow package as TIMED OUT. Valid while few mutants hang.
     command:
       - sh
       - -c
@@ -172,6 +175,6 @@ services:
     memswap_limit: 6g
 
 volumes:
-  # One name for every git worktree, so a new one starts with a warm build cache and mutation test map.
+  # One name for every git worktree, so they share the build cache and the mutation test map.
   gocache:
     name: fejkdata-gocache
