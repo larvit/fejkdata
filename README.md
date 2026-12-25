@@ -2862,6 +2862,8 @@ internal/jsonvalue/ a decoded JSON value, its numbers kept as written, the one i
 internal/mistakes/ where a load's mistake is, as a value its error carries, and what a load does with an error that joins several
 internal/moduletest/ the tests that every locale and every geo module shares, which each module's module_test.go runs, and the fields that say what they should find in it
 internal/proven/ what a proof knows of a value, and the bounds a calc takes from its operands
+internal/racepick/ the list of tests that run under the race detector on a pull request, and the hook that ends a run which starts a goroutine from an unlisted test
+internal/racepick/run/ the command that runs those tests, and names each goroutine's start and lock they miss
 internal/rows/  a table's rows: the TSV, the options proved over it, the links between tables, row selection and draws, and the pin set one path or one named pick fixes
 internal/runplan/ the plan of a run of linked templates: the order its templates are written in, why a run is refused, which categories wait for a template's rows, the data files that hold those rows, and each template's seed
 internal/shipped/ the files generated from the shipped data, each as bytes: a module's manifest, the listing of every shipped path with its kinds, example and source, and the pins of the shipped shape and of the listing's shape
@@ -2967,19 +2969,16 @@ docker compose run --rm --user root --entrypoint chown test -R "$(id -u):$(id -g
 Every pull request must pass `docker build .` before it can be merged. CI skips the build
 for a pull request that changes none of the files the build and its tests read, nor the
 workflow itself. Otherwise CI builds eight targets of the Dockerfile, each on a runner of its own.
-Five use the latest supported Go. `latest-root-first` and `latest-root-rest` share the root
-package's tests between them, `latest-data` runs those of the packages under `data/`, and
-`latest-packages` runs every other package's, the format check, vet and the complexity check.
-None of these four uses the race detector. `latest-race` does, on the tests
-`internal/racepick/tests.txt` lists, which are those that reach goroutines. It fails where an
-unlisted test starts a goroutine, where other code starts one in a function that doesn't call
-`racepick.Workers`, or where the listed tests don't reach a goroutine's start or a lock. The
-other four fail where an unlisted test reaches a call to `racepick.Workers`. For the tests
-that every locale shares, only en_US's `TestModule` has to be listed. On the pull
-request that cuts a release, `RACE=-race` runs all five under the detector. `lowest-root` and
-`lowest-packages` run the Go tests without it, on the lowest Go, which the
-Dockerfile's `LOWEST_GO_VERSION` names. The first tests the root package. The second tests
-every other package, and runs vet. `tooling` builds the Linux binary, and checks that it
+Five run the Go tests on the latest supported Go. `latest-root-first` and `latest-root-rest`
+share the root package's tests between them, `latest-data` runs those of the packages under
+`data/`, and `latest-packages` runs every other package's, the format check, vet and the
+complexity check. These four run without the race detector, except on the pull request that cuts
+a release, where `RACE=-race` turns it on. `latest-race` always uses it, on the tests
+`internal/racepick/tests.txt` lists. A build that fails for an unlisted test names the line to
+add, but a test that runs code beside itself only by `t.Parallel()` must be added by hand.
+`lowest-root` and `lowest-packages` run the Go tests without the race detector, on the lowest
+Go, which the Dockerfile's `LOWEST_GO_VERSION` names. The first tests the root package. The
+second tests every other package, and runs vet. `tooling` builds the Linux binary, and checks that it
 starts and renders. That
 target also runs the release tooling's tests, the geo imports' tests, the Python package's
 tests against a binary built from the commit, the npm package's tests in Node, Bun and Deno
@@ -2996,7 +2995,7 @@ so a rerun tests only the packages a change reaches:
 
 ```sh
 docker build .                                   # the whole build, on both Go versions
-docker build --build-arg RACE=-race .            # as a pull request that cuts a release must pass
+docker build --build-arg RACE=-race .            # with every test on the latest Go under the race detector
 GO_VERSION=1.22.12 docker compose run --rm test  # the tests on the lowest Go, without the image build
 ```
 
