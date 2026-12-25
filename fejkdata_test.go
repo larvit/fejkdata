@@ -158,7 +158,7 @@ func mustRender(t *testing.T, f *Generator, s string) string {
 	return render.Once(f.drawState, compiled(t, s))
 }
 
-// drawOf compiles s once and returns a draw of it, for a test that draws it many times.
+// drawOf compiles s once and returns a function that draws it, for a test that draws it many times.
 func drawOf(t *testing.T, f *Generator, s string) func() string {
 	t.Helper()
 	n := compiled(t, s)
