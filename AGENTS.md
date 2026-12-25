@@ -144,7 +144,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A `todo.md` item names goal 1 in its Moves when it makes fejkdata better for the people using it, not only when it wins more of them
 - Goal 1.1's "where they look" means LLMs first: the ones developers ask, and the coding agents that pick a tool
 - A pull request that cuts a release or changes the packaging runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
-- CI keeps no Go cache between runs
+- The Tests workflow keeps no Go cache between runs, and the Packages workflow keeps setup-go's
 - A `hidden` field writes no column and is left out of the listing
 - No database or HTTP sink is built in
 - A where clause follows its path: `length 5`, `length 4 to 6`, `not 'cat'` and `not containing 'cat'`, joined by `and`
