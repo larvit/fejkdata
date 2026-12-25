@@ -98,7 +98,7 @@ type site struct {
 // source is what check reads from the Go files the build holds.
 type source struct {
 	sites []site
-	funcs map[string]map[string][]*ast.FuncDecl // the test files' functions, by folder and name
+	funcs map[string]map[string][]ast.Node // the test files' functions and package variables, by folder and name
 }
 
 // check returns a line for each mistake, by profile, the listed tests' coverage:
@@ -127,8 +127,8 @@ func check(root fs.FS, module string, picks []racepick.Pick, profile io.Reader) 
 	return append(mistakes, testMistakes(src.funcs, picks)...), nil
 }
 
-func testMistakes(funcs map[string]map[string][]*ast.FuncDecl, picks []racepick.Pick) []string {
-	var unlisted, missing []string
+func testMistakes(funcs map[string]map[string][]ast.Node, picks []racepick.Pick) []string {
+	var unlisted []string
 	for dir, byName := range funcs {
 		for name := range startingGoroutines(byName) {
 			if isTest(name) && !slices.Contains(picks, racepick.Pick{Dir: dir, Test: name}) {
@@ -136,25 +136,30 @@ func testMistakes(funcs map[string]map[string][]*ast.FuncDecl, picks []racepick.
 			}
 		}
 	}
+	slices.Sort(unlisted)
+	return append(unlisted, missingTests(funcs, picks)...)
+}
+
+func missingTests(funcs map[string]map[string][]ast.Node, picks []racepick.Pick) []string {
+	var missing []string
 	for _, p := range picks {
-		if funcs[p.Dir][p.Test] == nil {
+		if !isTest(p.Test) || funcs[p.Dir][p.Test] == nil {
 			missing = append(missing, fmt.Sprintf("%s %s is in internal/racepick/tests.txt, but no test has that name", p.Dir, p.Test))
 		}
 	}
-	slices.Sort(unlisted)
 	slices.Sort(missing)
-	return append(unlisted, missing...)
+	return missing
 }
 
 func isTest(name string) bool { return strings.HasPrefix(name, "Test") && name != "TestMain" }
 
-// startingGoroutines is the functions that start a goroutine, or name a function that does.
-func startingGoroutines(funcs map[string][]*ast.FuncDecl) map[string]bool {
+// startingGoroutines is the names whose function or package variable starts a goroutine, or names one that does.
+func startingGoroutines(funcs map[string][]ast.Node) map[string]bool {
 	starting := map[string]bool{}
 	for grew := true; grew; {
 		grew = false
 		for name, decls := range funcs {
-			if !starting[name] && slices.ContainsFunc(decls, func(d *ast.FuncDecl) bool { return starts(d, starting) }) {
+			if !starting[name] && slices.ContainsFunc(decls, func(d ast.Node) bool { return starts(d, starting) }) {
 				starting[name], grew = true, true
 			}
 		}
@@ -162,7 +167,7 @@ func startingGoroutines(funcs map[string][]*ast.FuncDecl) map[string]bool {
 	return starting
 }
 
-func starts(decl *ast.FuncDecl, starting map[string]bool) bool {
+func starts(decl ast.Node, starting map[string]bool) bool {
 	found := false
 	ast.Inspect(decl, func(n ast.Node) bool {
 		what, _ := siteOf(n)
@@ -176,7 +181,7 @@ func starts(decl *ast.FuncDecl, starting map[string]bool) bool {
 // read is the sites and test functions of the Go files under root that a build with the racepick
 // tag holds, as go test ./... takes them: not those under testdata, or a folder whose name starts with . or _.
 func read(root fs.FS) (source, error) {
-	r := reader{root: root, build: build.Default, fset: token.NewFileSet(), src: source{funcs: map[string]map[string][]*ast.FuncDecl{}}}
+	r := reader{root: root, build: build.Default, fset: token.NewFileSet(), src: source{funcs: map[string]map[string][]ast.Node{}}}
 	r.build.BuildTags = []string{"racepick"}
 	r.build.JoinPath = path.Join
 	r.build.OpenFile = func(name string) (io.ReadCloser, error) { return root.Open(name) }
@@ -237,11 +242,29 @@ func dirOf(file string) string {
 
 func (s *source) addFuncs(dir string, file *ast.File) {
 	if s.funcs[dir] == nil {
-		s.funcs[dir] = map[string][]*ast.FuncDecl{}
+		s.funcs[dir] = map[string][]ast.Node{}
 	}
 	for _, decl := range file.Decls {
-		if f, ok := decl.(*ast.FuncDecl); ok {
-			s.funcs[dir][f.Name.Name] = append(s.funcs[dir][f.Name.Name], f)
+		switch d := decl.(type) {
+		case *ast.FuncDecl:
+			s.funcs[dir][d.Name.Name] = append(s.funcs[dir][d.Name.Name], d)
+		case *ast.GenDecl:
+			addVariables(s.funcs[dir], d)
+		}
+	}
+}
+
+// addVariables adds each name d declares, save _, which every function may write.
+func addVariables(byName map[string][]ast.Node, d *ast.GenDecl) {
+	for _, spec := range d.Specs {
+		v, ok := spec.(*ast.ValueSpec)
+		if !ok {
+			continue
+		}
+		for _, name := range v.Names {
+			if name.Name != "_" {
+				byName[name.Name] = append(byName[name.Name], v)
+			}
 		}
 	}
 }
