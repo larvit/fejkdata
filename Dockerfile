@@ -7,8 +7,8 @@ WORKDIR /app
 COPY . .
 
 # The root package's tests run alone, so they can have more memory than each of four packages at once. On four CPUs
-# they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB. 3GiB and 6GiB weren't faster, and peaked higher.
-# Valid while their heap stays about this size.
+# they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB, with peaks of 5.9GB and 6.3GB. 3GiB and 6GiB weren't
+# faster, and peaked higher. Valid while they peak at about that.
 FROM latest-source AS latest-root
 RUN --mount=type=cache,target=/cache \
 	GOMEMLIMIT=2GiB go test -race . && touch /tested

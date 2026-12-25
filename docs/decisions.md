@@ -660,7 +660,7 @@ broad. Valid while goal 1 asks for the best fake-data tool there is.
 
 ## A pull request that changes a workflow, Go code or a packaging file runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 
-2026-10-28, decided by the maintainer. Serves goal 1.1 and code health.
+2026-10-28, decided by the maintainer, and 2026-12-25, by the agent shipping it for which changes start no dry run. Serves goal 1.1 and code health.
 
 Renovate merges a GitHub Action update itself once the gate passes, so each Action a release runs must run on the pull request that updates it, or wait for the maintainer. Otherwise a broken Action first fails in a release run, after the tag is published. The dry run builds everything a release builds and doesn't publish anything. It reads no repository secret, so a pull request from a fork runs it too, and its job's token can only read. An update it can't check waits for the maintainer; `renovate.json` names each, and says why. The maintainer accepts that a pull request changing Go code runs the slower multi-platform dry run too. A change to only the shipped data doesn't start one. Neither does a change to only the README, the locale pages or the changelog, since the release archives only copy them.
 
