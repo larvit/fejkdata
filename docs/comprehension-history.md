@@ -3626,3 +3626,104 @@ Inherited architect, decided by:
 - Self-sufficiency: `internal/engine/calls.go:76` "drawCallerPath": the comment says why the path is walked once without drawing.
 - Navigation: `childrows.go:18` "runOf.addRows": childrows.go and rowreader.go say which is which, where runrows.go and rowrun.go were easy to confuse.
 - Locality: `childrows.go:31` "engine.AddRows": one call replaces Add then WrittenBy.
+
+## 2026-12-25T05:48:51Z, PR #759 at 7ee1a4ff
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 7 | 5.5 | 5.5 | 6.5 | 6 |
+| Mid A | 7.5 | 6 | 6 | 6.5 | 6.5 |
+| Maintainability senior | 7.5 | 5.5 | 6.5 | 6.5 | 6.5 |
+| Inherited architect | 7.5 | 6 | 6 | 7 | 6.5 |
+| Mean | 7.38 | 5.75 | 6.00 | 6.63 | 6.38 |
+
+Junior A, hardest first:
+
+- Locality: `internal/engine/pool/pickplan.go:122` `planOf`: several bounds and fallbacks to hold at once
+- Self-sufficiency: `internal/engine/pool/given.go:30` `given`: fields filled at different stages, and "held" has several meanings
+- Shape: `internal/engine/fence/names/refusekeptandfreshfield.go:77` `readsFieldApart`: routes, level keys and one-letter names
+- Locality: `internal/engine/render/pick.go:182` `renderAt`: pick, env and text state change together
+- Locality: `internal/engine/load/path.go:158` `walkEvery`: clipped slices and a deferred restore
+- Locality: `rowreader.go:94` `rowReader.redraw`: draws ahead, then restores the sequence counters
+- Shape: `run.go:318` `dryLoaded`: a mistake flag that reads as an error
+- Locality: `internal/engine/lazy.go:132` `loadReached`: loads on demand with a deferred rollback
+
+Mid A, hardest first:
+
+- Locality: `internal/engine/pool/pickplan.go:241` `given.rowPicks`: many conditions to hold at once
+- Self-sufficiency: `internal/engine/pool/pickplan.go:122` `planOf`: why "weighs as certain" is safe is not shown
+- Self-sufficiency: `internal/engine/pool/filtereddraw.go:212` `passing.addShares`: offset indexing and an upper-bound claim
+- Self-sufficiency: `internal/engine/fence/names/refusetwicedrawn.go:11` `refuseTwiceDrawn`: every word is defined elsewhere
+- Locality: `internal/engine/render/pick.go:182` `namedPick.renderAt`: depends on env.pick, set far away
+- Shape: `internal/engine/tree/read.go:13` `Read`: parallel and offset slices
+- Locality: `run.go:330` `runOf.dryDraw`: a dry draw adds rows that later entries read
+
+Maintainability senior, hardest first:
+
+- Locality: `internal/engine/pool/pickplan.go:122` `planOf`: a bound whose breaking shows nowhere near the change
+- Locality: `internal/engine/pool/pickplan.go:241` `rowPicks`: two modes in one struct, switched by one nil field
+- Locality: `rowreader.go:94` `rowReader.redraw`: the order between drawing ahead and stopping is rebuilt by the reader
+- Self-sufficiency: `internal/engine/pool/namereads.go:129` `nameRead.within`: no example for each condition
+- Self-sufficiency: `internal/engine/fence/names/refusedrawnapart.go:49` `sharedDraw`: four exits, with no reason for each
+- Locality: `internal/engine/render/pick.go:162` `namedPick.readPath`: reuse depends on env state and load-time slots
+- Shape: `internal/engine/tree/read.go:13` `Read`: twelve fields coupled by index
+- Locality: `run.go:294` `dryLoad`: depends on entry order
+
+Inherited architect, would restructure first:
+
+- Locality: `run.go:245` `runOf.drawer`: fixes a row that a lower package reads from draw state
+- Locality: `internal/rows/rows.go:485` `Rows.Draw`: reads that fixed row, which no signature shows
+- Shape: `internal/engine/tree/read.go:13` `Read`: a wide struct, several fields meaningful for one kind only
+- Locality: `internal/engine/tree/renderedge.go:15` `Choice.RenderedItem`: a rule on how a child is taken, held by a comment
+- Shape: `internal/engine/load/resolve.go:82` `CompileTemplates`: named after another pass
+- Self-sufficiency: `data-import/geo_address.py:19` "module docstring": says a postal code comes from the street's row, which is not so for Sweden
+
+## 2026-12-25T05:57:34Z, PR #759 rerun at 7ee1a4ff
+
+| Seat | Navigation | Locality | Shape | Self-sufficiency | Overall |
+|---|---|---|---|---|---|
+| Junior A | 8 | 6 | 6.5 | 7 | 6.5 |
+| Mid A | 8 | 5.5 | 6.5 | 6.5 | 6.5 |
+| Maintainability senior | 7.5 | 6 | 6.5 | 7 | 6.5 |
+| Inherited architect | 7 | 5.5 | 5.5 | 6.5 | 6 |
+| Mean | 7.63 | 5.75 | 6.25 | 6.75 | 6.38 |
+
+Junior A, hardest first:
+
+- Locality: `internal/engine/pool/pickplan.go:310` `tableHeld`: a field overwritten by each read, with no word on whether that is meant
+- Self-sufficiency: `internal/engine/pool/namereads.go:129` `nameRead.within`: sentinels and an off-by-one that take rereads
+- Locality: `internal/engine/pool/given.go:277` `poolCount.jointly`: two modes and a budget split in one place
+- Locality: `internal/engine/load/pickslots.go:47` `pickWalk.render`: the load walk must mirror render
+- Self-sufficiency: `internal/engine/pool/filtereddraw.go:212` `passing.addShares`: the reader can't check that it is a bound
+- Locality: `internal/engine/pool/pickplan.go:122` `planOf`: three kinds of result, one a silent fallback
+- Locality: `rowreader.go:94` `rowReader.redraw`: counters restored and reseeded across workers
+
+Mid A, hardest first:
+
+- Locality: `internal/engine/pool/pickplan.go:122` `planOf`: one struct filled across several functions
+- Self-sufficiency: `internal/engine/pool/namereads.go:129` `nameRead.within`: why it is safe is not shown
+- Locality: `internal/engine/pool/given.go:277` `jointly`: conditional counting, two budget phases and row ancestry at once
+- Self-sufficiency: `internal/engine/fence/names/refusetwicedrawn.go:37` `readTwiceApart`: explained only by how it differs from another function
+- Locality: `internal/engine/render/pick.go:38` `namedPick`: slots numbered at load and read blind at render
+- Self-sufficiency: `internal/engine/pool/filtereddraw.go:212` `passing.addShares`: dense bound arithmetic
+- Shape: `run.go:330` `runOf.dryDraw`: a dry draw adds rows to the data
+
+Maintainability senior, hardest first:
+
+- Self-sufficiency: `internal/engine/pool/pickplan.go:241` `given.rowPicks`: conditions the reader can't check against the draw
+- Locality: `internal/engine/pool/pickplan.go:122` `planOf`: state written across three functions
+- Self-sufficiency: `internal/engine/pool/filtereddraw.go:212` `passing.addShares`: why it bounds every case is not shown
+- Locality: `internal/engine/render/pick.go:162` `namedPick.readPath`: levels, slots, frames and pins at once
+- Shape: `run.go:330` `runOf.dryDraw`: the name says no effect, and it adds rows
+- Locality: `internal/engine/lazy.go:132` `loadReached`: batches taken, loaded and put back
+- Shape: `internal/engine/load/pathvalues.go:25` `valueWalk`: a walker whose behaviour turns on three modes
+- Locality: `internal/engine/load/path.go:131` `compileStep`: a walk that exists twice
+
+Inherited architect, would restructure first:
+
+- Self-sufficiency: `internal/engine/tree/read.go:13` `Read`: its doc does not state what a proof over it must handle
+- Shape: `internal/engine/record.go:197` `UniqueColumn`: the loose engine files have no common name
+- Locality: `cli/template.go:25` `template`: sets a flag on a value copy to change another function
+- Navigation: `README.md:2067` "Functions": very large, repeating cells
+- Shape: `write.go:159` "output formats": one list repeated across three layers
+- Shape: `inline.go:87` `IsLonePath`: path helpers in a file named for inline templates
