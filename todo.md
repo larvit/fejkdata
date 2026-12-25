@@ -15,7 +15,6 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 |  |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
-| 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
 | 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 |  |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
@@ -384,23 +383,6 @@ Touches:
 - `.github/workflows/test.yml`
 - `README.md`: `## Development` (small)
 - `docs/decisions.md`
-
-### 01a2aa55-5c74-7770-ad0d-566c06232f23. Make the slowest engine tests draw no more than they need, so none takes over three seconds.
-
-Without the race detector, on 4 CPUs on 2026-12-25, the root package's 1,037 tests add up to 130 seconds, and ten of them to 74. These test the engine on tables of their own:
-
-- `TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt`: 23.3 seconds. It draws until a unique column runs out, for each of its cases.
-- `TestUniqueColumnCountsAndListsWhatSeededDrawsPrint`: 5.9 seconds, 300 random columns with 5,000 draws each.
-- `TestTickRowsKeepAscendingPastTwoHundredNinetyTwoYears`: 5.3 seconds, 107,000 rows. A start date close to the limit may need only a few.
-- `TestBuiltinRodneCisloDrawsItsSerialEvenly`: 3.3 seconds.
-
-For each, use smaller tables or fewer draws, or compute the expected odds, and keep the tolerance as tight as the draws allow. Seeded draws give one fixed result, so a smaller count can't make a test fail now and then. Show for each test that it still fails on the mistakes it was written for: run mutation tests on the code it covers before and after, and no mutant it killed may live.
-
-Touches:
-
-- `unique_pool_count_test.go`
-- `tick_test.go`
-- `rodnecislo_test.go`
 
 ### 01a2aa55-5d44-7788-b95c-90add5f4670c. Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.
 
