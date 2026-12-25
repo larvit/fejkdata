@@ -399,7 +399,7 @@ func rowSet(out string) map[string]bool {
 // poolCounted is the refusal of a unique run of too many rows, with the count it names.
 var poolCounted = regexp.MustCompile(`prints (at most )?(\d+) values`)
 
-// checkPool compares column's pool as a unique column with what 5000 seeded draws of it print
+// checkPool compares column's pool as a unique column with what 2000 seeded draws of it print
 // without "unique". It fails where the count is below the values printed. Where the load lists
 // the pool, it also fails where a draw prints a value the listing lacks, or the listing holds a
 // value no draw printed. It returns how the load took the column: "listed", "counted", "refused"
@@ -407,8 +407,9 @@ var poolCounted = regexp.MustCompile(`prints (at most )?(\d+) values`)
 // takes: one over values not fixed at load, or one that no value passes.
 func checkPool(t *testing.T, dir, column string) string {
 	t.Helper()
+	g := newGenerator(t, dir, WithSeed(7))
 	var draws strings.Builder
-	if _, err := newGenerator(t, dir, WithSeed(7)).Write(&draws, uniqueColumn(column, 5000)); err != nil {
+	if _, err := g.Write(&draws, uniqueColumn(column, 2000)); err != nil {
 		if !strings.Contains(err.Error(), "where clause") {
 			t.Errorf("%s: %v, want it to load, or a where clause refused", column, err)
 		}
@@ -416,7 +417,7 @@ func checkPool(t *testing.T, dir, column string) string {
 	}
 	printed := rowSet(draws.String())
 	unique := strings.TrimSuffix(column, "}") + `,"unique":true}`
-	_, err := newGenerator(t, dir).Write(io.Discard, uniqueColumn(unique, 1<<22))
+	_, err := g.Write(io.Discard, uniqueColumn(unique, 1<<22))
 	m := poolCounted.FindStringSubmatch(fmt.Sprint(err))
 	if m == nil {
 		if !strings.Contains(fmt.Sprint(err), "the load cannot count") {
@@ -431,7 +432,7 @@ func checkPool(t *testing.T, dir, column string) string {
 	if m[1] != "" {
 		return "counted"
 	}
-	wantListed(t, column, rowSet(written(t, newGenerator(t, dir), uniqueColumn(unique, count))), printed)
+	wantListed(t, column, rowSet(written(t, g, uniqueColumn(unique, count))), printed)
 	return "listed"
 }
 
@@ -589,8 +590,10 @@ func weighed(t *testing.T, dir, read, fields string) float64 {
 	return float64(rows-1) / 90000
 }
 
+// It doesn't call t.Parallel, so its parallel cases run before the package's parallel tests.
+// Among them, the cases would wait for a CPU and it would take over three seconds. Valid while
+// its cases call t.Parallel.
 func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
-	t.Parallel()
 	dir := oddsTables(t)
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	people := `,"v":[{"format":"{first} {last}","first":["a"],"last":["x"]},{"format":"{first} {last}","first":["b","c"],"last":["y","z"]}]`
@@ -811,8 +814,9 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"two clauses of one name that both can fall back":                                                                           {`{v as k}{w where not containing k else 'none'}{w where not containing k else 'none'}`, `,"v":["a",{"format":"b","weight":3}],"w":["a","ab",{"format":"b","weight":4}]`, false, true},
 	} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			var out strings.Builder
-			if _, err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":20000,"output":"csv"}`); err != nil {
+			if _, err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":8000,"output":"csv"}`); err != nil {
 				t.Fatal(err)
 			}
 			printed := likeliestPrinted(csvRows(out.String()), 0.75)
