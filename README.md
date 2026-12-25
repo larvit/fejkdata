@@ -2966,20 +2966,21 @@ for a pull request that changes none of the files the build and its tests read, 
 workflow itself. Otherwise CI runs the build in three parts, the targets `latest-root`,
 `latest-packages` and `lowest-and-tooling`, on three runners. The first two use the latest
 supported Go. `latest-root` runs the root package's tests under the race detector.
-`latest-packages` runs the format check, vet, the complexity check and every other
-package's tests under the race detector.
-`lowest-and-tooling` runs vet and the Go tests without the race detector, on the lowest
-Go, which the Dockerfile's `LOWEST_GO_VERSION` names. That target also runs the release
-tooling's tests, the geo imports' tests, the Python package's tests against a binary built
-from the commit, the npm package's tests in Node, Bun and Deno against a WebAssembly built
-from the commit, `tsc --strict` over the npm package's `typecheck/`, the check of
-GoReleaser's config, and ruff and
-`mypy --strict` over the Python in `data-import/`, `release-tooling/` and `python-package/`. The rest of the gate is the Packages dry run below and the changelog check, which
-CI runs against the PR base and which refuses a `## ` heading in `CHANGELOG.md` other than
-`Unreleased` or a version with its date. The check `gate` passes once each of these has
-passed or been skipped, and it is the only check that branch protection on `main`
-requires. Run `docker build .` locally before pushing. It keeps Go's build and module
-caches between runs, so a rerun tests only the packages a change reaches:
+`latest-packages` runs the format check, vet, the complexity check and every other package's
+tests under the race detector. `lowest-and-tooling` runs vet and the Go tests without the
+race detector, on the lowest Go, which the Dockerfile's `LOWEST_GO_VERSION` names. That
+target also runs the release tooling's tests, the geo imports' tests, the Python package's
+tests against a binary built from the commit, the npm package's tests in Node, Bun and Deno
+against a WebAssembly built from the commit, `tsc --strict` over the npm package's
+`typecheck/`, the check of GoReleaser's config, and ruff and `mypy --strict` over the Python
+in `data-import/`, `release-tooling/` and `python-package/`. The rest of the gate is the
+`dbload` job, which loads every odd value through PostgreSQL and MySQL, the Packages dry run
+below and the changelog check, which CI runs against the PR base and which refuses a `## `
+heading in `CHANGELOG.md` other than `Unreleased` or a version with its date. The check
+`gate` passes once the changelog check has passed, and each of the others has passed or been
+skipped. It is the only check that branch protection on `main` requires. Run
+`docker build .` locally before pushing. It keeps Go's build and module caches between runs,
+so a rerun tests only the packages a change reaches:
 
 ```sh
 docker build .                                   # the whole build, on both Go versions
@@ -3004,19 +3005,20 @@ Actions. The same check:
 docker compose run --rm vulncheck
 ```
 
-A pull request that changes a workflow or what a release builds its packages from also runs
-the Packages workflow as a dry run. The `packaging` line of the `changes` step in
-`.github/workflows/test.yml` lists those files. It leaves out this README, the locale pages
-and the changelog, which the release archives only copy. The dry run runs every Action a release
-runs save `actions/deploy-pages` and `pypa/gh-action-pypi-publish`, with a token that can only read. It builds the binaries
-for every platform, the packages and the images, then the apt, dnf and apk repositories,
-signed with throwaway keys, and installs fejkdata from each repository. It builds the
-Python wheels too, runs `twine check --strict` over them and lists each one's size and files. It installs
-a wheel with pip and renders from it on Linux with glibc and with musl and on Windows, on amd64 and arm64, and
-on macOS on amd64. A release's run also does so on macOS on arm64, whose runner often never starts. It packs the npm package, runs `npm publish --dry-run` over it and lists
-its size and files. It doesn't publish
-any of them or read a repository secret, so it runs on a pull request from a fork too.
-The repository checks, locally:
+A pull request also runs the Packages workflow as a dry run when it changes a file that the
+`packaging` line of the `changes` step in `.github/workflows/test.yml` lists, such as Go
+code, a workflow or a packaging file. The line leaves out the shipped data, and this README,
+the locale pages and the changelog, which the release archives only copy. The dry run runs
+every Action a release runs save `actions/deploy-pages` and `pypa/gh-action-pypi-publish`,
+with a token that can only read. It builds the binaries for every platform, the packages and
+the images, then the apt, dnf and apk repositories, signed with throwaway keys, and installs
+fejkdata from each repository. It builds the Python wheels too, runs `twine check --strict`
+over them and lists each one's size and files. It installs a wheel with pip and renders from
+it on Linux (glibc and musl) and Windows, each on amd64 and arm64, and on macOS on amd64.
+Only a release's run also does so on macOS on arm64, since that runner often fails to start.
+The dry run also packs the npm package, runs `npm publish --dry-run` over it and lists its
+size and files. It doesn't publish anything or read a repository secret, so it runs on a
+pull request from a fork too. The repository checks, locally:
 
 ```sh
 docker build -f release-tooling/package-repos.Dockerfile --target throwaway-keys --output /tmp/fejkdata-keys .
