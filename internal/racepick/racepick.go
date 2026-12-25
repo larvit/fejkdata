@@ -38,20 +38,37 @@ func parse(text string) []Pick {
 	return picks
 }
 
-// refusal is why a run ends that starts a goroutine in the innermost of functions, its stack, or
-// empty where the test in that stack is listed. A subtest that is a helper's function, not a
-// closure in the test, has a stack without its test.
+// sharedLocaleTests is the test that stands for the subtests internal/moduletest runs for every
+// locale. They run the same code on each locale's data, and running them all under the detector takes
+// minutes. en_US ships what each of them that writes rows needs.
+var sharedLocaleTests = Pick{"./data/en_US", "TestModule"}
+
+// refusal is why a run ends that starts a goroutine under functions, its stack from the innermost
+// out, or empty where the test in that stack is listed.
 func refusal(functions []string, picks []Pick) string {
+	pick, ok := testIn(functions)
+	switch {
+	case !ok:
+		return "a goroutine with no test in its stack reaches code that starts goroutines, so call that code from a function of a listed test:\n" +
+			strings.Join(functions, "\n")
+	case !slices.Contains(picks, pick):
+		return fmt.Sprintf("%s reaches code that starts goroutines, so add %q to internal/racepick/tests.txt", pick.Test, pick.Dir+" "+pick.Test)
+	}
+	return ""
+}
+
+// testIn is the test a stack is in. A subtest runs in a goroutine of its own, so the stack of one
+// that internal/moduletest starts doesn't hold the locale's test.
+func testIn(functions []string) (Pick, bool) {
 	for _, function := range functions {
 		if pick, ok := testOf(function); ok {
-			if slices.Contains(picks, pick) {
-				return ""
-			}
-			return fmt.Sprintf("%s reaches code that starts goroutines, so add %q to internal/racepick/tests.txt", pick.Test, pick.Dir+" "+pick.Test)
+			return pick, true
 		}
 	}
-	return "a goroutine with no test in its stack reaches code that starts goroutines, so call that code from a function of a listed test:\n" +
-		strings.Join(functions, "\n")
+	shared := slices.ContainsFunc(functions, func(function string) bool {
+		return strings.HasPrefix(function, Module+"/internal/moduletest.")
+	})
+	return sharedLocaleTests, shared
 }
 
 // testOf is the test that a stack frame's function is in.

@@ -38,8 +38,8 @@ func TestRefusalEndsARunWithoutAListedTestInItsStack(t *testing.T) {
 		functions []string
 		want      string
 	}{
-		"listed":   {[]string{Module + ".drawAhead", Module + ".TestListed.func1", "testing.tRunner"}, ""},
-		"unlisted": {[]string{Module + ".drawAhead", Module + "/cli.TestNew", "testing.tRunner"}, `add "./cli TestNew"`},
+		"listed":                     {[]string{Module + ".drawAhead", Module + ".TestListed.func1", "testing.tRunner"}, ""},
+		"unlisted":                   {[]string{Module + ".drawAhead", Module + "/cli.TestNew", "testing.tRunner"}, `add "./cli TestNew"`},
 		"a goroutine without a test": {[]string{Module + ".drawAhead", Module + ".inEightGoroutines.func1"}, "no test in its stack"},
 		"a shared locale test": {
 			[]string{Module + ".drawAhead", Module + "/internal/moduletest.ProveLocale.func1", "testing.tRunner"},
