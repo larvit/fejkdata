@@ -5,7 +5,6 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 	"testing"
 )
@@ -14,49 +13,50 @@ var (
 	archiveFiles  = regexp.MustCompile(`(?m)^      - (?:src: )?(\S+)$`)
 	packagingPath = regexp.MustCompile(`packaging=\$\(changed ([^)]*)\)`)
 	codePath      = regexp.MustCompile(`code=\$\(changed ([^)]*)\)`)
-	// copiedMarkdown is what GoReleaser only copies into its archives. An edit can't break the packaging, so it starts
-	// no dry run. A removal can, so CI runs the Go tests for one.
-	copiedMarkdown = []string{"CHANGELOG.md", "README.md", "docs/locales/*.md"}
 )
 
-func TestEachFileAnArchiveShipsIsCheckedWhenItChanges(t *testing.T) {
+func TestTheTestsRunWhenAFileAnArchiveShipsChanges(t *testing.T) {
 	goreleaser, err := os.ReadFile("release-tooling/goreleaser.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
 	archives, _, _ := strings.Cut(string(goreleaser), "\nchecksum:")
 	_, archives, _ = strings.Cut(archives, "    files:\n")
-	dryRun, tests := testWorkflowPaths(t, packagingPath), testWorkflowPaths(t, codePath)
+	tests := testWorkflowPaths(t, codePath)
 	shipped := archiveFiles.FindAllStringSubmatch(archives, -1)
 	if len(shipped) < 4 {
 		t.Fatalf("found only %d archive files in goreleaser.yaml", len(shipped))
 	}
 	for _, m := range shipped {
-		if !slices.Contains(copiedMarkdown, m[1]) {
-			if !coveredBy(m[1], dryRun) {
-				t.Errorf("an archive ships %s, which test.yml's packaging filter %v does not cover, so a change to it skips the Packages dry run", m[1], dryRun)
-			}
-			continue
-		}
 		if found, err := filepath.Glob(m[1]); err != nil || len(found) == 0 {
 			t.Errorf("an archive ships %s, which matches no file", m[1])
 		}
-		folder := strings.TrimSuffix(m[1], "/*.md")
-		if !coveredBy(folder, tests) {
+		if !coveredBy(strings.TrimSuffix(m[1], "/*.md"), tests) {
 			t.Errorf("an archive ships %s, which test.yml's code filter %v does not cover, so removing it runs no test", m[1], tests)
-		}
-		if coveredBy(folder, dryRun) {
-			t.Errorf("test.yml's packaging filter %v covers %s, which the archives only copy, so an edit starts a dry run for nothing", dryRun, m[1])
 		}
 	}
 }
 
-// The wheels and the npm package are each built with their own README.
-func TestTheDryRunCoversEachPackagesREADME(t *testing.T) {
+func TestOnlyAPackagingChangeStartsTheDryRun(t *testing.T) {
 	dryRun := testWorkflowPaths(t, packagingPath)
-	for _, file := range []string{"npm-package/README.md", "python-package/README.md"} {
-		if !coveredBy(file, dryRun) {
-			t.Errorf("a package is built with %s, which test.yml's packaging filter %v does not cover", file, dryRun)
+	for file, starts := range map[string]bool{
+		".dockerignore":                   true,
+		".github/workflows/packages.yml":  true,
+		"Dockerfile":                      true,
+		"go.mod":                          true,
+		"go.sum":                          true,
+		"npm-package/README.md":           true,
+		"python-package/README.md":        true,
+		"release-tooling/goreleaser.yaml": true,
+		"CHANGELOG.md":                    false,
+		"LICENSE":                         false,
+		"README.md":                       false,
+		"cmd/fejkdata/main.go":            false,
+		"data/misc/fs.go":                 false,
+		"docs/locales/geo.md":             false,
+	} {
+		if coveredBy(file, dryRun) != starts {
+			t.Errorf("a change to %s starts a dry run: %t, want %t; test.yml's packaging filter is %v", file, !starts, starts, dryRun)
 		}
 	}
 }
@@ -106,7 +106,6 @@ var noticeSurfaces = []struct {
 	{file: "release-tooling/goreleaser.yaml", lists: 3},
 	{file: "release-tooling/image.Dockerfile", lists: 1},
 	{file: "Dockerfile", lists: 1},
-	{file: ".github/workflows/test.yml", lists: 1},
 	{file: "npm-package/package.json", lists: 1, baseName: true},
 	{file: ".github/workflows/packages.yml", lists: 1, baseName: true},
 }

@@ -55,18 +55,32 @@ class TheGatesBuild(unittest.TestCase):
 		self.assertNotEqual(named, set())
 		self.assertLessEqual(named, set(matrix.split(", ")))
 
+	def test_the_halves_of_the_root_tests_hold_every_test(self) -> None:
+		chosen = {name: found[0] for name, (_, text) in stages().items() if (found := re.findall(r'-\w+ "\$ROOT_TESTS"', text))}
+		self.assertEqual(chosen, {"latest-root-first": '-run "$ROOT_TESTS"', "latest-root-rest": '-skip "$ROOT_TESTS"'})
+
+	def test_a_quick_linux_build_starts_and_renders(self) -> None:
+		_, text = stages()["cli"]
+		self.assertRegex(text, r"go build -o /fejkdata [\s\S]*\| /fejkdata [\s\S]*touch /tested")
+
 	def test_docker_build_alone_builds_every_stage_that_checks(self) -> None:
 		self.assert_builds_every_check([""])
 
 
-class TheWheelRunners(unittest.TestCase):
-	def test_a_dry_run_waits_for_no_macos_26_runner_and_a_release_checks_both_macos_wheels(self) -> None:
-		((released, dry_run),) = re.findall(
-			r"runner: \$\{\{ fromJSON\(inputs\.tag && '(.+)' \|\| '(.+)'\) \}\}", jobs(".github/workflows/packages.yml")["wheels"]
+class ThePackagesDryRun(unittest.TestCase):
+	def test_only_a_release_and_the_pull_request_that_cuts_one_check_the_macos_26_wheel(self) -> None:
+		((every, without),) = re.findall(
+			r"runner: \$\{\{ fromJSON\(\(inputs\.tag \|\| inputs\.every-runner\) && '(.+)' \|\| '(.+)'\) \}\}", jobs(".github/workflows/packages.yml")["wheels"]
 		)
-		self.assertLessEqual({"macos-15-intel", "macos-26"}, set(json.loads(released)))
-		self.assertNotIn("macos-26", json.loads(dry_run))
-		self.assertLess(set(json.loads(dry_run)), set(json.loads(released)))
+		self.assertLessEqual({"macos-15-intel", "macos-26"}, set(json.loads(every)))
+		self.assertEqual(set(json.loads(every)) - set(json.loads(without)), {"macos-26"})
+
+	def test_a_pull_request_runs_it_when_it_changes_the_packaging_or_cuts_a_release(self) -> None:
+		job = jobs(".github/workflows/test.yml")["packages-dry-run"]
+		self.assertIn(
+			"if: github.event_name == 'pull_request' && (needs.changes.outputs.packaging == 'true' || needs.changes.outputs.release == 'true')\n", job
+		)
+		self.assertIn("every-runner: ${{ needs.changes.outputs.release == 'true' }}\n", job)
 
 
 if __name__ == "__main__":

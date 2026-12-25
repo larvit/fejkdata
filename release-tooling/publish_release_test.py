@@ -180,6 +180,30 @@ class TagGuard(unittest.TestCase):
 					self.assertEqual(publish_release.main(["check"]), code)
 				self.assertIn(error, stderr.getvalue())
 
+	def test_cuts_says_whether_the_top_heading_is_a_version_without_a_tag(self) -> None:
+		publish_release.git("init", "-q")
+		publish_release.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "c")
+		publish_release.git("tag", "v1.2.3")
+		for text, cuts in (
+			("# Changelog\n\n## 1.2.4 - 2026-11-05\n\n## 1.2.3 - 2026-11-01\n", "true"),
+			("# Changelog\n\n## 1.2.3 - 2026-11-01\n", "false"),
+			("# Changelog\n\n## Unreleased\n\n## 1.2.4 - 2026-11-05\n", "false"),
+			("# Changelog\n", "false"),
+		):
+			with self.subTest(text=text):
+				with open("CHANGELOG.md", "w", encoding="utf-8") as f:
+					f.write(text)
+				stdout = io.StringIO()
+				with redirect_stdout(stdout):
+					self.assertEqual(publish_release.main(["cuts"]), 0)
+				self.assertEqual(stdout.getvalue(), cuts + "\n")
+
+	def test_cuts_fails_where_git_cannot_list_the_tags(self) -> None:
+		with open("CHANGELOG.md", "w", encoding="utf-8") as f:
+			f.write("## 1.2.4\n")
+		with self.assertRaisesRegex(RuntimeError, "git tag"):
+			publish_release.main(["cuts"], git=history({}))
+
 	def test_an_argument_other_than_check_publishes_nothing(self) -> None:
 		created: list[dict[str, Any]] = []
 		with redirect_stderr(io.StringIO()):
