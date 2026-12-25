@@ -1,12 +1,10 @@
-// Package racepick picks the tests that run under the race detector on a pull request that cuts no
-// release: those tests.txt lists. The detector finds nothing in code that runs in one goroutine, and
-// running every test with it takes several times as long, so only the pull request that cuts a
-// release does that. Valid while goroutines and locks are few.
+// Package racepick picks the tests that run under the race detector on a pull request: those
+// tests.txt lists.
 //
 // Two checks stop a test from being left out. Built with the racepick tag, Workers ends a run where
-// an unlisted test reaches a goroutine's start. internal/racepick/run fails where a goroutine's start
-// outside a test file doesn't call Workers, where an unlisted test starts a goroutine itself, or where
-// the listed tests don't reach a goroutine's start or a lock.
+// an unlisted test starts a goroutine. internal/racepick/run fails where an unlisted test starts a
+// goroutine, or where the listed tests don't reach a goroutine's start or a lock. Neither sees
+// t.Parallel: list a test that uses it to run shared code at once.
 package racepick
 
 import (
@@ -40,11 +38,12 @@ func parse(text string) []Pick {
 
 // sharedLocaleTests is the test that stands for the subtests internal/moduletest runs for every
 // locale. They run the same code on each locale's data, and running them all under the detector takes
-// minutes. en_US ships what each of them that writes rows needs.
+// minutes. The million-username run is one en_US doesn't have. It draws on the same workers as the
+// listed tests, and a release's pull request races it.
 var sharedLocaleTests = Pick{"./data/en_US", "TestModule"}
 
-// refusal is why a run ends that starts a goroutine under functions, its stack from the innermost
-// out, or empty where the test in that stack is listed.
+// refusal says why the run must end, or is empty where the test that started the goroutine is
+// listed. functions is the stack at the goroutine's start, innermost first.
 func refusal(functions []string, picks []Pick) string {
 	pick, ok := testIn(functions)
 	switch {
@@ -52,7 +51,7 @@ func refusal(functions []string, picks []Pick) string {
 		return "a goroutine with no test in its stack reaches code that starts goroutines, so call that code from a function of a listed test:\n" +
 			strings.Join(functions, "\n")
 	case !slices.Contains(picks, pick):
-		return fmt.Sprintf("%s reaches code that starts goroutines, so add %q to internal/racepick/tests.txt", pick.Test, pick.Dir+" "+pick.Test)
+		return fmt.Sprintf("%s reaches code that starts goroutines, so add %q to internal/racepick/tests.txt; the run ends here, so more tests may be missing", pick.Test, pick.Dir+" "+pick.Test)
 	}
 	return ""
 }
@@ -71,12 +70,12 @@ func testIn(functions []string) (Pick, bool) {
 	return sharedLocaleTests, shared
 }
 
-// testOf is the test that a stack frame's function is in.
+// testOf is the test that a stack frame's function is in. TestMain is none: go test -run can't pick it.
 func testOf(function string) (Pick, bool) {
 	rest, inModule := strings.CutPrefix(function, Module)
 	pkg, names, found := strings.Cut(rest, ".")
 	name, _, _ := strings.Cut(names, ".")
-	if !inModule || !found || !strings.HasPrefix(name, "Test") {
+	if !inModule || !found || !strings.HasPrefix(name, "Test") || name == "TestMain" {
 		return Pick{}, false
 	}
 	return Pick{"." + strings.TrimSuffix(pkg, "_test"), name}, true

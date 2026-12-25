@@ -9,8 +9,7 @@ import (
 )
 
 // Workers goes in each function that starts a goroutine outside a test file, and ends the run where
-// the test that reaches it isn't listed. It exits rather than panics, since the library returns a
-// panic as an error.
+// the test that reaches it isn't listed. It exits, since a test may recover a panic.
 func Workers() {
 	pcs := make([]uintptr, 128)
 	frames := runtime.CallersFrames(pcs[:runtime.Callers(1, pcs)])
