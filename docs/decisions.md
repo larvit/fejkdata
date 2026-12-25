@@ -658,15 +658,24 @@ to 3, beside its more specific goals, when its user sees the change. A refactor,
 change names it only if its user sees a change. The maintainer noted that goal 1 may then be too
 broad. Valid while goal 1 asks for the best fake-data tool there is.
 
-## A pull request that changes a workflow, Go code or a packaging file runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
+## A pull request that cuts a release or changes the packaging runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 
-2026-10-28, decided by the maintainer, and 2026-12-25, by the agent shipping it for which changes start no dry run. Serves goal 1.1 and code health.
+2026-10-28, decided by the maintainer, who on 2026-12-24 limited which pull requests run it. Serves goal 1.1 and process health.
 
-Renovate merges a GitHub Action update itself once the gate passes, so each Action a release runs must run on the pull request that updates it, or wait for the maintainer. Otherwise a broken Action first fails in a release run, after the tag is published. The dry run builds everything a release builds and doesn't publish anything. It reads no repository secret, so a pull request from a fork runs it too, and its job's token can only read. An update it can't check waits for the maintainer; `renovate.json` names each, and says why. The maintainer accepts that a pull request changing Go code runs the slower multi-platform dry run too. A change to only the shipped data doesn't start one. Neither does a change to only the README, the locale pages or the changelog, since the release archives only copy them.
+Renovate merges a GitHub Action update itself once the gate passes, so each Action a release runs must run on the pull request that updates it, or wait for the maintainer. Otherwise a broken Action first fails in a release run, after the tag is published. The dry run builds everything a release builds and doesn't publish anything. It reads no repository secret, so a pull request from a fork runs it too, and its job's token can only read. An update it can't check waits for the maintainer; `renovate.json` names each, and says why.
+
+Two kinds of pull request run it:
+
+- The one that cuts a release, which is one whose `CHANGELOG.md` opens with a version that has no tag yet. It checks each platform a release does, macOS on arm64 included, so a broken build shows before the release is published, and nobody has to remember to look.
+- One that changes the packaging: a workflow, `go.mod`, `go.sum`, the Dockerfile, `.dockerignore`, `release-tooling`, `npm-package` or `python-package`. Renovate merges such an update itself, and some ship as a patch with no release pull request. This one leaves out macOS on arm64.
+
+Any other pull request that changes code runs the tests and one quick Linux build, which must start and render. That gives up one thing: a Go change that breaks a single platform is found when the release is cut, not when the change is merged. In return, most pull requests don't wait for builds on every platform.
+
+GitHub often has no macOS arm64 runner free, and cancels the job after 15 minutes. `rerun-unstarted.yml` reruns such a job alone for up to three hours, and files an issue for the maintainer only when no runner came. A job that fails on a runner isn't rerun, and still stops the upload to PyPI.
 
 Auto-merge waits only for required checks, and a reusable workflow's checks have other names when it is skipped than when it runs, so no dry-run check can be required. The `gate` job in `test.yml` passes once the changelog check has passed, and the tests, the database load and the dry run have each passed or been skipped.
 
-Valid while Renovate merges through GitHub's auto-merge, GitHub names a reusable workflow's checks by its jobs, and every job in `packages.yml` that requests a write permission runs only with a tag.
+Valid while Renovate merges through GitHub's auto-merge, macOS arm64 runners are scarce, GitHub names a reusable workflow's checks by its jobs, and every job in `packages.yml` that requests a write permission runs only with a tag.
 
 ## CI keeps no Go cache between runs
 

@@ -59,7 +59,7 @@
   and holds the bytes allocated to a fixed factor, as `weighedBytes` in `unique_pool_count_test.go` measures them.
   Work that a budget bounds is charged before it is done, and by the bytes it reads: looking up a string in a map reads all of it.
   Text joined over a format's ops goes through a `strings.Builder`, since `+=` copies what it holds at each op.
-  A test that bounds the bytes allocated runs on the lowest Go too before you push, by `docker build --target lowest-and-tooling .`,
+  A test that bounds the bytes allocated runs on the lowest Go too before you push, by `docker build --target lowest-root .`,
   since an older Go allocates functions that the latest doesn't.
 - A count or a listing of what a draw prints follows the renderer branch by branch: a `repeat` of 0, an item or row of weight 0,
   a column a table's format doesn't read, a cell read twice, a name's bind, and a table's format that reads its row beside another read.
@@ -142,7 +142,7 @@ In [docs/decisions.md](docs/decisions.md):
 - CI releases each update to what a release carries at once, as a fejkdata patch cut from the last release's tag
 - A `todo.md` item names goal 1 in its Moves when it makes fejkdata better for the people using it, not only when it wins more of them
 - Goal 1.1's "where they look" means LLMs first: the ones developers ask, and the coding agents that pick a tool
-- A pull request that changes a workflow, Go code or a packaging file runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
+- A pull request that cuts a release or changes the packaging runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 - CI keeps no Go cache between runs
 - A `hidden` field writes no column and is left out of the listing
 - No database or HTTP sink is built in
