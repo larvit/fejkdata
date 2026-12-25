@@ -41,11 +41,19 @@ def jobs(workflow: str) -> dict[str, str]:
 class TheGatesBuild(unittest.TestCase):
 	def assert_builds_every_check(self, targets: list[str]) -> None:
 		checking = {name for name, (_, text) in stages().items() if "touch /tested" in text}
+		self.assertNotEqual(checking, set())
 		self.assertEqual(checking - built_with(targets), set())
 
 	def test_a_pull_requests_jobs_build_every_stage_that_checks(self) -> None:
 		(matrix,) = re.findall(r"^        target: \[(.+)\]$", jobs(".github/workflows/test.yml")["test"], re.MULTILINE)
 		self.assert_builds_every_check(matrix.split(", "))
+
+	def test_the_steps_run_for_one_target_name_one_the_matrix_has(self) -> None:
+		job = jobs(".github/workflows/test.yml")["test"]
+		(matrix,) = re.findall(r"^        target: \[(.+)\]$", job, re.MULTILINE)
+		named = set(re.findall(r"matrix\.target == '([\w-]+)'", job))
+		self.assertNotEqual(named, set())
+		self.assertLessEqual(named, set(matrix.split(", ")))
 
 	def test_docker_build_alone_builds_every_stage_that_checks(self) -> None:
 		self.assert_builds_every_check([""])
@@ -59,16 +67,6 @@ class TheWheelRunners(unittest.TestCase):
 		self.assertLessEqual({"macos-15-intel", "macos-26"}, set(json.loads(released)))
 		self.assertNotIn("macos-26", json.loads(dry_run))
 		self.assertLess(set(json.loads(dry_run)), set(json.loads(released)))
-
-
-class TheDryRunsFiles(unittest.TestCase):
-	def test_hold_the_markdown_the_packages_build_from_and_no_other(self) -> None:
-		(paths,) = re.findall(r'echo "packaging=\$\(changed (.+)\)"', repository_file(".github/workflows/test.yml"))
-		listed = set(paths.replace("'", "").split())
-		# The wheels and the npm package carry these, and their own READMEs.
-		self.assertLessEqual({"DATA-LICENSES.md", "python-package", "npm-package"}, listed)
-		# GoReleaser only copies these into its archives.
-		self.assertEqual(listed & {"README.md", "CHANGELOG.md", "docs/locales"}, set())
 
 
 if __name__ == "__main__":

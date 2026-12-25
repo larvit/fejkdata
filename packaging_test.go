@@ -14,9 +14,9 @@ var (
 	archiveFiles  = regexp.MustCompile(`(?m)^      - (?:src: )?(\S+)$`)
 	packagingPath = regexp.MustCompile(`packaging=\$\(changed ([^)]*)\)`)
 	codePath      = regexp.MustCompile(`code=\$\(changed ([^)]*)\)`)
-	// copiedMarkdown is what GoReleaser only copies into its archives. An edit can't break a release, so it starts no
-	// dry run. A removal can, so it must run these tests.
-	copiedMarkdown = []string{"README.md", "CHANGELOG.md", "docs/locales/*.md"}
+	// copiedMarkdown is what GoReleaser only copies into its archives. An edit can't break the packaging, so it starts
+	// no dry run. A removal can, so CI runs the Go tests for one.
+	copiedMarkdown = []string{"CHANGELOG.md", "README.md", "docs/locales/*.md"}
 )
 
 func TestEachFileAnArchiveShipsIsCheckedWhenItChanges(t *testing.T) {
@@ -41,8 +41,32 @@ func TestEachFileAnArchiveShipsIsCheckedWhenItChanges(t *testing.T) {
 		if found, err := filepath.Glob(m[1]); err != nil || len(found) == 0 {
 			t.Errorf("an archive ships %s, which matches no file", m[1])
 		}
-		if !coveredBy(strings.TrimSuffix(m[1], "/*.md"), tests) {
+		folder := strings.TrimSuffix(m[1], "/*.md")
+		if !coveredBy(folder, tests) {
 			t.Errorf("an archive ships %s, which test.yml's code filter %v does not cover, so removing it runs no test", m[1], tests)
+		}
+		if coveredBy(folder, dryRun) {
+			t.Errorf("test.yml's packaging filter %v covers %s, which the archives only copy, so an edit starts a dry run for nothing", dryRun, m[1])
+		}
+	}
+}
+
+// The wheels and the npm package are each built with their own README.
+func TestTheDryRunCoversEachPackagesREADME(t *testing.T) {
+	dryRun := testWorkflowPaths(t, packagingPath)
+	for _, file := range []string{"npm-package/README.md", "python-package/README.md"} {
+		if !coveredBy(file, dryRun) {
+			t.Errorf("a package is built with %s, which test.yml's packaging filter %v does not cover", file, dryRun)
+		}
+	}
+}
+
+// The Dockerfile copies LICENSE, and decisions_test.go reads the decision log.
+func TestTheTestsRunWhenAFileTheyReadChanges(t *testing.T) {
+	tests := testWorkflowPaths(t, codePath)
+	for _, file := range []string{"LICENSE", "docs/decisions.md"} {
+		if !coveredBy(file, tests) {
+			t.Errorf("the build reads %s, which test.yml's code filter %v does not cover, so a change to it runs no test", file, tests)
 		}
 	}
 }

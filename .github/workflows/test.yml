@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Whether the files the build reads, and the files a release packages, changed
+      - name: Whether the files the build reads, and the files the Packages dry run checks, changed
         id: changes
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
@@ -36,7 +36,7 @@ jobs:
           changed() { git diff --quiet "$base"...HEAD -- "$@" && echo false || echo true; }
           # packaging leaves out README.md, CHANGELOG.md and docs/locales: GoReleaser only copies them into its archives.
           {
-            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md data-listing DATA-LICENSES.md)"
+            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore LICENSE .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md docs/decisions.md data-listing DATA-LICENSES.md)"
             echo "packaging=$(changed '*.go' go.mod go.sum npm-package python-package release-tooling Dockerfile .dockerignore LICENSE DATA-LICENSES.md data/en_US/WORDNET-LICENSE.txt .github/workflows)"
             echo "base=$base"
           } >> "$GITHUB_OUTPUT"
@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        target: [latest-root, latest-packages, lowest-and-tooling]
+        target: [latest-packages, latest-root, lowest-and-tooling]
     steps:
       - uses: actions/checkout@v7
         with:
