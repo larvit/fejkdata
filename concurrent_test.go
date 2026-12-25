@@ -9,8 +9,8 @@ import (
 	"testing/fstest"
 )
 
-// onEachIndex is eight categories that each load on their first reach, so goroutines reaching
-// different ones load beside each other's reads, and a record category.
+// onEachIndex is a record category and eight plain ones. Each loads on its first reach, so goroutines
+// that reach different ones load while others read.
 func onEachIndex() fstest.MapFS {
 	data := fstest.MapFS{"person.json": {Data: []byte(`{ "columns": { "id": "{seq()}", "name": ["Ada", "Bo"] } }`)}}
 	index := []string{`"person": { "paths": [""] }`}

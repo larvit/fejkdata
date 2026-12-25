@@ -37,7 +37,7 @@ jobs:
           changed() { git diff --quiet "$base"...HEAD -- "$@" && echo false || echo true; }
           release="$(python3 release-tooling/publish_release.py cuts)"
           {
-            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore LICENSE .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md docs/decisions.md data-listing DATA-LICENSES.md)"
+            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore LICENSE .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata internal/racepick/tests.txt README.md CHANGELOG.md docs/locales docs/shipped-paths.md docs/decisions.md data-listing DATA-LICENSES.md)"
             echo "packaging=$(changed .github/workflows go.mod go.sum Dockerfile .dockerignore release-tooling npm-package python-package)"
             echo "release=$release"
             echo "base=$base"
@@ -69,8 +69,9 @@ jobs:
         id: buildx
       - name: The Dockerfile's ${{ matrix.target }} stage
         env:
-          # The pull request that cuts a release runs every test under the race detector. A patch release,
-          # which CI cuts without one, carries the code a release's pull request ran so.
+          # The pull request that cuts a release runs every test under the race detector. A patch release, which CI cuts
+          # without a pull request, holds that release's code on a newer Go, modules or GoReleaser, so only the listed
+          # tests run on it with the detector.
           RACE: ${{ needs.changes.outputs.release == 'true' && '-race' || '' }}
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --build-arg RACE="$RACE" --target '${{ matrix.target }}' .
       - name: The coverage profile out of the coverage stage
