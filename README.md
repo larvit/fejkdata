@@ -2885,7 +2885,9 @@ imports every exported name by one path.
 ## Development
 
 Everything runs in Docker — **no local tooling beyond Docker is needed**.
-Source is bind-mounted; build caches persist in the `gocache` volume.
+Source is bind-mounted; build caches persist in the `gocache` volume, which every git worktree
+shares. Where another checkout created that volume, Docker Compose warns that it was created for
+another project. The warning is harmless.
 
 ```sh
 docker compose run --rm test    # go test -race
@@ -2900,19 +2902,19 @@ docker compose run --rm dbload  # every odd value into PostgreSQL and MySQL, and
 `dbload` starts a PostgreSQL and a MySQL, which `docker compose down` stops.
 
 `mutate` runs mutation tests with [Gremlins](https://gremlins.dev). It isn't one of the
-checks a pull request must pass. Gremlins takes each Go line the branch changed since
-`origin/main`, and swaps one operator in it at a time, such as `<` for `<=`. It leaves out
-test files and `internal/moduletest`, which holds only the modules' shared tests. A swap
-that no test fails on prints as `LIVED`: the tests run the line and don't check what it
-does. A swap on a line no test runs prints as `NOT COVERED`.
+checks a pull request must pass. Each swap changes one operator, such as `<` to `<=`, on a
+Go line the branch changed since `origin/main`. Gremlins leaves out test files and
+`internal/moduletest`, which holds only the modules' shared tests. A swap that no test
+fails on prints as `LIVED`: the tests run the line and don't check what it does. A swap on
+a line no test runs prints as `NOT COVERED`.
 
 `mutate` passes `--coverpkg ./...`, so a line counts as run when any package's tests run
 it. Each swap runs only the tests, in any package, that execute its line, and four swaps run
 at a time. A swap that times out runs once more alone. The first run maps which tests
-execute which lines, which takes about six minutes. The `gocache` volume, which every
-git worktree shares, keeps that map. A later run maps a package again only where its code,
-or code it depends on, differs from what the last run in any worktree mapped. Most packages
-depend on the engine, so where it differs, mapping takes minutes again.
+execute which lines, which takes about six minutes. The `gocache` volume keeps that map. A
+later run maps a package again only where its code or data, or a package it depends on,
+differs from what the last run in any worktree mapped. Most packages depend on the engine,
+so where it differs, mapping takes minutes again.
 
 ```sh
 docker compose run --rm mutate
@@ -2926,13 +2928,10 @@ diff`. Pass the main checkout's git folder in `GIT_COMMON_DIR`:
 GIT_COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)" docker compose run --rm mutate
 ```
 
-In a worktree, Docker Compose also warns that the `gocache` volume was created for another
-project. The warning is harmless.
-
 `npm-mutate` runs mutation tests on `npm-package/index.js`, the npm package's code, with
 [StrykerJS](https://stryker-mutator.io). It isn't one of the checks a pull request must
-pass either. Unlike `mutate`, it changes the whole file, one place at a time, whatever
-the branch changed. After each change it runs the package's Node tests and, where those
+pass either. Unlike `mutate`, it changes the whole file, whatever the branch changed. Each
+change edits one place. After each change it runs the package's Node tests and, where those
 pass, its Deno tests. A change no test fails on prints as `Survived`.
 
 ```sh
@@ -2941,8 +2940,8 @@ docker compose run --rm --build npm-mutate
 
 This service mounts no source. `--build` builds the `npm-package-mutate` stage of the
 `Dockerfile` again, so the run holds the package and the tests as they are now. A full
-run makes about 250 changes, four at a time. To change only the lines a branch changed, name
-them, which takes about 15 seconds a change:
+run makes about 250 changes, four at a time, in about 20 minutes. To change only the lines a
+branch changed, name them:
 
 ```sh
 docker compose run --rm --build npm-mutate stryker run stryker.config.json --mutate index.js:35-59
@@ -3214,8 +3213,9 @@ npm never takes a version twice. So mark a bad version with
 
 Renovate merges an update itself once `gate` passes. These wait for a human:
 
-- an update to `actions/deploy-pages`, `peter-evans/dockerhub-description` or
-  `pypa/gh-action-pypi-publish`, since each publishes, so no pull request runs them;
+- an update to `actions/deploy-pages`, `coverallsapp/github-action`,
+  `peter-evans/dockerhub-description` or `pypa/gh-action-pypi-publish`, since each publishes,
+  so no pull request runs them;
 - one to `actions/upload-pages-artifact`, since only `actions/deploy-pages` reads its
   artifact;
 - a runner update, since jobs no pull request runs, such as the release job, run on the
