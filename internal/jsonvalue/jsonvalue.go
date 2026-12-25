@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -39,7 +40,7 @@ func Decode(b []byte) (Value, error) {
 	}
 	p := parser{b: b}
 	v := Value{p.value()}
-	return v, errors.Join(p.repeated...)
+	return v, p.err()
 }
 
 // parser reads JSON that json.Valid passed, so it checks no syntax. It allocates less than
@@ -47,7 +48,27 @@ func Decode(b []byte) (Value, error) {
 type parser struct {
 	b        []byte
 	i        int
-	repeated []error
+	repeated []repeat
+}
+
+// repeat is a key written twice, and the places that lead to its object, the innermost first. The
+// places are joined once, at the end, since formatting them at each level would copy them again.
+type repeat struct {
+	key    RepeatedKey
+	places []string
+}
+
+func (p *parser) err() error {
+	errs := make([]error, len(p.repeated))
+	for i := range p.repeated {
+		r := &p.repeated[i]
+		errs[i] = &r.key
+		if len(r.places) > 0 {
+			slices.Reverse(r.places)
+			errs[i] = fmt.Errorf("%s: %w", strings.Join(r.places, ": "), errs[i])
+		}
+	}
+	return errors.Join(errs...)
 }
 
 // space steps past whitespace before a value, a key, a colon, a comma or a closing bracket, one
@@ -83,16 +104,19 @@ func (p *parser) value() any {
 
 func (p *parser) object() Object {
 	o := Object{Fields: map[string]any{}}
-	var reported []string
+	var reported map[string]bool
 	for p.i++; !p.closes('}'); {
 		key := p.str()
 		p.space()
 		p.i++
 		if _, twice := o.Fields[key]; !twice {
 			o.Keys = append(o.Keys, key)
-		} else if !slices.Contains(reported, key) {
-			reported = append(reported, key)
-			p.repeated = append(p.repeated, &RepeatedKey{key})
+		} else if !reported[key] {
+			if reported == nil {
+				reported = map[string]bool{}
+			}
+			reported[key] = true
+			p.repeated = append(p.repeated, repeat{key: RepeatedKey{key}})
 		}
 		before := len(p.repeated)
 		o.Fields[key] = p.value()
@@ -103,10 +127,10 @@ func (p *parser) object() Object {
 	return o
 }
 
-// within prefixes place to each mistake in p.repeated from index before on.
+// within puts each repeat in p.repeated from index before on inside place.
 func (p *parser) within(before int, place string) {
 	for i := before; i < len(p.repeated); i++ {
-		p.repeated[i] = fmt.Errorf("%s: %w", place, p.repeated[i])
+		p.repeated[i].places = append(p.repeated[i].places, place)
 	}
 }
 
