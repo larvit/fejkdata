@@ -7,6 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -15,28 +17,58 @@ import (
 type Value struct{ v any }
 
 // Object is a JSON object: its fields by key, and its keys in the order written. A key written
-// twice keeps its first place and its last value.
+// twice, which Decode reports, keeps its first place and its last value.
 type Object struct {
 	Keys   []string
 	Fields map[string]any
 }
 
+// RepeatedKey is the mistake of an object writing Key twice: a reader could take either value.
+type RepeatedKey struct{ Key string }
+
+func (e *RepeatedKey) Error() string {
+	return fmt.Sprintf("%q is written twice in one object; keep one", e.Key)
+}
+
 // Decode decodes one JSON value, keeping each number as the json.Number it is written as and each
-// object's keys in the order written.
+// object's keys in the order written. Each key an object writes twice is a *RepeatedKey in err,
+// under the keys and list items that lead to the object, and then the value is still returned.
 func Decode(b []byte) (Value, error) {
 	if !json.Valid(b) {
 		var v any
 		return Value{}, located(b, json.Unmarshal(b, &v))
 	}
 	p := parser{b: b}
-	return Value{p.value()}, nil
+	v := Value{p.value()}
+	return v, p.err()
 }
 
 // parser reads JSON that json.Valid passed, so it checks no syntax. It allocates less than
 // json.Decoder's tokens do, which New's allocation gate holds it to.
 type parser struct {
-	b []byte
-	i int
+	b        []byte
+	i        int
+	repeated []repeat
+}
+
+// repeat is a key written twice, and the places that lead to its object, the innermost first. The
+// places are joined once, at the end, since formatting them at each level would copy them again.
+type repeat struct {
+	key    RepeatedKey
+	places []string
+}
+
+func (p *parser) err() error {
+	errs := make([]error, len(p.repeated))
+	for i := range p.repeated {
+		r := &p.repeated[i]
+		errs[i] = &r.key
+		if len(r.places) > 0 {
+			slices.Reverse(r.places)
+			errs[i] = fmt.Errorf("%s: %w", strings.Join(r.places, ": "), errs[i])
+		}
+	}
+	return errors.Join(errs...)
 }
 
 // space steps past whitespace before a value, a key, a colon, a comma or a closing bracket, one
@@ -72,22 +104,44 @@ func (p *parser) value() any {
 
 func (p *parser) object() Object {
 	o := Object{Fields: map[string]any{}}
+	var reported map[string]bool
 	for p.i++; !p.closes('}'); {
 		key := p.str()
 		p.space()
 		p.i++
 		if _, twice := o.Fields[key]; !twice {
 			o.Keys = append(o.Keys, key)
+		} else if !reported[key] {
+			if reported == nil {
+				reported = map[string]bool{}
+			}
+			reported[key] = true
+			p.repeated = append(p.repeated, repeat{key: RepeatedKey{key}})
 		}
+		before := len(p.repeated)
 		o.Fields[key] = p.value()
+		if len(p.repeated) > before {
+			p.within(before, strconv.Quote(key))
+		}
 	}
 	return o
+}
+
+// within puts each repeat in p.repeated from index before on inside place.
+func (p *parser) within(before int, place string) {
+	for i := before; i < len(p.repeated); i++ {
+		p.repeated[i].places = append(p.repeated[i].places, place)
+	}
 }
 
 func (p *parser) list() []any {
 	list := []any{}
 	for p.i++; !p.closes(']'); {
+		before := len(p.repeated)
 		list = append(list, p.value())
+		if len(p.repeated) > before {
+			p.within(before, "item "+strconv.Itoa(len(list)))
+		}
 	}
 	return list
 }

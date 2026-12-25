@@ -2,7 +2,8 @@
 
 A heading is `## Unreleased` or `## 0.5.0 - 2026-11-20`. The headings of the releases up to 0.4.0 have brackets, as in
 `## [0.4.0] - 2026-11-10`, and are read too. A top heading of Unreleased, or a version already released, publishes nothing.
-`publish_release.py check` fails on each heading it can't read.
+`publish_release.py check` fails on each heading it can't read. `publish_release.py cuts` prints `true` where the top
+heading is a version without a tag, which a push to main would publish, and `false` otherwise.
 Env: FORGE_API_URL, FORGE_REPOSITORY (owner/repo), FORGE_TOKEN, SHA, and GITHUB_OUTPUT,
 to which it appends `tag=vX.Y.Z` when it publishes a release.
 """
@@ -32,10 +33,10 @@ READABLE = re.compile(rf"## (?:\[(?:Unreleased|{VERSION.pattern})\]|Unreleased|{
 def request(path: str, data: dict[str, Any] | None = None) -> Any:
 	req = urllib.request.Request(
 		f"{os.environ['FORGE_API_URL']}/repos/{os.environ['FORGE_REPOSITORY']}/{path}",
-		data=json.dumps(data).encode() if data else None,
+		data=json.dumps(data).encode() if data is not None else None,
 		headers={"Authorization": f"token {os.environ['FORGE_TOKEN']}", "Content-Type": "application/json"},
 	)
-	with urllib.request.urlopen(req) as resp:
+	with urllib.request.urlopen(req, timeout=60) as resp:
 		return json.load(resp)
 
 
@@ -93,17 +94,31 @@ def unreadable_headings(changelog: str) -> list[str]:
 	return [line for line in changelog.splitlines() if HEADING.match(line) and not READABLE.fullmatch(line)]
 
 
+def cuts(changelog: str, git: Git) -> bool:
+	"""Whether the changelog's top heading is a version that has no tag yet."""
+	top = SECTION.search(changelog)
+	if top is None or not VERSION.fullmatch(top["name"]):
+		return False
+	tags = git("tag", "--list", f"v{top['name']}")
+	if tags.returncode != 0:
+		raise RuntimeError(f"git tag exited {tags.returncode}: {tags.stderr.strip()}")
+	return not tags.stdout.strip()
+
+
 def github_output(line: str) -> None:
 	with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
 		f.write(line + "\n")
 
 
 def main(argv: list[str], request: Request = request, git: Git = git) -> int:
-	if argv not in ([], ["check"]):
-		print("usage: publish_release.py [check]", file=sys.stderr)
+	if argv not in ([], ["check"], ["cuts"]):
+		print("usage: publish_release.py [check | cuts]", file=sys.stderr)
 		return 2
 	with open("CHANGELOG.md", encoding="utf-8") as f:
 		changelog = f.read()
+	if argv == ["cuts"]:
+		print(str(cuts(changelog, git)).lower())
+		return 0
 	if argv:
 		bad = unreadable_headings(changelog)
 		for line in bad:

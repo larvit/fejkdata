@@ -1,9 +1,32 @@
 ARG GO_VERSION=1.27.5
 ARG LOWEST_GO_VERSION=1.22.12
-FROM golang:${GO_VERSION} AS latest
+# The Go module's tests run in several stages on each Go, so a pull request's CI gives each its own runner.
+FROM golang:${GO_VERSION} AS latest-source
 ENV GOCACHE=/cache/build GOMODCACHE=/cache/mod
 WORKDIR /app
 COPY . .
+
+# The root package's tests run alone, so they can have more memory than each of four packages at once. Before the split
+# into two stages, on four CPUs, they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB, with peaks of 5.9GB and 6.3GB.
+# 3GiB and 6GiB weren't faster, and peaked higher.
+# One stage runs the tests ROOT_TESTS matches and the other skips them, so no test is left out. Run without the race
+# detector, the matched ones took 76s in sum and the others 88s.
+FROM latest-source AS latest-root-source
+ENV GOMEMLIMIT=2GiB ROOT_TESTS=^Test[A-Q]
+
+FROM latest-root-source AS latest-root-first
+RUN --mount=type=cache,target=/cache \
+	go test -race -run "$ROOT_TESTS" . && touch /tested
+
+FROM latest-root-source AS latest-root-rest
+RUN --mount=type=cache,target=/cache \
+	go test -race -skip "$ROOT_TESTS" . && touch /tested
+
+FROM latest-source AS latest-data
+RUN --mount=type=cache,target=/cache \
+	GOMEMLIMIT=1GiB go test -race -p 4 ./data/... && touch /tested
+
+FROM latest-source AS latest-packages
 # gofmt runs here only: its output is the toolchain's, and the lowest Go's gofmt formats some code differently.
 # Valid while the lowest supported Go is not the latest.
 RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
@@ -11,27 +34,37 @@ RUN unformatted="$(gofmt -l .)"; test -z "$unformatted" || \
 RUN --mount=type=cache,target=/cache \
 	go vet -tags dbload ./... && \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
-	GOMEMLIMIT=1GiB go test -race -p 4 ./... && touch /tested
+	root="$(go list -m)" && packages="$(go list ./...)" && \
+	others="$(echo "$packages" | grep -vxF "$root" | grep -vE "^$root/data(/|\$)")" && \
+	GOMEMLIMIT=1GiB go test -race -p 4 $others && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
 # run of its own: with the race detector on as well, package data/sv_SE's tests take longer than go test's timeout of
 # ten minutes.
-FROM latest AS covered
+FROM latest-source AS covered
 RUN --mount=type=cache,target=/cache \
 	go test -coverpkg=./... -coverprofile=/coverage.out ./...
 
 FROM scratch AS coverage
 COPY --from=covered /coverage.out /
 
-FROM golang:${LOWEST_GO_VERSION} AS lowest
+FROM golang:${LOWEST_GO_VERSION} AS lowest-source
 ENV GOCACHE=/cache/build GOMODCACHE=/cache/mod
 WORKDIR /app
 COPY . .
-RUN --mount=type=cache,target=/cache \
-	lowest="go$(sed -n 's/^go \([0-9]*\.[0-9]*\).*/\1/p' go.mod)" && \
+RUN lowest="go$(sed -n 's/^go \([0-9]*\.[0-9]*\).*/\1/p' go.mod)" && \
 	{ test "$(go env GOVERSION | cut -d. -f1-2)" = "$lowest" || \
-		{ echo "LOWEST_GO_VERSION is not $lowest, go.mod's go line"; exit 1; }; } && \
-	go vet -tags dbload ./... && go test ./... && touch /tested
+		{ echo "LOWEST_GO_VERSION is not $lowest, go.mod's go line"; exit 1; }; }
+
+FROM lowest-source AS lowest-root
+RUN --mount=type=cache,target=/cache \
+	go test . && touch /tested
+
+FROM lowest-source AS lowest-packages
+RUN --mount=type=cache,target=/cache \
+	go vet -tags dbload ./... && \
+	root="$(go list -m)" && packages="$(go list ./...)" && \
+	others="$(echo "$packages" | grep -vxF "$root")" && go test $others && touch /tested
 
 FROM golang:${GO_VERSION} AS vulnerabilities
 WORKDIR /app
@@ -44,7 +77,7 @@ COPY --from=vulnerabilities /report.json /
 # The full image ships git, which patch_release's tests drive.
 FROM python:3.15.3 AS release-tooling
 COPY release-tooling/ /release-tooling/
-COPY .github/workflows/packages.yml /.github/workflows/packages.yml
+COPY .github/workflows/ /.github/workflows/
 COPY renovate.json /renovate.json
 COPY Dockerfile /Dockerfile
 COPY compose.yaml /compose.yaml
@@ -61,6 +94,7 @@ WORKDIR /app
 COPY . .
 RUN --mount=type=cache,target=/cache \
 	CGO_ENABLED=0 go build -o /fejkdata ./cmd/fejkdata
+RUN test "$(echo '{/misc.territory[SE].alpha2}' | /fejkdata --seed 1 --today 2026-01-15)" = SE && touch /tested
 
 FROM python:3.15.3-slim AS python-package
 COPY README.md /README.md
@@ -147,9 +181,9 @@ WORKDIR /check
 COPY release-tooling/goreleaser.yaml ./
 RUN git init -q && git remote add origin https://github.com/larvit/fejkdata.git && goreleaser check --config goreleaser.yaml && touch /tested
 
-FROM scratch AS lowest-and-tooling
+FROM scratch AS tooling
 # BuildKit skips a stage nothing copies from.
-COPY --from=lowest /tested /tmp/lowest-tested
+COPY --from=cli /tested /tmp/cli-tested
 COPY --from=release-tooling /tested /tmp/release-tooling-tested
 COPY --from=data-import /tested /tmp/data-import-tested
 COPY --from=packaging /tested /tmp/packaging-tested
@@ -161,6 +195,12 @@ COPY --from=npm-package-bun /tested /tmp/npm-package-bun-tested
 COPY --from=npm-package-deno /tested /tmp/npm-package-deno-tested
 COPY --from=npm-package-types /tested /tmp/npm-package-types-tested
 
-# A pull request's CI builds only latest and lowest-and-tooling, so a check goes in one of them.
-FROM lowest-and-tooling
-COPY --from=latest /tested /tmp/latest-tested
+# A pull request's CI builds tooling and each stage copied from below, but not this final stage, so put a check in one
+# of those.
+FROM tooling
+COPY --from=latest-data /tested /tmp/latest-data-tested
+COPY --from=latest-packages /tested /tmp/latest-packages-tested
+COPY --from=latest-root-first /tested /tmp/latest-root-first-tested
+COPY --from=latest-root-rest /tested /tmp/latest-root-rest-tested
+COPY --from=lowest-packages /tested /tmp/lowest-packages-tested
+COPY --from=lowest-root /tested /tmp/lowest-root-tested

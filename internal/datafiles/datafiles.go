@@ -182,7 +182,7 @@ func (s Source) compileFile(dir []string, file string, rows *rowsFiles, compile 
 	}
 	raw, err := jsonvalue.Decode(b)
 	if err != nil {
-		return false, at.Errorf(": %w", err)
+		return false, at.Prefix(err)
 	}
 	if err := compile(Category{Folders: dir, Name: name, JSON: raw, rows: rows}); err != nil {
 		return false, at.Prefix(err)

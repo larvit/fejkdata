@@ -658,15 +658,24 @@ to 3, beside its more specific goals, when its user sees the change. A refactor,
 change names it only if its user sees a change. The maintainer noted that goal 1 may then be too
 broad. Valid while goal 1 asks for the best fake-data tool there is.
 
-## A pull request that changes a workflow or what a release packages runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
+## A pull request that cuts a release or changes the packaging runs the Packages workflow as a dry run, and `gate` is `main`'s one required check
 
-2026-10-28, decided by the maintainer. Serves goal 1.1 and code health.
+2026-10-28, decided by the maintainer, who on 2026-12-24 limited which pull requests run it. Serves goal 1.1 and process health.
 
-Renovate merges a GitHub Action update itself once the gate passes, so each Action a release runs must run on the pull request that updates it, or wait for the maintainer. Otherwise a broken Action first fails in a release run, after the tag is published. The dry run builds everything a release builds and doesn't publish anything. It reads no repository secret, so a pull request from a fork runs it too, and its job's token can only read. An update it can't check waits for the maintainer; `renovate.json` names each, and says why. The maintainer accepts that a pull request changing Go code runs the slower multi-platform dry run too.
+Renovate merges a GitHub Action update itself once the gate passes, so each Action a release runs must run on the pull request that updates it, or wait for the maintainer. Otherwise a broken Action first fails in a release run, after the tag is published. The dry run builds everything a release builds and doesn't publish anything. It reads no repository secret, so a pull request from a fork runs it too, and its job's token can only read. An update it can't check waits for the maintainer; `renovate.json` names each, and says why.
 
-Auto-merge waits only for required checks, and a reusable workflow's checks have other names when it is skipped than when it runs, so no dry-run check can be required. The `gate` job in `test.yml` passes once the changelog check has passed, and the tests and the dry run have each passed or been skipped.
+Two kinds of pull request run it:
 
-Valid while Renovate merges through GitHub's auto-merge, GitHub names a reusable workflow's checks by its jobs, and every job in `packages.yml` that requests a write permission runs only with a tag.
+- The one that cuts a release, which is one whose `CHANGELOG.md` opens with a version that has no tag yet. It checks each platform a release does, macOS on arm64 included, so a broken build shows before the release is published, and nobody has to remember to look.
+- One that changes the packaging: a workflow, `go.mod`, `go.sum`, the Dockerfile, `.dockerignore`, `release-tooling`, `npm-package` or `python-package`. Renovate merges most updates to these files itself, and some ship as a patch with no release pull request. This dry run doesn't check the wheel on macOS on arm64.
+
+Any other pull request that changes code runs the tests and one quick Linux build, which must start and render. That gives up one thing: a Go change that stops the build or a render on a single platform is found when the release is cut, not before the change is merged. In return, most pull requests don't wait for builds on every platform.
+
+GitHub often has no macOS arm64 runner free, and cancels the job after 15 minutes. `rerun-unstarted.yml` reruns such a job, and the jobs that wait for it, for up to three hours. It files an issue for the maintainer only when no runner came. A job that fails on a runner doesn't start a rerun, and still stops the upload to PyPI.
+
+Auto-merge waits only for required checks, and a reusable workflow's checks have other names when it is skipped than when it runs, so no dry-run check can be required. The `gate` job in `test.yml` passes once the changelog check has passed, and the tests, the database load and the dry run have each passed or been skipped.
+
+Valid while Renovate merges through GitHub's auto-merge, macOS arm64 runners are scarce, GitHub names a reusable workflow's checks by its jobs, and every job in `packages.yml` that requests a write permission runs only with a tag.
 
 ## CI keeps no Go cache between runs
 
@@ -841,12 +850,11 @@ Valid while a name table loads whole. `todo.md` item 01a2849b-6c75-7224-b7a0-1d8
 
 ## A record writes its columns in the order its template lists its fields, a table writes them in the order of its header, and both draw them in name order
 
-2026-11-26, the maintainer for the order, and the agent shipping it for a table, a key written twice and a struct. Goal 5: a reader predicts the columns from the template, and a `LOAD DATA` column list follows it.
+2026-11-26, the maintainer for the order, and the agent shipping it for a table and a struct. Goal 5: a reader predicts the columns from the template, and a `LOAD DATA` column list follows it.
 
 - No flag gives name order: a second order is one more thing to learn.
 - A record draws its columns in name order, so moving a field moves only its column and a seed draws the same values.
 - A table has no fields in its JSON, so its columns follow the header of its TSV.
-- Where a key written twice in an object loads, it keeps its first place, as JavaScript's `JSON.parse` does, and its last value, as `encoding/json` does. The CLI refuses some of them in a dataset. `todo.md` item 01a2a64f-8d06-72fa-91be-b81473c889e8 makes the load refuse every one (Lilleman auf Larv, 2026-12-24).
 - A struct that `FakeStruct` fills keeps name order inside the engine, which nobody sees.
 - `testdata/shipped_shape.txt` lists each shipped record's columns in the order it writes them, and the README's Versioning table calls a moved one a major.
 

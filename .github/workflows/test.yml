@@ -19,12 +19,13 @@ jobs:
     outputs:
       code: ${{ steps.changes.outputs.code }}
       packaging: ${{ steps.changes.outputs.packaging }}
+      release: ${{ steps.changes.outputs.release }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Whether the files the build reads, and the files a release packages, changed
+      - name: Whether the build's files changed, whether the packaging changed, and whether this cuts a release
         id: changes
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
@@ -34,9 +35,11 @@ jobs:
             base="origin/${GITHUB_BASE_REF:-main}"
           fi
           changed() { git diff --quiet "$base"...HEAD -- "$@" && echo false || echo true; }
+          release="$(python3 release-tooling/publish_release.py cuts)"
           {
-            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md docs/locales docs/shipped-paths.md data-listing DATA-LICENSES.md)"
-            echo "packaging=$(changed '*.go' go.mod go.sum npm-package python-package release-tooling Dockerfile .dockerignore LICENSE DATA-LICENSES.md README.md CHANGELOG.md docs/locales data/en_US/WORDNET-LICENSE.txt .github/workflows)"
+            echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore LICENSE .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md docs/decisions.md data-listing DATA-LICENSES.md)"
+            echo "packaging=$(changed .github/workflows go.mod go.sum Dockerfile .dockerignore release-tooling npm-package python-package)"
+            echo "release=$release"
             echo "base=$base"
           } >> "$GITHUB_OUTPUT"
       - name: CHANGELOG entry for data changes
@@ -57,7 +60,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        target: [latest, lowest-and-tooling]
+        target: [latest-data, latest-packages, latest-root-first, latest-root-rest, lowest-packages, lowest-root, tooling]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,11 +71,11 @@ jobs:
       - name: The Dockerfile's ${{ matrix.target }} stage
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target '${{ matrix.target }}' .
       - name: The coverage profile out of the coverage stage
-        if: github.event_name == 'push' && matrix.target == 'latest'
+        if: github.event_name == 'push' && matrix.target == 'latest-packages'
         continue-on-error: true
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target coverage --output "type=local,dest=$RUNNER_TEMP/coverage" .
       - name: main's coverage to Coveralls
-        if: github.event_name == 'push' && matrix.target == 'latest'
+        if: github.event_name == 'push' && matrix.target == 'latest-packages'
         continue-on-error: true
         uses: coverallsapp/github-action@v2
         with:
@@ -92,13 +95,15 @@ jobs:
 
   packages-dry-run:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.packaging == 'true'
+    if: github.event_name == 'pull_request' && (needs.changes.outputs.packaging == 'true' || needs.changes.outputs.release == 'true')
     permissions:
       contents: write
       packages: write
       pages: write
       id-token: write
     uses: ./.github/workflows/packages.yml
+    with:
+      every-runner: ${{ needs.changes.outputs.release == 'true' }}
 
   # main's one required check, and what a push to main must pass to release. A skipped required check counts as passed, so the gate runs even after a failure.
   gate:

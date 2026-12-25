@@ -3,6 +3,7 @@ package fejkdata
 import (
 	"os"
 	"path"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
@@ -11,33 +12,76 @@ import (
 var (
 	archiveFiles  = regexp.MustCompile(`(?m)^      - (?:src: )?(\S+)$`)
 	packagingPath = regexp.MustCompile(`packaging=\$\(changed ([^)]*)\)`)
+	codePath      = regexp.MustCompile(`code=\$\(changed ([^)]*)\)`)
 )
 
-func TestPackagingFilterCoversTheFilesAnArchiveShips(t *testing.T) {
+func TestTheTestsRunWhenAFileAnArchiveShipsChanges(t *testing.T) {
 	goreleaser, err := os.ReadFile("release-tooling/goreleaser.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
 	archives, _, _ := strings.Cut(string(goreleaser), "\nchecksum:")
 	_, archives, _ = strings.Cut(archives, "    files:\n")
-	workflow, err := os.ReadFile(".github/workflows/test.yml")
-	if err != nil {
-		t.Fatal(err)
-	}
-	filter := packagingPath.FindStringSubmatch(string(workflow))
-	if filter == nil {
-		t.Fatal("test.yml sets no packaging= filter")
-	}
-	paths := strings.Fields(strings.ReplaceAll(filter[1], "'", ""))
+	tests := testWorkflowPaths(t, codePath)
 	shipped := archiveFiles.FindAllStringSubmatch(archives, -1)
 	if len(shipped) < 4 {
 		t.Fatalf("found only %d archive files in goreleaser.yaml", len(shipped))
 	}
 	for _, m := range shipped {
-		if !coveredBy(m[1], paths) {
-			t.Errorf("an archive ships %s, which test.yml's packaging filter %v does not cover, so a change to it skips the Packages dry run", m[1], paths)
+		if found, err := filepath.Glob(m[1]); err != nil || len(found) == 0 {
+			t.Errorf("an archive ships %s, which matches no file", m[1])
+		}
+		if !coveredBy(strings.TrimSuffix(m[1], "/*.md"), tests) {
+			t.Errorf("an archive ships %s, which test.yml's code filter %v does not cover, so removing it runs no test", m[1], tests)
 		}
 	}
+}
+
+func TestOnlyAPackagingChangeStartsTheDryRun(t *testing.T) {
+	dryRun := testWorkflowPaths(t, packagingPath)
+	for file, starts := range map[string]bool{
+		".dockerignore":                   true,
+		".github/workflows/packages.yml":  true,
+		"Dockerfile":                      true,
+		"go.mod":                          true,
+		"go.sum":                          true,
+		"npm-package/README.md":           true,
+		"python-package/README.md":        true,
+		"release-tooling/goreleaser.yaml": true,
+		"CHANGELOG.md":                    false,
+		"LICENSE":                         false,
+		"README.md":                       false,
+		"cmd/fejkdata/main.go":            false,
+		"data/misc/fs.go":                 false,
+		"docs/locales/geo.md":             false,
+	} {
+		if coveredBy(file, dryRun) != starts {
+			t.Errorf("a change to %s starts a dry run: %t, want %t; test.yml's packaging filter is %v", file, !starts, starts, dryRun)
+		}
+	}
+}
+
+// The Dockerfile copies LICENSE, and decisions_test.go reads the decision log.
+func TestTheTestsRunWhenAFileTheyReadChanges(t *testing.T) {
+	tests := testWorkflowPaths(t, codePath)
+	for _, file := range []string{"LICENSE", "docs/decisions.md"} {
+		if !coveredBy(file, tests) {
+			t.Errorf("the build reads %s, which test.yml's code filter %v does not cover, so a change to it runs no test", file, tests)
+		}
+	}
+}
+
+func testWorkflowPaths(t *testing.T, filter *regexp.Regexp) []string {
+	t.Helper()
+	workflow, err := os.ReadFile(".github/workflows/test.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	match := filter.FindStringSubmatch(string(workflow))
+	if match == nil {
+		t.Fatalf("test.yml sets no filter matching %s", filter)
+	}
+	return strings.Fields(strings.ReplaceAll(match[1], "'", ""))
 }
 
 func coveredBy(file string, paths []string) bool {
@@ -62,7 +106,6 @@ var noticeSurfaces = []struct {
 	{file: "release-tooling/goreleaser.yaml", lists: 3},
 	{file: "release-tooling/image.Dockerfile", lists: 1},
 	{file: "Dockerfile", lists: 1},
-	{file: ".github/workflows/test.yml", lists: 1},
 	{file: "npm-package/package.json", lists: 1, baseName: true},
 	{file: ".github/workflows/packages.yml", lists: 1, baseName: true},
 }

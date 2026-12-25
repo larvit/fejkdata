@@ -11,8 +11,12 @@ import (
 
 func compileInput(t *testing.T, input string) (tree.Node, *tree.LoadFinds) {
 	t.Helper()
+	v, err := InputValue(input)
+	if err != nil {
+		t.Fatal(err)
+	}
 	l := tree.NewLoadFinds()
-	n, err := load.Compile(InputValue(input), l)
+	n, err := load.Compile(v, l)
 	if err != nil {
 		t.Fatal(err)
 	}

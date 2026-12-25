@@ -420,8 +420,9 @@ Save the printed template and pipe it back in without those flags: it renders th
 bytes for one `--seed` and `--today`. `--seed`, `--today`, `-d`, `--no-shipped-data` and
 `--out-dir` don't set a key, so give them again.
 
-`--print-template` doesn't load any data, so it doesn't check the template: it prints one that
-names a path no module ships, and the run that follows refuses it.
+`--print-template` doesn't load any data, so it prints a template that names a path no module
+ships, and the run that follows refuses it. It does refuse a template that writes a key twice, one
+whose `dataset` isn't an object, and one with a key other than `output` beside `dataset`.
 
 ### For coding agents
 
@@ -839,8 +840,7 @@ of these faults:
 - a count per row makes more records in all than `9223372036854775807`;
 - an entry's name is another's followed by a dot, as `a.b` beside `a`, or holds a character
   that a path can't spell, such as `|`, `{` or `"`;
-- a key other than `output` stands beside `dataset`, or the template or its `dataset` holds
-  a key twice.
+- a key other than `output` stands beside `dataset`.
 
 Or where the command has one of these:
 
@@ -1563,6 +1563,9 @@ Every value is a **node**, nestable without limit:
 In a record column a bare number or boolean is refused, since it could be the text `"5"`
 or the typed value `{"format": "5", "datatype": "integer"}`. In a struct tag, the
 field's Go type decides.
+
+An object that writes a key twice, at any depth, fails to load, since a reader could take
+either value.
 
 ### Format string
 
@@ -2960,21 +2963,27 @@ docker compose run --rm --user root --entrypoint chown test -R "$(id -u):$(id -g
 
 Every pull request must pass `docker build .` before it can be merged. CI skips the build
 for a pull request that changes none of the files the build and its tests read, nor the
-workflow itself. Otherwise CI runs the build's two halves, the targets `latest` and
-`lowest-and-tooling`, on two runners. `latest` runs the format check, vet, the complexity
-check and the Go tests under the race detector, on the latest supported Go.
-`lowest-and-tooling` runs vet and the Go tests without the race detector, on the lowest
-Go, which the Dockerfile's `LOWEST_GO_VERSION` names. That target also runs the release
-tooling's tests, the geo imports' tests, the Python package's tests against a binary built
-from the commit, the npm package's tests in Node, Bun and Deno against a WebAssembly built
-from the commit, `tsc --strict` over the npm package's `typecheck/`, the check of
-GoReleaser's config, and ruff and
-`mypy --strict` over the Python in `data-import/`, `release-tooling/` and `python-package/`. The rest of the gate is the Packages dry run below and the changelog check, which
-CI runs against the PR base and which refuses a `## ` heading in `CHANGELOG.md` other than
-`Unreleased` or a version with its date. The check `gate` passes once each of these has
-passed or been skipped, and it is the only check that branch protection on `main`
-requires. Run `docker build .` locally before pushing. It keeps Go's build and module
-caches between runs, so a rerun tests only the packages a change reaches:
+workflow itself. Otherwise CI builds seven targets of the Dockerfile, each on a runner of its own.
+Four use the latest supported Go and run the tests under the race detector:
+`latest-root-first` and `latest-root-rest` share the root package's tests between them,
+`latest-data` runs those of the packages under `data/`, and `latest-packages` runs every
+other package's, the format check, vet and the complexity check. `lowest-root` and
+`lowest-packages` run the Go tests without the race detector, on the lowest Go, which the
+Dockerfile's `LOWEST_GO_VERSION` names. The first tests the root package. The second tests
+every other package, and runs vet. `tooling` builds the Linux binary, and checks that it
+starts and renders. That
+target also runs the release tooling's tests, the geo imports' tests, the Python package's
+tests against a binary built from the commit, the npm package's tests in Node, Bun and Deno
+against a WebAssembly built from the commit, `tsc --strict` over the npm package's
+`typecheck/`, the check of GoReleaser's config, and ruff and `mypy --strict` over the Python
+in `data-import/`, `release-tooling/` and `python-package/`. The rest of the gate is the
+`dbload` job, which loads every odd value through PostgreSQL and MySQL, the Packages dry run
+below and the changelog check, which CI runs against the PR base and which refuses a `## `
+heading in `CHANGELOG.md` other than `Unreleased` or a version with its date. The check
+`gate` passes once the changelog check has passed, and each of the others has passed or been
+skipped. It is the only check that branch protection on `main` requires. Run
+`docker build .` locally before pushing. It keeps Go's build and module caches between runs,
+so a rerun tests only the packages a change reaches:
 
 ```sh
 docker build .                                   # the whole build, on both Go versions
@@ -2999,18 +3008,25 @@ Actions. The same check:
 docker compose run --rm vulncheck
 ```
 
-A pull request that changes a workflow or what a release packages also runs the Packages
-workflow as a dry run. The `packaging` line of the `changes` step in
-`.github/workflows/test.yml` lists those files. The dry run runs every Action a release
-runs save `actions/deploy-pages` and `pypa/gh-action-pypi-publish`, with a token that can only read. It builds the binaries
-for every platform, the packages and the images, then the apt, dnf and apk repositories,
-signed with throwaway keys, and installs fejkdata from each repository. It builds the
-Python wheels too, runs `twine check --strict` over them and lists each one's size and files. It installs
-a wheel with pip and renders from it on every platform the wheels name: Linux with glibc and with musl, macOS
-and Windows, on amd64 and arm64. It packs the npm package, runs `npm publish --dry-run` over it and lists
-its size and files. It doesn't publish
-any of them or read a repository secret, so it runs on a pull request from a fork too.
-The repository checks, locally:
+Two kinds of pull request also run the Packages workflow as a dry run. One is the pull request
+that cuts a release: `CHANGELOG.md`'s top heading is a version that has no tag yet. The other
+changes a file that the `packaging` line of the `changes` step in
+`.github/workflows/test.yml` lists, such as a workflow, `go.mod` or a packaging file. Any
+other change to Go code doesn't start a dry run. So code that doesn't build, or can't render,
+on one platform, such as Windows, first fails on the pull request that cuts the release. The dry run runs
+every Action a release runs save `actions/deploy-pages` and `pypa/gh-action-pypi-publish`,
+with a token that can only read. It builds the binaries for every platform, the packages and
+the images, then the apt, dnf and apk repositories, signed with throwaway keys, and installs
+fejkdata from each repository. It builds the Python wheels too, runs `twine check --strict`
+over them and lists each one's size and files. It installs a wheel with pip and renders from
+it on Linux (glibc and musl) and Windows, each on amd64 and arm64, and on macOS on amd64.
+A release, and the pull request that cuts one, do so on macOS on arm64 too. GitHub often has no
+such runner free, and cancels the job after 15 minutes. The workflow
+`.github/workflows/rerun-unstarted.yml` then reruns that job and the jobs that wait for it, for
+up to three hours. If no runner has come by then, it files an issue. It skips a pull request from a fork.
+The dry run also packs the npm package, runs `npm publish --dry-run` over it and lists its
+size and files. It doesn't publish anything or read a repository secret, so it runs on a
+pull request from a fork too. The repository checks, locally:
 
 ```sh
 docker build -f release-tooling/package-repos.Dockerfile --target throwaway-keys --output /tmp/fejkdata-keys .

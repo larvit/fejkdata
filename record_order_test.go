@@ -46,16 +46,6 @@ func TestInlineRecordColumnsFollowTheOrderTheTemplateListsItsFields(t *testing.T
 	}
 }
 
-func TestRecordColumnOfAKeyWrittenTwiceTakesItsFirstPlaceAndItsLastValue(t *testing.T) {
-	r, _, err := recordCat(t).FakeRecordTemplate(`{"columns":{"b":"1","a":"2","b":"3"}}`)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if got, want := r.JSON(), `{"b":"3","a":"2"}`; got != want {
-		t.Errorf("JSON() = %s, want %s", got, want)
-	}
-}
-
 func TestRecordDrawsTheSameValuesInWhateverOrderItsFieldsAreWritten(t *testing.T) {
 	const digits = `["0","1","2","3","4","5","6","7","8","9"]`
 	inNameOrder := `{"columns":{"a":` + digits + `,"b":` + digits + `,"c":` + digits + `}}`

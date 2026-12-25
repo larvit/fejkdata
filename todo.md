@@ -14,11 +14,9 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.10.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
-| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
+| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 |  |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
-| 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
-| 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
+| 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 |  |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -91,6 +89,7 @@
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.5 |
 | 01a2849b-6c74-7780-9cc0-e621001da100 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.4 |
 | 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.7 |
+| 01a2aaa5-5336-7633-a9d0-1aafecd483fe | 0.11.0 |  |  | **Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.** | 1 | 1 | 1 | 1 | 2 | 6 by 1 | 5.4 |
 | 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 |  |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.1 |
 | 01a2849b-6c74-7780-9cc0-e6221b57c117 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 36.5 |
 | 01a2849b-6c74-7780-9cc0-e6233ad0c0ac | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 32.2 |
@@ -369,22 +368,6 @@
 
 ## Details
 
-### 01a2a9f8-7002-741f-92b9-75a4d968174b. Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.
-
-Of the last 12 failed runs of `Tests` on the loop's branches before 2026-12-24 22:30, 11 failed for one reason: the job `The Python wheel installs and renders on macos-26` was cancelled after 15 minutes without running a step. Every other job had passed. `gate` then fails, and `chunk-pr merge` needs a whole new run. Pull request #745, which changed one principle and one goal, needed four runs and 75 minutes to merge. Where the runner starts, the job takes 11 seconds.
-
-Find out first why the runner never starts, such as a limit on macOS jobs at once or GitHub's own shortage. Then make sure that:
-
-- a runner that never starts costs a pull request at most a few minutes, and never a rerun of the jobs that passed;
-- a wheel that fails on macOS still stops a release;
-- a change that only edits Markdown the packages don't build from starts no wheel job. `packaging` counts all of `README.md` today.
-
-Touches:
-
-- `.github/workflows/test.yml`
-- `.github/workflows/packages.yml`
-- `README.md`: `## Development` (small)
-
 ### 01a2aa4e-2103-7644-817f-6a17bb2b0167. Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.
 
 Measured on 2026-12-25 on 4 CPUs, from an empty build cache: the whole suite takes 101 seconds without the race detector, compiling included, and all tests pass. With it, CI's `latest` job took 436 seconds on 2026-12-24. The detector makes `TestModule` of `data/sv_SE`, `data/lv_LV` and `data/lt_LT` take 45 to 52 seconds instead of 8 to 9.
@@ -435,19 +418,6 @@ Touches:
 - `compose.yaml`
 - `npm-package/stryker.config.json`
 - `README.md`: `## Development` (small)
-
-### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
-
-Lilleman auf Larv decided this on 2026-12-24, for 0.10.0, since a minor may still break. Today `{"format":"a","format":"b"}` loads and renders `b`, against goal 5.6: a template two people could read differently fails to load.
-
-Only the CLI refuses a repeated key, and only some in a dataset (`cli/dataset.go`); the library's `WriteEach` takes the last one. The load refuses it for every caller, so the CLI's own check goes. `--format` rewrites `output` and so drops a second one: keep that refused too, and test it. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
-
-Touches:
-- `internal/jsonvalue/jsonvalue.go`
-- `internal/jsonvalue/jsonvalue_test.go`
-- `cli/dataset.go`
-- `cli/dataset_test.go`
-- `README.md`: `## Data format` (small)
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
@@ -1594,6 +1564,12 @@ Touches:
 - `internal/engine/pool/rowread.go`: `countRowReads` (small)
 - `internal/engine/pool/namereads.go`: `nameReads` (small)
 
+### 01a2aaa5-5336-7633-a9d0-1aafecd483fe. Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.
+
+Today `{"output":{"csv":5},"dataset":{"a":{"columns":{"c":"1"}}}}` under `--null-text -` fails with `output's "text" takes no settings, so not "null-text"`. Without the flag it names the bad setting of `csv`.
+
+The dataset path in `cli/dataset.go` replaces an `output` that `overOutput` can't read. The one-template path in `cli/template.go` leaves it as written.
+
 ### 01a2a54a-f94a-7353-bade-91ea55180f2d. Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.
 
 Found on 2026-12-24 in the chunk of item 01a2832c-0270-7578-a168-a5d3d5934810, which gave a run its warning about a `unique` column that joins several drawn parts or prints more text than the load compares. A choice can still stop a run midway with no warning, where its items read a cell of the parent row a run fixes: the load can't list those texts, so it counts equal ones apart. Two examples, each a column of a dataset entry with `"per": "p"`:
@@ -2154,7 +2130,7 @@ From the 2026-10-11 audience bench, a Go test author tagging `{p.first}` before 
 
 The 0.2.0 commit changed only `CHANGELOG.md`, so the `changes` job skipped the `docker build` jobs and the dry run, and the release job tagged a commit neither had built.
 
-Make the `changes` job count a change to `CHANGELOG.md`'s top heading from `Unreleased` to a version as a code and packaging change, so the release commit builds through `docker build .` and runs the dry run before it is tagged. Adding `CHANGELOG.md` to the `code` and `packaging` lists would do the same, but it would also run the full build on every changelog fix-up and the dry run on every data pull request, which slows every such pull request.
+Since 01a2a9f8-7002-741f-92b9-75a4d968174b, a pull request that puts a new version on top of `CHANGELOG.md` runs both, on every platform a release checks. What is left is a release commit pushed straight to `main`: its push builds through `docker build .`, but the dry run runs only on pull requests. Drop this item if every release is cut by a pull request.
 
 ### 01a2849b-6c74-7780-9cc0-e65615e2a4e4. Compare `calcParser.binary`'s operator as a rune.
 

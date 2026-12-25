@@ -247,7 +247,7 @@ func tagValue(sf reflect.StructField, tag string) (jsonvalue.Value, error) {
 	case err != nil:
 		return jsonvalue.Value{}, err
 	case inline:
-		return engine.InputValue(tag), nil
+		return engine.InputValue(tag)
 	}
 	path, err := grammar.CallerPath(tag)
 	if err != nil {

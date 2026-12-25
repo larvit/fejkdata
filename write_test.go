@@ -314,7 +314,7 @@ func TestFakeRowsRendersTheRecordsWriteWrites(t *testing.T) {
 
 func TestWriteReturnsItsWarningsBesideARefusedOutput(t *testing.T) {
 	column := `{"format":"{p as k}{k.a}{k.b}","p":[{"format":"{a}","a":["a","aa","aaa"],"b":["a","aa","aaa"]},{"format":"{b}","a":["b","c"],"b":["d","e"]}],"unique":true}`
-	template := strings.TrimSuffix(uniqueColumn(column, 2), "}") + `,"output":{"csv":{"null-text":"a,b"}}}`
+	template := strings.Replace(uniqueColumn(column, 2), `"output":"csv"`, `"output":{"csv":{"null-text":"a,b"}}`, 1)
 	warnings, err := emptyGenerator(1).Write(io.Discard, template)
 	if err == nil || !strings.Contains(err.Error(), "null-text") {
 		t.Errorf("Write(%s) = %v, want the null-text refused", template, err)

@@ -1,15 +1,17 @@
 import json
-import os
 import re
 import unittest
 
 import carried
-from fixtures import COMPOSE, DOCKERFILE, GO_MOD, NEW_GO_MOD, PACKAGES, carrying
-
-
-def repository_file(path: str) -> str:
-	with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", path), encoding="utf-8") as f:
-		return f.read()
+from fixtures import (
+	COMPOSE,
+	DOCKERFILE,
+	GO_MOD,
+	NEW_GO_MOD,
+	PACKAGES,
+	carrying,
+	repository_file,
+)
 
 
 class TheRepositorysPackagesYml(unittest.TestCase):

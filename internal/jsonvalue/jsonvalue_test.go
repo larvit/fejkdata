@@ -2,7 +2,9 @@ package jsonvalue
 
 import (
 	"encoding/json"
+	"errors"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -22,16 +24,13 @@ func TestDecodeNamesTheLineAndColumnOfASyntaxError(t *testing.T) {
 }
 
 func TestDecodeKeepsAnObjectsKeysInTheOrderWritten(t *testing.T) {
-	v, err := Decode([]byte(`{"b": 1, "a": {"z": [{"y": null, "x": true}], "c": "s"}, "b": 2}`))
+	v, err := Decode([]byte(`{"b": 1, "a": {"z": [{"y": null, "x": true}], "c": "s"}}`))
 	if err != nil {
 		t.Fatal(err)
 	}
 	top := v.Any().(Object)
 	if got := strings.Join(top.Keys, " "); got != "b a" {
-		t.Errorf("top keys = %q, want \"b a\": a key written twice keeps its first place", got)
-	}
-	if got := top.Fields["b"]; got != json.Number("2") {
-		t.Errorf("b = %v, want 2, the value written last", got)
+		t.Errorf("top keys = %q, want \"b a\"", got)
 	}
 	a := top.Fields["a"].(Object)
 	if got := strings.Join(a.Keys, " "); got != "z c" {
@@ -40,6 +39,51 @@ func TestDecodeKeepsAnObjectsKeysInTheOrderWritten(t *testing.T) {
 	inList := a.Fields["z"].([]any)[0].(Object)
 	if got := strings.Join(inList.Keys, " "); got != "y x" {
 		t.Errorf("keys of the object in a list = %q, want \"y x\"", got)
+	}
+}
+
+func TestDecodeReportsEveryKeyWrittenTwiceWithItsPlace(t *testing.T) {
+	v, err := Decode([]byte(`{"a": [1, {"x": 1, "x": 2, "x": 3}], "b": {"c": 1, "c": 2}, "a": 0}`))
+	want := `"a": item 2: "x" is written twice in one object; keep one` + "\n" +
+		`"b": "c" is written twice in one object; keep one` + "\n" +
+		`"a" is written twice in one object; keep one`
+	if err == nil || err.Error() != want {
+		t.Fatalf("Decode error = %v, want %q", err, want)
+	}
+	var repeated *RepeatedKey
+	if !errors.As(err, &repeated) {
+		t.Errorf("the error %v should be a *RepeatedKey", err)
+	}
+	top := v.Any().(Object)
+	if got := strings.Join(top.Keys, " "); got != "a b" || top.Fields["a"] != json.Number("0") {
+		t.Errorf("keys %q and a = %v, want a b and 0: a repeated key keeps its first place and last value", got, top.Fields["a"])
+	}
+}
+
+// TestDecodeFormatsEachRepeatedKeysPlaceOnce doubles the depth of an object that writes a key twice
+// at each level. The places to name double in number and in length, so their text takes four times
+// the bytes, and formatting each again at every level would take eight.
+func TestDecodeFormatsEachRepeatedKeysPlaceOnce(t *testing.T) {
+	allocated := func(depth int) float64 {
+		b := []byte(strings.Repeat(`{"a":1,"a":`, depth) + "1" + strings.Repeat("}", depth))
+		var before, after runtime.MemStats
+		runtime.ReadMemStats(&before)
+		_, err := Decode(b)
+		runtime.ReadMemStats(&after)
+		if err == nil {
+			t.Fatalf("Decode of %d repeated keys = nil error", depth)
+		}
+		return float64(after.TotalAlloc - before.TotalAlloc)
+	}
+	if small, large := allocated(250), allocated(500); large > 6*small {
+		t.Errorf("twice the depth allocated %.0f bytes, over 6 times the %.0f", large, small)
+	}
+}
+
+func TestDecodeOfASyntaxErrorIsNoRepeatedKey(t *testing.T) {
+	var repeated *RepeatedKey
+	if _, err := Decode([]byte(`{"a": 1, "a": }`)); err == nil || errors.As(err, &repeated) {
+		t.Errorf("Decode error = %v, want a syntax error only", err)
 	}
 }
 

@@ -18,6 +18,10 @@ func TestOfLowersEachEntrysRepeatToTheMost(t *testing.T) {
 		"a dataset that is no object":      {`{ "dataset": 2000 }`, `{ "dataset": 2000 }`},
 		"no dataset":                       {`{ "columns": {}, "repeat": 2000 }`, `{ "columns": {}, "repeat": 2000 }`},
 		"no object":                        {`{/b}`, `{/b}`},
+		"a key written twice": {
+			`{"dataset":{"a":{"repeat":2000,"columns":{"c":"1","c":"2"}}}}`,
+			`{"dataset":{"a":{"repeat":2000,"columns":{"c":"1","c":"2"}}}}`,
+		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			if got := Of(c.template, 1000); got != c.want {
