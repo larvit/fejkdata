@@ -164,6 +164,7 @@ In [docs/decisions.md](docs/decisions.md):
 - A phone number's digit groups are drawn once, and each form joins them; a spaced code holds a digits-only twin column, and a table whose rows take subscribers of different lengths links to `phone-subscriber-length`
 - `unique` is the one word for "never the same value twice": in a token within one value, on a record column across a run's rows; the `.unique` paths go, and a minor before 1.0.0 may change what exists
 - Everything is a template: a record declares its `columns`, and the template being run its row count by `repeat` and its formatter by `output`; each output flag of the CLI sets one key of it, and a template declares the records one run writes together by `dataset`
+- The race detector runs the tests `internal/racepick` lists on a pull request, and every test on the one that cuts a release
 
 # Scoring run
 

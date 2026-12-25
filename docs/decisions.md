@@ -965,3 +965,14 @@ The founding principle: one declarative language describes every output, and the
 - **A dataset.** Only the template being run declares one, beside only `output`: an entry holds its own `repeat`, and the top's `output` names the one formatter of the run. An entry is a record written in place or one reference to a category, so a run needs no data directory. Its key is the name its rows are read by, and its table and file name. `Generator.WriteEach` writes to a writer per entry that the caller opens. `FakeRun` and `Emit` stay beside it until `todo.md` item 01a2849b-6c75-7224-b7a0-1d68c9929b60.
 
 Breaking changes are allowed before 1.0.0 by the decision above. Valid while fejkdata is below 1.0.0.
+
+## The race detector runs the tests `internal/racepick` lists on a pull request, and every test on the one that cuts a release
+
+2026-12-25, a chunk. Serves process health.
+
+The detector finds nothing in code that runs in one goroutine, and shipped code starts goroutines in one file. Running every test with it took CI's slowest job 436 s on 2026-12-24, where the whole suite took 101 s without it on four CPUs on 2026-12-25. So a pull request runs every test without it, and the listed tests with it. Two checks keep a test from being left out, as `internal/racepick`'s package doc says. The pull request that cuts a release passes `RACE=-race` to the Dockerfile. A patch release, which CI cuts without a pull request, carries the code that pull request tested.
+
+Rejected: picking tests by their names, which a new test misses without notice; and one run for both the detector and coverage, which took 213 s from an empty build cache on four CPUs on 2026-12-25, against 70 s and 30 s for the two runs.
+
+Valid while goroutines and locks are few, and a race in code no listed test reaches can wait for the next release.
+

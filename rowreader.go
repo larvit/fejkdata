@@ -6,6 +6,7 @@ import (
 
 	"github.com/larvit/fejkdata/internal/drawstate"
 	"github.com/larvit/fejkdata/internal/invariant"
+	"github.com/larvit/fejkdata/internal/racepick"
 )
 
 // rowRun is the rows one Write writes, or the records of one template of a run. Row i draws from seed and i alone, as SeedRow seeds it, so
@@ -144,6 +145,7 @@ func (r *rowReader) readFirst() (row, error) {
 	drawn, err := r.readInOrder()
 	workers := min(runtime.GOMAXPROCS(0), (r.rows.count-1+rowBatch-1)/rowBatch)
 	if err == nil && workers > 1 && !r.stopped {
+		racepick.Workers()
 		r.ahead = r.rows.drawAhead(workers, r.draw, r.rows.state.StepsSince(before))
 	}
 	return drawn, err
