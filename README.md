@@ -2963,12 +2963,14 @@ docker compose run --rm --user root --entrypoint chown test -R "$(id -u):$(id -g
 
 Every pull request must pass `docker build .` before it can be merged. CI skips the build
 for a pull request that changes none of the files the build and its tests read, nor the
-workflow itself. Otherwise CI runs the build in three parts, the targets `latest-root`,
-`latest-packages` and `lowest-and-tooling`, on three runners. The first two use the latest
-supported Go. `latest-root` runs the root package's tests under the race detector.
-`latest-packages` runs the format check, vet, the complexity check and every other package's
-tests under the race detector. `lowest-and-tooling` runs vet and the Go tests without the
-race detector, on the lowest Go, which the Dockerfile's `LOWEST_GO_VERSION` names. That
+workflow itself. Otherwise CI builds seven targets of the Dockerfile, each
+on a runner of its own. Four use the latest supported Go and run the tests under the race
+detector: `latest-root-first` and `latest-root-rest` each run about half of the root
+package's tests, `latest-data` runs those of the packages under `data/`, and
+`latest-packages` runs every other package's, the format check, vet and the complexity
+check. `lowest-root` and `lowest-packages` run the Go tests without the race detector, and
+vet, on the lowest Go, which the Dockerfile's `LOWEST_GO_VERSION` names. `tooling` builds the
+Linux binary, and checks that it starts and renders. That
 target also runs the release tooling's tests, the geo imports' tests, the Python package's
 tests against a binary built from the commit, the npm package's tests in Node, Bun and Deno
 against a WebAssembly built from the commit, `tsc --strict` over the npm package's
@@ -3005,17 +3007,22 @@ Actions. The same check:
 docker compose run --rm vulncheck
 ```
 
-A pull request also runs the Packages workflow as a dry run when it changes a file that the
-`packaging` line of the `changes` step in `.github/workflows/test.yml` lists, such as Go
-code, a workflow or a packaging file. The line leaves out the shipped data, and this README,
-the locale pages and the changelog, which the release archives only copy. The dry run runs
+Two kinds of pull request also run the Packages workflow as a dry run. One is the pull request
+that cuts a release: `CHANGELOG.md`'s top heading is a version that has no tag yet. The other
+changes a file that the `packaging` line of the `changes` step in
+`.github/workflows/test.yml` lists, such as a workflow, `go.mod` or a packaging file. Any
+other change to Go code runs no dry run, so code that breaks on one platform only, such as
+Windows, fails the pull request that cuts the release. The dry run runs
 every Action a release runs save `actions/deploy-pages` and `pypa/gh-action-pypi-publish`,
 with a token that can only read. It builds the binaries for every platform, the packages and
 the images, then the apt, dnf and apk repositories, signed with throwaway keys, and installs
 fejkdata from each repository. It builds the Python wheels too, runs `twine check --strict`
 over them and lists each one's size and files. It installs a wheel with pip and renders from
 it on Linux (glibc and musl) and Windows, each on amd64 and arm64, and on macOS on amd64.
-Only a release's run also does so on macOS on arm64, since that runner often fails to start.
+A release, and the pull request that cuts one, do so on macOS on arm64 too. GitHub often has no
+such runner free, and cancels the job after 15 minutes. The workflow
+`.github/workflows/rerun-unstarted.yml` then reruns that job alone, for up to three hours. If
+no runner has come by then, it files an issue. It skips a pull request from a fork.
 The dry run also packs the npm package, runs `npm publish --dry-run` over it and lists its
 size and files. It doesn't publish anything or read a repository secret, so it runs on a
 pull request from a fork too. The repository checks, locally:

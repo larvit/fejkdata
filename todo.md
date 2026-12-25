@@ -2161,7 +2161,7 @@ From the 2026-10-11 audience bench, a Go test author tagging `{p.first}` before 
 
 The 0.2.0 commit changed only `CHANGELOG.md`, so the `changes` job skipped the `docker build` jobs and the dry run, and the release job tagged a commit neither had built.
 
-Make the `changes` job count a change to `CHANGELOG.md`'s top heading from `Unreleased` to a version as a code and packaging change, so the release commit builds through `docker build .` and runs the dry run before it is tagged. Adding `CHANGELOG.md` to the `code` and `packaging` lists would do the same, but it would also run the full build on every changelog fix-up and the dry run on every data pull request, which slows every such pull request.
+Since 01a2a9f8-7002-741f-92b9-75a4d968174b, a pull request that puts a new version on top of `CHANGELOG.md` runs both, on every platform a release checks. What is left is a release commit pushed straight to `main`: its push builds through `docker build .`, but the dry run runs only on pull requests. Drop this item if every release is cut by a pull request.
 
 ### 01a2849b-6c74-7780-9cc0-e65615e2a4e4. Compare `calcParser.binary`'s operator as a rune.
 
