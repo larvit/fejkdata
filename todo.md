@@ -14,10 +14,9 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.10.0 |  |  | **Run only the tests and one quick Linux build on a pull request that changes code, and the production builds when a release is cut or the packaging changes.** | 4 | 3 | 2 | 7 | 6 | process health by 9 | 24.2 |
-| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
+| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 |  |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
-| 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
+| 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 |  |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -368,36 +367,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2a9f8-7002-741f-92b9-75a4d968174b. Run only the tests and one quick Linux build on a pull request that changes code, and the production builds when a release is cut or the packaging changes.
-
-On 2026-12-24 lilleman widened this item, in these words: "limit the production builds for a special release item each release and only do tests and one, quick build each CI run for sanity checking". It goes into the same pull request, on top of the split of the test stage. lilleman approved this shape:
-
-1. A pull request that changes code runs the tests and one quick Linux build, which must start and render something.
-2. The pull request that cuts a release, the one that adds a version's heading to `CHANGELOG.md`, runs all production builds and install checks as a dry run, macos-26 included, so a broken build shows before the release is published. No person has to remember it.
-3. A pull request that changes the packaging itself (`.github/workflows`, `Dockerfile`, `.dockerignore`, `go.mod`, `go.sum`, `release-tooling`, `npm-package`, `python-package`) still runs the full dry run without macos-26, since Renovate merges such updates itself and some ship as automatic patch releases with no release pull request.
-4. macos-26 often gets no runner, because GitHub lacks capacity: its annotation reads "The job was not acquired by Runner of type hosted even after multiple attempts. Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times", and the job is cancelled after 15 minutes. So where macos-26 runs, retry it by itself for up to a few hours, without rerunning jobs that passed, and tell lilleman only if it never gets a runner. A real failure there still stops the PyPI upload.
-5. Replace the part of the 2026-10-28 decision in `docs/decisions.md` that this changes, and say what is given up: a Go change that breaks only one platform is found when the release is cut.
-
-Also keep splitting the Go tests over runners, now the slowest part.
-
-`main` already holds #748, which leaves macos-26 out of pull requests, and #751, which drops the Go cache. The branch of PR #753 already splits the `latest` stage into `latest-root` and `latest-packages`, and starts no dry run for Markdown the archives only copy.
-
-Facts for the build:
-
-- A macos-26 job that got no runner shows `conclusion: cancelled`, `runner_id: 0` and no steps.
-- On a CI run at 7db0ab09 the slowest stages were `latest-packages` (271 s; `cli`, `data/sv_SE`, `data/en_US` and `data/fr_FR` each about 60 s), `latest-root` (224 s) and `lowest` (217 s, of which the root package 155 to 200 s). The tooling stages of `lowest-and-tooling` share the runner with `lowest`. The root package's 1040 tests take 99 s in all without the race detector.
-
-Touches:
-
-- `.github/workflows/test.yml`
-- `.github/workflows/packages.yml`
-- `Dockerfile`
-- `release-tooling/gate_test.py`
-- `packaging_test.go`
-- `docs/decisions.md`
-- `AGENTS.md`
-- `README.md`: `## Development`
 
 ### 01a2aa4e-2103-7644-817f-6a17bb2b0167. Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.
 
