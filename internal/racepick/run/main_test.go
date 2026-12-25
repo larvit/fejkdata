@@ -26,6 +26,7 @@ var once sync.Once
 var loaded = sync.OnceValue(func() int { return 1 })
 
 func start() {
+	racepick.Workers()
 	go work()
 }
 
@@ -63,18 +64,34 @@ func wantMistakes(t *testing.T, got []string, want ...string) {
 }
 
 func TestCheckNamesEachGoroutineAndLockTheRunMisses(t *testing.T) {
-	got := mistakesIn(t, map[string]string{"a.go": shared}, "mode: set\nexample.com/m/a.go:9.14,11.2 1 0\n")
-	wantMistakes(t, got, "a.go:7", "a.go:10", "a.go:14", "a.go:19")
+	got := mistakesIn(t, map[string]string{"a.go": shared}, "mode: set\nexample.com/m/a.go:9.14,12.2 2 0\n")
+	wantMistakes(t, got, "a.go:7", "a.go:11", "a.go:15", "a.go:20")
 }
 
 func TestCheckPassesAGoroutineAndLockTheRunReaches(t *testing.T) {
 	profile := "mode: set\n" +
 		"example.com/m/a.go:7.14,7.52 1 1\n" +
-		"example.com/m/a.go:9.14,11.2 1 1\n" +
-		"example.com/m/a.go:13.15,16.2 2 1\n" +
-		"example.com/m/a.go:18.14,20.2 1 0\n" +
-		"example.com/m/a.go:18.14,20.2 1 2\n"
+		"example.com/m/a.go:9.14,12.2 2 1\n" +
+		"example.com/m/a.go:14.15,17.2 2 1\n" +
+		"example.com/m/a.go:19.14,21.2 1 0\n" +
+		"example.com/m/a.go:19.14,21.2 1 2\n"
 	wantMistakes(t, mistakesIn(t, map[string]string{"a.go": shared}, profile))
+}
+
+func TestCheckNamesEachGoroutineThatDoesNotCallWorkers(t *testing.T) {
+	source := `package m
+
+func one() { go one() }
+
+func two() { group.Go(two) }
+
+var three = func() { go one() }
+
+func four() { racepick.Workers(); go one() }
+`
+	profile := "mode: set\nexample.com/m/a.go:1.1,10.1 1 1\n"
+	got := mistakesIn(t, map[string]string{"a.go": source}, profile)
+	wantMistakes(t, got, "a.go:3: call racepick.Workers", "a.go:5: call racepick.Workers", "a.go:7: call racepick.Workers")
 }
 
 func TestCheckSkipsWhatTheBuildLeavesOut(t *testing.T) {
@@ -107,23 +124,30 @@ func TestThroughAHelper(t *testing.T) {
 	throughAnother(func() {})
 }
 
+func TestThroughAGroup(t *testing.T) {
+	var wg sync.WaitGroup
+	wg.Go(func() {})
+}
+
 func TestAlone(t *testing.T) {}
 `
 
 func TestCheckNamesEachUnlistedTestThatStartsAGoroutine(t *testing.T) {
 	got := mistakesIn(t, map[string]string{"sub/a_test.go": testsWithGoroutines}, "mode: set\n")
-	wantMistakes(t, got, "./sub TestDirect", "./sub TestThroughAHelper")
+	wantMistakes(t, got, "./sub TestDirect", "./sub TestThroughAGroup", "./sub TestThroughAHelper")
 }
 
 func TestCheckPassesListedTestsThatStartAGoroutine(t *testing.T) {
 	got := mistakesIn(t, map[string]string{"sub/a_test.go": testsWithGoroutines}, "mode: set\n",
-		racepick.Pick{Dir: "./sub", Test: "TestDirect"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"})
+		racepick.Pick{Dir: "./sub", Test: "TestDirect"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAGroup"},
+		racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"})
 	wantMistakes(t, got)
 }
 
 func TestCheckNamesEachListedTestThatDoesNotExist(t *testing.T) {
 	got := mistakesIn(t, map[string]string{"sub/a_test.go": testsWithGoroutines}, "mode: set\n",
-		racepick.Pick{Dir: "./sub", Test: "TestDirect"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"},
+		racepick.Pick{Dir: "./sub", Test: "TestDirect"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAGroup"},
+		racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"},
 		racepick.Pick{Dir: "./sub", Test: "TestRenamed"}, racepick.Pick{Dir: ".", Test: "TestAlone"})
 	wantMistakes(t, got, ". TestAlone", "./sub TestRenamed")
 }
