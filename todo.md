@@ -18,7 +18,6 @@
 | 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
 | 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
-| 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0 | 0.10.0 |  |  | **Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.** | 3 | 2 | 1 | 4 | 5 | process health by 5 | 24.2 |
 | 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  | decision | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
@@ -436,29 +435,6 @@ Touches:
 - `compose.yaml`
 - `npm-package/stryker.config.json`
 - `README.md`: `## Development` (small)
-
-### 01a2aa4d-f2d5-7695-8de3-ed0ae0a4f8e0. Prove the shipped data by reading it, and draw at random only to test the engine, so a data test counts rows and weights instead of drawing thousands of values.
-
-lilleman, 2026-12-25: we should think about whether all those paths and data tests need to run at all times, and whether a fixed, much faster check of the data and a test of the engine can prove together that it all works.
-
-They can, as three claims, each proven once:
-
-1. **The data is right.** A test reads the tables and templates and works out the answer from rows and weights, such as the share of companies with each legal form.
-2. **The engine draws as the weights say.** Tests on small tables of their own draw many times. They need no shipped data.
-3. **The two fit together.** Loading the whole tree proves each template, as the README's goals require of every module fejkdata ships, and each listed path then renders once.
-
-Measured on 2026-12-25 without the race detector: `CompanyIsANameThatMayCarryALegalForm` and `CompanyCarriesALegalFormAsOftenAsItsSourceCountsTheForm` take 19 of the 24 seconds of `data/lv_LV`. In the root package, `TestOnDemandRendersAsTheWholeLoad` takes 11 seconds and `TestListedPathsAllRender`, which draws each path 20 times, 5.
-
-- Start with the slowest tests, and stop where the next one saves under a second.
-- Every check that changes must still fail on a mistake planted in the data: a wrong weight, a missing row, a value of the wrong form, a broken reference. Where reading the data can't find such a mistake, keep the draws.
-- A national id's check digit, a date's range and other values a builtin computes are the engine's: test them there.
-
-Touches:
-
-- `internal/moduletest/`
-- `shipped_test.go`
-- `loading_test.go`
-- `data_test.go`
 
 ### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
 
