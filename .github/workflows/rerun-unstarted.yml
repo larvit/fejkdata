@@ -1,8 +1,8 @@
 name: Rerun jobs that got no runner
 
-# A run can't rerun its own jobs, and GitHub doesn't say whether a rerun started with a workflow's token starts this
-# workflow again. So one job here waits and reruns until the job has a runner. Valid while a release checks its wheel
-# on macos-26, whose runner often never starts.
+# A run can't rerun its own jobs, so this is a workflow of its own. One job here waits through every rerun, for up to
+# three hours, since a rerun started with a workflow's token may not start this workflow again. Valid while a release
+# checks its wheel on macos-26, whose runner often never starts.
 on:
   workflow_run:
     workflows: [Tests, Packages]
@@ -13,7 +13,8 @@ permissions: {}
 jobs:
   rerun:
     name: Rerun each job that never got a runner
-    # A rerun this job started belongs to the loop below. A pull request from a fork gets none, so it can't hold a runner here for hours.
+    # The script follows the reruns it starts, so those don't start this job again. A pull request from a fork gets no
+    # rerun, so it can't hold a runner here for hours.
     if: >-
       github.event.workflow_run.conclusion != 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
@@ -22,6 +23,8 @@ jobs:
     timeout-minutes: 240
     concurrency:
       group: rerun-${{ github.event.workflow_run.id }}
+    # The token can rerun, cancel or delete any run, and start test.yml or packages.yml, which release with their own
+    # permissions and secrets. It can also write any issue. Only the default branch's code gets it.
     permissions:
       actions: write
       checks: read

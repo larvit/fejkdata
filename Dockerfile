@@ -6,10 +6,11 @@ ENV GOCACHE=/cache/build GOMODCACHE=/cache/mod
 WORKDIR /app
 COPY . .
 
-# The root package's tests run alone, so they can have more memory than each of four packages at once. On four CPUs
-# they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB, with peaks of 5.9GB and 6.3GB. 3GiB and 6GiB weren't
-# faster, and peaked higher. Valid while they peak at about that.
-# ROOT_TESTS matches about half of them by time, and the other stage skips what it matches, so no test is left out.
+# The root package's tests run alone, so they can have more memory than each of four packages at once. Before the split
+# into two stages, on four CPUs, they took 286s at a GOMEMLIMIT of 1GiB and 167s at 2GiB, with peaks of 5.9GB and 6.3GB.
+# 3GiB and 6GiB weren't faster, and peaked higher.
+# One stage runs the tests ROOT_TESTS matches and the other skips them, so no test is left out. Run without the race
+# detector, the matched ones took 76s in sum and the others 88s.
 FROM latest-source AS latest-root-source
 ENV GOMEMLIMIT=2GiB ROOT_TESTS=^Test[A-Q]
 
@@ -34,7 +35,7 @@ RUN --mount=type=cache,target=/cache \
 	go vet -tags dbload ./... && \
 	go run github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0 -over 7 -ignore _test . && \
 	root="$(go list -m)" && packages="$(go list ./...)" && \
-	others="$(echo "$packages" | grep -vxF "$root" | grep -v "^$root/data/")" && \
+	others="$(echo "$packages" | grep -vxF "$root" | grep -vE "^$root/data(/|\$)")" && \
 	GOMEMLIMIT=1GiB go test -race -p 4 $others && touch /tested
 
 # The coverage run counts across packages, since the root package's tests reach most of the engine. It is a
@@ -194,7 +195,8 @@ COPY --from=npm-package-bun /tested /tmp/npm-package-bun-tested
 COPY --from=npm-package-deno /tested /tmp/npm-package-deno-tested
 COPY --from=npm-package-types /tested /tmp/npm-package-types-tested
 
-# A pull request's CI builds each stage below and tooling, but not this one, so a check goes in one of them.
+# A pull request's CI builds tooling and each stage copied from below, but not this final stage, so put a check in one
+# of those.
 FROM tooling
 COPY --from=latest-data /tested /tmp/latest-data-tested
 COPY --from=latest-packages /tested /tmp/latest-packages-tested

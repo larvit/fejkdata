@@ -60,6 +60,7 @@
   Work that a budget bounds is charged before it is done, and by the bytes it reads: looking up a string in a map reads all of it.
   Text joined over a format's ops goes through a `strings.Builder`, since `+=` copies what it holds at each op.
   A test that bounds the bytes allocated runs on the lowest Go too before you push, by `docker build --target lowest-root .`,
+  or `--target lowest-packages` for a test outside the root package,
   since an older Go allocates functions that the latest doesn't.
 - A count or a listing of what a draw prints follows the renderer branch by branch: a `repeat` of 0, an item or row of weight 0,
   a column a table's format doesn't read, a cell read twice, a name's bind, and a table's format that reads its row beside another read.
