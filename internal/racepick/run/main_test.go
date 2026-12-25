@@ -130,27 +130,37 @@ func TestThroughAGroup(t *testing.T) {
 	wg.Go(func() {})
 }
 
-func TestAlone(t *testing.T) {}
+func TestAlone(t *testing.T) { _ = t }
+
+var launch = func() { go func() {}() }
+
+var _ = launch
+
+func TestThroughAVariable(t *testing.T) { launch() }
+
+func TestMain(m *testing.M) {}
 `
 
 func TestCheckNamesEachUnlistedTestThatStartsAGoroutine(t *testing.T) {
 	got := mistakesIn(t, map[string]string{"sub/a_test.go": testsWithGoroutines}, "mode: set\n")
-	wantMistakes(t, got, "./sub TestDirect", "./sub TestThroughAGroup", "./sub TestThroughAHelper")
+	wantMistakes(t, got, "./sub TestDirect", "./sub TestThroughAGroup", "./sub TestThroughAHelper",
+		"./sub TestThroughAVariable")
 }
 
 func TestCheckPassesListedTestsThatStartAGoroutine(t *testing.T) {
 	got := mistakesIn(t, map[string]string{"sub/a_test.go": testsWithGoroutines}, "mode: set\n",
 		racepick.Pick{Dir: "./sub", Test: "TestDirect"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAGroup"},
-		racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"})
+		racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAVariable"})
 	wantMistakes(t, got)
 }
 
 func TestCheckNamesEachListedTestThatDoesNotExist(t *testing.T) {
 	got := mistakesIn(t, map[string]string{"sub/a_test.go": testsWithGoroutines}, "mode: set\n",
 		racepick.Pick{Dir: "./sub", Test: "TestDirect"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAGroup"},
-		racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"},
-		racepick.Pick{Dir: "./sub", Test: "TestRenamed"}, racepick.Pick{Dir: ".", Test: "TestAlone"})
-	wantMistakes(t, got, ". TestAlone", "./sub TestRenamed")
+		racepick.Pick{Dir: "./sub", Test: "TestThroughAHelper"}, racepick.Pick{Dir: "./sub", Test: "TestThroughAVariable"},
+		racepick.Pick{Dir: "./sub", Test: "TestRenamed"}, racepick.Pick{Dir: "./sub", Test: "TestMain"},
+		racepick.Pick{Dir: ".", Test: "TestAlone"})
+	wantMistakes(t, got, ". TestAlone", "./sub TestMain", "./sub TestRenamed")
 }
 
 func TestTestArgsRunTheListedTestsOfTheirPackages(t *testing.T) {
