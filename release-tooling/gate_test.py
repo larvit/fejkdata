@@ -81,6 +81,10 @@ class ThePackagesDryRun(unittest.TestCase):
 			"if: github.event_name == 'pull_request' && (needs.changes.outputs.packaging == 'true' || needs.changes.outputs.release == 'true')\n", job
 		)
 		self.assertIn("every-runner: ${{ needs.changes.outputs.release == 'true' }}\n", job)
+		# Bash ignores a failure of a command inside an echo's $(…), which would skip the dry run.
+		changes = jobs(".github/workflows/test.yml")["changes"]
+		self.assertRegex(changes, r'(?m)^ +release="\$\(python3 release-tooling/publish_release\.py cuts\)"$')
+		self.assertIn('echo "release=$release"\n', changes)
 
 
 if __name__ == "__main__":
