@@ -2912,9 +2912,9 @@ does. A swap on a line no test runs prints as `NOT COVERED`.
 it. Each swap runs only the tests, in any package, that execute its line, and four swaps run
 at a time. A swap that times out runs once more alone. The first run maps which tests
 execute which lines, which takes about six minutes. The `gocache` volume keeps that map. A
-later run maps a package again only where its code or data, or a package it depends on,
-differs from what the last run in any worktree mapped. Most packages depend on the engine,
-so where it differs, mapping takes minutes again.
+later run maps a package again where its code or data, a package it depends on, or the Go
+version differs from what the last run in any worktree mapped. Most packages depend on the
+engine, so where it differs, mapping takes minutes again.
 
 ```sh
 docker compose run --rm mutate
