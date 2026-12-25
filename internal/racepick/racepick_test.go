@@ -2,6 +2,7 @@ package racepick
 
 import (
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -27,6 +28,26 @@ func TestTestOfNamesTheTestAFrameIsIn(t *testing.T) {
 		got, ok := testOf(function)
 		if got != want || ok != (want != Pick{}) {
 			t.Errorf("testOf(%q) = %v, %t, want %v", function, got, ok, want)
+		}
+	}
+}
+
+func TestRefusalEndsARunWithoutAListedTestInItsStack(t *testing.T) {
+	picks := []Pick{{".", "TestListed"}}
+	for name, c := range map[string]struct {
+		functions []string
+		want      string
+	}{
+		"listed":   {[]string{Module + ".drawAhead", Module + ".TestListed.func1", "testing.tRunner"}, ""},
+		"unlisted": {[]string{Module + ".drawAhead", Module + "/cli.TestNew", "testing.tRunner"}, `add "./cli TestNew"`},
+		"a subtest a helper starts": {
+			[]string{Module + ".drawAhead", Module + "/internal/moduletest.geo.bigCityShipsManyStreets", "testing.tRunner"},
+			"no test in its stack",
+		},
+	} {
+		got := refusal(c.functions, picks)
+		if (got == "") != (c.want == "") || !strings.Contains(got, c.want) {
+			t.Errorf("%s: refusal = %q, want %q", name, got, c.want)
 		}
 	}
 }

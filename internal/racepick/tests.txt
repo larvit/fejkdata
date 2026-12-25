@@ -12,6 +12,7 @@
 . TestFakeIsSafeForConcurrentUse
 . TestFakeRunAChildPicksAParentRowByTheColumnItsParentsWeightNames
 . TestFakeRunWritesTheSameRecordsOnAnyNumberOfCPUs
+. TestGeneratorsAreSafeBesideEachOther
 . TestListRunsBesideAnOnDemandLoad
 . TestUniqueColumnCountsANameAsAtLeastTheValuesARunPrints
 . TestUniqueColumnCountsAndListsWhatSeededDrawsPrint

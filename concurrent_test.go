@@ -87,6 +87,20 @@ func TestEveryMethodIsSafeBesideEveryOther(t *testing.T) {
 	wg.Wait()
 }
 
+func TestGeneratorsAreSafeBesideEachOther(t *testing.T) {
+	data := onEachIndex()
+	for g := range 8 {
+		t.Run(fmt.Sprintf("c%d", g), func(t *testing.T) {
+			t.Parallel()
+			f, err := New(WithSeed(1), onTestDay, WithDataFS(data))
+			if err != nil {
+				t.Fatal(err)
+			}
+			callEveryMethod(t, f, makeOnce(t, f), fmt.Sprintf("c%d", g))
+		})
+	}
+}
+
 func TestARunsFakeIsSafeBesideItselfAndItsWriteReturning(t *testing.T) {
 	var wg sync.WaitGroup
 	_, err := FakeRun([]Emit{{Template: "person", Count: 2000}}, func(_ Emit, fake func() (*Record, error)) error {
