@@ -79,11 +79,11 @@ func TestCheckPassesAGoroutineAndLockTheRunReaches(t *testing.T) {
 
 func TestCheckSkipsWhatTheBuildLeavesOut(t *testing.T) {
 	sources := map[string]string{
-		"a.go":              "//go:build ignore\n\npackage m\n\nfunc f() { go f() }\n",
-		"a_js.go":           "package m\n\nfunc g() { go g() }\n",
-		"testdata/b.go":     "package b\n\nfunc f() { go f() }\n",
-		".claude/c/c.go":    "package c\n\nfunc f() { go f() }\n",
-		"_examples/d/d.go":  "package d\n\nfunc f() { go f() }\n",
+		"a.go":             "//go:build ignore\n\npackage m\n\nfunc f() { go f() }\n",
+		"a_js.go":          "package m\n\nfunc g() { go g() }\n",
+		"testdata/b.go":    "package b\n\nfunc f() { go f() }\n",
+		".claude/c/c.go":   "package c\n\nfunc f() { go f() }\n",
+		"_examples/d/d.go": "package d\n\nfunc f() { go f() }\n",
 	}
 	wantMistakes(t, mistakesIn(t, sources, "mode: set\n"))
 }
@@ -133,5 +133,23 @@ func TestTestArgsRunTheListedTestsOfTheirPackages(t *testing.T) {
 	want := []string{"-run", "^(TestA|TestB)$", ".", "./cli"}
 	if !slices.Equal(got, want) {
 		t.Errorf("testArgs = %q, want %q", got, want)
+	}
+}
+
+func TestCoverageIsMeasuredInTheFoldersThatHoldAGoroutineOrLock(t *testing.T) {
+	got, err := coverFlag(files(map[string]string{
+		"a.go":                      shared,
+		"internal/plain/a.go":       "package plain\n",
+		"internal/rows/a.go":        shared,
+		"internal/rows/b.go":        shared,
+		"internal/tagged/a.go":      "//go:build never\n\n" + shared,
+		"internal/tested/a.go":      "package tested\n",
+		"internal/tested/a_test.go": "package tested\n\nfunc TestGo() { go TestGo() }\n",
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "-coverpkg=.,./internal/rows"; got != want {
+		t.Errorf("coverFlag = %q, want %q", got, want)
 	}
 }
