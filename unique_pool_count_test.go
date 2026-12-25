@@ -814,7 +814,7 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			var out strings.Builder
-			if _, err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":4000,"output":"csv"}`); err != nil {
+			if _, err := newGenerator(t, dir, WithSeed(7)).Write(&out, `{"columns":{"n":{"format":"`+c.read+`"`+c.fields+`}},"repeat":8000,"output":"csv"}`); err != nil {
 				t.Fatal(err)
 			}
 			printed := likeliestPrinted(csvRows(out.String()), 0.75)
