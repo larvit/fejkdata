@@ -590,8 +590,10 @@ func weighed(t *testing.T, dir, read, fields string) float64 {
 	return float64(rows-1) / 90000
 }
 
+// It doesn't call t.Parallel, so its parallel cases run before the package's parallel tests.
+// Among them, the cases would wait for a CPU and it would take over three seconds. Valid while
+// its cases call t.Parallel.
 func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
-	t.Parallel()
 	dir := oddsTables(t)
 	weighted := `[{"format":"x","weight":7},{"format":"y","weight":2},"z"]`
 	people := `,"v":[{"format":"{first} {last}","first":["a"],"last":["x"]},{"format":"{first} {last}","first":["b","c"],"last":["y","z"]}]`
