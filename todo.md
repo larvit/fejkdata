@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 |  |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 3 | 2 | 1 | 4 | 6 | process health by 9 | 24.2 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -365,23 +364,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2aa4e-2103-7644-817f-6a17bb2b0167. Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.
-
-Measured on 2026-12-25 on 4 CPUs, from an empty build cache: the whole suite takes 101 seconds without the race detector, compiling included, and all tests pass. With it, CI's `latest` job took 436 seconds on 2026-12-24. The detector makes `TestModule` of `data/sv_SE`, `data/lv_LV` and `data/lt_LT` take 45 to 52 seconds instead of 8 to 9.
-
-The detector finds nothing in code that runs in one goroutine. Shipped code starts goroutines only in `rowreader.go`, and shares state through the locks in `fejkdata.go`, `run.go`, `uniquerows.go` and `internal/rows/rows.go`. Of the tests, only `shipped_test.go`, `shipped_data_test.go` and `cli/cli_test.go` start goroutines themselves.
-
-- A pull request runs every test without the detector, and with it the tests that reach that code, picked so that a new test or a new goroutine can't be left out unnoticed, such as by a check that fails where a file starts a goroutine or takes a lock and no test run with the detector reaches it.
-- The pull request that cuts a release runs every test with the detector. Item 01a2a9f8-7002-741f-92b9-75a4d968174b makes that pull request run the full builds, so this one joins them.
-- Show that the picked tests catch a race: remove each lock in turn, and the detector must report it.
-
-Touches:
-
-- `Dockerfile`
-- `.github/workflows/test.yml`
-- `README.md`: `## Development` (small)
-- `docs/decisions.md`
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
