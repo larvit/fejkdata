@@ -14,7 +14,7 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.10.0 |  |  | **Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.** | 2 | 2 | 2 | 4 | 2 | process health by 9 | 145.5 |
+| 01a2a9f8-7002-741f-92b9-75a4d968174b | 0.10.0 |  |  | **Run only the tests and one quick Linux build on a pull request that changes code, and the production builds when a release is cut or the packaging changes.** | 4 | 3 | 2 | 7 | 6 | process health by 9 | 24.2 |
 | 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
 | 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
@@ -369,21 +369,35 @@
 
 ## Details
 
-### 01a2a9f8-7002-741f-92b9-75a4d968174b. Keep a macOS runner that never starts from failing the gate, so a pull request does not wait for a rerun of the whole CI.
+### 01a2a9f8-7002-741f-92b9-75a4d968174b. Run only the tests and one quick Linux build on a pull request that changes code, and the production builds when a release is cut or the packaging changes.
 
-Of the last 12 failed runs of `Tests` on the loop's branches before 2026-12-24 22:30, 11 failed for one reason: the job `The Python wheel installs and renders on macos-26` was cancelled after 15 minutes without running a step. Every other job had passed. `gate` then fails, and `chunk-pr merge` needs a whole new run. Pull request #745, which changed one principle and one goal, needed four runs and 75 minutes to merge. Where the runner starts, the job takes 11 seconds.
+On 2026-12-24 lilleman widened this item, in these words: "limit the production builds for a special release item each release and only do tests and one, quick build each CI run for sanity checking". It goes into the same pull request, on top of the split of the test stage. lilleman approved this shape:
 
-Find out first why the runner never starts, such as a limit on macOS jobs at once or GitHub's own shortage. Then make sure that:
+1. A pull request that changes code runs the tests and one quick Linux build, which must start and render something.
+2. The pull request that cuts a release, the one that adds a version's heading to `CHANGELOG.md`, runs all production builds and install checks as a dry run, macos-26 included, so a broken build shows before the release is published. No person has to remember it.
+3. A pull request that changes the packaging itself (`.github/workflows`, `Dockerfile`, `.dockerignore`, `go.mod`, `go.sum`, `release-tooling`, `npm-package`, `python-package`) still runs the full dry run without macos-26, since Renovate merges such updates itself and some ship as automatic patch releases with no release pull request.
+4. macos-26 often gets no runner, because GitHub lacks capacity: its annotation reads "The job was not acquired by Runner of type hosted even after multiple attempts. Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times", and the job is cancelled after 15 minutes. So where macos-26 runs, retry it by itself for up to a few hours, without rerunning jobs that passed, and tell lilleman only if it never gets a runner. A real failure there still stops the PyPI upload.
+5. Replace the part of the 2026-10-28 decision in `docs/decisions.md` that this changes, and say what is given up: a Go change that breaks only one platform is found when the release is cut.
 
-- a runner that never starts costs a pull request at most a few minutes, and never a rerun of the jobs that passed;
-- a wheel that fails on macOS still stops a release;
-- a change that only edits Markdown the packages don't build from starts no wheel job. `packaging` counts all of `README.md` today.
+Also keep splitting the Go tests over runners, now the slowest part.
+
+`main` already holds #748, which leaves macos-26 out of pull requests, and #751, which drops the Go cache. The branch of PR #753 already splits the `latest` stage into `latest-root` and `latest-packages`, and starts no dry run for Markdown the archives only copy.
+
+Facts for the build:
+
+- A macos-26 job that got no runner shows `conclusion: cancelled`, `runner_id: 0` and no steps.
+- On a CI run at 7db0ab09 the slowest stages were `latest-packages` (271 s; `cli`, `data/sv_SE`, `data/en_US` and `data/fr_FR` each about 60 s), `latest-root` (224 s) and `lowest` (217 s, of which the root package 155 to 200 s). The tooling stages of `lowest-and-tooling` share the runner with `lowest`. The root package's 1040 tests take 99 s in all without the race detector.
 
 Touches:
 
 - `.github/workflows/test.yml`
 - `.github/workflows/packages.yml`
-- `README.md`: `## Development` (small)
+- `Dockerfile`
+- `release-tooling/gate_test.py`
+- `packaging_test.go`
+- `docs/decisions.md`
+- `AGENTS.md`
+- `README.md`: `## Development`
 
 ### 01a2aa4e-2103-7644-817f-6a17bb2b0167. Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.
 
