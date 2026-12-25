@@ -59,6 +59,24 @@ class TheGatesBuild(unittest.TestCase):
 		chosen = {name: found[0] for name, (_, text) in stages().items() if (found := re.findall(r'-\w+ "\$ROOT_TESTS"', text))}
 		self.assertEqual(chosen, {"latest-root-first": '-run "$ROOT_TESTS"', "latest-root-rest": '-skip "$ROOT_TESTS"'})
 
+	def test_the_pull_request_that_cuts_a_release_runs_every_test_with_the_race_detector(self) -> None:
+		job = jobs(".github/workflows/test.yml")["test"]
+		self.assertIn("RACE: ${{ needs.changes.outputs.release == 'true' && '-race' || '' }}", job)
+		(build,) = re.findall(r"run: docker buildx build .*matrix\.target.*", job)
+		self.assertIn('--build-arg RACE="$RACE"', build)
+
+	def test_the_latest_go_tests_take_the_race_argument_and_refuse_an_unpicked_test(self) -> None:
+		for name, (_, text) in stages().items():
+			if name.startswith("latest-") and "go test" in text:
+				with self.subTest(name):
+					self.assertIn("ARG RACE", text)
+					for command in re.findall(r"go test .*", text):
+						self.assertIn("$RACE -tags racepick", command)
+
+	def test_a_stage_runs_the_picked_tests_with_the_race_detector(self) -> None:
+		_, text = stages()["latest-race"]
+		self.assertIn("go run ./internal/racepick/run", text)
+
 	def test_a_quick_linux_build_starts_and_renders(self) -> None:
 		_, text = stages()["cli"]
 		self.assertRegex(text, r"go build -o /fejkdata [\s\S]*\| /fejkdata [\s\S]*touch /tested")
