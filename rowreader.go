@@ -145,7 +145,6 @@ func (r *rowReader) readFirst() (row, error) {
 	drawn, err := r.readInOrder()
 	workers := min(runtime.GOMAXPROCS(0), (r.rows.count-1+rowBatch-1)/rowBatch)
 	if err == nil && workers > 1 && !r.stopped {
-		racepick.Workers()
 		r.ahead = r.rows.drawAhead(workers, r.draw, r.rows.state.StepsSince(before))
 	}
 	return drawn, err
@@ -195,6 +194,7 @@ type batchJob struct {
 }
 
 func (rows rowRun) drawAhead(workers int, draw drawRow, steps drawstate.Steps) *rowsAhead {
+	racepick.Workers()
 	a := &rowsAhead{steps: steps, ordered: make(chan batchJob, 2*workers), stop: make(chan struct{})}
 	jobs := make(chan batchJob)
 	a.drawing.Add(workers + 1)

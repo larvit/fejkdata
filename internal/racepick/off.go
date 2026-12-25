@@ -2,5 +2,5 @@
 
 package racepick
 
-// Workers marks where rows are drawn on workers.
+// Workers goes in each function that starts a goroutine outside a test file.
 func Workers() {}
