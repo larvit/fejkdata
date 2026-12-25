@@ -15,6 +15,10 @@ PASSED = {"id": 8, "name": "tests", "conclusion": "success", "runner_id": 3}
 FAILED = {"id": 9, "name": "wheel on macos-26", "conclusion": "failure", "runner_id": 4}
 
 
+def refused(code: int) -> urllib.error.HTTPError:
+	return urllib.error.HTTPError("https://forge.example", code, "no", Message(), None)
+
+
 class Forge:
 	"""A fake forge that holds one run, whose attempts have the jobs given, the last one for good. Each sleep moves its clock on."""
 
@@ -23,15 +27,16 @@ class Forge:
 		self.minutes = minutes
 		self.run = {"event": "push", "head_sha": "a", "html_url": "https://forge.example/run", "pull_requests": [], "status": "completed", **run}
 		self.annotations = [NOT_ACQUIRED]
+		self.annotated: set[int] | None = None
 		self.now = 0.0
 		self.busy_until = 0.0
 		self.reran: list[str] = []
 		self.issues: list[dict[str, Any]] = []
-		self.failures: list[int] = []
+		self.failures: list[Exception] = []
 
 	def request(self, path: str, data: dict[str, Any] | None = None) -> Any:
 		if self.failures:
-			raise urllib.error.HTTPError(path, self.failures.pop(0), "no", Message(), None)
+			raise self.failures.pop(0)
 		if path == "issues":
 			self.issues.append(data or {})
 			return {"html_url": "https://forge.example/issue"}
@@ -43,7 +48,7 @@ class Forge:
 				self.attempts.pop(0)
 			return {}
 		if path.endswith("/annotations"):
-			return self.annotations
+			return self.annotations if self.annotated is None or int(path.split("/")[1]) in self.annotated else []
 		if path.endswith("/jobs?per_page=100"):
 			return {"jobs": self.attempts[0]}
 		assert path == "actions/runs/5"
@@ -67,9 +72,18 @@ class Rerun(unittest.TestCase):
 				self.assertEqual(forge.issues, [])
 
 	def test_two_jobs_without_a_runner_rerun_one_after_the_other(self) -> None:
-		forge = Forge([UNSTARTED, {**UNSTARTED, "id": 6}], [PASSED, {**UNSTARTED, "id": 6}], [PASSED])
+		other = {**UNSTARTED, "name": "wheel on macos-15-intel"}
+		forge = Forge([UNSTARTED, {**other, "id": 6}], [PASSED, {**other, "id": 16}], [PASSED])
+		# A rerun lists the run's other jobs under new ids, whose annotations may be missing.
+		forge.annotated = {6, 7}
 		forge.rerun()
-		self.assertEqual(forge.reran, ["actions/jobs/7/rerun", "actions/jobs/6/rerun"])
+		self.assertEqual(forge.reran, ["actions/jobs/7/rerun", "actions/jobs/16/rerun"])
+
+	def test_a_rerun_that_someone_cancels_does_not_rerun_again(self) -> None:
+		forge = Forge([UNSTARTED], [{**UNSTARTED, "id": 17}])
+		forge.annotated = {7}
+		forge.rerun()
+		self.assertEqual((forge.reran, forge.issues), (["actions/jobs/7/rerun"], []))
 
 	def test_a_job_that_failed_or_that_someone_cancelled_does_not_rerun(self) -> None:
 		for job, annotations in ((FAILED, [NOT_ACQUIRED]), (UNSTARTED, []), ({**UNSTARTED, "runner_id": 4}, [NOT_ACQUIRED])):
@@ -86,6 +100,7 @@ class Rerun(unittest.TestCase):
 		self.assertLess(forge.now, 3.5 * 60 * 60)
 		(issue,) = forge.issues
 		self.assertEqual(issue["assignees"], [rerun_unstarted.MAINTAINER])
+		self.assertIn(UNSTARTED["name"], issue["title"])
 		self.assertIn("https://forge.example/run", issue["body"])
 		self.assertIn("gh run rerun --job 7", issue["body"])
 
@@ -98,11 +113,11 @@ class Rerun(unittest.TestCase):
 
 	def test_a_request_the_forge_fails_is_tried_again_until_the_three_hours_are_over(self) -> None:
 		forge = Forge([UNSTARTED], [PASSED])
-		forge.failures = [502, 403]
+		forge.failures = [refused(502), refused(403), ConnectionResetError(), TimeoutError()]
 		forge.rerun()
 		self.assertEqual(len(forge.reran), 1)
 		forge = Forge([UNSTARTED])
-		forge.failures = [502] * 1000
+		forge.failures = [refused(502) for _ in range(1000)]
 		with self.assertRaises(urllib.error.HTTPError):
 			forge.rerun()
 		self.assertLess(forge.now, 3.5 * 60 * 60)
