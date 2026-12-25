@@ -25,9 +25,9 @@ PAUSE = 60
 def unstarted(run_id: str, request: publish_release.Request) -> dict[str, Any] | None:
 	"""The first job of the run's latest attempt that never got a runner."""
 	for job in request(f"actions/runs/{run_id}/jobs?per_page=100")["jobs"]:
-		if job["conclusion"] == "cancelled" and not job["runner_id"]:
-			if any(a["message"].startswith(NOT_ACQUIRED) for a in request(f"check-runs/{job['id']}/annotations")):
-				return dict(job)
+		never_ran = job["conclusion"] == "cancelled" and not job["runner_id"]
+		if never_ran and any(a["message"].startswith(NOT_ACQUIRED) for a in request(f"check-runs/{job['id']}/annotations")):
+			return dict(job)
 	return None
 
 
