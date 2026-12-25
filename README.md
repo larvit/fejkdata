@@ -2910,8 +2910,9 @@ does. A swap on a line no test runs prints as `NOT COVERED`.
 it. Each swap runs only the tests, in any package, that execute its line, and four swaps run
 at a time. A swap that times out runs once more alone. The first run maps which tests
 execute which lines, which takes about six minutes. The `gocache` volume, which every
-git worktree shares, keeps that map, so a later run maps again only the packages a change
-reaches.
+git worktree shares, keeps that map. A later run maps a package again only where its code,
+or code it depends on, differs from what the last run in any worktree mapped. Most packages
+depend on the engine, so where it differs, mapping takes minutes again.
 
 ```sh
 docker compose run --rm mutate
@@ -2925,6 +2926,9 @@ diff`. Pass the main checkout's git folder in `GIT_COMMON_DIR`:
 GIT_COMMON_DIR="$(git rev-parse --path-format=absolute --git-common-dir)" docker compose run --rm mutate
 ```
 
+In a worktree, Docker Compose also warns that the `gocache` volume was created for another
+project. The warning is harmless.
+
 `npm-mutate` runs mutation tests on `npm-package/index.js`, the npm package's code, with
 [StrykerJS](https://stryker-mutator.io). It isn't one of the checks a pull request must
 pass either. Unlike `mutate`, it changes the whole file, one place at a time, whatever
@@ -2937,7 +2941,7 @@ docker compose run --rm --build npm-mutate
 
 This service mounts no source. `--build` builds the `npm-package-mutate` stage of the
 `Dockerfile` again, so the run holds the package and the tests as they are now. A full
-run makes about 200 changes, four at a time. To change only the lines a branch changed, name
+run makes about 250 changes, four at a time. To change only the lines a branch changed, name
 them, which takes about 15 seconds a change:
 
 ```sh
