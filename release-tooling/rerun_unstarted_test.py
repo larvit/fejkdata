@@ -1,3 +1,4 @@
+import http.client
 import io
 import re
 import unittest
@@ -34,13 +35,23 @@ class Forge:
 		self.reran: list[str] = []
 		self.issues: list[dict[str, Any]] = []
 		self.failures: list[Exception] = []
+		self.lost_replies: set[str] = set()
 
 	def request(self, path: str, data: dict[str, Any] | None = None) -> Any:
 		if self.failures:
 			raise self.failures.pop(0)
+		reply = self.reply(path, data)
+		if path in self.lost_replies:
+			self.lost_replies.remove(path)
+			raise TimeoutError
+		return reply
+
+	def reply(self, path: str, data: dict[str, Any] | None) -> Any:
 		if path == "issues":
 			self.issues.append(data or {})
 			return {"html_url": "https://forge.example/issue"}
+		if path == "issues?state=open&per_page=100":
+			return [{**i, "html_url": "https://forge.example/issue"} for i in self.issues]
 		if path.endswith("/rerun"):
 			assert data is not None and self.now >= self.busy_until
 			self.reran.append(path)
@@ -86,6 +97,57 @@ class Rerun(unittest.TestCase):
 		forge.rerun()
 		self.assertEqual((forge.reran, forge.issues), (["actions/jobs/7/rerun"], []))
 
+	def test_a_rerun_that_someone_cancels_stops_the_reruns_of_the_other_jobs_too(self) -> None:
+		other = {**UNSTARTED, "name": "wheel on macos-15-intel"}
+		for runner in (0, 4):
+			with self.subTest(runner=runner):
+				forge = Forge([UNSTARTED, {**other, "id": 6}], [{**UNSTARTED, "id": 17, "runner_id": runner}, {**other, "id": 16}])
+				forge.annotated = {6, 7}
+				forge.rerun()
+				self.assertEqual((forge.reran, forge.issues), (["actions/jobs/7/rerun"], []))
+
+	def test_a_rerun_whose_reply_is_lost_and_that_someone_cancels_does_not_rerun_again(self) -> None:
+		forge = Forge([UNSTARTED], [{**UNSTARTED, "id": 17}])
+		forge.annotated = {7}
+		forge.lost_replies = {"actions/jobs/7/rerun"}
+		forge.rerun()
+		self.assertEqual((forge.reran, forge.issues), (["actions/jobs/7/rerun"], []))
+
+	def test_a_copied_job_whose_rerun_request_fails_is_asked_for_again(self) -> None:
+		other = {**UNSTARTED, "name": "wheel on macos-15-intel"}
+		forge = Forge([UNSTARTED, {**other, "id": 6}], [PASSED, {**other, "id": 16}], [PASSED])
+		forge.annotated = {6, 7}
+		reply, refusals = forge.reply, [refused(502)]
+
+		def refuse_once(path: str, data: dict[str, Any] | None) -> Any:
+			if path == "actions/jobs/16/rerun" and refusals:
+				raise refusals.pop()
+			return reply(path, data)
+
+		with mock.patch.object(forge, "reply", refuse_once):
+			forge.rerun()
+		self.assertEqual(forge.reran, ["actions/jobs/7/rerun", "actions/jobs/16/rerun"])
+
+	def test_an_issue_whose_reply_is_lost_is_not_filed_twice(self) -> None:
+		forge = Forge([UNSTARTED])
+		forge.lost_replies = {"issues"}
+		forge.rerun()
+		self.assertEqual(len(forge.issues), 1)
+
+	def test_a_rerun_that_ends_long_after_the_three_hours_still_files_its_issue_past_a_failed_request(self) -> None:
+		forge = Forge([UNSTARTED], minutes=100)
+		sleep = forge.sleep
+
+		def fail_when_the_late_rerun_ends(seconds: float) -> None:
+			sleep(seconds)
+			if len(forge.reran) == 2 and forge.now == forge.busy_until:
+				forge.failures = [refused(502)]
+
+		with mock.patch.object(forge, "sleep", fail_when_the_late_rerun_ends):
+			forge.rerun()
+		self.assertGreater(forge.now, rerun_unstarted.PATIENCE + rerun_unstarted.GRACE)
+		self.assertEqual((len(forge.issues), forge.failures), (1, []))
+
 	def test_a_job_that_failed_or_that_someone_cancelled_does_not_rerun(self) -> None:
 		for job, annotations in ((FAILED, [NOT_ACQUIRED]), (UNSTARTED, []), ({**UNSTARTED, "runner_id": 4}, [NOT_ACQUIRED])):
 			with self.subTest(job=job, annotations=annotations):
@@ -114,7 +176,7 @@ class Rerun(unittest.TestCase):
 
 	def test_a_request_the_forge_fails_is_tried_again_until_the_three_hours_are_over(self) -> None:
 		forge = Forge([UNSTARTED], [PASSED])
-		forge.failures = [refused(502), refused(403), ConnectionResetError(), TimeoutError()]
+		forge.failures = [refused(502), refused(403), ConnectionResetError(), TimeoutError(), http.client.IncompleteRead(b"")]
 		forge.rerun()
 		self.assertEqual(len(forge.reran), 1)
 		forge = Forge([UNSTARTED])
