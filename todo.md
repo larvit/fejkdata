@@ -51,6 +51,7 @@
 | 01a27f07-1eaa-754b-b579-a32432f871c5 | 0.11.0 |  |  | **Build `sv_SE.email`'s and `en_US.email`'s name-shaped `local` from each locale's `first-name` and `last-name` tables, as the other locales do.** | 1 | 2 | 2 | 3 | 2 | 4.1 by 2, 1 by 1 | 19.8 |
 | 01a2849b-6c74-7780-9cc0-e601d0f2d9d7 | 0.11.0 |  |  | **Let a template draw an invalid IBAN of one country and an invalid card of one brand.** | 2 | 1 | 2 | 3 | 4 | 1 by 3, 4 by 2 | 17.9 |
 | 01a2849b-6c74-7780-9cc0-e6024aa557f0 | 0.11.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 4.1 by 6 | 17.9 |
+| 01a2afa4-4bcf-7636-b2d8-c9476adcb7bc | 0.11.0 |  | defect | **Make each example in the list of shipped paths what `echo '{/path}' \| fejkdata --seed 1 --today 2026-01-15` prints, as the README says it is.** | 2 | 2 | 1 | 3 | 2 | 7 by 2, 4 by 1 | 16.7 |
 | 01a2849b-6c74-7780-9cc0-e60350b3b39d | 0.11.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.2 |
 | 01a2849b-6c74-7780-9cc0-e604114763f3 | 0.11.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.2 |
 | 01a2849b-6c74-7780-9cc0-e6051b6fac9f | 0.11.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.2 |
@@ -880,6 +881,23 @@ Touches:
 - `README.md`: `## License`
 - `docs/locales/et_EE.md`
 - `data-listing/kinds-and-sources.tsv`: `new rows` (small)
+
+### 01a2afa4-4bcf-7636-b2d8-c9476adcb7bc. Make each example in the list of shipped paths what `echo '{/path}' | fejkdata --seed 1 --today 2026-01-15` prints, as the README says it is.
+
+The README's `### Every shipped path` says that an example is a render with `--seed 1` and `--today 2026-01-15`. In v0.10.0 it isn't. Of 51 paths sampled from `data-listing/paths.json`, one in every 60, the CLI printed the listed example for 6, and the library's `Fake`, on a generator with that seed and day, for 3. For `bg_BG.egn` the list gives `0452131660` and the CLI prints `9509040945`.
+
+`ListingState` in `internal/shipped/listing.go` draws each example straight from a draw state seeded with 1. A run of the CLI draws each row from a seed made of the generator's next draw and the row's number, as `Generator.Write`'s doc comment says. fejkdata.dev found it: its test that a listed example is what the CLI prints passed at v0.8.0 and fails at v0.10.0. The site dropped the claim and the test, and can take both back once this ships.
+
+Draw the examples as a CLI run draws its first row, then run `generate`, which rewrites `data-listing/paths.json` and `docs/shipped-paths.md`. Test a sample of paths against `cli.Execute`, with one path of each module, so the two can't drift apart again. If that turns out too large, correct the README's sentence instead.
+
+Touches:
+
+- `internal/shipped/listing.go`: `ListingState` (small)
+- `data_listing_test.go`
+- `data-listing/paths.json`
+- `docs/shipped-paths.md`
+- `README.md`: `### Every shipped path` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 01a2849b-6c74-7780-9cc0-e60350b3b39d. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
