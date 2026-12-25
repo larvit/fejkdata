@@ -108,8 +108,9 @@ services:
   mutate:
     <<: *go
     # Gremlins keeps its default timeouts, though a mutant that hangs can hold the run for over an
-    # hour: --schemata runs each covering package's tests to their timeout, one package after another.
-    # A lower --timeout-max could report a slow package as TIMED OUT. Valid while few mutants hang.
+    # hour: --schemata can run each covering package's tests to their timeout, one package after
+    # another. A lower --timeout-max could report a mutant as TIMED OUT where a package is only slow.
+    # Valid while few mutants hang.
     command:
       - sh
       - -c

@@ -2902,11 +2902,11 @@ docker compose run --rm dbload  # every odd value into PostgreSQL and MySQL, and
 `dbload` starts a PostgreSQL and a MySQL, which `docker compose down` stops.
 
 `mutate` runs mutation tests with [Gremlins](https://gremlins.dev). It isn't one of the
-checks a pull request must pass. Each swap changes one operator, such as `<` to `<=`, on a
-Go line the branch changed since `origin/main`. Gremlins leaves out test files and
-`internal/moduletest`, which holds only the modules' shared tests. A swap that no test
-fails on prints as `LIVED`: the tests run the line and don't check what it does. A swap on
-a line no test runs prints as `NOT COVERED`.
+checks a pull request must pass. Gremlins takes each Go line the branch changed since
+`origin/main` and swaps its operators, one per swap, such as `<` for `<=`. It leaves out
+test files and `internal/moduletest`, which holds only the modules' shared tests. A swap
+that no test fails on prints as `LIVED`: the tests run the line and don't check what it
+does. A swap on a line no test runs prints as `NOT COVERED`.
 
 `mutate` passes `--coverpkg ./...`, so a line counts as run when any package's tests run
 it. Each swap runs only the tests, in any package, that execute its line, and four swaps run
