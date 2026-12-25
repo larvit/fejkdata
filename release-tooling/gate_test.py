@@ -55,6 +55,10 @@ class TheGatesBuild(unittest.TestCase):
 		self.assertNotEqual(named, set())
 		self.assertLessEqual(named, set(matrix.split(", ")))
 
+	def test_a_change_to_the_list_of_raced_tests_runs_the_build(self) -> None:
+		(paths,) = re.findall(r'code=\$\(changed (.+)\)"$', jobs(".github/workflows/test.yml")["changes"], re.MULTILINE)
+		self.assertIn("internal/racepick/tests.txt", paths.split())
+
 	def test_the_halves_of_the_root_tests_hold_every_test(self) -> None:
 		chosen = {name: found[0] for name, (_, text) in stages().items() if (found := re.findall(r'-\w+ "\$ROOT_TESTS"', text))}
 		self.assertEqual(chosen, {"latest-root-first": '-run "$ROOT_TESTS"', "latest-root-rest": '-skip "$ROOT_TESTS"'})
