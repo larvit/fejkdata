@@ -66,12 +66,14 @@ class TheGatesBuild(unittest.TestCase):
 		self.assertIn('--build-arg RACE="$RACE"', build)
 
 	def test_the_latest_go_tests_take_the_race_argument_and_refuse_an_unpicked_test(self) -> None:
-		for name, (_, text) in stages().items():
-			if name.startswith("latest-") and "go test" in text:
-				with self.subTest(name):
-					self.assertIn("ARG RACE", text)
-					for command in re.findall(r"go test .*", text):
-						self.assertIn("$RACE -tags racepick", command)
+		self.assertIn("ARG RACE\n", stages()["latest-source"][1])
+		testing = {name: text for name, (_, text) in stages().items() if name.startswith("latest-") and "go test" in text}
+		self.assertNotEqual(testing, {})
+		for name, text in testing.items():
+			with self.subTest(name):
+				self.assertIn("latest-source", built_with([name]))
+				for command in re.findall(r"go test .*", text):
+					self.assertIn("go test $RACE -tags racepick", command)
 
 	def test_a_stage_runs_the_picked_tests_with_the_race_detector(self) -> None:
 		_, text = stages()["latest-race"]

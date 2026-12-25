@@ -12,7 +12,7 @@ import (
 )
 
 var allowedImports = map[string][]string{
-	".":                           {"internal/builtinfunc", "internal/datafiles", "internal/datatype", "internal/drawstate", "internal/engine", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue", "internal/mistakes", "internal/runplan"},
+	".":                           {"internal/builtinfunc", "internal/datafiles", "internal/datatype", "internal/drawstate", "internal/engine", "internal/engine/tree", "internal/grammar", "internal/invariant", "internal/jsonvalue", "internal/mistakes", "internal/racepick", "internal/runplan"},
 	"cli":                         {"."},
 	"cmd/fejkdata":                {"cli", "data"},
 	"internal/avoid":              nil,
@@ -35,6 +35,8 @@ var allowedImports = map[string][]string{
 	"internal/mistakes":           nil,
 	"internal/moduletest":         {".", "internal/datafiles", "internal/engine/tree", "internal/fejktest"},
 	"internal/proven":             {"internal/datatype", "internal/grammar", "internal/invariant"},
+	"internal/racepick":           nil,
+	"internal/racepick/run":       {"internal/racepick"},
 	"internal/rows":               {"internal/drawstate", "internal/grammar", "internal/invariant"},
 	"internal/runplan":            {"internal/invariant"},
 	"internal/shipped":            {"internal/datafiles", "internal/drawstate", "internal/engine", "internal/engine/load", "internal/engine/tree", "internal/invariant"},
