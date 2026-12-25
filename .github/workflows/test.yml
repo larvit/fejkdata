@@ -67,7 +67,6 @@ jobs:
           persist-credentials: false
       - uses: docker/setup-buildx-action@v4
         id: buildx
-      # No Go cache between runs: moving it took 746 s of main's slowest job, and saved a pull request's nothing in all.
       - name: The Dockerfile's ${{ matrix.target }} stage
         run: docker buildx build --builder '${{ steps.buildx.outputs.name }}' --target '${{ matrix.target }}' .
       - name: The coverage profile out of the coverage stage
