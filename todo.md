@@ -18,7 +18,6 @@
 | 01a2aa4e-2103-7644-817f-6a17bb2b0167 | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Run the race detector only on the tests that reach parallel code, and on every test when a release is cut, so the Go tests take under two minutes.** | 2 | 2 | 1 | 3 | 3 | process health by 9 | 109.1 |
 | 01a2aa55-5c74-7770-ad0d-566c06232f23 | 0.10.0 |  |  | **Make the slowest engine tests draw no more than they need, so none takes over three seconds.** | 2 | 1 | 1 | 2 | 3 | process health by 4 | 48.5 |
 | 01a2aa55-5d44-7788-b95c-90add5f4670c | 0.10.0 | 01a2a9f8-7002-741f-92b9-75a4d968174b |  | **Review the four speed changes merged on 2026-12-24 without a review, and fix what the review finds.** | 1 | 2 | 1 | 2 | 2 | process health by 3 | 48.5 |
-| 01a2a64f-8d06-72fa-91be-b81473c889e8 | 0.10.0 |  |  | **Fail the load of a template object that writes a key twice, naming the key and its place.** | 2 | 2 | 3 | 5 | 3 | 5.6 by 3 | 9.4 |
 | 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
@@ -436,19 +435,6 @@ Touches:
 - `compose.yaml`
 - `npm-package/stryker.config.json`
 - `README.md`: `## Development` (small)
-
-### 01a2a64f-8d06-72fa-91be-b81473c889e8. Fail the load of a template object that writes a key twice, naming the key and its place.
-
-Lilleman auf Larv decided this on 2026-12-24, for 0.10.0, since a minor may still break. Today `{"format":"a","format":"b"}` loads and renders `b`, against goal 5.6: a template two people could read differently fails to load.
-
-Only the CLI refuses a repeated key, and only some in a dataset (`cli/dataset.go`); the library's `WriteEach` takes the last one. The load refuses it for every caller, so the CLI's own check goes. `--format` rewrites `output` and so drops a second one: keep that refused too, and test it. Drop the bullet on a key written twice from `docs/decisions.md` → "A record writes its columns in the order its template lists its fields, …", and "a key written twice" from that entry's first line.
-
-Touches:
-- `internal/jsonvalue/jsonvalue.go`
-- `internal/jsonvalue/jsonvalue_test.go`
-- `cli/dataset.go`
-- `cli/dataset_test.go`
-- `README.md`: `## Data format` (small)
 
 ### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
 
