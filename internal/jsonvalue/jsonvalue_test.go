@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -56,6 +57,26 @@ func TestDecodeReportsEveryKeyWrittenTwiceWithItsPlace(t *testing.T) {
 	top := v.Any().(Object)
 	if got := strings.Join(top.Keys, " "); got != "a b" || top.Fields["a"] != json.Number("0") {
 		t.Errorf("keys %q and a = %v, want a b and 0: a repeated key keeps its first place and last value", got, top.Fields["a"])
+	}
+}
+
+// TestDecodeFormatsEachRepeatedKeysPlaceOnce doubles the depth of an object that writes a key twice
+// at each level. The places to name double in number and in length, so their text takes four times
+// the bytes, and formatting each again at every level would take eight.
+func TestDecodeFormatsEachRepeatedKeysPlaceOnce(t *testing.T) {
+	allocated := func(depth int) float64 {
+		b := []byte(strings.Repeat(`{"a":1,"a":`, depth) + "1" + strings.Repeat("}", depth))
+		var before, after runtime.MemStats
+		runtime.ReadMemStats(&before)
+		_, err := Decode(b)
+		runtime.ReadMemStats(&after)
+		if err == nil {
+			t.Fatalf("Decode of %d repeated keys = nil error", depth)
+		}
+		return float64(after.TotalAlloc - before.TotalAlloc)
+	}
+	if small, large := allocated(250), allocated(500); large > 6*small {
+		t.Errorf("twice the depth allocated %.0f bytes, over 6 times the %.0f", large, small)
 	}
 }
 
