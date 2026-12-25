@@ -2974,7 +2974,8 @@ None of these four uses the race detector. `latest-race` does, on the tests
 `internal/racepick/tests.txt` lists, which are those that reach goroutines. It fails where an
 unlisted test starts a goroutine, where other code starts one in a function that doesn't call
 `racepick.Workers`, or where the listed tests don't reach a goroutine's start or a lock. The
-other four fail where an unlisted test reaches a call to `racepick.Workers`. On the pull
+other four fail where an unlisted test reaches a call to `racepick.Workers`. For the tests
+that every locale shares, only en_US's `TestModule` has to be listed. On the pull
 request that cuts a release, `RACE=-race` runs all five under the detector. `lowest-root` and
 `lowest-packages` run the Go tests without it, on the lowest Go, which the
 Dockerfile's `LOWEST_GO_VERSION` names. The first tests the root package. The second tests
