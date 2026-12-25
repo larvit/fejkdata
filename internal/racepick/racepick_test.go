@@ -23,6 +23,7 @@ func TestTestOfNamesTheTestAFrameIsIn(t *testing.T) {
 		"github.com/larvit/fejkdata.(*Generator).Fake":      {},
 		"github.com/larvit/fejkdata.inEightGoroutines":      {},
 		"example.com/other.TestA":                           {},
+		"main.TestA":                                        {},
 		"github.com/larvit/fejkdata/internal/rows.helperOf": {},
 	} {
 		got, ok := testOf(function)

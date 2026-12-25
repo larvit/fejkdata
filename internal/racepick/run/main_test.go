@@ -70,7 +70,7 @@ func TestCheckNamesEachGoroutineAndLockTheRunMisses(t *testing.T) {
 
 func TestCheckPassesAGoroutineAndLockTheRunReaches(t *testing.T) {
 	profile := "mode: set\n" +
-		"example.com/m/a.go:7.14,7.52 1 1\n" +
+		"example.com/m/a.go:7.40,7.52 1 1\n" +
 		"example.com/m/a.go:9.14,12.2 2 1\n" +
 		"example.com/m/a.go:14.15,17.2 2 1\n" +
 		"example.com/m/a.go:19.14,21.2 1 0\n" +
@@ -98,6 +98,7 @@ func TestCheckSkipsWhatTheBuildLeavesOut(t *testing.T) {
 	sources := map[string]string{
 		"a.go":             "//go:build ignore\n\npackage m\n\nfunc f() { go f() }\n",
 		"a_js.go":          "package m\n\nfunc g() { go g() }\n",
+		"a_amd64.s":        "// not Go\n",
 		"testdata/b.go":    "package b\n\nfunc f() { go f() }\n",
 		".claude/c/c.go":   "package c\n\nfunc f() { go f() }\n",
 		"_examples/d/d.go": "package d\n\nfunc f() { go f() }\n",
@@ -175,5 +176,31 @@ func TestCoverageIsMeasuredInTheFoldersThatHoldAGoroutineOrLock(t *testing.T) {
 	}
 	if want := "-coverpkg=.,./internal/rows"; got != want {
 		t.Errorf("coverFlag = %q, want %q", got, want)
+	}
+}
+
+func TestCheckCountsAOnceWithNoBodyToEnterWhereItIsCalled(t *testing.T) {
+	source := `package m
+
+import "sync"
+
+var empty = sync.OnceFunc(func() {})
+
+func named() { sync.OnceFunc(work)() }
+
+func work() {}
+`
+	wantMistakes(t, mistakesIn(t, map[string]string{"a.go": source}, "mode: set\n"), "a.go:5", "a.go:7")
+}
+
+func TestReachedHoldsFromABlocksStartToBeforeItsEnd(t *testing.T) {
+	blocks := []block{{fromLine: 2, fromCol: 5, toLine: 4, toCol: 10}}
+	for at, want := range map[[2]int]bool{
+		{1, 9}: false, {2, 4}: false, {2, 5}: true, {3, 1}: true, {3, 20}: true,
+		{4, 9}: true, {4, 10}: false, {5, 1}: false,
+	} {
+		if got := reached(blocks, site{line: at[0], col: at[1]}); got != want {
+			t.Errorf("reached line %d column %d = %t, want %t", at[0], at[1], got, want)
+		}
 	}
 }
