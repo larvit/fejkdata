@@ -3,7 +3,7 @@
 A heading is `## Unreleased` or `## 0.5.0 - 2026-11-20`. The headings of the releases up to 0.4.0 have brackets, as in
 `## [0.4.0] - 2026-11-10`, and are read too. A top heading of Unreleased, or a version already released, publishes nothing.
 `publish_release.py check` fails on each heading it can't read. `publish_release.py cuts` prints `true` where the top
-heading is a version without a tag, so that merging it publishes a release, and else `false`.
+heading is a version without a tag, which a push to main would publish, and `false` otherwise.
 Env: FORGE_API_URL, FORGE_REPOSITORY (owner/repo), FORGE_TOKEN, SHA, and GITHUB_OUTPUT,
 to which it appends `tag=vX.Y.Z` when it publishes a release.
 """
@@ -36,7 +36,7 @@ def request(path: str, data: dict[str, Any] | None = None) -> Any:
 		data=json.dumps(data).encode() if data is not None else None,
 		headers={"Authorization": f"token {os.environ['FORGE_TOKEN']}", "Content-Type": "application/json"},
 	)
-	with urllib.request.urlopen(req) as resp:
+	with urllib.request.urlopen(req, timeout=60) as resp:
 		return json.load(resp)
 
 

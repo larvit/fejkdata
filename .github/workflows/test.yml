@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Whether the files the build reads or the packaging changed, and whether this cuts a release
+      - name: Whether the build's files changed, whether the packaging changed, and whether this cuts a release
         id: changes
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
@@ -35,11 +35,11 @@ jobs:
             base="origin/${GITHUB_BASE_REF:-main}"
           fi
           changed() { git diff --quiet "$base"...HEAD -- "$@" && echo false || echo true; }
-          # packaging leaves out Go code: the pull request that cuts a release checks it on every platform.
+          release="$(python3 release-tooling/publish_release.py cuts)"
           {
             echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore LICENSE .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md docs/decisions.md data-listing DATA-LICENSES.md)"
             echo "packaging=$(changed .github/workflows go.mod go.sum Dockerfile .dockerignore release-tooling npm-package python-package)"
-            echo "release=$(python3 release-tooling/publish_release.py cuts)"
+            echo "release=$release"
             echo "base=$base"
           } >> "$GITHUB_OUTPUT"
       - name: CHANGELOG entry for data changes

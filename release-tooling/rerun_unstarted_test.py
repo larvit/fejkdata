@@ -5,6 +5,7 @@ import urllib.error
 from contextlib import redirect_stdout
 from email.message import Message
 from typing import Any
+from unittest import mock
 
 import rerun_unstarted
 from fixtures import repository_file
@@ -116,6 +117,17 @@ class Rerun(unittest.TestCase):
 		forge.failures = [refused(502), refused(403), ConnectionResetError(), TimeoutError()]
 		forge.rerun()
 		self.assertEqual(len(forge.reran), 1)
+		forge = Forge([UNSTARTED])
+		sleep = forge.sleep
+
+		def fail_once_late(seconds: float) -> None:
+			if forge.now < rerun_unstarted.PATIENCE <= forge.now + seconds:
+				forge.failures = [refused(502)]
+			sleep(seconds)
+
+		with mock.patch.object(forge, "sleep", fail_once_late):
+			forge.rerun()
+		self.assertEqual(len(forge.issues), 1)
 		forge = Forge([UNSTARTED])
 		forge.failures = [refused(502) for _ in range(1000)]
 		with self.assertRaises(urllib.error.HTTPError):

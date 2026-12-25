@@ -667,11 +667,11 @@ Renovate merges a GitHub Action update itself once the gate passes, so each Acti
 Two kinds of pull request run it:
 
 - The one that cuts a release, which is one whose `CHANGELOG.md` opens with a version that has no tag yet. It checks each platform a release does, macOS on arm64 included, so a broken build shows before the release is published, and nobody has to remember to look.
-- One that changes the packaging: a workflow, `go.mod`, `go.sum`, the Dockerfile, `.dockerignore`, `release-tooling`, `npm-package` or `python-package`. Renovate merges such an update itself, and some ship as a patch with no release pull request. This one leaves out macOS on arm64.
+- One that changes the packaging: a workflow, `go.mod`, `go.sum`, the Dockerfile, `.dockerignore`, `release-tooling`, `npm-package` or `python-package`. Renovate merges most updates to these files itself, and some ship as a patch with no release pull request. This dry run doesn't check the wheel on macOS on arm64.
 
-Any other pull request that changes code runs the tests and one quick Linux build, which must start and render. That gives up one thing: a Go change that breaks a single platform is found when the release is cut, not when the change is merged. In return, most pull requests don't wait for builds on every platform.
+Any other pull request that changes code runs the tests and one quick Linux build, which must start and render. That gives up one thing: a Go change that stops the build or a render on a single platform is found when the release is cut, not before the change is merged. In return, most pull requests don't wait for builds on every platform.
 
-GitHub often has no macOS arm64 runner free, and cancels the job after 15 minutes. `rerun-unstarted.yml` reruns such a job alone for up to three hours, and files an issue for the maintainer only when no runner came. A job that fails on a runner isn't rerun, and still stops the upload to PyPI.
+GitHub often has no macOS arm64 runner free, and cancels the job after 15 minutes. `rerun-unstarted.yml` reruns such a job, and the jobs that wait for it, for up to three hours. It files an issue for the maintainer only when no runner came. A job that fails on a runner doesn't start a rerun, and still stops the upload to PyPI.
 
 Auto-merge waits only for required checks, and a reusable workflow's checks have other names when it is skipped than when it runs, so no dry-run check can be required. The `gate` job in `test.yml` passes once the changelog check has passed, and the tests, the database load and the dry run have each passed or been skipped.
 

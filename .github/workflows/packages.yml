@@ -207,7 +207,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Only a release and the pull request that cuts one wait for macos-26. Its runner often never starts, so GitHub cancels the job after 15 minutes, and rerun-unstarted.yml reruns it.
         runner: ${{ fromJSON((inputs.tag || inputs.every-runner) && '["ubuntu-26.04-arm", "macos-15-intel", "macos-26", "windows-2025", "windows-11-arm"]' || '["ubuntu-26.04-arm", "macos-15-intel", "windows-2025", "windows-11-arm"]') }}
     runs-on: ${{ matrix.runner }}
     permissions:
