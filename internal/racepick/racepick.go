@@ -4,12 +4,15 @@
 // release does that. Valid while goroutines and locks are few.
 //
 // Two checks stop a test from being left out. Built with the racepick tag, Workers ends a run where
-// an unlisted test draws rows on workers. internal/racepick/run fails where an unlisted test starts a
-// goroutine, or where the listed tests don't reach a go statement or a lock.
+// an unlisted test reaches a goroutine's start. internal/racepick/run fails where a goroutine's start
+// outside a test file doesn't call Workers, where an unlisted test starts a goroutine itself, or where
+// the listed tests don't reach a goroutine's start or a lock.
 package racepick
 
 import (
 	_ "embed"
+	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -33,6 +36,22 @@ func parse(text string) []Pick {
 		}
 	}
 	return picks
+}
+
+// refusal is why a run ends that starts a goroutine in the innermost of functions, its stack, or
+// empty where the test in that stack is listed. A subtest that is a helper's function, not a
+// closure in the test, has a stack without its test.
+func refusal(functions []string, picks []Pick) string {
+	for _, function := range functions {
+		if pick, ok := testOf(function); ok {
+			if slices.Contains(picks, pick) {
+				return ""
+			}
+			return fmt.Sprintf("%s reaches code that starts goroutines, so add %q to internal/racepick/tests.txt", pick.Test, pick.Dir+" "+pick.Test)
+		}
+	}
+	return "a goroutine with no test in its stack reaches code that starts goroutines, so call that code from a function of a listed test:\n" +
+		strings.Join(functions, "\n")
 }
 
 // testOf is the test that a stack frame's function is in.

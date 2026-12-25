@@ -1,7 +1,7 @@
 // Command run runs the tests internal/racepick lists under the race detector, and fails where
-// they don't hold every test that starts a goroutine, or don't reach every go statement and lock.
+// they don't hold every test that starts a goroutine, or don't reach every goroutine's start and lock.
 // What they reach is measured by a second run, for coverage and without the detector, since the two
-// together are many times slower. It counts only the folders that hold a go statement or a lock.
+// together are many times slower. It counts only the folders that hold a goroutine's start or a lock.
 package main
 
 import (
@@ -74,7 +74,7 @@ func sorted(s []string) []string {
 	return slices.Compact(s)
 }
 
-// coverFlag counts coverage in the folders under root that hold a go statement or a lock.
+// coverFlag counts coverage in the folders under root that hold a goroutine's start or a lock.
 func coverFlag(root fs.FS) (string, error) {
 	src, err := read(root)
 	if err != nil {
@@ -87,11 +87,12 @@ func coverFlag(root fs.FS) (string, error) {
 	return "-coverpkg=" + strings.Join(sorted(dirs), ","), nil
 }
 
-// site is a go statement or a lock.
+// site is a goroutine's start, which is a go statement or a call to a Go method such as sync.WaitGroup's, or a lock.
 type site struct {
 	file      string
 	line, col int
 	what      string
+	unhooked  bool // a goroutine's start in a function that doesn't call racepick.Workers
 }
 
 // source is what check reads from the Go files the build holds.
@@ -101,7 +102,8 @@ type source struct {
 }
 
 // check is each listed test that doesn't exist, each unlisted test that starts a goroutine and
-// each go statement and lock that profile, the listed tests' coverage, doesn't reach.
+// each goroutine's start and lock that profile, the listed tests' coverage, doesn't reach, or
+// goroutine's start that doesn't call racepick.Workers.
 func check(root fs.FS, module string, picks []racepick.Pick, profile io.Reader) ([]string, error) {
 	covered, err := coveredBlocks(profile)
 	if err != nil {
@@ -113,6 +115,9 @@ func check(root fs.FS, module string, picks []racepick.Pick, profile io.Reader) 
 	}
 	var mistakes []string
 	for _, s := range src.sites {
+		if s.unhooked {
+			mistakes = append(mistakes, fmt.Sprintf("%s:%d: call racepick.Workers in the function that holds this %s, so a test that reaches it must be listed", s.file, s.line, s.what))
+		}
 		if !reached(covered[module+"/"+s.file], s) {
 			mistakes = append(mistakes, fmt.Sprintf("%s:%d: no listed test reaches this %s: add one to internal/racepick/tests.txt", s.file, s.line, s.what))
 		}
@@ -141,7 +146,7 @@ func testMistakes(funcs map[string]map[string][]*ast.FuncDecl, picks []racepick.
 
 func isTest(name string) bool { return strings.HasPrefix(name, "Test") && name != "TestMain" }
 
-// startingGoroutines is the functions that hold a go statement, or name a function that does.
+// startingGoroutines is the functions that start a goroutine, or name a function that does.
 func startingGoroutines(funcs map[string][]*ast.FuncDecl) map[string]bool {
 	starting := map[string]bool{}
 	for grew := true; grew; {
@@ -158,12 +163,9 @@ func startingGoroutines(funcs map[string][]*ast.FuncDecl) map[string]bool {
 func starts(decl *ast.FuncDecl, starting map[string]bool) bool {
 	found := false
 	ast.Inspect(decl, func(n ast.Node) bool {
-		switch n := n.(type) {
-		case *ast.GoStmt:
-			found = true
-		case *ast.Ident:
-			found = found || starting[n.Name]
-		}
+		what, _ := siteOf(n)
+		name, isName := n.(*ast.Ident)
+		found = found || what == goroutine || isName && starting[name.Name]
 		return !found
 	})
 	return found
@@ -243,20 +245,35 @@ func (s *source) addFuncs(dir string, file *ast.File) {
 }
 
 func (s *source) addSites(fset *token.FileSet, file string, parsed *ast.File) {
-	ast.Inspect(parsed, func(n ast.Node) bool {
-		if what, at := siteOf(n); what != "" {
-			position := fset.Position(at)
-			s.sites = append(s.sites, site{file, position.Line, position.Column, what})
-		}
-		return true
-	})
+	for _, decl := range parsed.Decls {
+		hooked := callsWorkers(decl)
+		ast.Inspect(decl, func(n ast.Node) bool {
+			if what, at := siteOf(n); what != "" {
+				position := fset.Position(at)
+				s.sites = append(s.sites, site{file, position.Line, position.Column, what, what == goroutine && !hooked})
+			}
+			return true
+		})
+	}
 }
+
+func callsWorkers(decl ast.Decl) bool {
+	found := false
+	ast.Inspect(decl, func(n ast.Node) bool {
+		selector, ok := n.(*ast.SelectorExpr)
+		found = found || ok && selector.Sel.Name == "Workers"
+		return !found
+	})
+	return found
+}
+
+const goroutine = "goroutine's start"
 
 // siteOf is what n is where it starts a goroutine or takes a lock, and the position coverage
 // counts it at.
 func siteOf(n ast.Node) (string, token.Pos) {
 	if g, ok := n.(*ast.GoStmt); ok {
-		return "go statement", g.Pos()
+		return goroutine, g.Pos()
 	}
 	call, ok := n.(*ast.CallExpr)
 	if !ok {
@@ -267,6 +284,8 @@ func siteOf(n ast.Node) (string, token.Pos) {
 		return "", token.NoPos
 	}
 	switch selector.Sel.Name {
+	case "Go":
+		return goroutine, call.Pos()
 	case "Lock", "RLock", "Do":
 		return "lock", call.Pos()
 	case "OnceFunc", "OnceValue", "OnceValues":
