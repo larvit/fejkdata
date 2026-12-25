@@ -1,0 +1,40 @@
+name: Rerun jobs that got no runner
+
+# A run can't rerun its own jobs, and GitHub doesn't say whether a rerun started with a workflow's token starts this
+# workflow again. So one job here waits and reruns until the job has a runner. Valid while a release checks its wheel
+# on macos-26, whose runner often never starts.
+on:
+  workflow_run:
+    workflows: [Tests, Packages]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  rerun:
+    name: Rerun each job that never got a runner
+    # A rerun this job started belongs to the loop below. A pull request from a fork gets none, so it can't hold a runner here for hours.
+    if: >-
+      github.event.workflow_run.conclusion != 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.run_attempt == 1 || github.event.workflow_run.triggering_actor.login != 'github-actions[bot]')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 240
+    concurrency:
+      group: rerun-${{ github.event.workflow_run.id }}
+    permissions:
+      actions: write
+      checks: read
+      contents: read
+      issues: write
+    steps:
+      # The default branch's code, never the run's.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -u release-tooling/rerun_unstarted.py "$RUN_ID"
+        env:
+          FORGE_API_URL: ${{ github.api_url }}
+          FORGE_REPOSITORY: ${{ github.repository }}
+          FORGE_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
