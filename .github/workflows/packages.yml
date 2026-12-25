@@ -6,6 +6,9 @@ on:
       tag:
         description: The released tag to package; without one, a dry run builds the checked-out commit, doesn't read a repository secret or publish anything
         type: string
+      every-runner:
+        description: Whether a dry run checks the wheels on each runner a release does, so on macos-26 too
+        type: boolean
     secrets:
       TAP_GITHUB_TOKEN:
         required: false
@@ -204,8 +207,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Only a release waits for macos-26: in a dry run its runner often never started, and GitHub cancelled the job after 15 minutes, which failed the gate.
-        runner: ${{ fromJSON(inputs.tag && '["ubuntu-26.04-arm", "macos-15-intel", "macos-26", "windows-2025", "windows-11-arm"]' || '["ubuntu-26.04-arm", "macos-15-intel", "windows-2025", "windows-11-arm"]') }}
+        # Only a release and the pull request that cuts one wait for macos-26. Its runner often never starts, so GitHub cancels the job after 15 minutes, and rerun-unstarted.yml reruns it.
+        runner: ${{ fromJSON((inputs.tag || inputs.every-runner) && '["ubuntu-26.04-arm", "macos-15-intel", "macos-26", "windows-2025", "windows-11-arm"]' || '["ubuntu-26.04-arm", "macos-15-intel", "windows-2025", "windows-11-arm"]') }}
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read

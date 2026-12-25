@@ -19,12 +19,13 @@ jobs:
     outputs:
       code: ${{ steps.changes.outputs.code }}
       packaging: ${{ steps.changes.outputs.packaging }}
+      release: ${{ steps.changes.outputs.release }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Whether the files the build reads, and the files the Packages dry run checks, changed
+      - name: Whether the files the build reads or the packaging changed, and whether this cuts a release
         id: changes
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
@@ -34,10 +35,11 @@ jobs:
             base="origin/${GITHUB_BASE_REF:-main}"
           fi
           changed() { git diff --quiet "$base"...HEAD -- "$@" && echo false || echo true; }
-          # packaging leaves out README.md, CHANGELOG.md and docs/locales: GoReleaser only copies them into its archives.
+          # packaging leaves out Go code: the pull request that cuts a release checks it on every platform.
           {
             echo "code=$(changed '*.go' go.mod go.sum compose.yaml Dockerfile .dockerignore LICENSE .github data data-import dockerhub npm-package python-package release-tooling renovate.json testdata README.md CHANGELOG.md docs/locales docs/shipped-paths.md docs/decisions.md data-listing DATA-LICENSES.md)"
-            echo "packaging=$(changed '*.go' go.mod go.sum npm-package python-package release-tooling Dockerfile .dockerignore LICENSE DATA-LICENSES.md data/en_US/WORDNET-LICENSE.txt .github/workflows)"
+            echo "packaging=$(changed .github/workflows go.mod go.sum Dockerfile .dockerignore release-tooling npm-package python-package)"
+            echo "release=$(python3 release-tooling/publish_release.py cuts)"
             echo "base=$base"
           } >> "$GITHUB_OUTPUT"
       - name: CHANGELOG entry for data changes
@@ -58,7 +60,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        target: [latest-packages, latest-root, lowest-and-tooling]
+        target: [latest-data, latest-packages, latest-root-first, latest-root-rest, lowest-packages, lowest-root, tooling]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -93,13 +95,15 @@ jobs:
 
   packages-dry-run:
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.packaging == 'true'
+    if: github.event_name == 'pull_request' && (needs.changes.outputs.packaging == 'true' || needs.changes.outputs.release == 'true')
     permissions:
       contents: write
       packages: write
       pages: write
       id-token: write
     uses: ./.github/workflows/packages.yml
+    with:
+      every-runner: ${{ needs.changes.outputs.release == 'true' }}
 
   # main's one required check, and what a push to main must pass to release. A skipped required check counts as passed, so the gate runs even after a failure.
   gate:
