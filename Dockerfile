@@ -159,7 +159,7 @@ RUN cd /npm-package && deno test --no-check --no-lock --allow-net --allow-read -
 FROM npm-package AS npm-package-mutate
 # procps holds `ps`, which StrykerJS calls to stop a run that timed out.
 RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
-RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.1.1
+RUN npm install --global --no-fund --no-audit @stryker-mutator/core@10.2.0
 COPY --from=npm-package-deno /usr/bin/deno /usr/local/bin/deno
 WORKDIR /npm-package
 # StrykerJS tests each change in a copy of the package under .stryker-tmp, and the tests read these two from the folder above the package.
