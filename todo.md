@@ -385,14 +385,14 @@ Approved by the person at the rethink that started 0.11.0, on 2027-01-02.
 
 Gain: mutation testing was 1.00 of the 3.03 active hours of a v0.10.0 chunk.
 
-Evidence: on 20 mutants in `internal/engine/record.go`, testing the mutants took 187 s as `mutate` runs today and 91 s with `ProveLocale` skipped in every locale but `en_US` and `--exclude-files internal/moduletest`. All 20 were killed both times. One run each, on a shared machine.
+Evidence: on 20 mutants in `internal/engine/record.go`, testing the mutants took 187 s as `mutate` runs today and 91 s with `ProveLocale` skipped in every locale but `en_US`. Both runs left `internal/moduletest` unmutated, as `mutate` does. All 20 were killed both times. One run each, on a shared machine.
 
 Gives up: a mutant that only another locale's data or tests would kill is reported as lived, or as not covered, and needs a test that `mutate` runs. The merge gate still tests every locale.
 
 Quality holds when:
 
 - each shared test still runs in at least one locale: `en_US` lacks the million-username run, and `internal/racepick` leaves it to the release pull request, which `mutate` has no counterpart to;
-- `mutate` still tests a locale's own package in full where the branch changes that locale, and a change to `internal/moduletest` is still mutated;
+- `mutate` still tests a locale's own package in full where the branch changes that locale;
 - the same mutants of an engine change get the same verdicts with and without the skip, and any difference is listed in the PR;
 - the `test` service and the merge gate run the shared tests for every locale, as before.
 
