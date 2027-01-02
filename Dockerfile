@@ -125,12 +125,14 @@ COPY npm-package/ /npm-package/
 COPY --from=npm-wasm /npm-package/ /npm-package/
 COPY LICENSE DATA-LICENSES.md data/en_US/WORDNET-LICENSE.txt /npm-package/
 
+# Each stage that runs the package's tests kills them after ten minutes, since a hung one would otherwise
+# hold CI until someone cancels it. They take about a minute.
 FROM node:26.15.1-slim AS npm-package
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md
 COPY testdata/is_template.json /testdata/is_template.json
 COPY --from=cli /fejkdata /fejkdata
-RUN cd /npm-package && FEJKDATA_CLI=/fejkdata node --test && touch /tested
+RUN cd /npm-package && FEJKDATA_CLI=/fejkdata timeout -k 10 600 node --test && touch /tested
 
 FROM node:22.3.0-slim AS npm-package-lowest
 COPY --from=npm-package-built /npm-package/ /npm-package/
@@ -141,19 +143,19 @@ RUN cd /npm-package && \
 	lowest="$(sed -n 's/.*"node": ">=\([0-9.]*\)".*/\1/p' package.json)" && \
 	{ test "$(node --version)" = "v$lowest" || \
 		{ echo "this stage runs Node $(node --version), but package.json's engines minimum is $lowest"; exit 1; }; } && \
-	FEJKDATA_CLI=/fejkdata node --test && touch /tested
+	FEJKDATA_CLI=/fejkdata timeout -k 10 600 node --test && touch /tested
 
 FROM oven/bun:1.5.0 AS npm-package-bun
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md
 COPY testdata/is_template.json /testdata/is_template.json
 COPY --from=cli /fejkdata /fejkdata
-RUN cd /npm-package && FEJKDATA_CLI=/fejkdata bun test --timeout 60000 render.test.js && touch /tested
+RUN cd /npm-package && FEJKDATA_CLI=/fejkdata timeout -k 10 600 bun test --timeout 60000 render.test.js && touch /tested
 
 # Deno imports the package over HTTP, as a browser does, and from disk.
 FROM denoland/deno:2.9.10 AS npm-package-deno
 COPY --from=npm-package-built /npm-package/ /npm-package/
-RUN cd /npm-package && deno test --no-check --no-lock --allow-net --allow-read --allow-import load.deno.js && touch /tested
+RUN cd /npm-package && timeout -k 10 600 deno test --no-check --no-lock --allow-net --allow-read --allow-import load.deno.js && touch /tested
 
 # Not one of the build's checks: `docker compose run --rm --build npm-mutate` runs it.
 FROM npm-package AS npm-package-mutate
