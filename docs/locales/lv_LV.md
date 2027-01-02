@@ -33,8 +33,7 @@ earlier, such as an immigrant, also holds a `32` code in the register, which fej
 program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
 `{personaskods(d)}` prints a whole code for the `YYYYMMDD` date that `d` reads, since the date decides the century
-digit and whether the code starts with `32`. [Date operands](../../README.md#date-operands) says which `d` loads and
-when it prints no code. The template below binds the `birth` field of `lv_LV.personas-kods` as `b`, prints it and
+digit and whether the code starts with `32`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no code. The template below binds the `birth` field of `lv_LV.personas-kods` as `b`, prints it and
 prints the code of the same date:
 
 ```json

@@ -20,4 +20,4 @@ A number drawn here may be a living person's. No publisher of the number was fou
 
 The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Austria on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
 
-`{socialinsurancenumber(d)}` prints a complete social insurance number from the day of birth that `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says which `d` loads and when it prints no number. `{/de_AT.social-insurance-number.birth as b}{b} {socialinsurancenumber(b)}` prints the birth date beside its number, such as `19380409 7869090438`.
+`{socialinsurancenumber(d)}` prints a complete social insurance number from the day of birth that `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number. `{/de_AT.social-insurance-number.birth as b}{b} {socialinsurancenumber(b)}` prints the birth date beside its number, such as `19380409 7869090438`.

@@ -9,8 +9,8 @@ with its replacement, and each removed path, column or flag.
 
 ### Changed
 
-- The README states once, under [Date operands](https://github.com/larvit/fejkdata#date-operands), which `d` a call such as
-  `{pesel(x,d)}` loads with and when it prints no id. The Functions table's rows link there.
+- The README's new [Date operands](https://github.com/larvit/fejkdata#date-operands) section says what `d` may read in a call
+  such as `{pesel(x,d)}`, and when the call prints no id. The row of each such call in the Functions table links there.
 
 ### Fixed
 
