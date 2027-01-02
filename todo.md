@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | question | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
@@ -52,6 +51,7 @@
 | 01a2849b-6c74-7780-9cc0-e601d0f2d9d7 | 0.11.0 |  |  | **Let a template draw an invalid IBAN of one country and an invalid card of one brand.** | 2 | 1 | 2 | 3 | 4 | 1 by 3, 4 by 2 | 17.9 |
 | 01a2849b-6c74-7780-9cc0-e6024aa557f0 | 0.11.0 |  |  | **Rebuild `et_EE`'s first and last names from Statistics Estonia's CC BY-SA 4.0 counts by sex, replacing the language model's recall.** | 2 | 2 | 2 | 4 | 4 | 4.1 by 6 | 17.9 |
 | 01a2afa4-4bcf-7636-b2d8-c9476adcb7bc | 0.11.0 |  | defect | **Make each example in the list of shipped paths what `echo '{/path}' \| fejkdata --seed 1 --today 2026-01-15` prints, as the README says it is.** | 2 | 2 | 1 | 3 | 2 | 7 by 2, 4 by 1 | 16.7 |
+| 01a2849b-6c74-7780-9cc0-e5e49137eb49 | 0.11.0 |  | owner | **Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.** | 2 | 2 | 1 | 3 | 3 | 1 by 1, 3.1 by 2 | 15.4 |
 | 01a2849b-6c74-7780-9cc0-e60350b3b39d | 0.11.0 |  |  | **Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.2 |
 | 01a2849b-6c74-7780-9cc0-e604114763f3 | 0.11.0 |  |  | **Add `geo/AT` with Austria's places and postal codes, and `de_AT.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.2 |
 | 01a2849b-6c74-7780-9cc0-e6051b6fac9f | 0.11.0 |  |  | **Add `geo/BE` with Belgium's places and postal codes, and `nl_BE.address` printing them.** | 3 | 2 | 2 | 5 | 5 | 1 by 2, 3.1 by 5 | 14.2 |
@@ -367,12 +367,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
-
-Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
-
-This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`", whose entry says each locale's `phone` keeps its columns and gains no column for the new paths. Changing that decision is the human's call, so the item waits for their answer.
 
 ### 01a2a202-677b-75c6-8c57-893788a798f8. Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.
 
@@ -900,6 +894,14 @@ Touches:
 - `docs/shipped-paths.md`
 - `README.md`: `### Every shipped path` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
+
+### 01a2849b-6c74-7780-9cc0-e5e49137eb49. Give every locale's `phone` an `e164` and a `national-number`, as `phone-mobile` and `phone-fixed` hold.
+
+Lilleman auf Larv decided this on 2027-01-02: every locale's `phone` offers `e164` and `national-number`.
+
+Today `{/sv_SE.phone as p}{p.e164}` fails to load, while the same template with `phone-mobile` or `phone-fixed` prints the number. A user who asks for any number, not a mobile or a fixed one, expects the same four forms. Item 820's product-owner review raised it. Most locales' `phone` is a weighted choice of `phone-mobile` and `phone-fixed` that forwards `national` and `international`; forwarding `e164` and `national-number` the same way covers those.
+
+This revises the decision "A locale's full numbers are `phone-mobile` and `phone-fixed`, and its prefix tables `phone-mobile-prefix` and `phone-fixed-prefix`": record there, with the date above, that each locale's `phone` offers the same four forms.
 
 ### 01a2849b-6c74-7780-9cc0-e60350b3b39d. Add `geo/IS` with Iceland's places and postal codes, and `is_IS.address` printing them.
 
