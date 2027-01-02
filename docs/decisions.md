@@ -103,7 +103,7 @@ Valid while one input may be either a JSON template or a format string.
 
 ## The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0
 
-2026-10-04, Lilleman auf Larv; revised 2026-10-09 and 2026-10-11. Serves goals 3.2, 6.2, 9.3, 11 and
+2026-10-04, Lilleman auf Larv; revised 2026-10-09, 2026-10-11 and 2027-01-02, when the limit rose from 100 to 200 MiB. Serves goals 3.2, 6.2, 9.3, 11 and
 12.1. Carried out by `todo.md` items 01a2849b-6c75-7224-b7a0-1cf70df8872a, 01a2849b-6c75-7224-b7a0-1d6949e4226a and 01a2849b-6c75-7224-b7a0-1cfda27256f7. The CLI binary may grow
 to hundreds of MB.
 
@@ -115,7 +115,7 @@ to hundreds of MB.
 - In the CLI, a flag of its own will say that a `--data-path` replaces what it clashes with. Data authors and hand fixture authors bench it.
 - The CLI is a library call that takes the modules, so a custom CLI is the same few lines with other modules. The list of every shipped package lives in a package of its own, so a library importing the core links no data it did not import. No API and no flag exists only for custom CLIs. The help's examples and its hint for an empty stdin read no data, so each renders in any custom CLI.
 
-Valid while the shipped data stays under 100 MiB, which `TestShippedDataStaysUnder100MiB` checks: `go get` fetches the whole Go module, and the `go` command refuses a module zip over 500 MiB. Past it, `todo.md` item 01a2849b-6c75-7224-b7a0-1d669dcb3944 moves the largest packages into nested Go modules that keep their import paths.
+Valid while the shipped data stays under 200 MiB, which `TestShippedDataStaysUnder200MiB` checks: `go get` fetches the whole Go module, and the `go` command refuses a module zip over 500 MiB. Past it, `todo.md` item 01a2849b-6c75-7224-b7a0-1d669dcb3944 moves the largest packages into nested Go modules that keep their import paths.
 
 ## A shipped package's folder spells its namespace, its Go name is that namespace in lower case without separators, and its manifest mounts it with `namespace`
 
