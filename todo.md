@@ -424,7 +424,7 @@ Evidence: in the two scoring runs of PR #759, 20 of the 57 places the seats name
 
 Gives up: a run whose likely values run out stops at that row, after writing the earlier rows, instead of being refused. Under seed 1, a run of 210,268 unique `en_US` streets stopped at row 160,527.
 
-Goal 6.4 now excepts running out of new values for a `unique` column. This replaces the three-in-four bound in the decision "`unique` is the one word for ...": rewrite that bullet and the one after it.
+Goal 6.4 now excepts a `unique` column finding no new value. This replaces the three-in-four bound in the decision "`unique` is the one word for ...": rewrite that bullet and the one after it.
 
 The warning about joined parts stays, since knowing that a column joins parts needs no odds.
 
