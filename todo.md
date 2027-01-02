@@ -15,10 +15,12 @@
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a2a202-677b-75c6-8c57-893788a798f8 | 0.11.0 |  | defect | **Render a row read whole after a `..` and then read by one of its cells, so `{/mem as t}{t..grp.sib}{t..grp.sib.name}` prints one row and its cell, and never an internal error.** | 3 | 2 | 2 | 5 | 3 | 6.4 by 4, 5.4 by 3 | 175.0 |
+| 01a2d5ee-9bf2-77b8-babb-08d51997af63 | 0.11.0 |  |  | **Run the shared locale tests for one locale only in `mutate`, so testing the mutants of an engine change takes about half the time.** | 2 | 2 | 1 | 3 | 2 | process health by 5 | 80.8 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
+| 01a2d5ee-99d4-739c-b11f-e84659b45c9c | 0.11.0 |  |  | **Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.** | 4 | 2 | 2 | 6 | 6 | code health by 8, process health by 3 | 52.5 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
-| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 |  | owner | **Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
+| 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | owner | **Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 29.5 |
 | 01a2849b-6c74-7780-9cc0-e5e68f2e9e93 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
 | 01a2849b-6c74-7780-9cc0-e5e76522c494 | 0.11.0 |  |  | **Add `de_AT.phone`, drawn from Austria's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
@@ -90,7 +92,7 @@
 | 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.7 |
 | 01a2aaa5-5336-7633-a9d0-1aafecd483fe | 0.11.0 |  |  | **Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.** | 1 | 1 | 1 | 1 | 2 | 6 by 1 | 5.4 |
 | 01a2d5ec-8767-7b33-a203-ac8be32003eb | 0.11.0 | 01a2d5ec-8766-7c00-af56-766776b6a83d |  | **Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 1 | 4.3 |
-| 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 |  |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.1 |
+| 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.1 |
 | 01a2849b-6c74-7780-9cc0-e6221b57c117 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 36.5 |
 | 01a2849b-6c74-7780-9cc0-e6233ad0c0ac | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 32.2 |
 | 01a2849b-6c74-7780-9cc0-e6244e622a36 | 0.12.0 |  |  | **Add `fr_BE` with its given names by sex, last names and titles, and `fr_BE.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 30.8 |
@@ -377,6 +379,22 @@ Found by a probe in the chunk of the item that weighs one name's reads together 
 
 Done when both reads render in either order, the test compares them with seeded draws, and a unique column of them is weighed no kinder than render prints. Decide first, against the decision "`..` steps up to the parent row, and a step down after it draws afresh, or once per name's pick", which of the two the second read should print: the row the first read drew, or a new one.
 
+### 01a2d5ee-9bf2-77b8-babb-08d51997af63. Run the shared locale tests for one locale only in `mutate`, so testing the mutants of an engine change takes about half the time.
+
+Approved by the person at the rethink that started 0.11.0, on 2027-01-02.
+
+Gain: mutation testing was 1.00 of the 3.03 active hours of a v0.10.0 chunk.
+
+Evidence: on 20 mutants in `internal/engine/record.go`, testing the mutants took 187 s as `mutate` runs today and 91 s with `ProveLocale` skipped in every locale but `en_US` and `--exclude-files internal/moduletest`. All 20 were killed both times. One run each, on a shared machine.
+
+Gives up: a mutant that only another locale's data would kill is reported as lived, and needs an engine test. The merge gate still tests every locale.
+
+Quality holds when:
+
+- `mutate` still tests a locale's own package in full where the branch changes that locale, and a change to `internal/moduletest` is still mutated;
+- the same mutants of an engine change get the same verdicts with and without the skip, and any difference is listed in the PR;
+- the `test` service and the merge gate run the shared tests for every locale, as before.
+
 ### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
 
 On 2026-12-16 the `npm-package-lowest` stage, Node 22.3.0, printed test 56 of 178 and then nothing for 33 minutes, until the run was cancelled. The job normally takes 6 minutes. The stage passed locally in 55 s and on the rerun, so the cause is unknown.
@@ -395,6 +413,30 @@ Touches:
 - `docs/locales/fr_LU.md`
 - `docs/locales/is_IS.md`
 - `docs/locales/lv_LV.md`
+
+### 01a2d5ee-99d4-739c-b11f-e84659b45c9c. Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.
+
+Approved by the person at the rethink that started 0.11.0, on 2027-01-02.
+
+Gain: less of the code that readers stumble on. `internal/engine/pool` holds 3,225 lines, 22% of the engine. With a stub that only counts, the tests reach 513 of its 1,267 statements, so about 60% could go with their tests. The stub ignored per-parent counts, which stay.
+
+Evidence: in the two scoring runs of PR #759, 20 of the 57 places the seats named were in the `unique` counting, and 6 of 8 seats named one first. The overall score was 6.38, under the floor of 7.0.
+
+Gives up: a run whose likely values run out stops at that row, after writing the earlier rows, instead of being refused. Under seed 1, a run of 210,268 unique `en_US` streets stopped at row 160,527.
+
+Goal 6.4 now excepts running out of new values for a `unique` column. This replaces the three-in-four bound in the decision "`unique` is the one word for ...": rewrite that bullet and the one after it.
+
+The warning about joined parts stays, since knowing that a column joins parts needs no odds.
+
+Quality holds when:
+
+- a test sees a run of more rows than the column's values refused before its first row, for a plain column, an entry with a `per`, and linked templates;
+- a test sees a run that stops midway fail with the row and the `{seq()}` fix, in the CLI, Go, npm and Python, with its warnings;
+- a run that is admitted prints the same bytes under the same seed as before;
+- the README's "Unique" sections state the new rule, and the changelog lists it under Breaking;
+- the scoring run after it shows no dimension lower.
+
+Item 01a28065-4b67-7553-bb0f-979c3dc8e829 asks to rebuild the planning of a unique column's draws, which this removes in part: cut what is gone from its detail. Item 01a2a54a-f94a-7353-bade-91ea55180f2d asks for a warning from the code this touches: drop it if the warning no longer has a place. The person was told it likely goes.
 
 ### 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0. Lower the reading cost of the files a chunk reads most before its first commit.
 
