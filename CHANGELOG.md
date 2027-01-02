@@ -9,7 +9,7 @@ with its replacement, and each removed path, column or flag.
 
 ### Fixed
 
-- Under a name, `{c..country.mayor}` and then `{c..country.mayor.name}` now read the same row. This applies where the first token steps up with `..` and down again to print a whole row, and the second prints one cell of it. Take a `city` and a `mayor` table that both have `country` as parent and `"format":"{name}"`. `{/city as c}{c..country.mayor} {c..country.mayor.name}` stopped with an internal error, and now prints a mayor's name twice. `{/city[OSL] as c}{c..country.city} {c..country.city.name}` printed `Oslo Oslo` each time, and now prints the name of any city in Oslo's country twice.
+- Under a name, `{c..country.mayor}` and then `{c..country.mayor.name}` now read the same row. This applies where the first token prints a whole row below a step up with `..`, and the second prints one cell of it. The `..` may stand in the tokens or in the name's own path, as in `{/city..country as c}{c.mayor} {c.mayor.name}`. Take a `city` and a `mayor` table that both have `country` as parent and `"format":"{name}"`. `{/city as c}{c..country.mayor} {c..country.mayor.name}` stopped with an internal error, and now prints a mayor's name twice. `{/city[OSL] as c}{c..country.city} {c..country.city.name}` printed `Oslo Oslo` each time, and now prints the name of any city in Oslo's country twice.
 
 ## 0.10.0 - 2026-12-25
 
