@@ -667,6 +667,8 @@ func TestUniqueColumnWeighsEachKindOfReadAsSeededDrawsPrintIt(t *testing.T) {
 		"a row among several under a name's parent row":                                                                             {`{/mem as t}{t..grp.mem}`, ``, true, false},
 		"a row under a name's parent row, then its cell":                                                                            {`{/mem as t}{t..grp.sib}{t..grp.sib.name}`, ``, true, false},
 		"a cell of a row under a name's parent row, then the row":                                                                   {`{/mem as t}{t..grp.sib.name}{t..grp.sib}`, ``, false, true},
+		"a row under a name of a parent row, then its cell":                                                                         {`{/mem..grp as t}{t.sib}{t.sib.name}`, ``, true, false},
+		"a cell of a row under a name of a parent row, then the row":                                                                {`{/mem..grp as t}{t.sib.name}{t.sib}`, ``, false, true},
 		"a row under a selected row's parent row, then its cell":                                                                    {`{/mem[m2] as t}{t..grp.mem}{t..grp.mem.name}`, ``, true, false},
 		"a cell of a row under a selected row's parent row, then the row":                                                           {`{/mem[m2] as t}{t..grp.mem.name}{t..grp.mem}`, ``, false, true},
 		"a selected row's cell, then a row under its parent row and that row's cell":                                                {`{/mem[m2] as t}{t.name}{t..grp.mem}{t..grp.mem.name}`, ``, true, false},

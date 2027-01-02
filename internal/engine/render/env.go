@@ -48,12 +48,17 @@ type renderEnv struct {
 	frames openFrames
 	fakes  *rewordFakes
 	row    Row
-	// pick is the named pick being rendered, nil outside one; pickAt is the slot in it of what renders.
-	pick   *namedPick
-	pickAt int
-	// pickPins is the pins the row of what renders is in: pick's own, or those of its step down
-	// after a "..".
-	pickPins *tree.Pins
+	// part is the part of a named pick being rendered, zero outside one.
+	part pickPart
+}
+
+// pickPart is what renders as part of a named pick. Its zero value is no part of any.
+type pickPart struct {
+	pick *namedPick
+	slot int // the slot in pick of what renders
+	// pins holds the table rows that what renders reads from: pick.pins or, after a "..", the rows
+	// the pick's step down drew.
+	pins *tree.Pins
 }
 
 // openFrames is the frames of the name scopes rendering in one category, outermost first. No
@@ -135,10 +140,10 @@ func (env renderEnv) inScopeOf(t *tree.Template) renderEnv {
 	return env
 }
 
-// drawRowOf draws the row a render of t reads: inside pickPins' rows where t renders as part of a pick.
+// drawRowOf draws the row a render of t reads: inside the part's rows where t renders as part of a pick.
 func (env renderEnv) drawRowOf(s *drawstate.State, t *tree.Table) int {
-	if env.pick != nil {
-		return t.Rows().DrawIn(s, env.pickPins)
+	if env.part.pick != nil {
+		return t.Rows().DrawIn(s, env.part.pins)
 	}
 	return t.Rows().Draw(s)
 }
