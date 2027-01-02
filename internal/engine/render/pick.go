@@ -22,7 +22,7 @@ func readUnder(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read)
 	if d := p.level(tree.LeafSlot(slots)); d.read {
 		return d.value, true
 	}
-	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), slots)
+	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), slots, env.pickPins)
 	return p.renderAt(s, leaf, pins, tree.LeafSlot(slots), env), true
 }
 
@@ -160,17 +160,18 @@ func (p *namedPick) readValues(s *drawstate.State, env renderEnv, v *tree.ValueD
 // {a.street} and {a.postal-code} in sv_SE.address read one pick of the name l that
 // geo.SE.address binds.
 func (p *namedPick) readPath(s *drawstate.State, env renderEnv, a tree.Read) readValue {
-	leaf, pins := p.draw(s, a.Named().Target().Start(), a.Steps(), a.Slots())
+	leaf, pins := p.draw(s, a.Named().Target().Start(), a.Steps(), a.Slots(), &p.pins)
 	if !a.Named().BindsField() {
 		env.frames = p.framesFrom(scopeAround(leaf))
 	}
 	return p.renderAt(s, leaf, pins, a.LeafSlot(), env)
 }
 
-// draw draws the path from start under p and returns the leaf and the pins its row is in. slots
-// holds the slot of each level of the path, and p keeps the variant drawn at each.
-func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, slots []int) (tree.Node, *tree.Pins) {
-	leaf, pins := drawAcrossTables(s, start, steps, &p.pins, &keptDraws{pick: p, levels: slots})
+// draw draws the path from start under p, inside the rows pins holds, and returns the leaf and the
+// pins its row is in. slots holds the slot of each level of the path, and p keeps the variant drawn
+// at each.
+func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathStep, slots []int, pins *tree.Pins) (tree.Node, *tree.Pins) {
+	leaf, pins := drawAcrossTables(s, start, steps, pins, &keptDraws{pick: p, levels: slots})
 	if c, isChoice := leaf.(*tree.Choice); isChoice {
 		leaf = p.level(tree.LeafSlot(slots)).variantOf(s, c)
 	}
@@ -181,7 +182,7 @@ func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathS
 // it rendered.
 func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.Pins, slot int, env renderEnv) readValue {
 	env = env.at(leaf, pins)
-	env.pick, env.pickAt = p, slot
+	env.pick, env.pickAt, env.pickPins = p, slot, pins
 	d := p.level(slot)
 	start := len(s.Text)
 	d.value, d.read = renderLeaf(s, leaf, env).owned(s, start), true

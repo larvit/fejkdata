@@ -51,6 +51,9 @@ type renderEnv struct {
 	// pick is the named pick being rendered, nil outside one; pickAt is the slot in it of what renders.
 	pick   *namedPick
 	pickAt int
+	// pickPins is the pins the row of what renders is in: pick's own, or those of its step down
+	// after a "..".
+	pickPins *tree.Pins
 }
 
 // openFrames is the frames of the name scopes rendering in one category, outermost first. No
@@ -132,10 +135,10 @@ func (env renderEnv) inScopeOf(t *tree.Template) renderEnv {
 	return env
 }
 
-// drawRowOf draws the row a render of t reads: inside the pick's rows where t renders as part of one.
+// drawRowOf draws the row a render of t reads: inside pickPins' rows where t renders as part of a pick.
 func (env renderEnv) drawRowOf(s *drawstate.State, t *tree.Table) int {
 	if env.pick != nil {
-		return t.Rows().DrawIn(s, &env.pick.pins)
+		return t.Rows().DrawIn(s, env.pickPins)
 	}
 	return t.Rows().Draw(s)
 }
