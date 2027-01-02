@@ -1,0 +1,40 @@
+{
+	"format": "{first as a}{second as b}{national}",
+	"hidden": {
+		"first": [
+			{ "format": "61{int(1,8)}", "weight": 8 },
+			{ "format": "62{int(0,6)}", "weight": 7 },
+			"630",
+			"632",
+			"644",
+			{ "format": "64{int(6,7)}", "weight": 2 },
+			"649",
+			{ "format": "65{int(0,1)}", "weight": 2 },
+			"655",
+			"659",
+			{ "format": "66{int(0,6)}", "weight": 7 },
+			"669",
+			"670",
+			"680",
+			{ "format": "68{int(6,8)}", "weight": 3 },
+			{ "format": "69{digits(1)}", "weight": 10 },
+			{ "format": "76{digits(1)}", "weight": 10 },
+			{ "format": "77{digits(1)}", "weight": 10 },
+			{ "format": "78{digits(1)}", "weight": 10 },
+			{ "format": "79{int(0,3)}", "weight": 4 },
+			{ "format": "82{int(0,5)}", "weight": 6 },
+			{ "format": "83{digits(1)}", "weight": 10 },
+			{ "format": "84{digits(1)}", "weight": 10 },
+			{ "format": "85{digits(1)}", "weight": 10 },
+			{ "format": "86{digits(1)}", "weight": 10 },
+			{ "format": "88{int(2,3)}", "weight": 2 },
+			"888",
+			{ "format": "89{int(2,9)}", "weight": 8 }
+		],
+		"second": "{digits(4)}"
+	},
+	"national": "{a} {b}",
+	"international": "+354 {a} {b}",
+	"e164": "+354{a}{b}",
+	"national-number": "{a}{b}"
+}

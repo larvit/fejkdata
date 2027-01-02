@@ -1,0 +1,12 @@
+{
+	"format": "{first as a}{second as b}{third as c}{national}",
+	"hidden": {
+		"first": ["621", "651", "655", "656", "661", "671", "681", "691", "692"],
+		"second": "{digits(3)}",
+		"third": "{digits(3)}"
+	},
+	"national": "{a} {b} {c}",
+	"international": "+352 {a} {b} {c}",
+	"e164": "+352{a}{b}{c}",
+	"national-number": "{a}{b}{c}"
+}

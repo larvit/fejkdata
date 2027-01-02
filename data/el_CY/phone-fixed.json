@@ -1,0 +1,8 @@
+{
+	"format": "{first as a}{second as b}{national}",
+	"hidden": { "first": ["22", "23", "24", "25", "26"], "second": "{digits(6)}" },
+	"national": "{a} {b}",
+	"international": "+357 {a} {b}",
+	"e164": "+357{a}{b}",
+	"national-number": "{a}{b}"
+}

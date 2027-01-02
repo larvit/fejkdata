@@ -4,6 +4,9 @@
 		"nl_BE.last-name": {"paths":["","count","name"]},
 		"nl_BE.national-register-number": {"paths":["","birth"]},
 		"nl_BE.person": {"paths":["","first","last","prefix","sex"]},
+		"nl_BE.phone": {"paths":["","international","national"]},
+		"nl_BE.phone-fixed": {"paths":["","e164","international","national","national-number"]},
+		"nl_BE.phone-mobile": {"paths":["","e164","international","national","national-number"]},
 		"nl_BE.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
 		"nl_BE.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
 		"nl_BE.title": {"paths":["","name","share"]}

@@ -4,6 +4,9 @@
 		"bg_BG.first-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"bg_BG.last-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"bg_BG.person": {"paths":["","first","last","prefix","sex"]},
+		"bg_BG.phone": {"paths":["","international","national"]},
+		"bg_BG.phone-fixed": {"paths":["","e164","international","national","national-number"]},
+		"bg_BG.phone-mobile": {"paths":["","e164","international","national","national-number"]},
 		"bg_BG.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name","sex-digit","sex-digit.digit","sex-digit.sex"]},
 		"bg_BG.sex-digit": {"parent":"sex","paths":["","digit","sex"]},
 		"bg_BG.title": {"paths":["","name","share"]}

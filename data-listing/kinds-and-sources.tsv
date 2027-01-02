@@ -7,6 +7,17 @@ bg_BG.person.first	real	a language model's recall of names common in Bulgaria, n
 bg_BG.person.last	real	a language model's recall of names common in Bulgaria, not checked against a register
 bg_BG.person.prefix	real	hand-written
 bg_BG.person.sex	real	Eurostat's table demo_pjan
+bg_BG.phone	valid	the CRC's National Numbering Plan
+bg_BG.phone-fixed	valid	the CRC's National Numbering Plan
+bg_BG.phone-fixed.e164	valid	the CRC's National Numbering Plan
+bg_BG.phone-fixed.international	valid	the CRC's National Numbering Plan
+bg_BG.phone-fixed.national	valid	the CRC's National Numbering Plan
+bg_BG.phone-fixed.national-number	valid	the CRC's National Numbering Plan
+bg_BG.phone-mobile	valid	the CRC's National Numbering Plan
+bg_BG.phone-mobile.e164	valid	the CRC's National Numbering Plan
+bg_BG.phone-mobile.international	valid	the CRC's National Numbering Plan
+bg_BG.phone-mobile.national	valid	the CRC's National Numbering Plan
+bg_BG.phone-mobile.national-number	valid	the CRC's National Numbering Plan
 bg_BG.sex	real	Eurostat's table demo_pjan
 bg_BG.sex-digit	valid	the check digit; no test series is published
 bg_BG.title	real	hand-written
@@ -17,6 +28,17 @@ cs_CZ.person.first	real	a language model's recall of names common in Czechia, no
 cs_CZ.person.last	real	a language model's recall of names common in Czechia, not checked against a register
 cs_CZ.person.prefix	real	the Act on Higher Education Institutions
 cs_CZ.person.sex	real	Eurostat's table demo_pjan
+cs_CZ.phone	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-fixed	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-fixed.e164	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-fixed.international	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-fixed.national	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-fixed.national-number	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-mobile	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-mobile.e164	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-mobile.international	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-mobile.national	valid	decree 117/2007 Sb. on numbering plans
+cs_CZ.phone-mobile.national-number	valid	decree 117/2007 Sb. on numbering plans
 cs_CZ.rodne-cislo	valid	the check digit, for a birth from 1954 on; no test series is published
 cs_CZ.rodne-cislo.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
 cs_CZ.sex	real	Eurostat's table demo_pjan
@@ -79,6 +101,17 @@ de_AT.person.first	real	Statistik Austria's newborns' names
 de_AT.person.last	real	a language model's recall of names common in Austria, not checked against a register
 de_AT.person.prefix	real	hand-written
 de_AT.person.sex	real	Eurostat's table demo_pjan
+de_AT.phone	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-fixed	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-fixed.e164	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-fixed.international	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-fixed.national	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-fixed.national-number	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-mobile	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-mobile.e164	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-mobile.international	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-mobile.national	valid	KEM-V 2009, sections 50 and 61
+de_AT.phone-mobile.national-number	valid	KEM-V 2009, sections 50 and 61
 de_AT.sex	real	Eurostat's table demo_pjan
 de_AT.social-insurance-number	valid	the check digit; no test series is published
 de_AT.social-insurance-number.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
@@ -141,6 +174,17 @@ el_CY.person.first	real	a language model's recall of names common among Greek Cy
 el_CY.person.last	real	a language model's recall of names common among Greek Cypriots, not checked against a register
 el_CY.person.prefix	real	hand-written
 el_CY.person.sex	real	Eurostat's table demo_pjan
+el_CY.phone	valid	OCECPR's numbering decision of 2023
+el_CY.phone-fixed	valid	OCECPR's numbering decision of 2023
+el_CY.phone-fixed.e164	valid	OCECPR's numbering decision of 2023
+el_CY.phone-fixed.international	valid	OCECPR's numbering decision of 2023
+el_CY.phone-fixed.national	valid	OCECPR's numbering decision of 2023
+el_CY.phone-fixed.national-number	valid	OCECPR's numbering decision of 2023
+el_CY.phone-mobile	valid	OCECPR's numbering decision of 2023
+el_CY.phone-mobile.e164	valid	OCECPR's numbering decision of 2023
+el_CY.phone-mobile.international	valid	OCECPR's numbering decision of 2023
+el_CY.phone-mobile.national	valid	OCECPR's numbering decision of 2023
+el_CY.phone-mobile.national-number	valid	OCECPR's numbering decision of 2023
 el_CY.sex	real	Eurostat's table demo_pjan
 el_CY.title	real	hand-written
 el_GR.amka	valid	the check digit; no test series is published
@@ -152,6 +196,17 @@ el_GR.person.first	real	a language model's recall of names common in Greece, not
 el_GR.person.last	real	a language model's recall of names common in Greece, not checked against a register
 el_GR.person.prefix	real	hand-written
 el_GR.person.sex	real	Eurostat's table demo_pjan
+el_GR.phone	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-fixed	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-fixed.e164	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-fixed.international	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-fixed.national	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-fixed.national-number	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-mobile	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-mobile.e164	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-mobile.international	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-mobile.national	valid	the National Numbering Plan, decision 26634/924/2007
+el_GR.phone-mobile.national-number	valid	the National Numbering Plan, decision 26634/924/2007
 el_GR.sex	real	Eurostat's table demo_pjan
 el_GR.sex-digit	valid	the check digit; no test series is published
 el_GR.title	real	hand-written
@@ -185,6 +240,17 @@ en_IE.person.first	real	the Central Statistics Office's counts of babies' first 
 en_IE.person.last	real	the Central Statistics Office's counts of babies' surnames, table VSA110
 en_IE.person.prefix	real	hand-written
 en_IE.person.sex	real	Eurostat's table demo_pjan
+en_IE.phone	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-fixed	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-fixed.e164	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-fixed.international	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-fixed.national	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-fixed.national-number	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-mobile	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-mobile.e164	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-mobile.international	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-mobile.national	valid	ComReg's ranges for drama, for use in fiction
+en_IE.phone-mobile.national-number	valid	ComReg's ranges for drama, for use in fiction
 en_IE.pps-number	valid	the check letter; no test series is published
 en_IE.sex	real	Eurostat's table demo_pjan
 en_IE.title	real	hand-written
@@ -427,6 +493,17 @@ fr_LU.person.first	real	the national register's ranked list of the most given fi
 fr_LU.person.last	real	a language model's recall of names common in Luxembourg, not checked against a register
 fr_LU.person.prefix	real	hand-written
 fr_LU.person.sex	real	Eurostat's table demo_pjan
+fr_LU.phone	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-fixed	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-fixed.e164	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-fixed.international	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-fixed.national	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-fixed.national-number	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-mobile	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-mobile.e164	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-mobile.international	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-mobile.national	valid	ILR's E.164 number ranges in use, May 2026
+fr_LU.phone-mobile.national-number	valid	ILR's E.164 number ranges in use, May 2026
 fr_LU.sex	real	Eurostat's table demo_pjan
 fr_LU.title	real	hand-written
 geo.DE.address	real, invented	real place and postal code from GeoNames and real street from OpenStreetMap; the house number is invented
@@ -589,6 +666,17 @@ hr_HR.person.first	real	a language model's recall of names common in Croatia, no
 hr_HR.person.last	real	a language model's recall of names common in Croatia, not checked against a register
 hr_HR.person.prefix	real	the Act on Academic and Professional Titles and Academic Degrees
 hr_HR.person.sex	real	Eurostat's table demo_pjan
+hr_HR.phone	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-fixed	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-fixed.e164	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-fixed.international	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-fixed.national	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-fixed.national-number	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-mobile	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-mobile.e164	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-mobile.international	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-mobile.national	valid	HAKOM's numbering plan of 2023
+hr_HR.phone-mobile.national-number	valid	HAKOM's numbering plan of 2023
 hr_HR.sex	real	Eurostat's table demo_pjan
 hr_HR.title	real	the Act on Academic and Professional Titles and Academic Degrees
 hu_HU.first-name	real	the Hungarian Central Statistical Office's top 50 boys' and girls' names of 2025; for every other name a language model's recall, not checked against a register
@@ -600,6 +688,17 @@ hu_HU.person.prefix	real	hand-written
 hu_HU.person.sex	real	Eurostat's table demo_pjan
 hu_HU.personal-identification-number	valid	the check digit; no test series is published
 hu_HU.personal-identification-number.birth	invented	the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly
+hu_HU.phone	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-fixed	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-fixed.e164	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-fixed.international	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-fixed.national	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-fixed.national-number	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-mobile	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-mobile.e164	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-mobile.international	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-mobile.national	valid	NMHH decree 14/2020, annex 1
+hu_HU.phone-mobile.national-number	valid	NMHH decree 14/2020, annex 1
 hu_HU.sex	real	Eurostat's table demo_pjan
 hu_HU.sex-digit	valid	the check digit; no test series is published
 hu_HU.title	real	hand-written
@@ -612,6 +711,17 @@ is_IS.person.first	real	Statistics Iceland's tables MAN11101 and MAN11111, the c
 is_IS.person.last	real	a language model's recall of last names ending in son or dóttir, not checked against a register
 is_IS.person.prefix	real	hand-written
 is_IS.person.sex	real	Eurostat's table demo_pjan
+is_IS.phone	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-fixed	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-fixed.e164	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-fixed.international	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-fixed.national	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-fixed.national-number	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-mobile	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-mobile.e164	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-mobile.international	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-mobile.national	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
+is_IS.phone-mobile.national-number	valid	Fjarskiptastofa's rules 960/2023 and its allocated numbers
 is_IS.sex	real	Eurostat's table demo_pjan
 is_IS.title	real	hand-written
 it_IT.codice-fiscale	valid	the check letter; no test series is published
@@ -623,6 +733,17 @@ it_IT.person.first	real	a language model's recall of names common in Italy, not 
 it_IT.person.last	real	a language model's recall of names common in Italy, not checked against a register
 it_IT.person.prefix	real	hand-written
 it_IT.person.sex	real	Eurostat's table demo_pjan
+it_IT.phone	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-fixed	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-fixed.e164	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-fixed.international	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-fixed.national	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-fixed.national-number	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-mobile	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-mobile.e164	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-mobile.international	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-mobile.national	valid	AGCOM's numbering plan and its area codes
+it_IT.phone-mobile.national-number	valid	AGCOM's numbering plan and its area codes
 it_IT.sex	real	Eurostat's table demo_pjan
 it_IT.sex-digit	valid	the check letter; no test series is published
 it_IT.title	real	hand-written
@@ -635,6 +756,17 @@ kl_GL.person.first	real	Statistics Greenland's table NAXT5
 kl_GL.person.last	real	Statistics Greenland's table NAXT1
 kl_GL.person.prefix	real	hand-written
 kl_GL.person.sex	real	Statistics Greenland's table BEXSTA
+kl_GL.phone	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-fixed	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-fixed.e164	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-fixed.international	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-fixed.national	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-fixed.national-number	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-mobile	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-mobile.e164	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-mobile.international	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-mobile.national	valid	Tele-Post's numbering plan, published by the ITU
+kl_GL.phone-mobile.national-number	valid	Tele-Post's numbering plan, published by the ITU
 kl_GL.sex	real	Statistics Greenland's table BEXSTA
 kl_GL.title	real	hand-written
 lt_LT.address	real, invented	real locality, postal code and street from the Address Register; the house number is invented
@@ -844,6 +976,17 @@ nl_BE.person.first	real	Statbel's first names of the population by municipality
 nl_BE.person.last	real	Statbel's table of the commonest family names
 nl_BE.person.prefix	real	hand-written
 nl_BE.person.sex	real	Eurostat's table demo_pjan
+nl_BE.phone	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-fixed	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-fixed.e164	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-fixed.international	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-fixed.national	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-fixed.national-number	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-mobile	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-mobile.e164	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-mobile.international	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-mobile.national	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
+nl_BE.phone-mobile.national-number	valid	the Royal Decree of 27 April 2007 and BIPT's numbering plan
 nl_BE.sex	real	Eurostat's table demo_pjan
 nl_BE.sex-digit	valid	the check digits; no test series is published
 nl_BE.title	real	hand-written

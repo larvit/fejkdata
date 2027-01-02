@@ -4,6 +4,9 @@
 		"el_CY.identity-card-number": {"paths":[""]},
 		"el_CY.last-name": {"parent":"sex","paths":["","count","name","sex"]},
 		"el_CY.person": {"paths":["","first","last","prefix","sex"]},
+		"el_CY.phone": {"paths":["","international","national"]},
+		"el_CY.phone-fixed": {"paths":["","e164","international","national","national-number"]},
+		"el_CY.phone-mobile": {"paths":["","e164","international","national","national-number"]},
 		"el_CY.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","last-name","last-name.count","last-name.name","last-name.sex","name"]},
 		"el_CY.title": {"paths":["","name","share"]}
 	},
