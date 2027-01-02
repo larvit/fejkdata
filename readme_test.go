@@ -1239,7 +1239,12 @@ func TestReadmeFunctionsTableGivesEachBuiltinARowOfItsOwn(t *testing.T) {
 
 func TestReadmeStatesTheDateOperandRuleOnce(t *testing.T) {
 	src := readme(t)
-	readmeSection(t, src, "### Date operands")
+	section := readmeSection(t, src, "### Date operands")
+	for _, fact := range []string{"`YYYYMMDD`", "1800 to 2099", "`date` call between fixed days", "`date` call counted from today", "`born` call", "1880 to 2053"} {
+		if !strings.Contains(strings.Join(strings.Fields(section), " "), fact) {
+			t.Errorf("README's Date operands does not state %q", fact)
+		}
+	}
 	rows := 0
 	for _, call := range Builtins() {
 		name, _, _ := strings.Cut(call, "(")
