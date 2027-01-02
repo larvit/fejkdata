@@ -1443,27 +1443,27 @@ Where a value mixes kinds, its source says which part is which. An example is a 
 [`data-listing/paths.json`](data-listing/paths.json) is the same list for programs, with `path`, `kind` (an
 array), `example` (not cut) and `source` for each path.
 
-A locale's line lists its person, address, national id, company and phone paths; each locale but `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `es_ES`, `fo_FO`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL`, `mt_MT`, `nl_BE`, `nl_NL`, `pt_PT`, `ro_RO`, `sk_SK` and `sl_SI` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. Bound to a name, such a number also reads `international`, `e164` and `national-number`. `e164` is the international form without its spaces, such as `+462397102`. `national-number` is the digits after the country code, with no trunk prefix, such as `2397102`. A `geo` line lists the
+A locale's line lists its person, address, national id, company and phone paths; each locale but `es_ES`, `fo_FO`, `mt_MT`, `nl_NL`, `pt_PT`, `ro_RO`, `sk_SK` and `sl_SI` also has `phone-mobile` and `phone-fixed`, which draw a mobile and a fixed number. Bound to a name, such a number also reads `international`, `e164` and `national-number`. `e164` is the international form without its spaces, such as `+462397102`. `national-number` is the digits after the country code, with no trunk prefix, such as `2397102`. A `geo` line lists the
 places of one country, from region down to street, and `misc` holds what every locale shares.
 
 The main paths of each module:
 
-- `bg_BG`: `bg_BG.person`, `bg_BG.egn`.
-- `cs_CZ`: `cs_CZ.person`, `cs_CZ.rodne-cislo`.
+- `bg_BG`: `bg_BG.person`, `bg_BG.egn`, `bg_BG.phone`.
+- `cs_CZ`: `cs_CZ.person`, `cs_CZ.rodne-cislo`, `cs_CZ.phone`.
 - `da_DK`: `da_DK.person`, `da_DK.address`, `da_DK.cpr`, `da_DK.company`, `da_DK.phone`.
-- `de_AT`: `de_AT.person`, `de_AT.social-insurance-number`.
+- `de_AT`: `de_AT.person`, `de_AT.social-insurance-number`, `de_AT.phone`.
 - `de_DE`: `de_DE.person`, `de_DE.address`, `de_DE.steuer-id`, `de_DE.company`, `de_DE.phone`.
-- `el_CY`: `el_CY.person`, `el_CY.identity-card-number`.
-- `el_GR`: `el_GR.person`, `el_GR.amka`.
+- `el_CY`: `el_CY.person`, `el_CY.identity-card-number`, `el_CY.phone`.
+- `el_GR`: `el_GR.person`, `el_GR.amka`, `el_GR.phone`.
 - `en_GB`: `en_GB.person`, `en_GB.national-insurance-number`, `en_GB.phone`.
-- `en_IE`: `en_IE.person`, `en_IE.pps-number`.
+- `en_IE`: `en_IE.person`, `en_IE.pps-number`, `en_IE.phone`.
 - `en_US`: `en_US.person`, `en_US.address`, `en_US.ssn`, `en_US.company`, `en_US.phone`.
 - `es_ES`: `es_ES.person`, `es_ES.dni`.
 - `et_EE`: `et_EE.person`, `et_EE.address`, `et_EE.isikukood`, `et_EE.company`, `et_EE.phone`.
 - `fi_FI`: `fi_FI.person`, `fi_FI.address`, `fi_FI.henkilotunnus`, `fi_FI.company`, `fi_FI.phone`.
 - `fo_FO`: `fo_FO.person`, `fo_FO.ptal`.
 - `fr_FR`: `fr_FR.person`, `fr_FR.address`, `fr_FR.nir`, `fr_FR.company`, `fr_FR.phone`.
-- `fr_LU`: `fr_LU.person`, `fr_LU.national-identification-number`.
+- `fr_LU`: `fr_LU.person`, `fr_LU.national-identification-number`, `fr_LU.phone`.
 - `geo.DE`: `geo.DE.region`, `geo.DE.locality`, `geo.DE.postal-code`, `geo.DE.street`.
 - `geo.DK`: `geo.DK.region`, `geo.DK.locality`, `geo.DK.postal-code`, `geo.DK.street`.
 - `geo.EE`: `geo.EE.region`, `geo.EE.locality`, `geo.EE.postal-code`, `geo.EE.street`.
@@ -1474,17 +1474,17 @@ The main paths of each module:
 - `geo.NO`: `geo.NO.region`, `geo.NO.locality`, `geo.NO.postal-code`, `geo.NO.street`.
 - `geo.SE`: `geo.SE.region`, `geo.SE.locality`, `geo.SE.postal-code`, `geo.SE.street`.
 - `geo.US`: `geo.US.region`, `geo.US.locality`, `geo.US.postal-code`, `geo.US.street`.
-- `hr_HR`: `hr_HR.person`, `hr_HR.oib`.
-- `hu_HU`: `hu_HU.person`, `hu_HU.personal-identification-number`.
-- `is_IS`: `is_IS.person`, `is_IS.kennitala`.
-- `it_IT`: `it_IT.person`, `it_IT.codice-fiscale`.
-- `kl_GL`: `kl_GL.person`, `kl_GL.cpr`.
+- `hr_HR`: `hr_HR.person`, `hr_HR.oib`, `hr_HR.phone`.
+- `hu_HU`: `hu_HU.person`, `hu_HU.personal-identification-number`, `hu_HU.phone`.
+- `is_IS`: `is_IS.person`, `is_IS.kennitala`, `is_IS.phone`.
+- `it_IT`: `it_IT.person`, `it_IT.codice-fiscale`, `it_IT.phone`.
+- `kl_GL`: `kl_GL.person`, `kl_GL.cpr`, `kl_GL.phone`.
 - `lt_LT`: `lt_LT.person`, `lt_LT.address`, `lt_LT.asmens-kodas`, `lt_LT.company`, `lt_LT.phone`.
 - `lv_LV`: `lv_LV.person`, `lv_LV.address`, `lv_LV.personas-kods`, `lv_LV.company`, `lv_LV.phone`.
 - `misc`: `misc.territory`, `misc.timezone`, `misc.uuid`, `misc.ip`, `misc.creditcard-test`, `misc.iban-test`, `misc.edge-name`, `misc.edge-name-invalid`, `misc.edge-string`, `misc.creditcard-invalid`, `misc.iban-invalid`.
 - `mt_MT`: `mt_MT.person`, `mt_MT.identity-card-number`.
 - `nb_NO`: `nb_NO.person`, `nb_NO.address`, `nb_NO.fodselsnummer`, `nb_NO.company`, `nb_NO.phone`.
-- `nl_BE`: `nl_BE.person`, `nl_BE.national-register-number`.
+- `nl_BE`: `nl_BE.person`, `nl_BE.national-register-number`, `nl_BE.phone`.
 - `nl_NL`: `nl_NL.person`, `nl_NL.bsn`.
 - `nn_NO`: `nn_NO.person`, `nn_NO.address`, `nn_NO.fodselsnummer`, `nn_NO.company`, `nn_NO.phone`.
 - `pl_PL`: `pl_PL.person`, `pl_PL.pesel`.
@@ -1504,34 +1504,34 @@ neighbouring postort, or beside another street's postal code.
 
 | Folder | Page | Sections |
 |---|---|---|
-| `bg_BG` | [Bulgarian](docs/locales/bg_BG.md) | Bulgarian names; Bulgarian EGN |
-| `cs_CZ` | [Czech](docs/locales/cs_CZ.md) | Czech names; Czech rodné číslo |
+| `bg_BG` | [Bulgarian](docs/locales/bg_BG.md) | Bulgarian names; Bulgarian EGN; Bulgarian phone numbers |
+| `cs_CZ` | [Czech](docs/locales/cs_CZ.md) | Czech names; Czech rodné číslo; Czech phone numbers |
 | `da_DK` | [Danish](docs/locales/da_DK.md) | CPR number; CPR number matched to a sex; Danish companies; Danish dates and emails; Danish phone numbers; Danish words |
-| `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers |
+| `de_AT` | [Austrian German](docs/locales/de_AT.md) | Austrian names; Austrian social insurance numbers; Austrian phone numbers |
 | `de_DE` | [German](docs/locales/de_DE.md) | Steuer-ID; German companies; German dates and emails; German phone numbers; German words |
-| `el_CY` | [Cypriot Greek](docs/locales/el_CY.md) | Cypriot Greek names; Cypriot identity card number |
-| `el_GR` | [Greek](docs/locales/el_GR.md) | Greek names; Greek AMKA |
+| `el_CY` | [Cypriot Greek](docs/locales/el_CY.md) | Cypriot Greek names; Cypriot identity card number; Cypriot phone numbers |
+| `el_GR` | [Greek](docs/locales/el_GR.md) | Greek names; Greek AMKA; Greek phone numbers |
 | `en_GB` | [British English](docs/locales/en_GB.md) | British names; British national insurance number; British phone numbers |
-| `en_IE` | [Irish English](docs/locales/en_IE.md) | Irish names; Irish PPS number |
+| `en_IE` | [Irish English](docs/locales/en_IE.md) | Irish names; Irish PPS number; Irish phone numbers |
 | `en_US` | [US English](docs/locales/en_US.md) | English words; Social Security numbers, ITINs and EINs; ABA routing numbers; US last names; US phone numbers |
 | `es_ES` | [Spanish](docs/locales/es_ES.md) | Spanish names; Spanish DNI |
 | `et_EE` | [Estonian](docs/locales/et_EE.md) | Estonian companies; Estonian dates and emails; Estonian phone numbers; Estonian words |
 | `fi_FI` | [Finnish](docs/locales/fi_FI.md) | Finnish companies; Finnish dates and emails; Finnish phone numbers; Finnish words; Henkilötunnus; Henkilötunnus matched to a sex; Henkilötunnus of the issued range |
 | `fo_FO` | [Faroese](docs/locales/fo_FO.md) | Faroese names; Faroese P-tals |
 | `fr_FR` | [French](docs/locales/fr_FR.md) | NIR; French companies; French dates and emails; French phone numbers; French words |
-| `fr_LU` | [Luxembourg French](docs/locales/fr_LU.md) | Luxembourg names; Luxembourg national identification numbers |
+| `fr_LU` | [Luxembourg French](docs/locales/fr_LU.md) | Luxembourg names; Luxembourg national identification numbers; Luxembourg phone numbers |
 | `geo` | [Places](docs/locales/geo.md) | Across countries; Danish places; Estonian places; Finnish places; French places; German places; Latvian places; Lithuanian places; Norwegian places; Swedish places; US places |
-| `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names; Croatian OIB |
-| `hu_HU` | [Hungarian](docs/locales/hu_HU.md) | Hungarian names; Hungarian personal identification number |
-| `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names; Icelandic kennitölur |
-| `it_IT` | [Italian](docs/locales/it_IT.md) | Italian names; Italian codice fiscale |
-| `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number |
+| `hr_HR` | [Croatian](docs/locales/hr_HR.md) | Croatian names; Croatian OIB; Croatian phone numbers |
+| `hu_HU` | [Hungarian](docs/locales/hu_HU.md) | Hungarian names; Hungarian personal identification number; Hungarian phone numbers |
+| `is_IS` | [Icelandic](docs/locales/is_IS.md) | Icelandic last names; Icelandic kennitölur; Icelandic phone numbers |
+| `it_IT` | [Italian](docs/locales/it_IT.md) | Italian names; Italian codice fiscale; Italian phone numbers |
+| `kl_GL` | [Greenlandic](docs/locales/kl_GL.md) | CPR number; Greenlandic phone numbers |
 | `lt_LT` | [Lithuanian](docs/locales/lt_LT.md) | Lithuanian companies; Lithuanian dates and emails; Lithuanian phone numbers; Lithuanian words |
 | `lv_LV` | [Latvian](docs/locales/lv_LV.md) | Latvian companies; Latvian dates and emails; Latvian phone numbers; Latvian words |
 | `misc` | [Shared by every locale](docs/locales/misc.md) | Credit cards, IBANs and BICs; Invalid IBANs and cards; Names in other scripts; Odd names; Odd strings; Registry tables; Reserved addresses; Securities identifiers; Territories; Time zones |
 | `mt_MT` | [Maltese](docs/locales/mt_MT.md) | Maltese identity card numbers; Maltese names |
 | `nb_NO` | [Norwegian Bokmål](docs/locales/nb_NO.md) | Fødselsnummer; Fødselsnummer matched to a sex; Norwegian companies; Norwegian dates and emails; Norwegian phone numbers; Norwegian words |
-| `nl_BE` | [Flemish Dutch](docs/locales/nl_BE.md) | Belgian national register numbers; Flemish names |
+| `nl_BE` | [Flemish Dutch](docs/locales/nl_BE.md) | Belgian national register numbers; Flemish names; Belgian phone numbers |
 | `nl_NL` | [Dutch](docs/locales/nl_NL.md) | Dutch citizen service numbers; Dutch names |
 | `nn_NO` | [Norwegian Nynorsk](docs/locales/nn_NO.md) | Persons, ids, contact details and companies; Nynorsk months, weekdays and titles; Nynorsk words |
 | `pl_PL` | [Polish](docs/locales/pl_PL.md) | Polish names; Polish PESEL |

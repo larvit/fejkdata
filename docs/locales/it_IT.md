@@ -1,6 +1,6 @@
 # `it_IT`
 
-`it_IT`, Italian, carries `codice-fiscale`, `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `it_IT.sex` is `donna` and `uomo`, and `it_IT.title` is `Dott.`, `Dott.ssa`, `Prof.`, `Prof.ssa`, `Avv.`, `Arch.` and `Ing.`. `{/it_IT.person}` renders e.g. `Emilio Zito`.
+`it_IT`, Italian, carries `codice-fiscale`, `first-name`, `last-name`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `sex`, `sex-digit` and `title`. `it_IT.sex` is `donna` and `uomo`, and `it_IT.title` is `Dott.`, `Dott.ssa`, `Prof.`, `Prof.ssa`, `Avv.`, `Arch.` and `Ing.`. `{/it_IT.person}` renders e.g. `Emilio Zito`.
 
 ## Italian names
 
@@ -28,3 +28,13 @@ A code drawn here may be a living person's. No issuer was found to publish a ser
 ```
 
 Renders e.g. `Katia Battaglia, XVHPVH82M48I705N`.
+
+## Italian phone numbers
+
+`it_IT.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `312 345 6789` for a mobile and `011 123 4567` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code, such as `+39 312 345 6789`.
+
+Italy has no trunk prefix: the 0 of a fixed number is part of it, also after `+39`. A mobile number starts 32 to 39. A fixed number is in Milan, such as `02 2345 6789`, in Rome, starting `06`, or in one of the 28 other area codes, such as Turin's `011`. fejkdata never draws a 6 after `06`, which keeps clear of the Vatican's `06 698`. These are ranges of the communications authority AGCOM's [numbering plan](https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf), delibera 8/15/CIR as amended, and of the area codes it [told the ITU of](https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf) in 2012.
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`it_IT.phone-mobile` draws a mobile number and `it_IT.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+393123456789`, and `national-number`, such as `3123456789`, as the [README](../../README.md#every-shipped-path) defines them.

@@ -1,6 +1,6 @@
 # `de_AT`
 
-`de_AT`, Austrian German, carries `first-name`, `last-name`, `person`, `sex`, `social-insurance-number` and `title`. `de_AT.sex` is `Frau` and `Mann`, and `de_AT.title` is `Dr.`, `Mag.`, `Ing.`, `Dipl.-Ing.` and `Prof.`, drawn whatever the sex. `{/de_AT.person}` renders e.g. `Emilia Jandl`.
+`de_AT`, Austrian German, carries `first-name`, `last-name`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `sex`, `social-insurance-number` and `title`. `de_AT.sex` is `Frau` and `Mann`, and `de_AT.title` is `Dr.`, `Mag.`, `Ing.`, `Dipl.-Ing.` and `Prof.`, drawn whatever the sex. `{/de_AT.person}` renders e.g. `Emilia Jandl`.
 
 ## Austrian names
 
@@ -21,3 +21,13 @@ A number drawn here may be a living person's. No publisher of the number was fou
 The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Austria on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
 
 `{socialinsurancenumber(d)}` prints a complete social insurance number from the day of birth that `d` reads, written `YYYYMMDD`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`. Where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no number. `{/de_AT.social-insurance-number.birth as b}{b} {socialinsurancenumber(b)}` prints the birth date beside its number, such as `19380409 7869090438`.
+
+## Austrian phone numbers
+
+`de_AT.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `0664 1234567` for a mobile and `0316 123456` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code and without the trunk prefix, such as `+43 664 1234567`.
+
+A mobile number starts `0650` to `0653`, `0655`, `0657`, `0659`, `0660`, `0661` or `0663` to `0699`, with seven more digits, though the plan allows up to nine. A fixed number is Vienna's `01` with seven digits, such as `01 2345678`, or one of nine other area codes with six. fejkdata draws only codes whose number lengths section 50 states, each as often as another, and starts the number after the code with 2 to 9. These are the ranges of sections 50 and 61 of the [Kommunikationsparameter-, Entgelt- und Mehrwertdiensteverordnung 2009](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20006383) (KEM-V 2009).
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`de_AT.phone-mobile` draws a mobile number and `de_AT.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+436641234567`, and `national-number`, such as `6641234567`, as the [README](../../README.md#every-shipped-path) defines them.

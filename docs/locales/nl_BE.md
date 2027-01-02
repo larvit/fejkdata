@@ -1,6 +1,6 @@
 # `nl_BE`
 
-`nl_BE`, Flemish Dutch, carries `first-name`, `last-name`, `national-register-number`, `person`, `sex`, `sex-digit` and `title`. `nl_BE.sex` is `vrouw` and `man`, and `nl_BE.title` is `Dr.`, `Ir.`, `Mr.` and `Prof.`, drawn whatever the sex. `{/nl_BE.person}` renders e.g. `Georges Zutterman`.
+`nl_BE`, Flemish Dutch, carries `first-name`, `last-name`, `national-register-number`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `sex`, `sex-digit` and `title`. `nl_BE.sex` is `vrouw` and `man`, and `nl_BE.title` is `Dr.`, `Ir.`, `Mr.` and `Prof.`, drawn whatever the sex. `{/nl_BE.person}` renders e.g. `Georges Zutterman`.
 
 ## Belgian national register numbers
 
@@ -28,3 +28,13 @@ Renders e.g. `Charlotte Diallo, 62101423439`.
 `nl_BE.sex` carries Belgium's whole population on 1 January 2025 from Eurostat's table `demo_pjan`, so its counts are Belgium's, not Flanders'.
 
 A program showing the names credits "Source: Statbel", links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and says the data was changed: the first names are summed per name and sex over the municipalities, and the family names are cut to the Flemish Region's column. A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
+
+## Belgian phone numbers
+
+`nl_BE.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `0471 23 45 67` for a mobile and `015 45 18 25` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code and without the trunk prefix, such as `+32 471 23 45 67`.
+
+A mobile number starts `047`, `049` or `0483` to `0489`. A fixed number starts with the area code `02`, `03`, `04`, `09` or a two-digit one, and reads like `02 152 45 62` after a one-digit code. Each area code is drawn as often as another, and after `02`, `03`, `04`, `09` and `080` only the digits the plan allots to that area. These are the ranges of the Royal Decree of 27 April 2007 on the national numbering space, as amended, and of BIPT's [Belgian Numbering Plan](https://www.bipt.be/users/publication/national-numbering-plan) status of 1 December 2026.
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`nl_BE.phone-mobile` draws a mobile number and `nl_BE.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+32471234567`, and `national-number`, such as `471234567`, as the [README](../../README.md#every-shipped-path) defines them.

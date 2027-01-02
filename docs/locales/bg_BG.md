@@ -1,6 +1,6 @@
 # `bg_BG`
 
-`bg_BG`, Bulgarian, carries `egn`, `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `bg_BG.sex` is `жена` and `мъж`, and `bg_BG.title` is `д-р`, `проф.` and `доц.`, drawn whatever the sex. `{/bg_BG.person}` renders e.g. `Георги Иванов`.
+`bg_BG`, Bulgarian, carries `egn`, `first-name`, `last-name`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `sex`, `sex-digit` and `title`. `bg_BG.sex` is `жена` and `мъж`, and `bg_BG.title` is `д-р`, `проф.` and `доц.`, drawn whatever the sex. `{/bg_BG.person}` renders e.g. `Георги Иванов`.
 
 ## Bulgarian names
 
@@ -28,3 +28,13 @@ A number drawn here may be a living person's. No issuer was found to publish a s
 ```
 
 Renders e.g. `Рашко Спасов, 0452131660`.
+
+## Bulgarian phone numbers
+
+`bg_BG.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `087 123 4567` for a mobile and `032 123 456` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code and without the trunk prefix, such as `+359 87 123 4567`.
+
+A mobile number starts `087`, `088` or `089`. A fixed number is Sofia's `02` with seven digits, such as `02 949 2973`, or a two-digit area code with six. fejkdata draws each area code as often as another and starts the number after it with 2 to 9. These are the ranges of the National Numbering Plan of the Communications Regulation Commission, [decision 91 of 29 January 2009](https://lex.bg/bg/laws/ldoc/2135619546), as amended.
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`bg_BG.phone-mobile` draws a mobile number and `bg_BG.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+359871234567`, and `national-number`, such as `871234567`, as the [README](../../README.md#every-shipped-path) defines them.

@@ -7,6 +7,10 @@ with its replacement, and each removed path, column or flag.
 
 ## Unreleased
 
+### Added
+
+- `bg_BG`, `cs_CZ`, `de_AT`, `el_CY`, `el_GR`, `en_IE`, `fr_LU`, `hr_HR`, `hu_HU`, `is_IS`, `it_IT`, `kl_GL` and `nl_BE` now have phone numbers, in `phone`, `phone-mobile` and `phone-fixed`. They are drawn from each country's numbering plan, so a number may be a real subscriber's. The `en_IE` numbers lie in ranges kept for drama
+
 ### Fixed
 
 - Under a name, `{c..country.mayor}` and then `{c..country.mayor.name}` now read the same row. This applies where the first token prints a whole row below a step up with `..`, and the second prints one cell of it. The `..` may stand in the tokens or in the name's own path, as in `{/city..country as c}{c.mayor} {c.mayor.name}`. Take a `city` and a `mayor` table that both have `country` as parent and `"format":"{name}"`. `{/city as c}{c..country.mayor} {c..country.mayor.name}` stopped with an internal error, and now prints a mayor's name twice. `{/city[OSL] as c}{c..country.city} {c..country.city.name}` printed `Oslo Oslo` each time, and now prints the name of any city in Oslo's country twice.
