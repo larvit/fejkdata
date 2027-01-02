@@ -16,7 +16,6 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | 0.11.0 |  |  | **Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.** | 4 | 2 | 2 | 6 | 6 | code health by 8, process health by 3 | 52.5 |
-| 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | owner | **Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 29.5 |
 | 01a2849b-6c74-7780-9cc0-e5e68f2e9e93 | 0.11.0 |  |  | **Add `is_IS.phone`, drawn from Iceland's numbering plan.** | 1 | 2 | 1 | 2 | 2 | 1 by 1, 3.1 by 3 | 26.8 |
@@ -404,17 +403,6 @@ Quality holds when:
 - the scoring run after it shows no dimension lower.
 
 Item 01a28065-4b67-7553-bb0f-979c3dc8e829 asks to rebuild the planning of a unique column's draws, which this removes in part: cut what is gone from its detail. Item 01a2a54a-f94a-7353-bade-91ea55180f2d asks for a warning from the code this touches: drop it if the warning no longer has a place. The person was told it likely goes.
-
-### 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0. Lower the reading cost of the files a chunk reads most before its first commit.
-
-`reading-cost` reported `Rising` on 2026-12-24: the last 5 chunks' median is 193014 new input tokens before their first commit, the 5 before them 107328. Read most over those 5, in opens and searches: `internal/engine/fence/unique.go` 44, `README.md` 36, `CHANGELOG.md` 23, `uniquerows.go` 20, `run.go` 16, `unique_pool_count_test.go` 15, `internal/engine/fence/given.go` 13, `unique_column_test.go` 11, `docs/decisions.md` 9, `internal/engine/record.go` 8.
-
-The release review of 0.10.0 has since moved the counting in `unique.go`, and all of `given.go`, to `internal/engine/pool/`, cut into smaller files, so run `reading-cost` again before choosing what to cut. Make each comprehension place this touches (`larv-review places`) easier to read. The chunk that ships this runs `reading-cost --reset`.
-
-Touches:
-- `internal/engine/pool/given.go`
-- `uniquerows.go`
-- `run.go`
 
 ### 01a28065-4b67-7553-bb0f-979c3dc8e829. Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.
 
