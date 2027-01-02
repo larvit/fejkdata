@@ -23,8 +23,9 @@ fejkdata draws the year of birth by Statistics Estonia's counts of people under 
 000, the one number outside the range, is left out. A fixture of some ten thousand rows starts to repeat a code, and a
 `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Statistics Estonia".
 
-`{isikukood(x,d)}` prints a whole code, since its first digit depends on the date that follows. The template below binds
-the sex as `s` and the `birth` field of `et_EE.isikukood`, a day written `YYYYMMDD`, as `b`. The call's operands are the digit of
+`{isikukood(x,d)}` prints a whole code, since its first digit depends on the date that follows.
+[Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no code. The template below binds the
+sex as `s` and the `birth` field of `et_EE.isikukood`, a day written `YYYYMMDD`, as `b`. The call's operands are the digit of
 `et_EE.sex-digit` under `s`, and `b`:
 
 ```json

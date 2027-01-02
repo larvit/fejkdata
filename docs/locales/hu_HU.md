@@ -20,7 +20,7 @@ Every other first name, and every last name, is a language model's recall of nam
 
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `hu_HU.personal-identification-number` draws valid numbers for people born in the last hundred years, weighted by age band. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Hungary on 1 January 2025 (table `demo_pjan`). fejkdata draws the serial number evenly, from 000 to 999, and leaves out each one that would make the remainder 10. The weights' credit reads "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 3 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-`{personalidentificationnumber(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. `hu_HU.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `hu_HU.personal-identification-number`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
+`{personalidentificationnumber(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number. `hu_HU.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `hu_HU.personal-identification-number`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
 
 ```json
 { "format": "{last} {first}, {number}",
