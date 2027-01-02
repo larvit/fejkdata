@@ -8,21 +8,22 @@ import (
 	"github.com/larvit/fejkdata/internal/invariant"
 )
 
-// readUnder reads a, a read of t, once per pick where env.pick keeps it, and is false where no
-// pick keeps it. The load placed the reads a pick keeps (tree.PickSlots.Place).
+// readUnder reads a, a read of t, once per pick where env.part's pick keeps it, inside the rows of
+// that part, and is false where no pick keeps it. The load placed the reads a pick keeps
+// (tree.PickSlots.Place).
 func readUnder(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read) (readValue, bool) {
-	if env.pick == nil {
+	if env.part.pick == nil {
 		return readValue{}, false
 	}
-	p := env.pick
-	slots, kept := p.named.Slots().Placed(env.pickAt, a)
+	p := env.part.pick
+	slots, kept := p.named.Slots().Placed(env.part.slot, a)
 	if !kept {
 		return readValue{}, false
 	}
 	if d := p.level(tree.LeafSlot(slots)); d.read {
 		return d.value, true
 	}
-	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), slots, env.pickPins)
+	leaf, pins := p.draw(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), slots, env.part.pins)
 	return p.renderAt(s, leaf, pins, tree.LeafSlot(slots), env), true
 }
 
@@ -154,11 +155,12 @@ func (p *namedPick) readValues(s *drawstate.State, env renderEnv, v *tree.ValueD
 	return readValue{text: strings.Join(p.drawn, v.Sep())}
 }
 
-// readPath draws a's path under p and renders its leaf. A read of a field stays in the category,
-// and renders in the frames the reader holds. A read of another category renders in the frames p
-// keeps for it, so every read through p sees one pick of each name that category binds:
-// {a.street} and {a.postal-code} in sv_SE.address read one pick of the name l that
-// geo.SE.address binds.
+// readPath draws a's path under p and renders its leaf. The path starts at the name's target, so it
+// draws inside p's own rows, while a read inside a part of p draws inside that part's (readUnder).
+// A read of a field stays in the category, and renders in the frames the reader holds. A read of
+// another category renders in the frames p keeps for it, so every read through p sees one pick of
+// each name that category binds: {a.street} and {a.postal-code} in sv_SE.address read one pick of
+// the name l that geo.SE.address binds.
 func (p *namedPick) readPath(s *drawstate.State, env renderEnv, a tree.Read) readValue {
 	leaf, pins := p.draw(s, a.Named().Target().Start(), a.Steps(), a.Slots(), &p.pins)
 	if !a.Named().BindsField() {
@@ -182,7 +184,7 @@ func (p *namedPick) draw(s *drawstate.State, start tree.Node, steps []tree.PathS
 // it rendered.
 func (p *namedPick) renderAt(s *drawstate.State, leaf tree.Node, pins *tree.Pins, slot int, env renderEnv) readValue {
 	env = env.at(leaf, pins)
-	env.pick, env.pickAt, env.pickPins = p, slot, pins
+	env.part = pickPart{pick: p, slot: slot, pins: pins}
 	d := p.level(slot)
 	start := len(s.Text)
 	d.value, d.read = renderLeaf(s, leaf, env).owned(s, start), true

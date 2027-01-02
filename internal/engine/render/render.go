@@ -168,8 +168,8 @@ func readField(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read)
 func readSibling(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read) readValue {
 	// A fresh read leaves the pick, and that is what makes every {…} draw afresh (goal 5.2): no
 	// read below this one finds a value the pick kept. Left in the pick, a read nested in this one
-	// would be looked up at env.pickAt and share a value with another node placed there.
-	env.pick = nil
+	// would be looked up at env.part.slot and share a value with another node placed there.
+	env.part = pickPart{}
 	leaf := drawSibling(s, t.StartOf(a.Head(), t.Refs()), a.Steps())
 	return renderLeaf(s, leaf, env)
 }
@@ -178,7 +178,7 @@ func readSibling(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Rea
 func readReference(s *drawstate.State, t *tree.Template, env renderEnv, a tree.Read) readValue {
 	var pins tree.Pins
 	leaf, leafPins := drawFresh(s, t.StartOf(a.Head(), t.Refs()), a.Steps(), &pins)
-	env.frames, env.pick = freshFrames(scopeAround(leaf)), nil
+	env.frames, env.part = freshFrames(scopeAround(leaf)), pickPart{}
 	return renderLeaf(s, leaf, env.at(leaf, leafPins))
 }
 
