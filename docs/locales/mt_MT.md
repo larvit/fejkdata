@@ -18,7 +18,7 @@ A Maltese family name is the same for a woman and a man, so `last-name` has no s
 
 A number drawn here may be a living person's: Identità was not found to publish a series for tests or one it never issues. `mt_MT.identity-card-number` draws valid numbers for people born in the last hundred years, weighted by age band, on Malta or Gozo by the island's share of the people. The weights are Eurostat's counts for Malta on 1 January 2025 (tables `demo_pjan` and `demo_r_pjanaggr3`). A program showing the islands or birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table and https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table, 16 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-`{identitycardnumber(x,d)}` prints a number for the island `x` reads, `Malta` or `Gozo`, and the day `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number. For example:
+`{identitycardnumber(x,d)}` prints a number for the island `x` reads, `Malta` or `Gozo`, and the day `d` reads, written `YYYYMMDD`:
 
 ```json
 { "format": "{identitycardnumber(island,birth)}",
@@ -27,3 +27,5 @@ A number drawn here may be a living person's: Identità was not found to publish
 ```
 
 Renders e.g. `0123468G`.
+
+[Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number.
