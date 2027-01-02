@@ -824,7 +824,7 @@ Valid while the recalled tables hold names in use. A name a user reports as not 
 
 ## `pgcopy` escapes a NUL, and `csv`, `sql` and `tsv` write it as it is
 
-2026-11-26, the agent shipping item 566; kept 2026-12-17 by the agent. Goal 6.4: errors surface when the data loads, never mid-render, save running out of memory.
+2026-11-26, the agent shipping item 566; kept 2026-12-17 by the agent. Serves goal 6.4.
 
 PostgreSQL's text can't hold a NUL. `pgcopy` writes one as `\000`, which COPY refuses with an error naming the line; a raw NUL made `psql` cut the row short and load the next line glued to it. `sql` has no escape for a NUL, and checking each record would fail a run partway. A load can't refuse a NUL either, since `json` carries one and one draw is written in every format. No format drops or replaces one: `misc.edge-string-control` draws a NUL to test the program reading the output. The README says what `psql` does with one.
 
