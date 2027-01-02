@@ -233,8 +233,8 @@ func nameDraw(reads []nameRead) []tree.RowPick {
 	return nil
 }
 
-// rowPicks is a pick for each row of g.held a draw can pick, by the odds a draw down d, the name's
-// draw of its row, picks it or a row under it. It sets g.held, and is nil where the load takes no
+// rowPicks is a pick for each row of g.rowTable a draw can pick, by the odds a draw down d, the name's
+// draw of its row, picks it or a row under it. It sets g.rowTable, and is nil where the load takes no
 // row as given: where two of reads drawTogether past the name's row, where no table's row leaves
 // the reads nothing to share, where a run wrote the name's table, where the counts under the rows
 // don't add up, and where the rows are more than budget.
@@ -242,8 +242,8 @@ func (g *given) rowPicks(reads []nameRead, d descent, budget int) []pick {
 	if drawTogether(reads, g.drawn) {
 		return nil
 	}
-	g.held = g.tableHeld(reads)
-	if g.held == nil || g.from.Owner().RunWrote() || !g.addsUp(reads, d) {
+	g.rowTable = g.rowTableFor(reads)
+	if g.rowTable == nil || g.from.Owner().RunWrote() || !g.addsUp(reads, d) {
 		return nil
 	}
 	weights, bounds := g.heldWeights(d)
@@ -253,20 +253,20 @@ func (g *given) rowPicks(reads []nameRead, d descent, budget int) []pick {
 	return weightedPicks(weights, budget)
 }
 
-// addsUp is whether the counts of reads under each row of g.held add up to what a draw prints,
+// addsUp is whether the counts of reads under each row of g.rowTable add up to what a draw prints,
 // where d is how the name draws its row. The counts are added as those of values that differ from
-// row to row. That holds where one of reads prints from the held row or a row under it, and not
+// row to row. That holds where one of reads prints from the given row or a row under it, and not
 // where every read steps above it, since two rows under one parent row then print the same values.
-// Where g.held is above the name's table, a read of the name's row is counted as a row drawn under
-// the held row by the weights of the name's table. That holds where the name draws its row so, and
+// Where g.rowTable is above the name's table, a read of the name's row is counted as a row drawn under
+// the given row by the weights of the name's table. That holds where the name draws its row so, and
 // not where the name binds the parent row of a drawn row, which a draw picks by the weights of the
 // rows under it.
 func (g *given) addsUp(reads []nameRead, d descent) bool {
-	redrawn := !atOrBelow(g.held, g.from) && d.up == 0 && d.first.how != drawnWhole
+	redrawn := !atOrBelow(g.rowTable, g.from) && d.up == 0 && d.first.how != drawnWhole
 	if redrawn && slices.ContainsFunc(reads, g.readsNamesRow) {
 		return false
 	}
-	return slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause && g.printsUnderHeld(read) })
+	return slices.ContainsFunc(reads, func(read nameRead) bool { return !read.inClause && g.printsUnderRow(read) })
 }
 
 // readsNamesRow is whether read prints from the name's row or draws down from it, rather than step
@@ -276,11 +276,11 @@ func (g *given) readsNamesRow(read nameRead) bool {
 	return atOrBelow(table, g.from)
 }
 
-// printsUnderHeld is whether read prints from g.held's row or a row under it: its steps reach that
+// printsUnderRow is whether read prints from g.rowTable's row or a row under it: its steps reach that
 // row, or draw down from it, and never step above it afterwards.
-func (g *given) printsUnderHeld(read nameRead) bool {
+func (g *given) printsUnderRow(read nameRead) bool {
 	table, rest := g.rowAfter(read)
-	depth := table.GenerationsBelow(g.held)
+	depth := table.GenerationsBelow(g.rowTable)
 	for _, p := range rest {
 		if depth < 0 {
 			return false
@@ -301,13 +301,13 @@ func (g *given) rowAfter(read nameRead) (table *tree.Rows, rest []tree.RowPick) 
 	return table, picks[last+1:]
 }
 
-// tableHeld is the table whose row g gives. Two reads that draw down from the name's row print from
+// rowTableFor is the table whose row g gives. Two reads that draw down from the name's row print from
 // one row of each table both pass, so it is the lowest table that two such reads both pass, save a
 // read that weighs as certain beside an earlier one. Where no two do, it is the table of the first
 // row every read prints from: the parent table of the name's where a read steps up to the parent
 // row, and the name's otherwise. It is nil where the tables that two reads both pass aren't on one
 // line.
-func (g *given) tableHeld(reads []nameRead) *tree.Rows {
+func (g *given) rowTableFor(reads []nameRead) *tree.Rows {
 	var down []*tree.Rows
 	held := g.from
 	for i, read := range reads {
@@ -344,15 +344,15 @@ func lowestShared(tables []*tree.Rows) *tree.Rows {
 	return lowest
 }
 
-// heldWeights is the odds a draw picks each row of g.held, or a row under it, where d is how the
+// heldWeights is the odds a draw picks each row of g.rowTable, or a row under it, where d is how the
 // name draws its row.
 func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
-	if atOrBelow(g.held, g.from) {
-		return lineWeights(g.held, descent{up: d.up + g.held.GenerationsBelow(g.from), first: d.first})
+	if atOrBelow(g.rowTable, g.from) {
+		return lineWeights(g.rowTable, descent{up: d.up + g.rowTable.GenerationsBelow(g.from), first: d.first})
 	}
 	under, bounds := lineWeights(g.from, d)
-	ups := g.from.GenerationsBelow(g.held)
-	weights = make([]float64, g.held.Len())
+	ups := g.from.GenerationsBelow(g.rowTable)
+	weights = make([]float64, g.rowTable.Len())
 	for row, w := range under {
 		weights[g.from.AncestorRow(row, ups)] += w
 	}
