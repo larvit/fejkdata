@@ -13,6 +13,19 @@ bg_BG.person.first	string
 bg_BG.person.last	string
 bg_BG.person.prefix	string null
 bg_BG.person.sex	string
+bg_BG.phone	reads bg_BG.phone-fixed bg_BG.phone-mobile
+bg_BG.phone-fixed
+bg_BG.phone-fixed.e164
+bg_BG.phone-fixed.international
+bg_BG.phone-fixed.national
+bg_BG.phone-fixed.national-number
+bg_BG.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+bg_BG.phone-mobile.e164	string
+bg_BG.phone-mobile.international	string
+bg_BG.phone-mobile.national	string
+bg_BG.phone-mobile.national-number	string
+bg_BG.phone.international
+bg_BG.phone.national
 bg_BG.sex	format "{name}"	key code	name name	weight count	columns code name count
 bg_BG.sex-digit	format "{digit}"	parent sex	columns sex digit
 bg_BG.sex-digit.digit	string
@@ -47,6 +60,19 @@ cs_CZ.person.first	string
 cs_CZ.person.last	string
 cs_CZ.person.prefix	string null
 cs_CZ.person.sex	string
+cs_CZ.phone	reads cs_CZ.phone-fixed cs_CZ.phone-mobile
+cs_CZ.phone-fixed	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+cs_CZ.phone-fixed.e164	string
+cs_CZ.phone-fixed.international	string
+cs_CZ.phone-fixed.national	string
+cs_CZ.phone-fixed.national-number	string
+cs_CZ.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+cs_CZ.phone-mobile.e164	string
+cs_CZ.phone-mobile.international	string
+cs_CZ.phone-mobile.national	string
+cs_CZ.phone-mobile.national-number	string
+cs_CZ.phone.international
+cs_CZ.phone.national
 cs_CZ.rodne-cislo	format "{/cs_CZ.sex as s}{rodnecislo(s.sex-digit.digit,birth)}"	reads cs_CZ.sex	columns birth
 cs_CZ.rodne-cislo.birth	string
 cs_CZ.sex	format "{name}"	key code	name name	weight count	columns code name count
@@ -205,6 +231,19 @@ de_AT.person.first	string
 de_AT.person.last	string
 de_AT.person.prefix	string null
 de_AT.person.sex	string
+de_AT.phone	reads de_AT.phone-fixed de_AT.phone-mobile
+de_AT.phone-fixed
+de_AT.phone-fixed.e164
+de_AT.phone-fixed.international
+de_AT.phone-fixed.national
+de_AT.phone-fixed.national-number
+de_AT.phone-mobile	format "{first as a}{second as b}{national}"	columns national international e164 national-number
+de_AT.phone-mobile.e164	string
+de_AT.phone-mobile.international	string
+de_AT.phone-mobile.national	string
+de_AT.phone-mobile.national-number	string
+de_AT.phone.international
+de_AT.phone.national
 de_AT.sex	format "{name}"	key code	name name	weight count	columns code name count
 de_AT.sex.code	string
 de_AT.sex.count	string
@@ -348,6 +387,19 @@ el_CY.person.first	string
 el_CY.person.last	string
 el_CY.person.prefix	string null
 el_CY.person.sex	string
+el_CY.phone	reads el_CY.phone-fixed el_CY.phone-mobile
+el_CY.phone-fixed	format "{first as a}{second as b}{national}"	columns national international e164 national-number
+el_CY.phone-fixed.e164	string
+el_CY.phone-fixed.international	string
+el_CY.phone-fixed.national	string
+el_CY.phone-fixed.national-number	string
+el_CY.phone-mobile	format "{first as a}{second as b}{national}"	columns national international e164 national-number
+el_CY.phone-mobile.e164	string
+el_CY.phone-mobile.international	string
+el_CY.phone-mobile.national	string
+el_CY.phone-mobile.national-number	string
+el_CY.phone.international
+el_CY.phone.national
 el_CY.sex	format "{name}"	key code	name name	weight count	columns code name count
 el_CY.sex.code	string
 el_CY.sex.count	string
@@ -378,6 +430,19 @@ el_GR.person.first	string
 el_GR.person.last	string
 el_GR.person.prefix	string null
 el_GR.person.sex	string
+el_GR.phone	reads el_GR.phone-fixed el_GR.phone-mobile
+el_GR.phone-fixed
+el_GR.phone-fixed.e164
+el_GR.phone-fixed.international
+el_GR.phone-fixed.national
+el_GR.phone-fixed.national-number
+el_GR.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+el_GR.phone-mobile.e164	string
+el_GR.phone-mobile.international	string
+el_GR.phone-mobile.national	string
+el_GR.phone-mobile.national-number	string
+el_GR.phone.international
+el_GR.phone.national
 el_GR.sex	format "{name}"	key code	name name	weight count	columns code name count
 el_GR.sex-digit	format "{digit}"	parent sex	columns sex digit
 el_GR.sex-digit.digit	string
@@ -464,6 +529,19 @@ en_IE.person.first	string
 en_IE.person.last	string
 en_IE.person.prefix	string null
 en_IE.person.sex	string
+en_IE.phone	reads en_IE.phone-fixed en_IE.phone-mobile
+en_IE.phone-fixed	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+en_IE.phone-fixed.e164	string
+en_IE.phone-fixed.international	string
+en_IE.phone-fixed.national	string
+en_IE.phone-fixed.national-number	string
+en_IE.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+en_IE.phone-mobile.e164	string
+en_IE.phone-mobile.international	string
+en_IE.phone-mobile.national	string
+en_IE.phone-mobile.national-number	string
+en_IE.phone.international
+en_IE.phone.national
 en_IE.pps-number	format "{ppsnumber()}"
 en_IE.sex	format "{name}"	key code	name name	weight count	columns code name count
 en_IE.sex.code	string
@@ -1059,6 +1137,19 @@ fr_LU.person.first	string
 fr_LU.person.last	string
 fr_LU.person.prefix	string null
 fr_LU.person.sex	string
+fr_LU.phone	reads fr_LU.phone-fixed fr_LU.phone-mobile
+fr_LU.phone-fixed	format "{first as a}{second as b}{third as c}{fourth as d}{national}"	columns national international e164 national-number
+fr_LU.phone-fixed.e164	string
+fr_LU.phone-fixed.international	string
+fr_LU.phone-fixed.national	string
+fr_LU.phone-fixed.national-number	string
+fr_LU.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+fr_LU.phone-mobile.e164	string
+fr_LU.phone-mobile.international	string
+fr_LU.phone-mobile.national	string
+fr_LU.phone-mobile.national-number	string
+fr_LU.phone.international
+fr_LU.phone.national
 fr_LU.sex	format "{name}"	key code	name name	weight count	columns code name count
 fr_LU.sex.code	string
 fr_LU.sex.count	string
@@ -1854,6 +1945,19 @@ hr_HR.person.first	string
 hr_HR.person.last	string
 hr_HR.person.prefix	string null
 hr_HR.person.sex	string
+hr_HR.phone	reads hr_HR.phone-fixed hr_HR.phone-mobile
+hr_HR.phone-fixed
+hr_HR.phone-fixed.e164
+hr_HR.phone-fixed.international
+hr_HR.phone-fixed.national
+hr_HR.phone-fixed.national-number
+hr_HR.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+hr_HR.phone-mobile.e164	string
+hr_HR.phone-mobile.international	string
+hr_HR.phone-mobile.national	string
+hr_HR.phone-mobile.national-number	string
+hr_HR.phone.international
+hr_HR.phone.national
 hr_HR.sex	format "{name}"	key code	name name	weight count	columns code name count
 hr_HR.sex.code	string
 hr_HR.sex.count	string
@@ -1879,6 +1983,19 @@ hu_HU.person.prefix	string null
 hu_HU.person.sex	string
 hu_HU.personal-identification-number	format "{/hu_HU.sex as s}{personalidentificationnumber(s.sex-digit.digit,birth)}"	reads hu_HU.sex	columns birth
 hu_HU.personal-identification-number.birth	string
+hu_HU.phone	reads hu_HU.phone-fixed hu_HU.phone-mobile
+hu_HU.phone-fixed
+hu_HU.phone-fixed.e164
+hu_HU.phone-fixed.international
+hu_HU.phone-fixed.national
+hu_HU.phone-fixed.national-number
+hu_HU.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+hu_HU.phone-mobile.e164	string
+hu_HU.phone-mobile.international	string
+hu_HU.phone-mobile.national	string
+hu_HU.phone-mobile.national-number	string
+hu_HU.phone.international
+hu_HU.phone.national
 hu_HU.sex	format "{name}"	key code	name name	weight count	columns code name count
 hu_HU.sex-digit	format "{digit}"	parent sex	columns sex digit
 hu_HU.sex-digit.digit	string
@@ -1911,6 +2028,19 @@ is_IS.person.first	string
 is_IS.person.last	string
 is_IS.person.prefix	string null
 is_IS.person.sex	string
+is_IS.phone	reads is_IS.phone-fixed is_IS.phone-mobile
+is_IS.phone-fixed	format "{first as a}{second as b}{national}"	columns national international e164 national-number
+is_IS.phone-fixed.e164	string
+is_IS.phone-fixed.international	string
+is_IS.phone-fixed.national	string
+is_IS.phone-fixed.national-number	string
+is_IS.phone-mobile	format "{first as a}{second as b}{national}"	columns national international e164 national-number
+is_IS.phone-mobile.e164	string
+is_IS.phone-mobile.international	string
+is_IS.phone-mobile.national	string
+is_IS.phone-mobile.national-number	string
+is_IS.phone.international
+is_IS.phone.national
 is_IS.sex	format "{name}"	key code	name name	weight count	columns code name count
 is_IS.sex.code	string
 is_IS.sex.count	string
@@ -1940,6 +2070,19 @@ it_IT.person.first	string
 it_IT.person.last	string
 it_IT.person.prefix	string null
 it_IT.person.sex	string
+it_IT.phone	reads it_IT.phone-fixed it_IT.phone-mobile
+it_IT.phone-fixed
+it_IT.phone-fixed.e164
+it_IT.phone-fixed.international
+it_IT.phone-fixed.national
+it_IT.phone-fixed.national-number
+it_IT.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+it_IT.phone-mobile.e164	string
+it_IT.phone-mobile.international	string
+it_IT.phone-mobile.national	string
+it_IT.phone-mobile.national-number	string
+it_IT.phone.international
+it_IT.phone.national
 it_IT.sex	format "{name}"	key code	name name	weight count	columns code name count
 it_IT.sex-digit	format "{digit}"	parent sex	columns sex digit
 it_IT.sex-digit.digit	string
@@ -1979,6 +2122,19 @@ kl_GL.person.first	string
 kl_GL.person.last	string
 kl_GL.person.prefix	string null
 kl_GL.person.sex	string
+kl_GL.phone	reads kl_GL.phone-fixed kl_GL.phone-mobile
+kl_GL.phone-fixed	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+kl_GL.phone-fixed.e164	string
+kl_GL.phone-fixed.international	string
+kl_GL.phone-fixed.national	string
+kl_GL.phone-fixed.national-number	string
+kl_GL.phone-mobile	format "{first as a}{second as b}{third as c}{national}"	columns national international e164 national-number
+kl_GL.phone-mobile.e164	string
+kl_GL.phone-mobile.international	string
+kl_GL.phone-mobile.national	string
+kl_GL.phone-mobile.national-number	string
+kl_GL.phone.international
+kl_GL.phone.national
 kl_GL.sex	format "{name}"	key code	name name	weight count	columns code name count
 kl_GL.sex.code	string
 kl_GL.sex.count	string
@@ -2530,6 +2686,19 @@ nl_BE.person.first	string
 nl_BE.person.last	string
 nl_BE.person.prefix	string null
 nl_BE.person.sex	string
+nl_BE.phone	reads nl_BE.phone-fixed nl_BE.phone-mobile
+nl_BE.phone-fixed
+nl_BE.phone-fixed.e164
+nl_BE.phone-fixed.international
+nl_BE.phone-fixed.national
+nl_BE.phone-fixed.national-number
+nl_BE.phone-mobile	format "{first as a}{second as b}{third as c}{fourth as d}{national}"	columns national international e164 national-number
+nl_BE.phone-mobile.e164	string
+nl_BE.phone-mobile.international	string
+nl_BE.phone-mobile.national	string
+nl_BE.phone-mobile.national-number	string
+nl_BE.phone.international
+nl_BE.phone.national
 nl_BE.sex	format "{name}"	key code	name name	weight count	columns code name count
 nl_BE.sex-digit	format "{digit}"	parent sex	columns sex digit
 nl_BE.sex-digit.digit	string
