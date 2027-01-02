@@ -42,3 +42,21 @@ func TestHomeMistakesNamesEachSharedTestItsHomeDoesNotRun(t *testing.T) {
 		t.Errorf("a locale that is no test's home: %q, want none", got)
 	}
 }
+
+func TestASharedTestThatReadsOnlyWhatATableSetsRunsOnlyWhereOneSetsIt(t *testing.T) {
+	bare := Locale{Words: map[string]WordTable{"noun": {}}}
+	set := Locale{Words: map[string]WordTable{"noun": {Form: "definite", RudeWords: []string{"a"}, NotHeadwords: []string{"b"}}}}
+	for _, name := range []string{
+		"BoundWordReadsItsOwnForm",
+		"WordFormPathsDrawAFormOfTheirPartOfSpeech",
+		"WordTableWithAFormHoldsItsColumnAndWordJSONReadsIt",
+		"WordTablesDropTheRudeWordsListed",
+		"WordTablesHoldFormsOfLettersAlone",
+		"WordTablesHoldOnlyTheirSourcesHeadwords",
+	} {
+		at := slices.IndexFunc(wordTests, func(shared localeTest) bool { return shared.name == name })
+		if wordTests[at].has(bare) || !wordTests[at].has(set) {
+			t.Errorf("%s runs on a locale without what it reads, or not on one with it", name)
+		}
+	}
+}
