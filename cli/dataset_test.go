@@ -194,3 +194,18 @@ func TestADatasetFollowedByOtherTextOnStdinIsNoDatasetForAFlagToSet(t *testing.T
 		t.Errorf("--print-template printed %q; want stdin as a format string, with the text after the object", out)
 	}
 }
+
+func TestRunNamesTheMistakeInADatasetsOutputUnderNullTextAsWithout(t *testing.T) {
+	const dataset = `"dataset":{"a":{"columns":{"c":"1"}}}}`
+	for _, output := range []string{`{"csv":5}`, `{"sql":[]}`, `{"csv":{},"sql":{}}`, `5`} {
+		for _, emit := range [][]string{nil, {"--emit", "a=1"}} {
+			stdin := `{"output":` + output + `,` + dataset
+			args := append([]string{"--no-shipped-data", "--seed", "1"}, emit...)
+			code, _, want := runOut(stdin, args...)
+			gotCode, out, got := runOut(stdin, append(args, "--null-text", "-")...)
+			if gotCode != code || out != "" || got != want {
+				t.Errorf("output %s %v under --null-text = %d, %q, stderr %q; want %d and stderr %q", output, emit, gotCode, out, got, code, want)
+			}
+		}
+	}
+}
