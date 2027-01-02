@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with headings 
 their brackets. A release's `Breaking` section comes first and names each rejected spelling
 with its replacement, and each removed path, column or flag.
 
+## Unreleased
+
+### Fixed
+
+- A name that reads a row under its parent row whole, and then a cell of that row, now prints one row and its cell. Take a `city` and a `mayor` table that both have `country` as parent. `{/city as c}{c..country.mayor} {c..country.mayor.name}` stopped with an internal error, and `{/city[OSL] as c}{c..country.city} {c..country.city.name}` printed Oslo each time. The first now prints a mayor and that mayor's name, and the second a city drawn from Oslo's country and that city's name.
+
 ## 0.10.0 - 2026-12-25
 
 ### Breaking
