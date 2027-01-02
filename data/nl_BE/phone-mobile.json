@@ -1,0 +1,17 @@
+{
+	"format": "{first as a}{second as b}{third as c}{fourth as d}{national}",
+	"hidden": {
+		"first": [
+			{ "format": "47{digits(1)}", "weight": 10 },
+			{ "format": "48{int(3,9)}", "weight": 7 },
+			{ "format": "49{digits(1)}", "weight": 10 }
+		],
+		"second": "{digits(2)}",
+		"third": "{digits(2)}",
+		"fourth": "{digits(2)}"
+	},
+	"national": "0{a} {b} {c} {d}",
+	"international": "+32 {a} {b} {c} {d}",
+	"e164": "+32{a}{b}{c}{d}",
+	"national-number": "{a}{b}{c}{d}"
+}

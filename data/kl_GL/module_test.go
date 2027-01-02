@@ -20,5 +20,9 @@ func TestModule(t *testing.T) {
 			SexWords: map[string]string{"f": "arnaq", "m": "angut"},
 			Titles:   []string{"dr.", "prof."},
 		},
+		Phone: &moduletest.Phone{
+			Fixed: greenlandicFixedPhone,
+		},
+		CallingCode: "+299",
 	})
 }

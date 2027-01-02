@@ -1,0 +1,8 @@
+{
+	"format": "{first as a}{second as b}{third as c}{national}",
+	"hidden": { "first": ["91", "92", "95", "98", "99"], "second": "{digits(3)}", "third": "{digits(4)}" },
+	"national": "0{a} {b} {c}",
+	"international": "+385 {a} {b} {c}",
+	"e164": "+385{a}{b}{c}",
+	"national-number": "{a}{b}{c}"
+}

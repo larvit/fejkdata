@@ -1,6 +1,6 @@
 # `fr_LU`
 
-`fr_LU`, French as written in Luxembourg, carries `first-name`, `last-name`, `national-identification-number`, `person`, `sex` and `title`. `fr_LU.sex` is `femme` and `homme`, and `fr_LU.title` is `Dr`, `M.` and `Mme` under the sex that bears it, with `Dr` under both. `{/fr_LU.person}` renders e.g. `Mme Ella Mangen`.
+`fr_LU`, French as written in Luxembourg, carries `first-name`, `last-name`, `national-identification-number`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `sex` and `title`. `fr_LU.sex` is `femme` and `homme`, and `fr_LU.title` is `Dr`, `M.` and `Mme` under the sex that bears it, with `Dr` under both. `{/fr_LU.person}` renders e.g. `Mme Ella Mangen`.
 
 ## Luxembourg names
 
@@ -21,3 +21,13 @@ A program showing the sex counts credits "Source: Eurostat, https://ec.europa.eu
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `fr_LU.national-identification-number` draws valid numbers for people born in the last hundred years. The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Luxembourg on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. fejkdata draws the three digits after the date evenly, from 000 to 999. A fixture of a few thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 8 December 2026".
 
 `{nationalidentificationnumber(d)}` prints a complete number from the day of birth that `d` reads, written `YYYYMMDD`. A template loads only where `d` is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`. Where a `born` call or a `date` call counted from today draws a day outside 1800 to 2099, it prints no number. `{/fr_LU.national-identification-number.birth as b}{b} {nationalidentificationnumber(b)}` prints the birth date beside its number, such as `19501203 1950120315124`.
+
+## Luxembourg phone numbers
+
+`fr_LU.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `621 123 456` for a mobile and `26 12 34 56` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code, such as `+352 621 123 456`.
+
+Luxembourg has no area codes. A mobile number starts 621, 651, 655, 656, 661, 671, 681, 691 or 692, and a fixed number 26 or 27. The plan allots other fixed ranges too, which fejkdata doesn't draw. The ranges are from the Institut Luxembourgeois de Régulation's [E.164 number ranges in use](https://www.ilr.lu/wp-content/uploads/ilr-telecom-E.164-Number-Ranges-in-use-in-Luxembourg_new.pdf) of May 2026.
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`fr_LU.phone-mobile` draws a mobile number and `fr_LU.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+352621123456`, and `national-number`, such as `621123456`, as the [README](../../README.md#every-shipped-path) defines them.

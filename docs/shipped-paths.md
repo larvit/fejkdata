@@ -3,7 +3,7 @@
 The README's [Every shipped path](../README.md#every-shipped-path) says what a kind, an example and a source are.
 
 <details>
-<summary><code>bg_BG</code>, 36 paths</summary>
+<summary><code>bg_BG</code>, 49 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -22,6 +22,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `bg_BG.person.last` | real | `Мехмедов` | a language model's recall of names common in Bulgaria, not checked against a register |
 | `bg_BG.person.prefix` | real | `д-р ` | hand-written |
 | `bg_BG.person.sex` | real | `мъж` | Eurostat's table demo_pjan |
+| `bg_BG.phone` | valid | `073 855 616` | the CRC's National Numbering Plan |
+| `bg_BG.phone-fixed` | valid | `094 469 556` | the CRC's National Numbering Plan |
+| `bg_BG.phone-fixed.e164` | valid | `+35942866555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-fixed.international` | valid | `+359 42 866 555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-fixed.national` | valid | `042 866 555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-fixed.national-number` | valid | `42866555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-mobile` | valid | `087 166 5556` | the CRC's National Numbering Plan |
+| `bg_BG.phone-mobile.e164` | valid | `+359899169555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-mobile.international` | valid | `+359 89 916 9555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-mobile.national` | valid | `089 916 9555` | the CRC's National Numbering Plan |
+| `bg_BG.phone-mobile.national-number` | valid | `899169555` | the CRC's National Numbering Plan |
+| `bg_BG.phone.international` | valid | `+359 42 695 561` | the CRC's National Numbering Plan |
+| `bg_BG.phone.national` | valid | `042 695 561` | the CRC's National Numbering Plan |
 | `bg_BG.sex` | real | `мъж` | Eurostat's table demo_pjan |
 | `bg_BG.sex-digit` | valid | `2` | the check digit; no test series is published |
 | `bg_BG.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
@@ -47,7 +60,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>cs_CZ</code>, 36 paths</summary>
+<summary><code>cs_CZ</code>, 49 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -64,6 +77,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `cs_CZ.person.last` | real | `Nejedlý` | a language model's recall of names common in Czechia, not checked against a register |
 | `cs_CZ.person.prefix` | real | `Mgr. ` | the Act on Higher Education Institutions |
 | `cs_CZ.person.sex` | real | `muž` | Eurostat's table demo_pjan |
+| `cs_CZ.phone` | valid | `356 955 616` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-fixed` | valid | `359 669 556` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-fixed.e164` | valid | `+420531166555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-fixed.international` | valid | `+420 531 166 555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-fixed.national` | valid | `531 166 555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-fixed.national-number` | valid | `531166555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-mobile` | valid | `721 695 561` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-mobile.e164` | valid | `+420771166555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-mobile.international` | valid | `+420 771 166 555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-mobile.national` | valid | `771 166 555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone-mobile.national-number` | valid | `771166555` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone.international` | valid | `+420 359 669 556` | decree 117/2007 Sb. on numbering plans |
+| `cs_CZ.phone.national` | valid | `359 669 556` | decree 117/2007 Sb. on numbering plans |
 | `cs_CZ.rodne-cislo` | valid | `041213/1676` | the check digit, for a birth from 1954 on; no test series is published |
 | `cs_CZ.rodne-cislo.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
 | `cs_CZ.sex` | real | `muž` | Eurostat's table demo_pjan |
@@ -222,7 +248,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>de_AT</code>, 25 paths</summary>
+<summary><code>de_AT</code>, 38 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -238,6 +264,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `de_AT.person.last` | real | `Schmied` | a language model's recall of names common in Austria, not checked against a register |
 | `de_AT.person.prefix` | real | `Mag. ` | hand-written |
 | `de_AT.person.sex` | real | `Frau` | Eurostat's table demo_pjan |
+| `de_AT.phone` | valid | `02236 855561` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-fixed` | valid | `07242 469555` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-fixed.e164` | valid | `+43463866955` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-fixed.international` | valid | `+43 463 866955` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-fixed.national` | valid | `0463 866955` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-fixed.national-number` | valid | `463866955` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-mobile` | valid | `0691 6955561` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-mobile.e164` | valid | `+436796695556` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-mobile.international` | valid | `+43 679 6695556` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-mobile.national` | valid | `0679 6695556` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone-mobile.national-number` | valid | `6796695556` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone.international` | valid | `+43 463 695556` | KEM-V 2009, sections 50 and 61 |
+| `de_AT.phone.national` | valid | `0463 695556` | KEM-V 2009, sections 50 and 61 |
 | `de_AT.sex` | real | `Mann` | Eurostat's table demo_pjan |
 | `de_AT.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `de_AT.sex.count` | real | `4532880` | Eurostat's table demo_pjan |
@@ -379,7 +418,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>el_CY</code>, 29 paths</summary>
+<summary><code>el_CY</code>, 42 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -397,6 +436,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_CY.person.last` | real | `Μελά` | a language model's recall of names common among Greek Cypriots, not checked against a register |
 | `el_CY.person.prefix` | real | `Δρ. ` | hand-written |
 | `el_CY.person.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
+| `el_CY.phone` | valid | `22 695556` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-fixed` | valid | `22 166955` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-fixed.e164` | valid | `+35725916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-fixed.international` | valid | `+357 25 916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-fixed.national` | valid | `25 916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-fixed.national-number` | valid | `25916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-mobile` | valid | `94 166955` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-mobile.e164` | valid | `+35797916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-mobile.international` | valid | `+357 97 916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-mobile.national` | valid | `97 916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone-mobile.national-number` | valid | `97916695` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone.international` | valid | `+357 22 166955` | OCECPR's numbering decision of 2023 |
+| `el_CY.phone.national` | valid | `22 166955` | OCECPR's numbering decision of 2023 |
 | `el_CY.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
 | `el_CY.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `el_CY.sex.count` | real | `484201` | Eurostat's table demo_pjan |
@@ -416,7 +468,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>el_GR</code>, 36 paths</summary>
+<summary><code>el_GR</code>, 49 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -435,6 +487,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `el_GR.person.last` | real | `Μανιάτη` | a language model's recall of names common in Greece, not checked against a register |
 | `el_GR.person.prefix` | real | `Δρ. ` | hand-written |
 | `el_GR.person.sex` | real | `γυναίκα` | Eurostat's table demo_pjan |
+| `el_GR.phone` | valid | `2616 555616` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-fixed` | valid | `2811 695556` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-fixed.e164` | valid | `+302319669555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-fixed.international` | valid | `+30 2319 669555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-fixed.national` | valid | `2319 669555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-fixed.national-number` | valid | `2319669555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-mobile` | valid | `698 166 5556` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-mobile.e164` | valid | `+306939169555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-mobile.international` | valid | `+30 693 916 9555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-mobile.national` | valid | `693 916 9555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone-mobile.national-number` | valid | `6939169555` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone.international` | valid | `+30 2416 955561` | the National Numbering Plan, decision 26634/924/2007 |
+| `el_GR.phone.national` | valid | `2416 955561` | the National Numbering Plan, decision 26634/924/2007 |
 | `el_GR.sex` | real | `άνδρας` | Eurostat's table demo_pjan |
 | `el_GR.sex-digit` | valid | `2` | the check digit; no test series is published |
 | `el_GR.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
@@ -521,7 +586,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>en_IE</code>, 29 paths</summary>
+<summary><code>en_IE</code>, 42 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -537,6 +602,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `en_IE.person.last` | real | `O'Hanlon` | the Central Statistics Office's counts of babies' surnames, table VSA110 |
 | `en_IE.person.prefix` | real | `Mr ` | hand-written |
 | `en_IE.person.sex` | real | `male` | Eurostat's table demo_pjan |
+| `en_IE.phone` | valid | `020 669 5561` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-fixed` | valid | `020 916 9555` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-fixed.e164` | valid | `+353201916955` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-fixed.international` | valid | `+353 20 191 6955` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-fixed.national` | valid | `020 191 6955` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-fixed.national-number` | valid | `201916955` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-mobile` | valid | `089 011 0166` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-mobile.e164` | valid | `+353890110916` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-mobile.international` | valid | `+353 89 011 0916` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-mobile.national` | valid | `089 011 0916` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone-mobile.national-number` | valid | `890110916` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone.international` | valid | `+353 20 916 9555` | ComReg's ranges for drama, for use in fiction |
+| `en_IE.phone.national` | valid | `020 916 9555` | ComReg's ranges for drama, for use in fiction |
 | `en_IE.pps-number` | valid | `0619166UA` | the check letter; no test series is published |
 | `en_IE.sex` | real | `male` | Eurostat's table demo_pjan |
 | `en_IE.sex.code` | real | `m` | Eurostat's table demo_pjan |
@@ -1170,7 +1248,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>fr_LU</code>, 30 paths</summary>
+<summary><code>fr_LU</code>, 43 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -1188,6 +1266,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `fr_LU.person.last` | real | `Schmit` | a language model's recall of names common in Luxembourg, not checked against a register |
 | `fr_LU.person.prefix` | real | `Mme ` | hand-written |
 | `fr_LU.person.sex` | real | `femme` | Eurostat's table demo_pjan |
+| `fr_LU.phone` | valid | `26 69 55 16` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-fixed` | valid | `26 16 95 56` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-fixed.e164` | valid | `+35226916955` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-fixed.international` | valid | `+352 26 91 69 55` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-fixed.national` | valid | `26 91 69 55` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-fixed.national-number` | valid | `26916955` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-mobile` | valid | `651 166 555` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-mobile.e164` | valid | `+352681916955` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-mobile.international` | valid | `+352 681 916 955` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-mobile.national` | valid | `681 916 955` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone-mobile.national-number` | valid | `681916955` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone.international` | valid | `+352 26 16 95 56` | ILR's E.164 number ranges in use, May 2026 |
+| `fr_LU.phone.national` | valid | `26 16 95 56` | ILR's E.164 number ranges in use, May 2026 |
 | `fr_LU.sex` | real | `homme` | Eurostat's table demo_pjan |
 | `fr_LU.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `fr_LU.sex.count` | real | `342812` | Eurostat's table demo_pjan |
@@ -2054,7 +2145,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>hr_HR</code>, 24 paths</summary>
+<summary><code>hr_HR</code>, 37 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2071,6 +2162,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hr_HR.person.last` | real | `Sertić` | a language model's recall of names common in Croatia, not checked against a register |
 | `hr_HR.person.prefix` | real | `dr. sc. ` | the Act on Academic and Professional Titles and Academic Degrees |
 | `hr_HR.person.sex` | real | `muškarac` | Eurostat's table demo_pjan |
+| `hr_HR.phone` | valid | `044 855 616` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-fixed` | valid | `052 469 556` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-fixed.e164` | valid | `+38522866555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-fixed.international` | valid | `+385 22 866 555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-fixed.national` | valid | `022 866 555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-fixed.national-number` | valid | `22866555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-mobile` | valid | `091 166 5556` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-mobile.e164` | valid | `+385989169555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-mobile.international` | valid | `+385 98 916 9555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-mobile.national` | valid | `098 916 9555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone-mobile.national-number` | valid | `989169555` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone.international` | valid | `+385 23 695 561` | HAKOM's numbering plan of 2023 |
+| `hr_HR.phone.national` | valid | `023 695 561` | HAKOM's numbering plan of 2023 |
 | `hr_HR.sex` | real | `muškarac` | Eurostat's table demo_pjan |
 | `hr_HR.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `hr_HR.sex.count` | real | `1892155` | Eurostat's table demo_pjan |
@@ -2086,7 +2190,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>hu_HU</code>, 31 paths</summary>
+<summary><code>hu_HU</code>, 44 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2104,6 +2208,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `hu_HU.person.sex` | real | `férfi` | Eurostat's table demo_pjan |
 | `hu_HU.personal-identification-number` | valid | `30412136447` | the check digit; no test series is published |
 | `hu_HU.personal-identification-number.birth` | invented | `19501203` | the year's weights are Eurostat's age bands from the table demo_pjan; the day is drawn evenly |
+| `hu_HU.phone` | valid | `06 74 855 616` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-fixed` | valid | `06 93 469 556` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-fixed.e164` | valid | `+3632866555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-fixed.international` | valid | `+36 32 866 555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-fixed.national` | valid | `06 32 866 555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-fixed.national-number` | valid | `32866555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-mobile` | valid | `06 20 166 5556` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-mobile.e164` | valid | `+36709169555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-mobile.international` | valid | `+36 70 916 9555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-mobile.national` | valid | `06 70 916 9555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone-mobile.national-number` | valid | `709169555` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone.international` | valid | `+36 32 695 561` | NMHH decree 14/2020, annex 1 |
+| `hu_HU.phone.national` | valid | `06 32 695 561` | NMHH decree 14/2020, annex 1 |
 | `hu_HU.sex` | real | `férfi` | Eurostat's table demo_pjan |
 | `hu_HU.sex-digit` | valid | `2` | the check digit; no test series is published |
 | `hu_HU.sex-digit.digit` | valid | `2` | the check digit; no test series is published |
@@ -2125,7 +2242,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>is_IS</code>, 30 paths</summary>
+<summary><code>is_IS</code>, 43 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2144,6 +2261,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `is_IS.person.last` | real | `Jónsson` | a language model's recall of last names ending in son or dóttir, not checked against a register |
 | `is_IS.person.prefix` | real | `dr. ` | hand-written |
 | `is_IS.person.sex` | real | `karl` | Eurostat's table demo_pjan |
+| `is_IS.phone` | valid | `465 9555` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-fixed` | valid | `519 6695` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-fixed.e164` | valid | `+3545611669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-fixed.international` | valid | `+354 561 1669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-fixed.national` | valid | `561 1669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-fixed.national-number` | valid | `5611669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-mobile` | valid | `789 6695` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-mobile.e164` | valid | `+3548511669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-mobile.international` | valid | `+354 851 1669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-mobile.national` | valid | `851 1669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone-mobile.national-number` | valid | `8511669` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone.international` | valid | `+354 519 6695` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
+| `is_IS.phone.national` | valid | `519 6695` | Fjarskiptastofa's rules 960/2023 and its allocated numbers |
 | `is_IS.sex` | real | `karl` | Eurostat's table demo_pjan |
 | `is_IS.sex.code` | real | `m` | Eurostat's table demo_pjan |
 | `is_IS.sex.count` | real | `199732` | Eurostat's table demo_pjan |
@@ -2163,7 +2293,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>it_IT</code>, 36 paths</summary>
+<summary><code>it_IT</code>, 49 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2181,6 +2311,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `it_IT.person.last` | real | `Rossi` | a language model's recall of names common in Italy, not checked against a register |
 | `it_IT.person.prefix` | real | `Dott. ` | hand-written |
 | `it_IT.person.sex` | real | `uomo` | Eurostat's table demo_pjan |
+| `it_IT.phone` | valid | `075 855 6168` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-fixed` | valid | `091 469 5561` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-fixed.e164` | valid | `+390308665556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-fixed.international` | valid | `+39 030 866 5556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-fixed.national` | valid | `030 866 5556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-fixed.national-number` | valid | `0308665556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-mobile` | valid | `389 669 5561` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-mobile.e164` | valid | `+393411665556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-mobile.international` | valid | `+39 341 166 5556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-mobile.national` | valid | `341 166 5556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone-mobile.national-number` | valid | `3411665556` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone.international` | valid | `+39 030 695 5616` | AGCOM's numbering plan and its area codes |
+| `it_IT.phone.national` | valid | `030 695 5616` | AGCOM's numbering plan and its area codes |
 | `it_IT.sex` | real | `uomo` | Eurostat's table demo_pjan |
 | `it_IT.sex-digit` | valid | `2` | the check letter; no test series is published |
 | `it_IT.sex-digit.digit` | valid | `2` | the check letter; no test series is published |
@@ -2207,7 +2350,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>kl_GL</code>, 31 paths</summary>
+<summary><code>kl_GL</code>, 44 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2228,6 +2371,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `kl_GL.person.last` | real | `Petersen` | Statistics Greenland's table NAXT1 |
 | `kl_GL.person.prefix` | real | `dr. ` | hand-written |
 | `kl_GL.person.sex` | real | `angut` | Statistics Greenland's table BEXSTA |
+| `kl_GL.phone` | valid | `66 95 56` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-fixed` | valid | `89 66 55` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-fixed.e164` | valid | `+299921695` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-fixed.international` | valid | `+299 92 16 95` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-fixed.national` | valid | `92 16 95` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-fixed.national-number` | valid | `921695` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-mobile` | valid | `42 66 55` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-mobile.e164` | valid | `+299521695` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-mobile.international` | valid | `+299 52 16 95` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-mobile.national` | valid | `52 16 95` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone-mobile.national-number` | valid | `521695` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone.international` | valid | `+299 89 66 55` | Tele-Post's numbering plan, published by the ITU |
+| `kl_GL.phone.national` | valid | `89 66 55` | Tele-Post's numbering plan, published by the ITU |
 | `kl_GL.sex` | real | `angut` | Statistics Greenland's table BEXSTA |
 | `kl_GL.sex.code` | real | `m` | Statistics Greenland's table BEXSTA |
 | `kl_GL.sex.count` | real | `29861` | Statistics Greenland's table BEXSTA |
@@ -2809,7 +2965,7 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 </details>
 
 <details>
-<summary><code>nl_BE</code>, 31 paths</summary>
+<summary><code>nl_BE</code>, 44 paths</summary>
 
 | Path | Kind | Example | Source |
 |---|---|---|---|
@@ -2827,6 +2983,19 @@ The README's [Every shipped path](../README.md#every-shipped-path) says what a k
 | `nl_BE.person.last` | real | `Van Herck` | Statbel's table of the commonest family names |
 | `nl_BE.person.prefix` | real | `Ir. ` | hand-written |
 | `nl_BE.person.sex` | real | `vrouw` | Eurostat's table demo_pjan |
+| `nl_BE.phone` | valid | `065 95 56 68` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-fixed` | valid | `085 66 55 61` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-fixed.e164` | valid | `+3215169556` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-fixed.international` | valid | `+32 15 16 95 56` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-fixed.national` | valid | `015 16 95 56` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-fixed.national-number` | valid | `15169556` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-mobile` | valid | `0489 66 55 61` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-mobile.e164` | valid | `+32491169556` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-mobile.international` | valid | `+32 491 16 95 56` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-mobile.national` | valid | `0491 16 95 56` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone-mobile.national-number` | valid | `491169556` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone.international` | valid | `+32 15 69 55 16` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
+| `nl_BE.phone.national` | valid | `015 69 55 16` | the Royal Decree of 27 April 2007 and BIPT's numbering plan |
 | `nl_BE.sex` | real | `man` | Eurostat's table demo_pjan |
 | `nl_BE.sex-digit` | valid | `2` | the check digits; no test series is published |
 | `nl_BE.sex-digit.digit` | valid | `2` | the check digits; no test series is published |

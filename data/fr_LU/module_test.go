@@ -18,5 +18,9 @@ func TestModule(t *testing.T) {
 		},
 		// luxembourgish_test.go covers its person, sex and title, since Dr is a title of both sexes.
 		TestedElsewhere: []string{"person", "sex", "title"},
+		Phone: &moduletest.Phone{
+			Fixed: luxembourgFixedPhone,
+		},
+		CallingCode: "+352",
 	})
 }

@@ -5,6 +5,9 @@
 		"kl_GL.individ": {"parent":"sex","paths":["","digit","sex"]},
 		"kl_GL.last-name": {"paths":["","count","name"]},
 		"kl_GL.person": {"paths":["","first","last","prefix","sex"]},
+		"kl_GL.phone": {"paths":["","international","national"]},
+		"kl_GL.phone-fixed": {"paths":["","e164","international","national","national-number"]},
+		"kl_GL.phone-mobile": {"paths":["","e164","international","national","national-number"]},
 		"kl_GL.sex": {"paths":["","code","count","first-name","first-name.count","first-name.name","first-name.sex","individ","individ.digit","individ.sex","name"]},
 		"kl_GL.title": {"paths":["","name","share"]}
 	},

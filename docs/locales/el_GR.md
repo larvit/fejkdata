@@ -1,6 +1,6 @@
 # `el_GR`
 
-`el_GR`, Greek as written in Greece, carries `amka`, `first-name`, `last-name`, `person`, `sex`, `sex-digit` and `title`. `el_GR.sex` is `γυναίκα` and `άνδρας`, and `el_GR.title` is `Δρ.`. `{/el_GR.person}` renders e.g. `Γεωργία Ιωακειμίδου`.
+`el_GR`, Greek as written in Greece, carries `amka`, `first-name`, `last-name`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `sex`, `sex-digit` and `title`. `el_GR.sex` is `γυναίκα` and `άνδρας`, and `el_GR.title` is `Δρ.`. `{/el_GR.person}` renders e.g. `Γεωργία Ιωακειμίδου`.
 
 ## Greek names
 
@@ -36,3 +36,13 @@ A number drawn here may be a living person's. No issuer was found to publish a s
 ```
 
 Renders e.g. `Ανθή Θεοδωρίδου, 14106223440`.
+
+## Greek phone numbers
+
+`el_GR.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `694 123 4567` for a mobile and `2310 123456` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code, such as `+30 694 123 4567`.
+
+Greece has no trunk prefix, so a number is dialled as it stands. A mobile number starts 690, 691, 693, 694, 695, 697, 698 or 699. A fixed number is in Athens, such as `210 123 4567`, or in one of the areas 231, 241, 251, 261, 271 and 281. The plan has many longer area codes, which fejkdata doesn't draw. These are ranges of the National Numbering Plan, [decision 26634/924/2007](https://www.eett.gr/wp-content/uploads/2021/10/FEK_768_B_2007_ESA.pdf), and of the Hellenic Telecommunications and Post Commission's [notice to the ITU](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000550002PDFE.pdf) of 2021.
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`el_GR.phone-mobile` draws a mobile number and `el_GR.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+306941234567`, and `national-number`, such as `6941234567`, as the [README](../../README.md#every-shipped-path) defines them.

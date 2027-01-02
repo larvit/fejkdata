@@ -1,0 +1,17 @@
+{
+	"format": "{first as a}{second as b}{third as c}{national}",
+	"hidden": {
+		"first": [
+			{ "format": "3{int(1,7)}", "weight": 7 },
+			{ "format": "6{int(1,9)}", "weight": 9 },
+			{ "format": "8{int(1,9)}", "weight": 9 },
+			{ "format": "9{int(1,9)}", "weight": 9 }
+		],
+		"second": "{digits(2)}",
+		"third": "{digits(2)}"
+	},
+	"national": "{a} {b} {c}",
+	"international": "+299 {a} {b} {c}",
+	"e164": "+299{a}{b}{c}",
+	"national-number": "{a}{b}{c}"
+}

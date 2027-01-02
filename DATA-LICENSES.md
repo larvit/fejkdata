@@ -1940,3 +1940,134 @@ not be used in advertising or otherwise to promote the sale, use or other
 dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
+
+## `nl_BE/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: The Royal Decree of 27 April 2007 on the management of the national numbering space and
+  the attribution and withdrawal of rights of use for numbers, as amended to 22 September 2026, and
+  BIPT's [Belgian Numbering Plan - Status
+  (1/12/2026)](https://www.bipt.be/users/publication/national-numbering-plan): the mobile ranges and
+  geographic area codes
+- Licence: none stated, facts only; article XI.172 §2 of the Code of Economic Law excludes official
+  acts of the authorities from copyright
+- Attribution: none required
+- Rebuild: curated
+
+## `fr_LU/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: The Institut Luxembourgeois de Régulation's (ILR) [E.164 Number Ranges in use in
+  Luxembourg](https://www.ilr.lu/wp-content/uploads/ilr-telecom-E.164-Number-Ranges-in-use-in-Luxembourg_new.pdf),
+  May 2026
+- Licence: none stated, facts only; article 10, 8° of the law of 18 April 2001 on copyright excludes
+  official acts
+- Attribution: none required
+- Rebuild: curated
+
+## `de_AT/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: Sections 50 and 61 of the [Kommunikationsparameter-, Entgelt- und
+  Mehrwertdiensteverordnung
+  2009](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20006383)
+  (KEM-V 2009), BGBl. II Nr. 212/2009 as amended, by RTR
+- Licence: none stated, facts only; section 7(1) of the Copyright Act (Urheberrechtsgesetz) gives no
+  copyright in laws and ordinances
+- Attribution: none required
+- Rebuild: curated
+
+## `bg_BG/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: The National Numbering Plan of the Communications Regulation Commission (CRC), [decision
+  91 of 29 January 2009](https://lex.bg/bg/laws/ldoc/2135619546), as amended
+- Licence: none stated, facts only; article 4, point 1 of the Copyright and Neighbouring Rights Act
+  excludes acts of state bodies from copyright
+- Attribution: none required
+- Rebuild: curated
+
+## `hr_HR/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: HAKOM's numbering plan (Plan numeriranja), [Narodne novine
+  45/2023](https://narodne-novine.nn.hr/clanci/sluzbeni/2023_04_45_783.html), no. 783
+- Licence: none stated, facts only; article 18(3) of the Copyright and Related Rights Act excludes
+  official texts
+- Attribution: none required
+- Rebuild: curated
+
+## `el_CY/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: The Commissioner of Electronic Communications and Postal Regulation's (OCECPR) [numbering
+  decision K.D.P.
+  419/2023](https://ocecpr.ee.cy/images/files_uploads/agora/nomothesia/ilektronikes-epikoinonies/apofaseis/EC_RegulatoryDecision_Numbering_GR_KDP-419-2023_29-12-2023_PH.pdf)
+  and the [allocations it told the ITU
+  of](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000340002PDFE.pdf) on 7 June 2021
+- Licence: none stated, facts only
+- Attribution: none required
+- Rebuild: curated
+
+## `cs_CZ/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: Decree 117/2007 Sb. on numbering plans, [in the version of 1 January
+  2024](https://www.zakonyprolidi.cz/cs/2007-117)
+- Licence: none stated, facts only; section 3(a) of Act 121/2000 Sb., the Copyright Act, excludes
+  official works such as legal regulations
+- Attribution: none required
+- Rebuild: curated
+
+## `el_GR/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: The National Numbering Plan, [decision
+  26634/924/2007](https://www.eett.gr/wp-content/uploads/2021/10/FEK_768_B_2007_ESA.pdf) (FEK B
+  768), and the Hellenic Telecommunications and Post Commission's (EETT) [notice to the
+  ITU](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000550002PDFE.pdf) of 2021
+- Licence: none stated, facts only; article 2(5) of Law 2121/1993 excludes official texts from
+  copyright
+- Attribution: none required
+- Rebuild: curated
+
+## `hu_HU/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: Annex 1 of [decree 14/2020 (XII. 15.)](https://njt.jog.gov.hu/jogszabaly/2020-14-20-3H) of
+  the National Media and Infocommunications Authority (NMHH)
+- Licence: none stated, facts only; section 1(4) of Act LXXVI of 1999 on copyright excludes
+  legislation
+- Attribution: none required
+- Rebuild: curated
+
+## `en_IE/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: Appendix 10 of ComReg's [Numbering Conditions of Use and Application
+  Process](https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf), ComReg 15/136R4 of 3 April 2024:
+  the ranges reserved for drama
+- Licence: none stated, facts only
+- Attribution: none required
+- Rebuild: curated
+
+## `it_IT/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: AGCOM's numbering plan (Piano di numerazione), [annex A to delibera
+  8/15/CIR](https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2020-2-2015.pdf)
+  as amended, and the area codes of AGCOM's [notification to the
+  ITU](https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200006B0001PDFE.pdf) of 2012
+- Licence: none stated, facts only; article 5 of Law 633/1941 gives no copyright in official acts of
+  the State
+- Attribution: none required
+- Rebuild: curated
+
+## `is_IS/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: Fjarskiptastofa's [rules
+  960/2023](https://island.is/stjornartidindi/nr/2131800b-0311-448c-9888-3ab507b838be) on numbers,
+  article 7, and its [list of allocated
+  numbers](https://island.is/s/fjarskiptastofa/numer-og-vistfong)
+- Licence: none stated, facts only; article 9 of the Copyright Act 73/1972 (Höfundalög) excludes
+  laws, regulations and other official documents
+- Attribution: none required
+- Rebuild: curated
+
+## `kl_GL/phone.json`, `phone-mobile.json`, `phone-fixed.json`
+
+- Source: "Greenland (country code +299), Communication of 7.VII.2017", Tele-Post's numbering plan
+  as the [ITU published it](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000560002PDFE.pdf) on
+  29 August 2017
+- Licence: none stated, facts only
+- Attribution: none required
+- Rebuild: curated

@@ -1,0 +1,47 @@
+[
+	{
+		"format": "{first as a}{second as b}{third as c}{national}",
+		"hidden": { "first": "2", "second": "{int(2,9)}{digits(2)}", "third": "{digits(4)}" },
+		"national": "0{a} {b} {c}",
+		"international": "+359 {a} {b} {c}",
+		"e164": "+359{a}{b}{c}",
+		"national-number": "{a}{b}{c}"
+	},
+	{
+		"format": "{first as a}{second as b}{third as c}{national}",
+		"weight": 23,
+		"hidden": {
+			"first": [
+				"32",
+				"34",
+				"38",
+				"42",
+				"44",
+				"46",
+				"52",
+				"54",
+				"56",
+				"58",
+				"62",
+				"64",
+				"66",
+				"68",
+				"73",
+				"76",
+				"78",
+				"82",
+				"84",
+				"86",
+				"92",
+				"94",
+				"96"
+			],
+			"second": "{int(2,9)}{digits(2)}",
+			"third": "{digits(3)}"
+		},
+		"national": "0{a} {b} {c}",
+		"international": "+359 {a} {b} {c}",
+		"e164": "+359{a}{b}{c}",
+		"national-number": "{a}{b}{c}"
+	}
+]

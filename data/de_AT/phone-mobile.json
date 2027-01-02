@@ -1,0 +1,20 @@
+{
+	"format": "{first as a}{second as b}{national}",
+	"hidden": {
+		"first": [
+			{ "format": "65{int(0,3)}", "weight": 4 },
+			"655",
+			"657",
+			"659",
+			"660",
+			"661",
+			{ "format": "66{int(3,9)}", "weight": 7 },
+			{ "format": "6{int(7,9)}{digits(1)}", "weight": 30 }
+		],
+		"second": "{digits(7)}"
+	},
+	"national": "0{a} {b}",
+	"international": "+43 {a} {b}",
+	"e164": "+43{a}{b}",
+	"national-number": "{a}{b}"
+}

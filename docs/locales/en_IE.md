@@ -1,6 +1,6 @@
 # `en_IE`
 
-`en_IE`, Irish English, carries `first-name`, `last-name`, `person`, `pps-number`, `sex` and `title`. `en_IE.sex` is `female` and `male`, and `en_IE.title` is `Dr`, `Miss`, `Mr`, `Mrs` and `Ms` under the sex that bears it, with `Dr` under both. `{/en_IE.person}` renders e.g. `Eibhlín Wilson`.
+`en_IE`, Irish English, carries `first-name`, `last-name`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `pps-number`, `sex` and `title`. `en_IE.sex` is `female` and `male`, and `en_IE.title` is `Dr`, `Miss`, `Mr`, `Mrs` and `Ms` under the sex that bears it, with `Dr` under both. `{/en_IE.person}` renders e.g. `Eibhlín Wilson`.
 
 ## Irish names
 
@@ -17,3 +17,11 @@ A program showing the names credits "Source: Central Statistics Office, Ireland"
 `en_IE.pps-number` is an Irish Personal Public Service number, such as `9137250CA`: seven digits, a check letter and the letter `A`. The check letter comes from the seven digits and the `A`, as python-stdnum's [`ie.pps`](https://arthurdejong.org/python-stdnum/doc/stdnum.ie.pps) computes it: each digit times a weight from 8 down to 2, the `A`, which counts as 1, times 9, the sum modulo 23, and the letter at that place in `WABCDEFGHIJKLMNOPQRSTUV`, where `W` is 0. A PPS number may have another second letter, or none; `en_IE.pps-number` draws only `A`. The number never holds a date or a sex, so `en_IE.pps-number` has no age bands: it draws the seven digits evenly.
 
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues. `{ppsnumber()}` prints one.
+
+## Irish phone numbers
+
+`en_IE.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `089 011 0123` for a mobile and `020 123 4567` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code and without the trunk prefix, such as `+353 89 011 0123`.
+
+Every number lies in a range that the Commission for Communications Regulation (ComReg) reserves for drama, so none rings a real phone: a mobile number from `089 011 0000` to `089 011 0999`, and a fixed number under `020`. The ranges are from appendix 10 of ComReg's [Numbering Conditions of Use](https://www.comreg.ie/media/2024/04/ComReg-15136R4.pdf), 15/136R4 of 3 April 2024. Google's libphonenumber (9.0.46) calls nearly all the fixed ones invalid.
+
+`en_IE.phone-mobile` draws a mobile number and `en_IE.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+353890110123`, and `national-number`, such as `890110123`, as the [README](../../README.md#every-shipped-path) defines them.

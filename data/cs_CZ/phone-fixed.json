@@ -1,0 +1,33 @@
+{
+	"format": "{first as a}{second as b}{third as c}{national}",
+	"hidden": {
+		"first": [
+			"2{int(1,9)}{digits(1)}",
+			"31{digits(1)}",
+			"32{digits(1)}",
+			"35{digits(1)}",
+			"37{digits(1)}",
+			"38{digits(1)}",
+			"39{digits(1)}",
+			"41{digits(1)}",
+			"46{digits(1)}",
+			"47{digits(1)}",
+			"48{digits(1)}",
+			"49{digits(1)}",
+			"51{digits(1)}",
+			"53{digits(1)}",
+			"54{digits(1)}",
+			"55{digits(1)}",
+			"56{digits(1)}",
+			"57{digits(1)}",
+			"58{digits(1)}",
+			"59{digits(1)}"
+		],
+		"second": "{digits(3)}",
+		"third": "{digits(3)}"
+	},
+	"national": "{a} {b} {c}",
+	"international": "+420 {a} {b} {c}",
+	"e164": "+420{a}{b}{c}",
+	"national-number": "{a}{b}{c}"
+}

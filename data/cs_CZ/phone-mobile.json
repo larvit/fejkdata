@@ -1,0 +1,18 @@
+{
+	"format": "{first as a}{second as b}{third as c}{national}",
+	"hidden": {
+		"first": [
+			{ "format": "60{int(1,8)}", "weight": 8 },
+			{ "format": "70{int(2,5)}", "weight": 4 },
+			{ "format": "7{int(2,3)}{digits(1)}", "weight": 20 },
+			{ "format": "77{digits(1)}", "weight": 10 },
+			{ "format": "79{digits(1)}", "weight": 10 }
+		],
+		"second": "{digits(3)}",
+		"third": "{digits(3)}"
+	},
+	"national": "{a} {b} {c}",
+	"international": "+420 {a} {b} {c}",
+	"e164": "+420{a}{b}{c}",
+	"national-number": "{a}{b}{c}"
+}

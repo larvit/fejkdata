@@ -18,5 +18,10 @@ func TestModule(t *testing.T) {
 		},
 		// moduletest.EnglishTitleAgreesWithSex covers its person, sex and title, since Dr is a title of both sexes.
 		TestedElsewhere: []string{"person", "sex", "title"},
+		Phone: &moduletest.Phone{
+			TrunkPrefix: "0",
+			Fixed:       irishFixedPhone,
+		},
+		CallingCode: "+353",
 	})
 }

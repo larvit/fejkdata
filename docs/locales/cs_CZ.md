@@ -1,6 +1,6 @@
 # `cs_CZ`
 
-`cs_CZ`, Czech, carries `first-name`, `last-name`, `person`, `rodne-cislo`, `sex`, `sex-digit` and `title`. `cs_CZ.sex` is `žena` and `muž`, and `cs_CZ.title` is `Ing.`, `Mgr.`, `Bc.`, `MUDr.`, `MVDr.`, `JUDr.`, `PhDr.` and `RNDr.`. `{/cs_CZ.person}` renders e.g. `Michaela Kratochvílová`.
+`cs_CZ`, Czech, carries `first-name`, `last-name`, `person`, `phone`, `phone-fixed`, `phone-mobile`, `rodne-cislo`, `sex`, `sex-digit` and `title`. `cs_CZ.sex` is `žena` and `muž`, and `cs_CZ.title` is `Ing.`, `Mgr.`, `Bc.`, `MUDr.`, `MVDr.`, `JUDr.`, `PhDr.` and `RNDr.`. `{/cs_CZ.person}` renders e.g. `Michaela Kratochvílová`.
 
 ## Czech names
 
@@ -28,3 +28,13 @@ A number drawn here may be a living person's. No issuer was found to publish a s
 ```
 
 Renders e.g. `Denisa Jirásková, 626014/4055`.
+
+## Czech phone numbers
+
+`cs_CZ.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `601 123 456` for a mobile and `212 345 678` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code, such as `+420 601 123 456`.
+
+Czechia has no trunk prefix, so a number is dialled as it stands. A mobile number starts 601 to 608, 702 to 705, 72, 73, 77 or 79. A fixed number starts 2, for Prague, or with one of the area codes 31 to 59 of the regions. These are the ranges of decree 117/2007 Sb. on numbering plans, [in the version of 1 January 2024](https://www.zakonyprolidi.cz/cs/2007-117).
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`cs_CZ.phone-mobile` draws a mobile number and `cs_CZ.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+420601123456`, and `national-number`, such as `601123456`, as the [README](../../README.md#every-shipped-path) defines them.

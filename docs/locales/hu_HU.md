@@ -1,6 +1,6 @@
 # `hu_HU`
 
-`hu_HU`, Hungarian, carries `first-name`, `last-name`, `person`, `personal-identification-number`, `sex`, `sex-digit` and `title`. `hu_HU.sex` is `nő` and `férfi`, and `hu_HU.title` is `dr.`. `{/hu_HU.person}` renders e.g. `Csordás Rebeka`.
+`hu_HU`, Hungarian, carries `first-name`, `last-name`, `person`, `personal-identification-number`, `phone`, `phone-fixed`, `phone-mobile`, `sex`, `sex-digit` and `title`. `hu_HU.sex` is `nő` and `férfi`, and `hu_HU.title` is `dr.`. `{/hu_HU.person}` renders e.g. `Csordás Rebeka`.
 
 ## Hungarian names
 
@@ -30,3 +30,13 @@ A number drawn here may be a living person's. No issuer was found to publish a s
 ```
 
 Renders e.g. `Kiss Olívia, 29505130162`.
+
+## Hungarian phone numbers
+
+`hu_HU.phone` is a mobile number ten times as often as a fixed one, in the national form, such as `06 20 123 4567` for a mobile and `06 72 234 567` for a fixed number. Its `national` field is that form, and its `international` field writes it with the country code and without the trunk prefix, such as `+36 20 123 4567`.
+
+A mobile number starts `06 20`, `06 30` or `06 70`. A fixed number is Budapest's `06 1` and seven digits, such as `06 1 234 5678`, or `06`, a two-digit area code and six digits. fejkdata draws each area code as often as another and starts the number after it with 2 to 9. It leaves out area code 55, which the decree keeps for tests. These are the ranges of annex 1 of [decree 14/2020 (XII. 15.) of the National Media and Infocommunications Authority](https://njt.jog.gov.hu/jogszabaly/2020-14-20-3H).
+
+A number is valid, not real: it lies in a range of the plan, and a real subscriber may hold it. So don't call or text a drawn number.
+
+`hu_HU.phone-mobile` draws a mobile number and `hu_HU.phone-fixed` a fixed one, each in the national form. A bound number reads `national` and `international`. A bound `phone-mobile` or `phone-fixed` also reads `e164`, such as `+36201234567`, and `national-number`, such as `201234567`, as the [README](../../README.md#every-shipped-path) defines them.
