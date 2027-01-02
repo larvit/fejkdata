@@ -14,12 +14,12 @@ const sharedOnce = "FEJKDATA_SHARED_TESTS_ONCE"
 // sharedHomes names the locale mutate runs a shared test in, where that isn't fi_FI. fi_FI is the
 // default since it runs most of the shared tests.
 var sharedHomes = map[string]string{
+	"BoundWordReadsItsOwnForm":                                      "da_DK",
 	"EmailKeepsItsMixOfReservedAndRegistrableDomainsByDefault":      "sv_SE",
 	"PhoneDigitsColumnIsItsColumnWithoutSpaces":                     "da_DK",
 	"PhoneWithItsOwnSubscriberDrawsOnlyAShapeItsMobileOrFixedDraws": "da_DK",
 	"UsernameUniqueRunOfAMillionRows":                               "da_DK",
 	"UsernamesBearALastNameOfTheFirstNamesGender":                   "lt_LT",
-	"BoundWordReadsItsOwnForm":                                      "da_DK",
 	"WordFormPathsDrawAFormOfTheirPartOfSpeech":                     "da_DK",
 	"WordTableWithAFormHoldsItsColumnAndWordJSONReadsIt":            "da_DK",
 	"WordTablesHoldFormsOfLettersAlone":                             "da_DK",
