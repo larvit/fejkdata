@@ -40,6 +40,37 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 	}
 }
 
+// TestUniqueColumnWeighsATableFormatOfManyNameReadingAlternativesOncePerRead doubles the reads
+// of a table's format that each read its row or a field reading a name of another category, each
+// read another name. The reads after such an alternative don't read its name, so the load counts
+// them once for all the alternatives, and twice as many reads may not take many times as long.
+func TestUniqueColumnWeighsATableFormatOfManyNameReadingAlternativesOncePerRead(t *testing.T) {
+	load := func(reads int) float64 {
+		var binds, fields, format strings.Builder
+		for i := range reads {
+			fmt.Fprintf(&binds, "{/a as k%d}", i)
+			fmt.Fprintf(&fields, `,"x%d":"{k%d}"`, i, i)
+			fmt.Fprintf(&format, "{name|/names.x%d|/b}", i)
+		}
+		g := newGenerator(t, writeFiles(t, map[string]string{
+			"a.json":     `["a"]`,
+			"b.json":     `["b"]`,
+			"names.json": `{"format":"` + binds.String() + `"` + fields.String() + `}`,
+			"mixed.json": `{"rows":"mixed.tsv","format":"` + format.String() + `"}`,
+			"mixed.tsv":  "name\nx\n",
+			"two.json":   `["0","1","2","3","4","5","6","7"]`,
+		}), WithSeed(7))
+		return testing.AllocsPerRun(1, func() {
+			if _, err := g.Write(io.Discard, uniqueColumn(`{"format":"{/mixed}{/two}","unique":true}`, 2)); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+	if few, many := load(6), load(12); many > 8*few {
+		t.Errorf("a format of 12 reads allocates %.0f times, and one of 6 reads %.0f times, want at most 8 times as many", many, few)
+	}
+}
+
 // wideTables writes, for each name in names, a table <name> of as many rows as names gives it,
 // and a table <name>leaf that holds two rows under each of them.
 func wideTables(t *testing.T, names map[string]int) string {
