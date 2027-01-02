@@ -17,5 +17,9 @@ func TestModule(t *testing.T) {
 		},
 		// italian_test.go covers its person, sex and title: three of its titles, `Avv.`, `Arch.` and `Ing.`, belong to both sexes, which moduletest's SexAndTitleAreSelectable cannot select.
 		TestedElsewhere: []string{"person", "sex", "title"},
+		Phone: &moduletest.Phone{
+			Fixed: italianFixedPhone,
+		},
+		CallingCode: "+39",
 	})
 }

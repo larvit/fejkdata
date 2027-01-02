@@ -2,6 +2,7 @@ package moduletest
 
 import (
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"testing"
@@ -245,4 +246,33 @@ var phoneTests = []localeTest{
 			})
 		}
 	}},
+}
+
+// DrawsPhonePrefixes fails t unless every draw of the path matches shape and the first group that matched takes
+// each of the space-separated prefixes in want, and no other.
+func (m Module) DrawsPhonePrefixes(t *testing.T, path string, shape *regexp.Regexp, want string) {
+	t.Helper()
+	f, drawn := m.Generator(t, fejkdata.WithSeed(19)), map[string]bool{}
+	fejktest.EachDraw(30000, func() string { return fejktest.Fake(t, f, m.Namespace+"."+path) }, func(n string) {
+		match := shape.FindStringSubmatch(n)
+		if match == nil {
+			t.Fatalf("%s.%s drew %q, which the numbering plan does not allot as %s", m.Namespace, path, n, shape)
+		}
+		for _, prefix := range match[1:] {
+			if prefix != "" {
+				drawn[prefix] = true
+				break
+			}
+		}
+	})
+	got := make([]string, 0, len(drawn))
+	for prefix := range drawn {
+		got = append(got, prefix)
+	}
+	wanted := strings.Fields(want)
+	sort.Strings(got)
+	sort.Strings(wanted)
+	if strings.Join(got, " ") != strings.Join(wanted, " ") {
+		t.Errorf("%s.%s drew the prefixes %q, want %q", m.Namespace, path, got, wanted)
+	}
 }

@@ -19,5 +19,9 @@ func TestModule(t *testing.T) {
 			SexWords: map[string]string{"f": "žena", "m": "muž"},
 			Titles:   []string{"Ing.", "Mgr.", "Bc.", "MUDr.", "MVDr.", "JUDr.", "PhDr.", "RNDr."},
 		},
+		Phone: &moduletest.Phone{
+			Fixed: czechFixedPhone,
+		},
+		CallingCode: "+420",
 	})
 }

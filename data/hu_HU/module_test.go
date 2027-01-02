@@ -20,5 +20,10 @@ func TestModule(t *testing.T) {
 			Titles:        []string{"dr."},
 			LastNameFirst: true,
 		},
+		Phone: &moduletest.Phone{
+			TrunkPrefix: "06 ",
+			Fixed:       hungarianFixedPhone,
+		},
+		CallingCode: "+36",
 	})
 }
