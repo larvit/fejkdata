@@ -2,6 +2,7 @@ package moduletest
 
 import (
 	"io/fs"
+	"os"
 	"regexp"
 	"slices"
 	"strings"
@@ -165,15 +166,16 @@ func ships(category string) func(l Locale) bool {
 }
 
 // ProveLocale draws each category, then runs each shared test whose field l sets or whose category the
-// module ships.
+// module ships. Under sharedOnce it leaves out the shared tests that run in another locale.
 func ProveLocale(t *testing.T, l Locale) {
 	l.categories = l.Module.categories(t)
-	if mistakes := l.fieldMistakes(); mistakes != nil {
+	if mistakes := append(l.fieldMistakes(), l.homeMistakes()...); mistakes != nil {
 		t.Fatalf("the moduletest.Locale in %s's module_test.go:\n%s", l.Namespace, strings.Join(mistakes, "\n"))
 	}
 	l.drawEachCategory(t)
+	changed, once := os.LookupEnv(sharedOnce)
 	for _, shared := range localeTests {
-		if shared.has(l) {
+		if shared.has(l) && runsShared(once, changed, l.Namespace, shared.name) {
 			t.Run(shared.name, func(t *testing.T) { shared.test(t, l) })
 		}
 	}
