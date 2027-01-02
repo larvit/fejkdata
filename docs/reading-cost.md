@@ -5038,3 +5038,46 @@ Read most (opens and searches):
 - `.dockerignore` 1
 - `docs/reading-cost.md` 1
 - `npm-package/package.json` 1
+
+## Reading cost, chunk db0a1c138478, finished 2026-12-25T03:17:48Z
+
+111669 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `unique_pool_count_test.go` 8
+- `rodnecislo_test.go` 4
+- `tick_test.go` 4
+- `README.md` 2
+- `compose.yaml` 1
+- `internal/builtinfunc/tick.go` 1
+
+## Reading cost, chunk ccfe53b1352f, finished 2026-12-25T04:34:39Z
+
+107715 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `README.md` 3
+- `compose.yaml` 3
+- `.github/workflows/packages.yml` 2
+- `AGENTS.md` 1
+- `docs/decisions.md` 1
+- `npm-package/load.deno.js` 1
+
+## Reading cost, chunk 5ce50dd33289, finished 2026-12-25T06:23:16Z
+
+100855 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `rowreader.go` 4
+- `.github/workflows/test.yml` 3
+- `Dockerfile` 3
+- `release-tooling/gate_test.py` 3
+- `README.md` 2
+- `compose.yaml` 2
+- `fejkdata.go` 2
+- `internal/rows/rows.go` 2
+- `run.go` 2
+- `shipped_data_test.go` 2
