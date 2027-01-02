@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with headings 
 `## Unreleased` and `## 0.5.0 - 2026-11-20` from 0.5.0 on; the releases before it keep
 their brackets. A release's `Breaking` section comes first and names each rejected spelling
 with its replacement, and each removed path, column or flag.
+- A unique column now loads fast where a table's format has many alternatives that each read a name through another category, as in `{name|/c.x}{name|/d.x}`, and later reads read other names. The load time doubled with each such read.
 
 ## Unreleased
 
