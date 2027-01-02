@@ -86,8 +86,10 @@
 | 01a2a9bb-c21c-7670-ae60-981c1344ce51 | 0.11.0 |  |  | **Say in the npm package's error that its WebAssembly ran out of memory.** | 2 | 2 | 2 | 4 | 2 | 6 by 2 | 10.9 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.5 |
 | 01a2849b-6c74-7780-9cc0-e621001da100 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.4 |
+| 01a2d5ec-8766-7c00-af56-766776b6a83d | 0.11.0 |  |  | **Leave a street's locality and postal code out of `street.tsv` where the row above holds the same, through a table option `repeats`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 3 | 8.2 |
 | 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.7 |
 | 01a2aaa5-5336-7633-a9d0-1aafecd483fe | 0.11.0 |  |  | **Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.** | 1 | 1 | 1 | 1 | 2 | 6 by 1 | 5.4 |
+| 01a2d5ec-8767-7b33-a203-ac8be32003eb | 0.11.0 | 01a2d5ec-8766-7c00-af56-766776b6a83d |  | **Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 1 | 4.3 |
 | 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 |  |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.1 |
 | 01a2849b-6c74-7780-9cc0-e6221b57c117 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 36.5 |
 | 01a2849b-6c74-7780-9cc0-e6233ad0c0ac | 0.12.0 |  |  | **Suggest the nearest name where a path segment names nothing: `no entry "adress"; did you mean "address"?`.** | 1 | 1 | 1 | 1 | 3 | 1 by 2, 6 by 5 | 32.2 |
@@ -1521,6 +1523,37 @@ Touches:
 - `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
 - `docs/locales/fr_FR.md`: `## French companies` (small)
 
+### 01a2d5ec-8766-7c00-af56-766776b6a83d. Leave a street's locality and postal code out of `street.tsv` where the row above holds the same, through a table option `repeats`.
+
+The ten `street.tsv` tables write the locality and the postal code on each row, and most rows hold the same as the row above. A table names such columns in `"repeats": ["locality", "postal-code"]`, and an empty cell in one reads the cell above. A table without the option loads as today.
+
+A proof of concept of 2027-01-02 did this together with item 01a2d5ec-8767-7b33-a203-ac8be32003eb. Both took `data/` from 96.2 to 68.8 MB, the CLI binary from 100.9 to 73.5 MB, and the binary gzipped from 26.3 to 23.0 MB. This item's part is 19.3 MB of the 27.4 MB. All 11,629,996 cells of the 342 tables loaded the same, 682 paths printed the same bytes for a seed, and the tests passed without the race detector. The first value and 200,000 rows took about as long as before, on a machine too busy to tell a small difference.
+
+- Loader: `appendRow` in `internal/rows/rows.go` reads each cell, so an empty one takes the string above it, with no allocation.
+- Write every repeated cell whole on the first row of each parent. The proof of concept left a postal code out across two localities too. Whole, a parent's rows can be read alone, which item 01a2849b-6c75-7224-b7a0-1d8440b5b8dc needs, and a whole locality moved by hand keeps its postal code.
+- Refuse an empty repeated cell on the first row, a `repeats` that names no column, and one that names the key or the weight column. Decide how a table writes a cell that is truly empty in such a column: no street table has one.
+- Risk: sorting the rows by hand puts a street in another locality, and nothing can tell. Say so in the README's `### Table`.
+- Risk: `geo.DE`'s last column is the postal code, so a row may end in a tab. An editor that strips it makes the load fail, naming the line.
+- The imports write the packed form, through `tsv.write` or `geo.write_tables`. Regenerating a table must give the file that ships.
+- `TSVRows` in `internal/fejktest` and `GeoRows` in `internal/moduletest` split the file themselves, so they must read the option too. They also trim the last line's tab.
+- A writer panel picks the spelling of the option and of the empty cell.
+- The street items of this release don't wait for this. Pack the tables that ship before it.
+
+Touches:
+
+- `internal/rows/rows.go`
+- `internal/rows/rows_test.go`
+- `internal/engine/load/table.go`
+- `internal/fejktest/rows.go`
+- `internal/moduletest/geo.go`
+- `data/geo/*/street.tsv`
+- `data/geo/*/street.json`
+- `data-import/geo.py`
+- `data-import/tsv.py`
+- `docs/decisions.md`: `new decision` (small)
+- `README.md`: `### Table` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
+
 ### 01a2848d-5c3c-77a3-8fb0-25709a6d1a41. Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.
 
 Found by the outside review of the weighed refusal on 2026-12-17. `countRowReads` in `internal/engine/pool/rowread.go` counts the reads after a row read's free alternative once for the alternatives that read no name (`besideRest`). After an alternative that reads a name it counts them again, since they may read that name. So a table format whose reads each hold two or more alternatives that read a name still doubles the load's work at each read: twenty such reads make about two million calls.
@@ -1538,6 +1571,36 @@ Touches:
 Today `{"output":{"csv":5},"dataset":{"a":{"columns":{"c":"1"}}}}` under `--null-text -` fails with `output's "text" takes no settings, so not "null-text"`. Without the flag it names the bad setting of `csv`.
 
 The dataset path in `cli/dataset.go` replaces an `output` that `overOutput` can't read. The one-template path in `cli/template.go` leaves it as written.
+
+### 01a2d5ec-8767-7b33-a203-ac8be32003eb. Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.
+
+A word table holds each word beside a second form, its definite, plural or present, and most forms are the word and an ending: 98% of `sv_SE`'s nouns, 86% of `de_DE`'s. A table maps such a column in `"extends": {"definite": "word"}`, and its cell `-en` reads as the row's `word` with `en` after it. A cell of `-` alone reads as the word itself. A form that doesn't start with the word, such as `fötter` beside `fot`, is written whole. `geo.FI.street`'s `swedish-name` extends `name` in the same way.
+
+The proof of concept that item 01a2d5ec-8766-7c00-af56-766776b6a83d describes measured this too. This item's part is 8.1 MB of the 27.4 MB.
+
+- Loader: join the word and the ending in a chunk of text that many cells share, so a cell costs no allocation of its own.
+- Measure the parse of the noun tables on a quiet machine before merging. On a busy one, `sv_SE`'s nouns took 7.0 ms against 5.1 in one run and 20.6 against 11.4 in another, and `de_DE`'s 30.3 against 18.6 and 22.3 against 21.6. Goal 8.1 holds the first value under 100 ms.
+- A cell that itself starts with `-` needs an escape. The proof of concept wrote a `\` before it.
+- Refuse an `extends` that names no column, and one whose base extends another column or repeats.
+- The checks of the word tables in `internal/moduletest/locale_word.go` read the files through `TSVRows`, so that must read the option too.
+- Item 01a2849b-6c75-7224-b7a0-1d85a429e75d holds a cell as offsets into the file's text, where a joined cell has no text of its own. Keep the join in one place, so that item can move it to the draw.
+- A writer panel picks the spelling of the option and of the ending.
+
+Touches:
+
+- `internal/rows/rows.go`
+- `internal/rows/rows_test.go`
+- `internal/engine/load/table.go`
+- `internal/fejktest/rows.go`
+- `data/*/word-*.tsv`
+- `data/*/word-*.json`
+- `data/geo/FI/street.tsv`
+- `data/geo/FI/street.json`
+- `data-import/wordtables.py`
+- `data-import/tsv.py`
+- `docs/decisions.md`: `new decision` (small)
+- `README.md`: `### Table` (small)
+- `CHANGELOG.md`: `## Unreleased` (small)
 
 ### 01a2a54a-f94a-7353-bade-91ea55180f2d. Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.
 
