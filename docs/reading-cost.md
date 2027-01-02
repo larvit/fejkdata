@@ -5081,3 +5081,33 @@ Read most (opens and searches):
 - `internal/rows/rows.go` 2
 - `run.go` 2
 - `shipped_data_test.go` 2
+
+## Reading cost, chunk d3684385d2dc, finished 2027-01-02T10:43:37Z
+
+97484 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `docs/comprehension-history.md` 7
+- `README.md` 2
+- `compose.yaml` 2
+- `.github/workflows/test.yml` 1
+- `docs/reading-cost.md` 1
+- `todo.md` 1
+
+## Reading cost, chunk 49cf6b7c4227, finished 2027-01-02T11:30:09Z
+
+102662 new input tokens before the first commit.
+
+Read most (opens and searches):
+
+- `unique_pool_count_test.go` 14
+- `table_test.go` 4
+- `internal/engine/pool/namereads.go` 3
+- `internal/engine/render/pick.go` 3
+- `internal/engine/load/pickslots.go` 2
+- `internal/engine/render/env.go` 2
+- `internal/engine/render/render.go` 2
+- `internal/engine/tree/pickslots.go` 2
+- `compose.yaml` 1
+- `docs/decisions.md` 1
