@@ -19,4 +19,4 @@ A kennitala drawn here is not a real person's. [Registers Iceland's synthetic da
 
 The year of birth follows Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Iceland on 1 January 2025 (table `demo_pjan`), and the day is drawn evenly. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
 
-`{kennitala(d)}` prints a whole kennitala from the day of birth that `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says which `d` loads and when it prints no kennitala. `{/is_IS.kennitala.birth as b}{b} {kennitala(b)}` prints the birth date beside its kennitala, such as `19380409 0904381589`.
+`{kennitala(d)}` prints a whole kennitala from the day of birth that `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no kennitala. `{/is_IS.kennitala.birth as b}{b} {kennitala(b)}` prints the birth date beside its kennitala, such as `19380409 0904381589`.
