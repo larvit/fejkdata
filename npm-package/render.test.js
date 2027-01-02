@@ -1,14 +1,18 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { Buffer } from "node:buffer";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
-import test from "node:test";
+import { readFileSync, rmSync, writeFileSync, writeSync } from "node:fs";
+import test, { beforeEach } from "node:test";
 import { fileURLToPath } from "node:url";
 import { inspect } from "node:util";
 
 import * as returning from "./index.js";
 
 const { FejkdataError } = returning;
+
+// Node's --test-timeout can't stop a test stuck in synchronous WebAssembly, so the Dockerfile kills
+// the whole run instead. The last name printed here is then the test that hung.
+beforeEach((t) => writeSync(2, `running ${t.name}\n`));
 
 const DAY = "2026-01-15";
 const PERSON = '{"format": "{/sv_SE.person as p}", "first": "{p.first}", "last": "{p.last}", "born": "{born(18,90,\'2006-01-02\')}"}';
