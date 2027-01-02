@@ -19,6 +19,12 @@ var sharedHomes = map[string]string{
 	"PhoneWithItsOwnSubscriberDrawsOnlyAShapeItsMobileOrFixedDraws": "da_DK",
 	"UsernameUniqueRunOfAMillionRows":                               "da_DK",
 	"UsernamesBearALastNameOfTheFirstNamesGender":                   "lt_LT",
+	"BoundWordReadsItsOwnForm":                                      "da_DK",
+	"WordFormPathsDrawAFormOfTheirPartOfSpeech":                     "da_DK",
+	"WordTableWithAFormHoldsItsColumnAndWordJSONReadsIt":            "da_DK",
+	"WordTablesHoldFormsOfLettersAlone":                             "da_DK",
+	"WordTablesHoldOnlyTheirSourcesHeadwords":                       "da_DK",
+	"WordTablesHoldTheirSourcesWordsAndForms":                       "da_DK",
 }
 
 func homeOf(test string) string {
