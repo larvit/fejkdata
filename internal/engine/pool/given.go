@@ -39,13 +39,13 @@ type given struct {
 	// passes level, the deepest level whose item is given.
 	guide nameRead
 	level int
-	// Where a table's row is given, set once for the name by picksFor: the name draws its row from
-	// the table from, at the level drawn. rowPicks sets rowTable, the table whose row is given.
+	// Where a table's row is given, set once for the name by picksFor: from is the table the name draws
+	// its row from, and drawn the level of that draw. rowPicks sets rowTable, the table whose row is given.
 	from, rowTable *tree.Rows
 	drawn          int
 	// The pick being counted, set by underEach: items is the items given, of the choices at level and
-	// above it, or row is the row given, of rowTable. memo keeps the counts that hold under this pick
-	// and those of up, the pick of the name outside this one.
+	// above it, or row is the row given, of rowTable. up is the pick of the name outside this one. memo
+	// keeps the counts made under this pick and up's.
 	items []tree.DrawnItem
 	row   int
 	memo  map[pooled]Pool
@@ -294,8 +294,8 @@ func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 }
 
 // planPicks plans the picks of the names that n's reads read. Planning and countUnder each start a
-// phase of their own, so what one spends on where clauses doesn't leave the other to weigh them as a
-// bound.
+// phase of their own. So the work one spends on where clauses doesn't make the other weigh its clauses
+// as bounds.
 func (p poolCount) planPicks(n tree.Node, reads nameReads) []pickPlan {
 	p.startPhase()
 	return plansOf(reads, p.pickBudget(n, reads))

@@ -237,7 +237,7 @@ func nameDraw(reads []nameRead) []tree.RowPick {
 // draw of its row, picks it or a row under it. It sets g.rowTable, and is nil where the load takes no
 // row as given: where two of reads drawTogether past the name's row, where no table's row leaves
 // the reads nothing to share, where a run wrote the name's table, where the counts under the rows
-// don't add up, and where the rows are more than budget.
+// don't add up, where the load only bounds the rows' odds, and where the rows are more than budget.
 func (g *given) rowPicks(reads []nameRead, d descent, budget int) []pick {
 	if drawTogether(reads, g.drawn) {
 		return nil
@@ -246,7 +246,7 @@ func (g *given) rowPicks(reads []nameRead, d descent, budget int) []pick {
 	if g.rowTable == nil || g.from.Owner().RunWrote() || !g.addsUp(reads, d) {
 		return nil
 	}
-	weights, bounds := g.heldWeights(d)
+	weights, bounds := g.rowShares(d)
 	if bounds {
 		return nil
 	}
@@ -309,19 +309,19 @@ func (g *given) rowAfter(read nameRead) (table *tree.Rows, rest []tree.RowPick) 
 // line.
 func (g *given) rowTableFor(reads []nameRead) *tree.Rows {
 	var down []*tree.Rows
-	held := g.from
+	lowest := g.from
 	for i, read := range reads {
 		picks := g.picksOf(read.a)
 		last, table := lastRowAfter(picks, drawAt(picks, g.drawn, g.from))
 		switch {
 		case picks[last].Move == tree.StepsUp:
-			held = table
+			lowest = table
 		case !slices.ContainsFunc(reads[:i], func(earlier nameRead) bool { return !read.sharesPick(earlier) }):
 			down = append(down, table)
 		}
 	}
 	if len(down) < 2 {
-		return held
+		return lowest
 	}
 	return lowestShared(down)
 }
@@ -344,9 +344,9 @@ func lowestShared(tables []*tree.Rows) *tree.Rows {
 	return lowest
 }
 
-// heldWeights is the odds a draw picks each row of g.rowTable, or a row under it, where d is how the
+// rowShares is the odds a draw picks each row of g.rowTable, or a row under it, where d is how the
 // name draws its row.
-func (g *given) heldWeights(d descent) (weights []float64, bounds bool) {
+func (g *given) rowShares(d descent) (weights []float64, bounds bool) {
 	if atOrBelow(g.rowTable, g.from) {
 		return lineWeights(g.rowTable, descent{up: d.up + g.rowTable.GenerationsBelow(g.from), first: d.first})
 	}

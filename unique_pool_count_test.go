@@ -355,9 +355,9 @@ func TestUniqueColumnDealsTwoRowsOfADrawnRowsParentRowsParentRow(t *testing.T) {
 	}
 }
 
-// TestUniqueColumnWeighsTheReadsAfterAnAlternativeBesideTheNameItReads reads, after an
-// alternative reading a name, fields whose where clause reads that name too. The load counts them
-// after the name's read, as a bound, and not as they count beside the alternatives reading none.
+// TestUniqueColumnWeighsTheReadsAfterAnAlternativeBesideTheNameItReads puts an alternative that reads
+// a name before fields whose where clause reads that name. The load must count those fields beside that
+// read of the name, as a bound.
 func TestUniqueColumnWeighsTheReadsAfterAnAlternativeBesideTheNameItReads(t *testing.T) {
 	g := newGenerator(t, writeFiles(t, map[string]string{
 		"names.json": `{"format":"{/pair as k}","whole":"{k}","other":"{/word where not containing k}"}`,

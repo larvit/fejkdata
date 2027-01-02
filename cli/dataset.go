@@ -176,7 +176,7 @@ func (in invocation) setsDatasetKey() bool {
 
 // overDataset is in with the format a dataset's run writes, --format's or else the one stdin's
 // own "output" names, and refuses each flag that fits no dataset or not that format. An "output"
-// the CLI can't read stays as written, for Write to refuse, as template leaves it.
+// the CLI can't read stays as written, for Write to refuse, as in.template does.
 func (in invocation) overDataset(stdin string) (invocation, error) {
 	in.templateRead, in.dataset = true, true
 	if !in.formatSet && stdin != "" {

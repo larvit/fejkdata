@@ -56,8 +56,8 @@ func (r nameReads) readsAnotherMember(read nameRead) bool {
 	})
 }
 
-// ofANameIn is whether a read of r is of a name a read of others is of. A count weighs a read
-// against the reads before it of that name alone.
+// ofANameIn is whether r and others read a name in common. A count weighs a read only against the
+// earlier reads of its own name.
 func (r nameReads) ofANameIn(others nameReads) bool {
 	return slices.ContainsFunc(r, func(read nameRead) bool {
 		return slices.ContainsFunc(others, func(other nameRead) bool { return other.b == read.b })

@@ -10,8 +10,8 @@ with its replacement, and each removed path, column or flag.
 ### Fixed
 
 - Under a name, `{c..country.mayor}` and then `{c..country.mayor.name}` now read the same row. This applies where the first token prints a whole row below a step up with `..`, and the second prints one cell of it. The `..` may stand in the tokens or in the name's own path, as in `{/city..country as c}{c.mayor} {c.mayor.name}`. Take a `city` and a `mayor` table that both have `country` as parent and `"format":"{name}"`. `{/city as c}{c..country.mayor} {c..country.mayor.name}` stopped with an internal error, and now prints a mayor's name twice. `{/city[OSL] as c}{c..country.city} {c..country.city.name}` printed `Oslo Oslo` each time, and now prints the name of any city in Oslo's country twice.
-- A unique column now loads fast where a table's format has many alternatives that each read a name through another category, as in `{name|/c.x}{name|/d.x}`, and later reads read other names. The load time doubled with each such read.
-- A dataset with a wrongly written `output`, such as `{"csv":5}`, now fails under `--null-text` with the same error as without it. Before, the error said that `output`'s `text` takes no settings.
+- A unique column now loads fast where its table's format has many reads like `{name|/c.x}{name|/d.x}`, whose alternatives each read a different name through another category. The load time doubled with each such read.
+- A dataset whose `output` has the wrong shape, such as `{"csv":5}`, now fails under `--null-text` with the same error as without it. Before, the error said that `output`'s `text` takes no settings, and `{"csv":null}` ran.
 
 ## 0.10.0 - 2026-12-25
 
