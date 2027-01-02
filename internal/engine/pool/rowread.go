@@ -120,9 +120,9 @@ func (p poolCount) countRowReads(t *tree.Table, reads []rowRead) Pool {
 }
 
 // besideRest is v, the count of a row read's free alternative, beside rest, the reads after it. Where
-// rest reads none of the names an alternative is the first to read, rest is weighed the same beside it
-// as beside the row read alone. kept keeps that count for the next such alternative, since counting
-// rest again for each one would double the work at each read of the format.
+// rest reads no name that the alternative adds a read of, rest is weighed the same with the alternative
+// or without it. kept keeps that count for the next such alternative, since counting rest again for each
+// one would double the work at each read of the format.
 func (p poolCount) besideRest(v Pool, t *tree.Table, rest []rowRead, kept **Pool) Pool {
 	line := p.sequence(v)
 	added := line.next.names[len(p.names):]

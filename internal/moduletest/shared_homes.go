@@ -12,7 +12,7 @@ import (
 const sharedOnce = "FEJKDATA_SHARED_TESTS_ONCE"
 
 // sharedHomes names the locale mutate runs a shared test in, where that isn't fi_FI. fi_FI is the
-// default since it runs more shared tests than any other locale.
+// default since it runs most of the shared tests.
 var sharedHomes = map[string]string{
 	"EmailKeepsItsMixOfReservedAndRegistrableDomainsByDefault":      "sv_SE",
 	"PhoneDigitsColumnIsItsColumnWithoutSpaces":                     "da_DK",

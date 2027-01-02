@@ -66,8 +66,8 @@ func hasForm(w WordTable) bool { return w.Form != "" }
 
 func hasNoForm(w WordTable) bool { return w.Form == "" }
 
-// tableWith is whether one of l's word tables is one that has picks. A shared test that loops over such
-// tables gates on it, so that its home in mutate is a locale where it checks something.
+// tableWith gates a shared test on l having a word table that has is true of. A test that loops over such
+// tables needs it, so that its home in mutate is a locale where it checks something.
 func tableWith(has func(w WordTable) bool) func(l Locale) bool {
 	return func(l Locale) bool {
 		for _, table := range l.Words {
