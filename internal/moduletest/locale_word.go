@@ -66,6 +66,23 @@ func hasForm(w WordTable) bool { return w.Form != "" }
 
 func hasNoForm(w WordTable) bool { return w.Form == "" }
 
+// tableWith is whether one of l's word tables is one that has picks. A shared test that loops over such
+// tables gates on it, so that its home in mutate is a locale where it checks something.
+func tableWith(has func(w WordTable) bool) func(l Locale) bool {
+	return func(l Locale) bool {
+		for _, table := range l.Words {
+			if has(table) {
+				return true
+			}
+		}
+		return false
+	}
+}
+
+func hasRudeWords(w WordTable) bool { return len(w.RudeWords) > 0 }
+
+func hasNotHeadwords(w WordTable) bool { return len(w.NotHeadwords) > 0 }
+
 func eachWordPart(t *testing.T, l Locale, has func(w WordTable) bool, test func(t *testing.T, p wordPart)) {
 	t.Helper()
 	for part, table := range l.Words {
@@ -127,7 +144,7 @@ func wordsAndForms(t *testing.T, fsys fs.FS, parts ...string) map[string]bool {
 }
 
 var wordTests = []localeTest{
-	{"WordTableWithAFormHoldsItsColumnAndWordJSONReadsIt", hasWords, func(t *testing.T, l Locale) {
+	{"WordTableWithAFormHoldsItsColumnAndWordJSONReadsIt", tableWith(hasForm), func(t *testing.T, l Locale) {
 		t.Parallel()
 		eachWordPart(t, l, hasForm, func(t *testing.T, p wordPart) {
 			if got, want := wordTableColumns(t, l.FS, p.part), []string{"word", p.Form}; !slices.Equal(got, want) {
@@ -168,7 +185,7 @@ var wordTests = []localeTest{
 			}
 		})
 	}},
-	{"WordTablesHoldFormsOfLettersAlone", hasWords, func(t *testing.T, l Locale) {
+	{"WordTablesHoldFormsOfLettersAlone", tableWith(hasForm), func(t *testing.T, l Locale) {
 		t.Parallel()
 		eachWordPart(t, l, hasForm, func(t *testing.T, p wordPart) {
 			for word, form := range WordForms(t, l.FS, p.part) {
@@ -190,7 +207,7 @@ var wordTests = []localeTest{
 			})
 		})
 	}},
-	{"WordFormPathsDrawAFormOfTheirPartOfSpeech", hasWords, func(t *testing.T, l Locale) {
+	{"WordFormPathsDrawAFormOfTheirPartOfSpeech", tableWith(hasForm), func(t *testing.T, l Locale) {
 		t.Parallel()
 		f := l.Generator(t, fejkdata.WithSeed(5))
 		eachWordPart(t, l, hasForm, func(t *testing.T, p wordPart) {
@@ -203,7 +220,7 @@ var wordTests = []localeTest{
 			})
 		})
 	}},
-	{"BoundWordReadsItsOwnForm", hasWords, func(t *testing.T, l Locale) {
+	{"BoundWordReadsItsOwnForm", tableWith(hasForm), func(t *testing.T, l Locale) {
 		t.Parallel()
 		f := l.Generator(t, fejkdata.WithSeed(6))
 		eachWordPart(t, l, hasForm, func(t *testing.T, p wordPart) {
@@ -299,13 +316,13 @@ var wordTests = []localeTest{
 			}
 		})
 	}},
-	{"WordTablesDropTheRudeWordsListed", hasWords, func(t *testing.T, l Locale) {
+	{"WordTablesDropTheRudeWordsListed", tableWith(hasRudeWords), func(t *testing.T, l Locale) {
 		t.Parallel()
 		eachWordPart(t, l, everyWordTable, func(t *testing.T, p wordPart) {
 			assertWordsAbsent(t, l, p.part, p.RudeWords, "a word on LDNOOBW's list, or whose form is")
 		})
 	}},
-	{"WordTablesHoldOnlyTheirSourcesHeadwords", hasWords, func(t *testing.T, l Locale) {
+	{"WordTablesHoldOnlyTheirSourcesHeadwords", tableWith(hasNotHeadwords), func(t *testing.T, l Locale) {
 		t.Parallel()
 		eachWordPart(t, l, everyWordTable, func(t *testing.T, p wordPart) {
 			assertWordsAbsent(t, l, p.part, p.NotHeadwords, "a form or variant its source doesn't list as a headword of that part")
