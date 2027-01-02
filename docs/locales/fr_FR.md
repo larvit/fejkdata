@@ -82,7 +82,7 @@ come from the names of those units, as [`company-fr.py`](../../data-import/compa
 in capitals without accents, so the trade words and the commoner roots have the accents of French spelling, written by hand, and any other root
 keeps Sirene's spelling, such as `Acces`. A name is invented from those parts, and may also be a real company's.
 A program showing the data credits "Source : Insee, Sirene, StockUniteLegale, 1er novembre 2026", names the
-[Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) and says that the
+[Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0) and says that the
 data is reduced to five legal forms and derived from the register's names.
 
 ## French dates and emails

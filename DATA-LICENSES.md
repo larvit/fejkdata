@@ -515,7 +515,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
 - Source: INSEE's [Code officiel géographique 2025](https://www.insee.fr/fr/information/8377162),
   the file of countries and territories abroad (`v_pays_territoire_2025.csv`): each code and name
   but France's
-- Licence: [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
+- Licence: [Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) state
 - Attribution: "Source : Insee, Code officiel géographique au 1er janvier 2025, 04/03/2025"
 - Rebuild: `data-import/birth-country-fr.py`
@@ -535,7 +535,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   counts, never a unit's whole name. The accents of the trade words and of the commoner roots are
   written by hand.
 - Licence: [Licence Ouverte / Open Licence
-  2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), as the dataset's page on
+  2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0), as the dataset's page on
   data.gouv.fr states
 - Attribution: "Source : Insee, Sirene, StockUniteLegale, 1er novembre 2026", with the licence's
   name and link, and that the data is reduced to five legal forms and derived from the register's
@@ -575,7 +575,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   time. It adds one where [Wikidata](https://www.wikidata.org/) lists at least 5 people of French
   citizenship with their family name spelled so, and they are more than half of the people it lists
   under any of the forms tried, as Wikidata stood on 27 November 2026.
-- Licence: [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
+- Licence: [Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) state; CC0 for the accents
 - Attribution: "Source : Insee, Fichier des prénoms, 08/07/2024" and "Source : Insee, Fichier des noms
   de famille, 22/05/2018": INSEE's conditions ask for the date of the data's last update
@@ -587,7 +587,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   "Bilan démographique 2025", table "Population au 1er janvier par sexe et âge détaillé", the
   population of France on 1 January 2026: 69,081,996 people, 13,852,666 of them under 18, 39,890,078
   aged 18 to 64 and 15,339,252 aged 65 or over
-- Licence: [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
+- Licence: [Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) state
 - Attribution: "Source : Insee, Bilan démographique 2025"
 - Rebuild: hand-written
@@ -828,7 +828,7 @@ Every other category is hand-written under [`data/`](data), MIT like the code.
   tenth, at least ten or all it has. The arrondissements of Paris, Lyon and Marseille are summed
   into their city, and a commune with no people, no address under a postal code or no street is
   dropped
-- Licence: both [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/),
+- Licence: both [Licence Ouverte / Open Licence 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0),
   as INSEE's [conditions of reuse](https://www.insee.fr/fr/information/2008466) and the Base Adresse
   Nationale's [dataset page](https://www.data.gouv.fr/datasets/base-adresse-nationale/) state
 - Attribution: "Source : Insee, Fichier d'ensemble des populations en 2023, 18/12/2025": INSEE's
