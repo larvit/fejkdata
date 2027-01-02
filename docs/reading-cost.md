@@ -5111,3 +5111,5 @@ Read most (opens and searches):
 - `internal/engine/tree/pickslots.go` 2
 - `compose.yaml` 1
 - `docs/decisions.md` 1
+
+## Reading cost reset, 2027-01-02T11:40:56Z
