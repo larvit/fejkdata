@@ -84,7 +84,6 @@
 | 01a2a9bb-c21c-7670-ae60-981c1344ce51 | 0.11.0 |  |  | **Say in the npm package's error that its WebAssembly ran out of memory.** | 2 | 2 | 2 | 4 | 2 | 6 by 2 | 10.9 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.5 |
 | 01a2d5ec-8766-7c00-af56-766776b6a83d | 0.11.0 |  |  | **Leave a street's locality and postal code out of `street.tsv` where the row above holds the same, through a table option `repeats`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 3 | 8.2 |
-| 01a2aaa5-5336-7633-a9d0-1aafecd483fe | 0.11.0 |  |  | **Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.** | 1 | 1 | 1 | 1 | 2 | 6 by 1 | 5.4 |
 | 01a2d5ec-8767-7b33-a203-ac8be32003eb | 0.11.0 | 01a2d5ec-8766-7c00-af56-766776b6a83d |  | **Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 1 | 4.3 |
 | 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.1 |
 | 01a2849b-6c74-7780-9cc0-e6221b57c117 | 0.12.0 |  |  | **Publish `fejkdata-bin` to the AUR from the Packages workflow, so Arch installs with `yay -S fejkdata-bin`.** | 1 | 3 | 1 | 3 | 1 | 1.1 by 4 | 36.5 |
@@ -1539,12 +1538,6 @@ Touches:
 - `docs/decisions.md`: `new decision` (small)
 - `README.md`: `### Table` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a2aaa5-5336-7633-a9d0-1aafecd483fe. Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.
-
-Today `{"output":{"csv":5},"dataset":{"a":{"columns":{"c":"1"}}}}` under `--null-text -` fails with `output's "text" takes no settings, so not "null-text"`. Without the flag it names the bad setting of `csv`.
-
-The dataset path in `cli/dataset.go` replaces an `output` that `overOutput` can't read. The one-template path in `cli/template.go` leaves it as written.
 
 ### 01a2d5ec-8767-7b33-a203-ac8be32003eb. Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.
 
