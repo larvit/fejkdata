@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | 0.11.0 |  |  | **Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.** | 4 | 2 | 2 | 6 | 6 | code health by 8, process health by 3 | 52.5 |
 | 01a28065-4b67-7553-bb0f-979c3dc8e829 | 0.11.0 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | owner | **Reach the comprehension floor: build the plan for a unique column in one place, and define what a named pick keeps once, so every scoring mean reaches 7.0.** | 4 | 2 | 2 | 6 | 6 | code health by 6 | 33.3 |
 | 01a2849b-6c74-7780-9cc0-e5e542233f22 | 0.11.0 |  |  | **Draw `en_US.company`'s suffixes and name patterns from SEC company names, and add `en_US.naics`, a table of NAICS 2022 codes.** | 2 | 2 | 2 | 4 | 4 | 1 by 2, 3.1 by 4, 4.1 by 3 | 29.5 |
@@ -363,19 +362,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2802f-6968-7421-a0b2-251058a98b4f. State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.
-
-Today about fourteen id rows of the README's `### Functions` table (`{amka}`, `{asmenskodas}`, `{codicefiscale}`, `{egn}`, `{identitycardnumber}`, `{isikukood}`, `{kennitala}`, `{nationalidentificationnumber}`, `{nationalregisternumber}`, `{personalidentificationnumber}`, `{personaskods}`, `{pesel}`, `{rodnecislo}`, `{socialinsurancenumber}`) each state the same rule: `d` loads where it is a fixed day of 1800 to 2099, a `date` call between fixed days of those years, a `date` call counted from today or a `born` call, each written `YYYYMMDD`, and a day drawn outside those years prints no id. The locale pages `de_AT`, `fr_LU`, `is_IS` and `lv_LV` repeat it. Goal 7.3 asks that each rule is stated in one place, and goal 7's counter-signal names a rule stated twice. The chunk of item 01a27fde-ef8e-777f-bebb-050928d8b274 had to correct one false sentence in every copy.
-
-State the rule once, beside the Functions table or in a short section after it, and have each row and page link there. Each row keeps only what differs: its `x` clause, the noun it prints nothing of, and other years where it takes them, such as `rodnecislo`'s 1880 to 2053. Check each row against its builtin in `internal/builtinfunc/` before cutting it, so no row loses a difference. The 0.10.0 items that add a date-taking id (CNP, rodné číslo, EMŠO, P-tal) add rows that should point there too.
-
-Touches:
-- `README.md`: `### Functions`
-- `docs/locales/de_AT.md`
-- `docs/locales/fr_LU.md`
-- `docs/locales/is_IS.md`
-- `docs/locales/lv_LV.md`
 
 ### 01a2d5ee-99d4-739c-b11f-e84659b45c9c. Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.
 
