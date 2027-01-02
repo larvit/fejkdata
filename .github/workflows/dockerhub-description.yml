@@ -28,7 +28,7 @@ jobs:
       - name: The short description
         id: description
         run: echo "text=$(cat dockerhub/description.txt)" >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/dockerhub-description@v5.0.0
+      - uses: peter-evans/dockerhub-description@v5.0.1
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_DESCRIPTION_TOKEN }}
