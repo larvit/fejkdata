@@ -29,7 +29,7 @@ func TestASharedTestRunsInEveryLocaleUnlessEachIsToRunOnce(t *testing.T) {
 
 func TestHomeMistakesNamesEachSharedTestItsHomeDoesNotRun(t *testing.T) {
 	sv := Locale{Module: Module{Namespace: "sv_SE"}}
-	want := []string{"sv_SE is the one locale mutate runs EmailKeepsItsMixOfReservedAndRegistrableDomainsByDefault in, and it doesn't run it"}
+	want := []string{"mutate runs EmailKeepsItsMixOfReservedAndRegistrableDomainsByDefault only in sv_SE, and that locale doesn't run the test: name a locale that does in sharedHomes, internal/moduletest/shared_homes.go"}
 	if got := sv.homeMistakes(); !slices.Equal(got, want) {
 		t.Errorf("without ReservedEmails: %q, want %q", got, want)
 	}

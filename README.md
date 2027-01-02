@@ -2920,8 +2920,8 @@ engine, so where it differs, mapping takes minutes again.
 
 `mutate` runs each shared locale test in one locale only, which `internal/moduletest` names,
 since a swap in the engine would otherwise wait for the test in every locale. A locale whose
-folder under `data/` the branch changed runs all of its shared tests. So a swap that only
-another locale's data would fail on prints as `LIVED` or `NOT COVERED`, and needs a test that
+folder under `data/` the branch changed runs all of its shared tests. So a swap that only a
+left-out shared test would fail on prints as `LIVED` or `NOT COVERED`, and needs a test that
 `mutate` runs. The `test` service and a pull request's checks run each shared test in every
 locale.
 
