@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a2d5ee-9bf2-77b8-babb-08d51997af63 | 0.11.0 |  |  | **Run the shared locale tests for one locale only in `mutate`, so testing the mutants of an engine change takes about half the time.** | 2 | 2 | 1 | 3 | 2 | process health by 5 | 80.8 |
 | 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | 0.11.0 |  |  | **Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.** | 4 | 2 | 2 | 6 | 6 | code health by 8, process health by 3 | 52.5 |
@@ -369,23 +368,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a2d5ee-9bf2-77b8-babb-08d51997af63. Run the shared locale tests for one locale only in `mutate`, so testing the mutants of an engine change takes about half the time.
-
-Approved by the person at the rethink that started 0.11.0, on 2027-01-02.
-
-Gain: mutation testing was 1.00 of the 3.03 active hours of a v0.10.0 chunk.
-
-Evidence: on 20 mutants in `internal/engine/record.go`, testing the mutants took 187 s as `mutate` runs today and 91 s with `ProveLocale` skipped in every locale but `en_US`. Both runs left `internal/moduletest` unmutated, as `mutate` does. All 20 were killed both times. One run each, on a shared machine.
-
-Gives up: a mutant that only another locale's data or tests would kill is reported as lived, or as not covered, and needs a test that `mutate` runs. The merge gate still tests every locale.
-
-Quality holds when:
-
-- each shared test still runs in at least one locale: `en_US` lacks the million-username run, and `internal/racepick` leaves it to the release pull request, which `mutate` has no counterpart to;
-- `mutate` still tests a locale's own package in full where the branch changes that locale;
-- the same mutants of an engine change get the same verdicts with and without the skip, and any difference is listed in the PR;
-- the `test` service and the merge gate run the shared tests for every locale, as before.
 
 ### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
 
