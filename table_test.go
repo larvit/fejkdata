@@ -398,8 +398,6 @@ func TestAFurtherStepDownUnderANameDrawsInsideTheRowTheFirstReadDrew(t *testing.
 	})
 }
 
-// TestARowReadWholeAfterANamesStepUpIsTheRowItsCellReads selects L4 for the name, in Lund beside L7,
-// so a whole read that printed the name's own row would print L4 each time.
 func TestARowReadWholeAfterANamesStepUpIsTheRowItsCellReads(t *testing.T) {
 	f := newGenerator(t, writeFiles(t, with(geo(), map[string]string{
 		"spot.json": `{"format":"{code} {code}","rows":"spot.tsv","key":"code","parent":"municipality"}`,
