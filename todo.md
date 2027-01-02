@@ -83,7 +83,6 @@
 | 01a280a1-6fa8-749c-aa15-8905a6ba94e3 | 0.11.0 |  |  | **Name in the listing the source each locale's `person.sex` and `sex-digit` values really come from.** | 1 | 2 | 1 | 2 | 2 | 4.1 by 2 | 11.9 |
 | 01a2a9bb-c21c-7670-ae60-981c1344ce51 | 0.11.0 |  |  | **Say in the npm package's error that its WebAssembly ran out of memory.** | 2 | 2 | 2 | 4 | 2 | 6 by 2 | 10.9 |
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.5 |
-| 01a2849b-6c74-7780-9cc0-e621001da100 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.4 |
 | 01a2d5ec-8766-7c00-af56-766776b6a83d | 0.11.0 |  |  | **Leave a street's locality and postal code out of `street.tsv` where the row above holds the same, through a table option `repeats`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 3 | 8.2 |
 | 01a2aaa5-5336-7633-a9d0-1aafecd483fe | 0.11.0 |  |  | **Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.** | 1 | 1 | 1 | 1 | 2 | 6 by 1 | 5.4 |
 | 01a2d5ec-8767-7b33-a203-ac8be32003eb | 0.11.0 | 01a2d5ec-8766-7c00-af56-766776b6a83d |  | **Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 1 | 4.3 |
@@ -1509,17 +1508,6 @@ Open, for this item to settle:
 `internal/engine/load/table.go`'s `routeThrough` and `internal/engine/render/path.go`'s `drawAcrossTables` are places the comprehension seats found hard: where this item changes one, it makes that place easier to read.
 
 Item 821's product-owner review asked for more than a child's draw: two columns of one pick from a locale's row, such as a first name, a last name and an email of one person, or a postal code and a city as separate columns. Today a cell holds no fields and binds no name, so the README tells the reader to print both from a category of their own in one cell. A selector that reads a name gives this too, as `{/locale[l.code].person as p}{p.first}`, where a cell that reads a reference can be stepped into; settle that with this item.
-
-### 01a2849b-6c74-7780-9cc0-e621001da100. Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.
-
-A prose finding. Today each Licence Ouverte / Open Licence 2.0 link points at `https://www.etalab.gouv.fr/licence-ouverte-open-licence/`, which redirects to data.gouv.fr's home page, so a reader doesn't reach the licence. On 2026-12-08, `https://www.data.gouv.fr/pages/legal/licences/etalab-2-0` answered 200 with no redirect, titled "Licence Ouverte 2.0"; recheck it with curl before shipping.
-
-The link appears in five entries of `DATA-LICENSES.md` (`grep -n etalab DATA-LICENSES.md`), and once more in `docs/locales/fr_FR.md`'s "## French companies", which the item fixes too.
-
-Touches:
-
-- `DATA-LICENSES.md`: `` ## `fr_FR/birth-country.tsv` `` (small), `` ## `fr_FR/company.json`, `company-coined.json`, `company-coined.tsv`, `company-word.json`, `company-word.tsv` `` (small), `` ## `fr_FR/first-name.tsv`, `last-name.tsv` `` (small), `` ## `fr_FR/nir.json` `` (small), `` ## `geo/FR/region.tsv` and 5 more `` (small)
-- `docs/locales/fr_FR.md`: `## French companies` (small)
 
 ### 01a2d5ec-8766-7c00-af56-766776b6a83d. Leave a street's locality and postal code out of `street.tsv` where the row above holds the same, through a table option `repeats`.
 
