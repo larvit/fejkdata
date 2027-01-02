@@ -14,7 +14,6 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01a27ff7-7eb5-72ca-9d7b-2159133f9984 | 0.11.0 |  |  | **Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.** | 1 | 2 | 1 | 2 | 1 | code health by 2 | 80.0 |
 | 01a2802f-6968-7421-a0b2-251058a98b4f | 0.11.0 |  | defect | **State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.** | 2 | 2 | 1 | 3 | 3 | 7.3 by 3 | 75.0 |
 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c | 0.11.0 |  |  | **Refuse a `unique` run before its first row only when it asks for more rows than the column has values, and drop the odds weighing from `internal/engine/pool`.** | 4 | 2 | 2 | 6 | 6 | code health by 8, process health by 3 | 52.5 |
 | 01a2a5c9-56fa-71c7-9d4f-f09aa87083c0 | 0.11.0 |  |  | **Lower the reading cost of the files a chunk reads most before its first commit.** | 2 | 2 | 1 | 3 | 4 | code health by 3 | 50.0 |
@@ -368,12 +367,6 @@
 | 01a2849b-6c75-7224-b7a0-1dcb06410356 | 2.0.0 | 01a2849b-6c75-7224-b7a0-1dbf038f0e0a |  | **Port internal/engine/fence to Rust: every proof and fence a load runs, with errors that name the same path, spelling and fix as Go's.** | 4 | 2 | 3 | 7 | 7 | 1 by 3 | 2.1 |
 
 ## Details
-
-### 01a27ff7-7eb5-72ca-9d7b-2159133f9984. Fail a hung npm package test within minutes, naming where it hung, instead of letting CI wait until someone cancels it.
-
-On 2026-12-16 the `npm-package-lowest` stage, Node 22.3.0, printed test 56 of 178 and then nothing for 33 minutes, until the run was cancelled. The job normally takes 6 minutes. The stage passed locally in 55 s and on the rerun, so the cause is unknown.
-
-`Dockerfile` runs `node --test` with no time limit, in that stage and in `npm-package`. Node's `--test-timeout` flag limits a test that yields to the event loop; a test stuck in synchronous WebAssembly needs a limit around the process, such as `timeout`.
 
 ### 01a2802f-6968-7421-a0b2-251058a98b4f. State once, under the README's `### Functions`, which `d` a date-taking id call loads with and when it prints nothing, and have each id row and locale page point there.
 
