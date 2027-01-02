@@ -2,6 +2,7 @@ package fejkdata
 
 import (
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -351,5 +352,22 @@ func TestUniqueColumnDealsTwoRowsOfADrawnRowsParentRowsParentRow(t *testing.T) {
 	}
 	if got := rowSet(out.String()); !got["Y"] || !got["Z"] {
 		t.Errorf("printed %q, want Y and Z once each", out.String())
+	}
+}
+
+// TestUniqueColumnWeighsTheReadsAfterAnAlternativeBesideTheNameItReads reads, after an
+// alternative reading a name, fields whose where clause reads that name too. The load counts them
+// after the name's read, as a bound, and not as they count beside the alternatives reading none.
+func TestUniqueColumnWeighsTheReadsAfterAnAlternativeBesideTheNameItReads(t *testing.T) {
+	g := newGenerator(t, writeFiles(t, map[string]string{
+		"names.json": `{"format":"{/pair as k}","whole":"{k}","other":"{/word where not containing k}"}`,
+		"pair.json":  `{"format":"{a}","a":["0","1","2","3","4","5","6","7","8","9"]}`,
+		"word.json":  `["a0","b1","c2","d3","e4","f5","g6","h7","i8","j9"]`,
+		"mixed.json": `{"rows":"mixed.tsv","format":"{name|/names.whole}{name|/names.other}{name|/names.other}"}`,
+		"mixed.tsv":  "name\nx\n",
+	}), WithSeed(7))
+	_, err := g.Write(io.Discard, uniqueColumn(`{"format":"{/mixed}","unique":true}`, 1<<20))
+	if want := "of which a run takes at most 43,"; !errors.Is(err, ErrTooManyRows) || !strings.Contains(err.Error(), want) {
+		t.Errorf("got %v, want a refusal %q", err, want)
 	}
 }
