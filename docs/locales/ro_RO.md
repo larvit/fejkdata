@@ -16,7 +16,7 @@ No open file of Romanian name counts was found that can be downloaded whole, so 
 
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `ro_RO.cnp` draws valid numbers for people born in the last hundred years, weighted by age band. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Romania on 1 January 2025 (table `demo_pjan`). The county is drawn evenly from 01 to 46, 51 and 52, and the serial from 001 to 999. A report from 2024 says newer numbers carry county 70, which `ro_RO.cnp` never draws. A `--today` that puts a drawn birth day outside 1800 to 2099 prints no number. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-`{cnp(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. `ro_RO.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `ro_RO.cnp`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
+`{cnp(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number. `ro_RO.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `ro_RO.cnp`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
 
 ```json
 { "format": "{first} {last}, {number}",

@@ -18,7 +18,7 @@ A program showing these names credits "Source: SURS, https://pxweb.stat.si/SiSta
 
 A number drawn here may be a living person's. No issuer was found to publish a series for tests or one it never issues, so `sl_SI.emso` draws valid numbers for people born in the last hundred years, weighted by age band. The weights are Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Slovenia on 1 January 2025 (table `demo_pjan`). A `--today` that puts a drawn birth day outside 1800 to 2099 prints no number. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 16 December 2026" and links the licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-`{emso(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. `sl_SI.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `sl_SI.emso`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
+`{emso(x,d)}` prints a number for the sex digit `x` reads, `1` for a man or `2` for a woman, and the day `d` reads, written `YYYYMMDD`. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number. `sl_SI.sex-digit` holds the digit of each sex. The template below binds the sex as `s` and the `birth` field of `sl_SI.emso`, a day written `YYYYMMDD`, as `b`, so the name and the number agree on one sex:
 
 ```json
 { "format": "{first} {last}, {number}",

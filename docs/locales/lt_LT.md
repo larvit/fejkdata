@@ -30,7 +30,8 @@ number of those born that day, so 000 is left out. A fixture of some ten thousan
 category of your own. fejkdata draws no code with a month or day of 00, which the Lithuanian Wikipedia says a person who
 doesn't know the birth date has, and none that starts with 9, which it says has no date. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 19 November 2026".
 
-`{asmenskodas(x,d)}` prints a whole code, since its first digit depends on the date that follows. The template below binds
+`{asmenskodas(x,d)}` prints a whole code, since its first digit depends on the date that follows.
+[Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no code. The template below binds
 the sex as `s` and the `birth` field of `lt_LT.asmens-kodas`, a day written `YYYYMMDD`, as `b`. The call's operands are the
 digit of `lt_LT.sex-digit` under `s`, and `b`:
 

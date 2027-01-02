@@ -8,7 +8,7 @@
 
 fejkdata draws the year of birth by Eurostat's counts of people under 18, 18 to 64 and 65 to 99 in Belgium on 1 January 2025 (table `demo_pjan`), the day evenly and the serial evenly. A fixture of some five thousand rows starts to repeat a number, and a `UNIQUE` column needs a category of your own. A program showing the birth years credits "Source: Eurostat, https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table, 2 December 2026".
 
-`{nationalregisternumber(x,d)}` prints the whole number, check digits included, since its serial depends on the sex. The number holds no century, so a `d` in the 1800s prints the digits of the 1900s. The template below binds the sex as `s` and the `birth` field of `nl_BE.national-register-number`, a day written `YYYYMMDD`, as `b`. The call's operands are the digit of `nl_BE.sex-digit` under `s`, which is `1` for a man and `2` for a woman, and `b`:
+`{nationalregisternumber(x,d)}` prints the whole number, check digits included, since its serial depends on the sex. The number holds no century, so a `d` in the 1800s prints the digits of the 1900s. [Date operands](../../README.md#date-operands) says what `d` may read and when the call prints no number. The template below binds the sex as `s` and the `birth` field of `nl_BE.national-register-number`, a day written `YYYYMMDD`, as `b`. The call's operands are the digit of `nl_BE.sex-digit` under `s`, which is `1` for a man and `2` for a woman, and `b`:
 
 ```json
 { "format": "{first} {last}, {number}",

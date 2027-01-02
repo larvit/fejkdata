@@ -1245,26 +1245,25 @@ func TestReadmeStatesTheDateOperandRuleOnce(t *testing.T) {
 			t.Errorf("README's Date operands does not state %q", fact)
 		}
 	}
-	rows := 0
+	var calls []string
 	for _, call := range Builtins() {
 		name, _, _ := strings.Cut(call, "(")
 		if !slices.Contains(builtinfunc.Needs(name), builtinfunc.NeedsDate) {
 			continue
 		}
-		rows++
+		calls = append(calls, "{"+name+"(")
 		row := regexp.MustCompile("(?m)^\\| `\\{" + name + "\\(.*$").FindString(readmeSection(t, src, "### Functions"))
 		if !strings.Contains(row, "](#date-operands)") || strings.Contains(row, "counted from today") {
 			t.Errorf("README's Functions row for %s must link to Date operands, not restate its rule", name)
 		}
 	}
-	if rows == 0 {
+	if len(calls) == 0 {
 		t.Fatal("no builtin takes a date")
 	}
 	pages, err := filepath.Glob("docs/locales/*.md")
 	if err != nil {
 		t.Fatal(err)
 	}
-	pointing := []string{"cs_CZ.md", "de_AT.md", "fr_LU.md", "is_IS.md", "lv_LV.md", "sk_SK.md"}
 	for _, page := range pages {
 		text, err := os.ReadFile(page)
 		if err != nil {
@@ -1273,7 +1272,8 @@ func TestReadmeStatesTheDateOperandRuleOnce(t *testing.T) {
 		if strings.Contains(string(text), "counted from today") {
 			t.Errorf("%s restates the rule README's Date operands states", page)
 		}
-		if slices.Contains(pointing, filepath.Base(page)) && !strings.Contains(string(text), "](../../README.md#date-operands)") {
+		documents := slices.ContainsFunc(calls, func(call string) bool { return strings.Contains(string(text), call) })
+		if documents && !strings.Contains(string(text), "](../../README.md#date-operands)") {
 			t.Errorf("%s does not link to README's Date operands", page)
 		}
 	}
