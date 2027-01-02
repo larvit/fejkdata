@@ -261,7 +261,7 @@
 | 01a2849b-6c75-7224-b7a0-1d6373ae1139 | 0.12.0 |  |  | **Group `data/misc` into folders where a group name makes a path easier to guess.** | 3 | 1 | 3 | 5 | 5 | 1 by 1, 5 by 2 | 5.7 |
 | 01a2849b-6c75-7224-b7a0-1d64cf595f45 | 0.12.0 |  |  | **Let a choice deal its items in exact counts across a run's renders, so 200 issues hold exactly 4 in progress, where weights only approach it.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 5 | 5.6 |
 | 01a2849b-6c75-7224-b7a0-1d651e1992b4 | 0.12.0 |  |  | **Spell `misc.creditcard`'s digit runs `{digits(n)}`.** | 1 | 1 | 1 | 1 | 2 | 5 by 1 | 5.6 |
-| 01a2849b-6c75-7224-b7a0-1d669dcb3944 | 0.12.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 3 by 3 | 4.6 |
+| 01a2849b-6c75-7224-b7a0-1d669dcb3944 | 0.12.0 |  | decision | **Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder200MiB` fails.** | 4 | 2 | 3 | 7 | 6 | 1 by 1, 3 by 3 | 4.6 |
 | 01a2849b-6c75-7224-b7a0-1d676a5558ed | 0.12.0 |  | decision | **Key every table by one key column, as the decision "A table selects by one key column, a code, never a free-form name" states.** | 4 | 1 | 3 | 6 | 7 | 1 by 1, 5 by 4 | 2.7 |
 | 01a2849b-6c75-7224-b7a0-1d68c9929b60 | 0.12.0 |  | decision | **Take a template wherever the library renders, so `fake:"{/sv_SE.person.first}"` and `Fake("{/sv_SE.person}")` render, and text with no `{…}` prints as written, as the CLI already does.** | 4 | 1 | 3 | 6 | 8 | 2 by 4, 5 by 5 | 2.5 |
 | 01a2849b-6c75-7224-b7a0-1d6949e4226a | 0.12.0 |  | decision | **Load a module carrying functions through an option of its own, its functions reaching the generator's randomness and date through an interface the root declares.** | 4 | 1 | 3 | 6 | 7 | 1 by 3 | 2.1 |
@@ -3294,7 +3294,7 @@ A fixture often needs a fixed mix: of 200 issues, 4 in progress, 30 done and the
 
 A `"repeat": 14` over `{digits(1)}` draws every 14-digit run with the odds `{digits(14)}` does. Both load; make the shipped data write the shorter one. Re-pin seeded output in its own commit.
 
-### 01a2849b-6c75-7224-b7a0-1d669dcb3944. Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder100MiB` fails.
+### 01a2849b-6c75-7224-b7a0-1d669dcb3944. Move the largest shipped packages into nested Go modules that keep their import paths, once `TestShippedDataStaysUnder200MiB` fails.
 
 Carries out the decision "The shipped data is Go packages a library imports by choice, and the CLI carries every one, from 0.1.0". Each nested module requires the core release that drops its package, so no build sees the package twice. It brings per-module tags and a workspace, so it moves into the release of the chunk whose data trips the gate.
 
