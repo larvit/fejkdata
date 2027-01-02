@@ -125,8 +125,8 @@ COPY npm-package/ /npm-package/
 COPY --from=npm-wasm /npm-package/ /npm-package/
 COPY LICENSE DATA-LICENSES.md data/en_US/WORDNET-LICENSE.txt /npm-package/
 
-# Each stage that runs the package's tests kills them after ten minutes, since a hung one would otherwise
-# hold CI until someone cancels it. They take about a minute.
+# Each stage that runs the package's tests kills them after ten minutes, since a hung test would otherwise
+# hold CI for hours. They take about a minute.
 FROM node:26.15.1-slim AS npm-package
 COPY --from=npm-package-built /npm-package/ /npm-package/
 COPY README.md /README.md

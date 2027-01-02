@@ -166,7 +166,8 @@ func ships(category string) func(l Locale) bool {
 }
 
 // ProveLocale draws each category, then runs each shared test whose field l sets or whose category the
-// module ships. Under sharedOnce it leaves out the shared tests that run in another locale.
+// module ships. Under sharedOnce it leaves out a shared test whose home is another locale, unless the branch
+// changed l's folder under data/.
 func ProveLocale(t *testing.T, l Locale) {
 	l.categories = l.Module.categories(t)
 	if mistakes := append(l.fieldMistakes(), l.homeMistakes()...); mistakes != nil {

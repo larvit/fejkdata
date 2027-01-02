@@ -250,7 +250,6 @@ func (r *runOf) drawer(e runplan.Entry, hidden bool, unique *uniqueRows) drawRow
 			if i/each >= parents {
 				return row{}, fmt.Errorf("fejkdata: %s holds %d records for each of the %d of %s, and its fake was called for one more", e.Name, each, parents, parent)
 			}
-			// Each read of the parent's table in this record takes this row, in place of a draw.
 			s.FixRow(runplan.TablePath(parent), i/each)
 		}
 		record, err := engine.RecordAt(s, &r.root, e.Category)
@@ -289,8 +288,8 @@ func (r *runOf) load(e runplan.Entry) error {
 }
 
 // dryLoad takes one entry at a time, so data that fails to load fails before the first record is
-// written. It goes in the order the entries are written, which loads an entry after those whose rows
-// it reads were added. A mistake in an entry written inline is reported as that entry's, with the
+// written. It takes the entries in the plan's order, which puts an entry after those whose rows it
+// reads, so their rows are added before it loads. A mistake in an entry written inline is reported as that entry's, with the
 // mistake of each other such entry. An entry that needs the rows of a mistaken one is left unread:
 // its own mistakes show once that one is fixed.
 func (r *runOf) dryLoad() error {
@@ -313,8 +312,8 @@ func (r *runOf) dryLoad() error {
 	return found.asError()
 }
 
-// tryEntry loads e and draws from it. A failure that is a mistake in e's own template, written
-// inline, is mistake, and any other is err. Two failures aren't e's own: errReadRows, and the load
+// tryEntry loads e and draws from it. It returns a failure that is a mistake in e's own template,
+// written inline, as mistake, and any other as err. Two failures aren't e's own: errReadRows, and the load
 // error of data that e reaches. That error carries no place in an entry written inline.
 func (r *runOf) tryEntry(e runplan.Entry) (mistake, err error) {
 	inline := r.isInline(e.Category)
@@ -326,17 +325,17 @@ func (r *runOf) tryEntry(e runplan.Entry) (mistake, err error) {
 		}
 		return nil, err
 	}
-	err = r.drawAhead(e)
+	err = r.drawBeforeFirst(e)
 	if inline && !errors.Is(err, errReadRows) {
 		return err, nil
 	}
 	return nil, err
 }
 
-// drawAhead draws from e, which is loaded, before the run's first record. Where a child reads e, it
+// drawBeforeFirst draws from e, which is loaded, before the run's first record. Where a child reads e, it
 // renders all of e's rows and adds them to the data, as the table that child's load reads. Otherwise
 // it renders one record.
-func (r *runOf) drawAhead(e runplan.Entry) error {
+func (r *runOf) drawBeforeFirst(e runplan.Entry) error {
 	unique := r.unique(e, 0)
 	warnings, err := unique.refuse(e.Count)
 	if err != nil {

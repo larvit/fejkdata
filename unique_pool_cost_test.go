@@ -40,10 +40,11 @@ func TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead(t *tes
 	}
 }
 
-// TestUniqueColumnWeighsATableFormatOfManyNameReadingAlternativesOncePerRead doubles the reads
-// of a table's format that each read its row or a field reading a name of another category, each
-// read another name. The reads after such an alternative don't read its name, so the load counts
-// them once for all the alternatives, and twice as many reads may not take many times as long.
+// TestUniqueColumnWeighsATableFormatOfManyNameReadingAlternativesOncePerRead doubles the reads of a
+// table's format. Each read prints a column of the row, a field that reads a name through another
+// category, or /b, and no two of those fields read the same name. So the load counts the later reads
+// once for all the alternatives, and twice as many reads may not make more than 8 times as many
+// allocations.
 func TestUniqueColumnWeighsATableFormatOfManyNameReadingAlternativesOncePerRead(t *testing.T) {
 	load := func(reads int) float64 {
 		var binds, fields, format strings.Builder
