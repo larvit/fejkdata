@@ -28,23 +28,28 @@ const maxPicks = 1 << 16
 // before or after it, lands on a level it passes and keeps a draw it takes below that level.
 // Weighing a read as certain can only raise the share its pool's likeliest values hold.
 type given struct {
+	// The name, set by newGiven.
 	b       *tree.NameBinding
 	member  int
 	certain []nameRead // the reads that weigh as certain whatever the pick
-	// Where the items of choices are given: guide is a read that passes level, the deepest level
-	// whose item is given, and items is the items given, of the choices at level and above it.
-	guide nameRead
-	level int
-	items []tree.DrawnItem
 	// landed is byItems of each read counted, by the read's first leaf. Every pick of the plan shares
 	// it, so a read's leaves are sorted once, not once for each pick.
 	landed map[*tree.Node]map[string]*landing
-	// Where a row is given: from is the table the name draws its row from, at the level drawn, and
-	// row is the row given, of held.
-	from, held *tree.Rows
-	drawn, row int
-	memo       map[pooled]Pool // the counts that hold under this pick and those of up
-	up         *given
+	// Where the items of choices are given, set once for the name by planOf: guide is a read that
+	// passes level, the deepest level whose item is given.
+	guide nameRead
+	level int
+	// Where a table's row is given, set once for the name by picksFor: the name draws its row from
+	// the table from, at the level drawn. rowPicks sets rowTable, the table whose row is given.
+	from, rowTable *tree.Rows
+	drawn          int
+	// The pick being counted, set by underEach: items is the items given, of the choices at level and
+	// above it, or row is the row given, of rowTable. memo keeps the counts that hold under this pick
+	// and those of up, the pick of the name outside this one.
+	items []tree.DrawnItem
+	row   int
+	memo  map[pooled]Pool
+	up    *given
 }
 
 // newGiven is a given of the name and member read reads, with no pick, where certain weigh as certain.
@@ -194,8 +199,8 @@ func (g *given) picksOf(a tree.Read) []tree.RowPick {
 // there.
 func (g *given) rowGiven(picks []tree.RowPick, at int) []tree.RowPick {
 	last, table := lastRowAfter(picks, at)
-	fixed := tableAbove(table, g.held)
-	row := g.held.AncestorRow(g.row, g.held.GenerationsBelow(fixed))
+	fixed := tableAbove(table, g.rowTable)
+	row := g.rowTable.AncestorRow(g.row, g.rowTable.GenerationsBelow(fixed))
 	out := []tree.RowPick{{Move: tree.SelectsRow, At: g.drawn, Row: row}}
 	if fixed != table {
 		out = append(out, tree.RowPick{Move: tree.DrawsRowUnder, At: g.drawn, Table: table, Down: table.GenerationsBelow(fixed)})
@@ -271,26 +276,36 @@ func (p poolCount) memoOf(key pooled) map[pooled]Pool {
 // itself. A node counted inside that count keeps the pool alone, since the outermost count has
 // made every read of every name by then. Where the count under a pick is in doubt, n keeps the pool
 // alone too: a repeat's count is in doubt under a pick that prints none of its seqs, though the
-// pool alone counts the seqs of every pick. The first phase jointly starts is the count that plans
-// the picks, and the second the count under them, so what one spends on where clauses doesn't leave
-// the next to weigh them as a bound.
+// pool alone counts the seqs of every pick.
 func (p poolCount) jointly(n tree.Node, alone Pool) Pool {
 	if !p.weigh || alone.Doubt != "" || len(p.inside) != 1 {
 		return alone
 	}
-	p.startPhase()
-	plans := plansOf(alone.reads, p.pickBudget(n, alone.reads))
+	plans := p.planPicks(n, alone.reads)
 	if len(plans) == 0 {
 		return alone
 	}
-	p.startPhase()
-	named, free := p.splitOps(n, plans)
-	v := p.underEach(named, plans).times(free)
+	v := p.countUnder(n, plans)
 	if v.Doubt != "" {
 		return alone
 	}
 	v.Paths, v.Repeats, v.reads = alone.Paths, alone.Repeats, alone.reads
 	return v
+}
+
+// planPicks plans the picks of the names that n's reads read. Planning and countUnder each start a
+// phase of their own, so what one spends on where clauses doesn't leave the other to weigh them as a
+// bound.
+func (p poolCount) planPicks(n tree.Node, reads nameReads) []pickPlan {
+	p.startPhase()
+	return plansOf(reads, p.pickBudget(n, reads))
+}
+
+// countUnder is n's count under each pick of plans, in a phase of its own.
+func (p poolCount) countUnder(n tree.Node, plans []pickPlan) Pool {
+	p.startPhase()
+	named, free := p.splitOps(n, plans)
+	return p.underEach(named, plans).times(free)
 }
 
 // splitOps is n's count in two parts printed side by side: named, which counts the ops of n that

@@ -56,7 +56,7 @@
   and its test doubles the reads and holds the allocations to a fixed factor.
   Work done once for each item a name can pick doesn't go through every item again, and a comparison of each two
   reads keeps no list of the pairs. The test doubles the items, or compares with the same column without `unique`,
-  and holds the bytes allocated to a fixed factor, as `weighedBytes` in `unique_pool_count_test.go` measures them.
+  and holds the bytes allocated to a fixed factor, as `weighedBytes` in `unique_pool_cost_test.go` measures them.
   Work that a budget bounds is charged before it is done, and by the bytes it reads: looking up a string in a map reads all of it.
   Text joined over a format's ops goes through a `strings.Builder`, since `+=` copies what it holds at each op.
   A test that bounds the bytes allocated runs on the lowest Go too before you push, by `docker build --target lowest-root .`,
