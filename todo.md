@@ -85,7 +85,6 @@
 | 01a2588e-7e79-748d-b1a9-f9f723e5e5fe | 0.11.0 |  |  | **Let a selector read a name, as `{/locale[c.country].person}`, so a child draws afresh from the table row its parent's column names.** | 3 | 2 | 2 | 5 | 6 | 2.1 by 6, 5 by 3 | 9.5 |
 | 01a2849b-6c74-7780-9cc0-e621001da100 | 0.11.0 |  |  | **Link every Licence Ouverte entry in DATA-LICENSES.md to the licence's own text.** | 1 | 2 | 1 | 2 | 1 | 1 by 1 | 9.4 |
 | 01a2d5ec-8766-7c00-af56-766776b6a83d | 0.11.0 |  |  | **Leave a street's locality and postal code out of `street.tsv` where the row above holds the same, through a table option `repeats`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 3 | 8.2 |
-| 01a2848d-5c3c-77a3-8fb0-25709a6d1a41 | 0.11.0 |  |  | **Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.** | 2 | 2 | 2 | 4 | 3 | 8 by 2 | 7.7 |
 | 01a2aaa5-5336-7633-a9d0-1aafecd483fe | 0.11.0 |  |  | **Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.** | 1 | 1 | 1 | 1 | 2 | 6 by 1 | 5.4 |
 | 01a2d5ec-8767-7b33-a203-ac8be32003eb | 0.11.0 | 01a2d5ec-8766-7c00-af56-766776b6a83d |  | **Write a word's second form in its table as the ending it adds, such as `-en`, through a table option `extends`.** | 3 | 1 | 2 | 4 | 5 | 1 by 1, 3 by 1 | 4.3 |
 | 01a2a54a-f94a-7353-bade-91ea55180f2d | 0.11.0 | 01a2d5ee-99d4-739c-b11f-e84659b45c9c |  | **Warn at load about a `unique` column drawn again that picks an item whose text the load can't list, such as one that reads the parent row a run fixes.** | 2 | 2 | 1 | 3 | 3 | 6 by 1 | 4.1 |
@@ -1552,18 +1551,6 @@ Touches:
 - `docs/decisions.md`: `new decision` (small)
 - `README.md`: `### Table` (small)
 - `CHANGELOG.md`: `## Unreleased` (small)
-
-### 01a2848d-5c3c-77a3-8fb0-25709a6d1a41. Count once the reads after a table format's alternative that reads a name, where those reads don't read that name, so a format of many such alternatives loads in time that grows with its reads.
-
-Found by the outside review of the weighed refusal on 2026-12-17. `countRowReads` in `internal/engine/pool/rowread.go` counts the reads after a row read's free alternative once for the alternatives that read no name (`besideRest`). After an alternative that reads a name it counts them again, since they may read that name. So a table format whose reads each hold two or more alternatives that read a name still doubles the load's work at each read: twenty such reads make about two million calls.
-
-Reuse the count wherever the reads after the alternative read none of the names it read, or key the kept count on the reads of names made. The test `TestUniqueColumnWeighsATableFormatOfManyMixedAlternativesOncePerRead` in `unique_pool_count_test.go` shows the shape: double the reads and hold the allocations to a fixed factor.
-
-Touches:
-
-- `internal/engine/pool/rowread.go`: `besideRest`
-- `internal/engine/pool/rowread.go`: `countRowReads` (small)
-- `internal/engine/pool/namereads.go`: `nameReads` (small)
 
 ### 01a2aaa5-5336-7633-a9d0-1aafecd483fe. Name the bad setting of a dataset's `output` under `--null-text`, not the text format's.
 
