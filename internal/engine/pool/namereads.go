@@ -56,6 +56,14 @@ func (r nameReads) readsAnotherMember(read nameRead) bool {
 	})
 }
 
+// ofANameIn is whether a read of r is of a name a read of others is of. A count weighs a read
+// against the reads before it of that name alone.
+func (r nameReads) ofANameIn(others nameReads) bool {
+	return slices.ContainsFunc(r, func(read nameRead) bool {
+		return slices.ContainsFunc(others, func(other nameRead) bool { return other.b == read.b })
+	})
+}
+
 // after returns the poolCount for what a render prints once it has also made reads. Its reads may
 // share p's array, and write past p's own there. That is safe because only one count reads p's
 // reads, and a part's count has ended before the next part's starts.
