@@ -398,6 +398,37 @@ func TestAFurtherStepDownUnderANameDrawsInsideTheRowTheFirstReadDrew(t *testing.
 	})
 }
 
+// TestARowReadWholeAfterANamesStepUpIsTheRowItsCellReads selects L4 for the name, in Lund beside L7,
+// so a whole read that printed the name's own row would print L4 each time.
+func TestARowReadWholeAfterANamesStepUpIsTheRowItsCellReads(t *testing.T) {
+	f := newGenerator(t, writeFiles(t, with(geo(), map[string]string{
+		"spot.json": `{"format":"{code} {code}","rows":"spot.tsv","key":"code","parent":"municipality"}`,
+		"spot.tsv":  "code\tmunicipality\nS1\t1281\nS2\t1281\nS3\t1280\nS4\t1480\nS5\t0180\nS6\t0184\n",
+		"kin.json":  `{"format":"{code} {code}","rows":"locality.tsv","key":"code","parent":"municipality"}`,
+	})), WithSeed(4))
+	for name, c := range map[string]struct {
+		template string
+		want     []string
+	}{
+		"the row, then its cell":                      {"{/locality[L4] as l}{l..municipality.spot}|{l..municipality.spot.code}", []string{"S1 S1|S1", "S2 S2|S2"}},
+		"the cell, then its row":                      {"{/locality[L4] as l}{l..municipality.spot.code}|{l..municipality.spot}", []string{"S1|S1 S1", "S2|S2 S2"}},
+		"a row of the name's table, then its cell":    {"{/kin[L4] as l}{l..municipality.kin}|{l..municipality.kin.code}", []string{"L4 L4|L4", "L7 L7|L7"}},
+		"a cell of the name's table, then its row":    {"{/kin[L4] as l}{l..municipality.kin.code}|{l..municipality.kin}", []string{"L4|L4 L4", "L7|L7 L7"}},
+		"the name's own row stays beside the new one": {"{/kin[L4] as l}{l..municipality.kin}|{l.code}|{l}", []string{"L4 L4|L4|L4 L4", "L7 L7|L4|L4 L4"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var got []string
+			for range 100 {
+				got = append(got, fejktest.FakeTemplate(t, f, c.template))
+			}
+			slices.Sort(got)
+			if got = slices.Compact(got); !slices.Equal(got, c.want) {
+				t.Errorf("%s printed %q, want %q", c.template, got, c.want)
+			}
+		})
+	}
+}
+
 func TestTwoReadsOfOneStepDownUnderANameReadOneRow(t *testing.T) {
 	names := map[string]string{"L1": "Stockholm", "L2": "Solna", "L3": "Malmö", "L4": "Lund", "L5": "Göteborg", "L6": "Hisingen", "L7": "Sandby", "L8": "Sandby"}
 	eachRoundOfStepUpDraws(t, func(d stepUpDraws) {
