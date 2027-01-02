@@ -312,6 +312,7 @@
 | 01a2849b-6c75-7224-b7a0-1d93774fd0d4 | 0.16.0 | 01a2849b-6c75-7224-b7a0-1d92919094d8 |  | **Add `id_ID`'s national personal id, the NIK, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 39.8 |
 | 01a2849b-6c75-7224-b7a0-1d948196f30c | 0.16.0 |  | decision | **Add `ur_PK` with its given names by sex, last names and titles, and `ur_PK.person`.** | 2 | 2 | 1 | 3 | 3 | 1 by 2, 3.1 by 4 | 30.8 |
 | 01a2849b-6c75-7224-b7a0-1d95d35af50e | 0.16.0 | 01a2849b-6c75-7224-b7a0-1d948196f30c |  | **Add `ur_PK`'s national personal id, the CNIC number, with its check digits.** | 2 | 1 | 2 | 3 | 3 | 1 by 2, 3.1 by 3, 4 by 3 | 39.8 |
+| 01a2d63b-1bfb-7143-b075-cad6b141851d | 0.16.0 |  |  | **Load a table format whose alternatives read many names that later reads read again in time that grows with its reads.** | 2 | 2 | 1 | 3 | 3 | 8 by 1 | 3.8 |
 | 01a2849b-6c75-7224-b7a0-1d96275e0ab7 | 1.0.0 |  | question | **Decide how a Go minor that drops a system the binaries run on, such as an older macOS, ships from 1.0.0 on, where dropping a system is a major, and record it in the decision "CI releases each update to what a release carries at once, as a fejkdata patch cut from the last release's tag".** | 1 | 2 | 1 | 2 | 1 | 1.1 by 3 | 27.4 |
 | 01a2849b-6c75-7224-b7a0-1d97f9be0f04 | 1.0.0 |  |  | **Announce v1.0.0 where a developer choosing a fake-data tool already reads, with a README first screen for someone deciding in a minute.** | 1 | 2 | 1 | 2 | 3 | 1 by 8 | 47.0 |
 | 01a2849b-6c75-7224-b7a0-1d98e4b2c356 | 1.1.0 |  | question | **Decide whether `fejkdata` writes Go struct types, and TypeScript types for the npm package, from a record's columns.** | 1 | 1 | 1 | 1 | 1 | 1 by 2 | 18.8 |
@@ -3631,6 +3632,14 @@ Urdu is Pakistan's national language, yet India has more native speakers: 50.8M 
 ### 01a2849b-6c75-7224-b7a0-1d95d35af50e. Add `ur_PK`'s national personal id, the CNIC number, with its check digits.
 
 Find the issuer's rules, and a test series if it publishes one, first.
+
+### 01a2d63b-1bfb-7143-b075-cad6b141851d. Load a table format whose alternatives read many names that later reads read again in time that grows with its reads.
+
+`besideRest` in `internal/engine/pool/rowread.go` counts the reads after an alternative again where they read a name it read. So a table format that reads each of n names twice through paths into other categories, such as `{name|/c.x0|/b}{name|/c.x1|/b}{name|/c.x0|/b}{name|/c.x1|/b}`, makes about 2^n counts of the later reads. No shipped table format does that.
+
+Touches:
+
+- `internal/engine/pool/rowread.go`: `besideRest` (small)
 
 ### 01a2849b-6c75-7224-b7a0-1d96275e0ab7. Decide how a Go minor that drops a system the binaries run on, such as an older macOS, ships from 1.0.0 on, where dropping a system is a major, and record it in the decision "CI releases each update to what a release carries at once, as a fejkdata patch cut from the last release's tag".
 
